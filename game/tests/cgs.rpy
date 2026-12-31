@@ -282,11 +282,13 @@ testsuite cgs:
         assert eval cg_ativa is None
 
     testcase skip_atravessa_sem_duplicar:
-        python hide:
-            renpy._rw_cgs_audio = [renpy.music.get_playing(c) for c in ("music", "sound", "voice")]
-            _preferences.skip_unseen = True  # restaurado no after testcase
+        $ _preferences.skip_unseen = True  # restaurado no after testcase
         run Jump("rw_cgs_cena_skip")
         advance until "Fala 1 da CG"
+        # A praia da abertura tem outra música: a medida começa dentro da cena.
+        pause 0.6
+        python hide:
+            renpy._rw_cgs_audio = [renpy.music.get_playing(c) for c in ("music", "sound", "voice")]
         run Skip(fast=True)
         pause until screen "choice" timeout 20
         assert eval cg_ativa is None and not renpy.showing("cg_rw_teste", layer="cg")

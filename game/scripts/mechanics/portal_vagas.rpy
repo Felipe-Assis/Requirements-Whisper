@@ -183,8 +183,10 @@ screen portal_equipe(vaga, tam):
 screen portal_vagas():
     modal True
     zorder 60
-    default vista = "lista"
-    default escolhida = None
+    # Quem salvou com a confirmação aberta volta a ela, por cima dos detalhes da mesma vaga.
+    default vista = ("detalhe" if portal_rascunho else "lista")
+    default escolhida = (portal_rascunho or None)
+    on "show" action If(portal_rascunho, Show("portal_confirmacao", rota=portal_rascunho))
     $ tam = 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(escolhida) if escolhida else None
 
@@ -355,36 +357,74 @@ screen portal_vagas():
 screen portal_confirmacao(rota):
     modal True
     zorder 70
-    key "game_menu" action Hide("portal_confirmacao")
+    on "show" action Function(portal_rascunho_guarda, rota)
+    key "game_menu" action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
     $ tam = 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(rota)
+    $ motivo = motivo_dados()
     add Solid("#000000a0")
     frame:
         style "nb_painel"
         align (0.5, 0.5)
-        xsize 1120
+        xsize 1760
         vbox:
-            spacing 18
+            spacing 22
             text _("Confirmar candidatura") style "nb_titulo"
-            text __(vaga["titulo"]) style "nb_texto" size (tam + 2) bold True
-            text portal_empresa(rota) style "nb_secao" size tam
-            text __(vaga["produto"]) style "nb_texto" size tam id "portal_confirm_produto"
-            text _("Esta escolha define a sua experiência no estágio. Não existe vaga certa, e você não volta a escolher depois de enviar.") style "nb_texto" size tam
-            text portal_convite_texto(rota) style "nb_dica" size tam
+            hbox:
+                spacing 48
+                vbox:
+                    xsize 520
+                    spacing 16
+                    text __(vaga["titulo"]) style "nb_texto" size (tam + 2) bold True
+                    text portal_empresa(rota) style "nb_secao" size tam
+                    text __(vaga["produto"]) style "nb_texto" size tam id "portal_confirm_produto"
+                    text _("Não existe vaga certa, e você não volta a escolher depois de enviar.") style "nb_texto" size tam
+                    text portal_convite_texto(rota) style "nb_dica" size tam
+                vbox:
+                    xsize 1096
+                    spacing 14
+                    text _("Por que você quer este estágio?") style "nb_secao" size (tam + 4)
+                    frame:
+                        style "nb_documento"
+                        padding (24, 18)
+                        ysize (112 if texto_maior_ativo() else 92)
+                        if motivo:
+                            text __(motivo[2]) style "nb_documento_texto" size tam yalign 0.5 id "portal_motivo_frase"
+                        else:
+                            text _("{s}Busco crescimento em uma empresa inovadora{/s}") style "nb_documento_meta" size tam yalign 0.5 id "portal_motivo_frase" alt _("Busco crescimento em uma empresa inovadora. Riscado.")
+                    text (__(motivo[3]) if motivo else _("Você começa a escrever. Serve para qualquer vaga do Brasil, e você apaga.")) style "nb_dica" size tam id "portal_motivo_nota" min_width 1096
+                    vpgrid:
+                        cols 2
+                        spacing 12
+                        for m in MOTIVOS_ESTAGIO:
+                            textbutton __(m[1]):
+                                style "painel_botao"
+                                xsize 542
+                                ysize (100 if texto_maior_ativo() else 66)
+                                text_size tam
+                                text_yalign 0.5
+                                id ("portal_motivo_" + m[0])
+                                default_focus (m[0] == (motivo or MOTIVOS_ESTAGIO[0])[0])
+                                selected (motivo_estagio == m[0])
+                                action SetVariable("motivo_estagio", m[0])
             hbox:
                 spacing 24
+                xalign 1.0
                 textbutton _("Voltar aos detalhes"):
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     id "portal_confirm_voltar"
-                    default_focus True
-                    action Hide("portal_confirmacao")
-                textbutton _("Confirmar candidatura"):
-                    style "nb_botao"
+                    # Alcança a coluna da esquerda: sem isto, a seta para baixo pulava para o menu rápido.
+                    keyboard_focus_insets (-630, 0, 0, 0)
+                    action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
+                textbutton _("Enviar"):
+                    style "painel_principal"
                     text_size tam
+                    text_insensitive_color "#a4adb7"
                     id "portal_confirmar"
                     # O som da candidatura sai uma vez, no label; sem o clique genérico por cima.
                     activate_sound None
+                    sensitive bool(motivo_estagio)
                     action [Hide("portal_confirmacao"), Return(rota)]
 
 
@@ -535,6 +575,7 @@ label portal_vagas_candidatura:
     call screen portal_vagas
     $ renpy.dynamic("portal_vaga_escolhida")
     $ portal_vaga_escolhida = _return
+    $ portal_rascunho = ""
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
         # Abrir, comparar e voltar não chegam aqui: só a candidatura confirmada.

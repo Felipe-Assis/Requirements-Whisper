@@ -90,6 +90,7 @@ testsuite portal_vagas:
         assert eval renpy.get_screen("portal_vagas").scope["escolhida"] == "corporativo"
         assert eval rw_portal_estado() == rw_portal_antes
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval rw_portal_retorno == "corporativo"
@@ -116,6 +117,7 @@ testsuite portal_vagas:
         click id ("portal_detalhes_" + rota)
         click id "portal_candidatar"
         assert eval renpy.get_widget("portal_confirmacao", "portal_confirm_produto").text[0] == __(portal_vaga(rota)["produto"])
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval chosen_job == rota
@@ -146,10 +148,8 @@ testsuite portal_vagas:
         assert eval rw_curriculo_retorno == {"nome": "Alex", "genero": ""}
 
     testcase curriculo_sem_tratamento_segue_para_as_vagas:
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_continuar"
         advance until "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas."
@@ -170,10 +170,8 @@ testsuite portal_vagas:
 
     testcase fluxo_real_cobra_o_avanco_uma_vez:
         parameter rota = ["saude", "startup", "corporativo"]
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         type "Ana"
         click id "curriculo_genero_Outro"
@@ -186,6 +184,7 @@ testsuite portal_vagas:
         assert eval not chosen_job
         click id ("portal_detalhes_" + rota)
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until screen "convite_resposta"
         assert eval chosen_job == rota
@@ -223,10 +222,8 @@ testsuite portal_integracao:
     testcase convite_guia_trajeto_e_chegada_na_hora_prometida:
         parameter rota = ["saude", "startup", "corporativo"]
         $ IM_DIAG.telas[:] = []
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Outro"
         click id "curriculo_continuar"
@@ -235,6 +232,7 @@ testsuite portal_integracao:
         advance until screen "portal_vagas"
         click id ("portal_detalhes_" + rota)
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until screen "convite_resposta"
         # Nenhum trajeto antes de "Preparar a saída".

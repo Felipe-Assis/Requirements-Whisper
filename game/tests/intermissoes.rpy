@@ -462,7 +462,7 @@ testsuite intermissoes:
         # O convite da semana 7 tem suíte própria (rede.rpy).
         $ rede_convite = "depois"
         # Os momentos curtos têm suíte própria (temas_restantes).
-        $ momentos_vistos = ["mangas", "numero", "pudim", "formula", "aviso"]
+        $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso"]
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"
@@ -481,6 +481,7 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ chosen_job = "startup"
         $ set_time(21, 45)
+        $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso"]
         run Call("im_ponto_parada", 2)
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"

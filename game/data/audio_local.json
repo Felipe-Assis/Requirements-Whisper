@@ -1674,6 +1674,36 @@
       "route_music": {},
       "layers": []
     },
+    "bg favor_ladeira_largo": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg favor_ladeira_largo_dourada": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg favor_ladeira_largo_noite": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg ladeira_escada": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg ladeira_escada_dourada": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg favor_pontes_entrada": {
       "music": "audio/local/music/pontes.ogg",
       "ambience": "audio/local/ambience/pontes.ogg",
