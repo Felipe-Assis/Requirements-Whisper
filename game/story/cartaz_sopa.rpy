@@ -91,6 +91,7 @@ label .cozinha:
         "Mandar uma foto e deixar que ela decida se vem":
             $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
+            $ papo_responder("joice", "joice_cartaz:foto", _("📷 O cartaz da sopa aberto em cima da pia, com flores grandes e folhas tortas"))
     call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega
     show joice portrait at retrato_remoto
     with dissolve

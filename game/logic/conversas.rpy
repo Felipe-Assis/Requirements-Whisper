@@ -57,5 +57,6 @@ init python:
         jogo = getattr(store, "RECADOS_JOGOS", {}).get(entrega)
         if jogo:
             store.jogos_tem.add(jogo)
+            rw_app_apresentar("primeiro_jogo", current_route(), chat_semana_contexto())
         renpy.retain_after_load()
         return True

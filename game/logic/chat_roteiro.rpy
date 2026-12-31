@@ -152,7 +152,8 @@ init python:
             return []
         atual = _chat_roteiro_estado(cid)["atual"]
         if not atual:
-            return []
+            # Recado sem resposta não prende a conversa: as respostas dele aparecem junto dos assuntos.
+            return [] if store.chat_despediu else recado_respostas(cid)
         assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == atual), None)
         if not assunto:
             return []
@@ -174,12 +175,12 @@ init python:
             estado["atual"] = assunto_id
             mensagens = (assunto["pergunta"], assunto["resposta"])
         else:
-            if estado["atual"] != assunto_id:
-                return False
-            opcao = next((o for o in assunto["opcoes"] if o["id"] == escolha_id), None)
+            opcao = next((o for o in chat_roteiro_opcoes(cid) if (o["assunto_id"], o["id"]) == (assunto_id, escolha_id)), None)
             if not opcao:
                 return False
-            estado["concluidos"].add(assunto_id)
+            # O recado de jogo pode ter outra resposta depois; quem controla isso é recado_respostas.
+            if not assunto_id.startswith("recado_"):
+                estado["concluidos"].add(assunto_id)
             estado["atual"] = None
             store.chat_despediu = escolha_id == "encerrar"
             mensagens = (opcao["texto"], opcao["resposta"])

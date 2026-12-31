@@ -73,6 +73,7 @@ label st_12_casa_sem3:
     show st_qualidade portrait at retrato_remoto
     with dissolve
     "{i}Junto vem uma foto do monitor dela, com a lista colada na borda.{/i}"
+    $ conversa_entregar("grupo_startup", "st_s3_checklist:foto", "st_qualidade", __("📷 A lista de perguntas colada na borda do monitor"), lida=True)
     st_qualidade "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?"
     $ papo_guardar("grupo_startup", "st_s3_checklist", "st_qualidade")
     st_qualidade "(mensagem no grupo) Segunda ninguém escapa. Bom fim de semana, gente!"

@@ -21,7 +21,7 @@ init python in rw_msg:
         for cid, mensagens in store.rw_conversas.items():
             if cid not in store.CEL_GRUPOS:
                 for m in mensagens:
-                    if m["id"].startswith(("chega:", "fim_semana_")):
+                    if m["autor"] != "user" and m["id"].startswith(("chega:", "fim_semana_")):
                         saida.setdefault(m["semana"], []).append((cid, m["id"]))
         return saida
 
@@ -37,6 +37,11 @@ init python in rw_msg:
 
     def repetidas():
         return [c for c, ms in store.rw_conversas.items() if len({m["id"] for m in ms}) != len(ms)]
+
+    def ditas_na_cena(cid):
+        """Para cada mensagem guardada da pessoa, se a cena mostrou o mesmo texto."""
+        ditas = " | ".join(h.what for h in store._history_list if h.what)
+        return [m["texto"] in ditas for m in store.conversa_mensagens(cid) if m["autor"] == cid]
 
     def sem_prefixo():
         """Nada do que foi guardado leva a marca da cena nem um nome por trocar."""
@@ -73,13 +78,10 @@ testsuite evo_mensagens:
         pause until screen "say"
         python hide:
             rw_msg.preparar("startup", 3)
-            # Quem está na sala não escreve, e conversa pela metade não é atropelada.
+            # Quem está na sala não escreve.
             store.disponivel_npc_roommate = False
             assert recado_proximo() is None
             store.disponivel_npc_roommate = True
-            store.chat_roteiro_progresso["npc_roommate"] = {"concluidos": set(), "atual": None, "pendente": {"assunto": "x"}}
-            assert recado_proximo() is None
-            del store.chat_roteiro_progresso["npc_roommate"]
             # Sem o contato de Rafa, o convite espera.
             store.contato_npc_roommate = False
             store.contacts.discard("npc_roommate")
@@ -89,7 +91,6 @@ testsuite evo_mensagens:
             assert recados_entregar() == "npc_roommate"
             assert [m["id"] for m in conversa_mensagens("npc_roommate")] == ["chega:louca", "louca:2", "louca:3"]
             assert conversa_nao_lidas("npc_roommate") == 3
-            assert "joguinhos" in rw_apps("celular", "startup", 3)
             assert not [a for a in chat_roteiro_assuntos("npc_roommate", limite=None) if a["id"].startswith("recado_")]
             assert recados_entregar() is None
             # Um convite de jogo por semana, e com três conversas ninguém mais começa outra.
@@ -102,28 +103,162 @@ testsuite evo_mensagens:
             assert recados_entregar() == "st_ceo" and recados_entregar() is None
             agenda_entrar_semana(6)
             assert recados_entregar() == "st_estudante"
-            # O que ficou para trás não some.
-            assert recados_entregar() == "st_mobile" and recados_entregar() is None
-            agenda_entrar_semana(8)
-            assert recados_entregar() == "st_qualidade"
+            # Sem vaga na 6, Davi tenta de novo na 7. O da Lorena não sai pela fila.
+            for cid in ("joice", "st_techlead"):
+                conversa_entregar(cid, "chega:outro", cid, "Oi")
+            assert recados_entregar() is None
+            agenda_entrar_semana(7)
+            assert recados_entregar() == "st_mobile"
+            while recados_entregar():
+                pass
+            assert not papo_entregue("st_qualidade", "chega:st_s8_lorena")
             assert not rw_msg.repetidas()
 
-    testcase bom_dia_tem_lugar:
+    # Quem tem dia marcado na história guarda o lugar, e o recado de rotina cede.
+    testcase lugares_reservados:
         run Start()
         pause until screen "say"
         python hide:
+            store.joice_conhecida, store.joice_projetos = True, {}
+            rw_msg.preparar("startup", 1)
+            conversa_entregar("joice", "chega:joice_candidaturas", "joice", "Oi")
+            assert recados_cabe()
+            conversa_entregar("st_mentora", "chega:st_s1_mentora", "st_mentora", "Oi")
+            assert recados_reservas() == {"blusa": "joice"} and not recados_cabe() and recados_cabe("blusa")
+
             rw_msg.preparar("startup", 6)
             store.jogos_tem.update(["louca", "frescobol", "pombo"])
-            for cid in ("npc_roommate", "st_qualidade"):
-                conversa_entregar(cid, "chega:x", cid, "Oi")
-            assert recado_proximo()["id"] == "st_s6_davi"
+            assert set(recados_reservas()) == {"sessao", "cartaz"} and recado_proximo()["id"] == "st_s6_davi"
             store.namoro_estado = "namoro"
-            assert namorando() and recado_proximo() is None
-            store.namoro_reacoes_vistas = ["bom_dia"]
-            assert recado_proximo()["id"] == "st_s6_davi"
-            store.namoro_reacoes_vistas = []
-            agenda_entrar_semana(8)
-            assert recado_proximo()["id"] == "st_s6_davi"
+            assert set(recados_reservas()) == {"sessao", "cartaz", "bom_dia"} and recado_proximo() is None
+            # A sessão recusada não segura lugar para sempre.
+            conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", "Oi")
+            assert "sessao" not in recados_reservas() and recados_cabe("bom_dia") and not recados_cabe()
+
+            # Tentar resolver até tarde na 7: Bia, a loja e o apoio já fecham a semana.
+            agenda_entrar_semana(7)
+            conversa_entregar("st_estudante", "chega:st_s7_conta", "st_estudante", "Oi")
+            for store.namoro_estado, store.encontro_marcado, pontos, cabe in (
+                    ("namoro", None, 10, False), (None, {"programa": "praca"}, 10, False), (None, None, 10, False), (None, None, 2, True)):
+                store.amizade_joice = pontos
+                assert recados_cabe() == cabe, (store.namoro_estado, pontos)
+                assert (recado_proximo() is not None) == cabe
+
+    # O apoio e o bom-dia ocupam um lugar cada um; a resposta de quem joga, nenhum.
+    testcase resposta_nao_conta:
+        parameter caso = [("namoro_apoio_entrega", 7, "namoro_apoio", "Como você sabe?"), ("namoro_bom_dia", 5, "namoro_bom_dia", "Dormi pensando em você")]
+        run Start()
+        pause until screen "say"
+        $ joice_conhecida, namoro_estado = True, "namoro"
+        $ rw_msg.preparar("startup", caso[1])
+        run Call("rw_msg_cena", caso[0])
+        advance until screen "choice"
+        click expression caso[3]
+        if eval caso[1] == 5:
+            advance until screen "choice"
+            click "É a"
+        advance until "Fim da cena."
+        assert eval recados_da_semana() == [("joice", "chega:" + caso[2])] == rw_msg.por_semana()[caso[1]]
+        assert eval papo_entregue("joice", caso[2] + ":eu")
+
+    # O recado do suco só vem na quarta, e uma conversa aberta com Lorena não some com ele.
+    testcase suco_depois_do_lancamento:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 8)
+            store.jogos_tem.update(["louca", "frescobol", "pombo"])
+            while recados_entregar():
+                pass
+            assert not papo_entregue("st_qualidade", "chega:st_s8_lorena")
+            chat_abrir("st_qualidade")
+            chat_roteiro_escolher("st_qualidade", "apresentacao")
+            chat_roteiro_entregar("st_qualidade", chat_roteiro_pendente("st_qualidade"))
+            chat_fechar()
+            abertas = [o["assunto_id"] for o in chat_roteiro_opcoes("st_qualidade")]
+            assert abertas and set(abertas) == {"apresentacao"}
+        run Call("rw_msg_cena", "recado_chegando", "st_s8_lorena")
+        advance until screen "recado_aviso"
+        keysym "K_RETURN"
+        advance until "Fim da cena."
+        python hide:
+            assert papo_entregue("st_qualidade", "chega:st_s8_lorena")
+            chat_abrir("st_qualidade")
+            primeira = chat_roteiro_opcoes("st_qualidade")[0]
+            assert primeira["assunto_id"] == "apresentacao"
+            chat_roteiro_escolher("st_qualidade", "apresentacao", primeira["id"])
+            chat_roteiro_entregar("st_qualidade", chat_roteiro_pendente("st_qualidade"))
+            assert [o["id"] for o in chat_roteiro_opcoes("st_qualidade")] == ["suco", "guardar"]
+
+    # O convite de jogo não prende a conversa, e o aplicativo aparece com o primeiro jogo aceito.
+    testcase primeiro_jogo_aceito:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 4)
+            store.contato_npc_roommate = False
+            store.contacts.discard("npc_roommate")
+            assert recados_entregar() == "st_ceo"
+        run Call("chat_no_aparelho", "st_ceo")
+        pause until screen "chat_with_backend"
+        assert eval [o["id"] for o in chat_roteiro_opcoes("st_ceo")] == ["baixar", "depois"] and chat_roteiro_assuntos("st_ceo")
+        assert id "chat_assunto_apresentacao"
+        pause 0.3
+        screenshot rw_insp.cap("recado_e_assuntos")
+        click id "chat_escolha_depois"
+        pause until eval not chat_roteiro_pendente("st_ceo")
+        assert eval "joguinhos" not in rw_apps("celular", "startup", 4) and [o["id"] for o in chat_roteiro_opcoes("st_ceo")] == ["baixar"]
+        click id "chat_escolha_baixar"
+        pause until eval not chat_roteiro_pendente("st_ceo")
+        assert eval "frescobol" in jogos_tem and "joguinhos" in rw_apps("celular", "startup", 4)
+        assert eval cel_aviso_texto("joguinhos", "novo").startswith(im_nome("st_ceo")) and "Rafa" not in cel_aviso_texto("joguinhos", "novo")
+        assert eval not chat_roteiro_opcoes("st_ceo")
+
+    # O aviso do grupo leva o nome do grupo, não a chave dele.
+    testcase aviso_do_grupo:
+        run Start()
+        pause until screen "say"
+        $ rw_msg.preparar("startup", 4)
+        $ conversa_entregar("grupo_startup", "x", "st_mobile", "Oi")
+        assert eval any(a["texto"].startswith("Equipe GranaGo") for a in cel_avisos()) and not any("grupo_" in a["texto"] for a in cel_avisos())
+
+    # O que ela aceita na cena é o que fica no Papo.
+    testcase aceite_igual_ao_da_cena:
+        parameter segundo = [False, True]
+        run Start()
+        pause until screen "say"
+        $ joice_conhecida, amizade_joice, joice_pontos_dados = True, 10.0, sorted(joice_pontos_vividos())
+        $ rw_msg.preparar("startup", 5)
+        if eval segundo:
+            $ encontros_feitos, namoro_estado = [dict(programa="orla_noite", hora="sabado_noite", objeto="nada", semana=4, lembrancas=[])], "calma"
+        run Call("rw_msg_cena", "encontro_oferecer")
+        advance until screen "choice"
+        click "Convidar"
+        pause until screen "encontro_convite"
+        click id "encontro_programa_praca"
+        pause 0.2
+        click id "encontro_mandar"
+        pause until not screen "encontro_convite"
+        advance until "Fim da cena."
+        assert eval rw_msg.ditas_na_cena("joice") == [True, True]
+
+    testcase foto_da_camera_no_papo:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 4)
+            fotos_minhas.guardar(dict(img=foto_jpeg(renpy.load_surface("images/momentos/blusa_parada.webp")), semana=4, data="semana 4", hora="10:00", lugar="Casa", tags=(), rosto=(), corpo=(),
+                                      filtro=FOTO_FILTROS[0][0], vertical=False, legenda="Teste", mostrada_a=(), enviada_a=(), detalhe=None))
+            foto_enviar(0, "st_mobile")
+            assert [m["autor"] for m in conversa_mensagens("st_mobile")] == ["user", "st_mobile"]
+        run Call("chat_no_aparelho", "st_mobile")
+        pause until screen "chat_with_backend"
+        pause 0.3
+        screenshot rw_insp.cap("foto_no_papo")
+        run FileSave("rw_foto", slot=True, confirm=False)
+        run FileLoad("rw_foto", slot=True, confirm=False)
+        pause until screen "chat_with_backend"
+        assert eval conversa_mensagens("st_mobile")[0]["foto"]["legenda"] == "Teste"
 
     testcase jogo_ja_baixado:
         run Start()
@@ -191,7 +326,7 @@ testsuite evo_mensagens:
         pause until screen "chat_with_backend"
         click id "chat_escolha_cancelou"
         pause until eval len(conversa_mensagens("st_mobile")) == 4
-        assert eval conversa_nao_lidas("st_mobile") == 0 and chat_roteiro_assuntos("st_mobile")
+        assert eval conversa_nao_lidas("st_mobile") == 0 and chat_roteiro_assuntos("st_mobile") and not chat_roteiro_opcoes("st_mobile")
 
     testcase cena_guardada:
         run Start()
@@ -219,7 +354,31 @@ testsuite evo_mensagens:
         advance until screen "choice"
         click "Responder depois"
         advance until "Fim da cena."
-        assert eval conversa_nao_lidas("joice") == 2 and conversa_mensagens("joice")[0]["semana"] == 1
+        assert eval conversa_nao_lidas("joice") == 3 and conversa_mensagens("joice")[0]["semana"] == 1
+        # Dá para responder depois, e o caderno ficou na conversa.
+        assert eval renpy.loadable(conversa_mensagens("joice")[-1]["foto"])
+        run Call("chat_no_aparelho", "joice")
+        pause until screen "chat_with_backend"
+        pause 0.3
+        screenshot rw_insp.cap("joice_para_depois")
+        click id "chat_escolha_conto"
+        pause until eval len(conversa_mensagens("joice")) == 5
+        assert eval not [o for o in chat_roteiro_opcoes("joice") if o["assunto_id"].startswith("recado_")]
+
+    # Ouvir não responde por quem joga.
+    testcase prologo_ouvir:
+        parameter resposta = [("Mandar um coração", ["💛"]), ("Dizer que depois conta", ["Bora! Depois te conto como foi"]), ("Guardar e responder", [])]
+        run Start()
+        pause until screen "say"
+        run Call("rw_msg_cena", "joice_apresentacao")
+        advance until screen "choice"
+        click "Ouvir a mensagem"
+        advance until screen "choice"
+        assert eval not [m for m in conversa_mensagens("joice") if m["autor"] == "user"]
+        click expression resposta[0]
+        advance until "Fim da cena."
+        assert eval [m["texto"] for m in conversa_mensagens("joice") if m["autor"] == "user"] == resposta[1]
+        assert eval bool([o for o in chat_roteiro_opcoes("joice") if o["assunto_id"] == "recado_joice_candidaturas"]) == (not resposta[1])
 
     # A semana 4 cheia passa a fórmula de Rafa para o domingo seguinte.
     testcase quarta_conversa_muda_de_semana:
@@ -238,23 +397,55 @@ testsuite evo_mensagens:
         advance until screen "choice"
         assert eval not momento_falta("formula") and conversa_mensagens("npc_roommate")[0]["semana"] == 5
 
-    # O papel novo do mural: a notícia da copa só aparece para quem já viu a troca de horário publicada.
+    # O papel novo do mural: na semana 5, os guarda-chuvas.
     testcase papel_no_mural:
-        parameter copa = [False, True]
         run Start()
         pause until screen "say"
         $ rw_msg.preparar("startup", 5)
         $ momentos_vistos = ["formula"]
-        if eval copa:
-            $ copa_gravar(dict(copa_estado(), publica=2))
         run Call("rw_msg_cena", "momento_o_aviso")
         advance until screen "momento_aviso_papel"
         click id "aviso_tirinha"
         advance until eval renpy.showing("campus_mural")
         pause 1.0
-        screenshot rw_insp.cap("mural_copa" if copa else "mural_guarda_chuva")
-        advance until eval "prenderam outro papel" in _last_say_what
-        assert eval ("Copa do Aterro" in _last_say_what) == copa
+        screenshot rw_insp.cap("mural_guarda_chuva")
+        advance until eval "guarda-chuvas" in _last_say_what
+        advance until "Fim da cena."
+        assert eval not renpy.showing("campus_mural")
+
+    # A troca de horário só chega ao mural na primeira visita depois de publicada pelo caminho do jogo.
+    testcase copa_no_mural:
+        parameter semana = [6, 7]
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 4)
+            store.im_semana_atual = 4
+            favor_iniciar("copa_aterro")
+            copa_alterar("politica", "ordem_completos")
+            copa_alterar("botao", "Enviar pedido")
+            copa_ajudar_testes()
+            copa_horario(870, "Tomás")
+            assert copa_publicar(1, "organização")
+            store.im_semana_atual = 6
+            copa_preparar_revisao()
+            copa_alterar("formato", "comparacao_curta")
+        run Call("rw_msg_cena", "momento_mural_copa")
+        advance until "Fim da cena."
+        assert eval momento_falta("mural_copa")
+        python hide:
+            copa_confirmar_recebimento("D", "Renato")
+            assert copa_publicar(2, "organização")
+            store.im_local = "campus_sala"
+        $ im_semana_atual = semana
+        run Call("rw_msg_cena", "momento_mural_copa")
+        advance until eval renpy.showing("campus_mural")
+        pause 1.0
+        screenshot rw_insp.cap("mural_copa_s%d" % semana)
+        assert eval "Copa do Aterro" in _last_say_what
+        advance until "Fim da cena."
+        assert eval not renpy.showing("campus_mural") and not momento_falta("mural_copa")
+        run Call("rw_msg_cena", "momento_mural_copa")
         advance until "Fim da cena."
         assert eval not renpy.showing("campus_mural")
 
@@ -272,6 +463,7 @@ testsuite evo_mensagens:
         assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
         assert eval all(len(v) <= 3 for v in rw_msg.por_semana().values())
         assert eval all(len({c for c, _i in v}) == len(v) for s, v in rw_msg.por_semana().items() if s != 1)
-        assert eval rw_msg.por_semana().get(8)
+        assert eval ("st_qualidade", "chega:st_s8_lorena") in rw_msg.por_semana()[8]
+        assert eval conversa_mensagens("st_estudante") and papo_entregue("st_estudante", "st_s7_conta:2") and papo_entregue("grupo_startup", "st_s3_checklist:foto")
         assert eval conversa_ler("grupo_startup") and any(m["foto"] and renpy.loadable(m["foto"]) for m in rw_conversas["grupo_startup"])
         assert eval not rw_msg.repetidas() and not rw_msg.sem_prefixo()

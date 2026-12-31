@@ -12,7 +12,7 @@ default encontro_avisado = False
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
 label encontro_do_fim_de_semana(semana):
     $ joice_pontos_acertar()
-    if tintas_pode() and recados_cabe(recado_de_domingo(semana)):
+    if tintas_pode() and recados_cabe():
         call joice_tintas from _joice_tintas_semana
     if encontro_situacao() == "pode" and not encontro_avisado:
         $ encontro_avisado = True
@@ -65,8 +65,10 @@ label encontro_oferecer(ultima=False):
                 show joice portrait at retrato_remoto
                 if encontros_feitos:
                     joice "(mensagem) Topo! Tava torcendo pra vc chamar de novo 💛"
+                    joice "(mensagem) Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"
                 else:
                     joice "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!"
+                    joice "(mensagem) Já tô escolhendo a roupa, me ignora. Até lá 💛"
                 hide joice
             else:
                 call encontro_adiar(ultima) from _encontro_adiar_tela
@@ -585,7 +587,7 @@ label namoro_fim_de_semana(semana, mesma_noite=False):
     if semana == 7 and "entrega" not in namoro_reacoes_vistas:
         call namoro_apoio_entrega(mesma_noite) from _namoro_apoio_entrega
     # O bom-dia espera um fim de semana em que ainda caiba conversa.
-    elif "bom_dia" not in namoro_reacoes_vistas and recados_cabe(recado_de_domingo(semana)):
+    elif "bom_dia" not in namoro_reacoes_vistas and recados_cabe("bom_dia"):
         call namoro_bom_dia from _namoro_bom_dia
     elif "equipe" not in namoro_reacoes_vistas:
         call namoro_equipe from _namoro_equipe

@@ -197,6 +197,7 @@ label joice_cel_st_s5:
     call mensagem_recebida_entrada("joice") from _jc_st_s5
     show joice portrait at retrato_remoto
     "{i}Uma captura de tela: a foto de uma jaqueta, com 412 curtidas.{/i}"
+    $ conversa_entregar("joice", "joice_st_s5:foto", "joice", __("📷 Captura de tela: a foto da jaqueta, com 412 curtidas"), lida=True)
     joice "(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia."
     $ papo_guardar("joice", "chega:joice_st_s5")
     menu (tipo="conversa"):

@@ -200,7 +200,7 @@
     "text": "Eu estudo roupa, mas acabo reparando em tudo, até em cadeira bonita que dá dor nas costas.",
     "reaction": "risadinha",
     "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
-    "source": "game/story/joice.rpy:57"
+    "source": "game/story/joice.rpy:62"
   },
   {
     "character": "favor_nara",
@@ -662,21 +662,21 @@
     "text": "Claro. O lápis tá aqui pra essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:180"
+    "source": "game/story/joice.rpy:185"
   },
   {
     "character": "joice",
     "text": "Tá bom. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:321"
+    "source": "game/story/joice.rpy:326"
   },
   {
     "character": "joice",
     "text": "Eu também gosto. Até olhar folha fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:497"
+    "source": "game/story/joice.rpy:502"
   },
   {
     "character": "favor_nina",
@@ -1428,7 +1428,7 @@
     "text": "Ah, antes que eu esqueça: sua caneta! Guardei num bolso separado, pra ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
-    "source": "game/story/joice.rpy:71",
+    "source": "game/story/joice.rpy:76",
     "curation": "e7-20261114"
   },
   {
@@ -1436,7 +1436,7 @@
     "text": "Aquela ali parece uma bolsa que eu ia ter vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:374",
+    "source": "game/story/joice.rpy:379",
     "curation": "e7-20261114"
   },
   {
@@ -1514,28 +1514,28 @@
     "text": "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:754"
+    "source": "game/story/favores/18_conta_sopa.rpy:760"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho!",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:733"
+    "source": "game/story/favores/18_conta_sopa.rpy:739"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém pra quem você tá devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:845"
+    "source": "game/story/favores/18_conta_sopa.rpy:851"
   },
   {
     "character": "npc_roommate",
     "text": "Ué, o que é que tem de errado? Tá em português!",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:670"
+    "source": "game/story/favores/18_conta_sopa.rpy:676"
   },
   {
     "character": "favor_lia",
@@ -1549,21 +1549,21 @@
     "text": "Se tá escrito, ninguém vem me perguntar. Gostei!",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
-    "source": "game/story/favores/18_conta_sopa.rpy:820"
+    "source": "game/story/favores/18_conta_sopa.rpy:826"
   },
   {
     "character": "favor_lia",
     "text": "E você? Tem alguém esperando uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:857"
+    "source": "game/story/favores/18_conta_sopa.rpy:863"
   },
   {
     "character": "joice",
     "text": "Quebrar de propósito e ninguém briga? Quero ver! Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
-    "source": "game/story/favores/18_conta_sopa.rpy:706"
+    "source": "game/story/favores/18_conta_sopa.rpy:712"
   },
   {
     "character": "joice",
@@ -1577,14 +1577,14 @@
     "text": "Dois! Na lista eu já sabia, mas ao vivo é muito melhor.",
     "reaction": "risada_curta",
     "reason": "A pose é de riso quando os dois correm.",
-    "source": "game/story/favores/19_camisas.rpy:374"
+    "source": "game/story/favores/19_camisas.rpy:376"
   },
   {
     "character": "joice",
     "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
     "reaction": "risadinha",
     "reason": "A pose é de riso ao ver a camisa servir.",
-    "source": "game/story/favores/19_camisas.rpy:328"
+    "source": "game/story/favores/19_camisas.rpy:330"
   },
   {
     "character": "favor_bento",
@@ -1605,97 +1605,97 @@
     "text": "Ué, mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
-    "source": "game/story/favores/20_plaquinha.rpy:303"
+    "source": "game/story/favores/20_plaquinha.rpy:305"
   },
   {
     "character": "favor_bento",
     "text": "Ele é meu! Segura ele aí, por favor? Eu tô... eu tô chegando!",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
-    "source": "game/story/favores/20_plaquinha.rpy:357"
+    "source": "game/story/favores/20_plaquinha.rpy:359"
   },
   {
     "character": "favor_bento",
     "text": "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
-    "source": "game/story/favores/20_plaquinha.rpy:420"
+    "source": "game/story/favores/20_plaquinha.rpy:422"
   },
   {
     "character": "joice",
     "text": "Engraçado, a gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:287"
+    "source": "game/story/favores/22_um_convite.rpy:289"
   },
   {
     "character": "joice",
     "text": "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:268"
+    "source": "game/story/favores/22_um_convite.rpy:270"
   },
   {
     "character": "joice",
     "text": "Trouxe mate! O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:271"
+    "source": "game/story/favores/22_um_convite.rpy:273"
   },
   {
     "character": "joice",
     "text": "Eles estão ali. Eu ainda não olhei... Tava te esperando pra ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:283"
+    "source": "game/story/favores/22_um_convite.rpy:285"
   },
   {
     "character": "joice",
     "text": "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:190"
+    "source": "game/story/favores/22_um_convite.rpy:192"
   },
   {
     "character": "joice",
     "text": "Errei o ângulo. Eu, que vivo de ângulo.",
     "reaction": "risada_aberta",
     "reason": "Ri do beijo torto.",
-    "source": "game/story/favores/22_um_convite.rpy:461"
+    "source": "game/story/favores/22_um_convite.rpy:463"
   },
   {
     "character": "joice",
     "text": "Então a gente tá em dia. Isso não acontece nem com o meu caderno.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:152"
+    "source": "game/story/favores/22_um_convite.rpy:154"
   },
   {
     "character": "joice",
     "text": "Par de amizade! Gostei. Tem carteirinha?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:216"
+    "source": "game/story/favores/22_um_convite.rpy:218"
   },
   {
     "character": "joice",
     "text": "Isso foi um sim muito bem desenhado.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:703"
+    "source": "game/story/favores/22_um_convite.rpy:705"
   },
   {
     "character": "joice",
     "text": "Eu pensei nisso também. E acho que a gente é tão bom nessa amizade... Não quero trocar uma coisa certa por uma que eu ainda não sei.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:207"
+    "source": "game/story/favores/22_um_convite.rpy:209"
   },
   {
     "character": "joice",
     "text": "Com calma é a minha velocidade preferida. Depois de 'atrasada'.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:212"
+    "source": "game/story/favores/22_um_convite.rpy:214"
   }
 ]

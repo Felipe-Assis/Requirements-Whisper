@@ -30,7 +30,7 @@ label joice_projeto_startup:
         return
     $ renpy.dynamic("jp_conta", "jp_apoio")
     "{i}Na quinta, chega um recado de [NOME_ST_QUALIDADE]: faltou gente para a sessão de amanhã. Ela pergunta se você conhece alguém que nunca abriu o GranaGo.{/i}"
-    $ conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", __("Oi! Faltou gente pra sessão de amanhã 👀 Vc conhece alguém que nunca abriu o GranaGo?"), lida=True)
+    $ conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", __("Oi! Faltou gente pra sessão de amanhã. Vc conhece alguém que nunca abriu o GranaGo?"), lida=True)
     "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
     $ papo_responder("joice", "joice_st_s6:eu", _("Você já abriu o GranaGo? Faltou gente pra um teste amanhã de manhã, com o app"))
     joice "(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?"

@@ -448,7 +448,7 @@ testsuite namoro:
         pause until not screen "encontro_convite"
         assert eval encontro_marcado == {"programa": "orla_noite", "hora": "sabado_noite", "objeto": "vela", "semana": 5}
         assert eval "Encontro marcado" in renpy.get_widget("chat_with_backend", "encontro_estado").text[0]
-        assert eval "Topo!" in str(chat_historicos["joice"][-1])
+        assert eval "Topo!" in str(chat_historicos["joice"][-2])
         if eval rw_namoro.CAPTURA:
             pause 0.3
             screenshot rw_insp.cap("nm_chat_marcado", maior)

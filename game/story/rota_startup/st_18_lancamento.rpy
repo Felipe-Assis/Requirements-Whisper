@@ -164,7 +164,7 @@ label st_18_lancamento:
     scene bg quarto_noite
     with (fade if im_animacoes_ligadas() else None)
     "{i}Quarta à noite. Em casa, você deixa a roupa de amanhã em cima da cadeira.{/i}"
-    call recado_chegando from _recado_st_s8
+    call recado_chegando("st_s8_lorena") from _recado_st_s8
 
     # Quinta: todos estão juntos no demo day.
     $ set_available()

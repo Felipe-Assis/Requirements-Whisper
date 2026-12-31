@@ -31,7 +31,6 @@ label rota_startup:
     call st_12_casa_sem3 from _st_12_casa_sem3
     call im_ponto_parada(3) from _pp_startup_s3
     $ agenda_entrar_semana(4)
-    $ recados_entregar()
     call st_13_arquitetura from _st_13_arquitetura
     call agenda_noite(4, "terca", mesmo_dia=False) from _agenda_startup_s4_terca
     call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_startup_s4_quinta
@@ -39,7 +38,6 @@ label rota_startup:
     call st_14_comemoracao from _st_14_comemoracao
     call im_ponto_parada(4) from _pp_startup_s4
     $ agenda_entrar_semana(5)
-    $ recados_entregar()
     call st_15_gestao from _st_15_gestao
     call im_ponto_parada(5) from _pp_startup_s5
     $ agenda_entrar_semana(6)
@@ -49,6 +47,5 @@ label rota_startup:
     call st_17_testes_seguranca from _st_17_testes_seguranca
     call im_ponto_parada(7) from _pp_startup_s7
     $ agenda_entrar_semana(8)
-    $ recados_entregar()
     call st_18_lancamento from _st_18_lancamento
     return

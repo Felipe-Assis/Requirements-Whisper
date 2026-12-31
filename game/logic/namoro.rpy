@@ -157,9 +157,11 @@ init 7 python:
         vez = "convite_joice:%d:" % (len(store.encontros_feitos) + 1)
         chat_guardar("joice", "user", __("Oi! Topa sair cmg? Pensei em: {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
         if store.encontros_feitos:
-            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛 Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice")
+            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛"), vez + "joice")
+            chat_guardar("joice", "assistant", __("Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice2")
         else:
-            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo! Já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice")
+            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo!"), vez + "joice")
+            chat_guardar("joice", "assistant", __("Já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice2")
         favor_aceitar("convite_joice")
         return True
 
@@ -289,7 +291,7 @@ init 7 python:
         """Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador."""
         papo_guardar("joice", entrega)
         if resposta:
-            papo_responder("joice", entrega + ":eu", resposta)
+            papo_responder("joice", entrega.replace("chega:", "") + ":eu", resposta)
 
     def namoro_desde_texto():
         return __("juntos desde a semana {n}").format(n=store.namoro_semana)
