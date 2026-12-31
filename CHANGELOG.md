@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-31 05:54 -03 | Claude Code (coordenação) e frente 3C | Claude Opus 5.6, revisão GPT-6.3-Astra | — | cdb5826d (até 98cb1ba4 e d6516541) | primeira parte do Corporativo na main local: P13, H14, C07, J14, J13, J16 e textos de Onde eu parei; lint e 14 suítes na junção, com a partida inteira
 2026-12-31 03:51 -03 | Claude Code (coordenação) e frente J19 arte | GPT-6.3-Astra fez, Claude Opus 5.6 revisou | — | db85c490 (1f447284, a303afc0) | 54 imagens da gente da cidade: padaria, campo, uniformes do Trilhos, roupa nova da Nina e encontros no caminho; ainda sem uso na história; lint, rotas e evo_sombra na junção
 2026-12-31 03:48 -03 | Claude Code (coordenação) e frente Encaixe 2 | GPT-6.3-Astra fez, Claude Opus 5.6 revisou | — | c0f7b70f (4769b47d, 9bf16502) | dez cenas sem corpo cortado ou flutuando em Só o texto; plano próximo na despedida da torre; lint e nove suítes na junção
 2026-12-31 01:35 -03 | Claude Code (coordenação) e frente 1A | Claude Opus 5.6, revisão GPT-6.3-Astra | — | e31aa269 a 18c6be5e, junção eee91a8b | Cenas vivas, chegadas animadas, pausa nas leituras e nome do lugar na primeira visita, na main local. Lint e 31 suítes na junção, 0 falhas. Sem push.

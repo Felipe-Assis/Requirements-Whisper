@@ -242,13 +242,20 @@ screen ta_app_chamado(app, lado, tam, vivo):
                             sensitive not app["resolvido"]
                             insensitive_background Solid("#8e8e8c")
                             action Function(ui_manter_tela, ta_mexer, "resolver")
+                    elif app.get("historico"):
+                        vbox:
+                            spacing 4
+                            text _("Histórico") style "compasso_meta" size (tam - 6)
+                            for passo in app["historico"]:
+                                text passo style "compasso_texto" size (tam - 4)
                     else:
+                        # Quem abriu o chamado reabre; quem atende resolve.
                         frame:
-                            background Solid("#8e8e8c" if app["resolvido"] else "#42283f")
+                            background Solid("#8e8e8c" if app["resolvido"] and not app.get("reabrir") else "#42283f")
                             padding (20, 14)
                             xfill True
-                            text _("Resolver") style "compasso_principal_text" size (tam - 2)
-                    if dedo == "resolver":
+                            text (_("Reabrir") if app.get("reabrir") else _("Resolver")) style "compasso_principal_text" size (tam - 2) id ("ta_acao_%d" % lado)
+                    if dedo == ("reabrir" if app.get("reabrir") else "resolver"):
                         use ta_dedo_marca
                 use ta_resultado(etiqueta, tam)
 
