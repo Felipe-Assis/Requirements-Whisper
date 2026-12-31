@@ -228,9 +228,9 @@ init python:
         if semana == 7:
             return _("Terceira rodada no sábado"), _("O campo volta a ser nosso às 14h.")
         if velha:
-            return _("Esta tabela foi substituída"), _("Vale a outra, das 16h. Se você guardou uma foto, confira a hora.")
+            return _("Esta tabela foi substituída"), _("Vale a tabela nova, com jogos às 16h e às 16h30. Confira a hora do seu jogo.")
         if versao == 2:
-            return _("Mudou das 14h para as 16h"), _("A manutenção pediu o campo mais cedo. Os quatro times já sabem.")
+            return _("A rodada começa às 16h"), _("A manutenção pediu o campo mais cedo. Confira o horário de cada jogo abaixo.")
         if copa_app_aberta(semana):
             falta = copa_faltam()
             if copa_regua_erros(2):

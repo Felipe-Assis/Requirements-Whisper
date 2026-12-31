@@ -13,7 +13,7 @@ O ranking lê o que a partida guardou e não concede nada durante o jogo. **O na
 | Notebook | 10 | proporção dos 8 registros |
 | Escrita e planejamento | 5 | 2,5 pela escrita confirmada (1 se pendente) e 2,5 pela cobertura do plano |
 | Amizades na equipe | 15 | soma das amizades sobre a meta: 32 na saúde, que tem oito pessoas, e 28 nas outras |
-| Vida fora do estágio | 10 | 2 por favor concluído e 1 por passeio ou encontro diferente; ficar e descansar na areia são o mesmo passeio |
+| Vida fora do estágio | 10 | 2 por favor concluído e 1 por passeio ou encontro diferente; ficar e descansar na areia são o mesmo passeio. As conversas que continuam na cidade (`GENTE_ENCONTROS`) e as visitas a Rafa na cozinha não somam |
 | Cenas e jogos extras | 5 | 1 por conquista extra e 0,5 por registro extra; as duas do namoro não contam |
 
 | Letra | A partir de | Condição |

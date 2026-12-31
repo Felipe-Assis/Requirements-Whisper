@@ -35,6 +35,24 @@ label evo_gente_tarde:
         if isinstance(_return, tuple):
             call im_executar(im_semana_atual, _return)
 
+# Rafa da semana 4 à 8: a agenda diz onde ele está, e quem joga vai até lá. Nada do que ele já contou vem pronto.
+label evo_gente_rafa_semanas(pula=()):
+    $ renpy.dynamic("er_semana", "er_onde", "er_antes")
+    $ er_semana = 4
+    while er_semana <= 8:
+        if er_semana == 7:
+            $ jogos_fixar_revanche()
+        $ im_iniciar(er_semana)
+        $ er_onde = [e for e in convivencia_agenda().values() if "npc_roommate" in convivencia_pessoas(e)]
+        $ er_antes = set(jogos_conversas)
+        if er_onde and er_semana not in pula:
+            $ im_mostrar_local({"poi": er_onde[0]["poi"]})
+            call im_executar(er_semana, ("acao", er_onde[0]["poi"], "convivencia", er_onde[0]["id"]))
+        $ renpy._evo_rafa.append((er_semana, [e["id"] for e in er_onde], sorted(jogos_conversas - er_antes)))
+        $ er_semana += 1
+    "Fim das semanas."
+    return
+
 init python:
     evo_gente_fotos = {}
 
@@ -76,6 +94,12 @@ init python:
     config.periodic_callbacks.append(evo_gente_pulso)
 
     def evo_gente_primos():
+        # Quem só conheceu Ítalo na 7 não ganha o almoço na 8: ele é daquela semana.
+        evo_gente_base(8, GENTE_PRIMOS, {"rayane_orla": 4, "italo_cafe": 7}, "startup")
+        antes, store.chat_conhecidos_semana = chat_conhecidos_semana, dict(chat_conhecidos_semana, st_npc_italo=7)
+        evo_gente_livres(())
+        assert convivencia_primeira_semana("st_npc_italo", "") == 7 and "primos_bandejao" not in convivencia_agenda()
+        store.chat_conhecidos_semana = antes
         for semana in (5, 6, 7, 8):
             evo_gente_base(semana, vistos={"italo_cafe": 4, "rayane_orla": 4}, rota="startup")
             abertos = [p["id"] for p in im_pois(semana) if p["estado"] == "aberto"]
@@ -109,7 +133,7 @@ init python:
         return (tela and tela.scope.get("what")) or ""
 
     def evo_gente_hora_passo():
-        if "A gente joga às quatro" in evo_gente_fala():
+        if "A gente abre a rodada às quatro" in evo_gente_fala():
             renpy._evo_avisou = True
         evo_gente_responder()
 
@@ -284,7 +308,7 @@ testsuite evo_gente:
         run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
         pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Acenar e seguir",), _update_screens=False) until screen "im_mapa"
-        assert eval evo_gente_habilitadas() == renpy._evo_antes and convivencia_conversas_no_bloco(5) == 0
+        assert eval evo_gente_habilitadas() == renpy._evo_antes and convivencia_conversados(5) == set()
         run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
         pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
@@ -292,8 +316,92 @@ testsuite evo_gente:
         run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
         pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
-        assert eval convivencia_conversas_no_bloco(5) == 2 and evo_gente_habilitadas() == []
+        assert eval convivencia_conversados(5) == {"st_npc_joana", "favor_nina"} and evo_gente_habilitadas() == []
         assert eval "duas pessoas" in evo_gente_no_mapa("favor_malu")["motivo"]
+
+    # A opinião já é conversa: quem pede e depois acena gastou uma das duas vagas, e a história dela continua à espera.
+    testcase opiniao_conta_na_tarde:
+        python:
+            evo_gente_favor("concurso_joice", 4, ("preparar",))
+            evo_gente_base(5, ["st_npc_joana", "favor_nina", "favor_malu", "favor_sergio"], {"joana_cafe": 4}, "startup")
+            evo_gente_livres(())
+            assert gente_opiniao("favor_nina")
+            renpy._evo_nina = evo_gente_no_mapa("favor_nina")["alvo"]
+        # Nos passeios antigos a opinião vem no fim; aqui ela abre a conversa, como nos encontros novos.
+        run Call("evo_gente_chamar", "gente_parada", "favor_nina")
+        run Function(evo_gente_responder, ("Pedir uma opinião", "Acenar e seguir"), _update_screens=False) until "Fim da cena."
+        assert eval convivencia_conversados(5) == {"favor_nina"} and im_registro_bloco()["acoes"] == []
+        assert eval renpy._evo_nina in evo_gente_habilitadas() and evo_gente_no_mapa("st_npc_joana")["ok"]
+        run Call("evo_gente_tarde")
+        pause until screen "im_mapa"
+        run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
+        pause until not screen "im_mapa"
+        run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
+        assert eval evo_gente_habilitadas() == [renpy._evo_nina] and "duas pessoas" in evo_gente_no_mapa("favor_malu")["motivo"]
+        run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
+        pause until not screen "im_mapa"
+        run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
+        assert eval renpy._evo_nina in convivencia_memoria and convivencia_conversados(5) == {"st_npc_joana", "favor_nina"}
+
+    # Os primos são duas pessoas: depois deles não cabe ninguém, e com uma vaga só eles não são oferecidos.
+    testcase dupla_ocupa_duas_vagas:
+        parameter primeiro = ["st_npc_italo", "favor_malu"]
+        python:
+            evo_gente_base(7, GENTE_PRIMOS + ("favor_malu", "favor_nina"), {"italo_cafe": 4, "rayane_orla": 4}, "startup")
+            evo_gente_livres(())
+            assert evo_gente_no_mapa("st_npc_italo")["alvo"] == "primos_bandejao" and evo_gente_no_mapa(primeiro)["ok"]
+        run Call("evo_gente_tarde")
+        pause until screen "im_mapa"
+        run Function(evo_gente_devolver, evo_gente_ir(primeiro), _update_screens=False)
+        pause until not screen "im_mapa"
+        run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
+        if eval primeiro == "st_npc_italo":
+            assert eval convivencia_conversados(7) == set(GENTE_PRIMOS) and evo_gente_habilitadas() == []
+            assert eval "duas pessoas" in evo_gente_no_mapa("favor_nina")["motivo"]
+        else:
+            assert eval "primos_bandejao" not in evo_gente_habilitadas() and "mais uma pessoa" in evo_gente_no_mapa("st_npc_italo")["motivo"]
+            assert eval not convivencia_limite(evo_gente_no_mapa("favor_nina")["alvo"], 7)
+
+    # Quem entra na conversa de outra pessoa também conta, e só entra se couber.
+    testcase companhia_conta:
+        parameter eid = ["nara_janela_2", "academia_turma"]
+        parameter cheia = [False, True]
+        python:
+            evo_gente_favor("varal_chuva", 5, ("preparar", "retorno", "continuidade"))
+            evo_gente_mundo(eid)
+            evo_gente_base(7, ["favor_iara", "favor_guto", "st_npc_rayane", CONVIVENCIA_ENCONTROS[eid]["cid"]], {i: 4 for i, e in CONVIVENCIA_ENCONTROS.items() if i != eid}, "startup")
+            evo_gente_livres(())
+            assert eid in convivencia_agenda(), list(convivencia_agenda())
+            assert all(gente_livre(c) for c in ("favor_iara", "favor_guto", "st_npc_rayane")), (convivencia_ocupados(7), list(convivencia_agenda()))
+            renpy._evo_dupla = {CONVIVENCIA_ENCONTROS[eid]["cid"], "favor_iara" if eid == "nara_janela_2" else "st_npc_rayane"}
+            if cheia:
+                convivencia_trocar("favor_nina")
+                renpy._evo_dupla = {CONVIVENCIA_ENCONTROS[eid]["cid"], "favor_nina"}
+        run Call("evo_gente_encontro", eid)
+        advance until screen "choice"
+        screenshot rw_insp.cap("evo_gente_companhia_%s_%d" % (eid, cheia))
+        run Function(evo_gente_responder, (), _update_screens=False) until "Fim do encontro."
+        assert eval convivencia_conversados(7) == renpy._evo_dupla
+
+    # A padaria tem a sua semana, e a novidade da cozinha que ficou esperando chega na 7 ou na 8.
+    testcase rafa_na_padaria:
+        parameter caso = ["nunca_joga", "volta_na_oito", "nivel_4", "nivel_5"]
+        python:
+            evo_gente_base(4, ["npc_roommate"])
+            evo_gente_livres(())
+            store.jogos_conversas, store.leo_revanche, store.louca_sabe_leo = set(), None, False
+            renpy._evo_rafa = []
+            if caso.startswith("nivel"):
+                store.jogos_tem, store.louca_rodadas = {"louca"}, 9
+                store.jogos_recorde = {"louca": 900 if caso == "nivel_4" else 1600}
+        run Call("evo_gente_rafa_semanas", {"nunca_joga": (4,), "volta_na_oito": (4, 7)}.get(caso, ()))
+        run Function(evo_gente_responder, ("Continuar falando", "Ficar olhando"), _update_screens=False) until "Fim das semanas."
+        assert eval [onde for _s, onde, _c in renpy._evo_rafa] == [["rafa_cozinha"], ["rafa_praca"], ["rafa_padaria"], ["rafa_cozinha"], ["rafa_cozinha"]]
+        assert eval [c for _s, _o, c in renpy._evo_rafa[2:]] == {
+            "nunca_joga": [[], ["louca_nunca", "rafa"], ["louca_escorredor"]],
+            "volta_na_oito": [[], [], ["louca_escorredor", "louca_nunca"]],
+            "nivel_4": [[], ["louca_nivel_3", "louca_nivel_4", "rafa_volta"], ["louca_escorredor", "rafa", "rafa_leo"]],
+            "nivel_5": [[], ["louca_nivel_3", "louca_nivel_4", "louca_nivel_5", "rafa_volta"], ["louca_escorredor", "rafa", "rafa_leo"]]}[caso]
 
     # Três convites pelo mapa, em duas tardes: Nina fica para depois e recebe o convite na retomada.
     testcase convites_pelo_mapa:
@@ -375,6 +483,27 @@ testsuite evo_gente:
             assert {"st_npc_italo", "st_npc_rayane"} <= set(favor_presentes("bandejao", 7))
             assert any(o["alvo"] == "primos_bandejao" for o in im_opcoes(7))
 
+    # Deixar para depois também tem resposta, e não gasta o assunto.
+    testcase adiar_tem_resposta:
+        parameter caso = [("favor_malu", "Não vou chamar agora", "deixar o convite pra depois"), ("favor_nina", "Deixar a pergunta", "guarda a pergunta"),
+            ("developer_project", "Deixar para outra hora", "terminar o que estava escrevendo")]
+        python:
+            evo_gente_base(5, [caso[0]] if caso[0].startswith("favor_") else [])
+            if caso[0] == "favor_malu":
+                evo_gente_favor("copa_aterro", 5, ("combinar", "conferir"))
+                gente_copa_mudar(pedido="joga")
+            elif caso[0] == "favor_nina":
+                evo_gente_favor("concurso_joice", 4, ("preparar",))
+                im_iniciar(5)
+            else:
+                gente_marcar("ficha_ivo")
+            im_mostrar_local({"poi": "favor_praca"})
+        run Call("evo_gente_chamar", "gente_assuntos", caso[0])
+        advance until screen "choice"
+        run Function(evo_gente_responder, (caso[1],), _update_screens=False) until eval (caso[2] in evo_gente_fala())
+        advance until "Fim da cena."
+        assert eval gente_assunto_pendente(caso[0]) or gente_opiniao(caso[0])
+
     # Quem só acena não gasta a conversa.
     testcase so_passar:
         $ evo_gente_mundo("joana_livro")
@@ -410,7 +539,7 @@ testsuite evo_gente:
 
     # Recados: só para quem viveu o favor, na ordem certa, uma vez cada.
     testcase recados_em_cadeia:
-        parameter caso = ["receita", "catalogo", "catalogo_sem_folha", "zine", "danilo"]
+        parameter caso = ["receita", "catalogo", "catalogo_recusa", "catalogo_antes", "zine", "danilo"]
         python:
             evo_gente_base(8, ["favor_guto", "favor_nair", "favor_dora", "favor_sergio", "favor_nara", "copa_danilo"])
             assert not any(gente_recado(c) for c in ("favor_guto", "favor_nair", "favor_dora", "favor_sergio", "favor_nara", "copa_danilo"))
@@ -424,9 +553,6 @@ testsuite evo_gente:
                 favor_entregar("feira", "feira_receita")
             elif caso.startswith("catalogo"):
                 evo_gente_favor("catalogo", 5, ("preparar",), formato="catalogo", aprovado=True)
-                if caso == "catalogo":
-                    favor_entregar("catalogo", "sergio_folha_catalogo")
-                    renpy._evo_folha = favor_documento_corpo("sergio_folha_catalogo")
             elif caso == "zine":
                 evo_gente_favor("portfolio", 5, ("preparar", "retorno"), aprovado=True)
                 favor_entregar("portfolio", "nara_zine")
@@ -435,6 +561,12 @@ testsuite evo_gente:
                 evo_gente_favor("academia", 5, ("preparar", "retorno"), formato="pedido")
                 evo_gente_favor("copa_aterro", 5, ("combinar", "conferir"))
             im_iniciar(8)
+        # A folha só existe na volta à loja, e quem joga pode deixar com Sérgio.
+        if eval caso in ("catalogo", "catalogo_recusa"):
+            run Call("evo_gente_chamar", "favor_historia_catalogo", "retorno")
+            run Function(evo_gente_responder, ("Aceitar a lembrança" if caso == "catalogo" else "Agradecer e deixar",), _update_screens=False) until "Fim da cena."
+            assert eval gente_viveu("catalogo", "retorno") and ("sergio_folha_catalogo" in favor_estado("catalogo")["itens"]) == (caso == "catalogo")
+            $ renpy._evo_folha = caso == "catalogo" and favor_documento_corpo("sergio_folha_catalogo")
         if eval len(evo_gente_cadeia) > 0:
             assert eval gente_recado(evo_gente_cadeia[0][0])
             assert eval all(gente_recado(c) is None for c, _poi in evo_gente_cadeia[0 + 1:])
@@ -462,6 +594,17 @@ testsuite evo_gente:
             assert eval "42 cm" in cenario_informacao_servico()[1]
         if eval caso == "catalogo":
             assert eval favor_documento_corpo("sergio_folha_catalogo") == renpy._evo_folha
+
+    # Joana só fala em "outra dessas" depois que a luminária foi vendida.
+    testcase luminaria_vendida:
+        parameter vendida = [False, True]
+        python:
+            evo_gente_base(8, ["st_npc_joana"], rota="startup")
+            evo_gente_favor("catalogo", 5, ("preparar", "retorno") if vendida else ("preparar",), formato="catalogo", aprovado=True)
+            im_iniciar(8)
+        run Call("evo_gente_conversa", "st_npc_joana", "favor_cafe_esquina")
+        run Function(evo_gente_responder, ("Eu chutaria",), _update_screens=False) until eval (("outra dessas" if vendida else "por causa de um chute") in evo_gente_fala())
+        advance until "Fim da conversa."
 
     # Ninguém aparece antes de ser conhecido, nem fora da rota, nem em dois lugares.
     testcase agenda_honesta:
@@ -720,12 +863,12 @@ testsuite evo_gente:
 
     # Da agenda ao reencontro: com as conversas gastas, a lembrança traz a pessoa de volta uma vez, e a prima lembra também.
     testcase lembranca_pela_agenda:
-        parameter caso = [("npc_roommate", (), "saude", 7), ("st_npc_italo", ("st_npc_rayane",), "startup", 7), ("favor_sergio", (), "saude", 7), ("copa_danilo", (), "corporativo", 8)]
+        parameter caso = [("npc_roommate", (), "saude", 7), ("st_npc_italo", ("st_npc_rayane",), "startup", 8), ("favor_sergio", (), "saude", 7), ("copa_danilo", (), "corporativo", 8)]
         python:
             evo_gente_base(caso[3], (caso[0],) + caso[1], {i: 4 for i, e in CONVIVENCIA_ENCONTROS.items() if i != "primos_bandejao"}, caso[2])
             evo_gente_livres(())
             if caso[1]:
-                store.convivencia_memoria = dict(convivencia_memoria, primos_bandejao=6)
+                store.convivencia_memoria = dict(convivencia_memoria, primos_bandejao=7)
             assert not [e for e in convivencia_agenda().values() if caso[0] in (e["cid"],) + e.get("junto", ())]
             evo_gente_favor("copa_aterro", caso[3], ("combinar", "conferir"))
             gente_copa_mudar(pedido="joga", placar=True, convidados=(caso[0],) + caso[1], feito=True)
@@ -775,7 +918,10 @@ testsuite evo_gente:
                 evo_gente_base(7, ["favor_iara"], {e: 4 for e in CONVIVENCIA_ENCONTROS})
                 store.im_local, store.game_hour, store.game_minute = "favor_republica_cozinha", 15, 0
                 assert gente_caminho_escolher(im_deslocamento_info({"poi": caso[1]})) is None
-                evo_gente_favor("varal_chuva", 5, ("preparar", "retorno", "continuidade"))
+                # Montagem na 5, volta na 6 e conversa na 7, como no calendário do favor.
+                for semana, etapa in ((5, "preparar"), (6, "retorno"), (7, "continuidade")):
+                    evo_gente_favor("varal_chuva", semana, (etapa,))
+                assert favor_estado("varal_chuva")["semanas"] == {"preparar": 5, "retorno": 6, "continuidade": 7}
             evo_gente_base(7 if caso[0] == "iara" else 5, [GENTE_CAMINHO[caso[0]][0]], {e: 4 for e in CONVIVENCIA_ENCONTROS}, "startup" if caso[0] == "italo" else "saude")
             # Num caso com parâmetro, atribuição solta fica no teste e não chega ao jogo.
             store.im_local, store.game_hour, store.game_minute = "favor_republica_cozinha", 15, 0

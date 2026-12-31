@@ -687,3 +687,53 @@ Saíram:
 - `{i}Ele mede a caixa ali mesmo e procura as outras medidas nas notas do conserto. A página da loja ganha uma linha.{/i}`
 - `E fala que, se ele montar um time, eu confirmo na hora. Quer dizer, recebo na hora.`
 - `É sempre assim, né? Um dia chega gente demais, e aí todo mundo aprende a escrever.`
+
+## Depois do segundo parecer (31/12/2026)
+
+Trocas usam "antes → agora". O resto é texto novo.
+
+### game/logic/convivencia.rpy (1)
+
+- `Hoje só dá para conversar com mais uma pessoa`
+
+"Você já parou para conversar com duas pessoas hoje" saiu de `logic/intermissao.rpy` e veio para cá, sem mudar.
+
+### game/scripts/mechanics/campeonato.rpy (3)
+
+- `Vale a outra, das 16h. Se você guardou uma foto, confira a hora.` → `Vale a tabela nova, com jogos às 16h e às 16h30. Confira a hora do seu jogo.`
+- `Mudou das 14h para as 16h` → `A rodada começa às 16h`
+- `A manutenção pediu o campo mais cedo. Os quatro times já sabem.` → `A manutenção pediu o campo mais cedo. Confira o horário de cada jogo abaixo.`
+
+### game/scripts/mechanics/celular_agenda_notas.rpy (2)
+
+- `Sábado, 16h` → `Sábado, 16h e 16h30`
+- `Copa do Aterro, no horário novo` → `Copa do Aterro, segunda rodada`
+
+### game/scripts/mechanics/celular_home.rpy (1)
+
+- `Sábado passou para as 16h` → `Sábado, jogos às 16h e às 16h30`
+
+### game/story/gente/campeonato.rpy (2)
+
+- `A manutenção ficou com as duas. A gente joga às quatro.` → `O pessoal da manutenção precisou do campo às duas. A gente abre a rodada às quatro!`
+- `{i}Aos seis minutos, [NOME_NPC_ROOMMATE] pede para sair. Olha para o banco. Só tem o placar.{/i}` → `{i}[NOME_NPC_ROOMMATE] pede para sair e olha para o banco. Espera um pouco, com as mãos nos joelhos. Ninguém se levanta.{/i}`
+
+### game/story/gente/encontros.rpy (5)
+
+- `{i}Você resolve deixar o convite pra depois. Por enquanto, o jogo fica fora da conversa.{/i}`
+- `{i}Você guarda a pergunta e deixa a conversa seguir.{/i}`
+- `Quero. Mas me indica um de que você não gostou. Tô curiosa.` → `Quero! Agora eu fiquei curiosa. Qual foi o último livro que você leu e pensou “esse eu não indico pra ninguém”?`
+- `Pede. E põe o ponto de ônibus, que é por ele que eu chego.` → `Pede, sim. E olha… põe ali o ponto onde eu desço do ônibus. Aí eu já sei chegar.`
+- `E já me diz a hora, que eu grampeio logo. Que horas são nessa janela?` → `Peraí, antes de eu grampear… Nessa janela aí, acabou de escurecer ou já tá bem tarde?`
+
+### game/story/gente/recados.rpy (2)
+
+- `Também acho. Se aparecer outra dessas, eu quero saber se cabe antes de pegar o ônibus.` (depois da venda; antes dela, continua “Eu também. Só que eu não pego ônibus por causa de um chute.”)
+- `{i}Você deixa [NOME_DEVELOPER_PROJECT] terminar o que estava escrevendo. A história da ficha fica pra outra hora.{/i}`
+
+### game/story/jogos/rafa_louca.rpy (2)
+
+Só para quem nunca jogou a Louça e ouve essa conversa na semana 8.
+
+- `{i}[NOME_NPC_ROOMMATE] enxuga a mão na camisa e pega o celular em cima da geladeira.{/i}`
+- `A louça de verdade eu já lavei. Agora sim, deixa eu treinar.`

@@ -43,10 +43,13 @@ init python:
         return [f for f in FAVORES if f != "convite_joice" and f not in FAVORES_SO_LEMBRANCA and favor_estado(f)["concluido"]]
 
     def finais_passeios(rota):
-        """Encontros e lugares diferentes. Voltar ao mesmo lugar não soma de novo."""
+        """Encontros e lugares diferentes. Voltar ao mesmo lugar não soma de novo.
+        A gente da cidade e a cozinha de Rafa ficam fora: são conversas, sem ponto."""
         lugares = set()
         for reg in store.im_feitas.get(rota, {}).values():
             for poi, acao, alvo in reg.get("acoes", []):
+                if acao == "convivencia" and (alvo in GENTE_ENCONTROS or alvo == "rafa_cozinha"):
+                    continue
                 if acao in FINAIS_ACOES_PASSEIO:
                     # Ficar e descansar na areia são a mesma praia.
                     lugares.add(("praia", poi) if acao.startswith("praia_") else (acao, alvo))

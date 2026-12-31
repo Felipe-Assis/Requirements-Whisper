@@ -13,6 +13,7 @@ label gente_parada(cid):
             "Pedir uma opinião: [gp_texto!t]" if gp_opiniao:
                 call expression gp_opiniao[1] from _gente_parada_opiniao
                 $ gente_marcar("opiniao_" + cid)
+                $ convivencia_trocar(cid)
             "Acenar e seguir":
                 "{i}Você acena e segue caminho.{/i}"
                 return "passou"
@@ -44,7 +45,7 @@ label gente_assuntos(cid, opiniao=True, retomada=False):
             "Chamar pro jogo deste sábado" if not ga_torcida and im_semana_atual != 5:
                 call gente_convite(cid) from _gente_assuntos_convite
             "Não vou chamar agora":
-                pass
+                "{i}Você resolve deixar o convite pra depois. Por enquanto, o jogo fica fora da conversa.{/i}"
     $ ga_opiniao = gente_opiniao(cid) if opiniao else None
     if ga_opiniao:
         $ ga_texto = ga_opiniao[0]
@@ -53,7 +54,7 @@ label gente_assuntos(cid, opiniao=True, retomada=False):
                 call expression ga_opiniao[1] from _gente_assuntos_opiniao
                 $ gente_marcar("opiniao_" + cid)
             "Deixar a pergunta para outro dia":
-                pass
+                "{i}Você guarda a pergunta e deixa a conversa seguir.{/i}"
     return
 
 
@@ -210,7 +211,7 @@ label convivencia_joana_livro:
             st_npc_joana "Já faz oitenta páginas! Eu, no lugar dela, tinha mudado de cidade."
         "Quer uma indicação pra depois?":
             show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
-            st_npc_joana "Quero. Mas me indica um de que você não gostou. Tô curiosa."
+            st_npc_joana "Quero! Agora eu fiquei curiosa. Qual foi o último livro que você leu e pensou “esse eu não indico pra ninguém”?"
     $ g2_passeio_camera("joana_livro", 2)
     st_npc_joana "Agora me dá licença, que faltam duas páginas."
     return
@@ -318,7 +319,7 @@ label gente_opiniao_ademar:
     favor_ademar "Tá bonito. Agora, onde é? ... Ah, aqui embaixo. Se eu tive que procurar, o ônibus já passou."
     menu (tipo="conversa"):
         "Vou pedir para subirem o endereço":
-            favor_ademar "Pede. E põe o ponto de ônibus, que é por ele que eu chego."
+            favor_ademar "Pede, sim. E olha… põe ali o ponto onde eu desço do ônibus. Aí eu já sei chegar."
         "O senhor gosta de futebol?":
             show favor_ademar alternativo_reacao
             favor_ademar "Gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela."
@@ -357,7 +358,7 @@ label gente_nara_pedido:
     $ gente_marcar("nara_janela")
     # Na semana 7 não sobra outro encontro para desempatar o horário.
     if im_semana_atual == 7:
-        favor_nara "E já me diz a hora, que eu grampeio logo. Que horas são nessa janela?"
+        favor_nara "Peraí, antes de eu grampear… Nessa janela aí, acabou de escurecer ou já tá bem tarde?"
         menu (tipo="conversa"):
             "Logo que escurece":
                 $ gente_nara = dict(gente_nara, hora="cedo")
@@ -371,7 +372,8 @@ label gente_nara_pedido:
 
 label convivencia_nara_janela_2:
     $ renpy.dynamic("gn_iara")
-    $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara")
+    # Quem entra na conversa também ocupa uma das duas vagas da tarde.
+    $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara") and convivencia_cabe(("favor_nara", "favor_iara"))
     if gn_iara:
         show favor_iara alternativo_neutral at g2_passeio_lugar_ao_lado("nara_janela_2", -320)
         "{i}[NOME_FAVOR_NARA] e [NOME_FAVOR_IARA] seguram a mesma folha, uma de cada lado. Pararam de puxar quando viram você.{/i}"
@@ -383,6 +385,7 @@ label convivencia_nara_janela_2:
         return "passou"
     $ g2_passeio_camera("nara_janela_2", 1)
     if gn_iara:
+        $ convivencia_trocar("favor_iara")
         favor_nara "Ainda bem que você chegou! É a sua janela, então você desempata. Eu desenhei logo que escurece. Lá fora ainda tem um azul."
         show favor_iara alternativo_explicando
         favor_iara "E eu acho que é bem mais tarde. De madrugada o vidro vira espelho, aparece quem tá olhando. Eu fotografei a minha assim."
@@ -480,8 +483,9 @@ label gente_opiniao_nara:
 
 label convivencia_academia_turma:
     $ renpy.dynamic("gt_guto", "gt_rayane")
-    $ gt_guto = gente_livre("favor_guto")
-    $ gt_rayane = current_route() == "startup" and gente_livre("st_npc_rayane")
+    # Quem entra na conversa também ocupa uma das duas vagas da tarde, então vem um de cada vez.
+    $ gt_rayane = current_route() == "startup" and gente_livre("st_npc_rayane") and convivencia_cabe(("favor_malu", "st_npc_rayane"))
+    $ gt_guto = not gt_rayane and gente_livre("favor_guto") and convivencia_cabe(("favor_malu", "favor_guto"))
     if gt_guto:
         show favor_guto alternativo_neutral at g2_passeio_lugar_ao_lado("academia_turma", 420)
     if gt_rayane:
@@ -495,9 +499,11 @@ label convivencia_academia_turma:
     favor_malu "Ainda faltam quinze minutos pra aula. Quer esperar aqui com a gente? O pessoal chega cedo assim pra bater papo antes de aquecer."
     $ g2_passeio_camera("academia_turma", 1)
     if gt_guto:
+        $ convivencia_trocar("favor_guto")
         show favor_guto alternativo_explicando
         favor_guto "Eu só vim trazer minha vizinha. Aí me deram um bastão, e agora parece que eu tô matriculado."
     if gt_rayane:
+        $ convivencia_trocar("st_npc_rayane")
         show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane
         st_npc_rayane "Eu vim aprender a dar aula. Hoje eu só conto as repetições, e já me perdi duas vezes."
     if not gt_guto and not gt_rayane:

@@ -20,7 +20,7 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/gente-historia`.
 - Joice que só assiste não ocupa vaga. Encontro marcado para sábado à noite ou domingo continua de pé, e ela o cita na despedida.
 - Uma conversa que continua outra vem antes do passeio antigo da mesma pessoa. Por isso, a partir da semana 5, a janela da Nara pode aparecer antes do passeio dela no Aterro.
 - O caminho sai do estado do jogo, sem sorteio: carregar não muda quem aparece. A viagem obrigatória nunca tem encontro.
-- São no máximo duas conversas por tarde, como na página aprovada. Acenar não conta.
+- São no máximo duas pessoas por tarde, como na página aprovada. Pedir opinião conta, acenar não. Ver o segundo parecer.
 
 ## Encaixes
 
@@ -55,20 +55,66 @@ Para outras frentes:
 
 Veio com a `evo/junta`, e a função continuou servindo sem mudança: `copa_publicar` guarda a versão 2 com os times A e C e a hora de cada jogo. O caso `evo_gente::hora_do_jogo` agora publica de verdade, pela régua da mesa, na ordem de Tomás e com os jogos trocados.
 
-`celular_agenda_notas.rpy:10` e `celular_home.rpy:59` dizem 16h, que é o começo da rodada. Com a ordem trocada, o jogo de quem joga começa às 16h30. Deixei assim.
+O destaque da página e os dois avisos do celular diziam só 16h, que é o começo da rodada. Foram corrigidos depois do segundo parecer.
 
 ### Junção com a `evo/junta` (`4f8473d8`, `7c555217` e `85079db1`)
 
 - As duas frentes criaram a chave `quando` nos encontros, com sentidos diferentes. A cozinha do Rafa volta toda semana com assunto novo; a gente da cidade conta uma história e acontece uma vez. Sem separar, Sérgio e Nara repetiriam a cena na semana seguinte. `convivencia_reabre` agora distingue os dois, e o caso novo `evo_gente::cozinha_e_gente` prova.
 - `rafa_cozinha` entrou inteira no `convivencia_encontro`, sem a despedida. Como todo encontro, ela agora abre espaço para o convite do jogo e para a lembrança dele.
 - Uma fala nova: “{i}Rafa está na cozinha outra vez e cumprimenta você.{/i}”, na retomada em casa.
-- Rafa na cozinha tem prioridade sobre Rafa na padaria. Quem joga muito a Louça e sempre o visita pode não vê-lo na padaria.
+- Rafa na cozinha passava sempre na frente da padaria. Mudou depois do segundo parecer.
 
 ### Fica como está
 
 - Os retratos novos da Nina quase não aparecem: nas cenas em que ela usa essas roupas, o corpo já está em cena.
-- `finais.rpy:16` passa a contar cada conversa da cidade como uma saída distinta, por causa da chave por encontro.
 - No ônibus, no metrô e no trio da academia, o grupo não coube fora da coluna de escolhas.
+
+## Depois do segundo parecer
+
+Parecer em `relatorios/rev-gente-2.md`, com as decisões da coordenação. Conferi cada ponto no código antes de mudar.
+
+| Ponto | Como ficou | Teste |
+|---|---|---|
+| Padaria | Depois da praça, a semana 6 é da primeira ida à padaria. A cozinha espera a 7 ou a 8 | `evo_gente::rafa_na_padaria`, `jogos_conversas::quem_ouve_o_que` |
+| Limite da tarde | Conta pessoas, não ações. Opinião conta na hora, mesmo que a pessoa acene depois, e a história dela continua à espera. Com uma vaga só, os primos ficam desabilitados, com o motivo escrito | `opiniao_conta_na_tarde`, `dupla_ocupa_duas_vagas`, `companhia_conta` |
+| Pontos | `GENTE_ENCONTROS` e `rafa_cozinha` não somam em `finais_passeios`. Os passeios antigos somam igual | `finais::gente_da_cidade_sem_ponto` |
+| Copa | As quatro trocas de texto do parecer | `evo_aplicativos` espera o destaque novo |
+| Respostas | O banco do Rafa e os três adiamentos | `adiar_tem_resposta` |
+| Primos | A primeira cena vale até a semana 7, mesmo para quem conheceu Ítalo na 7. A mesma regra vale para toda a gente da cidade: a semana da tabela é o limite | `primos_juntos` |
+| Falas | As cinco trocas do parecer. Nenhuma contraria o código. A de Joana sobre a luminária só sai depois da venda; antes, fica a fala antiga | `luminaria_vendida`, `hora_do_jogo` |
+
+### O que precisei decidir
+
+- **A surpresa do 720 e a volta do Léo.** Na semana 7, a conversa sobre o Léo apagava os níveis 4 e 5 da Louça. Se eles só esperassem, sumiriam. Para quem teve a semana 6 ocupada pela padaria, Rafa descobre o recorde na 7 e conta da volta do Léo na 8, em "Continuar falando do jogo". Para os demais nada muda.
+- **Quem nunca jogou.** A conversa era só das semanas 4 a 6. Agora também aparece na 7 e na 8, depois da conversa de todo mundo e só se a pessoa quiser continuar. Na 8 ela tem duas falas novas, porque a louça já está lavada, e não oferece lavar de novo.
+- **Quem entra na conversa dos outros.** Guto e Rayane na porta da academia, e Iara com a Nara, também falam com o jogador. Agora contam e só aparecem se couberem. Na Startup, com os dois livres, só Rayane entra na cena da academia. A fala de Guto continua nas outras rotas e quando Rayane não está.
+- **Números do epílogo.** "Passeios e encontros" usa a mesma conta, então também deixa de incluir a gente da cidade.
+
+### Testes que não eram reais
+
+- Primos: a retomada agora vai da 7 para a 8. Antes a dupla era vista na 6, com o lugar fechado.
+- Catálogo: a folha agora vem da cena da volta à loja, aceita ou recusada. Há um caso à parte de quem ainda não voltou.
+- Varal: as etapas agora acontecem nas semanas 5, 6 e 7.
+
+### Provas
+
+Base: `evo/junta` em `410d3567`. A junta já andou (`66f600a9` ou mais nova), e eu não trouxe o que veio depois. Não criei cena nem mudei o dia de nenhuma, então não há `cena_dia` novo a marcar.
+
+| Verificação | Resultado |
+|---|---|
+| Lint | limpo |
+| `evo_gente` inteira | 99 de 100. O que faltou, `primos_juntos`, era do preparo do teste. Corrigido, passou sozinho |
+| `campeonato`, `finais`, `jogos_conversas` | 28, 52 e 65, todos passam |
+| `evo_aplicativos` inteira | 58 passam e 18 estouram o tempo ao abrir aplicativos |
+| Os quatro grupos com esses 18, cada um sozinho | 29 de 29 |
+| Os testes novos contra as regras antigas | falham os 7 grupos que rodei assim: padaria, opinião, dupla, primos, adiamentos, luminária depois da venda e pontuação. `companhia_conta` não rodou contra a regra antiga |
+| Python, 36 módulos ligados à mudança | 31 passam |
+
+- **`evo_aplicativos` fica para a junção conferir.** Não achei a causa dos 18 na rodada inteira. O destaque novo da Copa não está entre eles. Não rodei a suíte inteira sem a minha mudança, então não digo que já falhava.
+- **`test_fusoes` falha em `rota_startup/st_16_codificacao.rpy:295`**, Lorena dobrada numa troca de plano. O arquivo veio assim da junta, e não mexi nele.
+- `test_catalog_preservation`, `test_interiores_integracao`, `test_localizacao` e `test_revisao_rayane_italo` falham por falta de arquivos de `docs/` nesta worktree.
+- Capturas novas em `gente-historia/capturas/atual/`: `evo_gente_companhia_*` e `copa_celular_s6*`. Resumo em `capturas/r3.jpg`.
+- A perna de Rayane atrás do menu continua como estava. Era sugestão opcional.
 
 ## Provas depois do parecer
 
@@ -104,7 +150,7 @@ Rodadas de 31/12/2026, com a `main` até `c66454c6`, os sons e a roupa de passei
 
 A falha da `jogos_conversas` não vem desta frente: em `pausa_do_trabalho`, na Startup, o descanso ganhou uma escolha (`60b58512`) e o teste espera direto a do colega. Falta responder a essa escolha em `game/tests/jogos_conversas.rpy:553`. Na `85079db1` a escolha continua na cena e o teste não mudou nesse ponto, então a falha deve continuar lá; não rodei de novo.
 
-**Suítes largas para a junção rodar:** `convivencia`, `jogos_conversas`, `mapa_convites`, `mapa_presenca`, `evo_lugar_titulo`, `evo_lugar_chegada`, `intermissoes`, `agenda_semanal`, `cidade_aberta`, `cidade_viva`, `planos_g2`, `favores`, `campeonato`, `audio_local`, `fachadas_transporte`, `encontros_semana7`, `joice` e o autopiloto das três rotas.
+**Suítes largas para a junção rodar:** `convivencia`, `jogos_conversas`, `finais`, `evo_aplicativos`, `mapa_convites`, `mapa_presenca`, `evo_lugar_titulo`, `evo_lugar_chegada`, `intermissoes`, `agenda_semanal`, `cidade_aberta`, `cidade_viva`, `planos_g2`, `favores`, `campeonato`, `audio_local`, `fachadas_transporte`, `encontros_semana7`, `joice` e o autopiloto das três rotas.
 
 ## Provas da primeira entrega
 
@@ -168,7 +214,16 @@ Para reler, em ordem:
 - `607363b6` Deixe oito falas da gente da cidade mais naturais (as trocas de `cidade-final.json`, sem mudar palavra)
 - `37e0b4ea` Prove que a cozinha volta e que a gente da cidade não se repete
 - `8fa01268` Passe pela fachada da República no teste da cozinha
-- o último: este relatório
+- `410d3567` a base da `evo/junta` para o segundo parecer
+
+Segundo parecer, em ordem:
+
+- `4a68b784` Reserve a semana 6 para a padaria do Rafa e guarde a novidade da cozinha
+- `3ca75201` Deixe a gente da cidade e a cozinha do Rafa fora da pontuação
+- `fdd603fd` Diga as duas horas da segunda rodada na página da Copa e no celular
+- `79ada05e` Responda a quem deixa o assunto para depois e aplique as falas do segundo parecer
+- `b394cc6c` Conte duas pessoas por tarde e deixe os primos só na semana 7
+- o último: este relatório e a lista de textos
 
 Junções, sem nada meu além do encaixe: `89dada6d` (`main`), `09e23ce0` (padaria e retratos), `afffab19` (sons), `0d1f2b56` (roupa da Nina), `7f8340ba` e `11b4880a` (`evo/junta`, sem conflito).
 
