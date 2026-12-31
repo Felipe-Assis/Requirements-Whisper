@@ -55,3 +55,7 @@ Use `ladeira_quadro(dourada=True, topo=160, fim=True, animar=True, ocultar=("pip
 A [vista B](../estudos/laje-b.png) recomposta na luz dourada é idêntica ao estudo. Sobreponha céu, baía, reflexo (só no dourado), barco, cidade, copas, curva, Pontes, rabiola e mureta. A [montagem da laje](../../../../../../game/data/planos_ladeira_laje.rpy) usa sete distâncias, recorta 78 px no alto e mantém as crianças no mesmo plano que a mureta.
 
 Use `ladeira_laje(luz, aponta="samuel")` ou `aponta="yasmin"` para erguer um braço. Sem `aponta`, os dois ficam de costas com os braços baixos. Use `curva=True` para mostrar Bento com Pingo, ou `dupla=False` para retirar as crianças. O barco, o reflexo e a rabiola têm movimento independente. Bento e Pingo formam uma única peça de fundo. A câmera parte de (0,45, 0,49) e termina em (0,51, 0,49), com ampliação de 1,09.
+
+## Prova de câmera
+
+Rode [prova_ladeira](../../../../../../game/tests/ladeira_planos.rpy) com `test prova_ladeira` numa cópia sem saves, conforme o guia do projeto. Aponte `RW_INSPECAO_DIR` para uma pasta existente para receber 19 capturas. O teste compara o quadro inicial com a volta e com o corte imediato durante o movimento. Também mostra a vista e o fim com movimento desligado e uma fala em Texto maior. A taxa no console mede desenhos internos do SDK durante a vista e pode exceder a frequência do monitor.
