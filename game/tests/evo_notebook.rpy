@@ -799,7 +799,7 @@ testsuite evo_notebook:
         $ chosen_job = "corporativo"
         run Jump("co_16_codificacao")
         advance until screen "choice"
-        click "Escrever primeiro testes de caracterização"
+        click "Testo o que existe e mudo a regra."
         advance until "Segundo: a data de fechamento da rotina"
         assert eval caderno_excecao("co_reg_legado") == {}
         # A exceção cita as 73 horas, que só aparecem na fala seguinte à do teste que falha.
