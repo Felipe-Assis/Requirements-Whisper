@@ -113,8 +113,13 @@ init python:
     def finais_cg_de(cg, rota):
         if cg is None:
             return None
-        cid = "final_equipe_" + rota if cg == "equipe" else "final_" + cg
+        cid = "final_equipe_" + rota if cg == "equipe" else finais_cg_joice() if cg == "joice" else "final_" + cg
         return cid if cid in CGS and cg_disponivel(cid) else None
+
+    def finais_cg_joice():
+        """O banco da praça, com o caderno. A roupa é uma que ela não usou nos encontros desta partida."""
+        usadas = [e.get("look") for e in getattr(store, "encontros_feitos", [])]
+        return encontro_cg("encontro_praca", next((l for l in ("marrom", "azul", "amarelo") if l not in usadas), "marrom"))
 
     def finais_album_cg(fid):
         """Arte do cartão, na rota em que o final apareceu."""
