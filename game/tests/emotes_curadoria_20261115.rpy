@@ -85,7 +85,10 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg startup_coworking_tarde")
         $ set_time(15, 0)
         run Jump("im_startup_s3_conversar_st_techlead")
-        advance until "Sem ele, eu ainda tava procurando agulha" timeout 30
+        advance until screen "choice" timeout 30
+        pause 0.5
+        click id "choice_opcao_0"
+        advance until "E obrigado por anotar a hora, viu?" timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_techlead", "maos_juntas")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         screenshot rw_insp.cap("novo_startup_otavio")

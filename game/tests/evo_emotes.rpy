@@ -144,6 +144,10 @@ testsuite evo_emotes:
             click id "choice_opcao_0"
             advance until screen "choice" timeout 30
             click id "choice_opcao_1"
+        if eval caso == "duvida_davi":
+            advance until screen "choice" timeout 30
+            pause 0.5
+            click id "choice_opcao_0"
         advance until eval rw_p05_na_fala(rw_p05_id) timeout 30
         assert eval [i["tipo"] for i in vn_emote_ativos()] == [rw_p05_sinal]
         $ rw_p05_item = vn_emote_ativos()[0]

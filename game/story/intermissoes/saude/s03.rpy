@@ -35,7 +35,9 @@ label im_saude_s3_ajudar_developer_management:
         "{i}Você propõe um cartão por fluxo: o principal, do paciente novo; o alternativo, do paciente que já veio antes e tem os dados reaproveitados; e a exceção, quando a conexão cai no meio do preenchimento.{/i}"
     show developer_management serious
     developer_management "Gostei! Cada cartão tem começo e fim, e dá pra testar cada um separado."
-    if "saude_p_cpf" in pistas_usadas:
+    if "saude_p_cpf" in pistas_usadas and sa_balcao_saida:
+        developer_management "E esse do paciente sem CPF veio do dia em que você ficou no balcão, não foi? Dá pra ver, tá escrito do jeito que acontece."
+    elif "saude_p_cpf" in pistas_usadas:
         developer_management "E esse do paciente sem CPF veio daquela tarde na recepção, não foi? Dá pra ver, tá escrito do jeito que acontece."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     developer_management "E o UC5?"
@@ -43,10 +45,10 @@ label im_saude_s3_ajudar_developer_management:
     developer_management "O cálculo separado da tela... O [NOME_DEVELOPER_PROJECT] vai gostar disso."
     "{i}Em cada cartão, você cola o critério de aceitação que já está na especificação. [NOME_DEVELOPER_MANAGEMENT] lê um por um, em voz baixa.{/i}"
     show developer_management thinking
-    developer_management "Sabe o que era aquele cartão gigante? Uma preocupação. Com esses aqui dá pra trabalhar."
-    developer_management "Se ninguém consegue terminar o cartão numa semana, eu só anotei uma preocupação e dei um nome bonito pra ela."
+    developer_management "Viu a diferença? Antes eu só sabia que tinha um cadastro enorme pra fazer. Com esses cartões já dá pra trabalhar."
+    developer_management "Se ninguém consegue terminar um cartão numa semana, ele ainda tá grande demais. Aí eu só anotei uma preocupação e dei um nome bonito pra ela."
     $ cam25_sai()
-    developer_management "Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver como os números brigam!"
+    developer_management "Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver, cada um vem com um número diferente!"
     hide developer_management
     return
 
@@ -97,7 +99,10 @@ label im_saude_s3_observar_ambulatorio:
         "Anotar quanto tempo levou para refazer":
             "{i}Você cronometra: onze minutos para refazer o que tinha levado quinze. Com a sala de espera cheia.{/i}"
     "{i}Quando o paciente sai, ela fecha a porta e se encosta nela.{/i}"
-    doutora_2 "Viu? Era disso que eu tava falando!"
+    if sa_balcao_saida:
+        doutora_2 "Viu? No balcão a ficha sumiu com você. Aqui some comigo, e o paciente tem que contar tudo de novo."
+    else:
+        doutora_2 "Viu? Era disso que eu tava falando!"
     doutora_2 "Internet cai em qualquer lugar, eu sei. Só que aqui, se cair antes de eu clicar em salvar, lá no fim, eu perco tudo!"
     "{i}No caderno, você escreve: 'Paciente A, consulta de retorno. A conexão caiu aos 15 minutos, o formulário se perdeu e foi refeito com o paciente esperando.'{/i}"
     $ cam25_foco(0.5, 0.32, 1.18)

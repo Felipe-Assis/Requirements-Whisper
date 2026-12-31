@@ -61,7 +61,7 @@ label scene_2_escritorio:
         show developer_management thinking at chegada_a(1300, 0.70)
         developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
         $ add_contact("developer_management")
-        developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
+        developer_management "Olá! Se tiver dúvida de prazo ou não achar algum documento, pode falar comigo. Ah, e eu passo chamando todo mundo pra daily, viu? Ninguém escapa!" id scene_2_escritorio_e4da3218
         $ add_friendship_point("developer_management")
         pause 0.4
         hide developer_management with dissolve
@@ -141,6 +141,8 @@ label scene_2_escritorio:
         elif cena_olhar_visto("saude_escritorio", "postit"):
             $ cena_olhar_fazer("saude_escritorio", "colar")
             "{i}Você aponta o post-it no chão para [NOME_DEVELOPER_REQUIREMENTS], que o devolve ao quadro: é o aviso da reunião de abertura, ainda hoje.{/i}"
+
+        call saude_telefone from _s2_saude_telefone
 
         "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
         "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}" id scene_2_escritorio_44f0cf31

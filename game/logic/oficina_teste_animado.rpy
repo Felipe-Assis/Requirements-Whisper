@@ -310,6 +310,6 @@ init 1 python:
         # Os códigos são os da bancada: co_farol_escolher_patch(_return) já abre com a escolha marcada.
         "decisao": (_("Onde a regra deve ficar?"), [
             ("tela", _("Só na tela"), ("co_dev", _("O botão travou. Agora olha o que chegou pela integração."))),
-            ("atomico", _("No servidor, só para este chamado"), ("co_dev", _("Fechou. O 48214 nem fica sabendo."))),
+            ("atomico", _("No servidor, só para este chamado"), ("co_dev", _("Fechou. E olha o 48214 ali, continua do jeito que estava."))),
             ("todos", _("Em todos os chamados de uma vez"), ("co_dev", _("Pô, aí eu resolvo a VPN e fecho a impressora do Financeiro junto.")))]),
     }

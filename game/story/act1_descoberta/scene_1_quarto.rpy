@@ -203,7 +203,7 @@ label abertura_manha:
     menu (coluna=(430, 700)):
         "A lista de compras está presa na geladeira, por cima de outro papel."
         "Levantar a lista":
-            $ rw_audio_sfx("paper_handle")
+            $ rw_audio_gesto("paper_slide", 1.)
     show screen geladeira_papeis(("lista", "escala"), 1310)
     with dissolve
     menu (coluna=(430, 700)):
@@ -280,15 +280,15 @@ label scene_1_quarto_vaga_legado:
             "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
             "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
             "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
-            "A possibilidade de aprendizado técnico e impacto social é ainda maior."
+            "Você aprenderia a fazer tudo isso enquanto ajuda quem atende os pacientes do Instituto."
         "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
             $ chosen_job = "startup"
             "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
-            "Startups costumam ser ambientes dinâmicos e cheios de desafios."
-            "Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?"
+            "Numa startup, o que você está fazendo hoje pode mudar de uma hora para outra."
+            "Com pouca gente na equipe e tanta ideia para testar, será que dá para aprender e crescer mais rápido?"
         "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
             $ chosen_job = "corporativo"
             "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional." id scene_1_quarto_824b7f29
+            "É uma empresa tradicional. Você pensa nos benefícios, na estabilidade e em como seria trabalhar lá." id scene_1_quarto_824b7f29
             "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
     return

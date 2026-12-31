@@ -33,7 +33,7 @@ label co_15_gestao:
     if co_negociacao_opcao == "investigar_agora":
         co_mentora "Antes disso, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
         $ corp_foco("co_dev", 1.18, t=2.0)
-        co_dev "Bati em dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. E o jurídico pediu 20 dias."
+        co_dev "Ainda falta fechar o contrato com o provedor oficial e conseguir o parecer do jurídico sobre o telefone pessoal. Só pra dar o parecer eles pediram 20 dias!"
         co_mentora "Então segue o combinado: na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE], e a liberação para todos fica para a janela seguinte."
     else:
         co_mentora "Antes disso, o acordo da semana passada: a consulta e o bloqueio vêm primeiro, para todos, e o WhatsApp fica para a próxima rodada, sem data."
@@ -55,7 +55,7 @@ label co_15_gestao:
     if co_plano_cobertura == 2:
         co_mentora "Consulta e bloqueio. É bem o que faltou para o [NOME_CO_SOLICITANTE] no dia do Wellington."
         co_mentora "E o bloqueio, com a exceção das 72 h registrada, foi o que a [NOME_CO_SUPERVISORA] aprovou na inspeção."
-        co_qualidade "O tema de cores e o relatório em PDF vão para o backlog, registrados. A ideia ninguém perde, só a vaga."
+        co_qualidade "Vou deixar o tema de cores e o relatório em PDF registrados no backlog. A gente pode voltar a eles depois da janela."
     else:
         if co_plano_cobertura == 1 and 0 in co_plano_selecionados:
             co_mentora "A consulta entrou, mas o bloqueio ficou de fora. Aí o [NOME_CO_SOLICITANTE] consulta e encontra \"Resolvido\" com a Solução vazia, igual a hoje. A [NOME_CO_SUPERVISORA] ia reclamar disso na hora."
@@ -123,7 +123,7 @@ label co_15_gestao:
         "Deixar o [NOME_CO_LEGADO] de sobreaviso. Ele resolve se der problema.":
             $ co_erro("co_ok_risco")
             co_legado "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"
-            co_legado "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."
+            co_legado "Pode até me deixar de sobreaviso. Mas o que você vai escrever na RFC para o caso de eu não atender?"
         "Ensaiar numa cópia, com parada e volta testadas." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado ilha_neutral at corp_tela
@@ -166,7 +166,7 @@ label co_15_gestao:
             co_legado "Combinado. Te mostro onde o script costuma escorregar. Traz caneta, que eu falo rápido quando o assunto é PL/SQL."
         "\"Vou descansar. Tenho prova na quinta.\"":
             $ co_ensaio_papel = "descanso"
-            co_qualidade "Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio."
+            co_qualidade "Vai descansar, então. Boa prova na quinta! Pode deixar que eu te mando o resultado do ensaio."
 
     call ligacao_jorge_segunda from _co15_ligacao_jorge
     hide co_mentora

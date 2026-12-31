@@ -234,7 +234,7 @@ label scene_12_especificacao_requisitos:
 
     call mensagem_recebida_entrada("developer_ai") from _feedback_scene_12_especificacao_requisitos_223
     show developer_ai portrait at retrato_remoto
-    developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar 😅" id scene_12_especificacao_requisitos_01edfd10
+    developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar para ver!" id scene_12_especificacao_requisitos_01edfd10
     $ papo_guardar("grupo_saude", "sa_s3_checklist", "developer_ai")
     hide developer_ai
     $ advance_minutes(10)

@@ -1,0 +1,18 @@
+[
+ {"id": "papo_sa_s4_foto_2", "quem": "developer_security", "trechos": [["contentment", "Pode guardar."], ["amusement", "Só não vale usar no meu crachá!"]], "telefone": false},
+ {"id": "papo_co_s4_foto_2", "quem": "co_legado", "trechos": [["surprise", "Saí de olho aberto!!"], ["amusement", "Já é uma vitória."]], "telefone": false},
+ {"id": "papo_st_s4_foto", "quem": "st_mobile", "trechos": [["pride", "Tirei quarenta fotos da festa!"], ["amusement", "[riso] Só essa prestou porque ninguém piscou!"]], "telefone": false},
+ {"id": "papo_vo_s2", "quem": "vo", "trechos": [["affection", "Oi! É a vó! Tô aqui no quintal."], ["surprise", "Sabe o mamoeiro que o vento quebrou? Soltou folha!"], ["amusement", "Uma só. Não! Duas, tem outra aqui atrás!"], ["affection", "Bom, vou entrar que tá ventando. Um beijo!"]], "telefone": false},
+ {"id": "papo_vo_st_0", "quem": "vo", "trechos": [["enthusiasm", "Devolveram!!"], ["pride", "Quarenta e dois reais!"], ["contentment", "Contei pra vizinha que você faz um que anota gasto."], ["amusement", "Ela quer saber se já dá pra riscar!"]], "telefone": false},
+ {"id": "papo_vo_st_1", "quem": "vo", "trechos": [["enthusiasm", "Devolveram!!"], ["pride", "Eu contei do começo como você falou e o moço achou na hora!"], ["contentment", "Aí a vizinha perguntou se te pagam. Eu falei que pagam."], ["confusion", "Pagam né?"]], "telefone": false},
+ {"id": "papo_vo_st_2", "quem": "vo", "trechos": [["enthusiasm", "Devolveram!!"], ["enthusiasm", "E colhi o primeiro mamão! Tá um doce."], ["amusement", "A vizinha perguntou o que você faz aí e eu falei \"computador\"!"]], "telefone": false},
+ {"id": "papo_vo_st_3", "quem": "vo", "trechos": [["contentment", "Era só por causa da farmácia, já resolvi."], ["enthusiasm", "Colhi o primeiro mamão! Tá um doce!"]], "telefone": false},
+ {"id": "papo_vo_sa_0", "quem": "vo", "trechos": [["contentment", "Levei tudo num papel e a moça até tirou cópia."], ["pride", "Falei que o seu é pra ninguém ter que contar a operação duas vezes!"], ["confusion", "Ela perguntou se chega lá no posto."]], "telefone": false},
+ {"id": "papo_vo_sa_1", "quem": "vo", "trechos": [["contentment", "Levei tudo num papel."], ["pride", "Falei pra moça que você pergunta pra médica o que atrapalha!"], ["amusement", "Ela disse que a lista dela é grande e que é pra você ir lá!"]], "telefone": false},
+ {"id": "papo_vo_sa_2", "quem": "vo", "trechos": [["pride", "Levei tudo num papel e a moça até tirou cópia!"], ["enthusiasm", "E colhi o primeiro mamão! Tá um doce."]], "telefone": false},
+ {"id": "papo_vo_sa_3", "quem": "vo", "trechos": [["contentment", "Era só por causa do posto, já resolvi."], ["enthusiasm", "Colhi o primeiro mamão! Tá um doce!"]], "telefone": false},
+ {"id": "papo_vo_co_0", "quem": "vo", "trechos": [["relief", "Voltou!!"], ["pride", "Liguei com o número do primeiro chamado e o rapaz leu tudo!"], ["contentment", "Contei pra vizinha que você cuida disso aí."], ["amusement", "Ela também tem um telefone mudo!"]], "telefone": false},
+ {"id": "papo_vo_co_1", "quem": "vo", "trechos": [["relief", "Voltou!!"], ["determination", "Liguei e perguntei o que eles tinham feito."], ["confusion", "O rapaz ficou procurando."], ["amusement", "Falei que você pergunta isso o dia inteiro!"]], "telefone": false},
+ {"id": "papo_vo_co_2", "quem": "vo", "trechos": [["relief", "Voltou!!"], ["enthusiasm", "E colhi o primeiro mamão! Tá um doce."], ["amusement", "A vizinha perguntou o que você faz aí e eu falei \"computador\"!"]], "telefone": false},
+ {"id": "papo_vo_co_3", "quem": "vo", "trechos": [["contentment", "Era só por causa do telefone, já voltou."], ["enthusiasm", "Colhi o primeiro mamão! Tá um doce!"]], "telefone": false}
+]

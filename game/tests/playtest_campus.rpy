@@ -41,7 +41,7 @@ init 999 python in playtest_campus:
         fala = renpy.get_screen("say")
         arquivo, _linha = renpy.get_filename_line()
         if not (fala and arquivo.endswith("/st_16_codificacao.rpy")
-                and fala.scope["what"].startswith("Na versão antiga, o erro tá na hora de remover. Você")):
+                and fala.scope["what"].startswith("Na versão antiga, o erro tá na hora de remover")):
             return
 
         assert folha_processada and store.agenda_semana_atual == 6

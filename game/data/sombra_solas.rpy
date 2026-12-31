@@ -276,7 +276,7 @@ define SOMBRA_SOLAS = {
     'images/characters/yasmin/positive.png': ((338.5, 1508, 83.7, 59.5), (682.0, 1505, 97.2, -67.5)),
     'images/characters/yasmin/teimando.png': ((303.0, 1507, 88.6, 94.5), (712.5, 1505, 95.6, -95.5)),
     'images/characters/yasmin/thinking.png': ((355.5, 1507, 89.1, 61.5), (693.5, 1507, 95.6, -71.0)),
-    'images/planos_g2/pessoas/iara_envelope.webp': ((431.0, 1505, 83.2, 21.0), (566.5, 1509, 63.2, -23.0)),
+    'images/planos_g2/pessoas/iara_envelope.webp': ((420, 1493, 80, 32), (562, 1509, 68, -18)),
     'images/evolucao/figurinos/co_dev_retorno.png': ((390.5, 1494, 89.1, 34.5), (681.0, 1508, 68.0, -63.0)),
     'images/evolucao/figurinos/co_dev_retorno_positive.png': ((389.5, 1497, 90.2, 35.5), (681.5, 1511, 70.7, -61.5)),
     'images/evolucao/figurinos/co_dev_retorno_thinking.png': ((390.5, 1495, 90.2, 34.5), (681.0, 1510, 70.2, -62.0)),

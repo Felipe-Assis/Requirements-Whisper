@@ -42,7 +42,7 @@ init 6 python:
         "corporativo_3": ((_("O que deu no telefone?"), _("Ficou mudo e eles diziam que tava resolvido. Liguei até voltar.")), _VO_MAMAO),
     }
     # Semana 9 não chega: fica fora da lista de assuntos, como os recados da semana.
-    CHAT_ROTEIROS["vo"] = [{"id": "recado_vo_" + _k, "titulo": "", "pergunta": "", "resposta": "", "semana": 9,
+    CHAT_ROTEIROS["vo"] = [{"id": "recado_vo_" + _k, "titulo": "", "pergunta": "", "resposta": "", "semana": 9, "amizade": False,
         "opcoes": [{"id": "vo_%d" % _i, "texto": _t, "resposta": _r} for _i, (_t, _r) in enumerate(_ops)]
                   + ([] if _k == "s2" else [{"id": "vo_coracao", "texto": _("Mandar só um coração"), "envia": "❤️", "resposta": ""}])}
         for _k, _ops in VO_RESPOSTAS.items()]

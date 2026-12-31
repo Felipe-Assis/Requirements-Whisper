@@ -688,7 +688,7 @@ screen universidade_apoio(rota, origem="bancada"):
         xsize 1440 ysize 940
         vbox:
             spacing 20
-            text (_("Folhas da aula · consulta sem custo") if origem == "campus" else _("Ideias da aula · apoio opcional")) style "nb_titulo"
+            text (_("Folhas da aula · consulta sem custo") if origem == "campus" else _("Material de apoio · opcional")) style "nb_titulo"
             if origem == "campus":
                 hbox:
                     spacing 24

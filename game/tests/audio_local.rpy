@@ -125,6 +125,68 @@ testsuite audio_local:
         run Function(rw_audio_tick)
         assert eval not any(kind in ("voice", "ui") for kind, value in RW_AUDIO_LOG[rw_audio_n:])
 
+    testcase gestos_e_ambiente_do_lugar:
+        run Jump("rw_audio_teste_pia")
+        pause until "Antes da pia."
+        run FileSave("pia", page="rwaudio", confirm=False)
+        pause .3
+        advance until "Na pia."
+        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"]["pia_louca"] timeout 3
+        run Function(rw_audio_gesto, "parapeito")
+        pause until eval renpy.music.get_playing(channel="rw_gesto") == RW_AUDIO_ASSETS["sfx"]["parapeito"] timeout 2
+        keysym "rollback"
+        pause until "Antes da pia."
+        assert eval not renpy.music.get_playing(channel="rw_gesto")
+        assert eval renpy.music.get_loop(channel="rw_ambience") != [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+        advance until "Na pia."
+        run Function(rw_audio_gesto, "giz_chao")
+        run FileLoad("pia", page="rwaudio", confirm=False)
+        pause until "Antes da pia." timeout 8
+        assert eval not renpy.music.get_playing(channel="rw_gesto")
+        assert eval renpy.music.get_loop(channel="rw_ambience") != [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+        advance until "Na pia."
+        python:
+            config.skipping = "fast"
+            rw_audio_tick()
+            rw_audio_gesto("trinco")
+            config.skipping = None
+        assert eval not renpy.music.get_loop(channel="rw_ambience")
+        assert eval ("sfx", "trinco") not in RW_AUDIO_LOG
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"]["pia_louca"] timeout 3
+        advance until "Depois da pia."
+        assert eval not renpy.music.get_loop(channel="rw_ambience")
+
+    testcase ladeira_sala_e_louca:
+        python hide:
+            for plano in ("favor_ladeira_largo", "favor_ladeira_largo_noite", "ladeira_escada",
+                          "ladeira_laje_dourada", "ladeira_rente", "ladeira_janela", "ladeira_balcao"):
+                mix = rw_audio_resolve("bg " + plano, "saude", "im_intermissao")
+                assert mix and mix[1] == RW_AUDIO_ASSETS["ambience"]["ladeira"], (plano, mix)
+            sala = "bg favor_pontes_sala_plantao"
+            criancas = RW_AUDIO_ASSETS["ambience"]["sala_robo"]
+            assert rw_audio_resolve(sala, "saude", "favor_historia_robo")[1] == criancas
+            assert rw_audio_resolve(sala, "saude", "im_intermissao")[1] != criancas
+        run Jump("momento_louca_de_hoje")
+        pause until "lavando a própria caneca" timeout 8
+        assert eval renpy.music.get_loop(channel="rw_ambience") == [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+        advance until screen "choice"
+        click "Quando foi a última vez"
+        advance until screen "choice"
+        click "Ainda não sei"
+        advance until "Com a mão pingando"
+        assert eval renpy.music.get_loop(channel="rw_ambience") != [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+
+label rw_audio_teste_pia:
+    scene bg cozinha_noite
+    "Antes da pia."
+    $ rw_audio_direct("pia_louca")
+    "Na pia."
+    $ rw_audio_direct(None)
+    scene black
+    "Depois da pia."
+    return
+
 label rw_audio_teste_reacoes:
     scene bg escritorio_medica
     $ rw_audio_label = "scene_2_escritorio"

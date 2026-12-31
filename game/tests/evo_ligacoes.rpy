@@ -44,7 +44,7 @@ init python:
         def __call__(self, itens, *args, **kwargs):
             validos = [(r, v) for r, v in itens if v is not None]
             escolha = validos[-1 if self.quais == "ultima" else 0][1]
-            if isinstance(self.quais, (list, tuple)):
+            if not isinstance(self.quais, str):
                 escolha = next((v for t in self.quais for r, v in validos if t in r), escolha)
             return getattr(escolha, "value", escolha)
 

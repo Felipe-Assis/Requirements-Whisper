@@ -24,7 +24,7 @@ init 1 python:
     TINTAS_MISTURAS = {
         frozenset(("amarelo", "azul")): ("verde", _("“Verde de folha nova. Na loja, um desse custa um almoço.”")),
         frozenset(("amarelo", "vermelho")): ("laranja", _("“Laranja! Olha isso. Dá vontade de comer, mas não pode.”")),
-        frozenset(("vermelho", "branco")): ("rosa", _("“Rosa. O vermelho fica tímido perto do branco.”")),
+        frozenset(("vermelho", "branco")): ("rosa", _("“Rosa! Olha como o vermelho clareou quando a gente pôs o branco.”")),
         frozenset(("vermelho", "azul")): ("roxo", _("“Roxo! Ninguém pediu, e eu já amei.”")),
         frozenset(("azul", "branco")): ("azul_claro", _("“Esse é o céu de dez da manhã.”")),
         frozenset(("amarelo", "branco")): ("amarelo_claro", _("“Parece manteiga. Agora fiquei com fome.”")),

@@ -52,7 +52,7 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone, e disse que vai dormir de headset."
     if energia_cansaco():
-        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não leve como castigo, é gestão de risco."
+        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. Vou deixar o terminal com quem conseguiu dormir. Você não fez nada de errado, só quero evitar um erro por cansaço."
 
     $ cam25_sai()
     $ set_time(0, 5)
@@ -65,7 +65,7 @@ label co_18_implantacao_avaliacao:
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
     $ rw_gesto("bateu")
-    co_legado "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."
+    co_legado "Backup que ninguém testou não serve de nada. Ontem à tarde eu restaurei uma cópia e conferi. Bateu tudo."
     show co_legado apoiado at corp_pos(985, 0.62)
     $ corp_foco("co_legado", 1.18, desfoque=4.0)
     co_legado "Passo um, feito. A Tia Neide aprova. Ela não fala, mas eu sei."
@@ -119,39 +119,41 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     call pista_lembrar("co_p_parada") from _pl_co18_janela
 
-    menu (tipo="trabalho", questao="co_ok_janela"):
+    hide co_dev
+    hide co_legado
+    show co_qualidade serious at corp_pos(1560, 0.58)
+    show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), (_("0,4% dos registros com acento quebrado.") if co_ok_risco else _("3,1% dos registros com acento quebrado.")), rotulo=_("Agora, 2h10"), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_janela", coluna=CO_OPCOES):
         "Faltam menos de duas horas de janela. O que fazer?"
-
-        "Corrigir os registros na mão direto no banco de produção.":
+        "Desfazer a carga e ir para o passo cinco." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
+            $ co_acerto("co_ok_janela")
+            hide co_qualidade
+            show co_mentora neutral at corp_pos(1560, 0.58)
+            with dissolve
+            co_mentora "Ainda bem que a gente combinou o critério de parada antes. Imagina ter que decidir isso agora, às 2h da manhã!"
+        "Desfazer tudo e marcar uma outra janela.":
+            $ co_erro("co_ok_janela")
+            hide co_qualidade
+            show co_legado thinking at corp_pos(1560, 0.62)
+            with dissolve
+            co_legado "O backup eu conferi. O [NOME_CO_DEV] testou a leitura. Pelo plano, só a carga volta."
+        "Corrigir a carga e ir para o passo cinco.":
             $ co_erro("co_ok_janela")
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, a gente não tem como explicar o que mudou."
-            co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
-
-        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
-            $ co_acerto("co_ok_janela")
-            show co_mentora neutral at corp_pos(745, 0.50)
+            hide co_qualidade
+            show co_dev serious at corp_pos(1560, 0.58)
             with dissolve
-            $ corp_foco("co_mentora", 1.16)
-            co_mentora "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
-
-        "Seguir assim. Quase ninguém consulta chamado antigo.":
-            $ co_erro("co_ok_janela")
-            play sound "audio/effects/phone_rining.ogg"
-            "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
-            co_supervisora "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."
+            co_dev "E às duas da manhã, com esse sono, quem vai errar o UPDATE sou eu."
 
     if not co_ok_janela:
-        show co_mentora thinking at corp_pos(745, 0.50)
-        $ corp_foco("co_mentora", 1.16, desfoque=4.0)
-        co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"
-        $ cam25_sai()
-        menu (tipo="trabalho", questao="co_ok_janela"):
-            "Como você reformula?"
-
-            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
-                show co_mentora neutral at corp_pos(745, 0.50)
-                co_mentora "Isso. A carga é um passo independente, então ela volta sozinha e o resto segue."
-                co_mentora "Ninguém precisa ser herói às 2h da manhã. A gente já decidiu isso no plano, quando estava todo mundo descansado."
+        call co_caso_janela from _co_caso_janela
+    hide screen leitura_papel
+    show co_mentora neutral at corp_pos(745, 0.50)
+    show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
+    show co_legado thinking at corp_pos(500, 0.62)
+    show co_qualidade serious at corp_pos(1290, 0.54)
+    with corp_corte
 
     $ co_conceder("co_conq_janela")
 
@@ -322,7 +324,7 @@ label co_18_implantacao_avaliacao:
         $ corp_foco("co_dev", 1.14)
         co_dev "E o WhatsApp a gente começa a investigar na próxima rodada, como a gente combinou. [NOME_CO_SOLICITANTE], a sua equipe ajuda a testar antes de a gente estimar data."
         $ corp_foco("co_solicitante", 1.12)
-        co_solicitante "Fechado. Prefiro uma data certa do que uma promessa bonita."
+        co_solicitante "Fechado. Quando tiver uma data certa mesmo, me avisa, que aí eu passo pro pessoal."
     $ corp_foco("co_dev", 1.12)
     co_dev "E a carga do histórico já tá com outra janela marcada, com o script corrigido e mais um ensaio."
 
@@ -471,3 +473,44 @@ label co_18_foto:
 
 init 11 python:
     SOMBRA_PLANOS["torre_vertice_exterior_noite"] = SOMBRA_PLANOS["pontes_calcada_noite"]
+
+
+label co_caso_janela:
+    $ leitura_enganos = []
+    hide co_qualidade
+    hide co_legado
+    hide co_dev
+    show co_mentora thinking at corp_pos(1560, 0.58)
+    with dissolve
+    co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"
+    show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), _("200 mil registros, 1 corrompido, de 2009."), rotulo=_("E se fosse um só?"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_janela.pergunta:
+    menu (tipo="trabalho", questao="co_ok_janela", coluna=CO_OPCOES):
+        co_mentora "E se tivesse sido só isto? O que a gente faria?"
+        "Seguir, e anotar o número dele na RFC.":
+            if leitura_errar("anota"):
+                jump co_caso_janela.outra_vez
+            co_mentora "Um já é mais que zero. Se a gente muda a conta de madrugada, para que combinou antes?"
+            jump co_caso_janela.pergunta
+        "Voltar a carga, e anotar o número dele." (ajuda=True, orientacao=_("O plano para com qualquer registro corrompido. Um registro já passa do limite, e a carga volta sem desfazer os outros passos.")):
+            $ leitura_certo()
+        "Seguir, que chamado de 2009 ninguém abre.":
+            if leitura_errar("antigo"):
+                jump co_caso_janela.outra_vez
+            play sound "audio/effects/phone_rining.ogg"
+            "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
+            co_supervisora "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."
+            jump co_caso_janela.pergunta
+    show co_mentora neutral at corp_pos(1560, 0.58)
+    co_mentora "Volta. O limite foi aprovado na quinta, com todo mundo descansado. Isso é um critério de parada."
+    co_mentora "Imagina se a gente tivesse que decidir isso agora, às 2h da manhã!"
+    return
+
+label co_caso_janela.outra_vez:
+    if leitura_dica():
+        co_mentora "Que limite está escrito no plano? Compara com o que apareceu."
+    else:
+        call leitura_lembrar from _co_caso_janela_lembrar
+    jump co_caso_janela.pergunta

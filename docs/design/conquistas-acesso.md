@@ -6,7 +6,7 @@
 
 Conquistas ainda não obtidas ficam ocultas: a tela não revela seus nomes, descrições, condições ou quantidade. Quando não há nenhuma, informa que elas aparecerão conforme a história avança. A apresentação esclarece que são lembranças da partida, não uma certificação de competência.
 
-**Mochila → Notebook → Favores.** Mostra somente favores explicitamente aceitos. Abrir a aba não aceita um convite. O componente `favores_lista` é responsável pelos cartões, símbolos, estado escrito e resumo; o notebook apenas oferece o acesso. Um aceite não comprova conclusão do favor.
+**Mochila → Notebook → Favores.** Mostra somente favores explicitamente aceitos. Abrir a aba não aceita um convite. A tela `notebook_favores` é responsável pelos cartões, símbolos, estado escrito e resumo; o notebook apenas oferece o acesso. Um aceite não comprova conclusão do favor.
 
 Fechar pelo botão, **Esc** ou **N** preserva o contrato anterior: dentro da Mochila aberta como menu, retorna do menu; quando o notebook é mostrado diretamente, oculta a tela. Page Up/Page Down, roda do mouse e barra vertical percorrem o conteúdo. Ao trocar de aba, a rolagem volta ao topo e o documento/mensagem abertos deixam de ocupar a consulta.
 

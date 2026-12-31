@@ -145,14 +145,14 @@ def roda():
         assert plana["estado"] == "ouvir" and len(plana["tentativas"]) == dados["motor"]["rodadas"] * dados["motor"]["tentativas"]
         print("OK: final fraco ganha nova rodada e, se continuar fraco, fica para ouvir")
 
-        natural = dict(exemplo("natural"), trechos=[["neutral", "Olha, o campo, infelizmente, não veio junto."]])
+        natural = dict(exemplo("natural"), leitura=True, trechos=[["neutral", "Olha, o campo, infelizmente, não veio junto."]])
         assert lote(natural) == 0
         assert le_json(pasta / "motor.log")[0]["t"] == "Olha o campo infelizmente não veio junto."
         assert recibo("natural")["entrada"]["trechos"][0][1].count(",") == 3
         print("OK: a vírgula fica no texto da tela e sai do texto falado")
 
-        for trechos, motivo in (([["neutral", "Égua!"]], "precisa de uma emoção"),
-                                ([["neutral", "Tá bom. Quem mexeu?"]], "precisa de uma emoção"),
+        for trechos, motivo in (([["neutral", "Eu conferi duas vezes."]], "toda frase leva emoção"),
+                                ([["surprise", "Égua!"], ["neutral", "Caiu."]], "toda frase leva emoção"),
                                 ([["alegria", "Oba!"]], "não existe no Higgs"),
                                 ([["surprise", "<|sfx:sigh|>Ah!"]], "sem tags"),
                                 ([["surprise", "Oi, [player_name]!"]], "não é falado")):
@@ -162,7 +162,7 @@ def roda():
                 assert motivo in str(erro), erro
             else:
                 raise AssertionError(f"Passou sem erro: {trechos}")
-        print("OK: exclamação ou pergunta sem emoção não é gerada")
+        print("OK: frase sem emoção não é gerada")
 
         try:
             lote(exemplo("outra", quem="desconhecido"))
@@ -235,6 +235,8 @@ def roda():
 
     assert palavras("Não há erro.") != palavras("Não erro.") and palavras("Haha, ahh, tá.") == palavras("Tá.")
     assert palavras("Vinte reais, às onze e doze, dezoito por cento.") == palavras("R$ 20 às 11h12, 18%.")
+    assert palavras("É da Joyce, o CPF, desde 2008, às 18h30.") == palavras("É da Joice, o cê pê éfe, desde dois mil e oito, às dezoito e trinta.")
+    assert palavras("1999 e 1.200") == palavras("mil novecentos e noventa e nove e mil e duzentos")
     print("OK: o riso sai da comparação, e a palavra 'há' fica")
 
     dirigidas = dirige([["surprise", "Eu avisei! Caiu."], ["neutral", "Me empresta. Vai."],
@@ -248,6 +250,9 @@ def roda():
     quieta = {"sinal": "i", "topo": 7, "abre": 9, "desce": -4, "ponta": 0, "volume": -2, "energia": .4}
     assert nota_da_frase(quieta) > .8 > nota_da_frase(dict(quieta, topo=1, abre=3))
     print("OK: a exclamação íntima não grita nem é cobrada por volume")
+    gritos = dirige([["enthusiasm", "Fechado!! Falamos quinta!!"], ["amusement", "Fundo de investimento não dorme!!"]], dados["tags"])
+    assert ["shouting" in f["enviado"] for f in gritos] == [True, False, False] and gritos[2]["enviado"].endswith("dorme!!")
+    print("OK: um grito por fala, só em frase curta, e as exclamações a mais ficam")
     print("OK: um grupo de tags no começo de cada frase, e a neutra vai sem tag")
 
     for pergunta, tipo in {"Quem mexeu?": "q", "E em quanto tempo?": "q", "Se der errado, quem é que decide voltar?": "q",
@@ -283,7 +288,7 @@ def roda():
         assert medir_firme([0] * 300, {})["var"] == 2
     print("OK: a leitura do meio vale")
 
-    print("22 verificações passaram.")
+    print("23 verificações passaram.")
 
 
 if __name__ == "__main__":

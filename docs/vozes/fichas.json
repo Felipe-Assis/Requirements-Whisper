@@ -4409,6 +4409,117 @@
     "nota": "Primeira candidata. Pedidos de mais afeto e melodia nas perguntas."
    },
    "situacao": "Texto de ligação e áudio aprovados na rodada 8, fora do jogo atual."
+  },
+  "yasmin": {
+   "nome": "Yasmin",
+   "papel": "Escreve as tiras de \"O robô sou eu\" na sala de Aline e no largo da ladeira.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 64,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "dita",
+    "anos": 10,
+    "fonte": "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/README.md:21"
+   },
+   "origem": null,
+   "sotaque": {
+    "descricao": "Carioca, com o \"tu\" sem conjugar do roteiro.",
+    "fonte": "game/story/favores/23_robo.rpy:58"
+   },
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "A definir na evo/criancas, com as falas reescritas.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/23_robo.rpy:134",
+     "texto": "Tá escrito dois. Não tá escrito uns dois.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/23_robo.rpy:77",
+     "texto": "Fica no xis. Eu ponho a tira na tua frente.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.",
+   "evitar": "Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.",
+   "conversa_com": [
+    {
+     "id": "favor_aline",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "samuel",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "favor_bento",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "situacao": "Vozes e falas reprovadas pelo dono em 31/12/2026. Não desenhar nem gravar até a proposta da evo/criancas ser aprovada."
+  },
+  "samuel": {
+   "nome": "Samuel",
+   "papel": "Risca o largo com Yasmin e marca com tampinhas o lugar do robô.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 21,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "dita",
+    "anos": 10,
+    "motivo": "Dez anos, quase onze.",
+    "fonte": "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/README.md:27"
+   },
+   "origem": null,
+   "sotaque": {
+    "descricao": "Carioca, com o \"tu\" sem conjugar do roteiro.",
+    "fonte": "game/story/favores/23_robo.rpy:126"
+   },
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "A definir na evo/criancas, com as falas reescritas.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/23_robo.rpy:126",
+     "texto": "Tô riscando desde que tu nasceu.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/23_robo.rpy:239",
+     "texto": "Tá vendo a pipa azul na antena? É minha. Era.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.",
+   "evitar": "Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.",
+   "conversa_com": [
+    {
+     "id": "yasmin",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "favor_aline",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "favor_bento",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "situacao": "Vozes e falas reprovadas pelo dono em 31/12/2026. Não desenhar nem gravar até a proposta da evo/criancas ser aprovada."
   }
  },
  "amostra_de_favor": [
@@ -4782,7 +4893,7 @@
   "ids_tsv": 48,
   "linhas_tsv": 5572,
   "ids_fora_tsv": 21,
-  "fichas": 69,
+  "fichas": 71,
   "falas_no_roteiro": 5672,
   "fichas_com_referencia": 53,
   "trechos_de_cena": 583,

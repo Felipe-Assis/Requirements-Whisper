@@ -102,6 +102,8 @@ init python:
         renpy.show("bg " + plano + luz, what=ladeira_fundo(plano, luz, **k))
         if foco:
             ladeira_foco(*foco, t=0)
+        if k.get("aceno"):
+            rw_audio_gesto("parapeito", .55, "" if persistent.vida_movimento and _preferences.transitions else "<from 0.37>")
         renpy.with_statement(g2_troca)
 
     def ladeira_observacoes():

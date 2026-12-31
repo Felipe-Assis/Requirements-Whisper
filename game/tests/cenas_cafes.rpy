@@ -86,7 +86,7 @@ testsuite cenas_cafes:
         advance until "hackathon"
         pause 0.6
         $ me_foto("cafe-5")
-        advance until "Com energia renovada"
+        advance until "O café ajudou a acordar"
         assert eval not renpy.showing("frente_colada", layer="frente") and not cam_ativo
         $ me_foto("cafe-6-saida")
 

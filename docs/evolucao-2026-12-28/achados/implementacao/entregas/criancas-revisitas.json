@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "L141",
+    "volta": "Entrada",
+    "quando": "No passeio livre, depois do visitante, se houver. Só se ladeira_pombo_pode(). Aline já está no pé da escada.",
+    "quem": "Samuel",
+    "fala": "Olha quem tá aí! Hoje o robô não trabalha?",
+    "voz": ""
+  },
+  {
+    "id": "D06",
+    "volta": "Entrada",
+    "quando": "No passeio livre, depois do visitante, se houver. Só se ladeira_pombo_pode(). Aline já está no pé da escada.",
+    "quem": "Escolha",
+    "fala": "O Pingo fez dez pontos no jogo do pombo.",
+    "voz": ""
+  },
+  {
+    "id": "D08",
+    "volta": "Entrada",
+    "quando": "Só com volta disponível no menu de L141. Aceita direto, sem outro convite.",
+    "quem": "Escolha",
+    "fala": "Vim brincar. Cadê as tampinhas?",
+    "voz": ""
+  },
+  {
+    "id": "D07",
+    "volta": "Entrada",
+    "quando": "Outra opção do menu de L141, com ou sem volta.",
+    "quem": "Escolha",
+    "fala": "Hoje eu só tô de passagem.",
+    "voz": ""
+  },
+  {
+    "id": "L145",
+    "volta": "Entrada",
+    "quando": "D06 · resposta à notícia. Também vale se não houver volta nova.",
+    "quem": "Samuel",
+    "fala": "Ahn? De pata? Vale jogar de pata?",
+    "voz": ""
+  },
+  {
+    "id": "L146",
+    "volta": "Entrada",
+    "quando": "D06 · resposta à notícia. Também vale se não houver volta nova.",
+    "quem": "Yasmin",
+    "fala": "Vale, ué! Ele só tem pata.",
+    "voz": ""
+  },
+  {
+    "id": "L149",
+    "volta": "Entrada",
+    "quando": "D06 · abaixo dos 10 do Pingo",
+    "quem": "Samuel",
+    "fala": "E tu fez quanto? Peraí… Hahaha! Tu perdeu pro Pingo?",
+    "voz": "[riso] no lugar de “Hahaha!”."
+  },
+  {
+    "id": "L151",
+    "volta": "Entrada",
+    "quando": "D06 · 10 ou mais, incluindo empate",
+    "quem": "Samuel",
+    "fala": "Ih, vou contar pra ele! Ele vai querer revanche.",
+    "voz": ""
+  },
+  {
+    "id": "L153",
+    "volta": "Entrada",
+    "quando": "D07 · passa sem contar. Encerrar.",
+    "quem": "Aline",
+    "fala": "Passa aí. O xis tá sempre no mesmo lugar.",
+    "voz": ""
+  },
+  {
+    "id": "E01",
+    "volta": "Entrada",
+    "quando": "Com volta disponível, se não houve L141 ou depois de D06. D08 já aceita e vai direto à volta. Aline está no pé da escada.",
+    "quem": "Narração",
+    "fala": "Aline prende a folha com o pé.",
+    "voz": ""
+  },
+  {
+    "id": "E02",
+    "volta": "Entrada",
+    "quando": "Com volta disponível, se não houve L141 ou depois de D06. D08 já aceita e vai direto à volta. Aline está no pé da escada.",
+    "quem": "Aline",
+    "fala": "Quer brincar? Eu seguro aqui.",
+    "voz": ""
+  },
+  {
+    "id": "E03",
+    "volta": "Entrada",
+    "quando": "Com volta disponível, se não houve L141 ou depois de D06. D08 já aceita e vai direto à volta. Aline está no pé da escada.",
+    "quem": "Escolha",
+    "fala": "Vou brincar.",
+    "voz": ""
+  },
+  {
+    "id": "E04",
+    "volta": "Entrada",
+    "quando": "Com volta disponível, se não houve L141 ou depois de D06. D08 já aceita e vai direto à volta. Aline está no pé da escada.",
+    "quem": "Escolha",
+    "fala": "Hoje eu só vim dar uma volta.",
+    "voz": ""
+  },
+  {
+    "id": "E05",
+    "volta": "Entrada",
+    "quando": "E04. Encerrar sem avançar a sequência. O passeio da semana já conta.",
+    "quem": "Aline",
+    "fala": "Tá bom. Dá licença só um pouquinho que eu vou trocar de pé.",
+    "voz": ""
+  },
+  {
+    "id": "V101",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Yasmin",
+    "fala": "Acabou o papel. Aline, eu posso escrever atrás da tua lista?",
+    "voz": ""
+  },
+  {
+    "id": "V102",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Aline",
+    "fala": "Na lista de presença? Nem pensar.",
+    "voz": ""
+  },
+  {
+    "id": "V103",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Samuel",
+    "fala": "Faz igual no robô, põe um três aí.",
+    "voz": ""
+  },
+  {
+    "id": "V104",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Narração",
+    "fala": "PULA • BATE PALMA ×3. Você pula uma vez e bate três palmas.",
+    "voz": ""
+  },
+  {
+    "id": "V105",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Yasmin",
+    "fala": "Hahaha! Cadê os outros dois pulos?",
+    "voz": "[riso] no lugar de “Hahaha!”. Ela tenta contar de novo."
+  },
+  {
+    "id": "V106",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Samuel",
+    "fala": "Um pulo só tá ótimo. Eu já tô cansado.",
+    "voz": "[baixo] [suspiro] antes de “Eu já tô cansado”."
+  },
+  {
+    "id": "V107",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Yasmin",
+    "fala": "Peraí, o três é pra isso aqui tudo, ó.",
+    "voz": ""
+  },
+  {
+    "id": "V108",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Narração",
+    "fala": "Yasmin cerca PULA e BATE PALMA juntos. Escreve 3 VEZES.",
+    "voz": ""
+  },
+  {
+    "id": "V109",
+    "volta": "1",
+    "quando": "E03 ou D08. Primeira volta, mesmo na semana 8 se o histórico estiver vazio.",
+    "quem": "Samuel",
+    "fala": "De novo! Mas conta direito, que eu me perco.",
+    "voz": ""
+  },
+  {
+    "id": "V110",
+    "volta": "1",
+    "quando": "Escolha da contagem. Uma das duas.",
+    "quem": "Escolha",
+    "fala": "A cada palma eu viro uma tampinha.",
+    "voz": ""
+  },
+  {
+    "id": "V111",
+    "volta": "1",
+    "quando": "Escolha da contagem. Uma das duas.",
+    "quem": "Escolha",
+    "fala": "Faz três bolinhas. Eu risco uma por vez.",
+    "voz": ""
+  },
+  {
+    "id": "V112",
+    "volta": "1",
+    "quando": "V110 · tampas",
+    "quem": "Narração",
+    "fala": "A cada pulo e palma, você vira uma das três tampinhas.",
+    "voz": ""
+  },
+  {
+    "id": "V113",
+    "volta": "1",
+    "quando": "V110 · tampas",
+    "quem": "Samuel",
+    "fala": "Peraí, essa aqui já tava virada… Mentira, tava não.",
+    "voz": "Segurar o riso até desmentir."
+  },
+  {
+    "id": "V114",
+    "volta": "1",
+    "quando": "V111 · bolas",
+    "quem": "Narração",
+    "fala": "Você pula, bate palma e risca uma bolinha. Três vezes.",
+    "voz": ""
+  },
+  {
+    "id": "V115",
+    "volta": "1",
+    "quando": "V111 · bolas",
+    "quem": "Samuel",
+    "fala": "Acabou! Me dá o giz, me dá, que eu vou fazer mais três.",
+    "voz": ""
+  },
+  {
+    "id": "V116",
+    "volta": "1",
+    "quando": "Depois de V113 ou V115. Samuel pega impulso.",
+    "quem": "Yasmin",
+    "fala": "Agora é tu, Samuca! Pula alto, hein!",
+    "voz": "Puxa a torcida."
+  },
+  {
+    "id": "V117",
+    "volta": "1",
+    "quando": "Depois de V113 ou V115. Samuel pega impulso.",
+    "quem": "Narração",
+    "fala": "Três palmas bem altas. O tênis mal sai do chão.",
+    "voz": ""
+  },
+  {
+    "id": "V201",
+    "volta": "2",
+    "quando": "Se V110. Abrir com as três tampas, antes do gol.",
+    "quem": "Narração",
+    "fala": "A cada chute, Samuel vira uma das três tampinhas.",
+    "voz": ""
+  },
+  {
+    "id": "V202",
+    "volta": "2",
+    "quando": "Se V111. Abrir com a fileira de círculos, antes do gol.",
+    "quem": "Narração",
+    "fala": "A cada chute, Samuel risca uma das três bolinhas.",
+    "voz": ""
+  },
+  {
+    "id": "V222",
+    "volta": "2",
+    "quando": "Depois de V201 ou V202, antes do último chute.",
+    "quem": "Samuel",
+    "fala": "Um, dois… falta um! Viu? Agora eu não me perco.",
+    "voz": ""
+  },
+  {
+    "id": "V203",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Samuel",
+    "fala": "Último chute da Yasmin… é goool!",
+    "voz": "Estica uma vez. O grito morre quando ele vê a linha."
+  },
+  {
+    "id": "V204",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Yasmin",
+    "fala": "Espera, não apaga! Deixa eu ver de pertinho.",
+    "voz": ""
+  },
+  {
+    "id": "V205",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Narração",
+    "fala": "Samuel já risca o terceiro ponto. Metade da tampa ficou de fora.",
+    "voz": ""
+  },
+  {
+    "id": "V206",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Samuel",
+    "fala": "Pô, eu te dei o gol e tu tá reclamando?",
+    "voz": ""
+  },
+  {
+    "id": "V207",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Yasmin",
+    "fala": "É que daqui a pouco é tu que vai chutar, né?",
+    "voz": ""
+  },
+  {
+    "id": "V208",
+    "volta": "2",
+    "quando": "Último chute. A tampa 1 para na linha da frente do gol.",
+    "quem": "Samuel",
+    "fala": "E aí, valeu ou não valeu?",
+    "voz": "Olha pro pé da pessoa, esperando que chegue perto."
+  },
+  {
+    "id": "V209",
+    "volta": "2",
+    "quando": "Escolha do gol. Você confere de cima.",
+    "quem": "Escolha",
+    "fala": "Encostou, é gol. Deixa o risco.",
+    "voz": ""
+  },
+  {
+    "id": "V210",
+    "volta": "2",
+    "quando": "Escolha do gol. Você confere de cima.",
+    "quem": "Escolha",
+    "fala": "Só se entrar inteira. Me dá o giz.",
+    "voz": ""
+  },
+  {
+    "id": "V211",
+    "volta": "2",
+    "quando": "V209 · toca",
+    "quem": "Narração",
+    "fala": "Você engrossa a linha. Yasmin escreve ENCOSTOU, VALE. Fica 3.",
+    "voz": ""
+  },
+  {
+    "id": "V212",
+    "volta": "2",
+    "quando": "V209 · toca",
+    "quem": "Yasmin",
+    "fala": "Tá! Mas tira esse pezão daí que eu vou treinar. Hahaha!",
+    "voz": "[riso] no lugar de “Hahaha!”."
+  },
+  {
+    "id": "V213",
+    "volta": "2",
+    "quando": "V210 · inteira",
+    "quem": "Narração",
+    "fala": "Você apaga um risco. Yasmin escreve SÓ SE ENTRAR TODA. Fica 2.",
+    "voz": ""
+  },
+  {
+    "id": "V214",
+    "volta": "2",
+    "quando": "V210 · inteira",
+    "quem": "Samuel",
+    "fala": "Ih, voltou pra dois… Pô, eu já tinha gritado!",
+    "voz": ""
+  },
+  {
+    "id": "V215",
+    "volta": "2",
+    "quando": "Depois de V212 ou V214. Samuel está com o giz. Você amassa um papel pra fazer a bola.",
+    "quem": "Samuel",
+    "fala": "Se eu fizer um Frescobol, quando a bola cair eu mando apagar tudo?",
+    "voz": ""
+  },
+  {
+    "id": "V216",
+    "volta": "2",
+    "quando": "Escolha do que mostrar. As duas respostas valem no Frescobol.",
+    "quem": "Escolha",
+    "fala": "Os pontos ficam. Guarda esse total.",
+    "voz": ""
+  },
+  {
+    "id": "V217",
+    "volta": "2",
+    "quando": "Escolha do que mostrar. As duas respostas valem no Frescobol.",
+    "quem": "Escolha",
+    "fala": "Zera só as seguidas. Faz outra conta.",
+    "voz": ""
+  },
+  {
+    "id": "V218",
+    "volta": "2",
+    "quando": "V216 · pontos",
+    "quem": "Samuel",
+    "fala": "Ainda bem. Imagina perder tudo por causa de uma bolinha.",
+    "voz": "[baixo] aliviado."
+  },
+  {
+    "id": "V219",
+    "volta": "2",
+    "quando": "V216 · pontos",
+    "quem": "Narração",
+    "fala": "Você solta a bola de papel. Samuel cobre os pontos com as mãos.",
+    "voz": ""
+  },
+  {
+    "id": "V220",
+    "volta": "2",
+    "quando": "V217 · seguidas",
+    "quem": "Yasmin",
+    "fala": "Eu escrevo “seguidas”. Sai daí com esse cotovelo, Samuca.",
+    "voz": ""
+  },
+  {
+    "id": "V221",
+    "volta": "2",
+    "quando": "V217 · seguidas",
+    "quem": "Narração",
+    "fala": "SEGUIDAS mal cabe. Você solta a bola. Só essa linha volta a zero.",
+    "voz": ""
+  },
+  {
+    "id": "V301",
+    "volta": "3",
+    "quando": "Se V209. A linha grossa volta no mesmo lugar.",
+    "quem": "Narração",
+    "fala": "Raspou na linha grossa. Samuel comemora.",
+    "voz": ""
+  },
+  {
+    "id": "V327",
+    "volta": "3",
+    "quando": "Se V209. A linha grossa volta no mesmo lugar.",
+    "quem": "Samuel",
+    "fala": "Encostou, vale! Tá escrito!",
+    "voz": ""
+  },
+  {
+    "id": "V302",
+    "volta": "3",
+    "quando": "Se V210. A regra de entrar inteira volta no mesmo lugar.",
+    "quem": "Narração",
+    "fala": "Na risca. Samuel apaga o ponto.",
+    "voz": ""
+  },
+  {
+    "id": "V328",
+    "volta": "3",
+    "quando": "Se V210. A regra de entrar inteira volta no mesmo lugar.",
+    "quem": "Samuel",
+    "fala": "Pô… tem que entrar toda. Tá escrito, né.",
+    "voz": ""
+  },
+  {
+    "id": "V303",
+    "volta": "3",
+    "quando": "Se V216, depois de V327 ou V328.",
+    "quem": "Narração",
+    "fala": "Duas mãos marcadas em volta do placar.",
+    "voz": ""
+  },
+  {
+    "id": "V329",
+    "volta": "3",
+    "quando": "Se V216, depois de V327 ou V328.",
+    "quem": "Samuel",
+    "fala": "Ninguém encosta nos meus pontos!",
+    "voz": ""
+  },
+  {
+    "id": "V304",
+    "volta": "3",
+    "quando": "Se V217, depois de V327 ou V328. A bola de papel cai na sétima troca já contada.",
+    "quem": "Narração",
+    "fala": "A bola cai. SEGUIDAS zera.",
+    "voz": ""
+  },
+  {
+    "id": "V330",
+    "volta": "3",
+    "quando": "Se V217, depois de V327 ou V328. A bola de papel cai na sétima troca já contada.",
+    "quem": "Samuel",
+    "fala": "Zerou de novo? Eu tava com sete!",
+    "voz": ""
+  },
+  {
+    "id": "V305",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Yasmin",
+    "fala": "Tu vai com o um? Ele só quer o dois.",
+    "voz": ""
+  },
+  {
+    "id": "V306",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Samuel",
+    "fala": "O dois é mais rápido.",
+    "voz": ""
+  },
+  {
+    "id": "V307",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Yasmin",
+    "fala": "Ué, era o um até tu trocar os números.",
+    "voz": ""
+  },
+  {
+    "id": "V308",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Narração",
+    "fala": "Dois petelecos. Mesma casa. Toc!",
+    "voz": ""
+  },
+  {
+    "id": "V309",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Samuel",
+    "fala": "Hahaha! Bateu! De novo, de novo!",
+    "voz": "[riso] no lugar de “Hahaha!”."
+  },
+  {
+    "id": "V310",
+    "volta": "3",
+    "quando": "A nova pista. Duas tampas com setas opostas, a uma casa do mesmo quadrado.",
+    "quem": "Yasmin",
+    "fala": "Pera, se for junto vai bater de novo.",
+    "voz": ""
+  },
+  {
+    "id": "V311",
+    "volta": "3",
+    "quando": "Escolha da passagem. Você move a sua tampa primeiro.",
+    "quem": "Escolha",
+    "fala": "Eu encosto aqui. Pode passar.",
+    "voz": ""
+  },
+  {
+    "id": "V312",
+    "volta": "3",
+    "quando": "Escolha da passagem. Você move a sua tampa primeiro.",
+    "quem": "Escolha",
+    "fala": "Me dá o giz. Vou abrir outra pista.",
+    "voz": ""
+  },
+  {
+    "id": "V313",
+    "volta": "3",
+    "quando": "V311 · recuo",
+    "quem": "Narração",
+    "fala": "O um encosta. O dois passa.",
+    "voz": ""
+  },
+  {
+    "id": "V314",
+    "volta": "3",
+    "quando": "V311 · recuo",
+    "quem": "Samuel",
+    "fala": "Licença, licença, tá passando o expresso número dois!",
+    "voz": "Imita o motorista pela janela."
+  },
+  {
+    "id": "V315",
+    "volta": "3",
+    "quando": "V311 · recuo",
+    "quem": "Yasmin",
+    "fala": "Vou marcar a vaga com uma seta.",
+    "voz": ""
+  },
+  {
+    "id": "V316",
+    "volta": "3",
+    "quando": "V312 · dupla",
+    "quem": "Narração",
+    "fala": "Em duas faixas, passam raspando.",
+    "voz": ""
+  },
+  {
+    "id": "V317",
+    "volta": "3",
+    "quando": "V312 · dupla",
+    "quem": "Yasmin",
+    "fala": "Hummm… cabe meu dedo aí? Faz mais larguinha.",
+    "voz": ""
+  },
+  {
+    "id": "V318",
+    "volta": "3",
+    "quando": "V312 · dupla",
+    "quem": "Samuel",
+    "fala": "Pronto. Agora passa até a mão da Aline.",
+    "voz": ""
+  },
+  {
+    "id": "V319",
+    "volta": "3",
+    "quando": "Depois da passagem. Yasmin vira uma tampa de cabeça pra baixo e faz o bico com o giz.",
+    "quem": "Yasmin",
+    "fala": "No jogo do pão, quem ensina o pombo a fugir da água?",
+    "voz": ""
+  },
+  {
+    "id": "V320",
+    "volta": "3",
+    "quando": "Escolha do que demonstrar em Xô, Pombo! As duas falas tratam do pombo comum.",
+    "quem": "Escolha",
+    "fala": "Ninguém. Quem fez o jogo escreveu: molhou, some.",
+    "voz": ""
+  },
+  {
+    "id": "V321",
+    "volta": "3",
+    "quando": "Escolha do que demonstrar em Xô, Pombo! As duas falas tratam do pombo comum.",
+    "quem": "Escolha",
+    "fala": "Tem uma caixa em volta dele. A gota entrou, valeu.",
+    "voz": ""
+  },
+  {
+    "id": "V322",
+    "volta": "3",
+    "quando": "V320 · tirar",
+    "quem": "Yasmin",
+    "fala": "Então deixa eu ser a água. Xô!",
+    "voz": "Começa concentrada, o “Xô” escapa alto."
+  },
+  {
+    "id": "V323",
+    "volta": "3",
+    "quando": "V320 · tirar",
+    "quem": "Narração",
+    "fala": "Yasmin encosta o giz no pombo. Samuel tira a tampa.",
+    "voz": ""
+  },
+  {
+    "id": "V324",
+    "volta": "3",
+    "quando": "V321 · perto",
+    "quem": "Samuel",
+    "fala": "Passou raspando no bico. Valeu?",
+    "voz": ""
+  },
+  {
+    "id": "V325",
+    "volta": "3",
+    "quando": "V321 · perto",
+    "quem": "Narração",
+    "fala": "Gota dentro do retângulo. Samuel tira a tampa.",
+    "voz": ""
+  },
+  {
+    "id": "V326",
+    "volta": "3",
+    "quando": "V321 · perto",
+    "quem": "Yasmin",
+    "fala": "Aaah, pega até aqui do ladinho!",
+    "voz": "[baixo] em “aqui do ladinho”."
+  },
+  {
+    "id": "V423",
+    "volta": "4",
+    "quando": "Semana 8, com pelo menos uma volta anterior. Sem volta 3, seguir direto a V405.",
+    "quem": "Narração",
+    "fala": "CORRE, TAMPA! O nome ocupa metade do chão.",
+    "voz": ""
+  },
+  {
+    "id": "V401",
+    "volta": "4",
+    "quando": "Só se houve V311 na volta 3.",
+    "quem": "Narração",
+    "fala": "Na pista, a vaga com a seta da Yasmin.",
+    "voz": ""
+  },
+  {
+    "id": "V402",
+    "volta": "4",
+    "quando": "Só se houve V312 na volta 3.",
+    "quem": "Narração",
+    "fala": "Agora cabe uma mão inteira em cada faixa.",
+    "voz": ""
+  },
+  {
+    "id": "V424",
+    "volta": "4",
+    "quando": "Depois de V401 ou V402.",
+    "quem": "Yasmin",
+    "fala": "Ninguém bate mais. Pode vir os dois!",
+    "voz": ""
+  },
+  {
+    "id": "V403",
+    "volta": "4",
+    "quando": "Só se houve V320 na volta 3.",
+    "quem": "Narração",
+    "fala": "Num canto, um pombo voando e a marca da tampa.",
+    "voz": ""
+  },
+  {
+    "id": "V404",
+    "volta": "4",
+    "quando": "Só se houve V321 na volta 3.",
+    "quem": "Narração",
+    "fala": "O pombo no canto da folha ainda tem a caixinha de giz.",
+    "voz": ""
+  },
+  {
+    "id": "V405",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Aline",
+    "fala": "Tem mais uma pessoa aqui. Posso dar a folha?",
+    "voz": ""
+  },
+  {
+    "id": "V406",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Yasmin",
+    "fala": "Pode, mas não fala como é. Samuca, tu também não.",
+    "voz": ""
+  },
+  {
+    "id": "V407",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Samuel",
+    "fala": "Eu nem abri a boca.",
+    "voz": "[baixo] já quase narrando."
+  },
+  {
+    "id": "V408",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Narração",
+    "fala": "Na estrela, uma menina lê TROCA. Te dá a tampinha dela e pega a sua.",
+    "voz": ""
+  },
+  {
+    "id": "V409",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Yasmin",
+    "fala": "Ué, cadê a tua?",
+    "voz": ""
+  },
+  {
+    "id": "V410",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Samuel",
+    "fala": "Hahaha! Ela levou a tua!",
+    "voz": "[riso] no lugar de “Hahaha!”. Olha primeiro pra Yasmin."
+  },
+  {
+    "id": "V411",
+    "volta": "4",
+    "quando": "Depois de V403 ou V404, ou direto de V423 se pulou a volta 3. Aline acompanha o teste da menina.",
+    "quem": "Yasmin",
+    "fala": "Nãão, era pra trocar de lugar! Ué… mas ficou bom.",
+    "voz": "[baixo] em “mas ficou bom”."
+  },
+  {
+    "id": "V412",
+    "volta": "4",
+    "quando": "Escolha do que vale na estrela. Você propõe e a menina testa de novo.",
+    "quem": "Escolha",
+    "fala": "Gostei. Vamos trocar as tampinhas.",
+    "voz": ""
+  },
+  {
+    "id": "V413",
+    "volta": "4",
+    "quando": "Escolha do que vale na estrela. Você propõe e a menina testa de novo.",
+    "quem": "Escolha",
+    "fala": "A gente troca de lugar. Eu levanto primeiro.",
+    "voz": ""
+  },
+  {
+    "id": "V414",
+    "volta": "4",
+    "quando": "V412 · peças",
+    "quem": "Narração",
+    "fala": "TROQUEM AS TAMPINHAS. Ela lê e vocês destrocam.",
+    "voz": ""
+  },
+  {
+    "id": "V415",
+    "volta": "4",
+    "quando": "V412 · peças",
+    "quem": "Samuel",
+    "fala": "E lá vai a minha favorita… Pô, me empresta essa depois?",
+    "voz": "A narração acaba em pedido."
+  },
+  {
+    "id": "V416",
+    "volta": "4",
+    "quando": "V412 · peças",
+    "quem": "Yasmin",
+    "fala": "Tu falou que tanto fazia.",
+    "voz": ""
+  },
+  {
+    "id": "V417",
+    "volta": "4",
+    "quando": "V413 · lugares",
+    "quem": "Narração",
+    "fala": "TROQUEM DE LUGAR. Vocês levantam. As tampas ficam.",
+    "voz": ""
+  },
+  {
+    "id": "V418",
+    "volta": "4",
+    "quando": "V413 · lugares",
+    "quem": "Yasmin",
+    "fala": "Senta aqui, ó. Ainda tá quentinho.",
+    "voz": ""
+  },
+  {
+    "id": "V419",
+    "volta": "4",
+    "quando": "V413 · lugares",
+    "quem": "Samuel",
+    "fala": "Ih, agora eu vou narrar lá do outro lado.",
+    "voz": ""
+  },
+  {
+    "id": "V420",
+    "volta": "4",
+    "quando": "Nas duas saídas a menina pede outra partida com um gesto.",
+    "quem": "Aline",
+    "fala": "Posso soltar a folha?",
+    "voz": ""
+  },
+  {
+    "id": "V421",
+    "volta": "4",
+    "quando": "Nas duas saídas a menina pede outra partida com um gesto.",
+    "quem": "Narração",
+    "fala": "A menina prende a folha com o próprio tênis.",
+    "voz": ""
+  },
+  {
+    "id": "V422",
+    "volta": "4",
+    "quando": "Nas duas saídas a menina pede outra partida com um gesto.",
+    "quem": "Yasmin",
+    "fala": "Deixa eu ir uma vez? Eu ainda nem joguei!",
+    "voz": ""
+  },
+  {
+    "id": "D09",
+    "volta": "Desafio",
+    "quando": "Fim das voltas 1 e 3, sem D06. Aline continua junto.",
+    "quem": "Samuel",
+    "fala": "Ei, tu joga no celular? Fala um aí que eu te desafio!",
+    "voz": ""
+  },
+  {
+    "id": "D10",
+    "volta": "Desafio",
+    "quando": "Fim das voltas 2 e 4, sem D06. Aline continua junto.",
+    "quem": "Yasmin",
+    "fala": "Agora quem desafia sou eu! Qual vai ser?",
+    "voz": ""
+  },
+  {
+    "id": "D01",
+    "volta": "Desafio",
+    "quando": "Depois de D09 ou D10. Um jogo disponível ou D04. O telefone fica guardado.",
+    "quem": "Escolha",
+    "fala": "Cabe Mais Um",
+    "voz": ""
+  },
+  {
+    "id": "D02",
+    "volta": "Desafio",
+    "quando": "Depois de D09 ou D10. Um jogo disponível ou D04. O telefone fica guardado.",
+    "quem": "Escolha",
+    "fala": "Frescobol",
+    "voz": ""
+  },
+  {
+    "id": "D03",
+    "volta": "Desafio",
+    "quando": "Depois de D09 ou D10. Um jogo disponível ou D04. O telefone fica guardado.",
+    "quem": "Escolha",
+    "fala": "Xô, Pombo!",
+    "voz": ""
+  },
+  {
+    "id": "D04",
+    "volta": "Desafio",
+    "quando": "Depois de D09 ou D10. Um jogo disponível ou D04. O telefone fica guardado.",
+    "quem": "Escolha",
+    "fala": "Vou parar por aqui.",
+    "voz": ""
+  },
+  {
+    "id": "D05",
+    "volta": "Desafio",
+    "quando": "D04. Fim, sem consulta.",
+    "quem": "Aline",
+    "fala": "Até mais. Deixa o giz aqui?",
+    "voz": ""
+  },
+  {
+    "id": "B01",
+    "volta": "Desafio",
+    "quando": "D01 · Cabe Mais Um",
+    "quem": "Yasmin",
+    "fala": "Aquele da louça? Hummm… quatrocentos e cinquenta. Duvido!",
+    "voz": ""
+  },
+  {
+    "id": "B02",
+    "volta": "Desafio",
+    "quando": "D01 · Cabe Mais Um",
+    "quem": "Escolha",
+    "fala": "Vou contar meu recorde.",
+    "voz": ""
+  },
+  {
+    "id": "B03",
+    "volta": "Desafio",
+    "quando": "D01 · Cabe Mais Um",
+    "quem": "Escolha",
+    "fala": "Hoje eu guardo segredo.",
+    "voz": ""
+  },
+  {
+    "id": "B04",
+    "volta": "Desafio",
+    "quando": "B02 · 450 ou mais",
+    "quem": "Você",
+    "fala": "Fiz [pontos] no Cabe Mais Um.",
+    "voz": ""
+  },
+  {
+    "id": "B05",
+    "volta": "Desafio",
+    "quando": "B02 · 450 ou mais",
+    "quem": "Yasmin",
+    "fala": "Aaah, conseguiu! Empilha uma aqui pra eu ver?",
+    "voz": ""
+  },
+  {
+    "id": "B06",
+    "volta": "Desafio",
+    "quando": "B02 · 450 ou mais",
+    "quem": "Narração",
+    "fala": "Você põe uma tampa bem no meio da outra.",
+    "voz": ""
+  },
+  {
+    "id": "B07",
+    "volta": "Desafio",
+    "quando": "B02 · de 0 a 449",
+    "quem": "Você",
+    "fala": "Meu melhor foi [pontos].",
+    "voz": ""
+  },
+  {
+    "id": "B08",
+    "volta": "Desafio",
+    "quando": "B02 · de 0 a 449",
+    "quem": "Yasmin",
+    "fala": "Hahaha! A minha vó empilha mais que isso!",
+    "voz": "[riso] no lugar de “Hahaha!”."
+  },
+  {
+    "id": "B09",
+    "volta": "Desafio",
+    "quando": "B02 · sem partida terminada",
+    "quem": "Você",
+    "fala": "Ainda não tenho recorde.",
+    "voz": ""
+  },
+  {
+    "id": "B10",
+    "volta": "Desafio",
+    "quando": "B02 · sem partida terminada",
+    "quem": "Yasmin",
+    "fala": "Então segura aqui a de baixo que eu vou tentar botar mais uma.",
+    "voz": ""
+  },
+  {
+    "id": "B11",
+    "volta": "Desafio",
+    "quando": "B03 · sem contar",
+    "quem": "Yasmin",
+    "fala": "Tá bom. Samuca, me dá a outra tampa?",
+    "voz": ""
+  },
+  {
+    "id": "F01",
+    "volta": "Desafio",
+    "quando": "D02 · Frescobol",
+    "quem": "Samuel",
+    "fala": "Seiscentos, tu e tua dupla. Valendo!",
+    "voz": ""
+  },
+  {
+    "id": "F02",
+    "volta": "Desafio",
+    "quando": "D02 · Frescobol",
+    "quem": "Escolha",
+    "fala": "Vou contar meu recorde de dupla.",
+    "voz": ""
+  },
+  {
+    "id": "F03",
+    "volta": "Desafio",
+    "quando": "D02 · Frescobol",
+    "quem": "Escolha",
+    "fala": "Dessa vez eu passo.",
+    "voz": ""
+  },
+  {
+    "id": "F04",
+    "volta": "Desafio",
+    "quando": "F02 · 600 ou mais",
+    "quem": "Você",
+    "fala": "Nossa melhor pontuação foi [pontos].",
+    "voz": ""
+  },
+  {
+    "id": "F05",
+    "volta": "Desafio",
+    "quando": "F02 · 600 ou mais",
+    "quem": "Samuel",
+    "fala": "E a torcida vai à loucura!",
+    "voz": "Começa alto e imita a torcida de longe."
+  },
+  {
+    "id": "F06",
+    "volta": "Desafio",
+    "quando": "F02 · 600 ou mais",
+    "quem": "Narração",
+    "fala": "Aline e Yasmin batem palma.",
+    "voz": ""
+  },
+  {
+    "id": "F07",
+    "volta": "Desafio",
+    "quando": "F02 · de 0 a 599",
+    "quem": "Você",
+    "fala": "O máximo que a gente fez foi [pontos].",
+    "voz": ""
+  },
+  {
+    "id": "F08",
+    "volta": "Desafio",
+    "quando": "F02 · de 0 a 599",
+    "quem": "Samuel",
+    "fala": "Pô, já tava com a mão pra cima pra comemorar.",
+    "voz": ""
+  },
+  {
+    "id": "F09",
+    "volta": "Desafio",
+    "quando": "F02 · sem partida terminada",
+    "quem": "Você",
+    "fala": "Ainda não tenho recorde de dupla.",
+    "voz": ""
+  },
+  {
+    "id": "F10",
+    "volta": "Desafio",
+    "quando": "F02 · sem partida terminada",
+    "quem": "Samuel",
+    "fala": "Quer ver como eu faço o barulho da raquete? Poc, poc!",
+    "voz": "[baixo] na segunda batida, do outro lado."
+  },
+  {
+    "id": "F11",
+    "volta": "Desafio",
+    "quando": "F03 · sem contar",
+    "quem": "Samuel",
+    "fala": "Beleza. Acabou a transmissão.",
+    "voz": "[baixo] como se desligasse o microfone."
+  },
+  {
+    "id": "P01",
+    "volta": "Desafio",
+    "quando": "D03 · Xô, Pombo!",
+    "quem": "Yasmin",
+    "fala": "Novecentos! Mas fala a verdade, hein!",
+    "voz": ""
+  },
+  {
+    "id": "P02",
+    "volta": "Desafio",
+    "quando": "D03 · Xô, Pombo!",
+    "quem": "Samuel",
+    "fala": "Eu faço o pombo. Pru, pru!",
+    "voz": "O segundo “pru” quase vira risada."
+  },
+  {
+    "id": "P03",
+    "volta": "Desafio",
+    "quando": "D03 · Xô, Pombo!",
+    "quem": "Escolha",
+    "fala": "Vou contar meu recorde.",
+    "voz": ""
+  },
+  {
+    "id": "P04",
+    "volta": "Desafio",
+    "quando": "D03 · Xô, Pombo!",
+    "quem": "Escolha",
+    "fala": "Vou ficar só com a imitação.",
+    "voz": ""
+  },
+  {
+    "id": "P05",
+    "volta": "Desafio",
+    "quando": "P03 · 900 ou mais",
+    "quem": "Você",
+    "fala": "Fiz [pontos].",
+    "voz": ""
+  },
+  {
+    "id": "P06",
+    "volta": "Desafio",
+    "quando": "P03 · 900 ou mais",
+    "quem": "Samuel",
+    "fala": "Ih, perdi!",
+    "voz": "[baixo] “perdi” sai na voz do pombo."
+  },
+  {
+    "id": "P07",
+    "volta": "Desafio",
+    "quando": "P03 · 900 ou mais",
+    "quem": "Yasmin",
+    "fala": "Hahaha! Faz de novo, Samuca!",
+    "voz": "[riso] no lugar de “Hahaha!”."
+  },
+  {
+    "id": "P08",
+    "volta": "Desafio",
+    "quando": "P03 · de 0 a 899",
+    "quem": "Você",
+    "fala": "Meu recorde é [pontos].",
+    "voz": ""
+  },
+  {
+    "id": "P09",
+    "volta": "Desafio",
+    "quando": "P03 · de 0 a 899",
+    "quem": "Samuel",
+    "fala": "Então esse pedacinho de pão é meu. Pru!",
+    "voz": "[baixo] reivindica o pão de mentira."
+  },
+  {
+    "id": "P10",
+    "volta": "Desafio",
+    "quando": "P03 · sem partida terminada",
+    "quem": "Você",
+    "fala": "Ainda não tenho recorde nesse.",
+    "voz": ""
+  },
+  {
+    "id": "P11",
+    "volta": "Desafio",
+    "quando": "P03 · sem partida terminada",
+    "quem": "Yasmin",
+    "fala": "Quer ser o pombo também? Eu faço o xô.",
+    "voz": ""
+  },
+  {
+    "id": "P12",
+    "volta": "Desafio",
+    "quando": "P04 · sem contar",
+    "quem": "Samuel",
+    "fala": "Pru.",
+    "voz": "[baixo] quase sem abrir a boca."
+  },
+  {
+    "id": "D11",
+    "volta": "Desafio",
+    "quando": "Logo após B04, B07, F04, F07, P05 ou P08, só se [pontos] superar o último número dito nesse jogo. Retomar a resposta da dupla.",
+    "quem": "Samuel",
+    "fala": "Peraí, da outra vez era [antes]! Tu treinou escondido!",
+    "voz": ""
+  },
+  {
+    "id": "Z01",
+    "volta": "Fecho",
+    "quando": "Epílogo, só se V412. Frase de lembrança do favor.",
+    "quem": "Narração",
+    "fala": "No jogo da Yasmin e do Samuel, é só cair na estrela que as tampinhas trocam de mão.",
+    "voz": ""
+  },
+  {
+    "id": "Z02",
+    "volta": "Fecho",
+    "quando": "Epílogo, só se V413. Frase de lembrança do favor.",
+    "quem": "Narração",
+    "fala": "No jogo da Yasmin e do Samuel, quem cai na estrela muda de lugar e deixa a tampinha onde estava.",
+    "voz": ""
+  }
+]

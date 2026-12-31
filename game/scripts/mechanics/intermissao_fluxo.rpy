@@ -38,6 +38,7 @@ label im_intermissao(semana):
     if im_bloco_concluido(semana, "principal"):
         return
     $ im_iniciar(semana)
+    $ jogos_convite_adiado(semana)
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)
@@ -131,6 +132,7 @@ label im_executar(semana, valor):
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
         $ cenario_exibir(im_cenario_clinico)
+    call jogos_depois(im_op) from _im_jogos_depois
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ renpy.dynamic("im_valeu")
     $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
@@ -256,6 +258,7 @@ label im_ponto_parada(semana):
         call ligacao_davi_s6 from _im_parada_ligacao_davi
     call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
+    call jogos_fim_de_semana(semana) from _im_parada_jogos
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.
         call rede_convite_semana7 from _rede_convite_semana7
@@ -386,8 +389,8 @@ label pista_lembrar(pid):
 # -------------------------------
 label im_generico_abertura:
     if im_semana_atual == 1:
-        "{i}Tempo livre. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o tempo não cobre tudo: escolher também é deixar algo de fora.{/i}"
-        "{i}Ajudar, observar e estudar cansam; descansar recupera. Nada aqui é obrigatório para aprender: é o seu tempo.{/i}"
+        "{i}Agora você tem um tempo livre. No mapa dá para ver quem está em cada lugar e o que dá para fazer por lá. Confira quantos minutos leva cada atividade, porque não dá tempo de fazer tudo.{/i}"
+        "{i}Você gasta energia quando ajuda alguém, observa ou estuda. Se precisar recuperar energia, pode descansar. Dá para aprender o que o estágio exige mesmo sem fazer nenhuma dessas atividades.{/i}"
     elif energia_cansaco():
         "{i}A semana pesou. Hoje o tempo livre é mais curto.{/i}"
     return
