@@ -141,3 +141,10 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 **30/12, 21h45.** O dono votou na página da abertura e do mar: gostou de tudo, com três trocas de lugar. A conversa do Rafa vai para a cozinha, o nome na areia fica com a Joice, mais tarde e opcional, e a onda que apaga o escrito vira a passagem de janeiro para fevereiro. Itens H16, H17, H18, M10 e M11, e C14 ampliada, nas [decisões](decisoes.md). Frentes 3F e 3G.
 
 **30/12, 23h.** A segunda passada da Rua da Ladeira está fechada em [final-2.md](achados/implementacao/comunidade/final-2.md): Samuel faz dupla com a Yasmin, a vista é da laje dele, quatro pessoas do elenco passam por lá e a piada do Pingo usa a ideia dos jogos do celular. O dono vê o menino, a vista e os planos antes de entrar no jogo.
+
+## 30/12/2026, 23h35
+
+- **Ladeira:** aprovada pelo dono, com o Samuel de tranças e a vista "A curva". Direção plano a plano em `comunidade/direcao.md`.
+- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aberta ao dono, à espera do voto. Revisão do Astra em curso.
+- **Mar (3G):** `6ce07e4f`, com 60 quadros por segundo também na inscrição. Último retoque na espuma. Revisão do Opus em curso sobre `414c5afd`.
+- **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
