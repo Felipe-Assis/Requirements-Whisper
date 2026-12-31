@@ -197,8 +197,8 @@ transform autosave_feedback_entrada:
 
 screen autosave_feedback():
     zorder 180
-    # O jogo já foi salvo. A mensagem espera junto dos outros avisos, sem cobrir a leitura.
-    if not renpy.get_screen("ladeira_camera") and not hud_avisos_esperam():
+    # O jogo já foi salvo. A mensagem espera junto dos outros avisos, sem cobrir a leitura nem a faixa da viagem.
+    if not renpy.get_screen("ladeira_camera") and not renpy.get_screen("im_transicao") and not hud_avisos_esperam():
         timer 1.8 action Hide("autosave_feedback")
 
         if not main_menu and not _menu:

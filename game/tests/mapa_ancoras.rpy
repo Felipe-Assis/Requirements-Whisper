@@ -87,11 +87,11 @@ testsuite mapa_ancoras_inspecao:
         $ rw_ft_info["duracao"] = 30.0
         $ rw_ft_info["relogio"] = False
         $ rw_ft_cartao = False
-        # O aviso "Jogo salvo" some no meio das duas capturas.
-        $ _autosave = False
         run Jump("rw_fachadas_transicao_direta")
         pause until screen "im_transicao"
-        pause 0.5
+        # A conquista do começo da partida precisa sair antes da primeira captura.
+        pause 8.0
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_caixa") is None
         screenshot rw_insp.cap("trajeto_estatico_1")
         pause 0.5
         screenshot rw_insp.cap("trajeto_estatico_2")
