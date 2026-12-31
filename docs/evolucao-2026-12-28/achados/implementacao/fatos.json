@@ -272,5 +272,13 @@
     "contas": {"nome": "Contas", "icone": "cesta", "cor": "#6d7f86", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:38"},
     "portal": {"nome": "Portal", "icone": "livro", "cor": "#274b73", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:39"},
     "tocador": {"nome": "Tocador", "icone": "som", "cor": "#2b2140", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:40"}
+  },
+  "missao_robo": {
+    "semanas": {"sala do Pontes": "3 a 8", "largo no alto da Rua da Ladeira": "4 a 8, chegando até as 19h", "mural": "5 a 8", "excecao": "Na semana 8 a sala e o largo podem ser no mesmo dia"},
+    "visitantes_do_largo": {"4": "Edson, até 15h30", "5": "Seu Ademar", "6": "Rafa", "7": "Rayane"},
+    "desafios": {"Cabe Mais Um": {"abre": "semana 3", "meta": 450}, "Frescobol": {"abre": "semana 4", "meta": 600}, "Xô, Pombo!": {"abre": "semana 5", "meta": 900}},
+    "pingo": "10 pontos em Xô, Pombo! da semana 5 em diante, só para quem conhece o Bento",
+    "criancas": "Yasmin e Samuel nunca viram contato, não estão no Papo nem na tabela dos jogos; Aline sempre por perto; fotos bloqueadas no largo",
+    "fonte": "docs/evolucao-2026-12-28/achados/implementacao/pedidos/criancas.md"
   }
 }
