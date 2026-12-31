@@ -37,7 +37,7 @@ label scene_21_avaliacao_final:
     # Transição: trajeto até o instituto
     $ set_time(14, 0)
     play sound "audio/effects/bus.ogg"
-    scene bg onibus_tarde
+    scene bg onibus_dia
     with fade
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 

@@ -25,6 +25,7 @@ image bg escritorio_festa_bolo = "images/bg/profundidade/escritorio_festa_bolo.w
 image bg quarto_noite_mesa = "images/bg/profundidade/quarto_noite_mesa.webp"
 image bg cozinha_noite_mesa = "images/bg/profundidade/cozinha_noite_mesa.webp"
 image bg transito_manha_ponto = "images/bg/profundidade/transito_manha_ponto.webp"
+image bg onibus_dia = onibus_por_dentro("tarde", "dia")
 image bg onibus_tarde = onibus_por_dentro("tarde")
 image bg onibus_noite = onibus_por_dentro("noite")
 
@@ -84,9 +85,9 @@ init python:
             Transform(Solid("#23282d", xysize=(largura + 28, 10)), pos=(16, altura + 46)),
             xysize=(largura + 60, altura + 60))
 
-    def onibus_por_dentro(periodo):
+    def onibus_por_dentro(periodo, rua=None):
         """O ônibus em primeiro plano e a cidade correndo atrás dos vidros."""
-        faixa = "images/bg/profundidade/onibus_cidade_%s.webp" % periodo
+        faixa = "images/bg/profundidade/onibus_cidade_%s.webp" % (rua or periodo)
         return Fixed(
             ConditionSwitch("persistent.vida_movimento", At(HBox(faixa, faixa), onibus_janela), "True", faixa),
             "images/bg/profundidade/onibus_%s.webp" % periodo,
@@ -109,6 +110,7 @@ init python:
         "bg quarto_noite_mesa": "bg quarto_noite",
         "bg cozinha_noite_mesa": "bg cozinha_noite",
         "bg transito_manha_ponto": "bg transito_manha",
+        "bg onibus_dia": "bg transito_tarde",
         "bg onibus_tarde": "bg transito_tarde",
         "bg onibus_noite": "bg transito_noite",
         "bg ponto_noite": "bg transito_noite",

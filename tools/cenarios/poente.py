@@ -1,22 +1,36 @@
-"""Fim de tarde nos planos abertos da torre, com as cores que o mesmo lugar já tem em outra arte.
+"""A mesma arte em outra hora da tarde, com as cores de um par que já existe nas duas luzes.
 
 Uso: py -3 tools/cenarios/poente.py
-Compara duas artes de mesmo enquadramento, uma de dia e outra de sol baixo, e aplica a mesma troca de cor
-ao plano aberto de dia. O desenho não muda: móveis, gente e telas ficam onde estavam.
+Compara duas artes de mesmo enquadramento, uma em cada luz, e aplica a mesma troca de cor a outra arte.
+A ordem do par diz o sentido: de dia para sol baixo ou o contrário. O desenho não muda: móveis, gente e telas ficam onde estavam.
 """
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 IMAGENS = Path(__file__).resolve().parents[2] / "game/images"
 N = 17
+# De, para, artes e, quando a troca lava a cor, quanto devolver de saturação e contraste.
 TROCAS = (
     ("planos/central_baia_fundo.webp", "planos/central_baia_poente_fundo.webp",
      {"evolucao/interiores/farol_central_dia_ocupado.png": "evolucao/interiores/farol_central_poente_ocupado.webp"}),
     ("bg/compasso_escritorio_tarde.png", "bg/compasso_escritorio_festa.png",
      {"bg/compasso_escritorio_tarde.png": "bg/compasso_escritorio_poente.webp",
       "bg/compasso_escritorio_tarde_ocupado.png": "bg/compasso_escritorio_poente_ocupado.webp"}),
+    # A madeira vem do coworking e o céu da janela, da torre.
+    ("bg/startup_coworking_manha.png bg/compasso_escritorio_tarde.png", "bg/startup_coworking_tarde.png bg/compasso_escritorio_festa.png",
+     {"bg/escritorio_interior_tarde_ocupado.png": "bg/escritorio_interior_poente_ocupado.webp"}),
+    ("bg/casarao_exterior_manha.png", "bg/casarao_exterior_tarde.png",
+     {"bg/republica_exterior_manha.png": "bg/republica_exterior_tarde.png",
+      "movimento/mov_republica_tras_dia.webp": "movimento/mov_republica_tarde_tras.webp",
+      "movimento/mov_republica_ceu_dia.webp": "movimento/mov_republica_tarde_ceu.webp"}),
+    ("bg/casarao_exterior_manha.png", "bg/casarao_exterior_tarde.png",
+     {"evolucao/interiores/startup_terraco_dia.png": "evolucao/interiores/startup_terraco_poente.webp"}, 1.3, 1.0),
+    ("bg/casarao_exterior_tarde.png", "bg/casarao_exterior_manha.png",
+     {"cidade/casarao_tarde_gente.webp": "cidade/casarao_tarde_gente_dia.webp",
+      "cidade/torre_tarde_gente.webp": "cidade/torre_tarde_gente_dia.webp",
+      "bg/profundidade/onibus_cidade_tarde.webp": "bg/profundidade/onibus_cidade_dia.webp"}, 1.45, 1.12),
 )
 
 
@@ -49,11 +63,14 @@ def tabela(dia, poente):
 
 
 def main():
-    for dia, poente, artes in TROCAS:
-        cor = tabela(abre(dia)[::2, ::2], abre(poente)[::2, ::2])
+    for dia, poente, artes, *realce in TROCAS:
+        cor = tabela(*(np.concatenate([abre(n)[::2, ::2].reshape(-1, 3) for n in par.split()]) for par in (dia, poente)))
         for entra, sai in artes.items():
             arte = sum(w[..., None] * cor[lugar] for lugar, w in cantos(abre(entra)))
-            Image.fromarray(arte.clip(0, 255).astype("uint8")).save(IMAGENS / sai, quality=92, method=6)
+            arte = Image.fromarray(arte.clip(0, 255).astype("uint8"))
+            if realce:
+                arte = ImageEnhance.Contrast(ImageEnhance.Color(arte).enhance(realce[0])).enhance(realce[1])
+            arte.save(IMAGENS / sai, quality=92, method=6)
             print(sai)
 
 

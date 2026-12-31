@@ -8,6 +8,7 @@
 # Campos de um plano (o id é o nome do arquivo em images/cidade/):
 #   "tipo": "metro", "onibus", "calcada", "campus", "fachada" ou "interno";
 #   "luz": períodos em que serve (time_period);
+#   "poente": True quando a arte é de sol baixo; antes disso entra o mesmo desenho em <id>_dia;
 #   "chuva": True só nos planos de chuva;
 #   "lugar": lugar de MAPA_LUGARES (fachada e interno);
 #   "bairros": onde o trecho faz sentido (vazio = qualquer trajeto do tipo);
@@ -127,7 +128,7 @@ init 1 python:
         # ---- fachadas com movimento
         "torre_manha_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("manha",), "olhar": (0.3, 1.0, 1.12, 0.5, 0.4, 1.06), "passa": "esquerda",
             "som": "bg transito_manha", "falas": [_("Na porta da torre, os crachás já estão na mão de todo mundo.")]},
-        "torre_tarde_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("tarde",), "olhar": (0.6, 0.5, 1.06, 0.4, 0.8, 1.14), "passa": "esquerda",
+        "torre_tarde_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("tarde",), "poente": True, "olhar": (0.6, 0.5, 1.06, 0.4, 0.8, 1.14), "passa": "esquerda",
             "som": "bg transito_tarde", "falas": [_("A torre devolve o sol da tarde nos vidros, e o mate passa gelado na calçada.")]},
         "torre_noite_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("noite",), "olhar": (0.5, 0.0, 1.16, 0.5, 0.8, 1.10),
             "som": "bg transito_noite", "falas": [_("Sobraram poucas janelas acesas na torre. No saguão, a limpeza já começou.")]},
@@ -135,7 +136,7 @@ init 1 python:
             "som": "chuva", "falas": [_("Debaixo da marquise, uma fila de guarda-chuvas se fecha ao mesmo tempo.")]},
         "casarao_manha_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("manha",), "olhar": (0.0, 0.5, 1.10, 0.6, 0.5, 1.14), "passa": "direita",
             "som": "bg transito_manha", "falas": [_("O portão verde já está aberto, e o cheiro de café chega à calçada.")]},
-        "casarao_tarde_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("tarde",), "olhar": (0.8, 0.5, 1.14, 0.3, 0.5, 1.06), "passa": "esquerda",
+        "casarao_tarde_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("tarde",), "poente": True, "olhar": (0.8, 0.5, 1.14, 0.3, 0.5, 1.06), "passa": "esquerda",
             "som": "bg transito_tarde", "falas": [_("A sombra da árvore já cobre metade da fachada amarela do casarão.")]},
         "casarao_noite_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("noite",), "olhar": (0.5, 0.8, 1.06, 0.5, 0.2, 1.14),
             "som": "bg transito_noite", "falas": [_("As janelas do casarão ainda estão acesas. Lá embaixo, o café recolhe as cadeiras.")]},

@@ -249,7 +249,8 @@ init python:
                 def arquivo(nome):
                     if nome == "nuvens" or nome in RW_AMBIENTES_SEM.get(self.lugar, ()) or (tarde and nome == "longe"):
                         return "images/movimento/mov_%s.webp" % ("nuvens" if nome == "nuvens" else "sem_" + nome)
-                    if tarde and nome != "luzes":
+                    # Quando o desenho da tarde é o mesmo da manhã, as máscaras também são.
+                    if tarde and renpy.loadable(pasta + "tarde_" + nome + ".webp"):
                         return pasta + "tarde_" + nome + ".webp"
                     return pasta + nome + ("_" + hora if nome in horas else "") + ".webp"
                 # Oito, o que todo WebGL garante. A ordem é a do shader.

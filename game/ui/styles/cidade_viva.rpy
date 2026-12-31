@@ -36,9 +36,12 @@ init 1 python:
         CAMERA, PASSA = 9.0, 3.4
 
         def __init__(self, pid, **properties):
-            super(RwRua, self).__init__(cidade_arquivo(pid), parado=Transform(cidade_arquivo(pid), xysize=(1920, 1080)), **properties)
-            self.pid = pid
             p = CIDADE_PLANOS[pid]
+            arte = cidade_arquivo(pid)
+            if p.get("poente"):
+                arte = ConditionSwitch("sol_baixo()", arte, "True", cidade_arquivo(pid + "_dia"))
+            super(RwRua, self).__init__(cidade_arquivo(pid), parado=Transform(arte, xysize=(1920, 1080)), **properties)
+            self.pid = pid
             self.pessoa = None
             if p.get("passa"):
                 self.pessoa = Transform("images/cidade/passante_%s.webp" % CIDADE_PASSANTES[p["passa"]][0], zoom=1.1, blur=8.0,

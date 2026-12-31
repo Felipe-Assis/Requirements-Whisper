@@ -12,7 +12,7 @@ init python:
 
 label st_tunel_volta:
     $ renpy.dynamic("rw_audio_activity")
-    scene bg onibus_tarde
+    scene bg onibus_dia
     show st_ceo neutral at planos_pessoa(*ST_TUNEL_LUGAR["st_ceo"])
     show st_qualidade neutral at planos_pessoa(*ST_TUNEL_LUGAR["st_qualidade"])
     with fade

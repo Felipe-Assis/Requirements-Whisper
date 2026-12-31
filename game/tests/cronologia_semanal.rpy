@@ -133,7 +133,7 @@ testsuite cronologia_semanal:
         advance until screen "st_letra_bia"
         click id "st_letra_ficar"
         advance until "Quinta-feira, 14h20"
-        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg onibus_tarde")
+        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg onibus_dia")
         assert eval im_dados(8)["inicio"] == (13, 30) and im_fim == (17, 0)
 
     testcase revisao_de_sexta:

@@ -262,5 +262,6 @@ init 900 python:
         ("central_atendimento_tarde", "farol_central_dia_ocupado", "farol_central_poente_ocupado"),
         ("compasso_escritorio_tarde", "compasso_escritorio_tarde", "compasso_escritorio_poente"),
         ("compasso_escritorio_tarde_ocupado", "compasso_escritorio_tarde_ocupado", "compasso_escritorio_poente_ocupado"),
+        ("escritorio_interior_tarde_ocupado", "escritorio_interior_tarde_ocupado", "escritorio_interior_poente_ocupado"),
     ):
         renpy.image("bg " + _rw_nome, ConditionSwitch("sol_baixo()", rw_telas(_rw_poente), "True", rw_telas(_rw_dia)))

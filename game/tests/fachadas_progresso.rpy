@@ -55,6 +55,28 @@ testsuite fachadas_progresso:
         assert not screen "cenario_endereco"
         assert eval rw_fachada_antes == (game_hour, game_minute, energia_diaria)
 
+    testcase toda_fachada_tem_arte_e_som:
+        parameter lugar = ["republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia", "predio_projeto", "instituto", "torre_vertice", "casarao"]
+        parameter hora = [9, 15, 18, 19]
+        $ set_time(hora, 0)
+        assert eval renpy.loadable(cenario_fachada(lugar))
+        assert eval rw_audio_resolve("bg " + cenario_fachada(lugar).rsplit("/", 1)[-1][:-4], "startup", "im_intermissao") is not None
+
+    testcase sol_baixo_so_no_fim_da_tarde:
+        assert eval all(renpy.loadable(cidade_arquivo(i + "_dia")) for i, p in CIDADE_PLANOS.items() if p.get("poente"))
+        $ set_time(14, 0)
+        assert eval cenario_fachada("casarao").endswith("casarao_exterior_manha.png") and cenario_cafe_luz("startup_terraco_dia") == "startup_terraco_dia"
+        $ set_time(18, 20)
+        assert eval cenario_fachada("casarao").endswith("casarao_exterior_tarde.png") and cenario_cafe_luz("startup_terraco_dia") == "startup_terraco_poente"
+        assert eval rw_audio_resolve("bg startup_terraco_poente", "startup", "im_intermissao") is not None
+
+    testcase casa_no_fim_da_tarde:
+        $ set_time(18, 40)
+        assert eval cenario_fachada("republica").endswith("republica_exterior_tarde.png")
+        assert eval all(renpy.loadable(i.filename) for i in rw_ambiente(cenario_fachada("republica")).camadas())
+        $ set_time(17, 0)
+        assert eval cenario_fachada("republica").endswith("republica_exterior_manha.png")
+
     testcase consulta_explicitamente_forcada:
         parameter lugar = ["bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"]
         $ rw_cn_lugar, rw_cn_hora = lugar, 19

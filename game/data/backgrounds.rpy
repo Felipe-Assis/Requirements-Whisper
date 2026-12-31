@@ -78,6 +78,7 @@ image bg startup_coworking_tarde = bg_cobrir("images/bg/startup_coworking_tarde.
 image bg startup_coworking_noite = bg_cobrir("images/bg/startup_coworking_noite.png")
 image bg startup_terraco_noite = bg_cobrir("images/bg/startup_terraco_noite.png")
 image bg startup_terraco_dia = bg_cobrir("images/evolucao/interiores/startup_terraco_dia.png")
+image bg startup_terraco_poente = bg_cobrir("images/evolucao/interiores/startup_terraco_poente.webp")
 image bg demo_day_auditorio = bg_cobrir("images/bg/demo_day_auditorio.png")
 image bg central_atendimento_manha = bg_cobrir("images/evolucao/interiores/farol_central_dia_ocupado.png", largura=1672, altura=941)
 image bg central_atendimento_tarde = bg_cobrir("images/evolucao/interiores/farol_central_dia_ocupado.png", largura=1672, altura=941)
