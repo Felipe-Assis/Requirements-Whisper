@@ -293,3 +293,5 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Regra das ilustrações:** nenhum `call` de label entre `cg_mostrar` e `cg_retirar`; `tools/test_cgs.py` confere o roteiro inteiro a cada junção.
 - [ ] **Lote 2 (31/12, 8h10):** 2C (`42f69b6b`) e tempo livre da 3C (`bbc06011`) em prova. Depois: 2B (leitura cruzada no notebook, largura das fotos de grupo), J18, 3B primeira parte (`33c76e49`, em revisão), J19 (correções, com `evo/mapa-arte` `f4cc8d46`).
 - [ ] **Nina (J19):** conferir na junção as quatro roupas: vestido no concurso, folhagem no cineclube, uniforme no campeonato e andorinhas (`passeio_*`) no lugar de `alternativo_*`.
+- [ ] **Sons dos lugares:** `evo/sons` `b1e7b702` aprovada pela coordenação em 31/12, entra no lote 3. O dono ainda não ouviu: pôr as cinco prévias (`X:/dev-tmp/requirements-whisper/evolucao/sons-d99669/entrega/*.ogg`) no guia do fim da onda. O patch da J19 vai com a história.
+- [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
