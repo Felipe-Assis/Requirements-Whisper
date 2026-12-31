@@ -65,7 +65,7 @@ init 13 python:
                 r["quem"] = AGENDA_MENTORES[c["rota"]]
                 r["fala"] = agenda_fala_abertura(semana, c["rota"])
                 r["voz_id"] = "semana_" + _retomada_hash.md5(r["fala"].encode("utf-8")).hexdigest()[:8]
-                r["voz_pendente"] = True
+                r["voz_pendente"] = 10
         return r
 
     def retomada_depois_de_carregar():
@@ -83,6 +83,22 @@ init 13 python:
     config.start_callbacks.append(retomada_esquecer)
     config.after_load_callbacks.append(retomada_depois_de_carregar)
 
+    def retomada_tocar():
+        r = retomada_volta.dados
+        if not r or not r.get("voz_pendente"):
+            return
+        if renpy.is_skipping():
+            r["voz_pendente"] = 0
+            return
+        arquivo = rw_voz_arquivo(r["voz_id"], baixar=True)
+        if arquivo:
+            renpy.music.play(arquivo, channel="voice", loop=False)
+        # Só a versão web pode abrir o resumo enquanto a fala ainda está a caminho.
+        if not arquivo and renpy.emscripten and rw_voz_arquivo(r["voz_id"], pedido=True):
+            r["voz_pendente"] -= 1
+        else:
+            r["voz_pendente"] = 0
+
     def retomada_acompanhar():
         # A tela só existe enquanto há o que mostrar, porque o motor só respeita o modal da tela de fora.
         # Ela dá lugar à pergunta de sair do jogo, que fica numa camada mais baixa.
@@ -91,11 +107,7 @@ init 13 python:
             renpy.show_screen("retomada_resumo")
             # O resumo é novo mesmo quando a fala de baixo volta de um save.
             # A pergunta de sair pode ocultá-lo e mostrá-lo de novo.
-            r = retomada_volta.dados
-            if r.pop("voz_pendente", False) and not renpy.is_skipping():
-                arquivo = rw_voz_arquivo(r["voz_id"], baixar=True)
-                if arquivo:
-                    renpy.music.play(arquivo, channel="voice", loop=False)
+            retomada_tocar()
         elif not mostrar and renpy.get_screen("retomada_resumo"):
             rw_voz_cortar()
             renpy.hide_screen("retomada_resumo")
@@ -107,6 +119,8 @@ screen retomada_resumo():
     modal True
     zorder 500
     if retomada_volta.dados:
+        if retomada_volta.dados.get("voz_pendente"):
+            timer 1.0 repeat True action Function(retomada_tocar)
         use retomada_painel(retomada_volta.dados)
 
 screen retomada_painel(r):

@@ -847,7 +847,7 @@ screen history():
 
                             if h.who:
                                 use livro_marca(h, tam)
-                                $ gravacao = rw_voz_arquivo(h.voice.tlid) if h.voice else None
+                                $ gravacao = rw_voz_arquivo(h.voice.tlid, pedido=True) if h.voice else None
                                 if gravacao:
                                     textbutton _("Repetir"):
                                         id ("historico_repetir_%d" % i)

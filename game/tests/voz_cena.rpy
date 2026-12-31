@@ -8,6 +8,14 @@ label rw_voz_teste:
     "Depois da voz."
     return
 
+label rw_voz_menu:
+    menu:
+        developer_requirements "Qual deles?" id rw_voz_pergunta
+        "O primeiro.":
+            pass
+    "Depois do menu."
+    return
+
 testsuite voz_cena:
     before testcase:
         if not screen "main_menu":
@@ -38,6 +46,10 @@ testsuite voz_cena:
         $ RW_AUDIO_LOG[:] = []
 
     after testcase:
+        if eval hasattr(renpy, "_voz_web"):
+            python hide:
+                renpy.emscripten, renpy.exists, renpy.webloader.enqueue, renpy.loader.remote_files = renpy._voz_web
+                del renpy._voz_web, renpy._voz_baixou, renpy._voz_pedidos
         $ renpy.stop_skipping()
         if eval rw_teste_parar_na_fachada in config.all_character_callbacks:
             $ config.all_character_callbacks.remove(rw_teste_parar_na_fachada)
@@ -123,6 +135,7 @@ testsuite voz_cena:
         assert eval renpy.music.get_playing("voice") == rw_tom
         keysym "game_menu"
         pause until screen "say"
+        assert eval not renpy.music.is_playing("voice")
         assert "Uhum. Vou conferir com você."
 
     testcase historico_so_repete_as_gravadas:
@@ -182,6 +195,28 @@ testsuite voz_cena:
         pause until "Esta linha continua sem som." timeout 8
         assert eval not renpy.music.is_playing("voice")
 
+    testcase automatico_sem_voz:
+        parameter ausente = [True, False]
+        $ persistent.rw_voz_cenas = ausente
+        if eval ausente:
+            advance until "Esta linha continua sem som."
+        else:
+            advance until "Mais uma vez."
+        $ _preferences.afm_time = .1
+        run Preference("auto-forward", "enable")
+        pause until "Depois da voz." timeout 8
+        assert eval not renpy.music.is_playing("voice")
+
+    testcase fala_em_menu:
+        $ RW_VOZ_CENAS["rw_voz_pergunta"] = dict(quem="developer_requirements", arquivo=rw_tom)
+        run Jump("rw_voz_menu")
+        pause until screen "choice"
+        assert eval renpy.music.get_playing("voice") == rw_tom
+        assert id "voz_repetir"
+        click "O primeiro."
+        pause until "Depois do menu."
+        assert eval not renpy.music.is_playing("voice")
+
     testcase pular:
         advance until "Uhum. Vou conferir com você."
         $ _preferences.skip_unseen = True
@@ -216,7 +251,7 @@ testsuite voz_cena:
         assert eval not rw_pausa
 
     testcase retomada:
-        parameter modo = ["partida", "menu", "ausente", "leitura"]
+        parameter modo = ["partida", "menu", "ausente", "leitura", "web"]
         $ persistent.rw_retomada_ativa = True
         $ persistent.texto_maior = modo == "menu"
         $ chosen_job = "startup"
@@ -236,11 +271,38 @@ testsuite voz_cena:
         else:
             if eval modo == "leitura":
                 $ _preferences.self_voicing = "debug"
+            if eval modo == "web":
+                python hide:
+                    renpy._voz_web = (renpy.emscripten, renpy.exists, renpy.webloader.enqueue, renpy.loader.remote_files)
+                    renpy._voz_baixou = False
+                    renpy._voz_pedidos = []
+                    renpy.loader.remote_files = {rw_tom: dict(type="voice", size=0)}
+                    renpy.exists = lambda f: renpy._voz_baixou if f == rw_tom else renpy._voz_web[1](f)
+                    renpy.webloader.enqueue = lambda *args: renpy._voz_pedidos.append(args)
+                    renpy.emscripten = True
             run FileLoad("8-4", slot=True, confirm=False)
         pause until screen "retomada_resumo" timeout 15
         assert id "retomada_fala"
         pause .3
-        if eval modo in ("ausente", "leitura"):
+        if eval modo == "web":
+            assert eval not renpy.music.is_playing("voice") and (rw_tom, "voice", None) in renpy._voz_pedidos
+            $ renpy._voz_baixou = True
+            pause until id "retomada_repetir" timeout 4
+            assert eval renpy.music.get_playing("voice") == rw_tom
+            run Stop("voice", fadeout=0)
+            pause 1.2
+            assert eval not renpy.music.is_playing("voice")
+            click id "retomada_continuar"
+            pause until not screen "retomada_resumo"
+            run Jump("rw_voz_teste")
+            advance until "Uhum. Vou conferir com você."
+            $ renpy._voz_baixou = False
+            run ShowMenu("history")
+            pause until screen "history"
+            assert "Repetir"
+            assert eval rw_voz_amostra() == rw_tom
+            keysym "game_menu"
+        elif eval modo in ("ausente", "leitura"):
             assert not id "retomada_repetir"
             assert eval not renpy.music.is_playing("voice")
             keysym "game_menu"

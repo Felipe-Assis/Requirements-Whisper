@@ -320,8 +320,11 @@ init 20 python:
         cid = rw_audio_character
         text = _rw_audio_re.sub(r"\{[^}]*\}", "", what or "").strip()
         key = (renpy.get_filename_line(), cid, text)
+        # Ao fechar Objetos desta sala, a mesma fala volta por from_current.
         if store.rw_audio_last_voice == key:
+            store._rw_voz_repetida = renpy.get_translation_identifier()
             return
+        store._rw_voz_repetida = None
         store.rw_audio_last_voice = key
         store.rw_audio_line += 1
         # Efeitos narrados têm ação e fonte explícitas; não saem de getters/UI.
