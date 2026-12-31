@@ -337,3 +337,27 @@ Em 31/12/2026, sete lotes de junção passavam à frente da fila comum e cada um
 Em 31/12/2026, 49 pessoas ganharam uma gravação de referência com emoção. Seis não passaram e sete passaram com o tom muito acima da voz aprovada: o Heitor, que é calmo, foi de 146 para 201 Hz. As emoções `surprise` e `elation`, com `!!`, empurram a voz para o agudo, e a faixa de tom do elenco é larga porque vale para as falas da cena.
 
 **Regra prática:** na gravação de referência, use a emoção do temperamento da pessoa e aceite só até 3,5 semitons de distância do centro da faixa dela. Confira o tom de cada uma antes de trocar a matriz. Está em [vozes](vozes/README.md).
+
+## Matriz de voz com tom médio certo pode ter gritos
+
+Em 31/12/2026, as sete falas do Sérgio foram recusadas por tom e semelhança. A mediana da matriz dele era boa (94 Hz), mas um décimo dela passava de 419 Hz, e toda fala copiava o grito.
+
+**Regra prática:** ao aceitar uma matriz, confira também o percentil 90 do tom: acima de 1,8 vez a mediana, recuse. Se quase todas as falas de uma pessoa são recusadas, meça a matriz antes de mexer nas falas.
+
+## Fala recusada não é refeita sozinha
+
+Em 31/12/2026, o `gera.py` pulava as falas em "revisar" porque o recibo tinha a mesma chave. Para gravar de novo sem mudar a direção, mova o WAV e o recibo para fora da pasta de saída. Mudar trecho, emoção ou matriz muda a chave e já basta.
+
+## Aviso que aparece por cima da viagem
+
+Em 31/12/2026, o aviso "Jogo salvo" cobria a dica de pular durante o trajeto no mapa. A captura do teste mostrou o que parecia só um teste velho. O aviso agora espera a tela `im_transicao` sair (`93847038`, caso `movimento_reduzido_trajeto_estatico`).
+
+**Regra prática:** aviso rápido novo precisa esperar as telas de transição. Antes de culpar o teste, abra a captura da falha.
+
+## `_()` com `.format()` não traduz
+
+`_("{x} (Esc)").format(x=y)` só marca o texto para extração: o botão fica em português mesmo com a tradução pronta. Use `__("{x} (Esc)").format(x=__(y))`. A releitura de 31/12/2026 achou 136 casos.
+
+## Trocar a letra do jogo não troca só a letra do jogo
+
+Em 31/12/2026, a letra nova das falas entrou também em botões do celular, do notebook e do sistema antigo, porque os estilos herdam uns dos outros. A busca por nome de fonte não via isso. A guarda `tools/test_regra_de_tela.py` agora segue a herança; ela achou 50 casos na versão que parecia pronta.

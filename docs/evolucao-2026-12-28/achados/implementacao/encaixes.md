@@ -403,5 +403,9 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [x] **História, segunda leva:** na junção em `a6b3a893`, 122.716 para 123.148 palavras. A terceira leva, com trechos da Saúde que ainda resumem, está com o Astra.
 - [x] **Ligações relidas:** na junção em `ed34cf35`. Faltam os dois casos de duas ligações no mesmo dia, o print da Ladeira e o avanço automático (`relatorios/rev-3e-3.md`).
 - [x] **"Jogo salvo" na viagem:** cobria a dica de pular; agora espera a chegada (`93847038`).
-- [ ] Repetir o medidor de linhas (`costura-telas/pranchas-2/medir.rpy`) quando as falas da terceira leva entrarem.
+- [x] Medidor de linhas repetido com as falas da terceira leva: 11.118 blocos, nenhum corte (`7bcd55d0`).
 - [ ] Dono ouvir os sons ao abrir e fechar celular, documentos e atividades: ficaram mais frequentes, e na rodada 12 ele os achou abafados.
+- [x] **História, terceira leva:** na junção em `e5a1204d`, 123.149 para 123.240 palavras. A costura da história está completa. Textos para o inglês em `entregas/costura/textos-novos-historia.md`.
+- [x] **Letra certa dentro dos aparelhos e seis alinhamentos:** na junção em `1a5d5d48`, com guarda que segue o estilo herdado. O Astra fez depois da releitura do Opus (`relatorios/rev-telas-2.md`).
+- [ ] **Voz do Sérgio:** as sete falas foram recusadas porque a matriz tinha trechos em 419 Hz. Matriz nova a partir da voz aprovada, no fim da fila (`EVO/vozes/sergio`). Se nenhuma servir, as falas ficam sem voz.
+- [ ] 118 textos com `_()` e `.format()` fora das telas costuradas não traduzem: `entregas/costura/textos-sem-traducao.md`, para a religação do inglês.
