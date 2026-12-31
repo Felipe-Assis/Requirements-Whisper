@@ -95,6 +95,7 @@ label scene_18_codificacao_implementacao:
     call sa_oficina_cadastro from _s18_oficina_cadastro
     $ telas_etapa = "codigo"
     call sa_evo_comparar_fichas from _s18_evo_comparar
+    call sa_recusa_animada from _s18_recusa_animada
 
     # Simulação de avanço do tempo
     scene bg escritorio_tarde_bancada
@@ -182,12 +183,8 @@ label scene_18_codificacao_implementacao:
         $ cam25_sai()
         hide developer_ai
 
-    # Estatísticas/mini ranking do dia
-    "{i}Resumo da codificação:{/i}"
-    "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
-    "{i}• Bugs detectados: [bugs_detectados]{/i}"
     if bugs_detectados == 0:
-        "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+        "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}" id scene_18_codificacao_implementacao_78ea3e49
         $ inventario.append("selo_codigo_sem_bugs")
 
     play sound "audio/effects/feedback_positive.ogg"
