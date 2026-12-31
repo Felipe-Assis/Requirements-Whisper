@@ -25,8 +25,8 @@
     new "If there are people waiting, ask first if it's a good time. Sometimes I'm quiet because I'm looking for a record."
 
     # game/data/chat_roteiros.rpy:85
-    old "E gosto de reler com calma. Quando a tela pula sozinha, eu me perco e começo tudo de novo."
-    new "And I like to reread things slowly. When the screen jumps on its own, I get lost and start all over."
+    old "Poder reler com calma. Quando a tela pula sozinha, eu me perco e começo tudo de novo."
+    new "Being able to reread things at my own pace. When the screen jumps, I lose my place and start all over."
 
     # game/data/chat_roteiros.rpy:91
     old "Camisa eu deixo para a outra parte do clube. Eu quero é o livro."
@@ -197,8 +197,8 @@
     new "I hope I get to finish a sentence! Just no consultations on here."
 
     # game/data/chat_roteiros.rpy:14
-    old "Sabe um lugar bom pra sentar e ver a rua? Hoje era só o que eu queria."
-    new "Know a good place to sit and watch the street? That's all I want today."
+    old "Num lugar bom de sentar e ver a rua. Hoje era só o que eu queria."
+    new "Somewhere I can sit and watch the world go by. That's all I wanted today."
 
     # game/data/chat_roteiros.rpy:14
     old "Vou largar o celular um pouco. Até!"
@@ -273,8 +273,8 @@
     new "Of course not! I spend all day trying to say everything in one sentence. Here we can talk all we want."
 
     # game/data/chat_roteiros.rpy:14
-    old "Pô, eu já adorava um papo de corredor. Só não devia ter chamado isso de networking."
-    new "Man, I already loved a good hallway chat. Probably shouldn't have called it networking."
+    old "Meu, eu já adorava um papo de corredor. Só não devia ter chamado isso de networking."
+    new "Man, I already loved chatting in the hallway. I just wish I hadn't called it networking."
 
     # game/data/chat_roteiros.rpy:14
     old "Vou dar um descanso pra voz. Até!"
@@ -305,8 +305,8 @@
     new "Not this one. Start with ‘I am writing to inform you’ and I'll write back asking for coffee."
 
     # game/data/chat_roteiros.rpy:14
-    old "Já passei o dia inteiro atendendo telefone. Hoje gosto de tomar meu café sem ninguém pedir o número do chamado."
-    new "I used to answer phones all day. These days I like my coffee without anyone asking for a ticket number."
+    old "Muito. Era o dia inteiro atendendo. Hoje eu gosto de tomar meu café sem ninguém pedir o número do chamado."
+    new "Very. I was on the phone all day. Now I like drinking my coffee without anyone asking for a ticket number."
 
     # game/data/chat_roteiros.rpy:14
     old "Vou fazer minha pausa. Até depois!"
@@ -345,8 +345,8 @@
     new "Can I talk to you without reporting an incident?"
 
     # game/data/chat_roteiros.rpy:14
-    old "Pode. Só peço que não chame tudo de urgente. Às vezes eu estou só escolhendo o café."
-    new "Yes. Just don't call everything urgent. Sometimes I'm still picking my coffee."
+    old "Dá. Só peço que não chame tudo de urgente. Às vezes eu estou só escolhendo o café."
+    new "Sure. Just don't mark everything urgent. Sometimes I'm still picking my coffee."
 
     # game/data/chat_roteiros.rpy:14
     old "Peço para esperar até eu terminar."
@@ -425,8 +425,8 @@
     new "Sure. Here I don't have a line in front of me and another on my screen."
 
     # game/data/chat_roteiros.rpy:14
-    old "Só não vamos resolver agenda de paciente pelo meu celular pessoal, combinado?"
-    new "Let's keep patient scheduling off my personal phone, okay?"
+    old "Aí não. Agenda de paciente a gente não resolve pelo meu celular pessoal, combinado?"
+    new "No, thanks. Let's keep patient appointments off my personal phone, okay?"
 
     # game/data/chat_roteiros.rpy:14
     old "Vou aproveitar meu intervalo. Até."
@@ -449,7 +449,7 @@
     new "Let's see if my team does me a favor today. Bye!"
 
     # game/data/chat_roteiros.rpy:14
-    old "Você usa bastante mensagem?"
+    old "A senhora usa bastante mensagem?"
     new "Do you text much?"
 
     # game/data/chat_roteiros.rpy:14
@@ -489,8 +489,8 @@
     new "No way! I stop the bike first. If I take a while I'm probably riding uphill 😅"
 
     # game/data/chat_roteiros.rpy:14
-    old "Já trinquei a tela uma vez. Agora só mexo quando paro"
-    new "Cracked the screen once already. Now I only use it when I've stopped"
+    old "Já tá trincada! Por isso agora eu só mexo quando paro"
+    new "It's already cracked! That's why I only use it when I stop now"
 
     # game/data/chat_roteiros.rpy:14
     old "Vou guardar o telefone e seguir. Até!"
@@ -577,8 +577,8 @@
     new "I like talking. I'm less fond of people calling a mad rush ‘lively.’"
 
     # game/data/chat_roteiros.rpy:67
-    old "Sentar um pouco já ajuda. Se der pra deixar a conversa pra amanhã, melhor."
-    new "Sitting down for a bit helps. Even better if we can leave the conversation till tomorrow."
+    old "Sentada, de preferência. E com uma conversa sem pressa, que possa continuar amanhã."
+    new "Sitting down, if I get a choice. And talking without rushing, knowing we can pick it up again tomorrow."
 
     # game/data/chat_roteiros.rpy:67
     old "Quando eu encontrar o senhor, pergunto como vai de saúde?"
@@ -601,12 +601,12 @@
     new "Dangerous question. I start by saying I'll never watch again and I'm already looking for the game on TV."
 
     # game/data/chat_roteiros.rpy:67
-    old "Rende! Hoje eu fico só na resenha. Até quando era melhor ficar quieto eu tenho assunto."
-    new "Plenty to talk about! Just here for the banter today. Even when I should keep quiet I've got something to say."
+    old "Rende. Eu tenho assunto até quando era melhor ficar quieto. Hoje fico só na resenha."
+    new "Sure does. I've got something to say even when I should keep quiet. Today I'm just here for the banter."
 
     # game/data/chat_roteiros.rpy:67
-    old "Você gosta de passear por aqui?"
-    new "Do you like walking around here?"
+    old "O senhor gosta de passear por aqui?"
+    new "Do you like taking walks around here?"
 
     # game/data/chat_roteiros.rpy:67
     old "Gosto de um banco com gente passando. Depois de um tempo eu já reconheço quem sempre vai com pressa."
@@ -629,8 +629,8 @@
     new "Asking where I left off helps more than taking my finger and choosing for me."
 
     # game/data/chat_roteiros.rpy:67
-    old "Você gosta de ler no celular?"
-    new "Do you like reading on your phone?"
+    old "A senhora gosta de ler no celular?"
+    new "Do you enjoy reading on your phone?"
 
     # game/data/chat_roteiros.rpy:67
     old "De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe."
@@ -641,8 +641,8 @@
     new "What do you like to do on breaks?"
 
     # game/data/chat_roteiros.rpy:67
-    old "Sento perto da janela pra terminar minha história. A lista de recomendações pode esperar."
-    new "I sit by the window to finish my story. The list of recommendations can wait."
+    old "Sento perto da janela pra terminar a história que eu tô lendo. É o meu sossego."
+    new "I sit by the window to finish the story I'm reading. That's my quiet time."
 
     # game/data/chat_roteiros.rpy:67
     old "Gosto. Agora, se a pessoa já leu, nada de me contar o final!"
@@ -941,8 +941,8 @@
     new "Not yet. Pass it on if anyone tells you 🙂"
 
     # game/data/chat_roteiros.rpy:198
-    old "E quando a gente for tomar esse café, vamos ver se a conversa não termina com \"então ficamos assim\""
-    new "And when we get that coffee, let’s see if we can avoid ending on ‘so here’s what we agreed’"
+    old "E no dia desse café ninguém pode terminar com \"então ficamos assim\""
+    new "And when we get that coffee, nobody's allowed to end with ‘so here's what we agreed’"
 
     # game/data/chat_roteiros.rpy:198
     old "Você cozinha seguindo receita?"
@@ -1225,16 +1225,16 @@
     new "What will you miss?"
 
     # game/data/chat_roteiros.rpy:198
-    old "Da hora do café. É só eu guardar o caderno que aparece uma pergunta boa"
-    new "Coffee time. As soon as I put my notebook away someone asks a great question"
+    old "Das suas perguntas. É só eu guardar o caderno que vem uma boa"
+    new "Your questions. As soon as I put my notebook away, you come up with a good one"
 
     # game/data/chat_roteiros.rpy:198
     old "E tem dia em que a gente só toma café. Vou sentir falta disso também"
     new "And some days we just have coffee. I'll miss that too"
 
     # game/data/chat_roteiros.rpy:198
-    old "E qual banco de praça você escolheria?"
-    new "Which park bench would you pick?"
+    old "Que banco de praça você recomenda?"
+    new "Which park bench would you recommend?"
 
     # game/data/chat_roteiros.rpy:198
     old "O que tem encosto e fica na sombra"
@@ -1417,8 +1417,8 @@
     new "So what was it like working with me?"
 
     # game/data/chat_roteiros.rpy:198
-    old "Gosto quando você pergunta antes de mexer nas coisas. É mais raro do que parece"
-    new "I like how you ask before touching things. Rarer than you'd think"
+    old "Gostei. Você pergunta antes de mexer nas coisas. É mais raro do que parece"
+    new "I liked that. You ask before you touch things. That's rarer than you'd think"
 
     # game/data/chat_roteiros.rpy:198
     old "E, se quiser conversar sem ser de trabalho, eu também sei. Só preciso de um minuto para começar"
@@ -1613,8 +1613,8 @@
     new "Always in the hallway. Just when it gets good somebody calls me"
 
     # game/data/chat_roteiros.rpy:198
-    old "Se você não conseguiu me contar alguma coisa, pode terminar agora"
-    new "If there's something you didn't get to tell me, go ahead and finish now"
+    old "Se alguma conversa sua ficou pela metade, pode terminar agora"
+    new "If you left a conversation unfinished, now's your chance to wrap it up"
 
     # game/data/chat_roteiros.rpy:198
     old "Você gosta de conhecer cafés novos?"
@@ -2661,8 +2661,8 @@
     new "Showed a few people and they asked what kind of wood it was"
 
     # game/data/chat_roteiros.rpy:311
-    old "Vai descansar quando acabar o estágio?"
-    new "Going to rest when the internship ends?"
+    old "Vai descansar depois da entrega?"
+    new "Are you going to rest after the release?"
 
     # game/data/chat_roteiros.rpy:311
     old "Vou! Botei na agenda: domingo, não fazer nada, das nove às seis"
@@ -2761,8 +2761,8 @@
     new "Anything good come out of all that rushing?"
 
     # game/data/chat_roteiros.rpy:311
-    old "Gosto quando você avisa que falta alguma coisa antes de alguém perguntar"
-    new "I like how you flag anything missing before anyone asks"
+    old "Ficou. Você avisa que falta alguma coisa antes de alguém perguntar"
+    new "It did. You tell us what's missing before anyone has to ask"
 
     # game/data/chat_roteiros.rpy:311
     old "Já o café decente continua pendente"
@@ -2957,8 +2957,8 @@
     new "To complain, I hope so! If I call it'll be to chat"
 
     # game/data/chat_roteiros.rpy:311
-    old "Quero voltar a uma praça onde só parei pra comer em pé. Dessa vez eu sento"
-    new "I want to go back to a square where I only stopped to eat standing up. This time I'm sitting down"
+    old "E quero voltar numa praça onde eu comi em pé. Dessa vez eu sento e te ligo de lá"
+    new "And I want to go back to a square where I ate standing up. This time I'll sit down and call you from there"
 
     # game/data/chat_roteiros.rpy:444
     old "Eu gosto de voltar naquelas etapas quando a lista de tarefas cresce e ninguém lembra mais por quê"
@@ -3389,8 +3389,8 @@
     new "An adapter's a translator and translators make mistakes too"
 
     # game/data/chat_roteiros.rpy:444
-    old "Por isso eu confiro o que ele entendeu do SGC antes de confiar no resultado"
-    new "That's why I check how it read SGC before I trust the result"
+    old "Por isso eu confiro o que ele entendeu do SGC. No escuro eu não confio, não 😅"
+    new "That's why I check what it understood about SGC. I'm not trusting it blindly 😅"
 
     # game/data/chat_roteiros.rpy:444
     old "Eu queria ver a recusa. Acesso negado também é resultado esperado"
@@ -3425,8 +3425,8 @@
     new "Text anytime. If I'm slow it's dinner on the stove"
 
     # game/data/chat_roteiros.rpy:557
-    old "Pode chamar quando quiser. Dessa vez vou deixar a data em aberto"
-    new "Text whenever you like. This time I'll leave the date open"
+    old "Mande mensagem quando quiser. Dessa vez vou deixar a data em aberto"
+    new "Text me whenever you like. I'll leave the date open this time"
 
     # game/data/chat_roteiros.rpy:557
     old "Se aparecer dúvida, a gente pensa junto. Se não aparecer, a gente toma café, que também é bom"
@@ -3437,8 +3437,8 @@
     new "If you see me around town, say hi. I'll probably be sitting down"
 
     # game/data/chat_roteiros.rpy:557
-    old "Pode chamar. Se algum dia não der para conversar, é só dizer. Eu também aviso"
-    new "Go ahead. If you can't talk one day, just say so. I'll do the same"
+    old "Quando quiser conversar, mande mensagem. Se um dia não der, é só dizer. Eu também aviso"
+    new "Text me whenever you feel like talking. If you can't make it one day, just say so. I'll do the same"
 
     # game/data/chat_roteiros.rpy:557
     old "Não precisa ter bug pra me chamar. E se for jogo? Aí me chama mais rápido"
@@ -3685,8 +3685,8 @@
     new "What kind of person do you like going out with?"
 
     # game/data/chat_roteiros.rpy:662
-    old "Alguém que tope sentar no meio e mudar de ideia"
-    new "Someone willing to sit down halfway and change plans"
+    old "Com alguém que tope sentar no meio e mudar de ideia"
+    new "With someone who's happy to sit down halfway through and change their mind"
 
     # game/data/chat_roteiros.rpy:662
     old "Já saí pra ver um museu e passei a tarde numa sorveteria. Foi melhor"
@@ -4353,7 +4353,7 @@
     new "How do you like to spend your break?"
 
     # game/data/chat_roteiros.rpy:813
-    old "Você prefere escolher o assunto?"
+    old "O senhor prefere escolher o assunto?"
     new "Would you rather pick the topic?"
 
     # game/data/chat_roteiros.rpy:813
@@ -4365,8 +4365,8 @@
     new "Do you ever just sit there and watch?"
 
     # game/data/chat_roteiros.rpy:813
-    old "Você prefere que eu espere antes de ajudar?"
-    new "Should I wait before helping?"
+    old "A senhora prefere que eu espere antes de ajudar?"
+    new "Would you like me to wait before I help?"
 
     # game/data/chat_roteiros.rpy:813
     old "O que ajuda na hora de ler?"

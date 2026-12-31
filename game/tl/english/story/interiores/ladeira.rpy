@@ -143,8 +143,8 @@ translate english strings:
     new "What if nobody calls?"
 
     # game/story/interiores/ladeira.rpy:100
-    old "Faz tempo que você espera?"
-    new "Been waiting long?"
+    old "Faz tempo que o senhor tá esperando?"
+    new "Have you been waiting long, sir?"
 
     # game/story/interiores/ladeira.rpy:102
     old "Quer jogar uma comigo?"
