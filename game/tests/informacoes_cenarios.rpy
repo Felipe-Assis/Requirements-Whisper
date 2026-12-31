@@ -192,8 +192,10 @@ testsuite informacoes_cenarios:
         $ rw_fh_piloto.desligar()
         assert not eval renpy.showing("mostra_cartoes")
         run Jump("rw_mostra_continuidade")
-        # Quem não quis guardar os cartões ouve "Os três cartões ficaram comigo".
-        advance until "Os três cartões ficaram"
+        # O piloto só recusa a lembrança na variante 1; quem recusa ouve que os cartões ficaram com Helena.
+        assert eval favor_historia_valor("mostra", "presente_cartoes_mostra") is (variante != 1)
+        $ rw_mostra_fala = "Os três cartões ficaram comigo." if variante == 1 else "Trouxe os três cartões?"
+        advance until eval renpy.get_screen("say") and renpy.get_screen("say").scope["what"].startswith(rw_mostra_fala)
         assert eval renpy.showing("mostra_cartoes")
         screenshot rw_insp.cap("mostra_continuidade_" + str(variante), maior)
         $ rw_fh_piloto.ligar(variante)
