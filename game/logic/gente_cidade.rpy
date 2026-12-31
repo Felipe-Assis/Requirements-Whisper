@@ -190,6 +190,19 @@ init 1 python:
     def gente_jogo_agora(semana):
         return semana == 6 and gente_no_jogo() and not gente_copa.get("feito")
 
+    def gente_jogo_inicio():
+        """(minuto, remarcado) de Amendoeiras × Trilhos na tabela publicada da segunda rodada.
+        Sem remarcação publicada, vale a proposta oficial das 16h; o rascunho da mesa não conta."""
+        for registro in copa_estado()["historico"]:
+            if registro["versao"] == 2:
+                for jogo in registro["jogos"]:
+                    if jogo["rodada"] == 2 and set(jogo["times"]) == {"A", "C"}:
+                        return jogo["inicio"], True
+        return 960, False
+
+    def gente_hora_falada(minuto):
+        return {960: __("quatro da tarde"), 990: __("quatro e meia da tarde")}.get(minuto) or im_hora_texto(_im_hm(minuto))
+
     def gente_uniforme(cid, pose="parado"):
         """Imagem da pessoa com a camisa do Trilhos; sem o desenho da pose, vale o da camisa parada."""
         tag = GENTE_UNIFORMES[cid]

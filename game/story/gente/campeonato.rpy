@@ -127,7 +127,7 @@ label convivencia_sergio_placar:
     return
 
 
-# ---------------- sábado, quatro da tarde ----------------
+# ---------------- o sábado do jogo ----------------
 
 init 1 python:
     def g3_mostrar_placar(nome):
@@ -153,14 +153,17 @@ init 1 python:
 label gente_campeonato(semana):
     if not gente_jogo_agora(semana):
         return
-    $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl")
+    $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl", "gj_inicio", "gj_remarcado", "gj_quando")
     $ gj_hora = (game_hour, game_minute, show_clock)
+    $ gj_inicio, gj_remarcado = gente_jogo_inicio()
+    $ gj_quando = gente_hora_falada(gj_inicio)
     # A hora do jogo vale só aqui: o relógio da semana não anda.
     $ gj_minutos, gj_meio = im_trajeto_lugares("republica", "aterro")
-    $ game_hour, game_minute, show_clock = 15, 60 - gj_minutos, False
+    $ game_hour, game_minute = _im_hm(gj_inicio - gj_minutos)
+    $ show_clock = False
     $ gj_desl = _im_desl_info({"minutos": gj_minutos, "meio": gj_meio, "de": "republica", "para": "aterro"}, __(MAPA_LUGARES["republica"]["nome"]), __(LUGAR_TITULOS["campo"][0]), None, cobra=True)
     call im_trajeto_telas(gj_desl) from _gente_campeonato_trajeto
-    $ game_hour, game_minute = 16, 0
+    $ game_hour, game_minute = _im_hm(gj_inicio)
     $ gj_joga = gente_copa["pedido"] == "joga"
     $ gj_n = max(5, gente_elenco())
     $ cam25_corta()
@@ -171,7 +174,7 @@ label gente_campeonato(semana):
     with fade
     $ lugar_titulo_chegar("campo")
     $ cam25_foco(0.60, 0.42, 1.04, t=4.0)
-    "{i}Sábado, quatro da tarde. No Aterro, os dois times disputam a única sombra antes de disputar a bola.{/i}"
+    "{i}Sábado, [gj_quando]. No Aterro, os dois times disputam a única sombra antes de disputar a bola.{/i}"
     show copa_renato a_narrando at planos_pessoa(1480, 1010, 0.56)
     with dissolve
     copa_renato "Boa tarde, Aterro! De verde e ouro, os Trilhos! De vinho, as Amendoeiras! E, sem uma gota de água, este que vos fala!"
@@ -185,6 +188,8 @@ label gente_campeonato(semana):
     show copa_tomas b_reserva at planos_pessoa(960, 1019, 0.63)
     with corte_de_plano
     $ cam25_foco(0.68, 0.40, 1.08, t=2.4)
+    if not gj_remarcado:
+        copa_tomas "A manutenção ficou com as duas. A gente joga às quatro."
     if gente_elenco() < 5:
         copa_tomas "Agora são cinco! Meu primo veio. Disse que não podia e chegou antes de mim."
     copa_danilo "Trilhos, [gj_n] nomes. Todo mundo adulto, ninguém em dois times. Confirmado! Confirmado mesmo, não só recebido."
@@ -198,10 +203,10 @@ label gente_campeonato(semana):
     show copa_tomas b_banco
     if gj_joga:
         "{i}[NOME_COPA_TOMAS] olha para a prancheta, olha para o campo e deixa a prancheta no banco. Dá três passos e volta para conferir. Depois vai.{/i}"
-        copa_tomas "Larguei! Até as quatro e vinte ninguém me pergunta horário. Vem!"
+        copa_tomas "Larguei! Vinte minutos sem ninguém me perguntar a hora. Vem!"
     else:
         "{i}[NOME_COPA_TOMAS] estende a prancheta para você. Demora um pouco para soltar.{/i}"
-        copa_tomas "Fica com ela? Até as quatro e vinte ninguém me pergunta horário. Se ventar, segura a folha de baixo."
+        copa_tomas "Fica com ela? Vinte minutos sem ninguém me perguntar a hora. Se ventar, segura a folha de baixo."
     $ cam25_sai(0)
 
     # 3. Quem você chamou, uma pessoa por vez.
@@ -217,7 +222,8 @@ label gente_campeonato(semana):
     call gente_jogo_lance(gj_joga) from _gente_jogo_lance
 
     # 5. A despedida, com o mar.
-    $ game_hour, game_minute = 17, 50
+    # Vinte minutos de jogo e uma hora de conversa na beira.
+    $ game_hour, game_minute = _im_hm(gj_inicio + 80)
     scene bg gente_campo_mar
     $ gente_agua_mostrar()
     show copa_tomas b_banco at planos_pessoa(1180, 1292, 0.55)
