@@ -14,6 +14,7 @@
 #
 # Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). Qualquer tela
 # aberta já para o fundo, também as novas. RW_MOVIMENTO_SEGUE lista as que não pedem leitura nem resposta.
+# Um painel que abre o texto na própria tela guarda isso em "aberto" (SetScreenVariable): aberto, também para.
 define RW_MOVIMENTO_SEGUE = {"say", "nvl", "notify", "skip_indicator",
     # o próprio lugar
     "cenario_endereco", "im_interior", "im_mapa", "im_deslocamento", "quarto_objetos", "quarto_ambiente",
@@ -32,7 +33,15 @@ init python:
 
     class RwRelogio(python_object):
         """Último instante desenhado. Fica fora do save."""
-        agora = 0.0
+        agora = quando = 0.0
+
+        def desenha(self, instante):
+            self.agora, self.quando = instante, renpy.display.core.get_time()
+            return instante
+
+        def ja(self):
+            """O instante de agora. Parado, o fundo não é redesenhado, e o último desenho fica para trás."""
+            return self.agora + renpy.display.core.get_time() - self.quando
 
     RW_RELOGIO = RwRelogio()
 
@@ -58,20 +67,34 @@ init python:
         return bool(rw_movimento_ativo()) and rw_movimento_pausar(motivo, RW_RELOGIO.agora)
 
     def rw_movimento_seguir(motivo):
-        mudou = rw_movimento_retomar(motivo, RW_RELOGIO.agora)
+        mudou = rw_movimento_retomar(motivo, RW_RELOGIO.ja())
         fundo = rw_movimento_ativo()
         if mudou and fundo:
             renpy.redraw(fundo, 0)
         return mudou
 
+    # Quando o botão destes painéis está à vista. Uma cena sem o painel não limpa o "aberto" a tempo.
+    RW_MOVIMENTO_PAINEIS = {
+        "informacoes_cenarios": lambda: cenario_informacao_visivel() and cenario_informacao_servico(),
+        "informacoes_mostra": lambda: cenario_informacao_visivel(),
+        "informacoes_demoday": lambda: demoday_informacao_visivel(),
+        "quadro_cena_overlay": lambda: quadro_cena_visivel(),
+    }
+
+    def rw_movimento_lendo(tela):
+        painel = renpy.get_screen(tela)
+        return bool(painel and painel.scope.get("aberto") and RW_MOVIMENTO_PAINEIS.get(tela, lambda: True)())
+
     def rw_movimento_telas():
         abertas = {t for t in renpy.get_showing_tags("screens") if not t.startswith("_")}
-        if abertas - RW_MOVIMENTO_SEGUE - set(config.overlay_screens):
+        seguem = abertas & (RW_MOVIMENTO_SEGUE | set(config.overlay_screens))
+        if abertas - seguem or any(map(rw_movimento_lendo, seguem)):
             rw_movimento_parar("tela")
         else:
             rw_movimento_seguir("tela")
 
-    config.start_interact_callbacks.append(rw_movimento_telas)
+    # A cada reinício, e não só no começo da interação: Show e Hide de um botão não trazem fala nova.
+    config.interact_callbacks.append(rw_movimento_telas)
 
     def rw_chegada_andando():
         fundo = rw_movimento_ativo()
@@ -257,7 +280,7 @@ init python:
             # Ao carregar, st recomeça do zero e o marco salvo ficaria no futuro.
             if st + self.atraso < rw_movimento_marco[0]:
                 self.atraso = rw_movimento_marco[0] - st
-            agora = RW_RELOGIO.agora = st + self.atraso
+            agora = RW_RELOGIO.desenha(st + self.atraso)
             tempo = rw_movimento_tempo(agora)
             # Uma pausa não pode segurar a chegada no meio: a câmera já fica no lugar dela.
             if rw_movimento_pausas:

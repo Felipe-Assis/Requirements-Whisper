@@ -47,7 +47,7 @@ init python:
         def render(self, width, height, st, at):
             if st + self.atraso < rw_movimento_marco[0]:
                 self.atraso = rw_movimento_marco[0] - st
-            agora = RW_RELOGIO.agora = st + self.atraso
+            agora = RW_RELOGIO.desenha(st + self.atraso)
             tempo = rw_movimento_tempo(agora)
             self.desde = st
             if self.nasceu is None:

@@ -79,7 +79,59 @@ label rw_rev_central:
     "O aviso da história."
     return
 
+# Leituras que abrem e fecham durante a mesma fala, sem instrução nova da história.
+label rw_rev_meio:
+    window hide
+    $ renpy.scene()
+    $ chosen_job = "startup"
+    $ inventory_enabled = item_notebook = True
+    if rw_rev[0] == "demoday":
+        scene bg demo_day_auditorio
+        show screen informacoes_demoday
+    elif rw_rev[0] == "central":
+        $ chosen_job = "corporativo"
+        scene bg central_atendimento_tarde
+    else:
+        scene bg startup_coworking_manha
+        if rw_rev[0] == "mostra":
+            show screen informacoes_mostra("preparar")
+        elif rw_rev[0] == "quadro":
+            $ quadro_cena_mostrar("st06", 1)
+    "Uma fala só."
+    # O painel ficou aberto e sumiu com a cena: não há mais nada para ler.
+    hide screen informacoes_demoday
+    hide screen informacoes_mostra
+    hide quadro_cena
+    scene bg startup_coworking_manha
+    "Outro lugar."
+    return
+
+label rw_rev_vpn:
+    window hide
+    $ chosen_job = "corporativo"
+    $ im_semana_atual = 6
+    $ set_time(16, 0)
+    scene bg central_atendimento_tarde
+    "Antes da central."
+    call im_corporativo_s6_observar_central from _rw_rev_vpn
+    "Depois da central."
+    return
+
 init python:
+    def rw_rev_etapa():
+        """A etapa guardada e a que a central mostraria. A baia, de perto, não tem monitor vivo."""
+        return telas_etapa, rw_telas_momento("central7")
+
+    def rw_rev_desenhada():
+        return rw_movimento_ativo().momento
+
+    def rw_rev_fala(trecho):
+        return bool(renpy.get_screen("say")) and trecho in " ".join(renpy.get_widget("say", "what").text)
+
+    RW_REV_LEITURAS = {
+        "notebook": ("mundo_notebook", "notebook_fechar"),
+        "quadro": ("quadro_cena_ler", "quadro_cena_ler"),
+    }
     RW_REV_VISTO = []
 
     def rw_rev_anota():
@@ -205,6 +257,84 @@ testsuite evo_revisao:
         $ rw_rev_t = rw_rev_parou()
         pause 0.4
         assert eval rw_rev_parou() > rw_rev_t
+
+    testcase leitura_no_meio_da_fala:
+        # Abrir e fechar na mesma fala: o motor só reinicia a interação, sem instrução nova.
+        parameter caso = ["notebook", "demoday", "mostra", "central", "quadro"]
+        $ rw_rev = (caso,)
+        run Jump("rw_rev_meio")
+        pause until "Uma fala só."
+        # Só com o botão à vista, o fundo anda.
+        pause 0.5
+        $ rw_rev_t = rw_rev_parou()
+        pause 0.4
+        assert eval rw_rev_parou() > rw_rev_t
+        $ rw_rev_abre, rw_rev_fecha = RW_REV_LEITURAS.get(caso, ("cenario_ler_painel", "cenario_ler_painel"))
+        click id rw_rev_abre
+        pause 0.4
+        screenshot rw_insp.cap("leitura_%s" % caso)
+        $ rw_rev_t = rw_rev_parou()
+        pause 1.5
+        $ print("LEITURA", caso, rw_rev_t, rw_rev_parou())
+        assert eval rw_rev_parou() == rw_rev_t
+        $ rw_rev_hora = renpy.display.core.get_time()
+        click id rw_rev_fecha
+        pause 0.4
+        $ rw_rev_andou, rw_rev_passou = rw_rev_parou() - rw_rev_t, renpy.display.core.get_time() - rw_rev_hora
+        $ print("VOLTA", caso, rw_rev_andou, rw_rev_passou)
+        # Volta a andar de onde parou, sem pular o tempo da leitura.
+        assert eval 0 < rw_rev_andou <= rw_rev_passou
+        assert eval rw_rev_fala("Uma fala só.")
+
+    testcase painel_aberto_some_com_a_cena:
+        parameter caso = ["demoday", "mostra", "central", "quadro"]
+        $ rw_rev = (caso,)
+        run Jump("rw_rev_meio")
+        pause until "Uma fala só."
+        click id ("quadro_cena_ler" if caso == "quadro" else "cenario_ler_painel")
+        # Sem o mouse no botão, para o Enter avançar a fala.
+        move pos (60, 700)
+        pause 0.4
+        advance until "Outro lugar."
+        pause 0.5
+        $ rw_rev_t = rw_rev_parou()
+        pause 0.4
+        assert eval rw_rev_parou() > rw_rev_t
+
+    testcase etapa_volta_com_a_partida:
+        # A etapa da central vale só ali: salvar, carregar, sair e voltar a fala anterior.
+        run Jump("rw_rev_vpn")
+        pause until "Antes da central."
+        pause 0.2
+        assert eval rw_rev_etapa() == ("", "papel")
+        assert eval rw_rev_desenhada() == "papel"
+        advance until eval rw_rev_fala("Todas as barras")
+        pause 0.2
+        assert eval rw_rev_etapa() == ("vpn", "vpn") and rw_rev_desenhada() == "vpn"
+        run FileSave("rw-rev-vpn", slot=True, confirm=False)
+        advance until "Depois da central."
+        pause 0.2
+        assert eval rw_rev_etapa() == ("", "papel")
+        run FileLoad("rw-rev-vpn", slot=True, confirm=False)
+        pause until eval telas_etapa == "vpn"
+        $ retomada_fechar()
+        pause 0.3
+        assert eval rw_rev_fala("Todas as barras") and rw_rev_etapa() == ("vpn", "vpn") and rw_rev_desenhada() == "vpn"
+        advance until "Depois da central."
+        pause 0.2
+        assert eval rw_rev_etapa() == ("", "papel")
+        run Rollback()
+        pause until eval rw_rev_fala("Você anota no caderno")
+        pause 0.2
+        assert eval rw_rev_etapa() == ("vpn", "vpn")
+        advance until "Depois da central."
+        pause 0.2
+        assert eval rw_rev_etapa() == ("", "papel")
+        # E de volta para antes da entrada.
+        run Rollback() until "Antes da central."
+        pause 0.2
+        assert eval rw_rev_etapa() == ("", "papel") and rw_rev_desenhada() == "papel"
+        $ renpy.unlink_save("rw-rev-vpn")
 
     testcase mesma_imagem_no_fim:
         # Pular, deixar tocar e desligar param no mesmo corte. A sombra das nuvens escurece até 26%.
