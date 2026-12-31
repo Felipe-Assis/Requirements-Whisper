@@ -402,7 +402,7 @@
      },
      {
       "id": "joice_campus",
-      "nome": "Mesa de Joice no campus",
+      "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
       "sub": "térreo · mesa de criação e estudo",
       "bg": "campus_sala_dia",
@@ -413,7 +413,7 @@
      },
      {
       "id": "joice_cafe",
-      "nome": "Mesa de Joice no café",
+      "nome": "Mesa da Joice no café",
       "lugar": "cafe_esquina",
       "sub": "mesa da janela · encontro combinado",
       "bg": "cafe_esquina_tarde",
@@ -1869,7 +1869,7 @@
      },
      {
       "id": "joice_campus",
-      "nome": "Mesa de Joice no campus",
+      "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
       "sub": "térreo · mesa de criação e estudo",
       "bg": "campus_sala_dia",
@@ -1880,7 +1880,7 @@
      },
      {
       "id": "joice_cafe",
-      "nome": "Mesa de Joice no café",
+      "nome": "Mesa da Joice no café",
       "lugar": "cafe_esquina",
       "sub": "mesa da janela · encontro combinado",
       "bg": "cafe_esquina_tarde",
@@ -3455,7 +3455,7 @@
      },
      {
       "id": "joice_campus",
-      "nome": "Mesa de Joice no campus",
+      "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
       "sub": "térreo · mesa de criação e estudo",
       "bg": "campus_sala_dia",
@@ -3466,7 +3466,7 @@
      },
      {
       "id": "joice_cafe",
-      "nome": "Mesa de Joice no café",
+      "nome": "Mesa da Joice no café",
       "lugar": "cafe_esquina",
       "sub": "mesa da janela · encontro combinado",
       "bg": "cafe_esquina_tarde",

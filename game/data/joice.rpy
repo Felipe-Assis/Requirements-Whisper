@@ -17,10 +17,10 @@ init 4 python:
         8: {"poi": "joice_casa", "roupa": "celebracao", "tema": _("uma pequena comemoração")},
     }
     JOICE_POIS = [
-        {"id": "joice_campus", "nome": _("Mesa de Joice no campus"), "lugar": "predio_projeto",
+        {"id": "joice_campus", "nome": _("Mesa da Joice no campus"), "lugar": "predio_projeto",
          "sub": _("térreo · mesa de criação e estudo"), "bg": "campus_sala_dia", "bg_noite": "campus_sala_noite",
          "abre": 1, "acoes": [], "icone": "estudando"},
-        {"id": "joice_cafe", "nome": _("Mesa de Joice no café"), "lugar": "cafe_esquina",
+        {"id": "joice_cafe", "nome": _("Mesa da Joice no café"), "lugar": "cafe_esquina",
          "sub": _("mesa da janela · encontro combinado"), "bg": "cafe_esquina_tarde",
          "abre": 1, "acoes": [], "icone": "cafe"},
         {"id": "joice_casa", "nome": _("Casa da Joice"), "lugar": "casa_joice",
