@@ -66,7 +66,7 @@ label st_17_testes_seguranca:
         "Trinta mil no almoço, medindo o tempo." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
             $ st_decidir("st_d17_carga", True)
             show st_qualidade sentada at st_lugar("ponta_sentada")
-            st_qualidade "Isso! Volume real, horário real e uma meta pra comparar. Sem meta, cada um ia achar uma coisa do resultado."
+            st_qualidade "Isso! A gente simula a quantidade que espera receber bem na hora do almoço. E com a meta dá pra conferir o resultado sem ficar discutindo se foi rápido ou devagar."
             st_qualidade "O bandejão abre às 11h30, e é ali que todo mundo lança o almoço ao mesmo tempo."
 
         "Três mil por hora, contando os erros.":
@@ -101,7 +101,7 @@ label st_17_testes_seguranca:
     if st_acordo_opcao == "investigar_agora":
         st_techlead "A investigação da parceria terminou. A importação bancária não entra na 1.0, mas a gente já deixa o desenho dela pronto, e ele começa pela segurança."
     else:
-        st_techlead "A importação bancária ainda é só protótipo, não entra na 1.0. Mas, veja bem, onde guardar a chave a gente decide antes de construir a casa."
+        st_techlead "A importação bancária ainda é só um protótipo, fica de fora da 1.0. Mesmo assim, antes de programar, eu já quero saber onde a gente vai guardar a chave de acesso."
 
     st_techlead "A Bia nunca digita a senha do banco no nosso app. Nunca! O app manda ela pro próprio banco, e é lá que ela autoriza o que vai compartilhar, pra quê e por quanto tempo."
     st_techlead "Isso é o consentimento do Open Finance. Tem finalidade, tem prazo, e ela pode revogar quando quiser."
@@ -152,18 +152,18 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho", questao="st_d17_exclusao"):
         "O que acontece quando a Bia apaga a conta?"
 
-        "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, se houver, manter só o que a lei obriga, e explicar isso a ela." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
+        "Apagar a conta e os dados financeiros no prazo do RNF02, revogar os consentimentos que houver, guardar só o que a lei exige e explicar isso à Bia." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
             $ st_decidir("st_d17_exclusao", True)
             st_techlead "Exato. Em até 15 dias, como tá no RNF02. Se tiver consentimento com banco, ele é revogado junto. Só fica o que a lei manda guardar, tipo os registros de acesso, e mais nada."
             st_qualidade "E a gente diz isso pra ela na tela de exclusão, com essas mesmas palavras. Se tá prometido ali, tem que cumprir."
 
-        "Desativar a conta, mas manter os gastos para métricas.":
+        "Desativar a conta da Bia e continuar usando os gastos dela para medir como o pessoal usa o aplicativo.":
             $ st_decidir("st_d17_exclusao", False)
             show st_techlead serious at st_lugar("ponta")
             st_techlead "Isso vai contra o RNF02 e a LGPD. Lembra da inspeção? O conflito foi bem esse."
             st_techlead "E as lojas exigem que app com cadastro deixe a pessoa excluir a conta de verdade. Sem isso, a 1.0 nem passa na revisão."
 
-        "Apagar só do celular dela.":
+        "Apagar a conta e os gastos só do celular da Bia, onde ela abre o aplicativo para conferir o total do mês.":
             $ st_decidir("st_d17_exclusao", False)
             show st_qualidade sentada at st_lugar("lado")
             st_qualidade "Mas no servidor continua tudo! Ela acha que apagou, e não apagou."
@@ -254,13 +254,13 @@ label st_17_testes_seguranca:
             $ im_hora_extra_somar(60)
             # Se os lugares da semana já têm dono, Lorena deixa um papel em vez de escrever.
             if not recados_cabe():
-                "{i}Às 20h, o bug continua lá. Debaixo da sua caneca tem um post-it da Lorena: “Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto”.{/i}"
+                "{i}Às 20h, o bug continua lá. Debaixo da sua caneca tem um post-it da Lorena: “Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz junto”.{/i}"
             else:
                 "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
                 call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
                 show st_qualidade portrait at retrato_remoto
                 with dissolve
-                st_qualidade "(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto."
+                st_qualidade "(mensagem) Ainda aí? Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz junto."
                 $ papo_guardar("st_qualidade", "chega:st_s7_ainda")
                 hide st_qualidade
                 with dissolve
@@ -297,7 +297,7 @@ label st_17_testes_seguranca:
     $ set_available("all")
 
     "{i}Em casa, você pensa na pergunta da Bia. Uma frase curta, de quem só quer ter certeza.{/i}"
-    "{i}Na faculdade, LGPD era um capítulo de prova. Hoje foi uma estudante perguntando se os gastos dela somem de verdade.{/i}"
+    "{i}Na faculdade, você estudou a LGPD para uma prova. Hoje precisou dela para responder a uma estudante que queria saber se os gastos somem mesmo.{/i}"
     call recado_chegando from _recado_st_s7
     "{i}Ainda tem gente online. Talvez valha conversar com alguém antes de dormir.{/i}"
 

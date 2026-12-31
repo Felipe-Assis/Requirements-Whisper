@@ -85,7 +85,7 @@ label favor_historia_catalogo(etapa="preparar"):
             favor_sergio "A história dela ficou, com ‘Já entregue’ escrito do lado."
         $ cam25_foco(0.4, 0.45, 1.08, t=2.4)
         if favor_historia_valor("catalogo", "manutencao") == "lista":
-            favor_sergio "Risquei a linha antes de abrir a loja. O telefone ainda tentou me atrapalhar, mas não conseguiu."
+            favor_sergio "Risquei a linha antes de abrir a loja. O telefone tocou bem na hora, mas dessa vez eu não me distraí."
         else:
             favor_sergio "Fui guardar o recibo e já troquei o cartão, na mesma viagem até a mesa."
         $ cam25_sai(0)
@@ -94,7 +94,7 @@ label favor_historia_catalogo(etapa="preparar"):
         $ cg_mostrar("favor_catalogo")
         "{i}Na caixa, a descrição nova diz ‘risco pequeno’. Você pergunta: pequeno quanto?{/i}"
         $ favor_historia_pessoa("sergio", "retorno_thinking", lugar=SERGIO_VOLTA)
-        favor_sergio "Ih, isso fui eu. Escrevi com saudade da propaganda."
+        favor_sergio "Ih, fui eu que escrevi ‘pequeno’. Tô fazendo propaganda de novo, né?"
         $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_VOLTA)
         $ cg_retirar(animar=False)
         with g3_passagem

@@ -626,7 +626,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Uma música calma para desacelerar"
-        advance until "Lembrei da sua visita ao grupo. Você entrou na conversa e nem precisou contar nada de saúde. Foi um ótimo jeito de chegar."
+        advance until "Lembrei de quando você veio conhecer o grupo"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."
@@ -641,7 +641,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Qual é a melhor parte deste caminho?"
-        advance until "O Pingo ainda para pra ler aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também."
+        advance until "Hoje eu deixei a guia em casa"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."

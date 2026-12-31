@@ -38,7 +38,7 @@ label evolucao_joseph_renan:
             $ joseph_relato = "correcao"
             developer_coding "Mas a correção eu já tenho, são quatro linhas. Mando e pronto."
             "{i}Você pergunta se ela funciona em Manaus, uma hora atrás do Rio. Ele abre a boca e fecha.{/i}"
-            developer_coding "Se eu mando só a resposta, ele nem tem como ver que eu respondi a pergunta errada."
+            developer_coding "É... Eu ia mandar as quatro linhas e ele nem ia saber que eu só pensei no horário daqui."
             "{i}A correção pode ir junto, mas depois. Primeiro entram os passos, o esperado e o obtido.{/i}"
     $ joseph_quadro(3)
     # O quadro é o assunto: a câmera desliza até ele.

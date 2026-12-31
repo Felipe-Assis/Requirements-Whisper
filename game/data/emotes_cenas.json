@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:69",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:298",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:142",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:480",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:176",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:178",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -382,7 +382,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "lampada",
-   "text": "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento.",
+   "text": "A costura puxava aqui, ó. No papel eu só via o formato da peça. Foi só quando a pessoa se mexeu que eu reparei.",
    "reason": "Joice descobre o problema da costura ao ver a roupa em movimento.",
    "id": 41
   },
@@ -523,7 +523,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "interrogacao",
-   "text": "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”.",
+   "text": "Eu leio todas, junto as que falam da mesma coisa e levo pra equipe. E já vou avisando que eu vivo perguntando “cadê a evidência?”",
    "reason": "A pergunta resume o jeito de Lorena trabalhar.",
    "id": 56
   },
@@ -566,7 +566,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_09_historias.rpy:160",
+   "source": "game/story/rota_corporativo/co_09_historias.rpy:162",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -584,7 +584,7 @@
    "id": 62
   },
   {
-   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:155",
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:160",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "reticencias",
@@ -784,7 +784,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "brilho",
-   "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
+   "text": "A3, grande, número 17. Serviu! Olha só, agora esse João tem uma linha só pra ele!",
    "reason": "Joice se encanta com o resultado do desenho.",
    "id": 84
   },

@@ -105,7 +105,7 @@ label st_bia_volta:
                 jump st_bia_volta.completar
             "Hoje não. Guarda o caso no notebook.":
                 $ st_bia_fechar("depois")
-                st_mentora "Guardado. Ele não foge."
+                st_mentora "Pronto, guardei no notebook. Depois você vê com calma."
                 return
 
     call mensagem_recebida_entrada("st_estudante") from _st_bia_volta_mensagem

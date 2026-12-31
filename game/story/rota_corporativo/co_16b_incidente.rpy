@@ -167,7 +167,7 @@ label co_16b_chamado:
     co_supervisora "O chamado foi resolvido em dois minutos, e na descrição só tem três espaços. E eu ontem, na reunião, elogiando justo esse tempo."
     if "co_p_vazio" in pistas:
         "{i}Três espaços. Você já viu isso num fim de turno na central, na semana 2.{/i}"
-    co_legado "Então ninguém sabe como foi que a central conferiu quem era. A gente não sabe, e quem atendeu não vai lembrar direito."
+    co_legado "Então como é que a central conferiu se era ele mesmo? Aqui não diz, e a essa altura quem atendeu já não vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
     co_dev "O alerta tocou às 4h20, só que foi pra uma caixa de e-mail que ninguém abre de madrugada. E eu já procurei: teve outra senha trocada por telefone essa noite. Bloqueei também."
     # A pergunta fica no plano com todos: é para Rosângela que ela vai se voltar.
@@ -278,39 +278,44 @@ label co_16b_regra:
     co_supervisora "Quero uma regra que funcione às três da manhã, com gente cansada."
     $ cam25_sai()
 
-    menu (tipo="trabalho", questao="co_inc_ok_regra"):
-        "Que regra vale para trocar senha por telefone?"
-        "Perguntar o CPF e a data de nascimento antes de trocar.":
+    hide co_dev
+    show co_supervisora thinking at corp_pos(1560, 0.60)
+    show screen leitura_papel(_("Às três da manhã"), _("Uma pessoa liga, diz que é da empresa e pede senha. Quem atende está sozinho, com fila."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_inc_ok_regra", coluna=CO_OPCOES):
+        "A senha só muda depois de confirmar a identidade. Que caminho a central usa?"
+        "Conferir CPF e data de nascimento.":
             $ decisao("co_inc_ok_regra", False)
             "{i}Antes de fechar a regra, você manda a ideia para a [NOME_CO_QUALIDADE]: “Dá para pedir CPF e data de nascimento antes de trocar a senha?”{/i}"
             $ papo_responder("co_qualidade", "co_s6_senha:eu", _("Dá para pedir CPF e data de nascimento antes de trocar a senha?"))
+            hide co_supervisora
             call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid
             show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem) Esses dados estão em muitos cadastros por aí. Saber a resposta não prova que é a pessoa."
             $ papo_guardar("co_qualidade", "co_s6_senha")
             hide co_qualidade
+            show co_supervisora thinking at corp_pos(1560, 0.60)
             with dissolve
-        "Fazer um treinamento e pedir mais atenção à equipe.":
-            $ decisao("co_inc_ok_regra", False)
-            co_supervisora "Treinamento ajuda, e eu vou fazer. Mas na semana que vem a meta é a mesma e a fila também."
-            co_dev "Se a regra não muda, a pressa ganha de novo. Eu sei bem como é."
-        "Ligar de volta para o número do cadastro ou confirmar com o gestor. Sem confirmação, não troca: vai para o plantão." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
+        "Ligar para o número do cadastro." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
             $ co_inc_ok_regra = True
             $ decisao("co_inc_ok_regra", True)
-            show co_supervisora neutral at corp_pos(930, 0.60)
-            $ corp_foco("co_supervisora", 1.14)
+            show co_supervisora neutral at corp_pos(1560, 0.60)
             co_supervisora "Essa funciona até com sono. Dá pra seguir sem ter que adivinhar nada."
-            $ cam25_sai()
+            co_supervisora "E, se ninguém atender lá, não troca: vai pro plantão."
+        "Ligar para o número que ela passar.":
+            $ decisao("co_inc_ok_regra", False)
+            hide co_supervisora
+            show co_dev serious at corp_pos(1560, 0.60)
+            with dissolve
+            co_dev "Aí quem escolhe o telefone é quem tá ligando. Se for golpe, a pessoa atende e diz que é ela mesma."
+            hide co_dev
+            show co_supervisora thinking at corp_pos(1560, 0.60)
+            with dissolve
 
     if not co_inc_ok_regra:
-        $ corp_foco("co_dev", 1.16)
-        co_dev "Hoje de manhã eu falei com o Edson de verdade. Como é que eu tinha certeza de que era ele?"
-        $ cam25_sai()
-        menu (tipo="trabalho", questao="co_inc_ok_regra"):
-            "Como fica a regra?"
-            "Quem liga de volta é a central, para o número do cadastro. Ou o gestor confirma. Sem isso, a senha não muda e o plantão assume." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
-                $ co_inc_ok_regra = True
+        call co_caso_senha from _co_caso_senha
+    hide screen leitura_papel
 
     hide co_supervisora
     hide co_dev
@@ -322,8 +327,41 @@ label co_16b_regra:
     show co_dev serious at corp_pos(1250, 0.54)
     with dissolve
     $ corp_foco("co_supervisora", 1.14)
-    co_supervisora "E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali."
+    co_supervisora "E esse tempo aparece separado no relatório. Quem para pra conferir não pode perder a meta por isso. E eu preciso ver se deixaram chamado parado ali."
     $ corp_foco("co_dev", 1.16)
     co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu na segunda, sem nem saber pra quê."
     $ cam25_sai()
     return
+
+
+label co_caso_senha:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("Às três da manhã"), _("Uma pessoa liga, diz que é da empresa e pede senha. Quem atende está sozinho, com fila."), _("No número do cadastro, ninguém atende.\nQuem ligou diz que a equipe está parada."), rotulo=_("3h10"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_senha.pergunta:
+    menu (tipo="trabalho", questao="co_inc_ok_regra", coluna=CO_OPCOES):
+        co_supervisora "A regra é ligar pro número do cadastro, e aí acontece isso. O que o atendente faz?"
+        "Troca, e confirma tudo de manhã.":
+            if leitura_errar("manha"):
+                jump co_caso_senha.outra_vez
+            co_supervisora "De manhã já levaram a agenda. Foi assim hoje."
+            jump co_caso_senha.pergunta
+        "Troca, se ela souber a matrícula.":
+            if leitura_errar("matricula"):
+                jump co_caso_senha.outra_vez
+            co_supervisora "A matrícula tá no crachá. Quem acha um crachá no ônibus também sabe."
+            jump co_caso_senha.pergunta
+        "Espera, e passa para o plantão." (ajuda=True, orientacao=_("Sem resposta no número do cadastro, a identidade segue sem confirmação. A regra precisa dar um próximo passo para o atendente, e o plantão pode procurar o gestor.")):
+            $ leitura_certo()
+            $ co_inc_ok_regra = True
+    show co_supervisora neutral at corp_pos(1560, 0.60)
+    co_supervisora "Isso. Sem confirmar, a senha não muda, e o plantão assume. Ninguém precisa decidir sozinho às três da manhã."
+    return
+
+label co_caso_senha.outra_vez:
+    if leitura_dica():
+        co_supervisora "Eu sei que ela tá com pressa. Mas como é que você confirma que é ela mesma?"
+    else:
+        call leitura_lembrar from _co_caso_senha_lembrar
+    jump co_caso_senha.pergunta

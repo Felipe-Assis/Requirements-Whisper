@@ -144,7 +144,7 @@ label joice_semana_1:
         window hide
         pause 1.0
         window auto
-    joice "Não adianta. Eu viro a folha e o ombro continua mandando na conversa."
+    joice "Não adianta. Eu já virei essa folha de tudo quanto é jeito e só consigo olhar pro ombro."
     $ cam25_foco(0.48, 0.5, z=1.18, t=1.8)
     "{i}Ela encosta o lápis na cintura do desenho, mas olha para você antes de marcar.{/i}"
     joice "Era aqui que eu queria que a pessoa olhasse primeiro. E o seu olho, parou onde?"
@@ -194,7 +194,7 @@ label joice_semana_1:
 label joice_semana_2:
     if im_local == "joice_cafe":
         "{i}[NOME_JOICE] acena de perto da mesa e espera você chegar para se sentar.{/i}"
-        joice "Eu pedi um café e já olhei três vezes pra ver se era o meu. A moça tá atendendo cinco mesas, coitada. Minha ansiedade não vai fazer o café correr."
+        joice "Eu pedi um café e já olhei três vezes pra ver se era o meu. A moça tá atendendo cinco mesas, coitada. E eu aqui olhando feito boba, como se fosse chegar mais depressa!"
     else:
         joice "Trouxe café na garrafa e já abri três vezes pra ver se ainda tá quente. Não sei se eu quero beber ou só ter o que fazer com as mãos."
     if im_local == "joice_cafe" and not joice_lugar:
@@ -348,7 +348,7 @@ label joice_semana_5:
         joice "A gente escapou da pior parte da chuva. Pode sentar, que hoje o canto de criação vai ficar fechado por meia hora."
     else:
         "{i}Uma chuva forte prende vocês no campus. Vocês puxam as cadeiras para longe da janela aberta e esperam o barulho diminuir.{/i}"
-        joice "Bom, a previsão do tempo decidiu que hoje tem pausa."
+        joice "Bom, pelo jeito a gente vai ter que parar um pouquinho até essa chuva passar."
     if im_local == "joice_casa" and not joice_lugar:
         $ g1_tira_gente()
         $ cam25_sai(0)
@@ -444,7 +444,7 @@ label joice_semana_6:
                 "Guardar as duas lado a lado.":
                     joice "Isso. Não quero que pareça que eu já comecei sabendo."
                 "Pedir que conte o que mudou no teste.":
-                    joice "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento."
+                    joice "A costura puxava aqui, ó. No papel eu só via o formato da peça. Foi só quando a pessoa se mexeu que eu reparei."
             "{i}Você acompanha a explicação. Ela guarda os dois desenhos, sem esconder o primeiro.{/i}"
         "Contar o que você precisou rever no estágio":
             $ joice_escolha = "compartilhar"

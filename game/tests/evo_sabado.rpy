@@ -150,7 +150,7 @@ testsuite evo_sabado:
         pause 0.2
         advance until screen "favor_folha"
         keysym "K_ESCAPE"
-        advance until "isso aí não é arroz" or "Botão que promete vaga"
+        advance until "isso aí não é arroz" or "se o botão disser que tem vaga"
         assert eval not st_sabado["ficou"] and "preparar" not in favor_estado("jantar")["etapas"]
         assert eval (energia_diaria, energia_semana) == rw_energia
         assert eval "saiu antes" in st_sabado_documentos()[0]["corpo"] and "Cozinhou" not in st_sabado_documentos()[0]["corpo"]
@@ -211,7 +211,7 @@ testsuite evo_sabado_capturas:
         advance until "isso aí não é arroz"
         pause 0.8
         screenshot rw_startup.cap("j03_corte_cozinha_" + modo)
-        advance until "Botão que promete vaga sem ter vaga"
+        advance until "se o botão disser que tem vaga"
         pause 0.8
         screenshot rw_startup.cap("j03_corte_aterro_" + modo)
         advance until screen "choice"

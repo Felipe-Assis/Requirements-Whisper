@@ -102,30 +102,30 @@ label co_13_arquitetura:
     co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado, e a auditoria interna também. Como a gente guarda isso?"
     $ cam25_sai()
 
-    menu (tipo="trabalho", questao="co_ok_auditoria"):
+    show co_qualidade thinking at corp_pos(1560, 0.62)
+    show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
         "Como guardar quem mudou o quê no chamado?"
-        "Gravar num arquivo de log no servidor.":
-            $ co_erro("co_ok_auditoria")
-            show co_legado serious at corp_pos(430, 0.52)
-            with dissolve
-            co_legado "Arquivo de log gira e some. Não dá para consultar por chamado, e qualquer administrador edita."
-            co_legado "Em 2017 a gente perdeu três meses de log numa troca de disco, e ninguém percebeu até a auditoria pedir."
-        "Uma coluna \"última alteração\" na tabela de chamados.":
+        "Uma linha por chamado, com a última mudança.":
             $ co_erro("co_ok_auditoria")
             co_qualidade "Assim guarda só a última. Se o chamado mudou cinco vezes, a gente perdeu quatro."
-            co_qualidade "E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar."
-        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Ninguém altera nem apaga." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
+        "Uma linha por mudança, do jeito que entrou." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
             $ co_acerto("co_ok_auditoria")
             co_qualidade "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
+        "Uma linha por mudança, editável pelo admin.":
+            $ co_erro("co_ok_auditoria")
+            hide co_qualidade
+            show co_legado serious at corp_pos(1560, 0.62)
+            with dissolve
+            co_legado "Aí o administrador conta a história do jeito que quiser. E se a pergunta da auditoria for sobre ele?"
 
     if not co_ok_auditoria:
-        co_qualidade "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como foi em 2021. O que ela ia precisar mostrar?"
-        menu (tipo="trabalho", questao="co_ok_auditoria"):
-            "Como você reformula?"
-            "Cada mudança, com autor e horário, sem possibilidade de edição." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
-                co_qualidade "Então é uma tabela de histórico só de inclusão, com quem fez, o perfil, quando, a ação, o valor anterior e o novo."
-                co_qualidade "Ninguém altera e ninguém apaga. Se tiver erro, corrige com uma linha nova."
+        call co_caso_auditoria from _co_caso_auditoria
+    hide screen leitura_papel
+    show co_qualidade thinking at corp_pos(800, 0.62)
+    with corp_corte
 
     $ cam25_foco(0.42, y=0.30, z=1.12)
     co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\", do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
@@ -145,10 +145,10 @@ label co_13_arquitetura:
     $ cam25_sai()
     menu (tipo="conversa"):
         "O que você diz?"
-        "\"Sua ideia de serviços pode ser o destino. O estrangulamento é o caminho até lá.\"":
+        "\"E se a gente chegar aos poucos nesses serviços que você desenhou, usando o estrangulamento?\"":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(820, 0.64)
-            co_dev "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos."
+            co_dev "Pô, é mesmo. Então vou guardar o desenho. Daqui a uns anos pode ser que eu use!"
             co_dev "E faço a primeira parte direito, pro resto ter onde se apoiar."
         "\"[NOME_CO_LEGADO], valeu por mostrar as dependências antes de a gente começar.\"":
             $ add_friendship_point("co_legado", 1)
@@ -157,7 +157,7 @@ label co_13_arquitetura:
             $ corp_foco("co_legado", 1.14)
             co_legado "E o seu desenho não foi à toa, [NOME_CO_DEV]. Metade daquelas caixas vai existir um dia."
         "Deixar o assunto morrer e voltar para a mesa.":
-            co_dev "Tá. Bora almoçar, que eu tô com fome de microsserviço."
+            co_dev "Tá bom. Bora almoçar? Já deu de falar de microsserviço por hoje e eu tô com fome."
 
     hide co_dev
     hide co_legado
@@ -179,7 +179,7 @@ label co_13_arquitetura:
     with dissolve
     $ corp_foco("co_solicitante", 1.12)
     co_solicitante "Fala! Vim entregar um relatório na diretoria e aproveitei pra passar aqui."
-    co_solicitante "Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular."
+    co_solicitante "Vou direto. Dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico tá na rua com o celular na mão. Ele não vai abrir a intranet."
 
     show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
     $ corp_foco("co_dev", 1.12)
@@ -201,7 +201,7 @@ label .negociar:
             co_dev "Pra isso eu ia ter que cortar o bloqueio da descrição vazia. Não sobra semana pros dois."
             $ corp_foco("co_solicitante", 1.14)
             co_solicitante "Aí eu recebo um aviso de que o chamado tá \"Resolvido\" e não diz mais nada? Isso eu já tenho hoje!"
-            "{i}Prometer tudo no mesmo prazo só esconde o corte. Vale tentar outro caminho.{/i}"
+            "{i}Se você prometer tudo no mesmo prazo, alguma coisa vai acabar ficando de fora sem ninguém avisar. Vale tentar outro caminho.{/i}"
             $ cam25_sai()
             jump .negociar
         "Entregar consulta e bloqueio primeiro. Investigar o WhatsApp na próxima rodada, sem data." (ajuda=True, orientacao=_("Entregar consulta e bloqueio primeiro protege a base já combinada. O aviso por WhatsApp fica para investigação posterior; o custo desta opção é adiar essa melhoria sem inventar uma data.")):
@@ -212,8 +212,8 @@ label .negociar:
         "Recusar porque o escopo já foi escrito.":
             $ co_negociacao_sem_atalho = False
             co_solicitante "E o meu técnico? Continua sem abrir a intranet."
-            co_dev "O que tá escrito pode mudar. O que a gente tem que mostrar é o efeito de cada escolha."
-            "{i}Escopo escrito não é muro. O pedido merece uma resposta com o impacto, não um não seco.{/i}"
+            co_dev "Dá pra mudar o que a gente escreveu, sim. Só que cada escolha dessas mexe em alguma coisa, e a gente tem que mostrar no quê."
+            "{i}Ainda dá para rever o que estava no escopo. Antes de recusar, tente explicar o que mudaria na entrega se o aviso entrasse agora.{/i}"
             jump .negociar
         "Investigar o WhatsApp agora e renegociar a data de liberação." (ajuda=True, orientacao=_("Investigar o aviso agora atende mais cedo à necessidade de uso fora da intranet. O custo é renegociar a liberação para todos, mantendo consulta e bloqueio e começando com um piloto explícito.")):
             $ co_negociacao_opcao = "investigar_agora"
@@ -245,7 +245,7 @@ label .negociar:
 
     $ corp_foco(0.40, 1.12, t=6.0, y=0.4, desfoque=0)
     "{i}Perto das seis, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
-    "{i}A trilha é uma tabela só de inclusão. E pedido novo no meio do caminho se trata assim: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
+    "{i}A trilha é uma tabela só de inclusão. Sobre o pedido do WhatsApp, você anota os três passos da conversa: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ cam25_sai()
     $ co_registrar("co_reg_transicao")
     call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
@@ -254,3 +254,40 @@ label .negociar:
     $ set_time(17, 45)
 
     return
+
+
+label co_caso_auditoria:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), _("10h02: de Em atendimento para Resolvido.\n10h05: o atendente viu o engano."), rotulo=_("Histórico do 48213"), largura=CO_PAPEL)
+    hide co_qualidade
+    show co_legado thinking at corp_pos(1560, 0.62)
+    with corp_corte
+
+label co_caso_auditoria.pergunta:
+    menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
+        co_legado "Acontece mais do que parece: o atendente clicou no chamado errado e quer consertar. O que a gente faz com a linha das 10h02?"
+        "Sai do histórico, e entra outra às 10h05.":
+            if leitura_errar("apaga"):
+                jump co_caso_auditoria.outra_vez
+            co_legado "Aí some o engano, e junto some quem se enganou. Um dia a auditoria pergunta, e quem vai ter que explicar é a [NOME_CO_SUPERVISORA]."
+            jump co_caso_auditoria.pergunta
+        "Troca para Em atendimento, com a hora nova.":
+            if leitura_errar("troca"):
+                jump co_caso_auditoria.outra_vez
+            co_legado "E quem abriu o chamado às 10h03 e leu Resolvido? Se a linha muda, essa pessoa passa por mentirosa na auditoria."
+            jump co_caso_auditoria.pergunta
+        "Continua igual, e entra outra às 10h05." (ajuda=True, orientacao=_("O engano aconteceu às 10h02 e a correção às 10h05. Guardar as duas linhas permite explicar o que cada pessoa viu em cada hora.")):
+            $ leitura_certo()
+    co_legado "Isso. Daqui a dez anos alguém abre esse chamado e ainda entende o que aconteceu."
+    hide co_legado
+    show co_qualidade neutral at corp_pos(1560, 0.62)
+    with dissolve
+    co_qualidade "As duas ficam. A correção é mais uma linha. É isso que quer dizer histórico só de inclusão."
+    return
+
+label co_caso_auditoria.outra_vez:
+    if leitura_dica():
+        co_legado "Faz de conta que eu abri esse chamado às 10h03. O que a tela me mostrou?"
+    else:
+        call leitura_lembrar from _co_caso_auditoria_lembrar
+    jump co_caso_auditoria.pergunta

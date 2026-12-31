@@ -314,7 +314,7 @@ testsuite evo_startup:
         pause until screen "choice"
         assert eval "st_d17_carga" not in aprendizagem and "st_d17_carga" not in st_decisoes
         click "Trinta mil no almoço"
-        pause until "Volume real, horário real"
+        pause until "A gente simula a quantidade"
         assert eval aprendizagem_adequacao["st_d17_carga"]
         assert eval st_d17_carga
         advance until screen "choice"

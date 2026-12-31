@@ -85,13 +85,13 @@ testsuite corpos_favores_isolamento:
         run Jump("rw_pv_chamar")
         advance until "Dessa vez eu vou perguntar antes de sair contando gente."
         run FileSave("alternativa", page="corpos", confirm=False)
-        advance until "Confirmar o que cada um traz"
+        advance until "Ainda bem que a gente perguntou"
         assert eval renpy.get_attributes("favor_guto") == ("alternativo_explicando",)
         run FileLoad("alternativa", page="corpos", confirm=False)
         pause until screen "say"
         assert eval renpy.get_attributes("favor_guto") == ("alternativo_neutral",)
         assert eval favor_historia_valor("jantar", "cardapio") == "partes"
-        advance until "Confirmar o que cada um traz"
+        advance until "Ainda bem que a gente perguntou"
         run Rollback()
         pause until screen "say"
         assert eval renpy.get_attributes("favor_guto")[0].startswith("alternativo_")

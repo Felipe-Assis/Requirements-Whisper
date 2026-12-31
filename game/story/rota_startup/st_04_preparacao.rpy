@@ -40,7 +40,7 @@ label st_04_preparacao:
     show st_mentora thinking at st_lugar("perto")
     st_mentora "Ah, e entrevista é só uma das técnicas. Essas avaliações também contam, o painel de métricas conta, ver alguém usando o app no bandejão conta."
     $ cam25_sai()
-    st_qualidade "Cada uma mostra um pedaço, né? A avaliação diz o que irritou, a métrica diz quantos foram embora, e a conversa é que diz por quê."
+    st_qualidade "Cada uma mostra um pedaço, né? Pelas avaliações eu sei o que irritou o pessoal. No painel eu vejo quantos foram embora. Agora, pra saber por que foram, eu preciso conversar com eles."
 
     if st_incidente_sabado:
         "{i}Você lembra do sábado no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}"

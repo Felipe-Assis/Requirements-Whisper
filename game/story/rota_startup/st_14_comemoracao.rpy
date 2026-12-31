@@ -108,7 +108,7 @@ label st_14_comemoracao:
             $ add_friendship_point("st_techlead", 1)
             show st_techlead neutral at st_lugar("caixa")
             with dissolve
-            st_techlead "Essa é a métrica certa."
+            st_techlead "É isso aí. Quantos desses mil vão continuar usando? É esse número que eu quero ver."
             "{i}Otávio ergue a caneca esmaltada, cheia de guaraná, e Lorena faz um sinal de positivo do outro lado do terraço.{/i}"
 
         "“Ao time que me recebeu tão bem.”":

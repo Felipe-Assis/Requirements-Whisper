@@ -90,8 +90,8 @@ translate english strings:
     new "Como lidam com histórico de saúde, comorbidades e psiquiatria?"
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
-    old "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?"
-    new "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?"
+    old "E quando vocês perguntam sobre álcool, cigarro e outras substâncias, o que costuma dar problema?"
+    new "E quando vocês perguntam sobre álcool, cigarro e outras substâncias, o que costuma dar problema?"
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
     old "Querem logs e auditoria detalhada?"

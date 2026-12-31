@@ -72,6 +72,6 @@ label joice_semana_5_noite:
     scene bg joice_sofa_chuva_noite
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     with dissolve
-    joice "Deixa a vela acesa mais um pouco. A luz que se acostume."
+    joice "Deixa a vela acesa mais um pouco. Eu sei que a luz voltou, mas tava tão bom assim..."
     "{i}Lá fora, a chuva vai virando pingo.{/i}"
     return

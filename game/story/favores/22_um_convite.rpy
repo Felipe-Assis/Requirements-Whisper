@@ -205,7 +205,7 @@ label encontro_joice(ultima=False):
         call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto
         call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao
     elif ej_fim == "calma":
-        joice "Eu gosto dessa ideia. Só não quero chegar nela pulando página."
+        joice "Eu gosto dessa ideia. Só que... a gente pode ir um pouquinho mais devagar?"
         joice "A gente ainda se conhece pouco fora do celular. Me chama pra mais um? Eu escolho a comida, você escolhe o resto."
         "{i}Ela não solta a sua mão na hora de atravessar a rua. Só depois.{/i}"
     elif ej_fim == "amizade":
@@ -705,7 +705,7 @@ label namoro_palmeiras:
     menu (tipo="conversa"):
         joice "Posso te dar a mão? Eu sei que posso, é que eu gosto de perguntar."
         "Dar a mão antes de responder":
-            joice "Isso foi um sim muito bem desenhado."
+            joice "Ah, então isso foi um sim! Nem deu tempo de você responder."
         "Pode. Eu gosto que você pergunte.":
             joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?"
     return

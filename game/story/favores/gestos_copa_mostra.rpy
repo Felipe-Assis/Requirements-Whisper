@@ -20,11 +20,11 @@ init python:
         "comparacao_curta": ([
             _("Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}"),
             _("Motivo: manutenção. Campo confirmado por Tomás."),
-            _("Responda que viu. Ciência não é presença."),
+            _("Responda que viu, mesmo sem saber se vai."),
         ], 0),
         "contexto_resumo": ([
             _("A manutenção mudou a reserva."),
-            _("Tomás confirmou outra janela; Renato está conferindo a ciência dos times."),
+            _("Tomás confirmou outra janela; Renato está vendo se os times receberam."),
             _("Resumo · Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}"),
         ], 2),
     }

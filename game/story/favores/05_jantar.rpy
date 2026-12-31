@@ -234,9 +234,9 @@ label favor_historia_jantar_cena(etapa="preparar"):
         if favor_historia_valor("jantar", "cardapio") == "turnos":
             favor_guto "Combinar o segundo grupo deu certo. Só que da próxima vez eu combino antes de convidar."
         elif favor_historia_valor("jantar", "cardapio") == "partes":
-            favor_guto "Confirmar o que cada um traz deu mais certo do que contar com promessa."
+            favor_guto "Ainda bem que a gente perguntou o que cada um ia trazer. Senão eu ia contar até com aquele ‘vejo o que consigo’."
         else:
-            favor_guto "Um prato só já deu um trabalhão. Na minha conta tem que entrar também quem cozinha."
+            favor_guto "Um prato só já deu um trabalhão! Eu contei direitinho quantas pessoas vinham comer e nem pensei em quem ia cozinhar."
         $ cam25_sai()
         show favor_lia alternativo_explicando at jantar_lia_perto
         favor_lia "O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros."
@@ -249,10 +249,10 @@ label favor_historia_jantar_cena(etapa="preparar"):
             "Etiqueta e caneta":
                 favor_lia "Etiqueta! Finalmente alguém falou em etiqueta."
         show favor_guto alternativo_reacao at jantar_guto_pia(14)
-        favor_guto "Combinando antes tem menos surpresa. Mas conversa ainda pode, né?"
+        favor_guto "É, se a gente combinar antes, pelo menos não tem aquele susto. Mas ainda dá pra vir aqui só pra conversar, né?"
         show favor_lia alternativo_reacao at jantar_lia_perto
         $ cam25_foco(0.25, 0.25, 1.12, t=2.0, desfoque=4)
-        favor_lia "Conversa pode. E planejar já ajuda, a comida a gente combina antes."
+        favor_lia "Claro que dá! Se ajudar a pensar no que a gente vai fazer, melhor ainda. Só me avisa antes se for pra cozinhar."
         $ cam25_sai()
         call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))
         $ favor_retornar("jantar", "retorno")

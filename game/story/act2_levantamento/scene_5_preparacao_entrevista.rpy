@@ -64,7 +64,7 @@ label scene_5_preparacao_entrevista:
         "Sim, pego dois cafés e ofereço um para ela.":
             $ add_friendship_point("developer_requirements", 1)
             "{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}" id scene_5_preparacao_entrevista_94aac7c8
-            developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor." id scene_5_preparacao_entrevista_9d3197a6
+            developer_requirements "Poxa, valeu! Ainda bem que você veio tomar um café comigo. Eu tava precisando disso hoje." id scene_5_preparacao_entrevista_9d3197a6
         "Só pego para mim, preciso acordar!":
             "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}" id scene_5_preparacao_entrevista_cdde4bbd
         "Prefiro não tomar café agora.":
