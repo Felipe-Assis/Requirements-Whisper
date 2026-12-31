@@ -258,12 +258,20 @@ label im_ponto_parada(semana):
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
     # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
-    if semana == 6 and current_route() == "startup":
+    # Na sexta, antes de tudo: o dia do encontro decide o dia das ligações (ligacao_cede).
+    call encontro_da_sexta from _im_parada_sexta
+    if semana == 6 and current_route() == "startup" and not ligacao_cede("davi_s6"):
         # Sábado de manhã cedo, antes do resto do fim de semana.
         call ligacao_davi_s6 from _im_parada_ligacao_davi
     # O jogo do Aterro é sábado à tarde, antes de qualquer encontro da mesma noite.
     call gente_campeonato(semana) from _im_parada_campeonato
-    call encontro_do_fim_de_semana(semana) from _im_parada_encontro
+    if semana == 7 and encontro_marcado:
+        # Com encontro, a cozinha vem na véspera: a volta dele pode chegar às onze da noite.
+        call cozinha_da_semana from _im_parada_cozinha
+    call encontro_do_fim_de_semana(semana, sexta=False) from _im_parada_encontro
+    if semana == 6 and current_route() == "startup":
+        # Cedeu o sábado ao encontro: toca no domingo cedo.
+        call ligacao_davi_s6 from _im_parada_ligacao_davi_domingo
     call momentos_da_semana(semana) from _im_parada_momento
     call jogos_fim_de_semana(semana) from _im_parada_jogos
     if semana == 7 and rede_convite is None:
@@ -276,6 +284,7 @@ label im_ponto_parada(semana):
     $ im_parada_novos = im_parada_preparar(semana)
     $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
+    call ligacao_de_segunda(semana) from _im_parada_ligacao_segunda
     if semana == 7 and current_route() == "corporativo":
         # Quinta da semana 8: a próxima cena já é na sexta.
         call ligacao_ingrid_s8 from _im_parada_ligacao_ingrid

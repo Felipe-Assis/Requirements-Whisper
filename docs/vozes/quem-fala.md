@@ -111,7 +111,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Tainá (`st_mentora`) | 33 |  | Startup | `logic/agenda_semanal.rpy` 9, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
 | Tomás Azevedo (`copa_tomas`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Valéria (`co_mentora`) | 17 |  | Corporativo | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
-| Vinícius (`st_ceo`) | 29 |  | Startup, Todas | `ligacoes.rpy` 11, `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
+| Vinícius (`st_ceo`) | 30 |  | Startup, Todas | `ligacoes.rpy` 12, `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
 | Vó (`vo`) | 56 |  | Todas | `act1_descoberta/scene_1_quarto.rpy` 1, `vo.rpy` 55 |
 | Yasmin (`yasmin`) | 96 |  | Todas | `data/robo_tiras.rpy` 37, `favores/23_robo.rpy` 26, `interiores/ladeira.rpy` 33 |
 | Ítalo (`st_npc_italo`) | 5 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 1, `intermissoes/startup/retornos_pessoas.rpy` 2 |

@@ -10,6 +10,21 @@
 #
 # Semana, dia, hora, nome na tela e o que fica em Recentes: LIGACOES, em data/ligacoes.rpy.
 # Telas e aparelho: scripts/mechanics/ligacoes_telas.rpy.
+#
+# Nunca duas no mesmo dia. A que colide com um encontro ou com uma ligação de Joice passa para o
+# próximo dia livre (ligacao_cede e "depois", em LIGACOES), e o texto da cena diz o dia certo.
+
+# As de domingo que cederam o dia tocam na segunda, antes da cena da semana. im_ponto_parada chama.
+label ligacao_de_segunda(semana):
+    if semana == 3:
+        call ligacao_vo_s3 from _lig_segunda_vo
+    elif semana == 5:
+        call ligacao_rafa_s5 from _lig_segunda_rafa
+    elif semana == 6 and current_route() == "saude":
+        call ligacao_cesar_s6 from _lig_segunda_cesar
+    elif semana == 7 and current_route() == "startup":
+        call ligacao_vinicius_s7 from _lig_segunda_vinicius
+    return
 
 # ---------------- todas as rotas: Rafa, semana 5 ----------------
 
@@ -18,16 +33,21 @@ label ligacao_rafa_s5:
         return
     $ renpy.dynamic(**ligacao_quando("rafa_s5"))
     $ cam25_corta()
-    scene bg quarto_noite
-    with dissolve
-    "{i}Domingo, sete da noite. Você está de fone, com o notebook no colo. O celular acende.{/i}"
+    if "rafa_s5" in ligacoes_mudaram:
+        scene bg quarto_manha
+        with dissolve
+        "{i}Segunda, sete da manhã. Você está de fone, separando as coisas da semana. O celular acende.{/i}"
+    else:
+        scene bg quarto_noite
+        with dissolve
+        "{i}Domingo, sete da noite. Você está de fone, com o notebook no colo. O celular acende.{/i}"
     call ligacao_toca("rafa_s5") from _lig_rafa_toca
     if not _return:
         jump ligacao_rafa_s5_subiu
 
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(telefone) Sou eu, do quarto do lado. Troquei... não, não troquei de número! Esquece, comecei mal." id lig_rafa_01
+    npc_roommate "(telefone) Oi, sou eu! Tô ligando da padaria. Troquei... Não, pô, não troquei de número! Ih, comecei mal, né?" id lig_rafa_01
     menu (tipo="conversa"):
         "Ele espera. Dá para ouvir alguém pedindo pão francês."
         "\"Prova que é você. Que primo seu dirige?\"":
@@ -56,6 +76,7 @@ label ligacao_rafa_s5_subiu:
     "{i}O número chama mais duas vezes e desiste. Vinte minutos depois, batem na porta.{/i}"
     show npc_roommate neutral at planos_pessoa(1180, 1180, 0.76)
     with dissolve
+    $ ligacao_explicar("rafa_s5")
     npc_roommate "Era eu! Saí sem chave e sem celular. Fiquei vinte minutos acenando pra essa janela, e quem acenou de volta foi a vizinha." id lig_rafa_09
     npc_roommate "Foi ela que abriu o portão. O pão esfriou, mas eu guardei o seu." id lig_rafa_10
 
@@ -98,7 +119,10 @@ label ligacao_davi_s6:
     $ cam25_corta()
     scene bg quarto_manha
     with fade
-    "{i}Sábado, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}"
+    if "davi_s6" in ligacoes_mudaram:
+        "{i}Domingo, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}"
+    else:
+        "{i}Sábado, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}"
     call ligacao_toca("davi_s6") from _lig_davi_toca
     if not _return:
         $ game_minute = 26
@@ -106,6 +130,7 @@ label ligacao_davi_s6:
         show st_mobile portrait at retrato_remoto
         st_mobile "(mensagem) era nada não, tava testando um negócio no ônibus. dorme aí"
         $ papo_guardar("st_mobile", "lig_davi_s6")
+        $ ligacao_explicar("davi_s6")
         jump ligacao_davi_s6_fim
 
     show st_mobile portrait at retrato_remoto
@@ -127,6 +152,7 @@ label ligacao_davi_s6:
         "Um ou dois?"
         "Ligar de volta":
             hide screen ligacao_faixa
+            $ game_minute = 23
             call ligacao_ligar("davi_s6", "devolvida") from _lig_davi_volta
         "Virar para o lado e dormir":
             hide screen ligacao_faixa
@@ -160,9 +186,14 @@ label ligacao_vinicius_s7:
         return
     $ renpy.dynamic(**ligacao_quando("vinicius_s7"))
     $ cam25_corta()
-    scene bg quarto_noite
-    with dissolve
-    "{i}Domingo, oito e meia da noite.{/i}"
+    if "vinicius_s7" in ligacoes_mudaram:
+        scene bg quarto_manha
+        with dissolve
+        "{i}Segunda, sete e meia da manhã.{/i}"
+    else:
+        scene bg quarto_noite
+        with dissolve
+        "{i}Domingo, oito e meia da noite.{/i}"
     call ligacao_toca("vinicius_s7") from _lig_vinicius_toca
     if not _return:
         call mensagem_recebida_entrada("st_ceo") from _lig_vinicius_nao
@@ -170,6 +201,7 @@ label ligacao_vinicius_s7:
         show st_ceo portrait at retrato_remoto
         st_ceo "(mensagem) Ignora, era pra minha mãe"
         $ papo_guardar("st_ceo", "lig_vinicius_s7")
+        $ ligacao_explicar("vinicius_s7")
         jump ligacao_vinicius_s7_fim
 
     show st_ceo portrait at retrato_remoto
@@ -178,7 +210,9 @@ label ligacao_vinicius_s7:
     menu (tipo="conversa"):
         "Ele nem respirou para você falar."
         "\"[NOME_ST_CEO], você ligou errado.\"":
-            st_ceo "(telefone) Como assim, errado? Mãe, sua voz tá... ai. Ai, meu. Não é a minha mãe." id lig_vinicius_02
+            # Quem avisa logo só ouviu a parte da comida: a filmagem fica de fora na despedida.
+            $ ligacoes["vinicius_s7"] = "avisou"
+            st_ceo "(telefone) Errado como, mãe? Pera aí, deixa eu ver pra quem eu... Ai, meu Deus. Eu te chamei de mãe, né?" id lig_vinicius_02
         "Deixar ele falar":
             st_ceo "(telefone) Não é piquenique, mãe, é uma apresentação. Eu guardei lugar na frente pra você, no corredor." id lig_vinicius_03
             st_ceo "(telefone) E se for filmar, vira o celular de lado. De lado, mãe. Na formatura eu fiquei parecendo uma porta." id lig_vinicius_04
@@ -197,7 +231,10 @@ label ligacao_vinicius_s7:
                     st_ceo "(telefone) Mentira, mas obrigado." id lig_vinicius_09
                 "\"Ela vai gostar do lugar na frente.\"":
                     st_ceo "(telefone) Vai. Na formatura ela pegou dois ônibus e chegou antes de mim." id lig_vinicius_10
-    st_ceo "(telefone) Deixa eu ligar pra ela, agora olhando o nome. Boa noite, e desculpa o domingo!" id lig_vinicius_11
+    if "vinicius_s7" in ligacoes_mudaram:
+        st_ceo "(telefone) Peraí, que eu vou conferir o nome dessa vez. Agora sim, é ela! Bom dia, viu? Desculpa te ligar tão cedo!" id lig_vinicius_12
+    else:
+        st_ceo "(telefone) Peraí, que eu vou conferir o nome dessa vez. Agora sim, é ela! Boa noite, viu? Desculpa te ligar no domingo!" id lig_vinicius_11
     $ ligacao_desligar()
 
 label ligacao_vinicius_s7_fim:
@@ -242,7 +279,10 @@ label ligacao_cesar_s6:
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve
-    "{i}Domingo à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
+    if "cesar_s6" in ligacoes_mudaram:
+        "{i}Segunda à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
+    else:
+        "{i}Domingo à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
     call ligacao_toca("cesar_s6") from _lig_cesar_toca
     if not _return:
         call mensagem_recebida_entrada("developer_test") from _lig_cesar_nao
@@ -251,6 +291,7 @@ label ligacao_cesar_s6:
         $ papo_guardar("developer_test", "lig_cesar_s6")
         developer_test "(mensagem) Um trote de trabalho"
         $ papo_guardar("developer_test", "lig_cesar_s6:2")
+        $ ligacao_explicar("cesar_s6")
         jump ligacao_cesar_s6_fim
 
     show developer_test portrait at retrato_remoto
@@ -299,15 +340,17 @@ label ligacao_sonia_s7:
 
 # ---------------- Corporativo ----------------
 
-# Entra em co_14, antes dos contatos. Ele não sabe que ligou: Recentes não guarda o que foi ouvido.
+# Entra em co_14, antes dos contatos. Ele não sabe que ligou: Recentes, o Histórico e o livro não guardam
+# nada do que foi ouvido. A legenda e o voltar funcionam como nas outras.
 label ligacao_jorge_s4:
     if not ligacao_falta("jorge_s4"):
         return
     $ time_at_least(21, 5)
-    "{i}Antes de você escolher para quem, o celular toca.{/i}"
+    "{i}Você ainda está escolhendo pra quem mandar mensagem quando o celular toca.{/i}"
     call ligacao_toca("jorge_s4") from _lig_jorge_toca
     if not _return:
         return
+    $ renpy.dynamic(_history=False)
     "{i}Ninguém diz alô. Tem um zumbido de ar-condicionado e uma cadeira de rodinha indo e voltando.{/i}"
     co_legado "(telefone, de longe) Contei para eles, Neide. Março." id lig_jorge_01
     menu (tipo="conversa"):
@@ -339,7 +382,7 @@ label ligacao_jorge_s4_chamou:
     "{i}Barulho de pano. A voz fica perto de repente.{/i}"
     show co_legado portrait at retrato_remoto
     co_legado "(telefone) Quem está aí? ... É você. Eu não liguei, o telefone estava no bolso." id lig_jorge_05
-    co_legado "(telefone) Bom. Já que ligou, boa noite. Meu e da Neide." id lig_jorge_06
+    co_legado "(telefone) Bom, já que a gente tá aqui, boa noite. A Neide também tá mandando um boa-noite." id lig_jorge_06
     $ ligacao_desligar()
     hide co_legado
     with dissolve
@@ -348,11 +391,12 @@ label ligacao_jorge_s4_chamou:
 # Na segunda da semana 5 (co_15), com ele ainda na sala.
 label ligacao_jorge_segunda:
     if ligacoes.get("jorge_s4") == "perdida":
+        $ ligacao_explicar("jorge_s4")
         co_legado "O telefone diz que eu te liguei na sexta. Eu não liguei. Então foi a Neide."
     elif ligacoes.get("jorge_s4") == "desligou":
         co_legado "O telefone diz que eu te liguei na sexta, por um minuto. Desculpe o minuto."
     elif ligacoes.get("jorge_s4") in ("ouviu", "chamou"):
-        co_legado "O telefone diz que eu falei nove minutos com você na sexta. Eu não falo nove minutos com ninguém."
+        co_legado "Meu telefone diz que eu falei com você na sexta à noite. Engraçado. Eu lembro de ter puxado a cadeira pra conversar com a Neide."
         menu (tipo="conversa"):
             "Ele olha para a tela do celular, desconfiado."
             "\"Foi a Neide que ligou.\"":
@@ -440,7 +484,7 @@ label ligacao_ingrid_s8:
             co_qualidade "(telefone) Eu estou trabalhando. Falta só você na lista, depois eu durmo." id lig_ingrid_03
         "\"Eu tava quase dormindo.\"":
             co_qualidade "(telefone) Quase não entra no checklist." id lig_ingrid_04
-    co_qualidade "(telefone) Deixe o telefone na cozinha e vá dormir. Boa noite." id lig_ingrid_05
+    co_qualidade "(telefone) Faz o seguinte. Deixa o telefone lá na cozinha e vai dormir. Boa noite." id lig_ingrid_05
     $ ligacao_desligar()
 
 label ligacao_ingrid_s8_fim:

@@ -28,6 +28,7 @@ label st_14_comemoracao:
         show st_qualidade neutral at st_lugar("perto")
         with dissolve
         if ligacoes["lorena_s4"] == "perdida":
+            $ ligacao_explicar("lorena_s4")
             st_qualidade "Oxe, liguei e ninguém atendeu. Agora é guaraná quente pra todo mundo."
         else:
             st_qualidade "Primeiro, obrigada. Segundo, você ouviu ou adivinhou?"
@@ -67,6 +68,10 @@ label st_14_comemoracao:
         "Preparo o guaraná com gelo e os copos para todo mundo.":
             $ add_friendship_point("st_mentora", 1)
             st_mentora "Salvou a festa! Sabe que no banco a gente comemorava meta com bolo seco, lá na copa? Isso aqui é outro nível."
+            if ligacoes.get("lorena_s4") == "perdida":
+                "{i}Você desce correndo, pega as duas fôrmas e volta a tempo de salvar o guaraná.{/i}"
+            elif ligacoes.get("lorena_s4"):
+                "{i}Você puxa o balde de gelo que trouxe da cozinha.{/i}"
             "{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da GranaGo foi numa mesa de bar, com o app desenhado num guardanapo.{/i}"
 
     hide st_ceo

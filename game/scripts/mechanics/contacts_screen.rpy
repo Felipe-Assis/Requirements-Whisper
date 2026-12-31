@@ -208,20 +208,20 @@ screen contacts_screen():
 # ---------------- aplicativo Contatos ou Ligações ----------------
 
 # Ligações que aconteceram, da mais nova para a mais antiga:
-# {"cid", "nome", "tipo": "recebida" | "feita" | "perdida", "semana", "dia", "detalhe"}, mais "lid" e
-# "ouvido" quando a ligação está em LIGACOES (data/ligacoes.rpy): aí a linha abre o resumo e a transcrição.
+# {"cid", "nome", "tipo": "recebida" | "feita" | "perdida", "semana", "dia", "detalhe"}, mais "lid",
+# "hora" e "ouvido" quando a ligação está em LIGACOES (data/ligacoes.rpy): aí a linha abre o resumo e a transcrição.
 default rw_ligacoes = []
 
 define CEL_LIGACAO_TIPOS = {"recebida": _("Recebida"), "feita": _("Você ligou"), "perdida": _("Perdida")}
 
 init python:
-    def rw_ligacao_registrar(cid, tipo, dia, detalhe="", nome=None, lid=None, semana=None):
+    def rw_ligacao_registrar(cid, tipo, dia, detalhe="", nome=None, lid=None, semana=None, hora=None):
         """A cena chama depois de desligar. nome serve para número que não está na agenda."""
         if tipo not in CEL_LIGACAO_TIPOS:
             raise ValueError("Tipo de ligação desconhecido")
         nova = {"cid": cid, "nome": nome, "tipo": tipo, "semana": semana or cel_semana(), "dia": dia, "detalhe": detalhe}
         if lid:
-            nova["lid"] = lid
+            nova.update(lid=lid, hora=hora)
         store.rw_ligacoes = ([nova] + store.rw_ligacoes)[:LIGACOES_RECENTES]
 
     def cel_conversar(cid):
@@ -277,7 +277,7 @@ screen ligacao_linha(ligacao, aberta=None):
     $ nome = __(ligacao["nome"]) if ligacao["nome"] else im_nome(ligacao["cid"])
     $ quando = (__(CEL_DIAS.get(ligacao["dia"], ligacao["dia"])) + "\n" if ligacao["dia"] else "") + __("semana {n}").format(n=ligacao["semana"])
     if lid:
-        $ quando += "\n" + ligacao_hora(lid)
+        $ quando += "\n" + ligacao["hora"]
     $ como = __(CEL_LIGACAO_TIPOS[ligacao["tipo"]]) + (", " + __(ligacao["detalhe"]) if ligacao["detalhe"] else "")
     button:
         style "contato_tile"

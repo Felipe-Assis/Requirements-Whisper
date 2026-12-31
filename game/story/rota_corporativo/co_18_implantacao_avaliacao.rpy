@@ -41,6 +41,7 @@ label co_18_implantacao_avaliacao:
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     $ corp_foco("co_qualidade", 1.12)
     if ligacoes.get("ingrid_s8") == "perdida":
+        $ ligacao_explicar("ingrid_s8")
         co_qualidade "Liguei para você ontem e ninguém atendeu. Ótimo."
     elif ligacoes.get("ingrid_s8"):
         co_qualidade "Você atendeu ontem. O [NOME_CO_DEV] atendeu no primeiro toque, então você não ficou em último."

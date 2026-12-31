@@ -169,8 +169,8 @@ init 1 python:
         return 4 + (gente_copa.get("pedido") == "joga") + len(gente_em_campo())
 
     def gente_copa_pode_pedir(semana):
-        """Tomás só procura quem ajudou a copa, antes do sábado da segunda rodada."""
-        return (semana in (5, 6) and "pedido" not in getattr(store, "gente_copa", {}) and gente_na_copa()
+        """Tomás só procura quem ajudou a copa, antes do sábado da segunda rodada. Se Joice já ligou hoje, ele liga na 6."""
+        return (semana in (5, 6) and ligacao_dia_livre(semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1]) and "pedido" not in getattr(store, "gente_copa", {}) and gente_na_copa()
                 and favor_historia_valor("copa_aterro", "convite") != "recusado")
 
     def gente_pode_convidar(cid):

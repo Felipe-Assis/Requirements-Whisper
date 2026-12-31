@@ -153,7 +153,7 @@
    "id": 16
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:91",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:96",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:485",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:486",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:182",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:183",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -396,7 +396,7 @@
    "id": 42
   },
   {
-   "source": "game/story/rota_startup/st_07_social.rpy:125",
+   "source": "game/story/rota_startup/st_07_social.rpy:144",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "maos_juntas",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:299",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:302",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
@@ -789,7 +789,7 @@
    "id": 84
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:632",
+   "source": "game/story/favores/22_um_convite.rpy:647",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "exclamacao",
