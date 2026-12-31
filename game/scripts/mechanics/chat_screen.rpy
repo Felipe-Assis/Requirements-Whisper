@@ -72,7 +72,7 @@ init python:
     def chat_balao_meu():
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
-# Foto: caminho da imagem. Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
+# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
 screen chat_balao(mensagem, indice, mensagens, tam):
     $ meu = mensagem["autor"] == "user"
     $ grupo = chat_contato_ativo in CEL_GRUPOS
@@ -104,7 +104,9 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
-                if mensagem["foto"] and renpy.loadable(mensagem["foto"]):
+                if isinstance(mensagem["foto"], dict):
+                    add foto_imagem(mensagem["foto"], 420, 260) alt mensagem["texto"]
+                elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
                     add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
                 if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
@@ -270,12 +272,12 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                 vbox:
                                     spacing 10
                                     xsize 562
-                                    if opcoes:
-                                        for opcao in opcoes:
-                                            use chat_opcao(__(opcao["texto"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"]), "chat_escolha_" + opcao["id"], tam)
-                                    else:
-                                        for assunto in assuntos:
-                                            use chat_opcao(__(assunto["titulo"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"]), "chat_assunto_" + assunto["id"], tam)
+                                    for opcao in opcoes:
+                                        use chat_opcao(__(opcao["texto"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"]), "chat_escolha_" + opcao["id"], tam)
+                                    if opcoes and assuntos:
+                                        text _("Ou fale de outra coisa") style "cel_escuro" size tam - 2 color "#3c4452"
+                                    for assunto in assuntos:
+                                        use chat_opcao(__(assunto["titulo"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"]), "chat_assunto_" + assunto["id"], tam)
                         elif chat_despediu:
                             text _("Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo.") style "cel_escuro" size tam id "chat_despedida"
                         else:
