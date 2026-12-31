@@ -28,6 +28,46 @@ init python in rw_nb2:
         if pasta:
             renpy.screenshot(os.path.join(pasta, nome + ".png"))
 
+    def cena(nome):
+        """Põe a cena na pilha de retornos, como a história faz ao chamá-la."""
+        renpy.game.contexts[0].return_stack[:] = [nome]
+
+    def texto(wid):
+        """O que está escrito na tela, já com os nomes trocados."""
+        return "".join(t for t in renpy.get_widget("notebook_registros", wid).text if isinstance(t, str))
+
+    def botoes(tela):
+        """O que a leitura em voz diz de cada botão da tela, na ordem."""
+        achados = []
+        def olhar(d):
+            if isinstance(d, renpy.display.behavior.Button):
+                achados.append(d._tts_all(False))
+        renpy.get_screen(tela).visit_all(olhar)
+        return achados
+
+    def marcas_e_nomes():
+        """(fim do nome, começo do botão) de cada fala do Histórico, na altura da linha."""
+        pares = []
+        def olhar(d):
+            if isinstance(d, renpy.display.layout.MultiBox) and len(d.children) == 2 and isinstance(d.children[0], renpy.display.behavior.Button) or (
+                    isinstance(d, renpy.display.layout.MultiBox) and len(d.children) == 2 and isinstance(d.children[0], renpy.display.layout.Window)
+                    and "Guarda" in d.children[1]._tts_all(False)):
+                nome = d.children[0]
+                altura = renpy.render(nome, 233, 1000, 0, 0).get_size()[1]
+                pares.append((d.offsets[0][1] + altura, d.offsets[1][1]))
+        renpy.get_screen("history").visit_all(olhar)
+        return pares
+
+    def letras_fora():
+        """Textos do notebook que não leem gui.notebook_font."""
+        from store import gui
+        fora = []
+        def olhar(d):
+            if isinstance(d, renpy.text.text.Text) and d.style.font != gui.notebook_font:
+                fora.append((d.style.font, str(d.text)[:60]))
+        renpy.get_screen("notebook_registros").visit_all(olhar)
+        return fora
+
     def fontes_fora_do_roteiro():
         """Citações de quem ensinou que ninguém diz no roteiro."""
         import re
@@ -39,6 +79,19 @@ init python in rw_nb2:
                     falas += [l.strip() for l in f]
         return [r for r, (quem, fala, _p) in CADERNO_FONTES.items()
                 if not any(l.split(" ", 1)[0] == quem and fala in l for l in falas)]
+
+label rw_nb2_joice:
+    $ chosen_job = ""
+    $ player_name = "Duda"
+    joice "Manda foto do [[caderno] depois, [player_name]."
+    return
+
+label rw_nb2_nomes:
+    $ player_name = "Duda"
+    doutora_2 "Obrigada por vir, [player_name]."
+    doutora_2 "Obrigada por vir, gente, e esta segunda fala é comprida o bastante para passar para a outra linha do Histórico sem esbarrar em nada."
+    co_supervisora "Esta é a terceira fala."
+    return
 
 # Aplicativo de mentira, para provar a moldura sem depender das telas das outras frentes.
 screen rw_nb2_app(aparelho="celular"):
@@ -84,6 +137,19 @@ testsuite evo_notebook:
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         assert eval rw_nb2.escopo("aba") == "mesa"
+        assert eval rw_nb2.texto("notebook_falta") == "A vaga escolhida é a da GranaGo. Falta se preparar para o primeiro dia."
+        assert eval not rw_nb2.tem("notebook_continuar")
+        # O exemplo do esboço: na entrevista, antes da primeira pergunta.
+        $ rw_nb2.cena("_st_05_entrevista")
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_nb2.texto("notebook_falta") == "A Bia vem às duas. Falta escolher a primeira pergunta."
+        $ rw_nb2.cap("mesa_bia")
+        pause 0.1
+        $ aprendizagem = {d: True for d in ("st_d05_episodio", "st_d05_ambiguidade", "st_d05_conflito")}
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_nb2.texto("notebook_falta") == "A entrevista está anotada. Falta separar cada pedido por tipo."
         $ rw_nb2.cap("mesa")
         pause 0.1
         click id "notebook_continuar"
@@ -157,6 +223,26 @@ testsuite evo_notebook:
         pause 0.2
         assert eval not rw_nb2.tem("notebook_papo_st_mentora")
 
+    # Com o chat_balao do celular no projeto, a mesma conversa usa o desenho dele, inclusive nos grupos.
+    testcase papo_mostra_foto_e_audio:
+        parameter cid = ["st_mentora", "grupo_startup"]
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ conversa_entregar(cid, "foto", "st_mentora", "O café da esquina, agora há pouco", foto="images/bg/cafe_esquina_tarde.png")
+        $ conversa_entregar(cid, "audio", "st_mentora", "Cheguei, já abro para você.", audio="audio/local/ambience/joice.ogg")
+        assert eval renpy.loadable(conversa_mensagens(cid)[0]["foto"]) and renpy.loadable(conversa_mensagens(cid)[1]["audio"])
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_papo"
+        pause 0.2
+        click id ("notebook_papo_" + cid)
+        pause 0.3
+        $ rw_nb2_v = " ".join(rw_nb2.botoes("notebook_registros"))
+        assert eval papo_nome(cid) in rw_nb2_v and "Ouvir" in rw_nb2_v
+        assert eval rw_nb2.tem("notebook_papo_foto_0") or renpy.has_screen("chat_balao")
+        $ rw_nb2.cap("papo_foto_" + cid)
+        pause 0.1
+
     testcase aplicativo_so_aparece_com_tela:
         $ rw_apps_eventos = {"chegada_startup": 1}
         run Show("notebook_registros")
@@ -199,40 +285,74 @@ testsuite evo_notebook:
         click id "notebook_aba_mesa"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "mesa"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_mesa%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_registros"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "registros"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_registros%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_documentos"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "documentos"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_documentos%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_mensagens"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "mensagens"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_mensagens%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_papo"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "papo"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_papo%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_favores"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "favores"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_favores%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         click id "notebook_aba_conquistas"
         pause 0.2
         assert eval rw_nb2.escopo("aba") == "conquistas"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("%s_conquistas%s" % (rota, "_maior" if maior else ""))
         pause 0.1
         # Nada da barra invade o relógio nem passa da altura dela.
         assert eval rw_nb2.barra_cabe()
+
+    testcase favores_em_quatro_situacoes:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        # A semana muda fora do bloco: dentro dele, a mudança só chega à partida no fim.
+        $ im_semana_atual = 3
+        python:
+            for f in ("mostra", "feira", "concurso_joice", "portfolio"):
+                favor_iniciar(f)
+            for e in favor_etapas_ids("mostra"):
+                favor_retornar("mostra", e)
+            favor_entregar("mostra", "cartoes_mostra")
+            favor_concluir("mostra", "pronto")
+            favor_retornar("concurso_joice", favor_etapas_ids("concurso_joice")[0])
+            favor_emprestar("feira", "feira_luminaria", "Nair", 6)
+            rw_notebook_lugar.update(aba="favores")
+        $ im_semana_atual = 5
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval len(favores_painel_dados()) == 4
+        $ rw_nb2_s = repr([f["etapas"] + f["objetos"] for f in favores_painel_dados()])
+        $ print("FAV " + rw_nb2_s)
+        assert eval all(t in rw_nb2_s for t in ("feita na semana 3", "pendente", "Emprestado por Nair", "Seu, recebido na semana 3"))
+        assert eval rw_nb2.letras_fora() == []
+        pause 5.0
+        $ rw_nb2.cap("quatro_favores_%s" % maior)
+        pause 0.1
 
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
@@ -252,9 +372,39 @@ testsuite evo_notebook:
         pause 0.2
         assert eval not rw_nb2.tem("notebook_excecao")
 
+    testcase sem_nada_pendente_vale_o_generico:
+        $ rw_nb2.cena("_cena_sem_texto")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.texto("notebook_falta") == __("Retomar o trabalho com a equipe.")
+        assert eval not rw_nb2.tem("notebook_continuar")
+
+    testcase bilhete_nasce_do_que_aconteceu:
+        parameter rota = ["startup", "saude", "corporativo"]
+        $ chosen_job = rota
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval not rw_nb2.tem("notebook_bilhete")
+        $ agenda_semana_atual = 2
+        $ registros = {route_records(rota)[0]["id"]}
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_nb2.tem("notebook_bilhete")
+        $ rw_nb2.cap("bilhete_" + rota)
+        pause 0.1
+
+    testcase prazo_da_lei_so_para_quem_ouviu:
+        $ registrar("st_reg_lgpd")
+        $ aprendizagem = {"st_d17_exclusao": True}
+        assert eval "seis meses" not in caderno_excecao("st_reg_lgpd")["texto"]
+        $ aprendizagem = {"st_d17_exclusao": False}
+        assert eval "seis meses" in caderno_excecao("st_reg_lgpd")["texto"]
+
     testcase excecao_do_legado_diz_quem_contou:
         assert eval caderno_excecao("co_reg_legado") == {}
-        $ co_farol_reproduzido = True
+        # O teste do fuso já aconteceu na história; na bancada, a pessoa não repetiu o fechamento antigo.
+        $ co_av_mudanca = "qualquer"
+        assert eval not co_farol_reproduzido
         assert eval caderno_excecao("co_reg_legado")["contato"] == "co_dev"
         $ pistas = {"co_p_norte"}
         assert eval caderno_excecao("co_reg_legado")["contato"] == "co_legado"
@@ -274,11 +424,13 @@ testsuite evo_notebook:
         pause until screen "notebook_registros"
         assert eval rw_nb2.tem("notebook_semana_2") and rw_nb2.tem("notebook_semana_1") and not rw_nb2.tem("notebook_semana_3")
         assert eval "aberta" in rw_nb2.fala("notebook_pagina_semanas")
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("semanas_" + rota)
         pause 0.1
         click id "notebook_pagina_palavras"
         pause 0.2
         assert eval rw_nb2.escopo("pagina") == "palavras"
+        assert eval rw_nb2.letras_fora() == []
 
     testcase frases_guardadas_com_nota:
         run Jump("st_05_entrevista")
@@ -308,6 +460,7 @@ testsuite evo_notebook:
         click id "livro_nota_guardar"
         pause 0.2
         assert eval rw_falas_marcadas[0]["nota"] == "nada [de] novo"
+        assert eval rw_nb2.letras_fora() == []
         $ rw_nb2.cap("frases")
         pause 0.1
         run Hide("notebook_registros")
@@ -326,6 +479,57 @@ testsuite evo_notebook:
         run Start()
         pause until screen "say"
         assert eval rw_falas_marcadas == []
+
+    # A mensagem da Joice chega antes da escolha da vaga.
+    testcase frase_de_antes_da_vaga_aparece:
+        run Jump("rw_nb2_joice")
+        pause until "Manda foto"
+        run ShowMenu("history")
+        pause until screen "history"
+        click "Guardar"
+        pause 0.3
+        click id "historico_frases"
+        pause until screen "notebook_registros"
+        assert eval not notebook_projeto_escolhido()
+        assert eval "Manda foto do [caderno] depois, Duda" in rw_nb2.texto("livro_frase_0")
+        $ rw_nb2.cap("frases_sem_vaga")
+        pause 0.1
+
+    # O nome de quem joga entra na fala, no Histórico e na frase guardada. Sem nome, é só a partida de teste.
+    testcase frase_leva_o_nome_de_quem_joga:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        run Jump("rw_nb2_nomes")
+        pause until "Obrigada por vir, Duda"
+        advance
+        pause until "comprida o bastante"
+        advance
+        pause until "terceira fala"
+        run ShowMenu("history")
+        pause until screen "history"
+        $ rw_nb2.cap("historico_nomes_%s" % maior)
+        pause 0.1
+        $ rw_nb2_vozes = [v for v in rw_nb2.botoes("history") if v.startswith("Guardar")]
+        $ print("HIST " + repr(rw_nb2_vozes) + repr(rw_nb2.marcas_e_nomes()))
+        assert eval len(set(rw_nb2_vozes)) == len(rw_nb2_vozes) >= 3
+        assert eval any("Dra. Nathalia" in v and "Obrigada por vir, Duda" in v for v in rw_nb2_vozes)
+        assert eval len(rw_nb2.marcas_e_nomes()) >= 3 and all(fim <= botao for fim, botao in rw_nb2.marcas_e_nomes())
+        $ livro_guardar(next(h for h in _history_list if h.what.startswith("Obrigada por vir")))
+        pause 0.2
+        assert eval rw_falas_marcadas[0]["texto"] == "Obrigada por vir, Duda."
+        $ rw_nb2.cap("historico_guardada_%s" % maior)
+        pause 0.1
+
+    testcase mesma_fala_em_outro_idioma_e_a_mesma_marca:
+        python:
+            rw_nb2_h = renpy.character.HistoryEntry()
+            rw_nb2_h.who, rw_nb2_h.what, rw_nb2_h.rw_fala, rw_nb2_h.rw_semana, rw_nb2_h.rw_idioma = "Bia", "Oi, gente!", "st_x_1", 2, None
+            livro_guardar(rw_nb2_h)
+            rw_nb2_h.what, rw_nb2_h.rw_idioma = "Hi, everyone!", "english"
+        assert eval livro_indice(rw_nb2_h) == 0
+        # No mesmo idioma, a mesma linha com outro valor é outra fala.
+        $ rw_nb2_h.what, rw_nb2_h.rw_idioma = "Oi, turma!", None
+        assert eval livro_indice(rw_nb2_h) is None
 
     testcase historico_guarda_e_abre_as_frases:
         parameter maior = [False, True]

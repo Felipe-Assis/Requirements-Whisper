@@ -8,10 +8,11 @@ define NOTEBOOK_CADERNO = (
     ("palavras", _("Palavras")),
 )
 
+# Bilhete da Mesa e o que já precisa ter acontecido para a pessoa escrever isso.
 define NOTEBOOK_BILHETES = {
-    "startup": _("devolver a chave da sala de vidro"),
-    "saude": _("levar o carregador do gravador"),
-    "corporativo": _("casaco! a sala dos servidores é gelada"),
+    "startup": (lambda: "st_reg_mvp" in registros, _("gasto estranho? anotar a hora e o lugar")),
+    "saude": (lambda: agenda_semana_atual > 1, _("perguntar ao colega onde tem comida barata")),
+    "corporativo": (lambda: "co_reg_manutencao" in registros, _("casaco! a sala dos servidores é gelada")),
 }
 
 define NOTEBOOK_PASTAS = {
@@ -71,14 +72,9 @@ init python:
                     and (conversa_mensagens(cid) or store.chat_historicos.get(cid) or chat_roteiro_acessivel(cid))]
         return [cid for cid in store.rw_conversas if cid not in AMIGOS_DATA] + contatos
 
-    def notebook_conversa_nome(cid):
-        if cid in AMIGOS_DATA:
-            return __(AMIGOS_DATA[cid]["name"])
-        return __("Equipe {produto}").format(produto=NOTEBOOK_CORES[current_route()]["nome"])
-
     def notebook_papo_abrir(cid):
         # O mesmo caminho do celular: importa o histórico antigo e marca como lida.
-        if cid in AMIGOS_DATA:
+        if cid in AMIGOS_DATA or renpy.has_screen("chat_balao"):
             joice_pontos_acertar()
             chat_abrir(cid)
         else:
@@ -116,7 +112,8 @@ screen notebook_mesa(cores, estilo, tam):
                 pos (40 + 230 * (i % 2), 20 + 220 * (i // 2))
                 xysize (210, 206)
                 padding (10, 10)
-                hover_background rw_placa("#0b111566", "#ffffff")
+                background Transform(Flatten(rw_placa("#0b1115")), alpha=0.4)
+                hover_background rw_placa(cores["barra"], "#ffffff")
                 id ("notebook_pasta_%d" % i)
                 alt (__(rotulo) + ", " + __("pasta"))
                 action Function(notebook_ir, aba=destino, documento_id=None, mensagem_id=None)
@@ -129,7 +126,7 @@ screen notebook_mesa(cores, estilo, tam):
                         add rw_placa(cores["clara"]) xysize (58, 40)
                         add rw_placa(cores["clara"]) pos (0, 14) xysize (128, 94)
                         add rw_icone(icone, tinta, 46, xalign=0.5, ypos=38)
-                    text __(rotulo) font gui.interface_text_font size (tam - 4) color "#ffffff" xalign 0.5 text_align 0.5 xmaximum 200 alt ""
+                    text __(rotulo) font gui.notebook_font size (tam - 4) color "#ffffff" xalign 0.5 text_align 0.5 xmaximum 200 alt ""
 
         frame:
             pos (690, 24)
@@ -141,19 +138,22 @@ screen notebook_mesa(cores, estilo, tam):
                 text _("Para continuar") style "caderno_texto" size (tam + 6) bold True
                 if projeto:
                     $ contexto = retomada_contexto()
-                    $ achados = [rec for rec, ok in registros_rota() if ok]
+                    $ falta = None if contexto["pendencia"] else caderno_continuar()
                     text __("Semana {n}, {assunto}").format(n=contexto["semana"], assunto=contexto["assunto"]) style "caderno_dica" size (tam - 2) substitute False
                     if contexto["pendencia"]:
                         text contexto["pendencia"] style "caderno_texto" size tam substitute False
-                    if contexto["proximo"]:
-                        text contexto["proximo"] style "caderno_texto" size tam substitute False
-                    if achados:
+                    if falta:
+                        text __(falta["texto"]) style "caderno_texto" size tam id "notebook_falta"
+                    elif contexto["proximo"]:
+                        text contexto["proximo"] style "caderno_texto" size tam substitute False id "notebook_falta"
+                    if falta and falta["registro"]:
+                        $ ligado = next(rec for rec in route_records(rota) if rec["id"] == falta["registro"])
                         textbutton _("Abrir o registro"):
                             style (estilo + "_principal")
                             text_size tam
                             id "notebook_continuar"
-                            alt (__("Abrir o registro") + ": " + __(achados[-1]["title"]))
-                            action Function(notebook_ir, aba="registros", pagina="registros", registro_id=achados[-1]["id"], documento_id=None, mensagem_id=None)
+                            alt (__("Abrir o registro") + ": " + __(ligado["title"]))
+                            action Function(notebook_ir, aba="registros", pagina="registros", registro_id=ligado["id"], documento_id=None, mensagem_id=None)
                 else:
                     text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
                         style "caderno_texto"
@@ -171,13 +171,15 @@ screen notebook_mesa(cores, estilo, tam):
                         spacing 10
                         add Transform(foto, xysize=(400, 225)) alt _("Foto do primeiro dia")
                         text _("Primeiro dia") style "caderno_texto" size (tam - 4)
-            frame at notebook_inclinado(2):
-                pos (1106, 540)
-                background Solid("#ffe98a")
-                padding (28, 24)
-                xsize 270
-                yminimum 150
-                text __(NOTEBOOK_BILHETES[rota]) style "caderno_texto" size tam
+            $ vivido, bilhete = NOTEBOOK_BILHETES[rota]
+            if vivido():
+                frame at notebook_inclinado(2):
+                    pos (1106, 540)
+                    background Solid("#ffe98a")
+                    padding (28, 24)
+                    xsize 270
+                    yminimum 150
+                    text __(bilhete) style "caderno_texto" size tam id "notebook_bilhete"
 
         $ apps = notebook_apps_prontos()
         if apps:
@@ -194,7 +196,8 @@ screen notebook_mesa(cores, estilo, tam):
                         style "empty"
                         xysize (180, 160)
                         padding (8, 10)
-                        hover_background rw_placa("#0b111566", "#ffffff")
+                        background Transform(Flatten(rw_placa("#0b1115")), alpha=0.4)
+                        hover_background rw_placa(cores["barra"], "#ffffff")
                         id ("notebook_app_" + app)
                         alt (nome_app + ", " + __("aplicativo"))
                         action Function(notebook_app_abrir, app, tela)
@@ -209,7 +212,7 @@ screen notebook_mesa(cores, estilo, tam):
                                     add Transform(HUD_ROTA_MARCA[rota][0], xysize=(60, 60), fit="contain") align (0.5, 0.5)
                                 else:
                                     add rw_icone(icone_app, cores["cor"], 46, align=(0.5, 0.5))
-                            text nome_app font gui.interface_text_font size (tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt ""
+                            text nome_app font gui.notebook_font size (tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt ""
 
 
 screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):
@@ -219,15 +222,16 @@ screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):
     $ aberto = next((rec for rec in achados if rec["id"] == registro_id), achados[-1] if achados else None)
 
     use notebook_titulo(_("Registros"), (__("{n} de {total} encontrados").format(n=len(achados), total=len(dados)) if projeto else None), cores, tam)
-    if not projeto:
+    # Antes da vaga só existem as frases: elas são da pessoa, não do projeto.
+    if not projeto and pagina != "frases":
         text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
             style "caderno_texto"
             size tam
             id "notebook_sem_projeto"
-    else:
-        hbox:
-            spacing 12
-            for pagina_id, rotulo in NOTEBOOK_CADERNO:
+    hbox:
+        spacing 12
+        for pagina_id, rotulo in NOTEBOOK_CADERNO:
+            if projeto or pagina_id == "frases":
                 textbutton __(rotulo):
                     style (estilo + "_botao")
                     text_size (tam - 2)
@@ -236,7 +240,7 @@ screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):
                     alt __(rotulo)
                     selected_alt (__(rotulo) + ", " + __("página aberta"))
                     action Function(notebook_ir, pagina=pagina_id)
-    if projeto and pagina != "registros":
+    if pagina == "frases" or (projeto and pagina != "registros"):
         viewport:
             style_prefix "caderno"
             id "notebook_lista"
@@ -408,7 +412,7 @@ screen notebook_papo(contato_id, papo_rolagem, cores, estilo, tam):
                 for cid in conversas:
                     $ atual = cid == aberta
                     $ novas = conversa_nao_lidas(cid)
-                    $ nome_conversa = notebook_conversa_nome(cid)
+                    $ nome_conversa = papo_nome(cid)
                     button:
                         style "empty"
                         background notebook_cartao(cores, atual)
@@ -465,29 +469,41 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                     if not mensagens:
                         text _("Vocês ainda não trocaram mensagens.") style "caderno_texto" size tam
                     $ semana_anterior = None
-                    for m in mensagens:
+                    for i, m in enumerate(mensagens):
                         if m["semana"] and m["semana"] != semana_anterior:
                             text __("Semana {n}").format(n=m["semana"]) style "caderno_dica" size (tam - 8) xalign 0.5
                         $ semana_anterior = m["semana"]
-                        $ minha = m["autor"] == "user"
-                        frame:
-                            xalign (1.0 if minha else 0.0)
-                            xmaximum 700
-                            xfill False
-                            background rw_placa(cores["suave"] if minha else "#ffffff")
-                            padding (20, 12)
-                            vbox:
-                                spacing 4
-                                # Quem falou vem escrito; lado e cor só reforçam.
-                                text (__("Você") if minha else __(AMIGOS_DATA[m["autor"]]["name"])) style "caderno_texto" size (tam - 6) bold True color cores["cor"]
-                                if m["citacao"] in por_id:
-                                    frame:
-                                        background pal_caixa("#f1f2f2", barra=cores["cor"])
-                                        padding (18, 8, 12, 8)
-                                        text chat_texto_literal(por_id[m["citacao"]]["texto"]) style "caderno_dica" size (tam - 6) substitute False
-                                text chat_texto_literal(m["texto"]) style "caderno_texto" size tam substitute False
-                                if m["hora"]:
-                                    text m["hora"] style "caderno_dica" size (tam - 10)
+                        # chat_balao é a mensagem do celular. Ele lê a conversa ativa para saber se é grupo.
+                        if renpy.has_screen("chat_balao") and chat_contato_ativo == cid:
+                            use expression "chat_balao" pass (m, i, mensagens, tam)
+                        else:
+                            $ minha = m["autor"] == "user"
+                            frame:
+                                xalign (1.0 if minha else 0.0)
+                                xmaximum 700
+                                xfill False
+                                background rw_placa(cores["suave"] if minha else "#ffffff")
+                                padding (20, 12)
+                                vbox:
+                                    spacing 4
+                                    # Quem falou vem escrito; lado e cor só reforçam.
+                                    text (__("Você") if minha else im_nome(m["autor"])) style "caderno_texto" size (tam - 6) bold True color cores["cor"]
+                                    if m["citacao"] in por_id:
+                                        frame:
+                                            background pal_caixa("#f1f2f2", barra=cores["cor"])
+                                            padding (18, 8, 12, 8)
+                                            text chat_texto_literal(por_id[m["citacao"]]["texto"]) style "caderno_dica" size (tam - 6) substitute False
+                                    if m["foto"] and renpy.loadable(m["foto"]):
+                                        add Transform(m["foto"], xysize=(420, 260), fit="cover") alt m["texto"] id ("notebook_papo_foto_" + str(i))
+                                    if m["audio"] and renpy.loadable(m["audio"]):
+                                        textbutton _("Ouvir"):
+                                            style (estilo + "_botao")
+                                            text_size (tam - 2)
+                                            id ("notebook_papo_audio_" + str(i))
+                                            action Play("sound", m["audio"])
+                                    text chat_texto_literal(m["texto"]) style "caderno_texto" size tam substitute False
+                                    if m["hora"]:
+                                        text m["hora"] style "caderno_dica" size (tam - 10)
         if contato:
             $ opcoes = chat_roteiro_opcoes(cid) if em_dia else []
             $ assuntos = chat_roteiro_assuntos(cid) if em_dia else []
@@ -502,7 +518,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                     id "notebook_papo_responder"
                     action Function(notebook_papo_abrir, cid)
             elif pendente:
-                text __("{nome} está digitando...").format(nome=notebook_conversa_nome(cid)) style "caderno_dica" size tam substitute False
+                text __("{nome} está digitando...").format(nome=papo_nome(cid)) style "caderno_dica" size tam substitute False
             elif opcoes or assuntos:
                 text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "caderno_dica" size (tam - 2)
                 viewport:
