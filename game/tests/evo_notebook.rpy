@@ -657,6 +657,28 @@ testsuite evo_notebook:
         click id "agenda_fechar"
         pause until not screen "agenda_semanal"
 
+    # Na primeira semana, as noites ainda vão começar, em qualquer semana consultada.
+    testcase agenda_da_primeira_semana_diz_quando_comeca:
+        parameter rota = ["startup", "saude", "corporativo"]
+        $ chosen_job = rota
+        $ agenda_semana_atual, im_semana_atual, im_noites_inicio, im_feitas = 1, 0, {}, {}
+        $ rw_nb2_p = 3 if rota == "saude" else 2
+        $ rw_notebook_lugar.update(aba="agenda")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.2
+        $ rw_nb2.cap("agenda_semana1_" + rota)
+        pause 0.1
+        $ rw_nb2_t = " ".join(rw_nb2.textos())
+        assert eval "começam na semana %d," % rw_nb2_p in rw_nb2_t and "para trás" not in rw_nb2_t
+        python:
+            for n in range(2, 9):
+                rw_nb2_t = agenda_motivo_semana(n) + agenda_proxima_oportunidade(n)
+                assert "para trás" not in rw_nb2_t and "já começou" not in rw_nb2_t, (n, rw_nb2_t)
+        # A virada confirma o que foi dito.
+        $ agenda_preparar_semana(2)
+        assert eval next(n for n in range(1, 9) if agenda_noite_disponivel(n, "terca")) == rw_nb2_p
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")
