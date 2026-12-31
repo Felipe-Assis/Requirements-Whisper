@@ -19,6 +19,7 @@ init python:
         # O identificador só existe enquanto a fala está em cena; o Histórico é aberto depois.
         entrada.rw_fala = renpy.get_translation_identifier()
         entrada.rw_semana = agenda_semana_visivel()
+        entrada.rw_idioma = _preferences.language
 
     config.history_callbacks.append(_livro_ao_falar)
 
@@ -26,12 +27,20 @@ init python:
         return renpy.filter_text_tags(entrada.what, allow=[])
 
     def livro_indice(entrada):
-        """Posição da fala do Histórico no livro, ou None. A mesma linha pode variar com o nome interpolado."""
-        chave = (getattr(entrada, "rw_fala", None), _livro_texto(entrada))
+        """Posição da fala do Histórico no livro, ou None."""
+        fala, texto = getattr(entrada, "rw_fala", None), _livro_texto(entrada)
+        idioma = getattr(entrada, "rw_idioma", None)
         for i, frase in enumerate(store.rw_falas_marcadas):
-            if (frase["fala"], frase["texto"]) == chave:
+            # Em outro idioma o texto muda e o identificador fica. No mesmo idioma, o texto separa
+            # as falas que variam com um valor interpolado.
+            if frase["fala"] == fala and (frase["texto"] == texto or (fala and frase["idioma"] != idioma)):
                 return i
         return None
+
+    def livro_trecho(texto):
+        """Começo da fala para a leitura em voz distinguir um botão do outro."""
+        palavras = texto.split()
+        return (" ".join(palavras[:8]) + ("…" if len(palavras) > 8 else "")).replace("[", "[[")
 
     def livro_guardar(entrada):
         """Guarda a fala ou, se já estiver no livro, retira. Só falas de alguém."""
@@ -43,7 +52,7 @@ init python:
             trabalho = AGENDA_SEMANA_TRABALHO.get(current_route(), {}).get(semana) if store.chosen_job else None
             store.rw_falas_marcadas.append(_livro_dict(
                 fala=getattr(entrada, "rw_fala", None), quem=renpy.filter_text_tags(entrada.who, allow=[]),
-                texto=_livro_texto(entrada), semana=semana, assunto=trabalho, nota=""))
+                texto=_livro_texto(entrada), idioma=getattr(entrada, "rw_idioma", None), semana=semana, assunto=trabalho, nota=""))
         renpy.retain_after_load()
         renpy.restart_interaction()
 
@@ -66,18 +75,18 @@ init python:
 screen livro_marca(entrada, tam=26):
     if entrada.who:
         $ guardada = livro_indice(entrada) is not None
+        $ de_quem = renpy.filter_text_tags(entrada.who, allow=[]) + ": " + livro_trecho(_livro_texto(entrada))
         textbutton (_("Guardada") if guardada else _("Guardar")):
             style "painel_botao"
             text_size tam
             # Embaixo do nome: ao lado, o texto teria de estreitar e as falas longas sairiam da linha.
-            xpos gui.history_name_xpos
-            xanchor 1.0
-            ypos (72 if texto_maior_ativo() else 58)
+            xalign 1.0
+            bottom_margin 14
             padding (20, 8)
             selected_padding (48, 8, 14, 8)
             selected guardada
-            alt __("Guardar nas minhas frases")
-            selected_alt __("Guardada. Retirar das minhas frases")
+            alt (__("Guardar nas minhas frases") + ". " + de_quem)
+            selected_alt (__("Guardada. Retirar das minhas frases") + ". " + de_quem)
             action Function(livro_guardar, entrada)
 
 
@@ -117,7 +126,7 @@ screen livro_frases(cores, estilo, tam):
                         style (estilo + "_botao")
                         text_size (tam - 4)
                         id ("livro_retirar_%d" % i)
-                        alt (__("Retirar das minhas frases") + ": " + frase["texto"])
+                        alt (__("Retirar das minhas frases") + ". " + frase["quem"] + ": " + livro_trecho(frase["texto"]))
                         action Function(livro_retirar, i)
 
 
