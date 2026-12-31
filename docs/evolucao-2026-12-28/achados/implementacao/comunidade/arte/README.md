@@ -49,3 +49,9 @@ Use `ladeira_rente(luz, cair=True)` na largada e `ladeira_rente(luz, pingo=True)
 Use `ladeira_quadro(animar=True)` para a pipa com a linha, o varal e a sombra das folhas. Em `ladeira_janela(luz, aceno=True)`, a mão aparece atrás da cortina. A janela noturna fica parada. A referência da janela nos pedidos `janela_limpa` e `mao` é o arquivo de antes do recorte da cortina, no commit `1c9758f5`.
 
 Use `ladeira_quadro(dourada=True, topo=160, fim=True, animar=True, ocultar=("pipa",))` na despedida. O recorte abre espaço para as duas tampinhas. A janela do morro acende e os demais planos ficam parados. Com o movimento desligado, a janela já entra acesa.
+
+## F · A curva
+
+A [vista B](../estudos/laje-b.png) recomposta na luz dourada é idêntica ao estudo. Sobreponha céu, baía, reflexo (só no dourado), barco, cidade, copas, curva, Pontes, rabiola e mureta. A [montagem da laje](../../../../../../game/data/planos_ladeira_laje.rpy) usa sete distâncias, recorta 78 px no alto e mantém as crianças no mesmo plano que a mureta.
+
+Use `ladeira_laje(luz, aponta="samuel")` ou `aponta="yasmin"` para erguer um braço. Sem `aponta`, os dois ficam de costas com os braços baixos. Use `curva=True` para mostrar Bento com Pingo, ou `dupla=False` para retirar as crianças. O barco, o reflexo e a rabiola têm movimento independente. Bento e Pingo formam uma única peça de fundo. A câmera parte de (0,45, 0,49) e termina em (0,51, 0,49), com ampliação de 1,09.

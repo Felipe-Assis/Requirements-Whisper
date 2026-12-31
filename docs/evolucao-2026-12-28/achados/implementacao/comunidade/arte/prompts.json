@@ -307,5 +307,85 @@
       "game/images/planos_g2/ladeira_janela_fundo.webp"
     ],
     "espacial": false
+  },
+  {
+    "id": "laje_dia",
+    "prompt": "Use case: lighting-weather. Mudar SOMENTE a iluminação desta pintura de visual novel à luz dourada. Agora é dia às 14h no verão do Rio, sol alto atrás de quem observa. Céu azul claro luminoso, nuvens brancas delicadas, telhados e Torre Vértice iluminados pela frente, sombras curtas, mar azul turquesa, atmosfera ao longe mais clara azulada. Sem brilho ou sol de frente. Preserve rigorosamente todos os objetos da referência no mesmo lugar pixel por pixel, inclusive a pipa azul, antena com rabiola, heliponto, guindaste, telhados, janelas, barco e ruas. Sem mudança na composição ou traço. Estilo C, nítido e desenhado, horizontal 1536×1024. Não acrescente elementos.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_mar",
+    "prompt": "Use case: precise-object-edit. Crie uma placa de fundo para paralaxe desta imagem, 1536×1024 mesmo enquadramento, horizontais, escala e luz, idêntica pixel a pixel no céu, morros e baía. RETIRE todos os elementos de primeiro e segundo planos e toda a cidade, deixando APENAS A BAÍA e a cadeia de morros azulados de fundo incluindo o Pão de Açúcar e a base natural de vegetação dele. Preencha o lugar da Torre com o céu, da cidade com mar e do largo e telhados com mar. Retire barco, trilha do barco, antenas, fios, pipa, guindaste e prédios. O mar se estende embaixo até a borda do quadro. Elimine os reflexos brilhantes do sol na baía, só ondulações azuis sutis. Preserve traços e luz dourada da imagem original. Mesmo horizonte na altura de 300 px a partir do topo e picos no exato lugar.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_cidade",
+    "prompt": "Use case: precise-object-edit. Pinte a camada da cidade para paralaxe neste cenário do jogo. Imagem 1536×1024, câmera fixa, preserve céu, baía e cidade e as copas e telhados DISTANTES exatamente como estão, cada pixel da Torre, picos e guindaste no lugar. Tire TODAS as coisas em primeiro plano: mureta e laje, antena com pipa e rabiola, casa verde-clara grande de telhas laranja, casa amarela à direita e o largo de giz e rua embaixo à esquerda. No lugar pinte o que fica atrás, telhados de casas populares e copas de árvores, garantindo continuidade até o pé da imagem. Sem pessoas. Luz e desenho idênticos ao original.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_rua",
+    "prompt": "Use case: precise-object-edit. Esta imagem em 1536×1024 é um fundo de jogo em camadas. Elimine a mureta e a laje rosa em primeiro plano embaixo e toda a casa verde clara de telhado de telhas cerâmicas em primeiro plano à direita com a pipa e a antena. Complete o chão no lugar desses dois objetos com a continuação do largo de cimento à esquerda e a continuação da rua curva de pedras à direita, deixando a curva livre para um rapaz passeando com cachorro, que não deve ser desenhado. A mesma imagem idêntica em todo o resto, sem qualquer alteração de posição ou luz, sem pessoas.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_limpa",
+    "prompt": "Use case: precise-object-edit. Remova só a RABIOLA azul de fita sobre as telhas de barro laranja, no canto direito da vista. Deixe o losango da pipa e a antena no lugar. Elimine ainda o pequeno barco branco junto à trilha branca de espuma na baía, e os reflexos brilhantes da água. Preserve absolutamente todo o resto pixel a pixel. 1536×1024.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_limpa_dia",
+    "prompt": "Use case: precise-object-edit. Remover APENAS a fita azul de rabiola que está caída sobre as telhas no canto direito. Manter antena e a pipa. Apagar também o barco pequeno na baía e a sua trilha branca. Iluminação, cores e enquadramento 1536x1024 idênticos ao original. Preserve o resto pixel por pixel.",
+    "refs": [],
+    "espacial": false,
+    "depends": "laje_dia"
+  },
+  {
+    "id": "ceu_dia",
+    "prompt": "Placa de fundo só de céu para esta imagem de visual novel, 1536×1024. Mantenha os 130 pixels mais altos da imagem IDÊNTICOS ao original e continue o céu com o mesmo gradiente suave e as mesmas nuvens até a borda inferior. Remova absolutamente TODOS os outros elementos, toda a paisagem, montanhas e mar. Quero só o céu e as nuvens desenhadas na mesma arte do desenho original para colocar atrás da paisagem. Dia luminoso, nuvens brancas e céu azul.",
+    "refs": [],
+    "espacial": false,
+    "depends": "laje_dia"
+  },
+  {
+    "id": "ceu_ouro",
+    "prompt": "Placa de fundo só de céu para esta imagem de visual novel, 1536×1024. Mantenha os 130 pixels mais altos da imagem IDÊNTICOS ao original e continue o céu com o mesmo gradiente suave e as mesmas nuvens até a borda inferior. Remova absolutamente TODOS os outros elementos, toda a paisagem, montanhas e mar. Quero só o céu e as nuvens desenhadas na mesma arte do desenho original para colocar atrás da paisagem. Hora dourada, céu azul com nuvens pêssego. Sem sol.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_mar_dia",
+    "prompt": "Manter tudo pixel por pixel nesta arte do mar, ilhas, morros e céu da baía. Alterar SOMENTE a iluminação para tarde clara de sol de verão às 14h. Céu azul claro e poucas nuvens brancas, mar turquesa e morros verdes com rocha iluminada, contornos levemente azulados à distância conforme a segunda referência. Sem incluir qualquer prédio, árvore próxima ou objeto novo, sem embarcações. 1536×1024 igual à primeira.",
+    "refs": [
+      "staging/laje_dia/out.png"
+    ],
+    "espacial": false,
+    "depends": "laje_mar"
+  },
+  {
+    "id": "curva_bento",
+    "prompt": "Use case: identity-preserve. Recorte de jogo com exatamente estes dois personagens: Bento e Pingo no passeio. Faça um sprite único pequeno deles em conjunto VISTOS DE CIMA, como vistos de uma laje de segundo andar a uns 12 metros de distância com câmera apontada para baixo 30 graus. Bento, o mesmo homem negro jovem, óculos, cabelo raspado, bolsa marrom, camisa aberta salmão, camiseta roxa, bermuda caqui e calçados azuis da referência olha para CIMA EM DIREÇÃO À CÂMERA com a cabeça erguida. Pingo, mesmo cachorro de porte médio caramelo com coleira verde petróleo e patas dianteiras claras, está meio passo à frente à esquerda dele, andando para a esquerda, puxando levemente sua guia marrom. A guia, uma linha contínua simples saindo da coleira de Pingo, se estende até a MÃO de Bento. Pernas e braços, cauda e orelhas inteiros no quadro. Mesmo desenho de visual novel que os dois sprites, contorno um pouco mais grosso para ler de longe. Não desenhe nada além de Bento, cachorro e guia. Ambos sobre um piso invisível, mesma perspectiva, ambos vistos de cima. Sem cenário, sem sombra, sem piso, imagem quadrada PNG RGBA TOTALMENTE TRANSPARENTE.",
+    "refs": [
+      "game/images/characters/bento/guia_neutral.png",
+      "game/images/favores/animais/pingo_guia.png"
+    ],
+    "espacial": false
   }
 ]
