@@ -332,3 +332,5 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **Curtir mensagem** (`evo/curtir`, sai da junção): entra depois das mensagens do Papo.
 - [ ] **Continuidade no Corporativo:** a inspeção dura "cinco horas" em `co_11:205` e "quatro horas" em `s03:40`; a cena vai das 14h às 19h25.
 - [ ] **Provas (13h40):** os lotes 5 a 11 pararam, com 41 suítes aprovadas, porque repetiam teste e passavam à frente das outras frentes. O resto roda uma vez só no lote 12, sobre `7c555217`. Com a 3A: `evo_mensagens` (a mensagem de Lorena na semana 8 não chega), `evo_emotes`, `temas_restantes`, `interiores_integracao`, `emotes_curadoria_20261115`, `hud_faixa`, `ponta_a_ponta` e os três pilotos da Startup.
+- **Inglês (31/12):** `evo/trad` e `evo/traducao-2a` não entram uma a uma. Entram juntas, no fim, com uma religação só: [pedido](pedidos/ingles-final.md).
+- **"Rafa" fixo (31/12):** a cada junção, procurar o nome escrito em texto de tela e trocar por `NOME_NPC_ROOMMATE`. A `evo/gente-saude` faz a primeira passada sobre `evo/junta`; faltam 3D, 3B, 3E, gente-historia e jogos-conversas.
