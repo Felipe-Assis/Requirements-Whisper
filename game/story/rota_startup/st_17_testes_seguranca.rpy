@@ -318,11 +318,11 @@ label st_17_envio_quinta:
     if st_bug_adiado:
         "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total.{/i}"
         if im_ja_feita(7, "ajudar", "sala_vidro", "st_mobile"):
-            "{i}O post-it \"enviar hoje\" continua no monitor do Davi, um dia atrasado. À tarde, ele envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
+            "{i}Tainá lê o texto da página e aprova. À tarde, com o post-it \"enviar hoje\" um dia atrasado no monitor, Davi envia a 1.0 para as lojas.{/i}"
         else:
-            "{i}À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
+            "{i}Tainá lê o texto da página e aprova. À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas.{/i}"
     else:
-        "{i}Na quinta, Davi envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
+        "{i}Na quinta de manhã, Tainá lê o texto da página e aprova. À tarde, Davi envia a 1.0 para as lojas.{/i}"
     return
 
 
