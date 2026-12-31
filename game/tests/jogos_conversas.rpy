@@ -398,6 +398,10 @@ testsuite jogos_conversas:
         assert eval [m["autor"] for m in rw_jgc_m].count("user") == 1 and not any("(mensagem)" in m["texto"] for m in rw_jgc_m)
         assert eval len(set(m["texto"] for m in rw_jgc_m)) == rw_jgc_n and rw_jgc_intocado() == rw_jgc["antes"]
         assert eval all((rw_jgc_cid, m["id"]) in rw_conversas_lidas for m in rw_jgc_m if m["autor"] != "user")
+        # O relógio ainda é o da cena anterior: nem a mensagem nem a resposta mostram hora, e a próxima volta a mostrar.
+        assert eval all(m["hora"] is None for m in rw_jgc_m) and (game_hour, game_minute) == (18, 0)
+        $ conversa_entregar(rw_jgc_cid, "depois_da_virada", rw_jgc_cid, "Oi.")
+        assert eval conversa_mensagens(rw_jgc_cid)[-1]["hora"] == "18:00"
 
     # O convite de Joice espera no Papo. Ler na hora: aceitar abre a rodada, e sair no meio não muda a conversa.
     testcase joice_frescobol_e_depois:
@@ -417,6 +421,7 @@ testsuite jogos_conversas:
         if eval rw_jgc_oid == "baixar":
             pause .5
             screenshot rw_insp.cap("joice_papo")
+        assert eval renpy.get_widget("chat_with_backend", "chat_hora") is None
         assert eval {o["id"] for o in chat_roteiro_opcoes("joice")} == {"hoje_nao", "bora" if rw_jgc_oid == "bora" else "baixar"}
         click id ("chat_escolha_" + rw_jgc_oid)
         pause until eval not chat_roteiro_pendente("joice")
@@ -447,12 +452,14 @@ testsuite jogos_conversas:
         click id "recado_depois"
         advance until "Fim da conversa."
         assert eval conversa_nao_lidas("joice") == 2 and "frescobol" not in jogos_tem
+        assert eval all(m["hora"] is None for m in conversa_mensagens("joice"))
         $ im_semana_atual = agenda_semana_atual = 8
         $ disponivel_joice = True
         $ jogos_convite_adiado(8)
         assert eval len(conversa_mensagens("joice")) == 2
         run Call("chat_no_aparelho", "joice")
         pause until screen "chat_with_backend"
+        assert eval renpy.get_widget("chat_with_backend", "chat_hora") is not None
         click id "chat_escolha_depois"
         pause until eval not chat_roteiro_pendente("joice")
         click id "chat_fechar"

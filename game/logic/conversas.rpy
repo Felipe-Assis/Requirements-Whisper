@@ -1,6 +1,8 @@
 # A chave da conversa é o contato ou o grupo. O ID da entrega é local à conversa.
 default rw_conversas = {}
 default rw_conversas_lidas = set()
+# Na virada da semana o relógio ainda marca a cena anterior: a mensagem fica sem hora no Papo.
+default papo_sem_hora = False
 
 init python:
     def conversa_mensagens(cid):
@@ -42,7 +44,7 @@ init python:
             return False
         mensagem = {"id": entrega, "autor": autor, "texto": texto, "citacao": citacao,
                     "foto": foto, "audio": audio, "semana": chat_semana_contexto(),
-                    "hora": "%02d:%02d" % (store.game_hour, store.game_minute)}
+                    "hora": None if store.papo_sem_hora else "%02d:%02d" % (store.game_hour, store.game_minute)}
         store.rw_conversas[cid] = mensagens + [mensagem]
         if lida:
             store.rw_conversas_lidas.add((cid, entrega))

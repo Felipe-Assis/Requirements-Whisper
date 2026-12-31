@@ -9,13 +9,14 @@ label jogos_fim_de_semana(semana):
     if semana == 6:
         # Virada para a semana 7: o Léo joga de novo, conte Rafa ou não.
         $ jogos_fixar_revanche()
-    $ renpy.dynamic("jogos_recado", "jogos_relogio")
+    $ renpy.dynamic("jogos_recado", "jogos_relogio", "papo_sem_hora")
     $ jogos_recado = jogos_recado_da_semana(semana)
     if not jogos_recado:
         return
     # A hora do jogo ainda é a do fim da cena anterior.
     $ jogos_relogio = show_clock
     $ show_clock = False
+    $ papo_sem_hora = True
     $ cam25_corta()
     call expression jogos_recado from _jogos_recado_cena
     scene black
