@@ -331,3 +331,9 @@ Em 31/12/2026, as cenas do tempo livre da Startup ganharam escolhas, o arquivo c
 ## Vários lotes de teste ao mesmo tempo travam a fila
 
 Em 31/12/2026, sete lotes de junção passavam à frente da fila comum e cada um repetia suítes do anterior. As outras frentes ficaram mais de uma hora sem rodar nada. Quando uma versão nova contém as anteriores, pare os lotes antigos, guarde o que já passou e rode só o que falta, uma vez, na versão nova. Deixe duas vagas para a fila comum (`VAGAS="6 5 4 3"`).
+
+## Referência de voz animada demais muda a pessoa
+
+Em 31/12/2026, 49 pessoas ganharam uma gravação de referência com emoção. Seis não passaram e sete passaram com o tom muito acima da voz aprovada: o Heitor, que é calmo, foi de 146 para 201 Hz. As emoções `surprise` e `elation`, com `!!`, empurram a voz para o agudo, e a faixa de tom do elenco é larga porque vale para as falas da cena.
+
+**Regra prática:** na gravação de referência, use a emoção do temperamento da pessoa e aceite só até 3,5 semitons de distância do centro da faixa dela. Confira o tom de cada uma antes de trocar a matriz. Está em [vozes](vozes/README.md).
