@@ -716,6 +716,37 @@ testsuite evo_fotos:
         advance until "Fim do favor."
         assert eval [f["img"] for f in fotos_minhas.fotos] == renpy._fotos3_album
 
+    testcase favor_album_cheio_e_copia_apagada:
+        # A pessoa trocou uma foto pela cópia, apagou a cópia no app e voltou para antes da escolha.
+        parameter outra = [False, True]
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        $ evo_camera_encher()
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Vou guardar uma só pra mim"
+        pause until screen "foto_album"
+        click id "foto_trocar_3"
+        click "Substituir"
+        pause until "Só entre a gente, hein?"
+        $ renpy._fotos3_saiu = fotos_minhas.saiu[1]["img"]
+        $ fotos_minhas.apagar(FOTO_LIMITE - 1)
+        if eval outra:
+            $ evo_fotos_guardar(legenda="No lugar dela")
+        run Rollback()
+        pause until screen "choice"
+        assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.saiu is None
+        if eval outra:
+            assert eval fotos_minhas.fotos[-1]["legenda"] == "No lugar dela"
+        else:
+            assert eval fotos_minhas.fotos[3]["img"] == renpy._fotos3_saiu
+
     testcase favor_foto_comum_continua_no_album:
         # Uma foto comum da Joice não é a cópia privada e não sai.
         $ evo_fotos_guardar(("joice",))

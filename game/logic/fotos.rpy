@@ -409,12 +409,17 @@ init python:
         """Voltar a fala não desfaz o álbum. Se a história voltou para antes de você guardar a cópia de Joice,
         ela sai, e a foto que tinha dado lugar a ela volta."""
         album = fotos_minhas
-        indice = next((i for i, f in enumerate(album.fotos) if f.get("so_com") == "joice"), None)
-        if indice is None or favor_historia_valor("foto_joice", "copia"):
+        if favor_historia_valor("foto_joice", "copia"):
             return
-        album.apagar(indice)
+        indice = next((i for i, f in enumerate(album.fotos) if f.get("so_com") == "joice"), None)
+        if indice is not None:
+            album.apagar(indice)
         if album.saiu:
             (i, foto, papel), album.saiu = album.saiu, None
+            # Quem apagou a cópia e pôs outra foto no lugar já escolheu o que fica.
+            if len(album.fotos) >= FOTO_LIMITE:
+                return
+            i = min(i, len(album.fotos))
             album.fotos = album.fotos[:i] + (foto,) + album.fotos[i:]
             if papel:
                 album.papel = i
