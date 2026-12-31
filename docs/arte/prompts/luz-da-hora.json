@@ -1,0 +1,86 @@
+{
+  "sobre": "Luz da hora. Edições com image_gen no estilo C, a partir das artes do jogo em a2845adc. Planos redimensionados para 1920 × 1080, com a mesa original em camada separada. Na coxia foram compostas apenas as janelas. No café, as máscaras limitam as edições ao vidro e à vista da rua.",
+  "tarefas": [
+    {
+      "id": "sala_arquivo_dia",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. Convert the exact same archive room from sunset to clear early afternoon at 14:30. Keep windows on the right and the same city skyline with muted distant blue buildings, green treetops, a clean pale blue sky with a few white clouds, the sun high OUTSIDE the picture. No visible solar disc, no pink, orange or amber sky. Cool neutral interior colors and creamy daylight from high on the right, shorter soft pools of light, no long raking sunset beams. Preserve all dark edges, texture and precise perspective. Empty room with no people.",
+      "refs": [
+        "game/images/bg/sala_arquivo_tarde.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/bg/sala_arquivo_dia.png"
+    },
+    {
+      "id": "sala_arquivo_noite",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. Convert the exact same archive room to night at 20:30. Through the right hand windows keep the same skyline silhouetted against a deep navy-blue sky with a few lit distant building windows, no sun or moon. Remove all sunset light shafts, no direct sunlight or diagonal sunbeams. The room is well lit naturally by the existing warm overhead downlights, with cool indigo window reflections, clearly readable shelves and floor. Preserve the subtle paper texture and all dark edges. Empty room with no people.",
+      "refs": [
+        "game/images/bg/sala_arquivo_tarde.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/bg/sala_arquivo_noite.png"
+    },
+    {
+      "id": "arquivo_mesa_fundo_dia",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. Convert the exact same archive room from sunset to clear early afternoon at 14:30. Keep windows on the right and the same city skyline with muted distant blue buildings, green treetops, a clean pale blue sky with a few white clouds, the sun high OUTSIDE the picture. No visible solar disc, no pink, orange or amber sky. Cool neutral interior colors and creamy daylight from high on the right, shorter soft pools of light, no long raking sunset beams. Preserve all dark edges, texture and precise perspective. Empty room with no people. This is a wide 16:9 background plate 1920x1080. The center must stay empty from the floor up to the door in the far back. Do not add any furniture or foreground. Keep the corridor, door, shelves and perspective in the exact same positions.",
+      "refs": [
+        "game/images/planos/arquivo_mesa_fundo.webp",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/planos/arquivo_mesa_fundo_dia.png"
+    },
+    {
+      "id": "arquivo_mesa_fundo_noite",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. Convert the exact same archive room to night at 20:30. Through the right hand windows keep the same skyline silhouetted against a deep navy-blue sky with a few lit distant building windows, no sun or moon. Remove all sunset light shafts, no direct sunlight or diagonal sunbeams. The room is well lit naturally by the existing warm overhead downlights, with cool indigo window reflections, clearly readable shelves and floor. Preserve the subtle paper texture and all dark edges. Empty room with no people. This is a wide 16:9 background plate 1920x1080. The center must stay empty from the floor up to the door in the far back. Do not add any furniture or foreground. Keep the corridor, door, shelves and perspective in the exact same positions.",
+      "refs": [
+        "game/images/planos/arquivo_mesa_fundo.webp",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/planos/arquivo_mesa_fundo_noite.png"
+    },
+    {
+      "id": "demoday_coxia_fundo_dia",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. This is the side view of a pitch auditorium at 15:00. Edit ONLY the view outside the windows on the left. The sky must be clear light daytime blue with sparse small soft white clouds and absolutely no pink, orange, purple or sunset. Keep exact distant buildings and trees. Preserve absolutely every pixel outside the window panes, especially all seated audience members, the podium, ceiling, stage lighting and blank projection screen on the right. No new people. Maintain 16:9 landscape 1920x1080, identical projection geometry.",
+      "refs": [
+        "game/images/planos/demoday_coxia_fundo.webp",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/planos/demoday_coxia_fundo_dia.png"
+    },
+    {
+      "id": "j2_cafe_seco",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. The first image shows an adult Brazilian fashion designer, Joice age 29, in a cafe. LOCK everything in image 1 except the glass and street visible through it. Edit only the glass panes, not the frames. It is now dry weather. Remove every drop, rain streak, mist, puddle, wet ground reflection and rain texture. The glass is perfectly clean with the original subtle natural reflections. Behind it show the same dry quiet street, green trees, low-rise buildings in soft focus, no pedestrians. Keep awning, flower pots. Preserve her existing expression, exact face, eyes, black curly hair, earrings, body, dress, jewelry, hands and pose, all furniture and interior lighting precisely. Do not change her in any way or put anything in front of her. Daytime, soft filtered natural sunlight on green trees outdoors. Clean both the glass door and the window to her right. Keep her faint reflection. Exactly as framed, widescreen.",
+      "refs": [
+        "game/images/cgs/j2_cafe.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/cgs/j2_cafe_seco.png"
+    },
+    {
+      "id": "j2_cafe_seco_noite",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. The first image shows an adult Brazilian fashion designer, Joice age 29, in a cafe. LOCK everything in image 1 except the glass and street visible through it. Edit only the glass panes, not the frames. It is now dry weather. Remove every drop, rain streak, mist, puddle, wet ground reflection and rain texture. The glass is perfectly clean with the original subtle natural reflections. Behind it show the same dry quiet street, green trees, low-rise buildings in soft focus, no pedestrians. Keep awning, flower pots. Preserve her existing expression, exact face, eyes, black curly hair, earrings, body, dress, jewelry, hands and pose, all furniture and interior lighting precisely. Do not change her in any way or put anything in front of her. Same late night, very dark outside, warm lanterns on a navy blue dry street and matte unreflective dry pavement. Clean both the glass door and the window on her right. Keep her faint reflection. Exactly as framed, widescreen.",
+      "refs": [
+        "game/images/cgs/j2_cafe_noite.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/cgs/j2_cafe_seco_noite.png"
+    },
+    {
+      "id": "foto_joice_cafe_cadeira_riso_seco",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. The first image shows an adult Brazilian fashion designer, Joice age 29, in a cafe. LOCK everything in image 1 except the glass and street visible through it. Edit only the glass panes, not the frames. It is now dry weather. Remove every drop, rain streak, mist, puddle, wet ground reflection and rain texture. The glass is perfectly clean with the original subtle natural reflections. Behind it show the same dry quiet street, green trees, low-rise buildings in soft focus, no pedestrians. Keep awning, flower pots. Preserve her existing expression, exact face, eyes, black curly hair, earrings, body, dress, jewelry, hands and pose, all furniture and interior lighting precisely. Do not change her in any way or put anything in front of her. Close portrait laughing. Change only the window on the left. Daytime, soft filtered natural sunlight on green trees outdoors. Same thin white print margin, portrait framing.",
+      "refs": [
+        "game/images/favores/artefatos/foto_joice_cafe_cadeira_riso.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/favores/artefatos/foto_joice_cafe_cadeira_riso_seco.png"
+    },
+    {
+      "id": "foto_joice_cafe_reflexo_tranquila_seco",
+      "prompt": "Lighting-weather edit. Image 1 is the sole edit target, a background plate from a hand-drawn Brazilian visual novel. Use image 2 only as a style C reference for linework and restrained paper texture. Never copy its people, objects, composition or office layout. Return only the first scene, identical aspect ratio, full bleed, same exact pixel framing, vanishing point, scale, architecture, furniture and silhouettes, no text, no border, no new objects. The first image shows an adult Brazilian fashion designer, Joice age 29, in a cafe. LOCK everything in image 1 except the glass and street visible through it. Edit only the glass panes, not the frames. It is now dry weather. Remove every drop, rain streak, mist, puddle, wet ground reflection and rain texture. The glass is perfectly clean with the original subtle natural reflections. Behind it show the same dry quiet street, green trees, low-rise buildings in soft focus, no pedestrians. Keep awning, flower pots. Preserve her existing expression, exact face, eyes, black curly hair, earrings, body, dress, jewelry, hands and pose, all furniture and interior lighting precisely. Do not change her in any way or put anything in front of her. Close portrait looking to the right. Change only the pane of glass on the right. Daytime, soft filtered natural sunlight on green trees outdoors. Keep her subtle semitransparent reflection in exactly the same place on now clean, completely dry glass. Same thin white print margin, portrait framing.",
+      "refs": [
+        "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png",
+        "docs/arte/referencias/estilo-c-escritorio.png"
+      ],
+      "saida": "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila_seco.png"
+    }
+  ]
+}

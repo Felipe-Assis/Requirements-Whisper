@@ -27,10 +27,12 @@ init python:
         amizades = {k: getattr(store, k) for k in dir(store) if k.startswith("amizade_")}
         return repr((aprendizagem, sorted(registros), amizades, favores_dados, energia_semana, chat_amizade_dada))
 
-    def rw_jgc_visitas(rota, louca):
+    def rw_jgc_visitas(rota, louca, padaria=None):
         """As conversas com Rafa, semana a semana, para quem o visita sempre que ele está na cozinha."""
         rw_jgc_base(rota, 4, louca)
         store.convivencia_memoria["rafa_praca"] = 4
+        if padaria:
+            store.convivencia_memoria["rafa_padaria"] = padaria
         lista = []
         for semana in range(3, 9):
             store.im_semana_atual = store.agenda_semana_atual = semana
@@ -40,6 +42,8 @@ init python:
             while l:
                 lista.append((semana, l))
                 store.jogos_conversas.add("rafa" if l == "jogos_papo_rafa" else l)
+                if (semana, l) == (7, "louca_nivel_4"):
+                    store.jogos_conversas.add("rafa_volta")
                 l = jogos_rafa_mais()
         return lista
 
@@ -52,8 +56,12 @@ init python:
             if rw_jgc_visitas(rota, "um") != [(4, "louca_nivel_1")] + fim:
                 erros.append((rota, "um", rw_jgc_visitas(rota, "um")))
             cinco = [(4, "louca_nivel_2"), (4, "louca_nivel_1"), (5, "louca_nivel_3"), (6, "louca_nivel_4"), (6, "louca_nivel_5")]
-            if rw_jgc_visitas(rota, "cinco") != cinco + fim:
-                erros.append((rota, "cinco", rw_jgc_visitas(rota, "cinco")))
+            if rw_jgc_visitas(rota, "cinco", padaria=5) != cinco + fim:
+                erros.append((rota, "cinco", rw_jgc_visitas(rota, "cinco", padaria=5)))
+            # Sem a padaria até a 6, a semana é dela: a surpresa do 720 vai para a 7, e a volta do Léo para a 8.
+            espera = cinco[:3] + [(7, "louca_nivel_4"), (7, "louca_nivel_5"), (8, "louca_escorredor"), (8, "jogos_papo_rafa")]
+            if rw_jgc_visitas(rota, "cinco") != espera:
+                erros.append((rota, "espera", rw_jgc_visitas(rota, "cinco")))
         # A praça da semana 5 continua de Rafa até acontecer.
         rw_jgc_base("saude", 5, "um")
         if jogos_rafa_na_cozinha():

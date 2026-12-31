@@ -102,6 +102,11 @@ testsuite revisao_aprendizagem:
         run Jump("scene_14_discussao_arquitetura")
         advance until screen "choice"
         click id "choice_opcao_0"
+        pause until not screen "choice"
+        # A ficha apagada, no intervalo, também tem escolha.
+        advance until screen "choice"
+        click "Procurar a ficha no histórico, com o filtro de ativos desligado."
+        pause until not screen "choice"
         advance until screen "choice"
         assert eval renpy.get_screen("choice").scope["questao"] == "saude_negociacao_escopo"
         click id "choice_resolver"

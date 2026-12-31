@@ -39,7 +39,7 @@ testsuite planos_base:
         $ im_iniciar(1)
         $ im_local = "joice_campus"
         run Call("im_executar", 1, ("acao", "joice_campus", "conversar", "joice"))
-        advance until "É um estudo para a minha coleção"
+        advance until "É um estudo pra minha coleção"
         run FileSave("joice", page="planos", confirm=False)
         pause 0.3
         assert eval renpy.can_load("planos-joice")

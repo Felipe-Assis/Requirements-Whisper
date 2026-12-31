@@ -134,7 +134,7 @@ label creditos_finais:
     scene bg creditos
     with fade
     "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
-    "Roteiro: Felipe Assis| Arte: IA | Programação: Felipe Assis | Personagens e história inspirados em vivências reais."
+    "Roteiro e programação: Felipe Assis | Arte, vozes e trilhas: IA | Personagens e história inspirados em vivências reais." id creditos_finais_26529eda
     "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
     "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
     "Obrigado por jogar!"

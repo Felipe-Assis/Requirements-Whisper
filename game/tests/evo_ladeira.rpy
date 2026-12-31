@@ -464,7 +464,7 @@ testsuite evo_ladeira:
         assert eval lugar_titulos.vistos == ("ladeira",)
         advance until "Fim da chegada de teste." timeout 10
         assert eval lugar_titulos.vistos == ("ladeira",) and not rw_ld_letreiro_de_novo
-        assert eval not set(LUGAR_TITULOS) - set(MAPA_LUGARES) - {"ladeira"}
+        assert eval not set(LUGAR_TITULOS) - set(MAPA_LUGARES) - {"ladeira", "padaria", "campo"}
 
     # Favor aceito, conquista e jogo salvo não cobrem a chegada: entram depois do letreiro. O nome no alto é o do largo.
     testcase avisos_esperam_a_chegada:

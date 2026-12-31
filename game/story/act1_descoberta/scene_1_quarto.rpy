@@ -119,6 +119,11 @@ label abertura_mar:
 
 
 # Quem já viu a manhã pula para a escrivaninha, com os mesmos objetos e no mesmo horário.
+init python:
+    def abertura_guardar_vo():
+        store.contato_vo = True
+        conversa_entregar("vo", "vo_gaveta", "vo", __("E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."), audio="audio/voz/vo/abertura_manha_ba2ccc03.ogg", lida=True)
+
 label abertura_atalho:
     $ rw_pausa_musica = False
     scene bg quarto_manha
@@ -128,6 +133,9 @@ label abertura_atalho:
     $ add_to_inventory("caneta")
     show screen quarto_ambiente
     with dissolve
+    # A manhã aconteceu do mesmo jeito: o áudio da Vó também está no celular.
+    $ set_time(7, 3)
+    $ abertura_guardar_vo()
     $ set_time(7, 20)
     return
 
@@ -229,8 +237,7 @@ label abertura_manha:
     $ rw_audio_sfx("cell_vibration_message")
     abertura_vo "(mensagem de voz) E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."
     # O áudio fica na conversa com ela, para ouvir de novo.
-    $ contato_vo = True
-    $ conversa_entregar("vo", "vo_gaveta", "vo", __("E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."), audio="audio/voz/vo/abertura_manha_ba2ccc03.ogg", lida=True)
+    $ abertura_guardar_vo()
     "{i}Não tem. Eu vi a gaveta no Natal.{/i}"
     $ advance_minutes(12)
 

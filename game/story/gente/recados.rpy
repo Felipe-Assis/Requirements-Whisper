@@ -42,7 +42,10 @@ label gente_recado_catalogo_duvida:
             "Vou perguntar ao Sérgio":
                 st_npc_joana "Pergunta. E pede a medida em centímetros, porque o que ele acha pequeno pode ser enorme pra mim."
             "Eu chutaria de mesa":
-                st_npc_joana "Eu também. Só que eu não pego ônibus por causa de um chute."
+                if gente_viveu("catalogo", "retorno"):
+                    st_npc_joana "Também acho. Se aparecer outra dessas, eu quero saber se cabe antes de pegar o ônibus."
+                else:
+                    st_npc_joana "Eu também. Só que eu não pego ônibus por causa de um chute."
     else:
         show favor_dora alternativo_explicando
         if gente_viveu("catalogo", "retorno"):
@@ -116,7 +119,7 @@ label gente_recado_ficha:
             "{i}Ele escreve o item na lista do projeto. No lugar da origem, põe só ‘conversa fora do ambulatório’.{/i}"
             $ gente_marcar("ficha_projeto")
         "Deixar para outra hora":
-            pass
+            "{i}Você deixa [NOME_DEVELOPER_PROJECT] terminar o que estava escrevendo. A história da ficha fica pra outra hora.{/i}"
     hide developer_project
     return
 

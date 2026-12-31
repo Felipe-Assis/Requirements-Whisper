@@ -93,15 +93,38 @@ Conferência final: `docker ps -a` e `docker image ls` responderam; nenhum recur
 ## Repetir a publicação
 
 ```powershell
-C:\Python312\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.1-epilogo
-C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/1.8.1-epilogo --channel web
+X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/2.0.0
+C:\Python312\python.exe tools/build-itch.py --output X:/Releases/Requirements-Whisper/2.0.0
+C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/2.0.0 --channel web
 ```
 
-O build web requer Pillow. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais das imagens ficam intactos: a compactação ocorre numa cópia temporária. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
+O pacote web é a versão leve. Requer Pillow e soundfile 0.13 ou mais novo; o Python do Chatterbox já tem os dois. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais ficam intactos: numa cópia temporária, as imagens viram WebP de qualidade 64 e os WAV viram Vorbis, sem mudar de nome. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
+
+Os pacotes de computador são a versão completa. Saem dos mesmos originais, sem compressão.
 
 Para desktop, execute `tools/build-itch.py --output <pasta-no-X>` e o uploader sem `--channel`. Ele confere os SHA256 antes de enviar. Linux é extraído numa pasta isolada e enviado com `--fix-permissions`, para que o itch.io receba o jogo instalável; os ZIPs de Windows e macOS são enviados diretamente. A API key é lida do `.env` local e passada ao Butler pelo ambiente. `--status-only --channel web` permite conferir um canal sem novo envio.
 
 No editor do itch.io, selecione HTML, marque o arquivo do canal web como jogável, habilite tela cheia e publique a página. As configurações da página exigem uma sessão autenticada no site; a API de envio não altera sua visibilidade.
+
+## Trocar a versão para 2.0.0
+
+Só na publicação, num commit só. O nome da janela, o menu, a tela Sobre e o nome dos arquivos leem `config.version` e mudam sozinhos.
+
+| Onde | O que mudar |
+|---|---|
+| `game/options.rpy`, `config.version` | `1.8.2` para `2.0.0` |
+| `AGENTS.md` e `CLAUDE.md`, seção "O jogo" | versão declarada |
+| `README.md`, "A versão declarada no código" e os dois comandos de pacote | versão, pasta de saída e soundfile no pacote web |
+| `BASE-DO-PROJETO.md` | versão declarada, que ainda diz 1.8.1-epilogo |
+| `docs/README.md` e `docs/jogo-atual.md`, primeiro parágrafo | versão descrita |
+| `CHANGELOG.md` | entrada nova. As antigas ficam |
+| `docs/itch/publicacao.json` e `docs/itch/pacotes.json` | gravar depois do envio, com os arquivos e SHA256 novos |
+| `docs/guia/` e `docs/catalogo/` | gerar de novo pelas ferramentas; `tools/guia/mundo.json` guarda a versão lida do jogo |
+| `tools/ios-itch-source.py` | `VERSION`, os dois SHA256 de `EXPECTED` e o número do arquivo no itch.io, só depois do envio do Windows e se houver pacote iOS |
+
+Não mudam: `config.save_directory`, `docs/ios-build.md` e os textos de divulgação antigos, que contam o que já foi publicado. Nenhum teste compara o número da versão, e o projeto não usa `script_version`.
+
+Antes de enviar, resolva a lista do começo de [creditos.md](itch/creditos.md) e use os textos de [descricao.html](itch/descricao.html) e [novidades-2.0.0.md](itch/novidades-2.0.0.md).
 
 ## Arte de divulgação
 
@@ -109,7 +132,7 @@ Capa: [capa-1.8.0.png](itch/capa-1.8.0.png). Criada com a ferramenta integrada `
 
 Direção do prompt: capa de visual novel educativa no estilo ilustrado atual; duas personagens colaborando à mesa com o Rio ao fundo, luz dourada e sombras verde-petróleo; título legível “The Requirements Whisperer” e subtítulo “Escolhas, amizades e software”; composição horizontal próxima de 630:500, legível em miniatura, sem realismo fotográfico ou botões de interface.
 
-O [HTML local](itch/descricao.html) já indica a versão 1.8.1-epilogo. A publicação do jogo e a atualização do texto da página são etapas separadas. A galeria usa capturas reais já existentes, todas abaixo de 3 MB; a captura `cidade_oficina_daiana.png` foi rejeitada pelo tamanho e substituída por `hud_dialogo.jpg`.
+O [HTML local](itch/descricao.html) já traz o texto da 2.0.0, ainda não publicado. A publicação do jogo e a atualização do texto da página são etapas separadas. A galeria usa capturas reais já existentes, todas abaixo de 3 MB; a captura `cidade_oficina_daiana.png` foi rejeitada pelo tamanho e substituída por `hud_dialogo.jpg`.
 
 Credenciais ficam apenas no `.env` local, fora do Git e dos pacotes. O usuário autorizou a publicação pública, incluindo a versão web como principal forma de jogar.
 

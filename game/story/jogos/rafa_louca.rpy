@@ -27,10 +27,14 @@ label convivencia_rafa_cozinha:
                     $ jogos_rafa_label = None
     return
 
-# Quem nunca jogou. Semanas 4 a 6; nas outras duas a conversa é de todo mundo.
+# Quem nunca jogou. Semanas 4 a 6; nas outras duas vem depois da conversa de todo mundo.
 label louca_nunca:
-    "{i}[NOME_NPC_ROOMMATE] está encostado na pia, com o celular na mão. Atrás dele, a pilha de louça de verdade.{/i}"
-    npc_roommate "Nem olha pra pia. Eu tô treinando."
+    if im_semana_atual == 8:
+        "{i}[NOME_NPC_ROOMMATE] enxuga a mão na camisa e pega o celular em cima da geladeira.{/i}"
+        npc_roommate "A louça de verdade eu já lavei. Agora sim, deixa eu treinar."
+    else:
+        "{i}[NOME_NPC_ROOMMATE] está encostado na pia, com o celular na mão. Atrás dele, a pilha de louça de verdade.{/i}"
+        npc_roommate "Nem olha pra pia. Eu tô treinando."
     menu (tipo="conversa"):
         "Por que você gosta desse jogo?":
             npc_roommate "Porque acaba. A louça daqui não acaba nunca, já reparou?"
@@ -38,9 +42,10 @@ label louca_nunca:
         "Ficar olhando uma rodada":
             "{i}Ele empilha onze peças e perde tudo por causa de um copo.{/i}"
             npc_roommate "O copo. É sempre o copo."
-            npc_roommate "E o 720 nem é meu, tá? É do Léo, meu primo. Mas não espalha."
-            $ louca_sabe_leo = True
-        "Lavar a louça de verdade":
+            if not louca_sabe_leo:
+                npc_roommate "E o 720 nem é meu, tá? É do Léo, meu primo. Mas não espalha."
+                $ louca_sabe_leo = True
+        "Lavar a louça de verdade" if im_semana_atual != 8:
             npc_roommate "Pô, assim eu fico mal. Deixa a panela comigo."
             "{i}Vocês terminam em dez minutos. O escorredor fica cheio até a borda.{/i}"
             npc_roommate "Olha isso. Na vida real também cabe mais um."
@@ -90,6 +95,9 @@ label louca_nivel_3:
     return
 
 label louca_nivel_4:
+    if im_semana_atual == 7:
+        # Rafa acabou de descobrir. A volta do Léo fica para a semana 8.
+        $ jogos_conversas.add("rafa_volta")
     npc_roommate "Pera. Você passou de 720? Deixa eu ver isso."
     "{i}Ele olha a tela, olha para você e puxa uma cadeira.{/i}"
     if louca_sabe_leo and jogos_diante_do_leo() > 0:
@@ -103,6 +111,8 @@ label louca_nivel_4:
             npc_roommate "Quinhentos e dez. Num dia muito bom."
             if jogos_diante_do_leo() > 0:
                 npc_roommate "Agora você passou o Léo. Eu vou ligar pra ele só pra ouvir o silêncio."
+            elif jogos_ja_falou("rafa_volta"):
+                pass
             elif jogos_diante_do_leo() == 0:
                 npc_roommate "Só que o Léo jogou de novo. Vocês dois estão com [leo_revanche]. Empate!"
             else:
@@ -139,7 +149,7 @@ label louca_escorredor:
             npc_roommate "Tá certo. Mas começa por cima, pelo amor de Deus."
     return
 
-# Semana 7, uma vez. leo_revanche já foi fixado na virada da semana; aqui, só para quem carregou antes dela.
+# Semana 7, uma vez; na 8, só para quem ouviu a surpresa do 720 na 7. leo_revanche já foi fixado na virada da semana; aqui, só para quem carregou antes dela.
 label jogos_papo_rafa:
     $ jogos_fixar_revanche()
     if not louca_sabe_leo:

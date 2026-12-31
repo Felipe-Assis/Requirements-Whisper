@@ -1492,6 +1492,9 @@ testsuite rede:
         parameter rota = ["saude", "startup", "corporativo"]
         $ chosen_job = rota
         $ set_time(19, 0)
+        # A outra vaga e a ligação de Vinícius têm testes próprios.
+        $ momento_marcar("outra_vaga")
+        $ ligacoes["vinicius_s7"] = "atendida"
         run Function(renpy.call, "im_ponto_parada", 7)
         if eval rota == "startup":
             # No domingo, a mensagem de Davi sobre o joguinho chega antes de Rafa.
@@ -1512,6 +1515,9 @@ testsuite rede:
         $ chosen_job = rota
         $ jogos_conversas.add("davi")  # a mensagem dele já está em convite_so_ouvir
         $ set_time(19, 0)
+        # A outra vaga e a ligação de Vinícius têm testes próprios.
+        $ momento_marcar("outra_vaga")
+        $ ligacoes["vinicius_s7"] = "atendida"
         run Function(renpy.call, "im_ponto_parada", 7)
         advance until screen "choice"
         click "Vou agora"
@@ -1532,6 +1538,9 @@ testsuite rede:
         $ jogos_conversas.add("davi")  # a mensagem dele já está em convite_so_ouvir
         $ set_time(19, 0)
         assert eval cenarios_poi_estado({"id": "laboratorio", "estado": "aberto", "acoes": ["laboratorio_rever"]})["estado"] == "fechado"
+        # A outra vaga e a ligação de Vinícius têm testes próprios.
+        $ momento_marcar("outra_vaga")
+        $ ligacoes["vinicius_s7"] = "atendida"
         run Function(renpy.call, "im_ponto_parada", 7)
         advance until screen "choice"
         click "Mais tarde"

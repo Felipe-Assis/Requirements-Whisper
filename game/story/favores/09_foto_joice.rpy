@@ -48,11 +48,13 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             return False
         if favor_historia_valor("foto_joice", "local") == "cafe":
             if plano_nome() in ("cafe_esquina_chuva", "cafe_esquina_chuva_noite"):
+                $ favor_escolher("foto_joice", "cg_cafe", "j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
                 joice "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!"
             else:
+                $ favor_escolher("foto_joice", "cg_cafe", "j2_cafe_seco_noite" if time_period() == "noite" else "j2_cafe_seco")
                 joice "Olha essa janela! A gente veio pra cá com medo da chuva, nem choveu, e eu já quero a foto aqui!"
-            $ g1_escurece("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
-            $ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
+            $ g1_escurece(favor_historia_valor("foto_joice", "cg_cafe"))
+            $ cg_mostrar(favor_historia_valor("foto_joice", "cg_cafe", "j2_cafe_noite" if time_period() == "noite" else "j2_cafe"))
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
             show expression "joice passeio_thinking" as joice
@@ -80,7 +82,10 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 $ foto_joice_lugar("thinking")
                 # Plano inteiro: o celular é da sua mão e não segue o zoom.
                 $ cam25_sai(0.8)
-                $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72 if favor_historia_valor("foto_joice", "local") == "cafe" else 0.26)
+                if favor_historia_valor("foto_joice", "local") == "cafe":
+                    $ g1_celular(CGS[favor_historia_valor("foto_joice", "cg_cafe", "j2_cafe_noite" if time_period() == "noite" else "j2_cafe")]["arquivo"], 0.72)
+                else:
+                    $ g1_celular(CGS["j2_orla"]["arquivo"], 0.26)
                 joice "Gostei de onde eu tô, mas não dessa cara. Vamos tentar mais uma e parar?"
                 $ g1_celular()
                 with dissolve

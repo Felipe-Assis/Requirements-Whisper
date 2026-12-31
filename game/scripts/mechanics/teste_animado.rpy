@@ -32,7 +32,7 @@ screen ta_botao(rotulo, acao, wid, tam, principal=False, marcado=False, ligado=T
     textbutton rotulo:
         id wid
         style "painel_botao"
-        padding (30, 11, 18, 11)
+        padding ((48 if marcado else 30), 11, 18, 11)
         background (rw_placa(cor) if cheio else rw_placa("#2c2b3d", "#8d8ba0"))
         hover_background rw_placa(cor if cheio else "#454459", "#ffffff", foco=True)
         insensitive_background rw_placa("#23222f")

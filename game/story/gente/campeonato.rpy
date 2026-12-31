@@ -205,7 +205,7 @@ label gente_campeonato(semana):
     with corte_de_plano
     $ cam25_foco(0.68, 0.40, 1.08, t=2.4)
     if not gj_remarcado:
-        copa_tomas "A manutenção ficou com as duas. A gente joga às quatro."
+        copa_tomas "O pessoal da manutenção precisou do campo às duas. A gente abre a rodada às quatro!"
     if gente_elenco() < 5:
         copa_tomas "Agora são cinco! Meu primo veio. Disse que não podia e chegou antes de mim."
     copa_danilo "Trilhos, [gj_n] nomes. Todo mundo maior de idade, ninguém repetido. Aí, ó. Pode entrar!"
@@ -309,7 +309,7 @@ label gente_jogo_momento(quem):
             "{i}Antes do apito, [NOME_FAVOR_MALU] aquece o time inteiro. Dois jogadores das Amendoeiras entram na fila.{/i}"
             favor_malu "Joelho, gente! Pode vir, camisa vinho também tem joelho."
         elif quem == "npc_roommate":
-            "{i}Aos seis minutos, [NOME_NPC_ROOMMATE] pede para sair. Olha para o banco. Só tem o placar.{/i}"
+            "{i}[NOME_NPC_ROOMMATE] pede para sair e olha para o banco. Espera um pouco, com as mãos nos joelhos. Ninguém se levanta.{/i}"
             npc_roommate "Então eu fico! Mas eu fico parado. Parado também é posição."
         elif quem == "st_npc_italo":
             "{i}[NOME_ST_NPC_RAYANE] toca para o primo sem olhar. A bola passa por ele e sai de campo.{/i}"

@@ -2937,7 +2937,8 @@
     "audio/effects/bus.ogg": "audio/local/sfx/bus_door.wav",
     "audio/effects/feedback_positive.ogg": "audio/local/ui/minigame_check.wav",
     "audio/effects/recompensa.ogg": "audio/local/ui/reward_object.wav",
-    "audio/effects/ambiente_reuniao.ogg": "audio/local/ambience/cab.ogg"
+    "audio/effects/ambiente_reuniao.ogg": "audio/local/ambience/cab.ogg",
+    "audio/music/office_focused_2 - Evgeny Bardyuzha - Stay Focused.mp3": "audio/music/office_focused - Evgeny Bardyuzha - Stay Focused.mp3"
   },
   "legacy_music": [
     "audio/music/coffe_break_friendly - Ziggy - A Poem for You.mp3",

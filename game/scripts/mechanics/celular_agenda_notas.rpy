@@ -7,7 +7,7 @@ default rw_notas = []
 define CEL_AGENDA_AVISOS = {
     ("agenda", "reuniao"): (_("Terça, 10h"), _("Reunião")),
     ("copa", "sabado"): (_("Sábado, 14h e 14h30"), _("Copa do Aterro")),
-    ("copa", "horario"): (_("Sábado, 16h"), _("Copa do Aterro, no horário novo")),
+    ("copa", "horario"): (_("Sábado, 16h e 16h30"), _("Copa do Aterro, segunda rodada")),
 }
 
 init 8 python:

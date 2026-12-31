@@ -204,6 +204,14 @@ init python:
     build.classify('project.json', None)
     build.classify('Jogar.cmd', None)
 
+    # Originais guardados que o jogo não abre. A segunda "Stay Focused" é a mesma gravação, e legacy_sfx
+    # (audio_local.json) toca a primeira. Os efeitos antigos também têm troca lá: quem pergunta se um deles
+    # existe usa rw_audio_filename antes, como intermissao.rpy. tools/test_pacote_sem_sobras.py confere.
+    build.classify('game/audio/home_dreamy-Ian-Post-Closer.ogg', None)
+    build.classify('game/audio/music/office_focused_2*', None)
+    build.classify('game/audio/effects/**', None)
+    build.classify('game/images/_deprecated/**', None)
+
     ## To archive files, classify them as 'archive'.
 
     # build.classify('game/**.png', 'archive')

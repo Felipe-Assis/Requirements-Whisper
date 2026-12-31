@@ -7,9 +7,38 @@ default convivencia_visitas = {}
 init python:
     CONVIVENCIA_POR_TARDE = 2
 
-    def convivencia_conversas_no_bloco(semana, rota=None):
+    def convivencia_pessoas(encontro):
+        return (encontro["cid"],) + encontro.get("junto", ())
+
+    def convivencia_conversados(semana, rota=None):
+        """Com quem já houve conversa ou opinião nesta tarde. Cada pessoa conta uma vez; o aceno não conta."""
         reg = im_registro_bloco(semana, rota, criar=False) or {}
-        return sum(acao == "convivencia" for _poi, acao, _alvo in reg.get("acoes", ()))
+        pessoas = set(reg.get("trocas", ()))
+        for _poi, acao, alvo in reg.get("acoes", ()):
+            if acao == "convivencia" and alvo in CONVIVENCIA_ENCONTROS:
+                pessoas.update(convivencia_pessoas(CONVIVENCIA_ENCONTROS[alvo]))
+        return pessoas
+
+    def convivencia_cabe(cids, semana=None, rota=None):
+        """Quem já conversou hoje não ocupa outra vaga."""
+        conversados = convivencia_conversados(store.im_semana_atual if semana is None else semana, rota)
+        return conversados.issuperset(cids) or len(conversados.union(cids)) <= CONVIVENCIA_POR_TARDE
+
+    def convivencia_limite(encontro_id, semana, rota=None):
+        """Por que este encontro não cabe mais na tarde, ou None."""
+        if convivencia_cabe(convivencia_pessoas(CONVIVENCIA_ENCONTROS[encontro_id]), semana, rota):
+            return None
+        if len(convivencia_conversados(semana, rota)) >= CONVIVENCIA_POR_TARDE:
+            return __("Você já parou para conversar com duas pessoas hoje")
+        return __("Hoje só dá para conversar com mais uma pessoa")
+
+    def convivencia_trocar(*cids):
+        """Anota a conversa na hora: quem pede uma opinião e depois acena também conversou."""
+        for encontro in convivencia_agenda().values():
+            if encontro["cid"] in cids:
+                cids += encontro.get("junto", ())
+        reg = im_registro_bloco(store.im_semana_atual)
+        reg["trocas"] = sorted(set(reg.get("trocas", ())).union(cids))
 
     def convivencia_primeira_semana(cid, favor_id):
         if cid == "co_supervisora":
@@ -119,7 +148,8 @@ init python:
             if primeira is None:
                 continue
             inicio = max(encontro["semana_min"], primeira + 1)
-            fim = min(8, max(encontro["semana_max"], inicio))
+            # Os encontros de data/gente_cidade.rpy dependem da semana certa: conhecer alguém tarde não os adia.
+            fim = encontro["semana_max"] if encontro.get("gente") else min(8, max(encontro["semana_max"], inicio))
             if not inicio <= semana <= fim or not convivencia_local_aberto(encontro["poi"], semana):
                 continue
             etapa = encontro["etapa"]

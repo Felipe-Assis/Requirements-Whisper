@@ -460,6 +460,9 @@ init 6 python:
         if composto is None:
             return None
         if _fe("foto_joice", "local") == "cafe" and nome in FAVORES_ASSET_COMPOSTOS_CAFE:
+            # A folha guarda o tempo do passeio. Saves anteriores só tinham a janela com chuva.
+            if _fe("foto_joice", "cg_cafe") in ("j2_cafe_seco", "j2_cafe_seco_noite"):
+                nome += "_seco"
             composto = FAVORES_ASSET_COMPOSTOS_CAFE[nome]
         pasta, pecas = composto
         caminhos = tuple(_favor_caminho(pasta, peca) for peca in pecas)

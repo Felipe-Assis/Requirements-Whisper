@@ -24,11 +24,15 @@ init -1 python:
         vec2 uv=v_tex_coord, tam=vec2(1672.,941.), p=uv*tam;
         vec3 base=texture2D(tex0,uv).rgb, c=base;
         float t=u_mar_t, horiz=u_mar_luz.x, sol=u_mar_luz.y, solL=u_mar_luz.z, per=u_mar_luz.w;
-        float x=(p.x+.5)/tam.x;
-        vec3 linha=(texture2D(tex1,vec2(x,.25)).rgb*256.+texture2D(tex1,vec2(x,.75)).rgb)*(255./32.);
+        // Só a faixa alcançada pela água precisa ler as duas linhas de espuma.
+        vec3 linha=vec3(0.);
+        if (p.y>horiz+1. && p.x>735.) {
+            float x=(p.x+.5)/tam.x;
+            linha=(texture2D(tex1,vec2(x,.25)).rgb*256.+texture2D(tex1,vec2(x,.75)).rgb)*(255./32.);
+        }
         float e=linha.x, D=max(linha.y-e,0.), d=p.y-e, cru=linha.z-e;
         // A saia muda um pouco com a roupa. A faixa à esquerda nunca arrasta o tecido.
-        if(e>1. && p.y>horiz+1. && d<=D*1.6 && p.x>735.){
+        if(e>1. && d<=D*1.6){
             float s=clamp((e-horiz)/200.,.12,1.6);
             float q=t/per+(e-horiz)*.0011+p.x*.00012;
             float n=floor(q),u=fract(q);
@@ -160,12 +164,20 @@ init -1 python:
             if not renpy.loadable(self.beira):
                 return
             # Compilar antes do desenho permite voltar à ilustração se o driver recusar.
-            renpy.display.draw.shader_cache.get((self.programa,))
+            areia = self.luz in ("manha", "tarde", "noite")
+            programas = (self.programa, "rw.ceu_areia") if areia else (self.programa,)
+            renpy.display.draw.shader_cache.get(programas)
             m = Model(size=(1536, 1024) if self.aterro else (1920, 1080))
             m.shader(self.programa).texture(self.arquivo)
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
                 m.texture(self.beira).uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
+                if areia:
+                    m.shader("rw.ceu_areia").texture("images/movimento/mov_nuvens.webp")
+                    m.texture("images/evolucao/cidade/praia_areia_manha.png")
+                    m.uniform("u_rw_noite", float(self.luz == "noite"))
+                    m.uniform("u_rw_nuvem", (1., .96, .91) if self.luz == "tarde" else (1., 1., 1.))
+                    m.uniform("u_mar_tarde", float(self.luz == "tarde"))
             else:
                 m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
             self.modelo = m
@@ -197,6 +209,8 @@ init -1 python:
             if not parar or self.velocidade > 0.:
                 renpy.redraw(self, 0)
             self.modelo.uniform("u_mar_t", self.tempo)
+            if "rw.ceu_areia" in self.modelo.shaders:
+                rw_nuvens_posicao(self.modelo, RW_AMBIENTES["orla"], self.tempo * .42)
             if self.aterro:
                 return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)
             return self.modelo.render(1920, 1080, 0, 0)
@@ -341,3 +355,29 @@ init -1 python:
                     renpy.redraw(self, 3. - st)
                 return renpy.render(Fixed(self.fundo, self.risco), 1920, 1080, st, at)
             return renpy.render(self.fundo, 1920, 1080, st, at)
+
+# O mesmo modelo desenha a água e o céu, com um só relógio e uma só passagem na GPU.
+init 1 python:
+    renpy.register_shader("rw.ceu_areia", variables="""
+        uniform sampler2D tex2;
+        uniform sampler2D tex3;
+        uniform float u_rw_noite;
+        uniform float u_mar_tarde;
+        uniform vec3 u_rw_nuvem;
+        uniform vec4 u_rw_perto;
+        uniform vec4 u_rw_alto;
+        varying vec2 v_tex_coord;
+    """, fragment_functions=RW_NUVENS, fragment_310="""
+        // A manhã dá o recorte do céu limpo nos três horários. À tarde a arte já traz nuvens.
+        // Uniformes usados em rw_ceu: u_rw_nuvem u_rw_perto u_rw_alto u_rw_noite
+        vec2 praia = v_tex_coord * vec2(1672., 941.);
+        if (praia.y < 300. && praia.x > 360.) {
+            vec3 fundo = gl_FragColor.rgb;
+            vec3 dia = (u_mar_tarde + u_rw_noite > .5) ? texture2D(tex3, v_tex_coord).rgb : fundo;
+            float ceu = smoothstep(.82, .90, dia.b) * smoothstep(.08, .15, dia.b - dia.r);
+            if (ceu > 0.) {
+                vec3 limpo = mix(fundo, dia + vec3(.055, .035, .0) * (1. - praia.y / 300.), u_mar_tarde);
+                gl_FragColor.rgb = mix(fundo, rw_ceu(praia, limpo, tex2), ceu);
+            }
+        }
+    """)

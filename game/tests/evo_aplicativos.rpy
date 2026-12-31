@@ -415,7 +415,7 @@ testsuite evo_aplicativos:
         $ rw_apl_app = ("copa", "celular")
         run Call("rw_apl_tela")
         pause until screen "app_copa"
-        assert "Mudou das 14h para as 16h"
+        assert "A rodada começa às 16h"
         screenshot rw_insp.cap("copa_celular_s6", maior)
         if eval maior:
             scroll amount 20 id "copa_app_rolagem"

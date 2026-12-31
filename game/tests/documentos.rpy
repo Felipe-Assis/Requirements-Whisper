@@ -200,6 +200,10 @@ testsuite documentos:
         $ persistent.im_pular = True
         run Jump(caso[1])
         if eval caso[1] == "co_03_casa_sem1":
+            # Antes, a conversa sobre o nome dele.
+            advance until screen "choice"
+            click "Rafa"
+            pause until not screen "choice"
             advance until screen "choice"
             click "Deixar a troca de contato para outra ocasião"
         advance until screen "av_documento_tela" timeout 20
