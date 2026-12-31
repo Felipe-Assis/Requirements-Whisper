@@ -92,6 +92,7 @@ testsuite evo_leitura_corporativo:
         click id ("choice_opcao_%d" % rw_lc.erradas(var, 0)[qual])
         pause until screen "say" and not screen "choice"
         $ rw_lc.falas.append(rw_lc.fala())
+        screenshot rw_insp.cap("lc_%s_engano_%d" % (var, qual))
         advance until screen "choice"
         assert screen "leitura_papel"
         assert eval aprendizagem[var] is False and co_score == rw_lc_antes and not getattr(store, var)

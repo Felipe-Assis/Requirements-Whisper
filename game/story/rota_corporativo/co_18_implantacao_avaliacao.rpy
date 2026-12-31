@@ -130,11 +130,17 @@ label co_18_implantacao_avaliacao:
             co_mentora "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
         "Desfazer tudo e marcar uma outra janela.":
             $ co_erro("co_ok_janela")
-            co_qualidade "Os passos um a três passaram. O plano deixa voltar só a carga."
+            hide co_qualidade
+            show co_legado thinking at corp_pos(1560, 0.62)
+            with dissolve
+            co_legado "O backup eu conferi. O [NOME_CO_DEV] testou a leitura. Pelo plano, só a carga volta."
         "Corrigir a carga e ir para o passo cinco.":
             $ co_erro("co_ok_janela")
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, a gente não tem como explicar o que mudou."
-            co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
+            hide co_qualidade
+            show co_dev serious at corp_pos(1560, 0.58)
+            with dissolve
+            co_dev "E às duas da manhã, com esse sono, quem vai errar o UPDATE sou eu."
 
     if not co_ok_janela:
         call co_caso_janela from _co_caso_janela
@@ -467,6 +473,8 @@ init 11 python:
 label co_caso_janela:
     $ leitura_enganos = []
     hide co_qualidade
+    hide co_legado
+    hide co_dev
     show co_mentora thinking at corp_pos(1560, 0.58)
     with dissolve
     co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"

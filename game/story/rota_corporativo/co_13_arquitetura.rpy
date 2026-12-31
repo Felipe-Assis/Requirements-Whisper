@@ -120,9 +120,6 @@ label co_13_arquitetura:
             show co_legado serious at corp_pos(1560, 0.62)
             with dissolve
             co_legado "Aí o administrador conta a história do jeito que quiser. E se a pergunta da auditoria for sobre ele?"
-            hide co_legado
-            show co_qualidade thinking at corp_pos(1560, 0.62)
-            with dissolve
 
     if not co_ok_auditoria:
         call co_caso_auditoria from _co_caso_auditoria
@@ -262,29 +259,35 @@ label .negociar:
 label co_caso_auditoria:
     $ leitura_enganos = []
     show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), _("10h02: de Em atendimento para Resolvido.\n10h05: o atendente viu o engano."), rotulo=_("Histórico do 48213"), largura=CO_PAPEL)
-    with dissolve
+    hide co_qualidade
+    show co_legado thinking at corp_pos(1560, 0.62)
+    with corp_corte
 
 label co_caso_auditoria.pergunta:
     menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
-        co_qualidade "Ele clicou no chamado errado e quer consertar. O que acontece com a linha das 10h02?"
+        co_legado "Acontece mais do que parece: o atendente clicou no chamado errado e quer consertar. O que a gente faz com a linha das 10h02?"
         "Sai do histórico, e entra outra às 10h05.":
             if leitura_errar("apaga"):
                 jump co_caso_auditoria.outra_vez
-            co_qualidade "Aí some o engano, e some também quem se enganou. Na auditoria, quem vai ter que explicar é a [NOME_CO_SUPERVISORA]."
+            co_legado "Aí some o engano, e junto some quem se enganou. Um dia a auditoria pergunta, e quem vai ter que explicar é a [NOME_CO_SUPERVISORA]."
             jump co_caso_auditoria.pergunta
         "Troca para Em atendimento, com a hora nova.":
             if leitura_errar("troca"):
                 jump co_caso_auditoria.outra_vez
-            co_qualidade "E quem abriu o chamado às 10h03 e leu Resolvido? A auditoria ia achar que essa pessoa inventou."
+            co_legado "E quem abriu o chamado às 10h03 e leu Resolvido? Se a linha muda, essa pessoa passa por mentirosa na auditoria."
             jump co_caso_auditoria.pergunta
         "Continua igual, e entra outra às 10h05." (ajuda=True, orientacao=_("O engano aconteceu às 10h02 e a correção às 10h05. Guardar as duas linhas permite explicar o que cada pessoa viu em cada hora.")):
             $ leitura_certo()
+    co_legado "Isso. Daqui a dez anos alguém abre esse chamado e ainda entende o que aconteceu."
+    hide co_legado
+    show co_qualidade neutral at corp_pos(1560, 0.62)
+    with dissolve
     co_qualidade "As duas ficam. A correção é mais uma linha. É isso que quer dizer histórico só de inclusão."
     return
 
 label co_caso_auditoria.outra_vez:
     if leitura_dica():
-        co_qualidade "Alguém abriu o chamado às 10h03. O que essa pessoa viu na tela?"
+        co_legado "Faz de conta que eu abri esse chamado às 10h03. O que a tela me mostrou?"
     else:
         call leitura_lembrar from _co_caso_auditoria_lembrar
     jump co_caso_auditoria.pergunta

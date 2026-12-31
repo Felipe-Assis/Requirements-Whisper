@@ -347,14 +347,14 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:409"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:414"
   },
   {
     "character": "co_solicitante",
     "text": "Tá, entendi o tamanho. Mas o meu problema continua lá na Baixada, né?",
     "reaction": "percepcao",
     "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:194"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:191"
   },
   {
     "character": "npc_roommate",
@@ -599,14 +599,14 @@
     "text": "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos.",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:154"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:151"
   },
   {
     "character": "co_solicitante",
     "text": "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê.",
     "reaction": "concordancia_aham",
     "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:238"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:235"
   },
   {
     "character": "co_legado",
@@ -1332,7 +1332,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:172",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:178",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:229",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:235",
     "curation": "e7-20261114"
   },
   {

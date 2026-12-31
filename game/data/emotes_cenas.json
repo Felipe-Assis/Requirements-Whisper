@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:472",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:480",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:172",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:178",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",

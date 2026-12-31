@@ -74,9 +74,6 @@ label co_17_testes_seguranca:
             show co_dev neutral at corp_pos(1560, 0.58)
             with dissolve
             co_dev "É o meu erro da semana passada, só que com permissão no lugar de descrição."
-            hide co_dev
-            show co_qualidade thinking at corp_pos(1560, 0.64)
-            with dissolve
         "Entrar como atendente e chamar o endereço." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at corp_pos(1560, 0.64)
@@ -129,9 +126,6 @@ label co_17_testes_seguranca:
             show co_dev serious at corp_pos(1560, 0.58)
             with dissolve
             co_dev "Só que o Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
-            hide co_dev
-            show co_qualidade thinking at corp_pos(1560, 0.64)
-            with dissolve
         "Os chamados, a rotina e o relatório mensal." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
             $ co_acerto("co_ok_regressao")
             show co_qualidade neutral at corp_pos(1560, 0.64)
@@ -139,7 +133,10 @@ label co_17_testes_seguranca:
             co_qualidade "E os testes de caracterização da semana passada entram direto, que já estão prontos."
         "Todas as telas e relatórios do SGC inteiro.":
             $ co_erro("co_ok_regressao")
-            co_qualidade "Eu ia adorar. Não cabe até quinta. Começa pelo que usa as mesmas tabelas."
+            hide co_qualidade
+            show co_dev neutral at corp_pos(1560, 0.58)
+            with corp_corte
+            co_dev "Por mim rodava tudo! Só que até quinta não dá. Começa pelo que usa as mesmas tabelas."
 
     if not co_ok_regressao:
         call co_caso_regressao from _co_caso_regressao
@@ -353,32 +350,36 @@ label co_17_testes_seguranca:
 
 label co_caso_perfis:
     $ leitura_enganos = []
-    show co_qualidade thinking at corp_pos(1560, 0.64)
+    hide co_qualidade
+    show co_dev thinking at corp_pos(1560, 0.58)
     show screen leitura_papel(_("Matriz de perfis"), _("Trilha: supervisor do setor e admin.\nChamado: atendente do setor.\nTentativa negada: vai para a trilha."), _("Tela: acesso negado. Trilha: nada novo."), rotulo=_("Atendente da TI, chamado do Financeiro"), largura=CO_PAPEL)
-    with dissolve
+    with corp_corte
 
 label co_caso_perfis.pergunta:
     menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
-        co_qualidade "Esse aqui eu inventei: o atendente chama direto o endereço. Passou?"
+        co_dev "Esse caso eu inventei agora: o atendente chama direto o endereço, sem passar pela tela. O teste passou?"
         "Falhou: a trilha perdeu a tentativa." (ajuda=True, orientacao=_("A recusa está certa, porque o chamado é de outro setor. A matriz também pede que a tentativa negada vire uma linha na trilha, e essa linha não apareceu.")):
             $ leitura_certo()
         "Passou: a tela negou o acesso.":
             if leitura_errar("tela"):
                 jump co_caso_perfis.outra_vez
-            co_qualidade "Negou. E amanhã, como é que eu fico sabendo que alguém tentou?"
+            co_dev "Negar, negou. E amanhã, quando a [NOME_CO_QUALIDADE] me perguntar quem tentou, eu respondo o quê?"
             jump co_caso_perfis.pergunta
         "Falhou: o atendente devia entrar.":
             if leitura_errar("entra"):
                 jump co_caso_perfis.outra_vez
-            co_qualidade "Num chamado de outro setor? Lê a matriz de novo."
+            co_dev "Num chamado de outro setor? Se ele entra, o bug é meu. Lê a matriz de novo."
             jump co_caso_perfis.pergunta
+    co_dev "Olha, na correria eu ia marcar que passou."
+    hide co_dev
     show co_qualidade neutral at corp_pos(1560, 0.64)
+    with dissolve
     co_qualidade "Falhou pela trilha. No teste negativo eu confiro a recusa e o rastro dela."
     return
 
 label co_caso_perfis.outra_vez:
     if leitura_dica():
-        co_qualidade "São duas coisas para conferir: a tela e a trilha. A matriz pede o quê de cada uma?"
+        co_dev "Tem duas coisas pra olhar aí, a tela e a trilha. O que a matriz pede de cada uma?"
     else:
         call leitura_lembrar from _co_caso_perfis_lembrar
     jump co_caso_perfis.pergunta
@@ -387,31 +388,35 @@ label co_caso_perfis.outra_vez:
 label co_caso_regressao:
     $ leitura_enganos = []
     show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. A rotina das 72 h grava descrição. O relatório mensal lê esse campo. Até quinta só cabe parte dos testes."), _("Sem descrição no relatório: 300, depois 0."), rotulo=_("Os mesmos 300 chamados, Compasso desligado"), largura=CO_PAPEL)
-    with dissolve
+    hide co_qualidade
+    show co_dev thinking at corp_pos(1560, 0.58)
+    with corp_corte
 
 label co_caso_regressao.pergunta:
     menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
-        co_qualidade "Faz de conta que a regressão deu isto. Ninguém mexeu no relatório. Quem mudou o número?"
+        co_dev "Faz de conta que a regressão deu isto. Juro que eu não mexi no relatório. Quem mudou o número?"
         "A rotina do SGC, que agora escreve." (ajuda=True, orientacao=_("A rotina das 72 h passou a gravar uma descrição padrão. O relatório lê esse campo, então o total muda mesmo sem alteração no relatório e com o Compasso desligado.")):
             $ leitura_certo()
         "A tela nova, que bloqueia sem descrição.":
             if leitura_errar("tela"):
                 jump co_caso_regressao.outra_vez
-            co_qualidade "O Compasso está desligado na cópia. A tela nova nem abriu."
+            co_dev "O Compasso tá desligado na cópia, lembra? A minha tela nem abriu."
             jump co_caso_regressao.pergunta
         "O próprio relatório, que já vinha errado.":
             if leitura_errar("relatorio"):
                 jump co_caso_regressao.outra_vez
-            co_qualidade "O teste da semana passada guardou o número de antes. Ele mudou agora."
+            co_dev "Também foi o meu primeiro chute. Só que o teste da semana passada guardou 300, e agora deu 0."
             jump co_caso_regressao.pergunta
+    co_dev "Foi ela! Ninguém tocou no relatório, e ele mudou assim mesmo. Imagina a diretoria achando isso antes da gente."
+    hide co_dev
     show co_qualidade neutral at corp_pos(1560, 0.64)
-    co_qualidade "Foi ela. Ninguém tocou no relatório, e ele mudou assim mesmo. Isso a regressão mostra antes da diretoria."
+    with dissolve
     co_qualidade "Fechado. Vou registrar essa lista na RFC."
     return
 
 label co_caso_regressao.outra_vez:
     if leitura_dica():
-        co_qualidade "O que passou a gravar onde antes ficava vazio?"
+        co_dev "Pensa no campo da descrição: antes ele ficava vazio. Quem começou a escrever nele?"
     else:
         call leitura_lembrar from _co_caso_regressao_lembrar
     jump co_caso_regressao.pergunta
