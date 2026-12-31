@@ -753,6 +753,17 @@ testsuite evo_notebook:
         pause 0.2
         assert eval "Ver as etapas" in rw_nb2.fala("notebook_favor_feira")
 
+    testcase demo_day_so_passa_depois_da_bia:
+        $ rw_nb2.cena("_st_18_lancamento")
+        $ aprendizagem = {"st_d18_rollout": True}
+        assert eval "Falta o demo day" in caderno_continuar()["texto"]
+        # Vinícius mostrou os números; Bia ainda vai falar.
+        $ st_metricas_apresentadas = True
+        assert eval "Falta o demo day" in caderno_continuar()["texto"]
+        # O projetor se apagou.
+        $ _st_status = "consistente"
+        assert eval "O demo day passou" in caderno_continuar()["texto"]
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")

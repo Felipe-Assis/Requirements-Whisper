@@ -83,7 +83,8 @@ init python:
                 (None, _("A 1.0 foi para as lojas. Falta a aprovação."), lgpd),)),
             (("_st_18_lancamento",), (
                 ("st_d18_rollout", _("A 1.0 está na revisão das lojas. Falta decidir como liberar."), metricas),
-                ("st_metricas_apresentadas", _("A semana do lançamento começou. Falta o demo day, na quinta."), metricas),
+                # Definido quando o projetor se apaga, depois da Bia.
+                ("_st_status", _("A semana do lançamento começou. Falta o demo day, na quinta."), metricas),
                 (None, _("O demo day passou. Falta saber quantos dos calouros vão continuar usando."), metricas))),
         )
 
