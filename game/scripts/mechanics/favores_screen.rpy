@@ -68,7 +68,7 @@ init 7 python:
         """A primeira etapa que ainda pode abrir, desta semana em diante, pela mesma regra do mapa."""
         if favor_id not in FAVORES_HISTORIAS:
             return None
-        semana = max(1, store.im_semana_atual or cel_semana())
+        semana = favor_semana_aberta()
         for etapa in favor_etapas_ids(favor_id):
             if etapa.startswith("filme_"):
                 continue

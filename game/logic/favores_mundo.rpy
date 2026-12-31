@@ -546,18 +546,31 @@ init 6 python:
                                    "corpo": favor_documento_corpo(item_id)})
         return documentos
 
-    def favor_etapa_situacao(favor_id, etapa):
-        """Texto honesto da etapa: feita, aberta agora, aguardando ou fora da janela."""
+    def favor_semana_aberta():
+        """A primeira semana que ainda tem tempo livre para um favor: esta ou, se o dela já acabou, a próxima."""
+        semana = max(1, store.im_semana_atual or agenda_semana_visivel())
+        return semana + (not store.im_semana_atual and im_bloco_concluido(semana, "principal"))
+
+    def favor_etapa_situacao(favor_id, etapa, encerrado=False):
+        """Texto honesto da etapa: feita, por fazer ou fora da janela. "encerrado": sem uma etapa
+        anterior, que já passou, esta não abre mais."""
         a = favor_alvo("%s:%s" % (favor_id, etapa))
         info = favor_etapa_info(a)
         registro = _favor_ler(favor_id)
         janela = __("semana {a}").format(a=info["semana_min"]) if info["semana_min"] == info["semana_max"] else __("semanas {a} a {b}").format(a=info["semana_min"], b=info["semana_max"])
         if etapa in registro["etapas"]:
             return __("feita na semana {n}").format(n=registro["etapas"][etapa]["semana"])
-        semana = max(1, store.im_semana_atual or 1)
-        if semana > info["semana_max"]:
-            return __("a janela ({j}) já passou").format(j=janela)
+        if favor_semana_aberta() > info["semana_max"]:
+            return __("já passou · {j}").format(j=janela)
+        if encerrado:
+            return __("não abre mais · {j}").format(j=janela)
         return __("pendente · {j}").format(j=janela)
+
+    def favor_quem(favor_id):
+        """Quem pediu o favor. Quem só entra em algumas etapas fica de fora: a pessoa pode ainda não ter aparecido."""
+        gente = ["joice"] if favor_id in FAVORES_COM_JOICE + ("convite_joice",) else []
+        gente += [cid for cid, p in FAVORES_PESSOAS.items() if favor_id in p["favores"] and "etapas" not in p]
+        return mapa_lista_nomes([im_nome(cid) for cid in gente]) if gente else ""
 
     def favores_painel_dados():
         """Cartões do notebook: aceitos, andamento, objetos e devoluções. Só leitura."""
@@ -566,6 +579,7 @@ init 6 python:
             favor_id = item["id"]
             registro = _favor_ler(favor_id)
             etapas = encontro_etapas_texto() if favor_id == "convite_joice" else []
+            visiveis = []
             for etapa in (favor_etapas_ids(favor_id) if favor_id in FAVORES_HISTORIAS else ()):
                 if etapa == "relato" and "relato" not in registro["etapas"]:
                     continue
@@ -574,11 +588,17 @@ init 6 python:
                 # Com o favor concluído, a visita extra é convite no alto do cartão, não pendência.
                 if etapa == "continuidade" and registro["concluido"] and etapa not in registro["etapas"]:
                     continue
+                visiveis.append(etapa)
+            # Perdeu uma etapa e nenhuma outra pode abrir.
+            encerrado = (not registro["concluido"] and favor_proxima(favor_id) is None
+                         and any(e not in registro["etapas"] and favor_semana_aberta() > favor_etapa_info(favor_alvo("%s:%s" % (favor_id, e)))["semana_max"] for e in visiveis))
+            for etapa in visiveis:
                 titulo = next((e["titulo"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa), None) or FAVORES_ETAPAS_EXTRA[(favor_id, etapa)]["titulo"]
-                etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa)))
+                etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa, encerrado)))
             objetos = [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), favor_item_estado_texto(i)) for i in registro["itens"]
                        if i in _favor_itens() and i in FAVORES_HISTORIAS_ITENS]
-            item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos})
+            item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos, "quem": favor_quem(favor_id),
+                         "situacao": __("concluído") if registro["concluido"] else __("já passou") if encerrado else __("em andamento")})
             cartoes.append(item)
         return cartoes
 

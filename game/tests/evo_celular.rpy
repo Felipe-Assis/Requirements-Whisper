@@ -758,6 +758,10 @@ testsuite evo_celular:
         pause until screen "notebook_registros"
         click id "notebook_aba_favores"
         pause 0.3
+        # O convite não é pendência: só aparece com o cartão aberto.
+        assert eval (renpy.get_widget("notebook_registros", "favor_agora_varal_chuva") is not None) == (len(etapas) == 1)
+        click id "notebook_favor_varal_chuva"
+        pause 0.3
         screenshot rw_insp.cap("favor_concluido_" + etapas[-1], maior)
         # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
         assert eval rw_cel_texto("notebook_registros", "favor_agora_varal_chuva").startswith("Agora: " if len(etapas) == 1 else "Se der vontade: ")

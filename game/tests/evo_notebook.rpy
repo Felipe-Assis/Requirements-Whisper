@@ -420,9 +420,46 @@ testsuite evo_notebook:
         $ print("FAV " + rw_nb2_s)
         assert eval all(t in rw_nb2_s for t in ("feita na semana 3", "pendente", "Emprestado por Nair", "Seu, recebido na semana 3"))
         assert eval rw_nb2.letras_fora() == []
+        # Fechado: quem e em que pé está. Só o favor em andamento diz o próximo passo.
+        assert eval rw_nb2.texto("favor_situacao_mostra") == "Helena Duarte, concluído" and rw_nb2.texto("favor_situacao_feira") == "Dona Nair, em andamento"
+        assert eval rw_nb2.tem("favor_mapa_feira") and rw_nb2.tem("favor_mapa_concurso_joice") and not rw_nb2.tem("favor_agora_mostra")
+        assert eval not any("feita na semana" in t for t in rw_nb2.textos())
         pause 5.0
         $ rw_nb2.cap("quatro_favores_%s" % maior)
         pause 0.1
+        # Pelo teclado, o cartão abre com as etapas e os objetos, e fecha de novo.
+        run Function(renpy.set_focus, "notebook_registros", "notebook_favor_mostra")
+        keysym "K_RETURN"
+        pause 0.3
+        assert eval "Fechar as etapas" in rw_nb2.fala("notebook_favor_mostra")
+        $ rw_nb2_t = " | ".join(rw_nb2.textos())
+        assert eval all(t + " · " + s in rw_nb2_t for t, s in favores_painel_dados()[0]["etapas"] + favores_painel_dados()[0]["objetos"])
+        assert eval "Aceito · semana 3" in rw_nb2_t and __(FAVORES["mostra"]["resumo"]) in rw_nb2_t
+        assert eval rw_nb2.letras_fora() == []
+        $ rw_nb2.cap("favor_aberto_%s" % maior)
+        pause 0.1
+        keysym "K_RETURN"
+        pause 0.3
+        assert eval not any("feita na semana" in t for t in rw_nb2.textos())
+
+    testcase etapa_vencida_nao_e_pendencia:
+        # Fora do tempo livre, a semana vem da agenda.
+        $ im_semana_atual = 0
+        $ agenda_semana_atual = 8
+        $ joice_conhecida = True
+        $ favor_iniciar("concurso_joice")
+        $ favor_iniciar("feira")
+        $ favores_dados["feira"]["etapas"] = {favor_etapas_ids("feira")[0]: {"semana": 7}}
+        $ rw_nb2_s = [s for _t, s in favores_painel_dados()[0]["etapas"]]
+        $ print("VENCIDAS " + repr(rw_nb2_s))
+        assert eval rw_nb2_s[0].startswith("já passou") and not any(s.startswith("pendente") for s in rw_nb2_s)
+        assert eval favores_painel_dados()[0]["situacao"] == "já passou"
+        # A última etapa da feira ainda cabe no tempo livre da semana 8.
+        assert eval favores_painel_dados()[1]["etapas"][-1][1] == "pendente · semana 8"
+        # Depois dele, também passou.
+        $ im_blocos = {"startup": {8: {"principal": dict(_im_registro_novo(), concluida=True)}}}
+        assert eval favores_painel_dados()[1]["etapas"][-1][1] == "já passou · semana 8"
+        assert eval favor_aonde("feira") is None
 
     testcase semana_um_vai_ate_o_fim:
         parameter rota = ["startup", "saude", "corporativo"]
