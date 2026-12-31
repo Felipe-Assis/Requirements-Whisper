@@ -171,7 +171,7 @@ translate english scene_16_reuniao_gerenciamento_aea5f17b:
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:112
 translate english scene_16_reuniao_gerenciamento_60b255ed:
 
-    # developer_project "Cada um anota o risco da própria tarefa. Na minha, por exemplo, o que a gente perde se a cópia falhar?"
+    # developer_project "Cada um anota o risco da própria tarefa. A minha, por exemplo, é a cópia dos dados. Se ela falhar, o que a gente perde?"
     developer_project "Everyone writes down the risk for their own task. Mine is the backup. What do we lose if it fails?"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:117

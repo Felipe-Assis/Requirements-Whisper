@@ -94,7 +94,7 @@ label im_saude_s5_estudar_sala_reunioes:
     "{i}Você escreve os comentários: o que acontece, em qual caso e uma sugestão. Nenhum começa com 'você esqueceu'.{/i}"
     show developer_ai positive
     $ cam25_foco(0.5, 0.32, 1.18)
-    developer_ai "Gostei. Você começou pelo que acontece com o paciente, dá pra repetir o erro, e ninguém levou bronca."
+    developer_ai "Gostei! Você começou pelo que acontece com o paciente. Dá pra repetir o erro direitinho, e ninguém levou bronca."
     $ cam25_sai()
     developer_ai "E eu aqui com o cursor num espaço depois do parêntese... Vou deixar esse pro lint."
     hide developer_ai

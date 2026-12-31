@@ -62,9 +62,11 @@ label sa_equipe_retorno:
         $ rw_audio_sfx("cell_vibration_message", 1.0)
         "{i}O celular vibra. “Máquina de testes sem resposta.” [NOME_DEVELOPER_AI] larga a xícara e abre a lista de máquinas livres.{/i}"
         developer_ai "Tem uma sobrando. Segura meu café?"
+        $ advance_minutes(6)
         "{i}Quando ele acaba de reservar a outra máquina, a primeira volta sozinha. Os testes passam. O café esfriou.{/i}"
         developer_ai "Deu pra soltar a reserva. Agora me arruma mais um pouquinho desse café aí."
     else:
+        $ advance_minutes(6)
         "{i}O café já está pela metade, e nenhum celular vibrou. [NOME_DEVELOPER_AI] abre o painel e aponta duas linhas com cinco minutos de diferença.{/i}"
         developer_ai "Olha aqui. A máquina de testes parou de responder bem na hora que eu servi o café. Na segunda tentativa, passou tudo."
         developer_ai "Eu ia largar a xícara e sair correndo atrás de outra máquina."
