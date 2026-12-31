@@ -620,14 +620,14 @@
     "text": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:177"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:186"
   },
   {
     "character": "co_dev",
     "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:188"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:197"
   },
   {
     "character": "developer_management",

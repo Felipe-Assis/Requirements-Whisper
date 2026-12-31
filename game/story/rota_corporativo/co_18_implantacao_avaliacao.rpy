@@ -270,7 +270,10 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "E ninguém precisou ligar pra ninguém! Pela primeira vez."
 
+    $ corp_foco("co_supervisora", 1.12)
+    co_supervisora "E pra quem tá na fila da central, como é que isso chega? Mostra os dois lados."
     $ cam25_sai()
+    call teste_animado("co_reabrir") from _co18_teste_reabrir
     call co_oficina_reabertura from _co18_oficina_reabertura
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
 
