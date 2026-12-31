@@ -17,7 +17,10 @@ class ResumoHudTests(unittest.TestCase):
         nodes = [node for node in tree.body if
                  isinstance(node, ast.FunctionDef) and node.name in names or
                  isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in assignments for t in node.targets)]
-        self.ns = dict(store=SimpleNamespace(cg_ativa=None), renpy=SimpleNamespace(get_screen=lambda name: name == 'im_resumo'),
+        self.at_list = []
+        self.ns = dict(store=SimpleNamespace(cg_ativa=None, rw_pausa=False), artefato_tela='artefato_tela',
+            renpy=SimpleNamespace(get_screen=lambda name: name == 'im_resumo', get_showing_tags=lambda layer: ['imagem'],
+                                  get_at_list=lambda tag, layer: self.at_list),
             sala_modal_por_cima=lambda allowed: 'im_resumo' not in allowed)
         exec(compile(ast.Module(body=nodes, type_ignores=[]), '<hud>', 'exec'), self.ns)
 
@@ -29,6 +32,16 @@ class ResumoHudTests(unittest.TestCase):
             self.ns['renpy'].get_screen = lambda candidate, name=name: candidate == name
             self.ns['sala_modal_por_cima'] = lambda allowed, name=name: name not in allowed
             self.assertFalse(self.ns['hud_avisos_esperam']())
+
+    def test_scene_artifact_and_dramatic_pause_hold_notices(self):
+        self.ns['renpy'].get_screen = lambda name: False
+        self.ns['sala_modal_por_cima'] = lambda allowed: False
+        self.assertFalse(self.ns['hud_avisos_esperam']())
+        self.at_list = ['artefato_tela']
+        self.assertTrue(self.ns['hud_avisos_esperam']())
+        self.at_list = None
+        self.ns['store'].rw_pausa = True
+        self.assertTrue(self.ns['hud_avisos_esperam']())
 
 
 if __name__ == '__main__':
