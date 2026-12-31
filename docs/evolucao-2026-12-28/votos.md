@@ -721,3 +721,7 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Eu achei as vozes pessimas para crianças, deveriam soar mais infantil para poder diferenciar melhor dos outros personagens, principalmente do menino Samuel, está muito grave. E a entonação não tá legal assim como a escolha de diálogo, não parece algo q uma criança falaria. Está seguindo as diretrizes do humanizer? Voce criou o arquivo personagens para essas crianças? Elas tem algum background para ajudar na direção das vozes? Eu realment en entendi esse dialogo: "É pra fazer um jogo. Só que sem computador. [...]" Parece lixo gerado por IA, nada humano ou natural. ainda mais uma criança da periferia.
 
 **Como a coordenação leu.** As seis vozes estão reprovadas, e as falas das duas crianças também. Faltavam as fichas delas em `docs/personagens.md`. A voz do Samuel foi pedida grave e rouca, contra o texto aprovado ("locutor implicante, fala alto"). Ordem nova: ficha, direção de voz e falas reescritas, o dono lê e ouve, e só então entram no jogo. Os dois devem soar crianças sem dúvida, com voz aguda, e se diferenciar pelo jeito. As falas da cena do robô saíram da fila de gravação.
+
+> E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
+
+**Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
