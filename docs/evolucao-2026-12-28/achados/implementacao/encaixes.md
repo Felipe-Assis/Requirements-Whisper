@@ -305,3 +305,8 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
 - [ ] **Nina, roupa de passeio:** arte pronta em `evo/mapa-arte` `87421587`, aprovada pela coordenação em 31/12. A história (J19) liga nas cenas. As poses `alternativo_*` ficam no projeto porque rosto e sombra do passeio leem os registros delas.
 - [ ] **Suíte de percursos:** o favor do robô entrou no grupo K de `revisao_percursos`. Todo favor novo precisa entrar em `GRUPOS`.
+
+## Yasmin, Samuel e falas da Saúde (31/12)
+
+- Yasmin e Samuel: vozes e falas reprovadas pelo dono. Nada deles é gravado nem traduzido de novo até a proposta de `evo/criancas` ser aprovada. Depois, atualizar `docs/personagens.md`, `23_robo.rpy`, `robo_tiras.rpy`, `ladeira.rpy`, a tradução e o lote `presenca-robo-espera`.
+- Emily na Saúde e Ingrid no Corporativo: nenhuma fala muda de pessoa antes de o dono ver a proposta. A meta de 24% não vale mais.
