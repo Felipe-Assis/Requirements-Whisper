@@ -405,7 +405,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
 | 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente e câmera na missão da Joice: votadas em 30/12, a fazer |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
-| 3A | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | Opus faz; Astra revisa J05 e a cadeia J01 e C06 |
+| 3A | todos os códigos em commit até `748369e3`; piloto do J05 (`568f1f4a`) em revisão pelo Astra desde 31/12; escolhas do tempo livre em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | Opus faz; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | J05 espera o piloto da 3A |
 | 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte em `c19f5674`, revisada pelo Astra em 31/12: corrigir antes; escolhas do tempo livre depois; J05 espera o piloto da 3A |
 | 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
