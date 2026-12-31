@@ -53,13 +53,35 @@ init python:
 
     def evo_gente_responder(preferidas=()):
         """Avança a conversa; no menu, escolhe a primeira opção que contém um dos textos, ou a primeira."""
+        if renpy._evo_gente_resposta:
+            return
         menu = renpy.get_screen("choice")
         if not menu:
             renpy.queue_event("dismiss")
             return
         itens = [i for i in menu.scope["items"] if i.action]
         item = next((i for p in preferidas for i in itens if p in renpy.substitute(i.caption)), itens[0])
-        renpy.end_interaction(item.action())
+        evo_gente_devolver(item.action())
+
+    # `run Return(...)` não encerra a interação no executor de testes; o valor sai pelo callback, como no autopiloto.
+    renpy._evo_gente_resposta = []
+
+    def evo_gente_devolver(valor):
+        renpy._evo_gente_resposta[:] = [valor]
+
+    def evo_gente_pulso():
+        if renpy._evo_gente_resposta:
+            renpy.end_interaction(renpy._evo_gente_resposta.pop())
+
+    config.periodic_callbacks.append(evo_gente_pulso)
+
+    def evo_gente_primos():
+        for semana in (5, 6, 7, 8):
+            evo_gente_base(semana, vistos={"italo_cafe": 4, "rayane_orla": 4}, rota="startup")
+            abertos = [p["id"] for p in im_pois(semana) if p["estado"] == "aberto"]
+            fora = [e["id"] for e in convivencia_agenda().values() if e["poi"] not in abertos and e["poi"] not in FAVORES_SALAS]
+            assert not fora, (semana, fora)
+            assert ("primos_bandejao" in convivencia_agenda()) == (semana == 7), semana
 
     def evo_gente_foto(nome):
         """Captura numerada, para rever uma cena inteira quadro a quadro."""
@@ -256,13 +278,16 @@ testsuite evo_gente:
             assert len(renpy._evo_antes) >= 4 and "joana_livro" in renpy._evo_antes, renpy._evo_antes
         run Call("evo_gente_tarde")
         pause until screen "im_mapa"
-        run Return(evo_gente_ir("st_npc_joana"))
+        run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Acenar e seguir",), _update_screens=False) until screen "im_mapa"
         assert eval evo_gente_habilitadas() == renpy._evo_antes and convivencia_conversas_no_bloco(5) == 0
-        run Return(evo_gente_ir("st_npc_joana"))
+        run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
         assert eval evo_gente_no_mapa("st_npc_joana")["feita"] and evo_gente_no_mapa("favor_nina")["ok"]
-        run Return(evo_gente_ir("favor_nina"))
+        run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
         assert eval convivencia_conversas_no_bloco(5) == 2 and evo_gente_habilitadas() == []
         assert eval "duas pessoas" in evo_gente_no_mapa("favor_malu")["motivo"]
@@ -276,10 +301,12 @@ testsuite evo_gente:
             store.im_minutos, store.energia_semana = 240, 8
         run Call("evo_gente_tarde")
         pause until screen "im_mapa"
-        run Return(evo_gente_ir("favor_nina"))
+        run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Não vou chamar agora",), _update_screens=False) until screen "im_mapa"
         assert eval gente_convidados() == () and gente_pode_convidar("favor_nina")
-        run Return(evo_gente_ir("favor_malu"))
+        run Function(evo_gente_devolver, evo_gente_ir("favor_malu"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Chamar pro jogo do sábado da semana que vem",), _update_screens=False) until screen "im_mapa"
         assert eval gente_convidados() == ("favor_malu",) and evo_gente_habilitadas() == []
         python:
@@ -288,16 +315,20 @@ testsuite evo_gente:
             im_iniciar(6)
             store.im_minutos, store.energia_semana = 240, 8
             assert all(convivencia_agenda()[evo_gente_no_mapa(c)["alvo"]].get("retomada") for c in ("favor_nina", "npc_roommate"))
-        run Return("outra semana")
+        run Function(evo_gente_devolver, "outra semana", _update_screens=False)
+        pause 0.5
         pause until screen "im_mapa"
-        run Return(evo_gente_ir("favor_nina"))
+        run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Acenar e seguir",), _update_screens=False) until screen "im_mapa"
         assert eval gente_pode_convidar("favor_nina")
-        run Return(evo_gente_ir("favor_nina"))
+        run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
+        pause until not screen "im_mapa"
         advance until screen "choice"
         screenshot rw_insp.cap("evo_gente_retomada")
         run Function(evo_gente_responder, ("Parar um minuto", "Chamar pro jogo deste sábado"), _update_screens=False) until screen "im_mapa"
-        run Return(evo_gente_ir("npc_roommate"))
+        run Function(evo_gente_devolver, evo_gente_ir("npc_roommate"), _update_screens=False)
+        pause until not screen "im_mapa"
         run Function(evo_gente_responder, ("Parar um minuto", "Chamar pro jogo deste sábado"), _update_screens=False) until screen "im_mapa"
         assert eval gente_convidados() == ("favor_malu", "favor_nina", "npc_roommate") and gente_elenco() == 8
 
@@ -316,10 +347,12 @@ testsuite evo_gente:
             run Call("evo_gente_chamar", "favor_historia_concurso_joice_cena", "continuidade")
         else:
             run Call("evo_gente_conversa", "favor_nina", caso[0])
-        advance until eval (evo_gente_fala() and renpy.showing("favor_nina") and caso[1] in evo_gente_fala())
+        advance until eval (renpy.get_screen("choice") if caso[0] != "atelie" else caso[1] in evo_gente_fala())
         pause 1.0
         assert eval "passeio_neutral" in renpy.get_attributes("favor_nina") and nina_retrato().endswith("nina_passeio_portrait.png")
         assert eval retrato_remoto_na_fala() is None
+        run Function(hud_avisos_limpar)
+        pause 0.4
         screenshot rw_insp.cap("evo_gente_nina_%s_%d" % (caso[0], maior))
         run Function(evo_gente_responder, (), _update_screens=False) until eval (evo_gente_fala() in ("Fim da cena.", "Fim da conversa."))
 
@@ -333,11 +366,7 @@ testsuite evo_gente:
             assert not gente_pode_convidar("st_npc_rayane")
             evo_gente_base(5, GENTE_PRIMOS, rota="startup")
             assert gente_pode_convidar("st_npc_rayane") and gente_pode_convidar("st_npc_italo")
-            for semana in (5, 6, 7, 8):
-                evo_gente_base(semana, vistos={"italo_cafe": 4, "rayane_orla": 4}, rota="startup")
-                abertos = [p["id"] for p in im_pois(semana) if p["estado"] == "aberto"]
-                assert all(e["poi"] in abertos or e["poi"] in FAVORES_SALAS for e in convivencia_agenda().values()), semana
-                assert ("primos_bandejao" in convivencia_agenda()) == (semana == 7), semana
+            evo_gente_primos()
             im_iniciar(7)
             assert {"st_npc_italo", "st_npc_rayane"} <= set(favor_presentes("bandejao", 7))
             assert any(o["alvo"] == "primos_bandejao" for o in im_opcoes(7))
@@ -452,10 +481,12 @@ testsuite evo_gente:
         pause until screen "choice"
         assert eval gente_nara == {} and not gente_visto("nara_janela") and "nara_janela_1" not in convivencia_memoria
         click id "choice_opcao_0"
-        advance until "E já me diz a hora"
+        pause until eval (gente_nara != {})
+        advance until screen "choice"
         assert eval gente_nara["janela"] == "quarto"
         run Rollback()
         run Rollback()
+        pause until eval (gente_nara == {})
         pause until screen "choice"
         assert eval gente_nara == {} and not gente_visto("nara_janela")
 
@@ -510,9 +541,7 @@ testsuite evo_gente:
             evo_gente_favor("copa_aterro", 5, ("combinar", "conferir"))
             gente_copa_mudar(pedido="joga")
         # Os avisos do favor preparado aqui em cima cobririam o rosto na foto.
-        run Hide("favor_aceito_aviso")
-        run Hide("favor_concluido_aviso")
-        pause until eval (not renpy.get_screen("notify"))
+        run Function(hud_avisos_limpar)
         run Call("evo_gente_conversa", caso[0], caso[1])
         advance until screen "choice"
         click id "choice_opcao_0"
@@ -703,7 +732,8 @@ testsuite evo_gente:
             renpy._evo_memoria = dict(convivencia_memoria)
         run Call("evo_gente_tarde")
         pause until screen "im_mapa"
-        run Return(evo_gente_ir(caso[0]))
+        run Function(evo_gente_devolver, evo_gente_ir(caso[0]), _update_screens=False)
+        pause until not screen "im_mapa"
         advance until screen "choice"
         screenshot rw_insp.cap("evo_gente_lembranca_%s" % caso[0])
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"

@@ -334,16 +334,16 @@ label gente_jogo_lance(joga):
     if joga:
         scene bg gente_campo_gol
         $ rw_audio_gesto("rede_campo", .32)
-        show copa_tomas a_aberto at planos_pessoa(420, 733, 0.22)
+        show copa_tomas b_banco at planos_pessoa(420, 733, 0.22)
         show copa_danilo camisa23_neutral at planos_pessoa(1680, 1010, 0.507)
         show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
         with corte_g1
         $ cam25_foco(0.52, 0.50, 1.05, t=3.0)
-        "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] levanta o braço.{/i}"
+        "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] está livre.{/i}"
         menu (tipo="conversa"):
             "Tocar para o Tomás":
                 # Do passe ao pé de Tomás, dali à trave esquerda, e de volta.
-                $ gente_bola_vai(GENTE_BOLA_NO_PE, (470, 738, 0.045, 0.7), (612, 560, 0.04, 0.4), (800, 752, 0.05, 0.6))
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (470, 738, 0.045, 0.7), (612, 560, 0.04, 0.4), (800, 712, 0.042, 0.6))
                 $ rw_audio_gesto("chute")
                 "{i}O passe sai torto, mas chega. [NOME_COPA_TOMAS] chuta de primeira. A bola bate na trave e volta.{/i}"
                 copa_renato "Na trave! Na TRAVE! O mar ouviu essa!"
@@ -374,7 +374,7 @@ label gente_jogo_lance(joga):
                 copa_renato "Passe da torcida! Isso vale? Tô perguntando sério, isso vale?"
             "Virar o cartão do placar":
                 $ gente_bola_vai(GENTE_BOLA_NO_PE, (1320, 590, 0.03, 0.8))
-                $ cam25_foco(0.28, 0.56, 1.30, t=1.2)
+                $ cam25_foco(0.28, 0.56, 1.34, t=1.2)
                 if gente_copa.get("placar"):
                     $ gente_placar_virar("virado")
                     "{i}Você devolve a bola e vira o cartão verde com um dedo. Dessa vez o outro fica quietinho.{/i}"
