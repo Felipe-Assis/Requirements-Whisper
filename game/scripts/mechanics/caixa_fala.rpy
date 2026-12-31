@@ -45,7 +45,7 @@ init python:
         cena = Crop((100, 150, largura, altura), Transform("bg escritorio_tarde_bancada", xysize=(570, 380)))
         fala = Text(_("“Boas-vindas!”"), style="nb_texto", size=(42 if maior else gui.text_size), color="#f5f0e7",
                     outlines=(FALA_CONTORNO if so_texto else []), align=(0.5, 0.5))
-        fundo = (Transform("gui/fala_sombra.png", xysize=(largura, altura), yalign=1.0) if so_texto
-                 else Transform(moldura_dialogo(310), xysize=(largura - 12, 74), align=(0.5, 0.5)))
-        frente = Fixed(fundo, fala, xysize=(largura, 74), yalign=1.0, yoffset=-6)
-        return Crop((0, 0, largura, altura), Fixed(cena, frente, xysize=(largura, altura)))
+        fundo = (Transform("gui/fala_sombra.png", xysize=(largura, altura)) if so_texto
+                 else Transform(moldura_dialogo(310), xysize=(largura - 12, 74), align=(0.5, 1.0), yoffset=-6))
+        frente = Fixed(fala, xysize=(largura, 74), yalign=1.0, yoffset=-6)
+        return Crop((0, 0, largura, altura), Fixed(cena, fundo, frente, xysize=(largura, altura)))
