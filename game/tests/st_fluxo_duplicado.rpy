@@ -107,8 +107,8 @@ testsuite st_fluxo_duplicado:
     testcase cena_bancada_ate_o_valor:
         $ st_escrita_concluida = True
         run Jump("st_13_arquitetura")
+        advance until "a pergunta do mês fechado"
         advance until "Ela quer que mude o total do mês em que gastou"
-        advance until "Fui olhar o registro daquele minuto"
         advance until screen "teste_animado_tela"
         click id "ta_palpite_2"
         click id "ta_movimento"
@@ -117,6 +117,7 @@ testsuite st_fluxo_duplicado:
         advance until screen "st_fluxo_notebook"
         click id "st_fluxo_corte_volta"
         click id "st_fluxo_seguir"
+        advance until "Fui olhar o registro daquele minuto"
         advance until screen "st_fluxo_notebook"
         click id "st_fluxo_corr_bloquear"
         click id "st_fluxo_rodar"
@@ -138,5 +139,6 @@ testsuite st_fluxo_duplicado:
         click id "ta_seguir"
         advance until screen "st_fluxo_notebook"
         click id "st_fluxo_sair"
+        advance until "Fui olhar o registro daquele minuto"
         advance until screen "choice"
         assert eval str(renpy.get_screen("choice").scope["items"][0].caption).startswith("Bloquear")

@@ -125,7 +125,7 @@ label scene_14_discussao_arquitetura:
     $ quadro_cena_mostrar("s14", "escolha")
     with dissolve
     $ set_time(14, 0)
-    "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
+    "{i}Duas da tarde. No quadro, uma caixa já mudou de lugar quatro vezes e tem uma seta que ninguém assume. O café acabou.{/i}" id scene_14_discussao_arquitetura_08a9054f
 
     # Pequena interrupção casual
     $ rw_audio_sfx("cell_vibration_message", 1.0)
@@ -235,6 +235,6 @@ label scene_14_discussao_arquitetura:
     scene bg escritorio_noite_bancada
     with fade
     $ set_time(19, 10)
-    "{i}Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.{/i}"
+    "{i}Você fecha o notebook, mas deixa o caderno aberto na página do diagrama. Ao lado daquela seta, você escreveu “perguntar de novo amanhã”.{/i}"
 
     return

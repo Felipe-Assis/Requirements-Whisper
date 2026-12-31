@@ -196,7 +196,7 @@ label im_corporativo_s3_descansar_cafe:
     "{i}Você pega um café coado no balcão e senta perto da porta giratória. Na vitrine da lojinha ao lado, uma fileira de canecas brancas espera alguém com motivo para comprar.{/i}"
     "{i}Ninguém pergunta se o requisito dá para testar.{/i}"
     if energia_cansaco():
-        "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
+        "{i}No balcão, o atendente pousa uma xícara no pires. O barulho acorda você. Na vitrine, as canecas brancas continuam esperando.{/i}"
     else:
         "{i}Você toma o café inteiro ainda quente, coisa rara nesta semana.{/i}"
     return

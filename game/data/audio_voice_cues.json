@@ -515,14 +515,14 @@
     "text": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:274"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:275"
   },
   {
     "character": "st_ceo",
     "text": "Então no demo day eu mostro a Bia confiando no total, e o consentimento como próximo passo. Gostei! Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:276"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:277"
   },
   {
     "character": "st_techlead",

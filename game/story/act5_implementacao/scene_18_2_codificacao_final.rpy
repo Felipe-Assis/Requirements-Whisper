@@ -134,10 +134,14 @@ label scene_18_2_codificacao_final:
         "Você fez uma revisão essencial. Ainda ficaram pontos abertos no diff." id scene_18_2_codificacao_final_08ecdfff
 
     if entrega_pr == "demo":
+        show developer_test positive at sa_lugar(right_zoom)
         developer_test "Volta um passo? Quero anotar como você chegou nisso." id scene_18_2_codificacao_final_b1a74adf
+        hide developer_test
         $ inventario.append("badge_demo_colaborativa")
     elif entrega_pr == "pr":
-        "Com as decisões anotadas no PR, a equipe entende por que você fez cada alteração!" id scene_18_2_codificacao_final_6a9fa60c
+        show developer_coding mesa positive at sa_lugar(left_zoom)
+        developer_coding "Li no PR por que você fez assim. Nem precisei te procurar pra tirar a dúvida." id scene_18_2_codificacao_final_6a9fa60c
+        hide developer_coding
         $ inventario.append("badge_pr_transparente")
 
     # Recompensa de quem descansou
