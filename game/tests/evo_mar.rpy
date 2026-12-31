@@ -29,6 +29,21 @@ init python:
                     medidas.append((time.perf_counter()-inicio)*1000.)
                 renpy.display.log.write("MAR ms/quadro com leitura GPU: %s %.3f" % (type(d).__name__, statistics.median(medidas[5:])))
 
+    def mar_prova_escrita():
+        import os
+        pasta = os.environ.get("RW_MAR_PROVAS")
+        if not pasta:
+            return
+        def foto(nome, quadro, t=0.):
+            renpy.render_to_file(quadro, os.path.join(pasta, nome + ".png"), st=t)
+        foto("desenho", mar_escrito("tarde", "", True, False, True))
+        foto("bolso", mar_escrito("tarde", "", True, True, True))
+        for inicial in ("É", "W", "I", "M"):
+            foto("assinatura-" + inicial, mar_escrito("tarde", "JOICE " + inicial, True))
+        for t in (2.1, 3.5, 7.5):
+            foto("onda-" + str(t), mar_escrito("tarde", "JOICE É", True), t)
+            foto("mes-" + str(t), mar_escrito("manha", mar_janeiro()), t)
+
     def mar_prova(nome):
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
@@ -133,6 +148,66 @@ testsuite evo_mar:
         assert eval persistent.mar_janeiro_visto and not momento_falta("formula")
         assert eval not rw_audio_in_transit and current_route() == rota
         $ _preferences.transitions = 0
+
+    testcase inscricoes:
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ mar_prova_escrita()
+        pause .1
+        $ _preferences.transitions = 0
+
+    testcase vestido:
+        parameter vinculo = ["amizade", "namoro"]
+        parameter opcao = [(0, "joice", "Niterói"), (1, "inicial", "querendo pra mim"), (2, "ambos", "zíper"), (3, "olhar", "esqueci")]
+        $ namoro_estado = vinculo
+        $ persistent.texto_maior = vinculo == "namoro"
+        $ persistent.vida_movimento = vinculo == "amizade"
+        $ _preferences.transitions = 2
+        $ player_name = "Érica"
+        $ amizade_joice = 10
+        run Jump("mar_teste_joice")
+        advance until screen "choice" timeout 20
+        if eval opcao[0] == 0:
+            pause 0.25
+            $ mar_prova("menu-" + vinculo)
+            run FileSave("evo_vestido", confirm=False)
+            run Rollback()
+            pause until "Agora sim."
+            run FileLoad("evo_vestido", confirm=False)
+            pause until screen "choice"
+            run FileDelete("evo_vestido", confirm=False)
+        assert eval "Só olhar o desenho" in rw_namoro_menu()
+        click id ("choice_opcao_%d" % opcao[0])
+        pause until screen "mar_passagem"
+        assert eval mar_opcao == opcao[1] and mar_texto == ("JOICE", "É", "JOICE É", "")[opcao[0]]
+        assert eval "vestido" in renpy.get_screen("mar_passagem")._tts(False)
+        if eval opcao[0] == 2:
+            pause 0.25
+            $ mar_prova("vestido-" + vinculo)
+        keysym "K_RETURN"
+        pause until eval opcao[2] in _last_say_what
+        assert eval amizade_joice == 10 and namoro_estado == vinculo and not namoro_joice_conq
+        assert eval not mar_passeio("orla", 7, "livre")
+        assert eval not renpy.showing("mar_desenho", layer="cg")
+        $ persistent.texto_maior = False
+        $ _preferences.transitions = 0
+
+    testcase lugar_e_chuva:
+        $ chosen_job = "saude"
+        $ game_hour = 19
+        assert eval not mar_passeio("orla", 4, "sabado")
+        assert eval not mar_passeio("praca", 5, "sabado")
+        assert eval not mar_passeio("cafe", 5, "livre")
+        assert eval not mar_passeio("orla", 6, "livre")
+        assert eval mar_passeio("orla", 5, "sabado") and mar_passeio("orla_noite", 6, "sabado")
+
+label mar_teste_joice:
+    $ set_time(17, 30)
+    scene bg favor_orla_tarde
+    if mar_passeio("orla", 5, "sabado"):
+        call mar_joice from _mar_teste_joice
+    "Fim da visita."
+    return
 
 label mar_teste_virada:
     scene black

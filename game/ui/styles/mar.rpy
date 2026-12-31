@@ -24,6 +24,10 @@ init -1 python:
         float vai(float u){return u<.34?sin(u/.34*1.5708):.5+.5*cos((u-.34)/.66*3.14159);}
     """, fragment_300="""
         vec2 uv=v_tex_coord, tam=vec2(1672.,941.), p=uv*tam;
+        if(u_mar_escrita>1.5){
+            uv=(vec2(1520.,680.)+uv*vec2(256.,144.))/vec2(1920.,1080.);
+            p=uv*tam;
+        }
         vec3 base=texture2D(tex0,uv).rgb, c=base;
         float t=u_mar_t, horiz=u_mar_luz.x, sol=u_mar_luz.y, solL=u_mar_luz.z, per=u_mar_luz.w;
         float x=(p.x+.5)/tam.x;
@@ -43,10 +47,15 @@ init -1 python:
             float K=max(D*1.15,24.*s); float frente=cru+A*(cru+K)/K+dente;
             float volta=smoothstep(.34,1.,u);
             if(u_mar_escrita>0. && (n<1. || (n==1. && u<.34 && d>frente))){
-                float le=texture2D(tex2,uv).a;
-                float dep=texture2D(tex2,uv+vec2(1.6,2.2)/tam).a;
-                c*=1.-le*.52;
-                c+=.10*max(le-dep,0.);
+                if(u_mar_escrita>1.5){
+                    vec4 sulco=texture2D(tex2,v_tex_coord);
+                    c=c*(1.-sulco.a)+sulco.rgb;
+                }else{
+                    float le=texture2D(tex2,uv).a;
+                    float dep=texture2D(tex2,uv+vec2(1.6,2.2)/tam).a;
+                    c*=1.-le*.52;
+                    c+=.10*max(le-dep,0.);
+                }
             }
             float agua=smoothstep(frente+.9,frente-.9,d);
             if(agua<1.){ // areia: molhada há pouco brilha mais
@@ -149,6 +158,7 @@ init -1 python:
             self.luz = luz
             self.aterro = luz.startswith("aterro_parque_")
             self.risco = None
+            self.vestido = False
             self.original = bg_cobrir(arquivo) if self.aterro else cg_cobrir(arquivo)
             self.programa = "rw.mar" if luz in MAR_LUZ else "rw.baia"
             self.modelo = None
@@ -176,13 +186,15 @@ init -1 python:
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
                 m.texture(self.beira).texture(self.inscricao() if self.risco else Solid("#0000", xysize=(2,2)))
-                m.uniform("u_mar_escrita", 1. if self.risco else 0.)
+                m.uniform("u_mar_escrita", 2. if self.vestido else 1. if self.risco else 0.)
                 m.uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
             else:
                 m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
             self.modelo = m
 
         def inscricao(self):
+            if self.vestido:
+                return self.risco
             return Fixed(Transform(self.risco, xcenter=1490, ycenter=704, zoom=1.148), xysize=(1920, 1080))
 
         def render(self, width, height, st, at):
@@ -208,7 +220,8 @@ init -1 python:
                     self.falhou = True
             if self.risco and st < 3.:
                 renpy.redraw(self, 3. - st)
-                return renpy.render(Fixed(self.original, Transform(self.inscricao(), alpha=.64)), 1920, 1080, st, at)
+                desenho = self.risco if self.vestido else Transform(self.inscricao(), alpha=.64)
+                return renpy.render(Fixed(self.original, desenho), 1920, 1080, st, at)
             return renpy.render(self.original, 1920, 1080, st, at)
 
         def onda(self, dt):

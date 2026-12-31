@@ -116,6 +116,8 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 "Entregar sem guardar cópia":
                     $ favor_escolher("foto_joice", "copia", False)
                     joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
+        if favor_historia_valor("foto_joice", "local") != "cafe" and mar_passeio("orla", im_semana_atual, "livre"):
+            call mar_joice from _foto_mar_joice
         $ favor_escolher("foto_joice", "entrega_confirmada", True)
         $ favor_retornar("foto_joice", "preparar")
         $ favor_concluir("foto_joice", "passeio_e_destino_confirmado")

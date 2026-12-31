@@ -156,6 +156,8 @@ label encontro_joice(ultima=False):
     $ rw_audio_story = "encontro_atividade"
     call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade
     $ ej_perdeu = _return
+    if mar_passeio(ej["programa"], ej["semana"], "sabado"):
+        call mar_joice from _encontro_mar_joice
 
     $ rw_audio_story = "encontro_sim"
     # Conversa final.
