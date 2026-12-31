@@ -334,3 +334,98 @@ translate english strings:
     old "Menu"
     new "Menu"
 
+    # game/screens.rpy:516
+    old "Salvar rápido"
+    new "Quick save"
+
+    # game/screens.rpy:257
+    old "Cancelar"
+    new "Cancel"
+
+    # game/screens.rpy:258
+    old "Concluir"
+    new "Done"
+
+    # game/screens.rpy:286
+    old "TRABALHO"
+    new "WORK"
+
+    # game/screens.rpy:286
+    old "Trabalho"
+    new "Work"
+
+    # game/screens.rpy:286
+    old "CONVERSA"
+    new "TALK"
+
+    # game/screens.rpy:286
+    old "Conversa"
+    new "Talk"
+
+    # game/screens.rpy:286
+    old "NEGOCIAÇÃO"
+    new "NEGOTIATION"
+
+    # game/screens.rpy:286
+    old "Negociação"
+    new "Negotiation"
+
+    # game/screens.rpy:286
+    old "PISTA"
+    new "CLUE"
+
+    # game/screens.rpy:286
+    old "Pista"
+    new "Clue"
+
+    # game/screens.rpy:311
+    old " · Solução possível"
+    new " · Possible solution"
+
+    # game/screens.rpy:428
+    old "Orientação · compare antes de escolher"
+    new "Guidance · compare before choosing"
+
+    # game/screens.rpy:430
+    old "Compare o efeito desta alternativa com o pedido."
+    new "Compare the effect of this option with the request."
+
+    # game/screens.rpy:431
+    old "O apoio fica registrado nesta questão. Escolha uma alternativa para confirmar; você pode seguir outro caminho."
+    new "The help is recorded for this question. Choose an option to confirm; you can still take another path."
+
+    # game/screens.rpy:434
+    old "Ver uma orientação"
+    new "See some guidance"
+
+    # game/screens.rpy:442
+    old "Revela uma solução possível e explica o motivo, sem escolher por você."
+    new "Reveals a possible solution and explains why, without choosing for you."
+
+    # game/screens.rpy:517
+    old "Carregar rápido"
+    new "Quick load"
+
+    # game/screens.rpy:521
+    old "Câmera  C"
+    new "Camera  C"
+
+    # game/screens.rpy:523
+    old "Escrever em Notas"
+    new "Write in Notes"
+
+    # game/screens.rpy:580
+    old "Começar"
+    new "Begin"
+
+    # game/screens.rpy:595
+    old "Finais vistos"
+    new "Endings seen"
+
+    # game/screens.rpy:942
+    old "Nenhuma fala ainda."
+    new "No dialogue yet."
+
+    # game/screens.rpy:1247
+    old "Pulando"
+    new "Skipping"

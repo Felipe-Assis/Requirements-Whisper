@@ -191,3 +191,47 @@
     # game/scripts/mechanics/menus.rpy:265
     old "As transições estão desligadas, e por isso o cenário fica parado."
     new "Transitions are off, so the scenery stays still."
+
+    # game/scripts/mechanics/menus.rpy:155
+    old "Com caixa"
+    new "With box"
+
+    # game/scripts/mechanics/menus.rpy:155
+    old "Só o texto"
+    new "Text only"
+
+    # game/scripts/mechanics/menus.rpy:154
+    old "Caixa de fala"
+    new "Dialogue box"
+
+    # game/scripts/mechanics/menus.rpy:111
+    old ", escolhido"
+    new ", selected"
+
+    # game/scripts/mechanics/menus.rpy:154
+    old "Sem ela, a fala fica direto sobre o cenário."
+    new "Without it, dialogue sits directly over the scenery."
+
+    # game/scripts/mechanics/menus.rpy:175
+    old "As três rotas ainda não foram revisadas em inglês."
+    new "The three routes haven't been reviewed in English yet."
+
+    # game/scripts/mechanics/menus.rpy:181
+    old "Volume da música"
+    new "Music volume"
+
+    # game/scripts/mechanics/menus.rpy:181
+    old "Volume dos efeitos"
+    new "Effects volume"
+
+    # game/scripts/mechanics/menus.rpy:181
+    old "Volume da voz"
+    new "Voice volume"
+
+    # game/scripts/mechanics/menus.rpy:187
+    old "Testar"
+    new "Test"
+
+    # game/scripts/mechanics/menus.rpy:234
+    old "Rever guia de uso"
+    new "Replay user guide"

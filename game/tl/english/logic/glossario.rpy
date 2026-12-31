@@ -35,3 +35,11 @@
     # game/logic/glossario.rpy:173
     old "Toque numa palavra pontilhada de uma fala para guardar aqui."
     new "Tap a dotted word in the dialogue to keep it here."
+
+    # game/logic/glossario.rpy:12
+    old "Carga tabágica"
+    new "Pack-years"
+
+    # game/logic/glossario.rpy:12
+    old "É a conta de quanto a pessoa já fumou na vida. A unidade é maços-ano."
+    new "It's a measure of how much a person has smoked in their life. The unit is pack-years."
