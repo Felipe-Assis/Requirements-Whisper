@@ -1,6 +1,6 @@
 [
  {"id": "scene_6_entrevista_stakeholders_1ac3980b", "quem": "developer_requirements", "trechos": [["neutral", "Três coisas pra descobrir, e uma pergunta pra começar."], ["contemplation", "Qual?"]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_c5327ae2", "quem": "doutora_2", "trechos": [["helplessness", "Nossa, por onde eu começo?"], ["neutral", "Tem dia que eu desisto e vou pro papel."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_27f3ed07", "quem": "doutora_2", "trechos": [["helplessness", "Nossa, por onde eu começo?"], ["neutral", "Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel."]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_0dd8154a", "quem": "doutora_1", "trechos": [["neutral", "Exportar o relatório em PDF. Eu uso nas reuniões com a diretoria."]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_ac5afddd", "quem": "doutora_2", "trechos": [["confusion", "Qual você tiraria?"], ["neutral", "O telefone eu uso quando alguém falta."]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_d30ca6ae", "quem": "doutora_2", "trechos": [["amusement", "Bonito é sempre bom, né?"], ["neutral", "Mas não é a cor da tela que me atrasa."]], "telefone": false},

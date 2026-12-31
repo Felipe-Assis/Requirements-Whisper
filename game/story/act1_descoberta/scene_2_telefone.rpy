@@ -12,7 +12,7 @@ label saude_telefone:
     $ cam25_foco(0.35, 0.5, z=1.06, t=0)
     with corte_com_gente
     call chamada_recebida_entrada(_("Recepção do Instituto")) from _sa_telefone_toca
-    developer_requirements "É da recepção. Atende no viva-voz pra mim? [NOME_DEVELOPER_PROJECT], abre aquela foto do cadastro."
+    developer_requirements "É da recepção do Instituto. Atende no viva-voz pra mim? [NOME_DEVELOPER_PROJECT], abre aquela foto do cadastro."
     show screen chamada_recebida_aviso(_("Recepção do Instituto"), atendida=True)
     saude_voz_recepcao "Alô, é do pessoal que vai fazer o sistema? Perdi tudo de novo!"
     hide screen chamada_recebida_aviso
@@ -38,7 +38,7 @@ label saude_telefone:
         saude_voz_recepcao "Não deu tempo."
     elif saude_telefone_ponto == "salvar":
         saude_voz_recepcao "No Salvar? Nele eu nem cheguei. Sumiu antes, com tudo digitado."
-        developer_project "Chegou a aparecer um número de ficha?"
+        developer_project "Então foi antes do Salvar. Chegou a aparecer um número de ficha?"
         saude_voz_recepcao "Nem deu pra ver direito."
     else:
         saude_voz_recepcao "É, esse aviso! Ele aparece, e o que eu digitei some."
