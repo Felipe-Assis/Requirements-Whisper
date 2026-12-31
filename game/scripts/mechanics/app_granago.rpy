@@ -559,7 +559,7 @@ screen app_st_gasto(linha, vista, tam, livre):
     # Na cópia de teste o detalhe já vem à vista. Nas outras, só ao tocar.
     $ mostra = aberto or vista["lado"]["icone"] == "frasco"
     frame:
-        style "miudo_linha"
+        style ("miudo_linha_atual" if aberto and apaga else "miudo_linha")
         padding (8, 6)
         vbox:
             hbox:

@@ -457,7 +457,9 @@ label st_18_lancamento:
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"
     if st_letra and st_letra["lida"] and st_letra_resultado()[2] and st_granago_percentual == 100:
-        "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “Como apagar um gasto”.{/i}"
+        $ renpy.dynamic("_st_ajuda")
+        $ _st_ajuda = st_letra_frase(st_letra["lida"])
+        "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
     "{i}Você pensa no caminho: a queixa virou requisito, o requisito virou teste, o teste virou uma versão nas lojas. Ninguém pulou etapa. Só fez cada uma menor.{/i}"

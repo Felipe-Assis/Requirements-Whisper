@@ -5,34 +5,39 @@ default st_letra = None
 init python:
     ST_LETRA_PEDACOS = {
         "onde": (_("toque no gasto."), _("toque na lixeira ao lado do gasto.")),
-        "qual": (_("(não falar de gastos iguais)"), _("Se houver dois iguais, escolha o de baixo.")),
+        "qual": (_("(não falar do recibo repetido)"), _("Se o mesmo recibo aparecer duas vezes, escolha o de baixo.")),
         "fim": (_("(parar por aqui)"), _("Depois, confirme em Excluir.")),
     }
-    # Na segunda linha da lista, que desce no texto maior.
-    ST_LETRA_DEDO = {"gasto": ((1640, 470), (1640, 514)), "lixeira": ((1852, 477), (1854, 521)), "pergunta": ((1724, 885), (1724, 885))}
+    # Onde o dedo para: no gasto que a frase mandou tocar, entre as duas lixeiras ou ao lado do Excluir da pergunta.
+    ST_LETRA_DEDO = {"AL-17": ((1330, 357), (1330, 372)), "AL-18": ((1330, 446), (1330, 490)),
+                     "lixeira": ((1828, 402), (1828, 430)), "pergunta": ((1800, 742), (1800, 764))}
 
     def st_letra_por(parte, valor):
-        store.st_letra = dict(st_letra or dict(onde=0, qual=0, fim=0, lida=False, mexeu=False), **{parte: valor, "mexeu": False})
+        store.st_letra = dict(st_letra or dict(onde=0, qual=0, fim=0, lida=None, mexeu=False), **{parte: valor, "mexeu": False})
 
-    def st_letra_ler(lida=True):
-        store.st_letra = dict(st_letra, lida=lida, mexeu=False)
+    def st_letra_ler():
+        """A Bia leu esta versão. Enquanto você troca um pedaço, continua valendo a última que ela leu."""
+        store.st_letra = dict(st_letra, lida={p: st_letra[p] for p in ST_LETRA_PEDACOS}, mexeu=False)
 
     def st_letra_mexer(uso, fase, acao, valor=None):
         """O celular está na mão da Bia. Quem toca nele no lugar dela ouve um protesto."""
         store.st_letra = dict(st_letra, mexeu=True)
         return False
 
-    def st_letra_frase():
-        partes = [__("Para apagar um gasto,") + " " + __(ST_LETRA_PEDACOS["onde"][st_letra["onde"]])]
-        partes += [__(ST_LETRA_PEDACOS[p][1]) for p in ("qual", "fim") if st_letra[p]]
+    def st_letra_frase(versao=None):
+        versao = versao or st_letra
+        partes = [__("Para apagar um gasto,") + " " + __(ST_LETRA_PEDACOS["onde"][versao["onde"]])]
+        partes += [__(ST_LETRA_PEDACOS[p][1]) for p in ("qual", "fim") if versao[p]]
         return " ".join(partes)
 
     def st_letra_resultado():
         """(onde o dedo para, o que a Bia diz, chegou ao fim)"""
         if not st_letra["onde"]:
-            return "gasto", _("Toquei no gasto. Abriu o almoço, bonito, com a hora e tudo. E agora? Não diz."), False
+            if st_letra["qual"]:
+                return "AL-18", _("Toquei no almoço de baixo. Ficou marcado, bonito. E agora? Não diz."), False
+            return "AL-17", _("Toquei no gasto. Ficou marcado, bonito. E agora? Não diz."), False
         if not st_letra["qual"]:
-            return "lixeira", _("Achei a lixeira! Achei duas, na verdade. A frase não diz qual almoço, então eu tô com o dedo parado aqui."), False
+            return "lixeira", _("Achei a lixeira! Só que o almoço repetido tem duas, e a frase não diz qual. Tô com o dedo parado aqui."), False
         if not st_letra["fim"]:
             return "pergunta", _("Toquei na de baixo, e ele perguntou se eu quero mesmo. A frase acabou antes. Eu espero."), False
         return None, _("Apagou o de baixo. Oitenta reais, certinho! E olha que eu li com uma mão só, segurando a barra."), True
@@ -42,8 +47,8 @@ init python:
                     ordem=("total", "lancamentos"), patch="confirmar", reenvio_unico=True)
         uso = app_st_inicio(fase)
         dedo, _fala, pronto = st_letra_resultado()
-        if dedo == "gasto":
-            uso["aberto"] = "AL-17"
+        if dedo in ("AL-17", "AL-18"):
+            uso["aberto"] = dedo
         elif dedo == "pergunta":
             app_st_operar(uso, fase, "abrir", "AL-18")
         elif pronto:
@@ -52,10 +57,10 @@ init python:
         return st_vista_granago("st_letra", fase, _("Cópia com a ajuda"), "frasco", st_letra_mexer, uso)
 
     def st_letra_documentos():
-        if not st_letra or not st_letra.get("lida"):
+        if not st_letra or not st_letra["lida"]:
             return []
         return [{"id": "st_doc_ajuda", "titulo": _("Como apagar um gasto"), "origem": _("Ajuda do GranaGo, semana 8"),
-                 "estado": _("Lida pela Bia no ponto de ônibus"), "corpo": st_letra_frase()}]
+                 "estado": _("Lida pela Bia no ponto de ônibus"), "corpo": st_letra_frase(st_letra["lida"])}]
 
     ST_DOCUMENTOS.append(st_letra_documentos)
 
@@ -126,7 +131,7 @@ screen st_letra_monta():
                 style "doc_margem"
                 ysize (168 if texto_maior_ativo() else 140)
                 text st_letra_frase() style "doc_texto" size (tam + 3) id "st_letra_frase"
-            for parte, titulo in (("onde", _("Para apagar um gasto,")), ("qual", _("E os gastos iguais?")), ("fim", _("E quando o app perguntar?"))):
+            for parte, titulo in (("onde", _("Para apagar um gasto,")), ("qual", _("E o recibo repetido?")), ("fim", _("E quando o app perguntar?"))):
                 text titulo style "doc_secao" size tam
                 hbox:
                     spacing 16
