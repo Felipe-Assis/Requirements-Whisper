@@ -586,3 +586,7 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 > Na verdade, Samuel com tranças
 
 **Samuel:** de tranças (C), voto direto dele, que substitui a preferência da página.
+
+> E lembre-se da composição, dos planos, animações, efeitos, etc
+
+Virou direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md), para a arte e para o jogo.
