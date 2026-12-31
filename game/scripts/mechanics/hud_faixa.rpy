@@ -603,6 +603,7 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
         yminimum 84
         padding (0, 0)
         hbox:
+            yalign 0.5
             null width 18
             if tipo == "energia":
                 # Ícone: os dez quadrados da faixa, cheios até o valor novo (forma, não só cor).
