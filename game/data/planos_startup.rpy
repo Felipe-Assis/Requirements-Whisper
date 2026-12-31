@@ -306,12 +306,13 @@ init 2 python:
         partes = [(0, 0), Solid("#0000", xysize=(1000, 1500))]
         for i, texto in enumerate(caixas):
             y = 20 + i * 370
-            tamanho = 100 if etapa == 2 and i == 3 else 118
+            tamanho = 96 if etapa == 2 and i == 3 else 118
             partes += [(40, y), _qc_contorno(920, 230, azul, 14), (90, y + 99 - tamanho // 2), _qc_texto(texto, tamanho, azul)]
             if i < 3:
                 partes += [(430, y + 205), _qc_texto("↓", 130, azul)]
         store.quadro_cena_id = ""
-        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.21, 0.30), (1920, 1080)),
+        # A última caixa precisa ficar acima da fala mesmo com Texto maior.
+        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.34, 0.17), (1920, 1080)),
                    behind=[t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")])
 
 transform st_passo(x0, y0, z0, x1, y1, z1, t):
