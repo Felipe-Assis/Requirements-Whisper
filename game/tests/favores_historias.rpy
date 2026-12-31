@@ -62,7 +62,7 @@ init 998 python in rw_fh_piloto:
             opcoes = folha.scope.get("opcoes", ())
             valor = opcoes[min(estado.variante, len(opcoes) - 1)][0] if opcoes else False
             renpy.end_interaction(valor)
-        elif renpy.get_screen("cinema_quadro") or renpy.get_screen("versoes_comparar"):
+        elif renpy.get_screen("cinema_quadro") or renpy.get_screen("ladeira_camera") or renpy.get_screen("versoes_comparar"):
             renpy.end_interaction(True)
         elif store.rw_jogos.piloto():
             renpy.end_interaction(store.rw_jogos.piloto()[1])

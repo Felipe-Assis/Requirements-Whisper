@@ -44,7 +44,12 @@ init 999 python in rw_ld:
                 estado.ouvido.append(" / ".join(legendas))
                 k = next((k for k, l in enumerate(legendas) if any(p in l for p in estado.prefere)), 0)
                 renpy.end_interaction(itens[k].action())
-        elif renpy.get_screen("say") or renpy.showing("bg ladeira_laje") or renpy.showing("bg ladeira_laje_dourada"):
+        elif renpy.get_screen("ladeira_camera"):
+            if estado.para == "ladeira_camera":
+                estado.ativo = False
+            else:
+                renpy.end_interaction(True)
+        elif renpy.get_screen("say"):
             renpy.end_interaction(True)
 
     store.config.periodic_callbacks.append(passo)
@@ -93,6 +98,15 @@ label rw_ld_letreiro:
     "Fim da chegada de teste."
     return
 
+# Pelo caminho do jogo, com a viagem e o aceite da etapa.
+label rw_ld_ate_o_largo:
+    $ favor_iniciar("robo")
+    $ favor_retornar("robo", "preparar")
+    $ im_iniciar(6)
+    call im_executar(6, ("acao", "favor_ladeira_largo", "favor", "robo:retorno"))
+    "Fim da ida de teste."
+    return
+
 label rw_ld_laje:
     $ favores_ctx = {"favor": "robo", "etapa": "retorno", "disp": {}}
     call favor_robo_laje
@@ -128,6 +142,8 @@ testsuite evo_ladeira:
     after testcase:
         # As suítes rodam sem a espera do letreiro (evo_lugar_titulo.rpy).
         $ LUGAR_TITULO_TEMPO = 0
+        $ HUD_TEMPO = 1.0
+        $ hud_avisos_limpar()
         $ rw_ld.desligar()
         run Hide("favor_aceito_aviso")
         run Hide("favor_concluido_aviso")
@@ -195,6 +211,24 @@ testsuite evo_ladeira:
         advance until "Fim da chegada de teste." timeout 10
         assert eval lugar_titulos.vistos == ("ladeira",) and not rw_ld_letreiro_de_novo
         assert eval not set(LUGAR_TITULOS) - set(MAPA_LUGARES) - {"ladeira"}
+
+    # Favor aceito, conquista e jogo salvo não cobrem a chegada: entram depois do letreiro. O nome no alto é o do largo.
+    testcase avisos_esperam_a_chegada:
+        $ chosen_job = "corporativo"
+        $ LUGAR_TITULO_TEMPO = 3.6
+        $ HUD_TEMPO = 30.0
+        $ hud_avisos_limpar()
+        $ rw_ld.ligar(para="ladeira_camera")
+        run Call("rw_ld_ate_o_largo")
+        pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_camera") timeout 30
+        $ hud_notificar("Jogo salvo")
+        assert eval hud_avisos_esperam() and hud_fila.itens
+        pause until screen "lugar_titulo" timeout 10
+        assert eval renpy.get_screen("lugar_titulo").scope["lugar"] == "ladeira"
+        assert eval hud_avisos_esperam() and hud_fila.itens
+        pause until screen "say" timeout 10
+        assert eval not hud_avisos_esperam() and any(a["nome"] == "Jogo salvo" for a in hud_fila.itens)
+        assert eval hud_local_dados()["nome"] == "Rua da Ladeira · largo"
 
     testcase recusar_nao_fecha_o_largo:
         $ chosen_job = "saude"

@@ -8,6 +8,20 @@ define ladeira_rayane = Character("ladeira_nome('st_npc_rayane')", dynamic=True,
 
 define LADEIRA_BALCAO = planos_pessoa(1180, 1130, 0.55)
 
+# Enquanto o plano fala sozinho. É modal para os avisos (favor, conquista, jogo salvo) esperarem, como nas outras
+# chegadas; por isso também fica aberta na troca de plano. O toque segue, e sem tempo marcado só ele segue.
+screen ladeira_camera(tempo=None):
+    modal True
+    if tempo:
+        timer tempo action Return()
+    key "dismiss" action Return()
+
+label ladeira_olhar(tempo=None):
+    if not renpy.is_skipping():
+        call screen ladeira_camera(tempo)
+        show screen ladeira_camera
+    return
+
 # Da primeira vez, a câmera começa na pipa, desce pelo morro e assenta no largo. O toque pula a descida.
 label ladeira_chegada(giz=None):
     if ladeira_chegou:
@@ -15,12 +29,14 @@ label ladeira_chegada(giz=None):
         $ cam25_sai(1.6)
         return
     $ ladeira_chegou = True
-    $ ladeira_corte("favor_ladeira_largo", (0.63, 0.37, 1.35), giz=giz)
     window hide
+    show screen ladeira_camera
+    $ ladeira_corte("favor_ladeira_largo", (0.63, 0.37, 1.35), giz=giz)
     if persistent.vida_movimento:
-        pause 0.6
+        call ladeira_olhar(0.6) from _ladeira_olhar_pipa
         $ cam25_sai(3.0)
-        pause 2.6
+        call ladeira_olhar(2.6) from _ladeira_olhar_largo
+    hide screen ladeira_camera
     $ lugar_titulo_chegar("ladeira")
     window auto
     return

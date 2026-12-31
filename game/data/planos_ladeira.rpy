@@ -65,7 +65,7 @@ init python:
         if not noite:
             planos = ("ceu", "morro", "casas", "chao", "sombra", "muro", "varal")
             # O riscado das crianças, debaixo da sombra da árvore.
-            if giz and renpy.loadable("images/planos_g2/ladeira/giz_" + giz + luz + ".webp"):
+            if giz:
                 planos = planos[:4] + ("giz_" + giz,) + planos[4:]
             if "pipa" not in ocultar:
                 planos += ("linha",)

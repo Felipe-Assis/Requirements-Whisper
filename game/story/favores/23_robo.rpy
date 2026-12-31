@@ -147,9 +147,11 @@ label favor_robo_largo_jogo:
     "{i}Da janela azul, a mão dá tchau. Desta vez é para você.{/i}"
     # Uma janela acende no morro enquanto o quadro abre, sem a caixa por cima das tampinhas.
     window hide
+    show screen ladeira_camera
     $ ladeira_corte("favor_ladeira_largo", (0.54, 0.65, 1.14), topo=160, fim=True, giz="inteiro", ocultar=("pipa",))
     $ cam25_sai(4.0)
-    pause 4.4
+    call ladeira_olhar(4.4) from _ladeira_olhar_fim
+    hide screen ladeira_camera
     window auto
     "{i}No chão ficam o xis, a amarelinha e as tampinhas.{/i}"
     $ favor_concluir("robo", "tira_passada_adiante")
@@ -205,17 +207,19 @@ label favor_robo_laje_vista:
     "{i}Do balcão, a mãe do [NOME_SAMUEL] nem levanta a cabeça: “Terceiro degrau, hein.”{/i}"
     $ rw_audio_sfx("walk_stairs", .5)
     window hide
+    show screen ladeira_camera
     if persistent.vida_movimento:
         $ ladeira_foco(0.42, 0.52, 1.55, t=1.2)
-        pause 1.35
+        call ladeira_olhar(1.35) from _ladeira_olhar_escada
         $ ladeira_foco(0.31, 0.37, 1.60, t=1.2)
-        pause 1.35
+        call ladeira_olhar(1.35) from _ladeira_olhar_alto
     # Primeiro a vista, sem fala: abre da Torre até a pipa. O toque seguinte já segue.
     $ ladeira_corte("ladeira_laje", (0.40, 0.45, 1.20), dupla=False, curva=True)
     show samuel costas at ROBO_SAMUEL_LAJE
     show yasmin costas at ROBO_YASMIN_LAJE
     $ ladeira_foco(0.51, 0.49, 1.09, t=8.0)
-    pause
+    call ladeira_olhar from _ladeira_olhar_vista
+    hide screen ladeira_camera
     window auto
     show samuel costas_apontando at ROBO_SAMUEL_LAJE
     samuel "Tá vendo aquele rabo azul na antena? É minha. Era."
