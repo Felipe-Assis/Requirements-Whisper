@@ -335,6 +335,18 @@ label joice_cel_co_s5:
     $ papo_guardar("joice", "joice_co_s5:2")
     joice "(mensagem) Puxei a linha. Trinta segundos. Se eu tivesse costurado, estaria descosturando até domingo."
     $ papo_guardar("joice", "joice_co_s5:3")
+    menu (tipo="conversa"):
+        "O que você responde a [NOME_JOICE]?"
+        "Trinta segundos! Quero essa bainha no trabalho":
+            $ papo_responder("joice", "joice_co_s5:eu", _("Trinta segundos! Quero essa bainha no trabalho"))
+            joice "(mensagem) Te ensino! Só não vale deixar alinhavado pra sempre 😅"
+            $ papo_guardar("joice", "joice_co_s5:4")
+        "Ufa, salvou seu domingo":
+            $ papo_responder("joice", "joice_co_s5:eu", _("Ufa, salvou seu domingo"))
+            joice "(mensagem) Salvou! Já marquei de não fazer nada 😅"
+            $ papo_guardar("joice", "joice_co_s5:4")
+        "Responder depois":
+            "{i}Você deixa a resposta para mais tarde.{/i}"
     show co_legado neutral at corp_pos(900, 0.62)
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.0)

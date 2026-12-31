@@ -18,14 +18,27 @@ init python in rw_msg:
             store.contacts.add(cid)
 
     def por_semana():
-        """{semana: [quem começou conversa]}, só as pessoais."""
+        """{semana: [quem começou conversa]}, só as pessoais. Começa quem escreveu a primeira mensagem do assunto,
+        tenha ela "chega:" ou não: assim aparece também a que o jogo esqueceu de contar."""
         saida = {}
         for cid, mensagens in store.rw_conversas.items():
             if cid not in store.CEL_GRUPOS:
+                assuntos = set()
                 for m in mensagens:
-                    if m["autor"] != "user" and m["id"].startswith(("chega:", "fim_semana_")):
-                        saida.setdefault(m["semana"], []).append((cid, m["id"]))
+                    partes = m["id"].replace("chega:", "").split(":")
+                    # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
+                    assunto = "presenca" if partes[0].startswith("presenca_") else ":".join(partes[:2]) if partes[0] == "roteiro" else partes[0]
+                    if assunto not in assuntos:
+                        assuntos.add(assunto)
+                        if m["autor"] != "user":
+                            saida.setdefault(m["semana"], []).append((cid, m["id"]))
         return saida
+
+    def fora_da_conta():
+        """Conversas que alguém começou e que recados_da_semana() não veria."""
+        marcadas = {(c, m["id"].replace("chega:", "").split(":")[0]) for c, ms in store.rw_conversas.items() for m in ms
+                    if m["id"].startswith(("chega:", "fim_semana_"))}
+        return [(c, i) for v in por_semana().values() for c, i in v if (c, i.replace("chega:", "").split(":")[0]) not in marcadas]
 
     def anotar(nome):
         """A conta de um percurso, para o relatório da entrega."""
@@ -49,6 +62,17 @@ init python in rw_msg:
         while store.recados_entregar():
             pass
         assert len(store.recados_da_semana()) + len(store.recados_reservas()) <= 3
+
+    def conferir_cesar(namora):
+        store.joice_conhecida, store.joice_projetos, store.amizade_joice = True, {}, 0.0
+        preparar("saude", 7)
+        store.jogos_tem.update(["louca", "frescobol"])
+        if namora:
+            store.namoro_estado = "namoro"
+        assert store.recados_entregar() == "developer_coding"
+        assert store.recados_entregar() == (None if namora else "developer_test")
+        assert set(store.recados_reservas()) == ({"risoto", "apoio"} if namora else {"risoto"})
+        assert store.recados_cabe("risoto") and store.recados_cabe("apoio") == namora and store.recados_entregar() is None
 
     def ditas_na_cena(cid):
         """Para cada mensagem guardada da pessoa, se a cena mostrou o mesmo texto."""
@@ -158,6 +182,86 @@ testsuite evo_mensagens:
                 assert recados_cabe() == cabe, (store.namoro_estado, pontos)
                 assert (recado_proximo() is not None) == cabe
 
+    # O sonho de César vem depois do pombo de Joseph, se o apoio e o risoto deixarem lugar.
+    testcase cesar_quando_sobra_lugar:
+        parameter namora = [False, True]
+        run Start()
+        pause until screen "say"
+        $ rw_msg.conferir_cesar(namora)
+
+    # Joice escreve na cena, e quem deixou para depois responde pelo Papo.
+    testcase resposta_a_joice:
+        parameter caso = [("saude", 8, "evolucao_joseph_risoto", "sa_s8_risoto", "pote"), ("corporativo", 5, "joice_cel_co_s5", "joice_co_s5", "trinta")]
+        parameter depois = [False, True]
+        run Start()
+        pause until screen "say"
+        $ joice_conhecida, encontros_semana7 = True, {"saude": "observar"}
+        $ rw_msg.preparar(caso[0], caso[1])
+        $ rw_msg_caso = caso
+        run Call("rw_msg_cena", caso[2])
+        advance until screen "choice"
+        pause 0.3
+        screenshot rw_insp.cap("joice_" + caso[3])
+        if eval depois:
+            click "Responder depois"
+        else:
+            click id "choice_opcao_0"
+        if eval caso[0] == "corporativo":
+            advance until screen "choice"
+            click id "choice_opcao_0"
+        advance until "Fim da cena."
+        assert eval papo_entregue("joice", rw_msg_caso[3] + ":eu") != depois and len(recado_respostas("joice")) == (2 if depois else 0)
+        assert eval rw_msg.por_semana() == {rw_msg_caso[1]: [("joice", "chega:" + rw_msg_caso[3])]}
+        if eval depois:
+            $ disponivel_joice = True
+            run Call("chat_no_aparelho", "joice")
+            pause until screen "chat_with_backend"
+            click id ("chat_escolha_" + rw_msg_caso[4])
+            pause until eval not chat_roteiro_pendente("joice")
+            assert eval len(conversa_mensagens("joice")) == 5 and recado_respostas("joice") == []
+
+    # A mesma conversa nos dois aparelhos. A lista do notebook vem com a frente 2B; sem ela não há o que conferir.
+    testcase papo_no_notebook:
+        parameter primeiro = ["notebook", "celular"]
+        run Start()
+        pause until screen "say"
+        if eval renpy.has_screen("notebook_papo"):
+            $ rw_msg.preparar("startup", 6)
+            $ recados_entregar("st_s6_davi")
+            assert eval conversa_nao_lidas("st_mobile") == 2
+            if eval primeiro == "celular":
+                run Call("chat_no_aparelho", "st_mobile")
+                pause until screen "chat_with_backend"
+                click id "chat_escolha_cancelou"
+                pause until eval not chat_roteiro_pendente("st_mobile")
+                $ rw_msg_antes = [m["texto"] for m in conversa_mensagens("st_mobile")]
+                run [Hide("chat_with_backend"), Show("notebook_registros")]
+                pause until screen "notebook_registros"
+                assert eval renpy.get_widget("notebook_registros", "notebook_papo_nao_lidas") is None
+                click id "notebook_aba_papo"
+                pause 0.2
+                click id "notebook_papo_st_mobile"
+                pause 0.3
+            else:
+                run Show("notebook_registros")
+                pause until screen "notebook_registros"
+                assert eval renpy.get_widget("notebook_registros", "notebook_papo_nao_lidas").text[0] == "2"
+                click id "notebook_aba_papo"
+                pause 0.2
+                click id "notebook_papo_st_mobile"
+                pause 0.3
+                click id "notebook_papo_resposta_cancelou"
+                pause until eval not chat_roteiro_pendente("st_mobile")
+                $ rw_msg_antes = [m["texto"] for m in conversa_mensagens("st_mobile")]
+                run Hide("notebook_registros")
+                run Call("chat_no_aparelho", "st_mobile")
+                pause until screen "chat_with_backend"
+            pause 0.3
+            screenshot rw_insp.cap("papo_dois_aparelhos_" + primeiro)
+            assert eval conversa_nao_lidas("st_mobile") == 0 and not any(a["app"] == "papo" for a in cel_avisos())
+            assert eval len(rw_msg_antes) == 4 and [m["texto"] for m in conversa_mensagens("st_mobile")] == rw_msg_antes
+            assert eval recado_respostas("st_mobile") == []
+
     # As mesmas reservas nas outras duas rotas, com quem tem a mensagem marcada.
     testcase lugares_das_outras_rotas:
         parameter caso = [("saude", 5, {"formula", "resumos"}, {"formula", "resumos"}), ("saude", 6, {"cartaz"}, {"cartaz", "bom_dia"}),
@@ -258,7 +362,7 @@ testsuite evo_mensagens:
         pause until screen "say"
         python hide:
             rw_msg.preparar("startup", 4)
-            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Eu jogo com você")
+            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Eu jogo Frescobol com você")
             conversa_entregar("npc_roommate", "roteiro:recado_louca:baixar:user", "user", "Baixei")
             assert jogos_tem == {"louca", "frescobol"} and jogo_mandado_por() == im_nome("st_ceo")
 
@@ -531,7 +635,14 @@ testsuite evo_mensagens:
         assert eval all(len(v) <= 3 for v in rw_msg.por_semana().values())
         # Só Joice começa duas na mesma semana: na abertura e, para quem está com ela, na 7.
         assert eval all(len({c for c, _i in v}) == len(v) for s, v in rw_msg.por_semana().items() if s != 1 and jeito != "namoro")
+        assert eval rw_msg.fora_da_conta() == []
         assert eval jeito != "namoro" or namorando()
+        # Quem namora recebe o bom-dia e o apoio nas três rotas, cada um na sua semana.
+        assert eval jeito != "namoro" or ("joice", "chega:namoro_bom_dia") in rw_msg.por_semana()[6] and ("joice", "chega:namoro_apoio") in rw_msg.por_semana()[7]
+        if eval rota == "corporativo" and jeito != "vazio":
+            assert eval papo_entregue("grupo_corporativo", "co_s6_revisao") and papo_entregue("co_qualidade", "co_s6_senha:eu")
+        if eval rota == "saude" and jeito != "namoro":
+            assert eval ("developer_test", "chega:sa_s7_cesar") in rw_msg.por_semana()[7]
         if eval rota == "corporativo":
             assert eval ("co_solicitante", "chega:co_s8_edson") in rw_msg.por_semana()[8] and "wiki" in rw_apps("celular", rota, 8)
         if eval rota == "startup":

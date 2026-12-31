@@ -273,7 +273,7 @@ init 6 python:
             (_("Tem alguma habilidade em que você é iniciante?"), _("Cozinhar. A receita diz sete minutos e o fogão discorda"), _("E se o fogão estiver certo? Já testei com dois cronômetros. Queimou nos dois")),
             (_("Como você lida com uma partida ruim?"), _("Levanto e bebo água. Senão eu começo a achar que o dado é viciado"), _("Uma vez joguei o dado cem vezes pra conferir. Era só azar mesmo")),
             (_("Você prefere fazer algo sozinho?"), _("Às vezes. Depois de um dia inteiro falando, uma louça quieta é ótimo"), _("No dia seguinte já quero alguém reclamando da minha jogada")),
-            (_("Você se cansa de ser o rápido da turma?"), _("Um pouco. Todo mundo me olha e eu saio correndo sem saber pra onde"), _("Outro dia respondi antes da pergunta acabar. Acertei, mas era outra pergunta")),
+            (_("Cansa quando esperam que você responda primeiro?"), _("Um pouco. Todo mundo me olha e eu saio correndo sem saber pra onde"), _("Outro dia respondi antes da pergunta acabar. Acertei, mas era outra pergunta")),
             (_("Vai cronometrar o último dia também?"), _("Não! Esse vai devagar, prometo"), _("Quer dizer, eu olhei a hora agora. Mas foi sem querer")),
         ],
         "doutora_1": [
@@ -513,7 +513,7 @@ init 6 python:
         "co_reg_manutencao": {
             "co_mentora": (_("Tem gente usando o SGC neste minuto. Eu gosto de começar por aí"), _("Quando alguém chama de sistema velho, eu pergunto quem vai avisar a fila das nove")),
             "co_legado": (_("Eu queria que vissem o SGC trabalhando, não numa foto antiga"), _("Defeito ele tem. Mas metade das esquisitices tem dono e motivo. A outra metade sou eu")),
-            "co_dev": (_("Eu queria código novo. Ainda quero, tá? Só parei de querer apagar o que eu não entendi"), _("Agora eu pergunto por que existe. Às vezes a resposta é uma sexta-feira de 2010 kkk")),
+            "co_dev": (_("Eu queria código novo. Ainda quero, tá? Só parei de querer apagar o que eu não entendi"), _("Agora eu pergunto pro Jorge antes de sair apagando. Ele já até puxa uma cadeira kkk")),
             "co_qualidade": (_("Eu queria duas coisas: conferir e poder voltar"), _("Não é para barrar novidade. É para dormir depois dela")),
         },
         "co_reg_legado": {
@@ -574,7 +574,7 @@ init 6 python:
         "co_mentora": _("Me chame quando quiser. Sem protocolo, sem assunto e, de preferência, com café"),
         "co_legado": _("Se quiser um causo, é só pedir. Se quiser outro assunto, também serve. Eu dou um jeito de chegar em 2008"),
         "co_dev": _("Me chama, pô! Se for pra sair de perto do computador, chama duas vezes, que na primeira eu falo que já vou"),
-        "co_qualidade": _("Me chame para uma pausa. Eu deixo a ata na mesa. A opinião sobre o café vai comigo"),
+        "co_qualidade": _("O café continua ruim. A companhia melhorou"),
         "co_supervisora": _("Me chame fora da central. Se eu demorar, é porque estou almoçando sentada. Comemore comigo"),
         "co_solicitante": _("Manda um oi quando quiser. Se eu estiver dirigindo, respondo na próxima padaria"),
         "joice": _("Me chama mesmo quando não tiver assunto. Às vezes eu quero falar de desenho, às vezes só quero companhia"),

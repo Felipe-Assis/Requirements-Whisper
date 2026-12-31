@@ -1388,7 +1388,7 @@ define IM_GANCHOS = {
         "linhas": ((_("GranaGo 1.0"), _("Em análise")),),
         "texto": _("Ainda ninguém pode baixar.")},
     ("saude", 5): {"fundo": "quarto_noite_mesa", "de": "doutora_2", "conversa": "doutora_2",
-        "texto": _("Descobri um jeito de fazer os resumos rapidinho. Segunda eu conto 🙂")},
+        "texto": _("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂")},
     ("saude", 7): {"fundo": "escritorio_interior_noite", "titulo": _("Teste de resistência do cadastro"),
         "linhas": ((_("Parou às"), _("03h00")), (_("Erro registrado"), _("nenhum"))),
         "texto": _("Ontem também parou às três.")},
