@@ -14,7 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | No jogo | desde `e7e9045f` |
 | T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
-| T07 | Só o texto na tela, opção nas Preferências | Em revisão | aprovada pelo dono em 30/12 (`so-o-texto.html`) |
+| T07 | Só o texto na tela, opção nas Preferências | No jogo | desde `66b6fa64`; faltam os corpos cortados que a caixa escondia |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
