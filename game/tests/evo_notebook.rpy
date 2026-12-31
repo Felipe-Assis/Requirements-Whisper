@@ -428,10 +428,8 @@ testsuite evo_notebook:
     testcase foto_da_camera_cabe_no_balao:
         parameter cid = ["st_mentora", "grupo_startup"]
         $ contato_st_mentora = True
-        python hide:
-            foto = dict(img=foto_jpeg(renpy.load_surface("images/favores/artefatos/aviso_prova.png")), semana=1, data="semana 1", hora="10:00", lugar="Casa", tags=(), rosto=(),
-                        corpo=(), filtro=FOTO_FILTROS[0][0], vertical=True, legenda="Teste", mostrada_a=(), enviada_a=(), detalhe=None)
-            conversa_entregar(cid, "foto", "user", "Teste", foto=foto)
+        $ rw_nb2_foto = dict(img=foto_jpeg(renpy.load_surface("images/favores/artefatos/aviso_prova.png")), semana=1, data="semana 1", hora="10:00", lugar="Casa", tags=(), rosto=(), corpo=(), filtro=FOTO_FILTROS[0][0], vertical=True, legenda="Teste", mostrada_a=(), enviada_a=(), detalhe=None)
+        $ conversa_entregar(cid, "foto", "user", "Teste", foto=rw_nb2_foto)
         $ rw_notebook_lugar.update(aba="papo")
         run Show("notebook_registros")
         pause until screen "notebook_registros"
@@ -445,8 +443,6 @@ testsuite evo_notebook:
 
     # No celular, o recado sem resposta divide o lugar com os assuntos; aqui também.
     testcase recado_nao_esconde_os_assuntos:
-        run Start()
-        pause until screen "say"
         $ rw_msg.preparar("startup", 6)
         $ recados_entregar("st_s6_davi")
         $ rw_notebook_lugar.update(aba="papo")
