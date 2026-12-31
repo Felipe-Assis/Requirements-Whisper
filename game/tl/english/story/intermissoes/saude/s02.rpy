@@ -100,26 +100,26 @@ translate english im_saude_s2_observar_ambulatorio_6be2ed03:
     # saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa."
     saude_npc_recepcao "When I can, I register them at the end of the day. When I can't, they just stay there... Some of them fall behind the desk."
 
-# game/story/intermissoes/saude/s02.rpy:103
-translate english im_saude_s2_observar_ambulatorio_2d5e113f:
+# game/story/intermissoes/saude/s02.rpy:108
+translate english sa_balcao_papeis_2d5e113f:
 
     # doutora_2 "Ah, você veio! Viu os papéis?"
     doutora_2 "Oh, you came! Did you see the papers?"
 
-# game/story/intermissoes/saude/s02.rpy:105
-translate english im_saude_s2_observar_ambulatorio_87e4c785:
+# game/story/intermissoes/saude/s02.rpy:110
+translate english sa_balcao_papeis_87e4c785:
 
     # doutora_2 "Esses papéis somem. Aí o paciente volta e é como se fosse a primeira vez, sem histórico, sem nada."
     doutora_2 "These papers go missing. Then the patient comes back and it's like it's the first time, no history, nothing."
 
-# game/story/intermissoes/saude/s02.rpy:107
-translate english im_saude_s2_observar_ambulatorio_dbffbade:
+# game/story/intermissoes/saude/s02.rpy:112
+translate english sa_balcao_papeis_dbffbade:
 
     # doutora_2 "Às vezes ele ainda ganha uma ficha nova, com outro número. Ficam dois pacientes no sistema, e é a mesma pessoa!"
     doutora_2 "Sometimes they even get a new record, with another number. So there are two patients in the system, and it's the same person!"
 
-# game/story/intermissoes/saude/s02.rpy:114
-translate english im_saude_s2_observar_ambulatorio_ac1500a6:
+# game/story/intermissoes/saude/s02.rpy:119
+translate english sa_balcao_papeis_ac1500a6:
 
     # saude_npc_recepcao "Se vocês descobrirem um jeito de não perder esses papéis, me chamem que eu testo!"
     saude_npc_recepcao "If you find a way not to lose these papers, call me and I'll test it!"
