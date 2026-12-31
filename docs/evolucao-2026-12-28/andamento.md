@@ -119,7 +119,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 |---|---|---|---|
 | P07, P08 | Sons e suspiros | No jogo | papel, foto, cordão, suspiros, vibração, candidatura e reunião; junções `cfa8dc11` e `820dd8b6` |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
-| V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
+| V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação interrompida em 30/12; perguntado em 31/12 se pode religar |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
 | E01 | Versão leve e versão completa | Leve na main, em `5c324a1b` | 703 arquivos e 442 MB na medição, sem as mudanças seguintes; falta medir de novo, conferir em celular real e decidir as vozes |
 | E02 | Créditos de arte e voz | Pendente | 4D |
