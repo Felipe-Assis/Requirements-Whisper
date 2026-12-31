@@ -11,14 +11,14 @@ define CREDITOS = (
     ("jogo", _("O jogo"), (
         (_("Quem fez"), _("Roteiro e programação de Felipe Assis. Personagens e história inspirados em vivências reais.")),
         (_("Onde nasceu"), _("Na disciplina de Game Design da Universidade Federal do Rio de Janeiro (UFRJ).")),
-        (_("Feito com IA"), _("As imagens, as vozes, as trilhas e parte dos efeitos. Personagens, cenários e ilustrações saíram da ferramenta de imagens do Codex, da OpenAI, com descrições e referências do projeto.")),
+        (_("Feito com IA"), _("As imagens, as vozes, parte das músicas e parte dos efeitos. Personagens, cenários e ilustrações saíram da ferramenta de imagens do Codex, da OpenAI, com descrições e referências do projeto.")),
         (_("Conversas"), _("Foram escritas antes, inclusive as do celular. O jogo não usa IA enquanto você joga.")),
     )),
     ("vozes", _("Vozes"), (
         (_("Falas das cenas"), _("Higgs Audio v3, da Boson AI, com licença para pesquisa e uso sem fim comercial.")),
         (_("Áudios da Claire"), _("Maya1, da Maya Research. Licença Apache 2.0.")),
         (_("Reações curtas"), _("Qwen3-TTS, da equipe Qwen (Apache 2.0), e Chatterbox Turbo, da Resemble AI (MIT).")),
-        (_("Vozes sintéticas"), _("Cada voz do elenco começou por uma descrição escrita, no Qwen3-TTS ou no VoxCPM2, da OpenBMB (Apache 2.0). Nenhuma imita uma pessoa real.")),
+        (_("Vozes sintéticas"), _("As vozes do elenco começaram por uma descrição escrita, no Qwen3-TTS ou no VoxCPM2, da OpenBMB (Apache 2.0). A da Claire foi descrita direto no Maya1. Nenhuma imita uma pessoa real.")),
     )),
     ("sons", _("Música e sons"), (
         (_("Trilhas do jogo"), _("Geradas com ACE-Step 1.5 (MIT).")),

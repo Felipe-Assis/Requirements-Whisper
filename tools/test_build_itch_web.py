@@ -126,13 +126,14 @@ class WebPackageTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)
             lines = {g: {'arquivo': f'audio/voz/ana/{g}.ogg', 'grupo': g} for g in ('cena', 'presenca', 'fora-do-higgs')}
+            lines['abertura_manha_ba2ccc03'] = {'arquivo': 'audio/voz/ana/vo.ogg', 'grupo': 'presenca'}
             (project / 'game/data').mkdir(parents=True)
             (project / 'game/audio/voz/ana').mkdir(parents=True)
             (project / 'game/data/voz_cena.json').write_text(json.dumps(lines), encoding='utf-8')
             for line in lines.values():
                 (project / 'game' / line['arquivo']).write_bytes(b'ogg')
             build.keep_web_voices(project)
-            self.assertEqual({p.stem for p in (project / 'game/audio/voz').rglob('*.ogg')}, {'cena', 'fora-do-higgs'})
+            self.assertEqual({p.stem for p in (project / 'game/audio/voz').rglob('*.ogg')}, {'cena', 'fora-do-higgs', 'vo'})
 
     def test_mask_pixels_are_not_reencoded(self):
         with tempfile.TemporaryDirectory() as directory:

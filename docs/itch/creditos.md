@@ -24,7 +24,7 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 
 A frase *Built with Higgs Audio v3 licensed from Boson AI USA, Inc.* e o aviso de `NOTICE.txt` são exigidos pela seção IV.a. A IV.b.vii pede que o áudio público seja identificado como sintético. Os dois aparecem na primeira página da tela Sobre e na loja.
 
-A linha da Claire aparece sozinha quando `game/audio/voz/st_claire/st_15_audio_claire_72158326.ogg` entrar no jogo. Se a voz dela mudar de programa, troque a linha em `creditos.rpy` e aqui. O teste é `evo_sobre`.
+Os quatro áudios da Claire já estão no jogo, e a linha dela aparece na tela Sobre e na loja. Se a voz dela mudar de programa, troque a linha em `creditos.rpy` e aqui. O teste é `evo_sobre`.
 
 ## Música e sons
 
