@@ -171,7 +171,8 @@ label scene_17_tarde_estudos_tecnicos:
     show doutora_2 portrait at retrato_remoto
     with dissolve
     doutora_2 "(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
-    $ papo_guardar("doutora_2", "chega:sa_s5_resumos")
+    # O mesmo ID do ponto de parada, que senão mandaria o recado de novo.
+    $ papo_guardar("doutora_2", "fim_semana_5")
     hide doutora_2
     show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
     with dissolve

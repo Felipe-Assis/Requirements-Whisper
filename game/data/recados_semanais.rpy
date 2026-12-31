@@ -105,7 +105,7 @@ init 7 python:
     # Sinal no canto da foto, enquanto a mensagem for a última da conversa (chat_sinal).
     CHAT_SINAIS.update({
         ("joice", "joice_blusa:4"): "suspiro", ("joice", "namoro_bom_dia:2"): "coracao", ("joice", "namoro_apoio:3"): "coracao",
-        ("developer_ai", "sa_frescobol:2"): "nota", ("developer_test", "sa_s7_cesar:2"): "gota", ("doutora_2", "chega:sa_s5_resumos"): "brilho",
+        ("developer_ai", "sa_frescobol:2"): "nota", ("developer_test", "sa_s7_cesar:2"): "gota", ("doutora_2", "fim_semana_5"): "brilho",
         ("co_dev", "co_s2_moldura:3"): "confete", ("co_solicitante", "co_s8_edson:2"): "nota",
         ("npc_roommate", "louca:3"): "brilho", ("npc_roommate", "rafa_formula:3"): "suspiro",
         ("st_ceo", "st_frescobol:2"): "gota", ("st_estudante", "chega:st_s4_mil"): "exclamacao",
@@ -155,7 +155,7 @@ init 7 python:
         elif semana == 5:
             if momento_falta("formula"):
                 saida["formula"] = "npc_roommate"
-            if current_route() == "saude" and not papo_entregue("doutora_2", "chega:sa_s5_resumos"):
+            if current_route() == "saude" and not papo_entregue("doutora_2", "fim_semana_5"):
                 saida["resumos"] = "doutora_2"
         elif semana == 6:
             if not store.cartaz_sopa_visto and joice_conhece():
