@@ -104,3 +104,29 @@ A do "Égua!", já aprovada, entrou no roteiro. As outras ficaram como estão. A
 | `story/favores/11_catalogo.rpy:27` | Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas. | Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea! Também, olha a página... Até parece que eu tenho duas! |
 | `story/intermissoes/convivencia.rpy:446` | Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso. | Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso! |
 | `story/intermissoes/startup/mentoria.rpy:28` | Já aviso: o leitor de tela não tem paciência. Nem eu. | Já aviso: o leitor de tela não tem paciência. Nem eu! |
+
+## Falas que soam escritas
+
+Achadas ao dirigir, com a régua de `pedidos/fala-natural.md`. Não mexi em nenhuma. Quem lê o roteiro inteiro decide.
+
+| Onde, dentro de `game/` | Fala | Por que soa falsa |
+|---|---|---|
+| `story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:22` | Bom dia, gente. Hoje a gente revisa o cronograma e olha os riscos do projeto. Decidir o que vem primeiro conta tanto quanto codar. | moral no fim |
+| `story/rota_startup/st_01_chegada.rpy:143` | O app é Go. O celular é que ainda tá no loading. | piada em par; o celular carregando é frase de efeito |
+| `story/rota_startup/st_02_reuniao_ciclo.rpy:18` | Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo. | três itens em ritmo de anúncio, mas pode ser o jeito do Vinícius |
+| `story/rota_startup/st_02_reuniao_ciclo.rpy:76` | MVP não é desculpa pra pular etapa. A gente faz todas, só que menores. | slogan, logo depois da comparação da panela |
+| `story/rota_startup/st_14_comemoracao.rpy:37` | E alguém pega os copos, que copo não nasce sozinho na mesa. | provérbio inventado |
+| `story/rota_startup/st_05_entrevista.rpy:161` | A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. Investidor ama engajamento! | "Investidor ama engajamento" é slogan |
+| `story/rota_startup/st_05_entrevista.rpy:165` | E medalha não paga almoço. | frase de efeito que responde com graça perfeita |
+| `story/rota_startup/st_05_entrevista.rpy:207` | Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar. | resume a lição com "estudante que confia no total" |
+| `story/rota_corporativo/co_16b_incidente.rpy:325` | E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali. | explica a regra em par: a meta não castiga, ninguém esconde |
+| `story/intermissoes/convivencia.rpy:71` | Hoje eu escolho pelo filme. Se alguém perguntar da roupa, vou dizer que o figurino da plateia já tá resolvido. | graça escrita: "o figurino da plateia já tá resolvido" |
+| `story/intermissoes/convivencia.rpy:309` | Tô procurando uma sessão que termine antes do último ônibus que me serve. Meu gosto pra filme já aprendeu a ler tabela de horário. | gosto que aprende a ler tabela |
+| `story/intermissoes/convivencia.rpy:400` | Hoje eu saí sem a prancheta. Minha mão levou um quarteirão pra entender que não faltava nada. | mão que leva um quarteirão para entender |
+| `story/favores/05_jantar.rpy:92` | Eu combinei macarrão pra três. Pra sete, vai ser macarrão com uma lembrança de molho! | "uma lembrança de molho" é graça de texto |
+| `story/favores/16_campeonato.rpy:394` | Então pega a visão: antes de prometer, vê quem vai contar com isso. | moral no fim |
+| `story/intermissoes/startup/mentoria.rpy:181` | E quinto: testa com quem usa. Simulador não pega ônibus lotado. | "Simulador não pega ônibus lotado" é slogan |
+| `logic/agenda_semanal.rpy:30` | Semana de plano: o que cabe no prazo, o que é risco e o que fica pra depois. Nada de prometer no escuro. | telegrama de três itens |
+| `logic/agenda_semanal.rpy:39` | Semana de código! PR pequeno, teste junto e revisão sem drama. | telegrama de três itens |
+| `logic/agenda_semanal.rpy:48` | Semana de testes: perfis, permissões e regressão. O legado não perdoa pressa. | "O legado não perdoa pressa" é provérbio |
+| `logic/agenda_semanal.rpy:49` | Chegou a janela de implantação. Plano de volta pronto, e o resto a gente faz com calma. | telegrama; ninguém diz "Plano de volta pronto" solto |
