@@ -89,7 +89,7 @@ label favor_robo_sala_jogo:
     yasmin "Agora eu quero um maior."
     if im_semana_atual == FAVORES_SEMANA_FINAL and _im_minutos_do_dia() > LADEIRA_CHEGADA_ATE:
         # Parou aqui, voltou depois das 19h e não há outra semana.
-        favor_aline "Hoje já escureceu pra subir com eles. A tira fica aqui, pra quem quiser ser robô."
+        favor_aline "Já escureceu, hoje não dá pra subir com eles. Mas a tira fica aqui, pra quem quiser ser o robô."
         return True
     if im_semana_atual == FAVORES_SEMANA_FINAL:
         favor_aline "Hoje eu levo o giz lá pra cima. A vó dela quer ver esse robô. Vem?"

@@ -346,7 +346,7 @@ testsuite evo_ladeira:
         $ rw_ld.ligar()
         pause until eval _fetapa("robo", "preparar") and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
-        assert eval rw_ld.ouviu("Hoje já escureceu pra subir") == passeia and rw_ld.ouviu("Hoje eu levo o giz") != passeia
+        assert eval rw_ld.ouviu("Já escureceu, hoje não dá pra subir") == passeia and rw_ld.ouviu("Hoje eu levo o giz") != passeia
         assert eval ("até as 19h" in (rw_ld.opcao("robo:retorno", 8)["motivo"] or "")) == passeia
 
     # Salvar, carregar, voltar e seguir no meio da descida da pipa, para quem entra pela porta.
