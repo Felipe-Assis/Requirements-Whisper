@@ -40,5 +40,10 @@ translate english scene_9_retorno_casa_sem2_5d1b48bd:
 translate english scene_9_retorno_casa_sem2_ad4e6b4e:
 
     # "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou."
-    "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou."
+    "End of Week 2\n\n[NOME_DOUTORA_2] lost a whole patient history in the middle of a shift. Autosave was the first thing you wrote down."
 
+# game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:67
+translate english scene_9_retorno_casa_sem2_5c185bda:
+
+    # "Você compara o que viu nesta semana com o que aprendeu na universidade:\n\n{i}Na aula, a entrevista parecia uma lista de perguntas. Aqui, o que mais rendeu foi pedir que elas contassem a última vez em que o sistema atrapalhou.{/i}"
+    "You compare what you saw this week with what you learned at university:\n\n{i}In class, an interview looked like a list of questions. Here, what worked best was asking them to tell us about the last time the system got in their way.{/i}"

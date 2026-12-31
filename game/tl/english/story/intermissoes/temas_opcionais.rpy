@@ -1,0 +1,185 @@
+﻿# game/story/intermissoes/temas_opcionais.rpy:17
+translate english im_saude_s5_trinta_testes_41b02b1b:
+
+    # developer_test "Ei, antes de você ir. Ontem passaram trinta testes do protótipo. Isso é bom, né? E se eu disser que não?"
+    developer_test "Hey, before you go. Yesterday thirty tests passed on the prototype. That's good, right? What if I told you it isn't?"
+
+# game/story/intermissoes/temas_opcionais.rpy:29
+translate english im_saude_s5_trinta_testes_4753e2de:
+
+    # developer_test "Eu pedi pra uma IA escrever os testes do protótipo do cadastro. Vieram trinta, bem organizados, com nome bonito. Aí eu quebrei o cadastro de propósito!"
+    developer_test "I asked an AI to write the tests for the registration prototype. I got thirty, nicely organized, with pretty names. Then I broke the registration on purpose!"
+
+# game/story/intermissoes/temas_opcionais.rpy:33
+translate english im_saude_s5_trinta_testes_aad229e6:
+
+    # developer_test "Isso! Nenhum deles abre a ficha depois pra ver se ela existe. Eles só testam se o botão aperta."
+    developer_test "Exactly! None of them opens the record afterwards to see if it exists. They only test if the button clicks."
+
+# game/story/intermissoes/temas_opcionais.rpy:34
+translate english im_saude_s5_trinta_testes_fd2da1bb:
+
+    # developer_test "Eu quase mandei pro Joseph dizendo que tava tudo coberto! E você, o que faria com esses trinta?"
+    developer_test "I almost sent it to Joseph saying everything was covered! What about you, what would you do with those thirty?"
+
+# game/story/intermissoes/temas_opcionais.rpy:38
+translate english im_saude_s5_trinta_testes_9b843363:
+
+    # developer_test "Eu pensei nisso! Mas dava pra salvar quatro começos. Faltava voltar e abrir a ficha de novo."
+    developer_test "I thought about that! But four of the beginnings could be saved. They just had to go back and open the record again."
+
+# game/story/intermissoes/temas_opcionais.rpy:42
+translate english im_saude_s5_trinta_testes_40513691:
+
+    # developer_test "Ficaram quatro, com o final refeito. Agora, todo teste novo, eu quebro o código antes e vejo se ele reclama. Se não reclama, serve pra quê?"
+    developer_test "We kept four, with a new ending. Now, for every new test, I break the code first and see if it complains. If it doesn't, what's it for?"
+
+# game/story/intermissoes/temas_opcionais.rpy:56
+translate english im_startup_s7_conselho_118d7c7d:
+
+    # st_mobile "Bia, posso te mostrar um negócio? É só um teste meu, não tá no app."
+    st_mobile "Bia, can I show you something? It's just a test of mine, it's not in the app."
+
+# game/story/intermissoes/temas_opcionais.rpy:66
+translate english im_startup_s7_conselho_cf079571:
+
+    # st_mobile "Usei os gastos que você me passou pro teste, lembra? A IA lê e diz onde dá pra economizar. Olha o seu."
+    st_mobile "I used the expenses you gave me for testing, remember? The AI reads them and says where you can save. Look at yours."
+
+# game/story/intermissoes/temas_opcionais.rpy:69
+translate english im_startup_s7_conselho_e85f7709:
+
+    # st_estudante "Égua, ela mandou eu cortar o ônibus! E eu vou como?"
+    st_estudante "Égua, it told me to cut the bus! And how am I supposed to get there?"
+
+# game/story/intermissoes/temas_opcionais.rpy:74
+translate english im_startup_s7_conselho_bea8e95d:
+
+    # st_mobile "Pô, eu achei que você ia gostar. O que você queria que ele fizesse?"
+    st_mobile "Man, I thought you'd like it. What did you want it to do?"
+
+# game/story/intermissoes/temas_opcionais.rpy:76
+translate english im_startup_s7_conselho_9a4c252f:
+
+    # st_estudante "Eu queria abrir e ver o total certo. O que cortar eu já sei, eu só não sei quanto sobrou."
+    st_estudante "I wanted to open it and see the right total. What to cut I already know, I just don't know how much is left."
+
+# game/story/intermissoes/temas_opcionais.rpy:81
+translate english im_startup_s7_conselho_cb342f62:
+
+    # st_estudante "Pois é, aí eu também ia. Chato é ele se meter sem ninguém chamar."
+    st_estudante "Yeah, then I'd ask too. What's annoying is it butting in when nobody called."
+
+# game/story/intermissoes/temas_opcionais.rpy:84
+translate english im_startup_s7_conselho_26188845:
+
+    # st_mobile "Tá, isso aqui fica só no meu celular. E, se um dia entrar, vem desligado, e só liga quem quiser."
+    st_mobile "Okay, this stays on my phone only. And if it ever goes in, it comes turned off, and only people who want it turn it on."
+
+# game/story/intermissoes/temas_opcionais.rpy:96
+translate english im_corporativo_s5_robo_da_fila_ee4c4e5c:
+
+    # co_solicitante "Fala, gente! É verdade que vão pôr um robô no lugar da Neusa? Um robô?"
+    co_solicitante "Hey, everyone! Is it true they're putting a robot in Neusa's place? A robot?"
+
+# game/story/intermissoes/temas_opcionais.rpy:102
+translate english im_corporativo_s5_robo_da_fila_3648e155:
+
+    # co_supervisora "Isso é assunto pra depois, Edson. Hoje eu ainda tenho modelo pra escrever."
+    co_supervisora "That's a topic for later, Edson. I still have templates to write today."
+
+# game/story/intermissoes/temas_opcionais.rpy:108
+translate english im_corporativo_s5_robo_da_fila_d3fbdae2:
+
+    # co_supervisora "A empresa tá estudando um atendente automático. Quase um terço das ligações é pra trocar senha. Essas ele podia pegar."
+    co_supervisora "The company's looking into an automated agent. Almost a third of the calls are to change a password. It could take those."
+
+# game/story/intermissoes/temas_opcionais.rpy:110
+translate english im_corporativo_s5_robo_da_fila_260d653a:
+
+    # co_solicitante "Se ele souber onde tá o meu chamado, eu falo com ele, né? Se não souber, eu quero a Neusa!"
+    co_solicitante "If it knows where my ticket is, I'll talk to it, right? If it doesn't, I want Neusa!"
+
+# game/story/intermissoes/temas_opcionais.rpy:115
+translate english im_corporativo_s5_robo_da_fila_2c96e7e0:
+
+    # co_solicitante "É, pra senha eu também falo com ele. Só não me deixa preso lá."
+    co_solicitante "Yeah, for passwords I'll talk to it too. Just don't leave me trapped in there."
+
+# game/story/intermissoes/temas_opcionais.rpy:117
+translate english im_corporativo_s5_robo_da_fila_e1d5245d:
+
+    # co_solicitante "Fala pra eles, então! Comigo eles acham que é implicância."
+    co_solicitante "Tell them that, then! When it's me, they think I'm picking a fight."
+
+# game/story/intermissoes/temas_opcionais.rpy:118
+translate english im_corporativo_s5_robo_da_fila_951baaa2:
+
+    # co_supervisora "Foi o que eu pus na proposta: ele tenta duas vezes, e na terceira alguém atende e já recebe o que você contou."
+    co_supervisora "That's what I put in the proposal: it tries twice, and on the third time a person picks up and already gets what you told it."
+
+# game/story/intermissoes/temas_opcionais.rpy:121
+translate english im_corporativo_s5_robo_da_fila_2062d70f:
+
+    # co_supervisora "Vocês. Isso eu também pus no papel. E perguntei pra diretoria o que acontece com a equipe. Ainda não responderam."
+    co_supervisora "You. I put that in writing too. And I asked the board what happens to the team. They haven't answered yet."
+
+# game/story/intermissoes/temas_opcionais.rpy:122
+translate english im_corporativo_s5_robo_da_fila_243af3c0:
+
+    # co_supervisora "Enquanto não responderem por escrito, eu não assino. Já disse isso pra todo mundo da central, pra ninguém ficar sabendo pelo corredor."
+    co_supervisora "Until they answer in writing, I'm not signing. I've already told everyone at the service desk, so nobody finds out in the hallway."
+
+# game/story/intermissoes/temas_opcionais.rpy:124
+translate english im_corporativo_s5_robo_da_fila_f285926b:
+
+    # co_solicitante "Se precisar de gente pra reclamar junto, me chama. Nisso eu tenho prática."
+    co_solicitante "If you need people to complain along with you, call me. That's something I've got practice in."
+
+# game/story/intermissoes/temas_opcionais.rpy:149
+translate english im_corporativo_s6_explica_a_linha_dd70d0a1:
+
+    # co_dev "Pedi pra IA explicar linha por linha. São 214 linhas, e ficou muito claro. Olha isso!"
+    co_dev "I asked the AI to explain it line by line. It's 214 lines, and it came out really clear. Look at this!"
+
+# game/story/intermissoes/temas_opcionais.rpy:152
+translate english im_corporativo_s6_explica_a_linha_a8d0396f:
+
+    # co_dev "Essa junta os chamados do dia. Essa pula feriado. E essa busca o prazo na tabela de contratos antigos."
+    co_dev "This one gathers the day's tickets. This one skips holidays. And this one gets the deadline from the old contracts table."
+
+# game/story/intermissoes/temas_opcionais.rpy:157
+translate english im_corporativo_s6_explica_a_linha_985b60d7:
+
+    # co_dev "Não existe. Ela inventou a tabela! E eu já ia escrever um teste em cima disso."
+    co_dev "It doesn't exist. It made up the table! And I was about to write a test on top of that."
+
+# game/story/intermissoes/temas_opcionais.rpy:158
+translate english im_corporativo_s6_explica_a_linha_3ddf166b:
+
+    # co_dev "Você também ia acreditar nela, ou só eu?"
+    co_dev "Would you have believed it too, or is it just me?"
+
+# game/story/intermissoes/temas_opcionais.rpy:162
+translate english im_corporativo_s6_explica_a_linha_12ce7066:
+
+    # co_dev "Obrigado! As duas primeiras bateram. Na terceira eu já tava lendo no embalo."
+    co_dev "Thanks! The first two matched. By the third one I was just reading on autopilot."
+
+# game/story/intermissoes/temas_opcionais.rpy:164
+translate english im_corporativo_s6_explica_a_linha_4634b79c:
+
+    # co_dev "É... São dez segundos no banco, e eu nem pensei nisso."
+    co_dev "Yeah... It's ten seconds in the database, and I didn't even think of it."
+
+# game/story/intermissoes/temas_opcionais.rpy:165
+translate english im_corporativo_s6_explica_a_linha_8238e820:
+
+    # co_legado "O prazo vem de um arquivo que o Osvaldo deixava na rede em 2009. Ele trabalhou comigo, já se aposentou. Esse arquivo não está documentado em lugar nenhum, então ela não tinha como saber. O resto você ainda precisa conferir."
+    co_legado "The deadline comes from a file Osvaldo used to leave on the network in 2009. He worked with me, he's retired now. That file isn't documented anywhere, so it had no way of knowing. The rest you still need to check."
+
+# game/story/intermissoes/temas_opcionais.rpy:168
+translate english im_corporativo_s6_explica_a_linha_2f48cc07:
+
+    # co_dev "Vou continuar usando, que me poupou um dia. Só que agora eu confiro no código e nos dados o que ela diz. E já vou anotar essa do arquivo."
+    co_dev "I'll keep using it, it saved me a day. Except now I check what it says against the code and the data. And I'm going to write down that one about the file."

@@ -28,19 +28,19 @@ translate english scene_5_preparacao_entrevista_093ee42c:
 translate english scene_5_preparacao_entrevista_ae4f2d96:
 
     # developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?"
-    developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?"
+    developer_requirements "Good morning! I was starting to think you weren't coming... Is everything okay?"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:44
 translate english scene_5_preparacao_entrevista_bf9b9fdb:
 
     # developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa."
-    developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa."
+    developer_requirements "Don't worry, buses are like that. You're here, that's what counts."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:47
 translate english scene_5_preparacao_entrevista_cc7754d1:
 
     # developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?"
-    developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?"
+    developer_requirements "Relax, I'm not even your boss, I can't get mad at you! Just don't make it a habit, okay?"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:52
 translate english scene_5_preparacao_entrevista_eef9f5cd:
@@ -58,7 +58,7 @@ translate english scene_5_preparacao_entrevista_94aac7c8:
 translate english scene_5_preparacao_entrevista_9d3197a6:
 
     # developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor."
-    developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor."
+    developer_requirements "Aw, thanks! With coffee and company, the day even starts better."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:60
 translate english scene_5_preparacao_entrevista_cdde4bbd:
@@ -76,13 +76,19 @@ translate english scene_5_preparacao_entrevista_d796b2f2:
 translate english scene_5_preparacao_entrevista_4bc350f8:
 
     # developer_requirements "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais."
-    developer_requirements "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais."
+    developer_requirements "You already have the script and the Institute's questionnaire on your laptop. And if an answer leaves you unsure, ask more."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:75
 translate english scene_5_preparacao_entrevista_35608a35:
 
     # "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}"
     "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}"
+
+# game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:83
+translate english scene_5_preparacao_entrevista_fda99610:
+
+    # developer_requirements "Faz pergunta aberta, que rende mais. Pede um caso que aconteceu mesmo, anota o principal e pode perguntar do dia a dia delas. Às vezes o requisito mais importante nem tá no roteiro!"
+    developer_requirements "Ask open questions, you get more out of them. Ask for something that really happened, write down the main points, and feel free to ask about their daily routine. Sometimes the most important requirement isn't even in the script!"
 
 translate english strings:
 
@@ -113,4 +119,3 @@ translate english strings:
     # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:53
     old "Prefiro não tomar café agora."
     new "Prefiro não tomar café agora."
-

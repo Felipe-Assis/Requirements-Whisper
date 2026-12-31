@@ -4,13 +4,13 @@
 translate english scene_18_2_codificacao_final_282f6f9a:
 
     # developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro."
-    developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro."
+    developer_coding "Total focus now. Review as you go, because small details can break the registration too."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:13
 translate english scene_18_2_codificacao_final_dca0a7f3:
 
     # developer_test confident "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!"
-    developer_test confident "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!"
+    developer_test confident "Want to review it together? I'm right here. Two people find more bugs than one!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:16
 translate english scene_18_2_codificacao_final_4bb0d76d:
@@ -22,25 +22,25 @@ translate english scene_18_2_codificacao_final_4bb0d76d:
 translate english scene_18_2_codificacao_final_ef7e728c:
 
     # developer_coding positive "Agora sim. Daqui a um ano você abre esse código e ainda entende."
-    developer_coding positive "Agora sim. Daqui a um ano você abre esse código e ainda entende."
+    developer_coding positive "There we go. A year from now you'll open this code and still understand it."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:38
 translate english scene_18_2_codificacao_final_ad1a66d2:
 
     # developer_test thinking "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais."
-    developer_test thinking "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais."
+    developer_test thinking "Nice! Without validation, any typo gets through. Now it doesn't."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:44
 translate english scene_18_2_codificacao_final_9c330d32:
 
     # developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar."
-    developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar."
+    developer_quality "I'm glad you called me! With clear documentation, support moves faster, and whoever joins the team knows where to start."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:48
 translate english scene_18_2_codificacao_final_0bb5b41d:
 
     # developer_ai positive "Se quiser, eu te passo um script que roda os cenários de teste sozinho!"
-    developer_ai positive "Se quiser, eu te passo um script que roda os cenários de teste sozinho!"
+    developer_ai positive "If you want, I'll give you a script that runs the test scenarios by itself!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:53
 translate english scene_18_2_codificacao_final_cd1691b8:
@@ -88,19 +88,19 @@ translate english scene_18_2_codificacao_final_bbdadc8a:
 translate english scene_18_2_codificacao_final_868ff451:
 
     # developer_requirements "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama."
-    developer_requirements "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama."
+    developer_requirements "Check it against the requirements before you deliver, guys! Any questions, call me."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:77
 translate english scene_18_2_codificacao_final_bd157128:
 
     # developer_coding enthusiastic "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora."
-    developer_coding positive "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora."
+    developer_coding positive "Nice. Everyone sees it in the demo, and anyone with a complaint can say it right there."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:78
 translate english scene_18_2_codificacao_final_c9f47bee:
 
     # developer_test positive "Assim a gente ainda aprende como você resolveu!"
-    developer_test positive "Assim a gente ainda aprende como você resolveu!"
+    developer_test positive "That way we also learn how you solved it!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:83
 translate english scene_18_2_codificacao_final_450b0087:
@@ -112,7 +112,7 @@ translate english scene_18_2_codificacao_final_450b0087:
 translate english scene_18_2_codificacao_final_6b52789d:
 
     # developer_test neutral "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"
-    developer_test thinking "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"
+    developer_test thinking "Letting us know is good, but next time get someone to review it first. It saves everyone a scare!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:93
 translate english scene_18_2_codificacao_final_03f37061:
@@ -160,13 +160,13 @@ translate english scene_18_2_codificacao_final_813b1c09:
 translate english scene_18_2_codificacao_final_b2ab69bb:
 
     # developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso."
-    developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso."
+    developer_quality "Congratulations! It's a joy to see how much care you put into this."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:124
 translate english scene_18_2_codificacao_final_c06b73d7:
 
     # developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?"
-    developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?"
+    developer_ai "Next sprint, shall we automate another piece of this flow?"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:132
 translate english scene_18_2_codificacao_final_1b511769:
@@ -178,13 +178,19 @@ translate english scene_18_2_codificacao_final_1b511769:
 translate english scene_18_2_codificacao_final_fa8893ef:
 
     # "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}"
-    "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}"
+    "{i}At home, you close your laptop earlier than yesterday.{/i}"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:149
 translate english scene_18_2_codificacao_final_eb34320e:
 
     # "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}"
-    "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}"
+    "{i}End of Week 6\n\nThe patient registration was delivered after a good night's sleep.{/i}"
+
+# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:60
+translate english scene_18_2_codificacao_final_2fbadab6:
+
+    # developer_ai "Mas ele só ajuda a achar o bug, tá? Corrigir o que já tá no diff ainda é com você."
+    developer_ai "But it only helps you find the bug, okay? Fixing what's already in the diff is still up to you."
 
 translate english strings:
 
@@ -223,4 +229,3 @@ translate english strings:
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Entrega direto, mas deixa um recado avisando no grupo."
     new "Entrega direto, mas deixa um recado avisando no grupo."
-

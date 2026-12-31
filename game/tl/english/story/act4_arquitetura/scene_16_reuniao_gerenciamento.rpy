@@ -10,43 +10,43 @@ translate english scene_16_reuniao_gerenciamento_45a5bd90:
 translate english scene_16_reuniao_gerenciamento_a233d7a8:
 
     # developer_management "Bom dia, gente. Hoje a gente revisa o cronograma e olha os riscos do projeto. Decidir o que vem primeiro conta tanto quanto codar."
-    developer_management "Bom dia, gente. Hoje a gente revisa o cronograma e olha os riscos do projeto. Decidir o que vem primeiro conta tanto quanto codar."
+    developer_management "Good morning, everyone. Today we're reviewing the schedule and looking at the project risks. Deciding what comes first matters as much as coding."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:16
 translate english scene_16_reuniao_gerenciamento_b2988256:
 
     # developer_requirements "Trouxe a lista de funcionalidades e requisitos, já em ordem de prioridade. Só que nem tudo cabe na primeira entrega."
-    developer_requirements "Trouxe a lista de funcionalidades e requisitos, já em ordem de prioridade. Só que nem tudo cabe na primeira entrega."
+    developer_requirements "I brought the list of features and requirements, already in priority order. But not everything fits in the first delivery."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:18
 translate english scene_16_reuniao_gerenciamento_7552a2f4:
 
     # developer_management "Mas antes eu quero ouvir vocês. Como é que o projeto tá indo até aqui?"
-    developer_management "Mas antes eu quero ouvir vocês. Como é que o projeto tá indo até aqui?"
+    developer_management "But first I want to hear from you. How's the project going so far?"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:27
 translate english scene_16_reuniao_gerenciamento_29e6d711:
 
     # developer_requirements "Bom ouvir isso! Mas se aparecer um obstáculo, anota, mesmo que seja pequeno. Isso cresce rápido."
-    developer_requirements "Bom ouvir isso! Mas se aparecer um obstáculo, anota, mesmo que seja pequeno. Isso cresce rápido."
+    developer_requirements "Good to hear! But if an obstacle comes up, write it down, even a small one. They grow fast."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:29
 translate english scene_16_reuniao_gerenciamento_149d5d7c:
 
     # developer_management "Ótimo. A gente segue nas prioridades do sprint."
-    developer_management "Ótimo. A gente segue nas prioridades do sprint."
+    developer_management "Great. We stick to the sprint priorities."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:32
 translate english scene_16_reuniao_gerenciamento_83d9e061:
 
     # developer_requirements "Que bom que você falou. Vamos olhar o que tá pendente e onde tá travando, antes que o problema cresça."
-    developer_requirements "Que bom que você falou. Vamos olhar o que tá pendente e onde tá travando, antes que o problema cresça."
+    developer_requirements "I'm glad you said something. Let's look at what's pending and where it's stuck, before the problem grows."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:34
 translate english scene_16_reuniao_gerenciamento_a7d97863:
 
     # developer_management "Me passem o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."
-    developer_management "Me passem o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."
+    developer_management "Tell me what's still left to deliver. If something doesn't fit the deadline, we'll talk about the date."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:37
 translate english scene_16_reuniao_gerenciamento_96becb61:
@@ -58,19 +58,19 @@ translate english scene_16_reuniao_gerenciamento_96becb61:
 translate english scene_16_reuniao_gerenciamento_7bb82150:
 
     # developer_management "Se a documentação não tá clara, ou se a gente não tá se falando direito, vale separar um tempo pra acertar isso."
-    developer_management "Se a documentação não tá clara, ou se a gente não tá se falando direito, vale separar um tempo pra acertar isso."
+    developer_management "If the documentation isn't clear, or if we're not communicating well, it's worth setting aside time to fix that."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:43
 translate english scene_16_reuniao_gerenciamento_3269e592:
 
     # developer_management "E o prazo? Alguém acha que o cronograma tá ficando apertado?"
-    developer_management "E o prazo? Alguém acha que o cronograma tá ficando apertado?"
+    developer_management "What about the deadline? Does anyone think the schedule is getting tight?"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:48
 translate english scene_16_reuniao_gerenciamento_e03ba09c:
 
     # developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data."
-    developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data."
+    developer_coding "Some tasks grew along the way. We can split a few, but for others I think we'll have to change the date."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:50
 translate english scene_16_reuniao_gerenciamento_94348449:
@@ -82,25 +82,25 @@ translate english scene_16_reuniao_gerenciamento_94348449:
 translate english scene_16_reuniao_gerenciamento_db5de1d2:
 
     # developer_ai "Se quiserem, eu faço um alerta automático de progresso e de pendência."
-    developer_ai "Se quiserem, eu faço um alerta automático de progresso e de pendência."
+    developer_ai "If you want, I can make an automatic alert for progress and pending items."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:55
 translate english scene_16_reuniao_gerenciamento_1e7ea4e5:
 
     # developer_management "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência."
-    developer_management "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência."
+    developer_management "Nice, that way nobody gets caught off guard. And bring me any questions before they become urgent."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:58
 translate english scene_16_reuniao_gerenciamento_f13fa2e8:
 
     # developer_test "Gosto assim! Têm mais cenário de teste pra mim? Eu topo."
-    developer_test "Gosto assim! Têm mais cenário de teste pra mim? Eu topo."
+    developer_test "That's what I like to hear! Got any more test scenarios for me? I'm in."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:60
 translate english scene_16_reuniao_gerenciamento_cb567fab:
 
     # developer_management "Só cuidado pra não encurtar demais e depois faltar tempo pra testar."
-    developer_management "Só cuidado pra não encurtar demais e depois faltar tempo pra testar."
+    developer_management "Just be careful not to shorten it too much and then run out of time to test."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:69
 translate english scene_16_reuniao_gerenciamento_dfb9f2e5:
@@ -112,79 +112,79 @@ translate english scene_16_reuniao_gerenciamento_dfb9f2e5:
 translate english scene_16_reuniao_gerenciamento_9c2929bb:
 
     # developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela."
-    developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela."
+    developer_ai "Which task do you want to track first? I'll try an automatic alert on it."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:80
 translate english scene_16_reuniao_gerenciamento_f0064e3c:
 
     # developer_management "Faz sentido. A gente entrega o que mais importa e já mostra resultado."
-    developer_management "Faz sentido. A gente entrega o que mais importa e já mostra resultado."
+    developer_management "Makes sense. We deliver what matters most and already have something to show."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:81
 translate english scene_16_reuniao_gerenciamento_7271463c:
 
     # developer_requirements "Só que esses requisitos têm que ficar bem refinados, senão a gente vai fazer duas vezes!"
-    developer_requirements "Só que esses requisitos têm que ficar bem refinados, senão a gente vai fazer duas vezes!"
+    developer_requirements "But those requirements have to be well refined, or we'll end up doing everything twice!"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:86
 translate english scene_16_reuniao_gerenciamento_8c10f9c4:
 
     # developer_management "Entregar rápido anima o time. Mas não dá pra perder de vista o que é mais crítico."
-    developer_management "Entregar rápido anima o time. Mas não dá pra perder de vista o que é mais crítico."
+    developer_management "Delivering fast lifts the team's mood. But we can't lose sight of what's most critical."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:87
 translate english scene_16_reuniao_gerenciamento_07cb1939:
 
     # developer_requirements "Cuidado pra tarefa grande não ficar toda pro final, hein?"
-    developer_requirements "Cuidado pra tarefa grande não ficar toda pro final, hein?"
+    developer_requirements "Be careful not to leave all the big tasks for the end, okay?"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:92
 translate english scene_16_reuniao_gerenciamento_5570f4dc:
 
     # developer_management "Gosto da ideia. Em dupla, um ensina o outro."
-    developer_management "Gosto da ideia. Em dupla, um ensina o outro."
+    developer_management "I like the idea. In pairs, people teach each other."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:93
 translate english scene_16_reuniao_gerenciamento_1d4fd908:
 
     # developer_requirements "Gostei também, ninguém fica com o peso todo nas costas!"
-    developer_requirements "Gostei também, ninguém fica com o peso todo nas costas!"
+    developer_requirements "I like it too, nobody has to carry it all alone!"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:105
 translate english scene_16_reuniao_gerenciamento_4386b88c:
 
     # developer_management "Ótimo. Se a gente se fala todo dia, problema nenhum chega de surpresa."
-    developer_management "Ótimo. Se a gente se fala todo dia, problema nenhum chega de surpresa."
+    developer_management "Great. If we talk every day, no problem comes as a surprise."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:106
 translate english scene_16_reuniao_gerenciamento_5deaa2ba:
 
     # developer_requirements "Surgiu dúvida, a gente já resolve na hora!"
-    developer_requirements "Surgiu dúvida, a gente já resolve na hora!"
+    developer_requirements "If a question comes up, we solve it right there!"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:111
 translate english scene_16_reuniao_gerenciamento_aea5f17b:
 
     # developer_management "Boa. Toda semana a gente olha de novo, e ninguém esquece os pontos críticos."
-    developer_management "Boa. Toda semana a gente olha de novo, e ninguém esquece os pontos críticos."
+    developer_management "Nice. We look at it again every week, and nobody forgets the critical points."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:112
 translate english scene_16_reuniao_gerenciamento_60b255ed:
 
     # developer_requirements "Cada um podia anotar também os riscos que enxerga nas próprias tarefas."
-    developer_requirements "Cada um podia anotar também os riscos que enxerga nas próprias tarefas."
+    developer_requirements "Everyone could also write down the risks they see in their own tasks."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:117
 translate english scene_16_reuniao_gerenciamento_76d4dc7a:
 
     # developer_management "O time é bom, eu confio. Só não quero a gente vivendo de apagar incêndio."
-    developer_management "O time é bom, eu confio. Só não quero a gente vivendo de apagar incêndio."
+    developer_management "The team is good, I trust them. I just don't want us living on putting out fires."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:118
 translate english scene_16_reuniao_gerenciamento_b285190f:
 
     # developer_requirements "A experiência ajuda, mas eu ainda prefiro ter um plano."
-    developer_requirements "A experiência ajuda, mas eu ainda prefiro ter um plano."
+    developer_requirements "Experience helps, but I still prefer having a plan."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:127
 translate english scene_16_reuniao_gerenciamento_a08dfaf3:
@@ -196,25 +196,79 @@ translate english scene_16_reuniao_gerenciamento_a08dfaf3:
 translate english scene_16_reuniao_gerenciamento_85a7ae80:
 
     # developer_requirements "Cronograma fechado! Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."
-    developer_requirements "Cronograma fechado! Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."
+    developer_requirements "Schedule done! I'll write down what goes in first and what we agreed to do if there's trouble."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:132
 translate english scene_16_reuniao_gerenciamento_494b6416:
 
     # developer_management "Agora, na prática: pra primeira entrega, a equipe dá conta de dois itens. Só dois."
-    developer_management "Agora, na prática: pra primeira entrega, a equipe dá conta de dois itens. Só dois."
+    developer_management "Now, in practice: for the first delivery, the team can handle two items. Just two."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:138
 translate english scene_16_reuniao_gerenciamento_62af1165:
 
     # developer_quality "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade."
-    developer_quality "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade."
+    developer_quality "Put everything on our wiki, guys! Whoever joins later will need it. Management documentation is quality too."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:146
 translate english scene_16_reuniao_gerenciamento_2eb52837:
 
     # "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
     "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:21
+translate english scene_16_reuniao_gerenciamento_37a58a0b:
+
+    # developer_management "Se a semana pesou, me fala. O descanso de vocês também entra no planejamento."
+    developer_management "If the week was heavy, tell me. Your rest is part of the planning too."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:29
+translate english scene_16_reuniao_gerenciamento_9988efec:
+
+    # developer_management "Mudou uma coisa desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação, na próxima rodada, como a gente combinou com a [NOME_DOUTORA_1]. Data ninguém prometeu."
+    developer_management "One thing changed since the architecture meeting: the Adeus Cigarro integration went on the schedule as research, in the next round, as we agreed with [NOME_DOUTORA_1]. Nobody promised a date."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:31
+translate english scene_16_reuniao_gerenciamento_0fbe077a:
+
+    # developer_management "Mudou uma coisa desde a reunião de arquitetura: eu reservei dois dias pra investigar a integração com o Adeus Cigarro, e a primeira entrega ficou pra depois, como a gente combinou com a [NOME_DOUTORA_1]."
+    developer_management "One thing changed since the architecture meeting: I set aside two days to look into the Adeus Cigarro integration, and the first delivery got pushed back, as we agreed with [NOME_DOUTORA_1]."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:118
+translate english scene_16_reuniao_gerenciamento_05d847bd:
+
+    # developer_requirements "Na entrevista, as doutoras confirmaram duas coisas que atrapalham muito: perder o histórico quando o sistema trava e calcular a escala HAD na mão."
+    developer_requirements "In the interview, the doctors confirmed two things that really get in their way: losing the history when the system freezes and scoring the HAD scale by hand."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:120
+translate english scene_16_reuniao_gerenciamento_906bb168:
+
+    # developer_management "Monta o plano pra gente? Quais itens entram?"
+    developer_management "Will you put the plan together for us? Which items go in?"
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:133
+translate english scene_16_reuniao_gerenciamento_cea778aa:
+
+    # developer_management "O extra pode até ser bom, mas a vaga vai primeiro pro que já foi confirmado."
+    developer_management "The extra might be good, but the slots go first to what's already confirmed."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:136
+translate english scene_16_reuniao_gerenciamento_ff767a2a:
+
+    # developer_requirements "As duas vagas foram pra extras. Os gráficos 3D nem passaram na inspeção, lembra? E a integração não tá no que a gente combinou pra essa entrega."
+    developer_requirements "Both slots went to extras. The 3D charts didn't even pass the inspection, remember? And the integration isn't part of what we agreed for this delivery."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:137
+translate english scene_16_reuniao_gerenciamento_93bbfed3:
+
+    # developer_management "Na primeira entrega, o que pesa é o problema que as doutoras já têm hoje."
+    developer_management "In the first delivery, what counts is the problem the doctors already have today."
+
+# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:186
+translate english scene_16_reuniao_gerenciamento_d5a7f2c6:
+
+    # developer_management "Vamos manter esse ritmo. Se alguma coisa travar, me chama e eu vejo quem pode resolver."
+    developer_management "Let's keep this pace. If anything gets stuck, call me and I'll find someone who can fix it."
 
 translate english strings:
 
@@ -281,4 +335,3 @@ translate english strings:
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:99
     old "Confiar no time para resolver problemas conforme eles aparecem."
     new "Confiar no time para resolver problemas conforme eles aparecem."
-

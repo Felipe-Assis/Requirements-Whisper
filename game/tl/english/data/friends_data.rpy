@@ -42,3 +42,6 @@ translate english strings:
     old "Jovem médica."
     new "Jovem médica."
 
+    # game/data/friends_data.rpy:118
+    old "Mês que vem tem teste de usabilidade com o pessoal do primeiro ano. Quer assistir?"
+    new "Next month there's a usability test with the first-year students. Want to come watch?"

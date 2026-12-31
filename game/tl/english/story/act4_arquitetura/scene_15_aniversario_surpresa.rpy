@@ -1,4 +1,4 @@
-# TODO: Translation updated at 2026-06-06 18:51
+﻿# TODO: Translation updated at 2026-06-06 18:51
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:8
 translate english scene_15_aniversario_surpresa_6270d873:
@@ -16,13 +16,13 @@ translate english scene_15_aniversario_surpresa_c6dcc206:
 translate english scene_15_aniversario_surpresa_fc3d49d3:
 
     # developer_requirements "Gente, acho que ninguém lembrou do bolo... Se der tempo, dá pra improvisar alguma coisa."
-    developer_requirements "Gente, acho que ninguém lembrou do bolo... Se der tempo, dá pra improvisar alguma coisa."
+    developer_requirements "Guys, I don't think anyone remembered the cake... If there's time, we can improvise something."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:15
 translate english scene_15_aniversario_surpresa_f41995c2:
 
     # developer_ai "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?"
-    developer_ai "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?"
+    developer_ai "If everyone brings a little something sweet, that's already a party! Who can go get soda?"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:17
 translate english scene_15_aniversario_surpresa_9e25f8ae:
@@ -34,7 +34,7 @@ translate english scene_15_aniversario_surpresa_9e25f8ae:
 translate english scene_15_aniversario_surpresa_80875d3c:
 
     # developer_quality "Genial! O bolo é o principal, todo mundo vai adorar."
-    developer_quality "Genial! O bolo é o principal, todo mundo vai adorar."
+    developer_quality "Brilliant! The cake is the main thing, everyone's going to love it."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:32
 translate english scene_15_aniversario_surpresa_168b2fee:
@@ -46,7 +46,7 @@ translate english scene_15_aniversario_surpresa_168b2fee:
 translate english scene_15_aniversario_surpresa_63a0e290:
 
     # developer_project "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar."
-    developer_project "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar."
+    developer_project "Nice. People keep cards. I'll help draw it."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:44
 translate english scene_15_aniversario_surpresa_2553081b:
@@ -64,31 +64,31 @@ translate english scene_15_aniversario_surpresa_0cdc10ce:
 translate english scene_15_aniversario_surpresa_1d070892:
 
     # developer_quality "Ai, adorei! Com balão já fica com cara de festa."
-    developer_quality "Ai, adorei! Com balão já fica com cara de festa."
+    developer_quality "Aw, I love it! With balloons it already looks like a party."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:61
 translate english scene_15_aniversario_surpresa_3e8d94f5:
 
     # developer_coding "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos."
-    developer_coding "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos."
+    developer_coding "How nostalgic! Good idea, we'll have a good laugh together."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:66
 translate english scene_15_aniversario_surpresa_cfa1e7b2:
 
     # developer_requirements "Vai ficar demais! E todo mundo ajudou, do jeitinho que a gente gosta."
-    developer_requirements "Vai ficar demais! E todo mundo ajudou, do jeitinho que a gente gosta."
+    developer_requirements "This is going to be great! And everyone pitched in, just the way we like it."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:73
 translate english scene_15_aniversario_surpresa_cf020e1e:
 
     # "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}"
-    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}"
+    "{i}The room is quickly closed off to set up the surprise. Everyone takes care of something: cake, balloons, music, cards. In no time, everything is ready.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:78
 translate english scene_15_aniversario_surpresa_750c29c5:
 
     # developer_security "Pessoal? Por que tá tudo tão quieto aqui...?"
-    developer_security "Pessoal? Por que tá tudo tão quieto aqui...?"
+    developer_security "Guys? Why is it so quiet in here...?"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:80
 translate english scene_15_aniversario_surpresa_66a50a58:
@@ -106,7 +106,7 @@ translate english scene_15_aniversario_surpresa_0f17000d:
 translate english scene_15_aniversario_surpresa_65ddeecd:
 
     # developer_test "Tudo de bom, cara! E nenhum sistema invadido esse ano!"
-    developer_test "Tudo de bom, cara! E nenhum sistema invadido esse ano!"
+    developer_test "All the best, man! And zero hacked systems this year!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:88
 translate english scene_15_aniversario_surpresa_23f06b60:
@@ -124,43 +124,67 @@ translate english scene_15_aniversario_surpresa_5067200d:
 translate english scene_15_aniversario_surpresa_8258b5e3:
 
     # developer_security "Nossa, gente... Eu nem sei o que dizer. Vocês são demais!"
-    developer_security "Nossa, gente... Eu nem sei o que dizer. Vocês são demais!"
+    developer_security "Wow, guys... I don't even know what to say. You're amazing!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:105
 translate english scene_15_aniversario_surpresa_71fa9fc7:
 
     # developer_security "Valeu, de verdade. É muito bom trabalhar com você."
-    developer_security "Valeu, de verdade. É muito bom trabalhar com você."
+    developer_security "Thanks, really. It's great working with you."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:110
 translate english scene_15_aniversario_surpresa_9a810cff:
 
     # developer_quality "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério."
-    developer_quality "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério."
+    developer_quality "Haha, nice! Go ahead and test a big slice, quality control is serious around here."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:115
 translate english scene_15_aniversario_surpresa_0db112cd:
 
     # developer_ai "Nossa, essa é piada de deploy em sexta à noite!"
-    developer_ai "Nossa, essa é piada de deploy em sexta à noite!"
+    developer_ai "Wow, that's a Friday-night-deploy kind of joke!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:125
 translate english scene_15_aniversario_surpresa_4b7dfeb7:
 
     # "{i}No fim do dia, todos se despedem com abraços.{/i}"
-    "{i}No fim do dia, todos se despedem com abraços.{/i}"
+    "{i}At the end of the day, everyone says goodbye with hugs.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:129
 translate english scene_15_aniversario_surpresa_b64932b0:
 
     # "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}"
-    "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}"
+    "{i}Later, at home, you drop your backpack on the chair and sit down.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:146
 translate english scene_15_aniversario_surpresa_cbb316fc:
 
     # "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}"
-    "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}"
+    "{i}End of Week 4\n\nThe team chose the architecture and still pulled off [NOME_DEVELOPER_SECURITY]'s party.{/i}"
+
+# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:131
+translate english scene_15_aniversario_surpresa_786db153:
+
+    # developer_security "E eu juro que olhei pra dentro e não vi ninguém."
+    developer_security "And I swear I looked inside and didn't see anyone."
+
+# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:197
+translate english scene_15_shiu_ad900a2a:
+
+    # developer_quality "O [NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu! Da porta dá pra ver a sala inteira."
+    developer_quality "[NOME_DEVELOPER_SECURITY] is back in ten minutes and nobody's hidden yet! You can see the whole room from the door."
+
+# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:201
+translate english scene_15_shiu_dc206513:
+
+    # developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo, isso rende dez minutos, fácil."
+    developer_coding "I'll hold him up in the hallway. I'll ask about his new keyboard, that's good for ten minutes, easy."
+
+# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:212
+translate english scene_15_shiu_d41e9f02:
+
+    # developer_quality "Combinado. Cada um acha um canto e reza pro [NOME_DEVELOPER_AI] não rir."
+    developer_quality "Deal. Everyone find a corner and pray that [NOME_DEVELOPER_AI] doesn't laugh."
 
 translate english strings:
 
@@ -211,4 +235,3 @@ translate english strings:
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
     new "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
-

@@ -148,19 +148,19 @@ translate english scene_17_tarde_estudos_tecnicos_354b2bf4:
 translate english scene_17_tarde_estudos_tecnicos_c4cf07e1:
 
     # developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!"
-    developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!"
+    developer_quality "Oh, I have a checklist template for reviewing requirements and code. I'll email it to you!"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:114
 translate english scene_17_tarde_estudos_tecnicos_af359fe0:
 
     # developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico."
-    developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico."
+    developer_ai "Up for a call? I'll open some notebooks on classification, on clustering, and even some real examples of medical exam prediction."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:115
 translate english scene_17_tarde_estudos_tecnicos_0acf9764:
 
     # developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!"
-    developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!"
+    developer_ai "Oh, and there are loads of public datasets for you to play with algorithms without worrying!"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:120
 translate english scene_17_tarde_estudos_tecnicos_4baa9303:
@@ -172,19 +172,37 @@ translate english scene_17_tarde_estudos_tecnicos_4baa9303:
 translate english scene_17_tarde_estudos_tecnicos_76d475db:
 
     # developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido."
-    developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido."
+    developer_test "Want to review some tests? Call me! You pick it up much faster with practice."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:127
 translate english scene_17_tarde_estudos_tecnicos_79c995fa:
 
     # "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
-    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
+    "{i}Later, at home, you compare your notes with your class material. The part about risks is easier to understand after the meeting.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:140
 translate english scene_17_tarde_estudos_tecnicos_3ea72cf3:
 
     # "Fim da Semana 5"
-    "Fim da Semana 5"
+    "End of Week 5"
+
+# game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:142
+translate english scene_17_tarde_estudos_tecnicos_79d507c9:
+
+    # developer_test "Aliás, já que você tá aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado no requisito de onde veio e no teste que cobre."
+    developer_test "Actually, since you're here: will you put together the traceability board for the first delivery with me? Each criterion linked to the requirement it came from and the test that covers it."
+
+# game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:147
+translate english scene_17_tarde_estudos_tecnicos_5bbe9fef:
+
+    # developer_test "C3 sem teste... Bem visto! Hoje mesmo eu escrevo um que tenta abrir o histórico com o perfil da recepção. Amanhã já entra na pipeline."
+    developer_test "C3 with no test... Good eye! I'll write one today that tries to open the history with the front desk profile. Tomorrow it's in the pipeline."
+
+# game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:172
+translate english scene_17_tarde_estudos_tecnicos_bba0cb34:
+
+    # doutora_2 "(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
+    doutora_2 "(message) I found a way to do the group summaries so much faster! I'll tell you on Monday 🙂"
 
 translate english strings:
 
@@ -280,3 +298,10 @@ translate english strings:
     old "Vou pesquisar sozinho(a) por enquanto."
     new "Vou pesquisar sozinho(a) por enquanto."
 
+    # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:118
+    old "Quer se aprofundar em alguma coisa?"
+    new "Want to go deeper into something?"
+
+    # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:10
+    old "Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
+    new "I found a way to do the group summaries so much faster! I'll tell you on Monday 🙂"

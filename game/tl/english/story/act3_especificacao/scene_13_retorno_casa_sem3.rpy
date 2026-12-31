@@ -4,7 +4,7 @@
 translate english scene_13_retorno_casa_sem3_b8360a73:
 
     # "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
-    "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
+    "{i}Friday night. The bus is full, but you find a seat and put your headphones on, watching the city lights.{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:10
 translate english scene_13_retorno_casa_sem3_406ccac4:
@@ -52,5 +52,16 @@ translate english scene_13_retorno_casa_sem3_282b41cd:
 translate english scene_13_retorno_casa_sem3_5c1b70b4:
 
     # "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar."
-    "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar."
+    "End of Week 3\n\nThe document now says what to do if the Fagerström score comes out as 11: reject it."
 
+# game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:10
+translate english scene_13_retorno_casa_sem3_3f0b7368:
+
+    # "{i}É sexta à noite. Já em casa, você tira o notebook da mochila.{/i}"
+    "{i}It's Friday night. Back home, you take your laptop out of your backpack.{/i}"
+
+# game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:65
+translate english scene_13_retorno_casa_sem3_b379c224:
+
+    # developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"
+    developer_requirements "(group message) Guys, the document looks great! Thanks for helping with the review. Next week we talk about architecture 🙂"
