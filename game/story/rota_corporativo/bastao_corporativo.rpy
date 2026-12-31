@@ -4,23 +4,23 @@
 # efeito do primeiro e o que fez falta: os textos ficam aqui, prontos para quem monta a conversa.
 
 init python:
+    # "arquivo" não tem "falta": é o último da ordem, e dois avisos nunca cobrem os três de cima.
     CO_BASTAO = {
         "modelo": {
             "aviso": _("Antes de reabrir chamado de senha, olhe o histórico. A rotina das 72 h deixa a descrição padrão."),
             "efeito": _("Achou a descrição padrão no histórico antes de reabrir um chamado de senha. Nem me chamou."),
             "falta": _("Reabriu três chamados de senha de uma vez. Aí abriu o histórico e viu que tinha sido a rotina.")},
         "manaus": {
-            "aviso": _("Chamado de Manaus aparece com uma hora a mais no relatório. A culpa é do fuso."),
+            "aviso": _("No relatório de Manaus, a senha parece levar 73 horas. Confira o fuso."),
             "efeito": _("Viu 73 horas no relatório do Norte e foi direto no fuso. O [NOME_CO_LEGADO] ficou todo bobo."),
-            "falta": _("O relatório de Manaus pegou. Foi uma hora atrás do [NOME_CO_LEGADO] por causa de uma hora.")},
+            "falta": _("Passou uma hora procurando o [NOME_CO_LEGADO] por causa daquela hora a mais.")},
         "espacos": {
             "aviso": _("No SGC, três espaços contam como descrição. Abra o chamado antes de acreditar em Resolvido."),
             "efeito": _("Abriu um Resolvido antigo do SGC e achou três espaços. Ligou pra pessoa antes de ela reclamar."),
             "falta": _("Acreditou num Resolvido do SGC, e eram três espaços. A pessoa ligou brava, mas deu tempo de arrumar.")},
         "arquivo": {
             "aviso": _("Achou uma regra velha no SGC? Passe na sala do arquivo antes de tirar. Leve café para o [NOME_CO_LEGADO]."),
-            "efeito": _("Achou uma regra de 2012 e foi no arquivo antes de tirar. Voltou com poeira na manga e com o motivo."),
-            "falta": _("Ia tirar uma regra de 2012. O [NOME_CO_LEGADO] ouviu do corredor e levou todo mundo pro arquivo.")},
+            "efeito": _("Achou uma regra de 2012 e foi no arquivo antes de tirar. Voltou com poeira na manga e com o motivo.")},
     }
     CO_BASTAO_ORDEM = ("modelo", "manaus", "espacos", "arquivo")
 
@@ -36,10 +36,22 @@ init python:
                   "espacos": __("os três espaços"), "arquivo": __("as regras velhas do SGC")}
         return __("Na sua mesa ficou um bilhete sobre {a} e {b}.").format(a=curtos[dados[0]], b=curtos[dados[1]]) if dados else ""
 
+    def co_bastao_marcar(aviso):
+        lista = store.co_bastao_rascunho
+        store.co_bastao_rascunho = [a for a in lista if a != aviso] if aviso in lista else (lista + [aviso])[:2]
+
+    def co_bastao_alt(aviso):
+        lista = store.co_bastao_rascunho
+        lugar = "" if aviso not in lista else __("Primeiro aviso. ") if lista[0] == aviso else __("Segundo aviso. ")
+        return lugar + renpy.substitute(__(CO_BASTAO[aviso]["aviso"]))
+
+# O papel ainda na mão, na ordem. Fica no save: quem salva no meio volta com ele escrito.
+default co_bastao_rascunho = []
+
 screen co_bastao_bilhete():
     modal True
     zorder 60
-    default escolhidos = []
+    $ escolhidos = co_bastao_rascunho
     $ tam = 32 if texto_maior_ativo() else 27
     add Solid("#05080bb8")
     frame:
@@ -61,7 +73,8 @@ screen co_bastao_bilhete():
                     selected (aviso in escolhidos)
                     sensitive (aviso in escolhidos or len(escolhidos) < 2)
                     default_focus (i == 0)
-                    action SetScreenVariable("escolhidos", [a for a in escolhidos if a != aviso] if aviso in escolhidos else escolhidos + [aviso])
+                    action Function(ui_manter_tela, co_bastao_marcar, aviso)
+                    alt co_bastao_alt(aviso)
     fixed:
         pos (1250, 110)
         xysize (580, 660)
@@ -94,6 +107,7 @@ label co_18_sua_mesa:
     $ corp_foco("co_dev", 1.14, t=2.0)
     co_dev "Segunda que vem chega gente nova pra essa mesa. Deixa uns avisos aí. Dois, que papel comprido ninguém lê."
     $ cam25_sai(0)
+    $ co_bastao_rascunho = []
     window hide
     call screen co_bastao_bilhete
     window auto
