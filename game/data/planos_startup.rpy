@@ -304,7 +304,8 @@ init 2 python:
         partes = [(0, 0), Solid("#0000", xysize=(1000, 1500))]
         for i, texto in enumerate(caixas):
             y = 20 + i * 370
-            partes += [(40, y), _qc_contorno(920, 230, azul, 14), (90, y + 40), _qc_texto(texto, 118, azul)]
+            tamanho = 100 if etapa == 2 and i == 3 else 118
+            partes += [(40, y), _qc_contorno(920, 230, azul, 14), (90, y + 99 - tamanho // 2), _qc_texto(texto, tamanho, azul)]
             if i < 3:
                 partes += [(430, y + 205), _qc_texto("↓", 130, azul)]
         store.quadro_cena_id = ""
