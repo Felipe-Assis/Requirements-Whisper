@@ -79,7 +79,7 @@ init python:
             return
         marcados = [r for r in RECADOS if r.get("marcado") and r["semana"] == 8 and r["rota"] == current_route()
                     and not papo_entregue(r["de"], "chega:" + r["id"])]
-        if len(recados_da_semana()) + len(marcados) < RECADOS_POR_SEMANA:
+        if len(recados_da_semana()) + len(marcados) + len(recados_reservas()) < RECADOS_POR_SEMANA:
             store.jogos_conversas.add("joice_frescobol")
             recados_entregar("jogos_joice")
 

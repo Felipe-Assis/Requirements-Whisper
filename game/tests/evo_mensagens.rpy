@@ -25,8 +25,9 @@ init python in rw_msg:
             if cid not in store.CEL_GRUPOS:
                 assuntos = set()
                 for m in mensagens:
-                    # Recado de quem ligou, áudio da Vó e o bilhete do epílogo ficam fora da conta.
-                    if m["id"].startswith(("lig_", "vo_", "bastao:")):
+                    # Ficam fora a chamada perdida, o recado deixado logo depois de ligar, o áudio que já se
+                    # ouviu na abertura e o bilhete do epílogo. Os outros áudios da Vó e o Davi da semana 7 contam.
+                    if m["id"].split(":")[0] in ("vo_perdida", "lig_davi_s6", "lig_vinicius_s7", "lig_cesar_s6", "vo_gaveta", "bastao"):
                         continue
                     partes = m["id"].replace("chega:", "").split(":")
                     # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
@@ -186,6 +187,30 @@ testsuite evo_mensagens:
                 store.amizade_joice = pontos
                 assert recados_cabe() == cabe, (store.namoro_estado, pontos)
                 assert (recado_proximo() is not None) == cabe
+
+    # Joice escreve no almoço da semana 2 e completa as três com a Vó e a Bia: Otávio pergunta ao vivo.
+    testcase semana_2_e_7_da_startup:
+        run Start()
+        pause until screen "say"
+        python hide:
+            store.joice_conhecida, store.joice_projetos = True, {}
+            rw_msg.preparar("startup", 2)
+            assert recados_cabe("horario")
+            conversa_entregar("joice", "chega:joice_st_s2", "joice", "Oi")
+            assert not recados_cabe("horario") and recados_cabe("caderno")
+            store.st_horario_ao_vivo = True
+            assert set(recados_reservas()) == {"vo", "caderno"}
+            # Na 7, com Bia, Davi e o apoio, a loja também vira conversa ao vivo. Sem ter perguntado do total, Davi não guarda lugar.
+            rw_msg.preparar("startup", 7)
+            store.namoro_estado = "namoro"
+            conversa_entregar("st_estudante", "chega:st_s7_conta", "st_estudante", "Oi")
+            assert recados_cabe("loja")
+            store.ligacoes = {"davi_s6": "total"}
+            assert not recados_cabe("loja")
+            conversa_entregar("st_mobile", "chega:st_s7_davi", "st_mobile", "pô")
+            assert not recados_cabe("loja")
+            store.st_loja_ao_vivo = True
+            assert set(recados_reservas()) == {"apoio"} and recados_cabe("apoio")
 
     # O sonho de César vem depois do pombo de Joseph, se o apoio e o risoto deixarem lugar.
     testcase cesar_quando_sobra_lugar:
@@ -648,7 +673,8 @@ testsuite evo_mensagens:
             $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você.", "Tento resolver por conta própria"], mapa="favores", favores=["jardim_joice:" + e for e in FAVORES_JARDIM] + autopiloto.alvos_de(FAVORES_COM_JOICE), joice=True)
             $ autopiloto.ap.celular_joice = 1
         elif eval jeito == "cheio":
-            $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria"], joice=True)
+            # Perguntar do total na ligação de Davi faz com que ele escreva na semana 7, a mais cheia da Startup.
+            $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria", "E o total, mudou?"], joice=True)
         else:
             $ autopiloto.ligar(rota, "ultima", forcar=["Responder depois", "Deixar"], mapa="pular")
         run Start()
@@ -668,7 +694,12 @@ testsuite evo_mensagens:
             assert eval ("developer_test", "chega:sa_s7_cesar") in rw_msg.por_semana()[7]
         if eval rota == "corporativo":
             assert eval ("co_solicitante", "chega:co_s8_edson") in rw_msg.por_semana()[8] and "wiki" in rw_apps("celular", rota, 8)
+        assert eval ("vo", "chega:vo_s2") in rw_msg.por_semana()[2] and ("vo", "chega:vo_s8") in rw_msg.por_semana()[8]
         if eval rota == "startup":
+            # O que não coube no celular aconteceu ao vivo, e uma vez só.
+            assert eval papo_entregue("st_techlead", "chega:st_s2_horario") != st_horario_ao_vivo
+            assert eval papo_entregue("st_ceo", "chega:st_s7_loja") != st_loja_ao_vivo
+            assert eval jeito != "cheio" or (st_horario_ao_vivo and ("st_mobile", "chega:st_s7_davi") in rw_msg.por_semana()[7])
             assert eval ("st_qualidade", "chega:st_s8_lorena") in rw_msg.por_semana()[8]
             assert eval conversa_mensagens("st_estudante") and papo_entregue("st_estudante", "st_s7_conta:2") and papo_entregue("grupo_startup", "st_s3_checklist:foto")
         assert eval any(m["foto"] and renpy.loadable(m["foto"]) for m in rw_conversas["grupo_" + rota])

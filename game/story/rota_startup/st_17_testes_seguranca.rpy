@@ -224,9 +224,15 @@ label st_17_testes_seguranca:
 
     $ cam25_sai()
     if ligacoes.get("davi_s6") == "total":
+        "{i}Você manda uma mensagem pro [NOME_ST_MOBILE] contando o que aconteceu com o total.{/i}"
+        $ papo_responder("st_mobile", "st_s7_davi:eu", _("A Lorena achou um erro: o gasto entra na lista, mas o total só muda depois de fechar e abrir o app"))
         call mensagem_recebida_entrada("st_mobile") from _st17_ligacao_davi
-        st_mobile "(mensagem) pô, eu vi isso no sábado. vc até perguntou. eu botei a culpa no túnel"
-        $ papo_guardar("st_mobile", "lig_davi_s7")
+        if "davi_s6" in ligacoes_mudaram:
+            st_mobile "(mensagem) pô, eu vi isso no domingo. vc até perguntou. eu botei a culpa no túnel"
+        else:
+            st_mobile "(mensagem) pô, eu vi isso no sábado. vc até perguntou. eu botei a culpa no túnel"
+        $ papo_guardar("st_mobile", "chega:st_s7_davi")
+        "{i}Você vira a tela pra [NOME_ST_QUALIDADE] ler.{/i}"
         st_qualidade "Ele viu? Primeiro eu brigo com o túnel, segundo eu brigo com ele."
     menu (tipo="conversa"):
         "Como você ataca o bug do modo avião?"

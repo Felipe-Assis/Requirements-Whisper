@@ -3,9 +3,11 @@
 # RECADOS: mensagens que alguém manda para quem joga, e o que as cenas guardam no Papo
 # -------------------------------
 # Cada conversa que uma pessoa começa conta uma vez na semana, até três, namoro e apoio incluídos.
-# Grupo, ligação (com o recado de quem ligou, "lig_"), áudio da Vó ("vo_"), e-mail, resposta e aviso de
-# aplicativo não contam. Quem tem dia marcado na história
-# reserva o lugar (recados_reservas); o recado de rotina que não coube tenta de novo até a semana 7.
+# Grupo, e-mail, resposta e aviso de aplicativo não contam. Também não contam a chamada perdida ("vo_perdida"),
+# o recado que alguém deixa logo depois de ligar ("lig_"), o áudio que já se ouviu na abertura ("vo_gaveta") e
+# o bilhete do epílogo ("bastao:"). Os áudios que a Vó manda por conta dela contam, com "chega:".
+# Quem tem dia marcado na história reserva o lugar (recados_reservas); o recado de rotina que não coube tenta
+# de novo até a semana 7. Se falta lugar para um marcado, a cena conta a mesma coisa ao vivo (Otávio na 2, Vinícius na 7).
 #
 # O ID que começa com "chega:" marca quem começou a conversa; os outros são a continuação dela.
 #
@@ -175,6 +177,13 @@ init 7 python:
     def recados_reservas():
         """{conversa: quem manda} do que a história já marcou para esta semana e ainda não chegou."""
         semana, saida = chat_semana_contexto(), {}
+        if semana in (2, 8) and not papo_entregue("vo", "chega:vo_s%d" % semana):
+            saida["vo"] = "vo"
+        if semana == 2 and current_route() == "startup":
+            if not papo_entregue("st_estudante", "chega:st_s2_caderno"):
+                saida["caderno"] = "st_estudante"
+            if not papo_entregue("st_techlead", "chega:st_s2_horario") and not store.st_horario_ao_vivo:
+                saida["horario"] = "st_techlead"
         if semana == 1 and momento_falta("mangas") and joice_conhece():
             saida["blusa"] = "joice"
         # A foto do sábado. Quem já escolheu não guarda mais o lugar: ela chega na mesma noite.
@@ -201,7 +210,10 @@ init 7 python:
             # Quem começa a namorar no encontro deste fim de semana recebe o apoio na mesma noite.
             if "entrega" not in store.namoro_reacoes_vistas and _namoro_ainda_cabe():
                 saida["apoio"] = "joice"
-            if current_route() == "startup" and not papo_entregue("st_ceo", "chega:st_s7_loja"):
+            # Davi só escreve se você perguntou do total na ligação da semana 6.
+            if current_route() == "startup" and store.ligacoes.get("davi_s6") == "total" and not papo_entregue("st_mobile", "chega:st_s7_davi"):
+                saida["davi"] = "st_mobile"
+            if current_route() == "startup" and not papo_entregue("st_ceo", "chega:st_s7_loja") and not store.st_loja_ao_vivo:
                 saida["loja"] = "st_ceo"
             elif current_route() == "saude" and joice_conhece() and not papo_entregue("joice", "chega:joice_risoto"):
                 saida["risoto"] = "joice"

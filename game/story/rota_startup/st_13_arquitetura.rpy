@@ -53,7 +53,10 @@ label st_13_arquitetura:
     show st_mobile thinking at st_lugar("perto")
     with dissolve
 
-    st_techlead "Agora, o bug. Lembra do horário que você me mandou na sua segunda semana?"
+    if st_horario_ao_vivo:
+        st_techlead "Agora, o bug. Lembra do horário que você me passou na sua segunda semana?"
+    else:
+        st_techlead "Agora, o bug. Lembra do horário que você me mandou na sua segunda semana?"
     if st_viu_duplicado:
         "{i}Você lembra do túnel, do lanche de R$ 7 e do total que subiu R$ 14 de uma vez.{/i}"
     else:
