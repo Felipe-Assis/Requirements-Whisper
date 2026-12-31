@@ -101,10 +101,10 @@ def problemas(texto, pergunta, caso):
         if any("st_decidir(" in c for c in corpo):
             achados.append("o caso não registra de novo: %r" % opcao)
         if certa:
-            if "$ st_caso_certo()" not in corpo or any(c.startswith("jump ") for c in corpo):
+            if "$ leitura_certo()" not in corpo or any(c.startswith("jump ") for c in corpo):
                 achados.append("a certa fecha o caso: %r" % opcao)
             continue
-        engano = re.match(r'if st_caso_errar\("(\w+)"\):$', corpo[0])
+        engano = re.match(r'if leitura_errar\("(\w+)"\):$', corpo[0])
         if not engano or corpo[1] != "jump %s.outra_vez" % caso or corpo[-1] != "jump %s.pergunta" % caso:
             achados.append("o engano precisa voltar ao caso: %r" % opcao)
         enganos.append(engano and engano[1])
@@ -119,15 +119,20 @@ def problemas(texto, pergunta, caso):
     if len(re.findall(chamada, texto)) != 1 or len(re.findall(r"\b(?:call|jump) %s\b(?!\.)" % caso, texto)) != 1:
         achados.append("o caso abre uma vez, e só depois do engano")
     # Quem repete ouve o dado a olhar ou a lembrança da orientação, e volta à pergunta.
-    de_novo = re.search(r"^label %s\.outra_vez:\n    if st_caso_dica\(\):\n        st_\w+ \".+\"\n    else:\n"
-                        r"        call st_lembrar_orientacao from \w+\n    jump %s\.pergunta$" % (caso, caso), texto, re.M)
+    de_novo = re.search(r"^label %s\.outra_vez:\n    if leitura_dica\(\):\n        st_\w+ \".+\"\n    else:\n"
+                        r"        call leitura_lembrar from \w+\n    jump %s\.pergunta$" % (caso, caso), texto, re.M)
     if not de_novo:
         achados.append("falta a resposta ao engano repetido")
-    # O papel está na tela quando a pergunta e o caso aparecem.
-    if pergunta != "st_d09_criterio" or linha_caso:
-        antes = [l for l in linhas[:linha] if re.search(r"(show|hide) screen st_regra\b", l)]
-        if not antes or "show screen" not in antes[-1]:
-            achados.append("a pergunta aparece sem o papel")
+    # O papel está na tela na pergunta e no caso. Sem trocar de papel, o caso herda o da pergunta.
+    def papel(inicio, fim):
+        trechos = re.findall(r"(show|hide) screen leitura_papel\b", "\n".join(linhas[inicio:fim]))
+        return trechos[-1] if trechos else None
+    if papel(0, linha) != "show":
+        achados.append("a pergunta aparece sem o papel")
+    chama = next((n for n, l in enumerate(linhas) if "call %s from" % caso in l), linha)
+    entra = next((n for n, l in enumerate(linhas) if l == "label %s:" % caso), linha_caso)
+    if "hide" in (papel(linha, chama), papel(entra, linha_caso)):
+        achados.append("o caso aparece sem o papel")
     return achados
 
 
@@ -149,7 +154,7 @@ class LeituraStartupTests(unittest.TestCase):
             self.assertLessEqual(longas, len(rodada) // 2)
 
     def test_defeitos_simulados_falham(self):
-        """Os quatro defeitos que a revisão plantou no RF05 e que o teste antigo deixava passar."""
+        """Os defeitos que a revisão plantou no RF05 e que o teste antigo deixava passar."""
         cena, caso = PERGUNTAS["st_d11_ausente"]
         texto = ler(cena)
         (primeira, _n), _segunda = menus(texto, "st_d11_ausente")
@@ -159,8 +164,10 @@ class LeituraStartupTests(unittest.TestCase):
             "sem o registro dos enganos": texto.replace('            $ st_decidir("st_d11_ausente", False)\n', ""),
             "sem a chamada do caso": re.sub(r"    if not st_d11_ausente:\n        call .+\n", "", texto),
             "a certa repetida no lugar de uma errada": texto.replace('"%s"' % errada, '"%s"' % certa),
-            "sem o papel": re.sub(r"    show screen st_regra\(\"RF05\".+\n", "", texto),
+            "sem o papel": re.sub(r"    show screen leitura_papel\(\"RF05\".+\n", "", texto),
         }
+        antes, no_caso = texto.split("label %s:\n" % caso)
+        defeitos["sem o papel só no caso"] = antes + "label %s:\n" % caso + no_caso.replace("show screen leitura_papel", "hide screen leitura_papel", 1)
         for nome, estragado in defeitos.items():
             with self.subTest(defeito=nome):
                 self.assertNotEqual(estragado, texto)

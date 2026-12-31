@@ -203,7 +203,7 @@ label st_rafa_quarta:
     show st_mobile neutral at planos_posicao(right_zoom)
     with fade
     "{i}Quarta-feira, nove e meia. Davi lê o seu relato de pé, com a mochila ainda nas costas.{/i}"
-    show screen st_regra(_("Problema marcado na República"), "\n".join("%d. %s" % (i + 1, p) for i, p in enumerate(st_casa_passos())), __("Esperava: ") + __(ST_CASA_ESPERADO[st_ensaio_casa["esperava"]]), x=150, y=118, largura=820, rotulo=_("Sua resposta"))
+    show screen leitura_papel(_("Problema marcado na República"), "\n".join("%d. %s" % (i + 1, p) for i, p in enumerate(st_casa_passos())), __("Esperava: ") + __(ST_CASA_ESPERADO[st_ensaio_casa["esperava"]]), x=150, y=118, largura=820, rotulo=_("Sua resposta"))
     with dissolve
     st_mobile "Mano, com os passos eu consigo repetir. Bora consertar?"
     menu (tipo="trabalho", coluna=(1330, 900)):
@@ -212,7 +212,7 @@ label st_rafa_quarta:
         "Mostra onde ele apaga antes da resposta.":
             "{i}Davi aponta uma linha: a função tira o gasto da lista na hora de abrir a pergunta. A resposta só chega depois.{/i}"
             st_mobile "Tá aqui, ó. Agora roda, que eu quero ver isso acontecendo."
-    hide screen st_regra
+    hide screen leitura_papel
     with dissolve
     call teste_animado("st_excluir") from _st_rafa_teste
     $ _st_versao = _return

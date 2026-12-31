@@ -897,7 +897,7 @@
             "efeito": "Otávio lembra que, mesmo sem o e-mail, o log conta onde a Bia almoça, e que dois gastos de verdade o servidor já sabe guardar. Segue um segundo caso."
           },
           {
-            "texto": "No log, e-mail e estado. No teste, um envio que falha.",
+            "texto": "No log, e-mail e estado. No teste, um envio que não chega.",
             "efeito": "Davi diz que o e-mail entrega de quem é cada linha, e que no túnel da Bia os dois envios chegaram. Segue um segundo caso."
           },
           {
@@ -1015,7 +1015,7 @@
         "pergunta": "Como montar o teste de carga?",
         "opcoes": [
           {
-            "texto": "Trinta mil no dia todo, medindo o tempo.",
+            "texto": "Trinta mil no dia, medindo o tempo.",
             "efeito": "Otávio diz que, espalhado, o banco nem sente: o problema é todo mundo chegar na mesma hora. Segue um segundo caso."
           },
           {
@@ -1023,7 +1023,7 @@
             "efeito": "Lorena aprova: volume real, horário real e uma meta para comparar."
           },
           {
-            "texto": "Três mil em uma hora, contando os erros.",
+            "texto": "Três mil por hora, contando os erros.",
             "efeito": "Lorena diz que três mil o app já recebe num dia comum, e que uma lista lenta sem erro passaria sem ninguém notar. Segue um segundo caso."
           }
         ]

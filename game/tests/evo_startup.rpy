@@ -5,6 +5,7 @@ init python in rw_startup:
     cobertos = []
 
     def limpar(maior=False, movimento=True, so_texto=False):
+        store.renpy.config.notify = store.hud_notificar
         store.persistent.texto_maior = maior
         store.persistent.vida_movimento = movimento
         store.persistent.rw_so_texto = so_texto
@@ -48,7 +49,7 @@ init python in rw_startup:
 
     # O papel em discussão, e o celular quando ele aparece, inteiros acima do selo e da primeira opção.
     def papel_livre():
-        papel = store.renpy.get_widget("st_regra", "st_regra_papel")
+        papel = store.renpy.get_widget("leitura_papel", "leitura_folha")
         opcoes = [store.renpy.get_widget("choice", "choice_opcao_%d" % i) for i in range(3)]
         topo = min(f.y for f in store.renpy.display.focus.focus_list if f.widget in opcoes)
         fim = 24 + papel.window_size[1]
@@ -57,9 +58,34 @@ init python in rw_startup:
             fim = max(fim, (205 if store.persistent.texto_maior else 180) + aparelho.window_size[1])
         return fim + (44 if store.persistent.texto_maior else 34) <= topo
 
+    # A certa sozinha numa linha, ou sozinha em duas, se entrega pelo tamanho. Com a orientação ela já está marcada.
+    def certa_destoa():
+        itens = store.renpy.get_screen("choice").scope["items"]
+        alturas = {}
+        for f in store.renpy.display.focus.focus_list:
+            for i in range(3):
+                if f.widget is store.renpy.get_widget("choice", "choice_opcao_%d" % i):
+                    alturas[i] = f.h
+        certa = next(i for i, item in enumerate(itens) if item.kwargs.get("ajuda"))
+        return alturas[certa] not in [h for i, h in alturas.items() if i != certa]
+
     def mede(nome):
         if not papel_livre():
             cobertos.append(nome)
+        if "ajuda" not in nome and certa_destoa():
+            cobertos.append(nome + ": a certa tem outra altura")
+
+    # Todo aviso que o jogo dá, inclusive o que já saiu da tela. Lista comum: voltar não a desfaz.
+    import builtins
+    avisos = builtins.list()
+
+    def anota_avisos():
+        avisos.clear()
+        store.renpy.config.notify = anota
+
+    def anota(mensagem):
+        avisos.append(mensagem)
+        store.hud_notificar(mensagem)
 
     def cap(nome):
         import os
@@ -242,46 +268,46 @@ testsuite evo_startup:
         advance until screen "choice"
         click "Ambíguo:"
         advance until screen "choice"
-        assert eval "removido da lista" in rw_startup.texto("st_regra", "st_regra_texto")
-        assert eval rw_startup.texto("st_regra", "st_regra_novo") is None
+        assert eval "removido da lista" in rw_startup.texto("leitura_papel", "leitura_texto")
+        assert eval rw_startup.texto("leitura_papel", "leitura_novo") is None
         click "Falta dizer como editar esse gasto."
         advance until "Editar é mudar o valor"
         advance until screen "st_bia_cancelou"
         pause until screen "choice"
-        assert screen "st_regra"
+        assert screen "leitura_papel"
         run FileSave("rw_j05", confirm=False)
-        click "Deixar o almoço"
+        click "O RF05 manda manter"
         advance until "procura essa frase no RF05"
         advance until screen "choice"
-        click "Nada. Ficou em aberto."
+        click "O RF05 deixa isso em aberto."
         pause until "Agora dá pra testar"
         assert not screen "st_bia_cancelou"
-        assert eval "Se cancelar, nada muda" in rw_startup.texto("st_regra", "st_regra_novo")
+        assert eval "Se cancelar, nada muda" in rw_startup.texto("leitura_papel", "leitura_novo")
         # Só a primeira tentativa conta, e carregar no caso não a apaga.
         assert eval aprendizagem["st_d11_ausente"] is False and not st_d11_ausente
         run FileLoad("rw_j05", confirm=False)
         pause until screen "choice"
         assert screen "st_bia_cancelou"
-        assert eval aprendizagem["st_d11_ausente"] is False and rw_startup.texto("st_regra", "st_regra_novo") is None
+        assert eval aprendizagem["st_d11_ausente"] is False and rw_startup.texto("leitura_papel", "leitura_novo") is None
         $ renpy.unlink_save("rw_j05")
-        click "Nada. Ficou em aberto."
+        click "O RF05 deixa isso em aberto."
         advance until "o principal da conversa com a Bia"
-        advance until not screen "st_regra"
+        advance until not screen "leitura_papel"
 
     testcase j05_quem_acerta_nao_ve_o_caso:
         run Jump("st_18_lancamento")
         advance until screen "choice"
-        assert screen "st_regra"
+        assert screen "leitura_papel"
         click "O almoço de quarta passar"
         pause until "a gente desliga a novidade" timeout 5
         assert eval st_d18_rollout and aprendizagem["st_d18_rollout"]
         advance until "Só um detalhe de loja"
-        assert not screen "st_regra"
+        assert not screen "leitura_papel"
 
     testcase j05_voltar_desfaz_a_resposta:
         run Jump("st_17_testes_seguranca")
         advance until screen "choice"
-        click "Três mil em uma hora"
+        click "Três mil por hora"
         pause until "Três mil a gente já recebe"
         assert eval aprendizagem["st_d17_carga"] is False
         run Rollback()
@@ -296,7 +322,7 @@ testsuite evo_startup:
         advance until screen "choice"
         click "O banco pede a senha"
         advance until screen "choice"
-        click "O banco recusa, e o app"
+        click "O banco recusa a consulta"
         pause until "Essa área é o cofre do celular"
         assert eval not st_d17_token and not aprendizagem_adequacao["st_d17_token"]
 
@@ -307,6 +333,7 @@ testsuite evo_startup:
         click "A terça inteira passar"
         advance until screen "choice"
         $ rw_startup_acertos = st_acertos
+        $ rw_startup.anota_avisos()
         click "Mantenho os 10%"
         pause until "com a bandeja na mão"
         advance until screen "choice"
@@ -316,12 +343,12 @@ testsuite evo_startup:
         click "Mantenho os 10%"
         pause until "continua ali do lado"
         advance until screen "choice"
-        assert eval st_caso_erros == ["esperar"] * 3
+        assert eval leitura_enganos == ["esperar"] * 3
         run Rollback()
         pause until "continua ali do lado"
         run Rollback()
         pause until screen "choice"
-        assert eval st_caso_erros == ["esperar"] * 2
+        assert eval leitura_enganos == ["esperar"] * 2
         # Pular para na pergunta: ninguém passa pelo caso sem responder.
         run Skip()
         pause 1.0
@@ -341,8 +368,9 @@ testsuite evo_startup:
         pause until "A gente desliga a novidade"
         assert eval not st_d18_rollout and st_acertos == rw_startup_acertos
         assert eval aprendizagem["st_d18_rollout"] is False and aprendizagem_adequacao["st_d18_rollout"] is False
-        assert eval st_caso_erros == [] and aprendizagem_submissao is None
-        assert eval not renpy.get_screen("notify") or "Adequado" not in renpy.get_screen("notify").scope.get("message", "")
+        assert eval leitura_enganos == [] and aprendizagem_submissao is None
+        # Do começo ao fim do caso, nenhum aviso novo, nem um que já tenha saído da tela.
+        assert eval [a for a in rw_startup.avisos if "Adequado" in a or "Precisa revisar" in a] == []
 
     # J06: o texto da semana 3 volta diante do caso da Bia. O antigo nunca muda.
     testcase j06_completar_ao_lado_do_texto_antigo:
@@ -479,7 +507,7 @@ testsuite evo_startup:
         assert eval st_rafa_resultado is None
         run Jump("rw_startup_quarta")
         advance until screen "choice"
-        assert screen "st_regra"
+        assert screen "leitura_papel"
         click "Bora. Primeiro repete igual, depois a gente mexe."
         advance until screen "teste_animado_tela"
         click id "ta_palpite_1"
@@ -630,7 +658,7 @@ testsuite evo_startup_capturas:
         pause 0.4
         screenshot rw_startup.cap("j05_caso_ajuda_" + modo)
         $ rw_startup.mede("j05_caso_ajuda")
-        click "Nada. Ficou em aberto."
+        click "O RF05 deixa isso em aberto."
         pause until "Agora dá pra testar"
         pause 0.6
         screenshot rw_startup.cap("j05_certo_" + modo)
@@ -671,7 +699,7 @@ testsuite evo_startup_capturas:
         click id "amb_resolver"
         pause until eval renpy.get_screen("amb_marcar").scope.get("fase") == "resultado"
         click id "amb_continuar"
-        advance until screen "st_regra"
+        advance until screen "leitura_papel"
         pause until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_historia_" + modo)
@@ -724,7 +752,7 @@ testsuite evo_startup_capturas:
         click id "ta_seguir"
         advance until screen "st_gastos_tela"
         click id "st_gastos_guardar"
-        advance until screen "st_regra" timeout 25
+        advance until screen "leitura_papel" timeout 25
         pause until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_review_" + modo)
@@ -775,7 +803,7 @@ testsuite evo_startup_capturas:
         screenshot rw_startup.cap("j05_lancamento_volta_" + modo)
         run Jump("st_17_testes_seguranca")
         advance until screen "choice"
-        click "Três mil em uma hora"
+        click "Três mil por hora"
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_carga_caso_" + modo)

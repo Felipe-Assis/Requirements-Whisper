@@ -38,9 +38,9 @@ label st_18_lancamento:
     hide st_mentora
     hide st_mobile
     show st_techlead neutral at st_de_perto
-    show screen st_regra(_("GranaGo 1.0"), _("Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre."))
+    show screen leitura_papel(_("GranaGo 1.0"), _("Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre."))
     with corte_com_gente
-    menu (tipo="trabalho", questao="st_d18_rollout", coluna=ST_OPCOES):
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=LEITURA_OPCOES):
         st_techlead "Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?"
 
         "Os cadastros do dia começarem a subir.":
@@ -61,7 +61,7 @@ label st_18_lancamento:
         hide st_mobile
     show st_techlead neutral at st_de_perto
     st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
-    hide screen st_regra
+    hide screen leitura_papel
     show st_techlead neutral at st_lugar("canto")
     show st_mobile neutral at st_lugar("passagem")
     show st_mentora neutral at st_lugar("frente")
@@ -523,31 +523,31 @@ label st_18_foto:
 define st_de_perto = planos_pessoa(1440, 1501, 0.90)
 
 label st_caso_rollout:
-    $ st_caso_erros = []
+    $ leitura_enganos = []
     hide st_techlead
     show st_mobile thinking at st_de_perto
     with dissolve
 
 label st_caso_rollout.pergunta:
-    menu (tipo="trabalho", questao="st_d18_rollout", coluna=ST_OPCOES):
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=LEITURA_OPCOES):
         st_mobile "Faz de conta que já é quarta, meio-dia. Tá ligada pra 10%%, e a lista dessa gente ficou lenta. O que você faz primeiro?"
         "Desligo a exclusão nova até achar a causa." (ajuda=True, orientacao=_("Desligar a novidade é o que dá para fazer na hora, sem esperar a loja. Com a lista de volta, a equipe procura a causa.")):
-            $ st_caso_certo()
+            $ leitura_certo()
         "Mantenho os 10%% até a próxima medição.":
-            if st_caso_errar("esperar"):
+            if leitura_errar("esperar"):
                 jump st_caso_rollout.outra_vez
             st_mobile "Até lá é gente parada na fila, com a bandeja na mão, esperando a lista abrir."
             jump st_caso_rollout.pergunta
         "Mando uma correção e espero a loja aprovar.":
-            if st_caso_errar("loja"):
+            if leitura_errar("loja"):
                 jump st_caso_rollout.outra_vez
             st_mobile "A loja pode levar dias, mano. E não dá pra dar F5 no celular de ninguém."
             jump st_caso_rollout.pergunta
     return
 
 label st_caso_rollout.outra_vez:
-    if st_caso_dica():
+    if leitura_dica():
         st_mobile "Olha o papel. Tem uma coisa que a gente consegue fazer sem depender da loja."
     else:
-        call st_lembrar_orientacao from _st_lembrar_rollout
+        call leitura_lembrar from _st_lembrar_rollout
     jump st_caso_rollout.pergunta
