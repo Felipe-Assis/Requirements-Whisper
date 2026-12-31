@@ -210,7 +210,7 @@ label co_anexo_sabado:
 # A versão que o CAB aprovou tem a regra no servidor (co_17). Aqui ela entra e a recusa é conferida.
 label co_anexo_corrigir:
     $ co_anexo_corrigido = True
-    show co_dev neutral at corp_chega(1190, 0.54)
+    show co_dev serious at corp_pos(1190, 0.54)
     with dissolve
     $ corp_foco("co_dev", 1.14)
     co_dev "Subiu com a regra só na tela. A do servidor tá testada desde a semana passada e tá na RFC. Vou pôr e rodar os dois de novo."
@@ -222,7 +222,7 @@ label co_anexo_corrigir:
     show co_qualidade neutral at corp_pos(640, 0.68)
     $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Recusou nos dois, e o 48214 ficou igual. Este papel vai junto do outro, sem apagar nada."
-    $ cam25_sai()
     hide co_dev
     with dissolve
+    $ cam25_sai()
     return
