@@ -202,6 +202,15 @@ init 31 python in rw_final:
             store.epi_vaga_explorada = visto
             v = epi_outra_vaga()
             assert v["rota"] == visto and v["visto"] and v["pergunta"] == EPI_PERGUNTA_VAGA[visto]
+        # O colega aparece como quem joga escolheu chamar.
+        nome = store.NOME_NPC_ROOMMATE
+        try:
+            for escolhido in ("Rafa", "Rafael", "Fael"):
+                store.NOME_NPC_ROOMMATE = escolhido
+                assert "o %s " % escolhido in epi_outra_vaga()["visto"], escolhido
+                limpo([epi_outra_vaga()["visto"]])
+        finally:
+            store.NOME_NPC_ROOMMATE = nome
 
     BASTAO = {"startup": ("tunel", "bia"), "saude": ("mil", "sem_cpf"), "corporativo": ("modelo", "manaus")}
 
@@ -821,6 +830,22 @@ testsuite evo_final:
                 $ renpy.unlink_save("rw_final_rafa")
             advance until "Fim da louça." timeout 30
             assert eval not renpy.showing("npc_roommate")
+
+        # O cartão do convite com o nome mais comprido que o colega pode ter.
+        testcase p15_nome_no_cartao:
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ rw_final.com_filme("startup")
+            $ epi_vaga_explorada = "saude"
+            $ renpy._rw_nome_rafa = NOME_NPC_ROOMMATE
+            $ store.NOME_NPC_ROOMMATE = "Rafael"
+            run Show("epilogo_convite", vaga=epi_outra_vaga())
+            pause 0.4
+            assert eval renpy.get_widget("epilogo_convite", "epi_convite_visto").text[0] == "Você e o Rafael viram a ficha de exemplo que parou no meio."
+            if eval rw_final.CAPTURA:
+                screenshot rw_insp.cap("p15_rafael", maior)
+            run Hide("epilogo_convite")
+            $ store.NOME_NPC_ROOMMATE = renpy._rw_nome_rafa
 
         testcase j14_sem_bilhete_nada_aparece:
             $ rw_final.com_filme("corporativo")

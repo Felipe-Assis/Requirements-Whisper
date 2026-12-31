@@ -56,9 +56,9 @@ init python:
     }
     # O que ficou da demonstração vista com Rafa, para reconhecer a vaga.
     EPI_VISTO_NA_COZINHA = {
-        "saude": _("Você e o Rafa viram a ficha de exemplo que parou no meio."),
-        "startup": _("Você e o Rafa viram os dois almoços na lista de exemplo."),
-        "corporativo": _("Você e o Rafa leram a manchete de 2008."),
+        "saude": _("Você e o {nome} viram a ficha de exemplo que parou no meio."),
+        "startup": _("Você e o {nome} viram os dois almoços na lista de exemplo."),
+        "corporativo": _("Você e o {nome} leram a manchete de 2008."),
     }
 
     def epi_tam(base):
@@ -262,7 +262,7 @@ init python:
             visto = None
         alvo = visto or EPI_OUTRA_VAGA.get(rota, "startup")
         vaga = portal_vaga(alvo)
-        return {"rota": alvo, "visto": __(EPI_VISTO_NA_COZINHA[visto]) if visto else "", "nome": __(vaga["nome_curto"]), "titulo": __(vaga["titulo"]),
+        return {"rota": alvo, "visto": __(EPI_VISTO_NA_COZINHA[visto]).format(nome=__(NOME_NPC_ROOMMATE)) if visto else "", "nome": __(vaga["nome_curto"]), "titulo": __(vaga["titulo"]),
                 "pergunta": __(EPI_PERGUNTA_VAGA[alvo])}
 
     def epi_fechar_painel(tipo):
