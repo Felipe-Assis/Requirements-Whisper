@@ -31,8 +31,13 @@ label co_17_testes_seguranca:
     show co_qualidade neutral at corp_pos(1010, 0.64)
     $ corp_foco("co_dev", 1.14)
     co_dev "Unidade e integração é comigo. A carga eu rodo de noite, pra não assustar a central."
+    if gente_foi_ao_jogo("co_dev"):
+        co_dev "E se eu confundir os lados que nem no Aterro, me avisa logo, tá? Dessa vez eu não quero descobrir no meio da corrida."
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "E você fica comigo em perfis e regressão. Começa pelos perfis."
+    if _fetapa("robo", "preparar"):
+        "{i}Você conta à [NOME_CO_QUALIDADE] que, no jogo do robô, a ordem era só VIRA. Para a [NOME_YASMIN], era óbvio que tinha que virar para o lado do varal.{/i}"
+        co_qualidade "Pois aqui está escrito ‘consultar a trilha’. De qual setor? Me empresta a caneta, vou pôr isso no roteiro."
 
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha

@@ -60,6 +60,7 @@ label co_07_cafe:
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at corp_pos(1160, 0.60)
             $ corp_foco("co_legado", 1.12)
+            co_legado "Olha, eu costumo exigir um crachá definitivo para contar essa. Mas você pediu código estranho e eu não tenho outro melhor."
             co_legado "Ah, aí eu conto a história da Tia Neide inteira. Em 2009, o servidor do SGC caía todo dia, às três da tarde."
             co_legado "Alguém escreveu um código que salvava tudo às 14h55, por precaução. Funcionou, mas ninguém sabia por que o servidor caía."
             co_legado "A gente levou três semanas para descobrir. A dona Neide, da limpeza, desligava o ar-condicionado da sala às três, para economizar luz."

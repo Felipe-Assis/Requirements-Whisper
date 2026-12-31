@@ -83,7 +83,7 @@ testsuite favores_integracao:
         $ im_iniciar(2)
         assert eval not [o for o in im_opcoes(2, todas=True) if o["acao"] == "favor"]
         assert eval not [p for p in im_pois(2) if p["id"].startswith("favor_")]
-        assert eval len(MAPA_LUGARES) == 18
+        assert eval len(MAPA_LUGARES) == 19
         assert eval not im_validar_mapa()
         assert eval not im_validar_dados(rota)
 

@@ -38,13 +38,13 @@ label scene_21_avaliacao_final:
     play sound "audio/effects/bus.ogg"
     scene bg onibus_tarde
     with (fade if im_animacoes_ligadas() else None)
-    "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
+    "{i}Depois do almoço fora do campus, a equipe pega o ônibus de volta ao Instituto. A cada freada, alguém segura a mochila do colega. [NOME_DEVELOPER_REQUIREMENTS] aproveita o sinal fechado para ensaiar a primeira pergunta.{/i}"
 
     # Chegada ao Instituto
     call cenario_chegada("instituto", forcar=True) from _cn_avaliacao_instituto
     with (fade if im_animacoes_ligadas() else None)
     play sound "audio/effects/passos.ogg"
-    "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
+    "{i}Você desce do ônibus ainda pensando no que as médicas vão pedir para ver primeiro. Na entrada do Instituto, a equipe se junta de novo e segue pelo corredor.{/i}" id scene_21_avaliacao_final_ba0da2bb
 
     $ cidade_mostrar("interno", "instituto")
     with cidade_corte()
@@ -56,12 +56,12 @@ label scene_21_avaliacao_final:
 
     show developer_requirements enthusiastic at sa_lugar(left_zoom)
     $ cg_mostrar("s6")
-    developer_requirements "Chegamos! Olha lá a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] esperando. Respira fundo, gente, que o trabalho tá pronto!"
+    developer_requirements "Chegamos! A [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] já estão ali. Se elas perguntarem pelo cadastro, o que a gente consegue mostrar hoje?"
 
     show doutora_1 positive at sa_lugar(right_zoom)
     show doutora_2 neutral at sa_lugar(right_zoom2)
 
-    "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
+    "{i}Você abre o notebook na página da entrega, com as anotações ao lado. Na tela da sala, as duas médicas acompanham a apresentação do sistema.{/i}" id scene_21_avaliacao_final_797abea0
     $ cg_retirar()
 
     $ projeto_registrar_resultado_historico("saude")

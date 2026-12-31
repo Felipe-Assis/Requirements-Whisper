@@ -1357,7 +1357,7 @@ testsuite evo_final:
             $ store.NOME_NPC_ROOMMATE = "Rafael"
             run Show("epilogo_convite", vaga=epi_outra_vaga())
             pause 0.4
-            assert eval renpy.get_widget("epilogo_convite", "epi_convite_visto").text[0] == "Você e o Rafael viram a ficha de exemplo que parou no meio."
+            assert eval renpy.get_widget("epilogo_convite", "epi_convite_visto").text[0] == "Você e o Rafael viram uma ficha de exemplo na página do ByeByeFumo."
             if eval rw_final.CAPTURA:
                 screenshot rw_insp.cap("p15_rafael", maior)
             run Hide("epilogo_convite")

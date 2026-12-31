@@ -141,6 +141,22 @@ testsuite chat_roteiro:
         assert eval chat_roteiro_assuntos("st_mobile")
         keysym "K_ESCAPE"
 
+    testcase robo_no_papo_so_depois_da_brincadeira:
+        $ chosen_job = "saude"
+        $ im_semana_atual = 8
+        $ contato_favor_aline = contato_favor_bento = True
+        $ disponivel_favor_aline = disponivel_favor_bento = True
+        $ chat_roteiro_progresso = {cid: {"concluidos": {"apresentacao"}, "atual": None} for cid in ("favor_aline", "favor_bento")}
+        $ favor_escolher("robo", "convite", "recusado")
+        assert eval not any(a.get("favor") == "robo" for cid in ("favor_aline", "favor_bento") for a in chat_roteiro_assuntos(cid, limite=None))
+        $ favor_aceitar("robo")
+        $ favor_escolher("robo", "convite", "aceito")
+        $ favor_retornar("robo", "preparar")
+        assert eval any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_aline"))
+        assert eval not any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_bento", limite=None))
+        $ favor_retornar("robo", "retorno")
+        assert eval any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_bento"))
+
     testcase semana_avancada_nao_inventa_favor:
         $ chosen_job = "startup"
         $ amigo_selecionado = "favor_nina"

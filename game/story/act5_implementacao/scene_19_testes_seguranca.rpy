@@ -11,7 +11,7 @@ label scene_19_testes_seguranca:
 
     $ set_time(9, 0)
     $ advance_minutes(10)
-    "{i}Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.{/i}"
+    "{i}Nove e dez da manhã. Na mesa de testes, [NOME_DEVELOPER_QUALITY] já abriu o checklist. Ao lado dela, [NOME_DEVELOPER_SECURITY] confere quem pode entrar no sistema.{/i}" id scene_19_testes_seguranca_b9444834
 
     scene bg escritorio_manha_bancada
     show developer_quality mesa serious at sa_lugar(left_zoom)
@@ -19,6 +19,11 @@ label scene_19_testes_seguranca:
     $ cam25_foco(0.3, 0.34, 1.16, t=0)
     with corte_de_plano
 
+    if gente_foi_ao_jogo("developer_test"):
+        developer_quality "O [NOME_DEVELOPER_TEST] tá lá no café contando do jogo no Aterro. Pelo tempo que ele levou pra descrever os dois toques, achei que tinha feito gol!"
+    if _fetapa("robo", "preparar"):
+        "{i}Você conta à [NOME_DEVELOPER_QUALITY] que virou robô no Centro e recebeu uma ordem de uma palavra só. ANDA.{/i}"
+        developer_quality "Até onde? Olha, se eu der esse teste pra duas pessoas, uma para na porta e a outra vai até a rua!"
     developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
     $ cam25_foco(0.78, 0.34, 1.16, t=3.0)
     developer_security "Hoje é sem pressa. Uma brecha pequena já dá muita dor de cabeça." id scene_19_testes_seguranca_da51d96a
