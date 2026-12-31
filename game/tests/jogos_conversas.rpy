@@ -12,6 +12,8 @@ init python:
         store.joice_conhecida = store.contato_joice = store.contato_npc_roommate = True
         for c in route_team():
             setattr(store, "contato_" + c, True)
+        # Rafa já apareceu em casa na primeira semana.
+        store.registros.add(CONVIVENCIA_RAFA_REGISTROS[rota])
         pts, store.louca_rodadas = RW_JGC_LOUCA[louca]
         store.jogos_tem, store.jogos_recorde = set(), {}
         if pts:
@@ -159,6 +161,15 @@ label rw_jgc_cozinha:
     "Fim da conversa."
     return
 
+label rw_jgc_passeio:
+    $ im_op = {"acao": "convivencia", "alvo": rw_jgc["label"], "poi": CONVIVENCIA_ENCONTROS[rw_jgc["label"]]["poi"]}
+    $ im_mostrar_local(im_op)
+    "Antes da conversa."
+    $ rw_jgc["antes"], rw_jgc["lido"] = rw_jgc_intocado(), []
+    call convivencia_encontro(rw_jgc["label"]) from _rw_jgc_passeio
+    "Fim da conversa."
+    return
+
 testsuite jogos_conversas:
     before testcase:
         python hide:
@@ -261,7 +272,7 @@ testsuite jogos_conversas:
     # Cada papo, cada resposta: a conversa acontece uma vez e não mexe em nada mais.
     testcase papos_uma_vez:
         parameter caso = [("saude", 5, "jogos_papo_mateus", 0, "810"), ("saude", 5, "jogos_papo_mateus", 1, "810"),
-                          ("saude", 5, "jogos_papo_ivo", 0, "SOMBRA BOA"), ("saude", 5, "jogos_papo_ivo", 1, "SOMBRA BOA"),
+                          ("saude", 5, "jogos_papo_ivo", 0, "por causa da árvore"), ("saude", 5, "jogos_papo_ivo", 1, "por causa da árvore"),
                           ("saude", 7, "jogos_papo_michelle", 0, "quinta"), ("saude", 7, "jogos_papo_michelle", 1, "quinta"),
                           ("startup", 5, "jogos_papo_joana", 0, "truque"), ("startup", 5, "jogos_papo_joana", 1, "truque"),
                           ("startup", 7, "jogos_papo_otavio", 0, "manjericão"), ("startup", 7, "jogos_papo_otavio", 1, "manjericão"),
@@ -314,7 +325,7 @@ testsuite jogos_conversas:
         click "Peraí que eu baixo"
         advance until screen "joguinhos"
         assert eval "frescobol" in jogos_tem
-        run Return(False)
+        click id "jogos_voltar"
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval any("nem vi. Funcionou" in l for l in rw_jgc["lido"]) and "frescobol:joice" not in jogos_recorde
         assert eval not jogos_comenta_partida("joice")
@@ -362,8 +373,15 @@ testsuite jogos_conversas:
         click "Jogar uma rodada"
         pause until screen "joguinhos"
         assert eval renpy.get_screen("joguinhos").scope["pausa"]
-        $ jogos_ultima = {"jogo": "louca", "pts": 60}
-        run Return(jogos_ultima)
+        click id "jogos_app_louca"
+        pause until eval jogos_prova.pag() == "capa"
+        click id "jogos_jogar"
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.fim)
+        pause until eval jogos_prova.pag() == "fim"
+        click id "jogos_sair"
+        pause until screen "say"
+        assert eval "A rodada acaba" in _last_say_what
         advance until screen "choice"
         assert eval renpy.showing(rw_jgc_cid) and "segunda_" + rw_jgc_cid in jogos_conversas
         click id "choice_opcao_0"
@@ -374,7 +392,7 @@ testsuite jogos_conversas:
         advance until screen "choice"
         click "Jogar uma rodada"
         pause until screen "joguinhos"
-        run Return(False)
+        click id "jogos_fechar"
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval rw_jgc["lido"] and "A rodada acaba" not in " ".join(rw_jgc["lido"])
 
@@ -454,19 +472,28 @@ testsuite jogos_conversas_capturas:
 
     testcase cenas:
         parameter maior = [False, True]
-        parameter caso = [("cozinha", "saude", 7, "rw_jgc_cozinha", None, None), ("escorredor", "startup", 8, "rw_jgc_cozinha", None, None),
-                          ("davi", "startup", 5, "rw_jgc_cena", "jogos_papo_davi", "quarto_noite"),
-                          ("ivo", "saude", 5, "rw_jgc_cena", "jogos_recado_ivo", "quarto_manha"),
-                          ("joana", "startup", 6, "rw_jgc_cena", "jogos_recado_joana", "quarto_manha"),
-                          ("joice", "saude", 7, "rw_jgc_cena", "jogos_joice_frescobol", "quarto_noite"),
-                          ("pausa_cesar", "saude", 5, "rw_jgc_cena", "louca_segunda_saude", "empresa_cafe_tarde"),
-                          ("pausa_davi", "startup", 6, "rw_jgc_cena", "louca_segunda_startup", "startup_coworking_manha"),
-                          ("pausa_kaua", "corporativo", 5, "rw_jgc_cena", "louca_segunda_corporativo", "cafe_torre_terreo_dia")]
+        parameter caso = [("cozinha", "saude", 7, "rw_jgc_cozinha", None, None, "npc_roommate", "por pouquinho"),
+                          ("escorredor", "startup", 8, "rw_jgc_cozinha", None, None, "npc_roommate", "que bonito"),
+                          ("davi", "startup", 5, "rw_jgc_cena", "jogos_papo_davi", "quarto_noite", "st_mobile", "a tampa acha"),
+                          ("ivo", "saude", 5, "rw_jgc_cena", "jogos_recado_ivo", "quarto_manha", "saude_npc_ivo", "SOMBRA BOA"),
+                          ("joana", "startup", 6, "rw_jgc_cena", "jogos_recado_joana", "quarto_manha", "st_npc_joana", "procurando truque"),
+                          ("joice", "saude", 7, "rw_jgc_cena", "jogos_joice_frescobol", "quarto_noite", "joice", "pra me segurar"),
+                          ("pausa_cesar", "saude", 5, "rw_jgc_cena", "louca_segunda_saude", "empresa_cafe_tarde", "developer_test", "Cabe Mais Um"),
+                          ("pausa_davi", "startup", 6, "rw_jgc_cena", "louca_segunda_startup", "startup_coworking_manha", "st_mobile", "a peça amassa"),
+                          ("pausa_kaua", "corporativo", 5, "rw_jgc_cena", "louca_segunda_corporativo", "cafe_torre_terreo_dia", "co_dev", "uma da manhã"),
+                          ("ivo_praca", "saude", 5, "rw_jgc_passeio", "ivo_praca", None, "saude_npc_ivo", "por causa da árvore"),
+                          ("joana_cafe", "startup", 5, "rw_jgc_passeio", "joana_cafe", None, "st_npc_joana", "quase no meu recorde")]
         $ persistent.texto_maior = maior
-        $ rw_jgc_nome, rw_jgc_rota, rw_jgc_semana, rw_jgc_onde, rw_jgc_label, rw_jgc_bg = caso
+        $ rw_jgc_nome, rw_jgc_rota, rw_jgc_semana, rw_jgc_onde, rw_jgc_label, rw_jgc_bg, rw_jgc_tag, rw_jgc_fala = caso
         $ rw_jgc_base(rw_jgc_rota, rw_jgc_semana, "um")
+        $ jogos_recorde = {"louca": 900}
+        $ chat_conhecidos_semana = dict(chat_conhecidos_semana, saude_npc_ivo=1, st_npc_joana=1)
         $ rw_jgc = {"label": rw_jgc_label, "bg": rw_jgc_bg}
         run Jump(rw_jgc_onde)
-        advance until screen "choice"
+        advance until eval rw_jgc_fala in (_last_say_what or "") or _last_say_what == "Fim da conversa."
         pause 1.0
+        assert eval rw_jgc_fala in _last_say_what and renpy.showing(rw_jgc_tag)
         screenshot rw_insp.cap(rw_jgc_nome, maior)
+        advance until screen "choice"
+        pause .5
+        screenshot rw_insp.cap(rw_jgc_nome + "_respostas", maior)
