@@ -729,3 +729,48 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Acho q uma criança teria mais interjeições, risadas, frases levels, "huuuum", "aahn", "aah", etc, não? / Voce esqueceu de colocar as porcentagens tambem ao lado das falas dos personagens
 
 **Como a coordenação leu.** Vale para as falas e para as vozes da Yasmin e do Samuel: som, risada e bobagem de criança onde algo acontece. Toda tabela de falas leva a porcentagem ao lado do número.
+
+> Sobre /quem-fala-na-saude.html: Me parece que essa distribuição ficou boa. Por mim pode seguir, lembrando das diretrizes, se apoiando nas descricoes dos personagens, no historico, em falas humanas, revisando como se fossem personas, humanizer, non-AI like speech. Lembrando q algumas falas podem ser eventualmente voiced então faz sentido elas já estarem bem naturais por agora. Mas só para deixar claro, você não cortou a qtd de falas totais né? Apenas reorganizou com outros personagens. Não quero tornar o jogo forçadamente mais curto para antingir esse percentual de distribuição
+
+**Aprovada em 31/12.** Vale a versão recomendada de [quem fala na Saúde](quem-fala-na-saude.html), com as mensagens do Heitor no favor da Joice e a troca do Corporativo. **Nenhuma cena encurta para bater porcentagem:** cada frente mostra falas e palavras por cena, antes e depois. Toda fala passa por ficha, histórico, leitura em voz alta por persona e guia de texto humano antes de juntar.
+
+> Ok, em qual semana tem essa parte das crianças? Elas evoluem com o tempo? Seria interessante se elas mostrassem q estao aprendendo novos conteudos ao serem revisitadas. E outra coisa, posteriormente elas poderiam falar sobre os joguinhos de celular (e desafiar o jogador), ou perguntar como os jogos sao feitos e demonstrar algum interesse sobre o assunto tambem. Tanto o menino quanto a menina.
+
+**Pedido de 31/12, 11h30 (J17, revisitas).** Hoje a sala abre nas semanas 3 a 8, o largo a partir da semana seguinte e o mural, da outra. Depois disso só existe uma conversa sobre o Pingo no "Xô, Pombo!". Entra: as duas crianças aprendem algo novo a cada volta, desafiam quem joga nos jogos do celular e querem saber como um jogo é feito. A ideia de 30/12 deixa de ser "sem compromisso". O dono lê as falas antes de entrarem no jogo.
+
+> Mas no caso, eles em particular nao precisam ser contatos no telefone (pq criança n deveria ficar falando no app de conversa)
+
+**Regra fixa:** Yasmin e Samuel nunca viram contato, não mandam mensagem, não aparecem no Papo nem na tabela dos jogos. Desafio e conversa só pessoalmente, no largo ou no Pontes, com a Aline por perto.
+
+> Ok, monte um documento final com tudo q eu preciso aprovar antes de voce continuar ate o final
+
+**31/12.** Está em [para-aprovar-3.html](para-aprovar-3.html), com nove respostas: falas e vozes da Yasmin e do Samuel, revisitas, vozes dos adultos, vozes no navegador, publicação, aviso dos telefones (P14), decisões tomadas na ausência e duas pastas no C:. Aguardando a resposta. A voz desligada por padrão ficou fora da lista porque já está decidida (R4, G10 e T03).
+
+## Respostas ao para-aprovar-3.html, 31/12/2026
+
+> 1. As falas novas da Yasmin e do Samuel: Quero mudar
+> 2. As vozes das duas crianças: Yasmin B, Samuel sem voto
+> 3. As crianças aprendem quando você volta: Aprovo as voltas
+> 4. As vozes dos adultos em cena: Quero ajustar antes
+> 5. Quanta voz vai para o navegador: As três cenas inteiras
+> 6. Publicação: Pode publicar no itch.io assim que passar
+> 7. O aviso sobre os telefones, na Startup: Compare com a ANPD e siga
+> 8. O que decidi por você: Está tudo bem
+> 9. Duas pastas criadas por engano no disco C: Pode apagar
+>
+> Observações: Eu gostei da voz A e B da Yasmin. Achei a primeira em q vc apresenta as falas um pouco aguda de mais e a B um pouco melhor porem menos expressiva.
+>
+> A voz do samuca ficou meio abafada na demonstração, então eu gostei mais da voz C.
+>
+> Sobre os adultos, os timbres estão bon mas parece que o nível de expressão regrediu? A gente não já tinha feitos ajustes anteriormente? Algumas vozes, como a da Bia parecem robotizadas. Logo ela q tinha uma fala muito boa, algo do tipo "Égua! (...) ". O q aconteceu para dar essa diferença? Entenda q talvez no gerador de voz, o excesso de vírgula acabe prejudicando a fluidez. então o q vai para o gerador de voz talvez tenha q ser diferente da fala original q é exibida. Outra coisa são as tags de expressão, destacar bem as interrogações e exclamações. Em particular, exclamações e interrogações ajudam quem está jogando a entender a intenção. Veja as documentações, tags de expressões, interjeições, entonações, pausas reduzidas (ou ajustadas) para ficar mais fluido e prossiga.
+> De resto está ok.
+
+**Fixado.**
+- **Yasmin:** voz B (`yasmin-1-2`), com mais expressão. **Samuel:** voz C (`samuel-0-4`), sem som abafado.
+- **Falas das crianças:** o conteúdo está ok. Mudam a entonação e a pontuação. As voltas ao largo estão aprovadas.
+- **Vozes dos adultos:** timbres aprovados. A gravação parou até a expressão voltar ao nível das amostras aprovadas.
+- **O texto enviado ao gerador pode ser diferente do texto da tela.** Menos vírgulas, interjeição solta com `!` e pausas curtas.
+- **Na tela, `!` e `?` mostram a intenção de quem fala.** Não tirar para parecer sóbrio.
+- **Navegador:** as três cenas inteiras têm voz. **Aviso P14:** comparar com a ANPD e seguir.
+- **Publicação no itch.io autorizada** assim que a versão passar em todas as conferências.
+- As duas pastas no C: podem ser apagadas.

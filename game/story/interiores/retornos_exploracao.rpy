@@ -21,7 +21,7 @@ label interior_retomo_campus:
     while interior_retornos:
         $ interior_ret = interior_retornos.pop(0)
         show screen interior_retomo_contexto(interior_ret_cid, interior_ret["titulo"])
-        $ renpy.say(None, __("Você abre a pergunta que guardou no seu bloco: {titulo}").format(titulo=interior_ret["titulo"]))
+        $ renpy.say(None, __("Você abre a pergunta que anotou no bloco: {titulo}").format(titulo=interior_ret["titulo"]))
         $ renpy.say(getattr(store, interior_ret_cid), interior_ret["fala"])
         $ interior_retomo_registrar(interior_ret["sala"], interior_ret_cid, campus=True)
         hide screen interior_retomo_contexto
