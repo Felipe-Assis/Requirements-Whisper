@@ -600,6 +600,8 @@ testsuite evo_camera:
     testcase ilustracao:
         $ cg_mostrar("s4")
         assert eval cg_ativa == "s4"
+        # A câmera não abre no meio de uma passagem.
+        pause until eval not renpy.get_ongoing_transition()
         run Function(foto_abrir)
         pause until screen "foto_visor"
         assert eval not foto_rostos()
