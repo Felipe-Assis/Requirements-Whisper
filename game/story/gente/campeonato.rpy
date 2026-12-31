@@ -114,7 +114,7 @@ label convivencia_sergio_placar:
             favor_sergio "Quatro! Agora só quebra se alguém sentar em cima. E sempre tem alguém que senta."
         "Testar se os cartões viram":
             "{i}Ele aparafusa uma ripa bem mais clara. Você vira o cartão verde, e o vinho vai junto. Na terceira vez, cada um vira na sua hora.{/i}"
-            favor_sergio "Pronto! Esse placar sabe contar. Se a bola entra ou não, já é com vocês."
+            favor_sergio "Pronto! Agora dá pra virar um cartão sem mexer no outro. Se a bola entra ou não, já é com vocês."
     $ g3_mostrar_placar("gente_placar_consertado")
     $ favor_historia_pessoa("sergio", "retorno_positive", lugar=SERGIO_BALCAO)
     $ gente_copa_mudar(placar=True)

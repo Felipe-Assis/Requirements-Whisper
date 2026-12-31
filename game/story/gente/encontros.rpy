@@ -137,7 +137,7 @@ label convivencia_primos_bandejao:
             st_npc_italo "A próxima eu levo escrita."
             st_npc_rayane "Eu levo o celular e gravo a cara dele."
     $ g2_passeio_camera("primos_bandejao", 2)
-    st_npc_rayane "Agora anda, primo, que a fila andou e o feijão não espera."
+    st_npc_rayane "Anda, primo! A fila já andou e eu aqui empurrando tua bandeja. Quero pegar meu feijão!"
     return
 
 
@@ -166,7 +166,7 @@ label convivencia_joana_sessao:
     $ g2_passeio_camera("joana_sessao", 1)
     menu (tipo="conversa"):
         "Posso assistir com você?":
-            st_npc_joana "Pode. Só não vale cochichar a tela pra mim. Pra isso já tem uma moça, e ela ensaiou."
+            st_npc_joana "Pode. Só não fica cochichando no meu ouvido o que tá passando na tela. Já tem uma moça no fone fazendo isso, e ela ensaiou."
             call gente_joana_na_sala from _gente_joana_na_sala
         "E quando a descrição é ruim?":
             show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana
@@ -277,7 +277,7 @@ label convivencia_nina_titulo:
 
 label gente_opiniao_nina:
     $ gente_nina("reacao")
-    favor_nina "Ah, não! Hoje eu vim de Nina, não vim de manequim. Segunda eu falo até do botão."
+    favor_nina "Ah, não! Hoje eu tô de folga de ser manequim. Segunda eu te conto até o que achei do botão."
     menu (tipo="conversa"):
         "Então me indica um filme":
             if "favor_cine" in plano_nome():
@@ -492,7 +492,7 @@ label convivencia_academia_turma:
         hide favor_guto
         hide st_npc_rayane
         return "passou"
-    favor_malu "Faltam quinze minutos pra aula. Quer esperar com a gente? Aqui o aquecimento começa na conversa."
+    favor_malu "Ainda faltam quinze minutos pra aula. Quer esperar aqui com a gente? O pessoal chega cedo assim pra bater papo antes de aquecer."
     $ g2_passeio_camera("academia_turma", 1)
     if gt_guto:
         show favor_guto alternativo_explicando

@@ -158,7 +158,7 @@ label gente_caminho_iara(desl):
     menu (tipo="conversa"):
         "Eu seguro. Vai lá":
             "{i}Você segura o guarda-chuva. Ela se abaixa perto da poça e volta com a manga pingando.{/i}"
-            favor_iara "Tremeu tudo, mas o farol do táxi entrou! Valeu a manga."
+            favor_iara "Tremeu tudo, mas olha o farol do táxi aqui! Até valeu a pena molhar a manga."
         "Como ia ser a foto?":
             favor_iara "O táxi amarelo no chão molhado. Até eu achar o celular, ele já virou a esquina. Pelo menos agora você também viu."
     "{i}Na esquina seguinte a chuva para, do mesmo jeito que começou.{/i}"

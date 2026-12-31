@@ -27,7 +27,7 @@ label gente_recado_receita_nair:
         "Ele disse que um virou tijolo":
             favor_nair "Então traz logo, que eu faço um direito pra ele."
         "Eu trago na próxima feira":
-            favor_nair "Traz com fome. Gente com pressa a feira já tem demais."
+            favor_nair "Traz, mas avisa pra ele vir com fome, viu? E sem pressa, que de gente apressada a feira já tá cheia."
     $ gente_marcar("receita_nair")
     return
 
@@ -40,7 +40,7 @@ label gente_recado_catalogo_duvida:
         st_npc_joana "Ouvi a página daquela loja da galeria. “Luminária verde.” Verde eu sei. Mas é de mesa? De teto? É do tamanho de quê?"
         menu (tipo="conversa"):
             "Vou perguntar ao Sérgio":
-                st_npc_joana "Pergunta. E pede em centímetros, que “pequena” cada pessoa tem a sua."
+                st_npc_joana "Pergunta. E pede a medida em centímetros, porque o que ele acha pequeno pode ser enorme pra mim."
             "Eu chutaria de mesa":
                 st_npc_joana "Eu também. Só que eu não pego ônibus por causa de um chute."
     else:
