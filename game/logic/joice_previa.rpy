@@ -86,25 +86,25 @@ init python:
         dados = previa["dados"]
         if previa["rota"] == "startup":
             if not dados["linhas"]:
-                return _("A lista aparece vazia. Como você explicaria esse estado para quem abriu a tela agora?")
+                return _("A lista tá vazia. O que você diria pra quem acabou de abrir essa tela?")
             if dados["ordem"][0] == "total":
-                return _("Encontro o total primeiro. Onde vejo o que entrou nessa conta? Eu compararia esses dois caminhos antes de escolher o destaque.")
+                return _("Meu olho vai direto pro total. E se eu quiser ver o que entrou na conta? Eu compararia os dois jeitos antes de decidir o que destacar.")
             if dados["ordem"][0] == "lancamentos":
-                return _("Vejo os lançamentos antes do total. Se eu quisesse saber quanto ainda posso gastar, onde procuraria? É uma pergunta sobre a leitura, não sobre a conta estar certa.")
-            return _("Vejo as ações antes dos dados. Como confiro se é o lançamento que eu queria alterar? Eu procuraria essa referência antes de tocar num botão.")
+                return _("Vi os lançamentos primeiro. Se eu quiser saber quanto ainda posso gastar, onde eu olho? Tô falando de achar o total. Não conferi a conta.")
+            return _("Vi os botões antes de ver os dados. Antes de tocar, como eu sei se é esse mesmo o lançamento que eu quero mudar?")
         if previa["rota"] == "saude":
             if not dados["campos"]:
-                return _("Consigo acompanhar a sequência que você mostrou. Para comentar a ficha e seus avisos, precisaria ver um caso que você já registrou. Eu não executei nenhum aqui.")
+                return _("Deu pra seguir os passos. Pra eu comentar a ficha e os avisos, me mostra um caso que você já registrou? Eu não rodei nenhum aqui.")
             if not dados["campos"]["nome"]:
-                return _("O campo de nome aparece sem preenchimento. A orientação ajuda a perceber onde voltar? Quem usa a ficha é que pode contar se isso fica claro no atendimento.")
+                return _("O nome ficou em branco. Pelo aviso, dá pra saber onde voltar? Eu perguntaria pra quem usa a ficha no atendimento.")
             if not dados["campos"]["documento"]:
-                return _("O documento aparece em branco. Onde encontro a orientação para continuar ou entender a pendência? Eu não consigo confirmar essa regra clínica.")
-            return _("A ficha reúne os campos preenchidos. Eu procuraria onde conferir a resposta depois de enviar. A aparência não me diz se os dados foram guardados corretamente.")
+                return _("O documento tá em branco. Onde eu vejo se dá pra continuar e o que fica pendente? Essa regra só o pessoal da clínica pode confirmar.")
+            return _("Os campos estão preenchidos. Depois de enviar, onde eu vejo a resposta? Só de olhar a ficha não dá pra saber se salvou tudo direitinho.")
         if any(c["estado"] == "Resolvido" and not c["tem_solucao"] for c in dados["chamados"]):
-            return _("Aqui diz Resolvido, mas não vejo uma explicação. Como a pessoa entende o que foi feito? Estou comentando o que aparece, sem testar o chamado.")
+            return _("Aqui diz “Resolvido”. Cadê a explicação? Como a pessoa vai saber o que fizeram? Eu só olhei a tela, não testei o chamado.")
         if any(c["tem_solucao"] for c in dados["chamados"]):
-            return _("Encontro o estado e a indicação de uma descrição. O texto faz sentido para quem pediu ajuda? Neste recorte ele está omitido, então eu não consigo dizer.")
-        return _("A consulta mostra o estado, mas ainda não traz uma solução. Onde a pessoa procura a próxima orientação? Eu perguntaria isso a quem acompanha o chamado.")
+            return _("Vi o estado e vi que tem uma descrição. Será que quem pediu ajuda entende o texto? Aqui ele não aparece, então não sei dizer.")
+        return _("Dá pra ver o estado, mas a solução ainda não apareceu. E agora, a pessoa olha onde? Eu perguntaria pra quem acompanha o chamado.")
 
     def _joice_previa_pode_mostrar(previa, semana=None):
         semana = getattr(store, "im_semana_atual", 0) if semana is None else semana

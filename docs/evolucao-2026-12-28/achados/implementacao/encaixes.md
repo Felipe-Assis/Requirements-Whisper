@@ -310,3 +310,7 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 
 - Yasmin e Samuel: vozes e falas reprovadas pelo dono. Nada deles é gravado nem traduzido de novo até a proposta de `evo/criancas` ser aprovada. Depois, atualizar `docs/personagens.md`, `23_robo.rpy`, `robo_tiras.rpy`, `ladeira.rpy`, a tradução e o lote `presenca-robo-espera`.
 - Divisão das falas: aprovada em 31/12 (`debate-falas-saude.md`). 3B aplica na Saúde, 3C traz `evo/3c-falas`. Ao juntar, conferir por `presenca.py` e que nenhuma cena perdeu fala nem informação.
+
+- [ ] **J17, revisitas das crianças** (pedido de 31/12, 11h30): progressão de aprendizado, desafio nos jogos do celular e "como se faz um jogo", com os dois. Astra escreve em `comunidade/criancas-revisitas.md`, Opus critica, o dono lê. Substitui `ladeira_pingo_no_pombo` como única conversa.
+- [ ] **4B, revisão do Opus (31/12):** dois consertos só do navegador antes de juntar: voz que não baixa derrubava o jogo uns 3 minutos depois, e "Onde eu parei" não tocava sozinha. Juntar no mesmo lote de `evo/vozes-falas`, porque o texto de Preferências já promete as falas. Depois, traduzir "Repetir fala", "Repetir" e a frase de Voz das cenas.
+- [ ] **4D, web:** `+ voice game/audio/voz/**` antes de `+ music game/audio/**` em `progressive_download.txt`. A regra atual aponta para `game/voice/`, que o jogo não usa.
