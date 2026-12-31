@@ -80,6 +80,12 @@ class VozCenaTests(unittest.TestCase):
     def test_a_voz_diz_as_palavras_da_tela_com_emocao(self):
         self.assertEqual(voz_cena.problemas(), [])
 
+    def test_risada_escrita_vira_efeito_no_mesmo_lugar(self):
+        for riso in ("Haha", "Hahaha", "Hihi"):
+            self.assertTrue(voz_cena.mesmas_palavras(f"Foi! {riso} Valeu?", "Foi! [riso] Valeu?"))
+        self.assertFalse(voz_cena.mesmas_palavras("Foi! Haha! Valeu?", "Foi! Valeu? [riso]"))
+        self.assertFalse(voz_cena.mesmas_palavras("Foi! Haha! Valeu?", "Foi! Valeu?"))
+
     def test_a_trava_pega_palavra_trocada_e_neutro_fora_de_leitura(self):
         ident, (_, fala) = next((i, v) for i, v in self.falas.items() if i.endswith("bff7b323"))
         certo = [["determination", "A escala HAD é essencial no acompanhamento!"],
@@ -105,8 +111,9 @@ class VozCenaTests(unittest.TestCase):
         self.assertEqual({i["id"] for i in self.lotes["retomada"]}, {t.id for t in voz_cena.agenda()})
 
     def test_cada_pessoa_fala_pelo_menos_tres_vezes(self):
-        vezes = Counter(i["quem"] for lote, v in self.lotes.items() if lote != "presenca-robo-espera" for i in v)
-        self.assertEqual({q for q in {*self.elenco, *SEM_VOZ_APROVADA} if vezes[q] < 3}, SEM_VOZ_APROVADA)
+        vezes = Counter(i["quem"] for itens in self.lotes.values() for i in itens)
+        for quem in {*self.elenco, *SEM_VOZ_APROVADA}:
+            self.assertGreaterEqual(vezes[quem], 3, quem)
 
     def test_tabela_de_quem_fala_esta_em_dia(self):
         self.assertEqual(voz_cena.QUEM_FALA.read_text("utf-8"), voz_cena.quem_fala(), "rode tools/voz_cena.py")

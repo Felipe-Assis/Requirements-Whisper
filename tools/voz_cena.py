@@ -118,6 +118,16 @@ def palavras(texto):
     return re.findall(r"[\w$%]+", sem_marcas(texto).lower())
 
 
+def mesmas_palavras(texto, pedido):
+    if palavras(texto) == palavras(pedido):
+        return True
+    if "[riso]" not in pedido:
+        return False
+    # A risada escrita precisa cair no mesmo lugar que o efeito da voz.
+    escrito = re.sub(r"\b(?:haha(?:ha)?|hihi)\b", "haha", texto, flags=re.I)
+    return palavras(escrito) == palavras(pedido.replace("[riso]", " haha "))
+
+
 def problemas(pedidos=None):
     """A pontuação do pedido é livre; as palavras são as da tela. Neutro só em "leitura"."""
     falas, saida = roteiro() | papo(), []
@@ -131,7 +141,7 @@ def problemas(pedidos=None):
             texto = limpa(tela(fala.texto))
             for escrito, dito in POR_EXTENSO.items():
                 texto = re.sub(rf"(?<!\w){re.escape(escrito)}(?!\w)", dito, texto)
-            if pessoa(fala.locutor) != item["quem"] or palavras(texto) != palavras(" ".join(t for _, t in item["trechos"])):
+            if pessoa(fala.locutor) != item["quem"] or not mesmas_palavras(texto, " ".join(t for _, t in item["trechos"])):
                 saida.append(f"{lote}: {item['id']} não diz as palavras da tela, ou é de outra pessoa.")
     return saida
 

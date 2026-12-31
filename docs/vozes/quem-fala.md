@@ -63,7 +63,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 
 | Pessoa | Prontas | Em espera | Rotas | Onde, e quantas em cada arquivo |
 |---|---|---|---|---|
-| Aline (`favor_aline`) | 8 | 7 | Todas | `favores/13_voluntariado.rpy` 5, `intermissoes/convivencia.rpy` 3 |
+| Aline (`favor_aline`) | 8 | 13 | Todas | `favores/13_voluntariado.rpy` 5, `intermissoes/convivencia.rpy` 3 |
 | Antônio (`favor_malu`) | 6 |  | Todas | `favores/12_academia.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Bento (`favor_bento`) | 6 |  | Todas | `favores/14_animais.rpy` 5, `intermissoes/convivencia.rpy` 1 |
 | Bia (`st_estudante`) | 27 |  | Startup | `intermissoes/startup/mentoria.rpy` 1, `rota_startup/st_05_entrevista.rpy` 26 |
@@ -104,7 +104,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Renato Nakamura (`copa_renato`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Robert (`developer_management`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 3 |
 | Rosângela (`co_supervisora`) | 17 |  | Corporativo, Todas | `intermissoes/convivencia.rpy` 1, `intermissoes/corporativo/s07.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 12 |
-| Samuel (`samuel`) | 0 | 3 |  |  |
+| Samuel (`samuel`) | 0 | 56 |  |  |
 | Seu Ademar (`favor_ademar`) | 9 |  | Todas | `favores/06_cineclube.rpy` 5, `interiores/ladeira.rpy` 2, `intermissoes/convivencia.rpy` 2 |
 | Seu Ivo (`saude_npc_ivo`) | 7 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 3, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Sérgio (`favor_sergio`) | 7 |  | Todas | `favores/11_catalogo.rpy` 6, `intermissoes/convivencia.rpy` 1 |
@@ -114,5 +114,5 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Valéria (`co_mentora`) | 17 |  | Corporativo | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
 | Vinícius (`st_ceo`) | 18 |  | Startup | `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
 | Vó (`vo`) | 1 | 13 | Todas | `act1_descoberta/scene_1_quarto.rpy` 1 |
-| Yasmin (`yasmin`) | 0 | 11 |  |  |
+| Yasmin (`yasmin`) | 0 | 96 |  |  |
 | Ítalo (`st_npc_italo`) | 5 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 1, `intermissoes/startup/retornos_pessoas.rpy` 2 |
