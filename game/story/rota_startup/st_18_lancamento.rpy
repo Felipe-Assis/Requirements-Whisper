@@ -102,6 +102,7 @@ label st_18_lancamento:
     $ st_liberar_granago()
 
     $ cam25_sai(1.4)
+    $ cena_dia("terca")
     "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}"
 
     hide st_mentora
@@ -112,6 +113,7 @@ label st_18_lancamento:
 
     play music music_office_concentrated_2 fadein 1.0
     $ localidades_conteudo_limpar()
+    $ cena_dia("quarta")
     $ set_time(12, 0)
     $ show_clock = True
     scene bg startup_coworking_tarde
@@ -182,6 +184,7 @@ label st_18_lancamento:
     # Quinta: todos estão juntos no demo day.
     $ set_available()
     $ localidades_conteudo_limpar()
+    $ cena_dia("quinta")
     $ set_time(14, 20)
     call st_tunel_volta from _st18_tunel_volta
 

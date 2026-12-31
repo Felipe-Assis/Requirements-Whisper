@@ -67,6 +67,7 @@ label jogos_joice_frescobol:
         # Na noite do apoio ela já mandou a pessoa dormir.
         "{i}Na noite seguinte, já em casa.{/i}"
     else:
+        $ cena_dia("domingo")
         "{i}Domingo à noite, já em casa.{/i}"
     call recado_chegando("jogos_joice") from _jogos_joice_chegando
     return

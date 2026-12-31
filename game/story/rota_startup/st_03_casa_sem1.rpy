@@ -133,6 +133,7 @@ label st_03_casa_sem1.volta_pulada_legada:
 label st_03_casa_sem1.sabado:
     if not st_viu_duplicado:
         $ cam_reset(0)
+        $ cena_dia("sabado")
         $ set_time(9, 0)
         scene bg quarto_manha
         with (Dissolve(0.8) if im_animacoes_ligadas() else None)

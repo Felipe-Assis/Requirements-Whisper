@@ -9,7 +9,7 @@
 
 # Avisos que já passaram pelo quadro de novidades. Ler é outra coisa: só abrindo o aplicativo.
 default cel_avisos_vistos = set()
-# (semana, dia) da cena, por RW_TEMPO_CENAS (data/tempo.rpy). Fora do tempo livre, sem isto, o alto mostra só a semana.
+# (semana, dia) da cena, por RW_TEMPO_CENAS e cena_dia (data/tempo.rpy). Sem isto, fora do tempo livre, o alto mostra só a semana.
 default cel_dia = None
 
 define CEL_DIAS = {
@@ -95,11 +95,11 @@ init python:
         return agenda_semana_visivel()
 
     def cel_dia_atual():
-        semana = cel_semana()
+        # O dia que a cena diz vale mais que o do bloco livre.
+        if store.cel_dia and store.cel_dia[0] == cel_semana():
+            return store.cel_dia[1]
         if store.im_semana_atual:
             return store.im_bloco_atual if store.im_bloco_atual in ("terca", "quinta") else "livre"
-        if store.cel_dia and store.cel_dia[0] == semana:
-            return store.cel_dia[1]
         return None
 
     def cel_tempo():

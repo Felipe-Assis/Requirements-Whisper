@@ -25,6 +25,7 @@ label jogos_fim_de_semana(semana):
     return
 
 label jogos_papo_davi:
+    $ cena_dia("domingo")
     $ jogos_conversas.add("davi")
     scene bg quarto_noite
     with dissolve

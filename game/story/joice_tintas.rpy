@@ -15,7 +15,8 @@ label joice_tintas:
     $ renpy.dynamic("jt_hora", "jt_disponivel", "jt_cor", "jt_mudou", "rw_audio_story")
     $ rw_audio_story = "joice_semana_tintas"
     $ tintas_convites += 1
-    # A hora vale só aqui: o relógio da semana não anda.
+    # A hora e o dia valem só aqui: o relógio da semana não anda.
+    $ cena_dia("sexta")
     $ jt_hora, jt_disponivel = (game_hour, game_minute, show_clock), disponivel_joice
     $ game_hour, game_minute, show_clock = 17, 10, False
     $ cam25_corta()

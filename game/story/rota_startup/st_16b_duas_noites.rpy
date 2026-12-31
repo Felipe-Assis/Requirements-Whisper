@@ -10,6 +10,7 @@ default st_vc_ok_codigo = False
 
 label st_16b_duas_noites:
     $ set_available("st_mentora", "st_qualidade", "st_estudante")
+    $ cena_dia("sexta")
     $ set_time(14, 0)
 
     play music music_office_concentrated_1 fadein 1.0

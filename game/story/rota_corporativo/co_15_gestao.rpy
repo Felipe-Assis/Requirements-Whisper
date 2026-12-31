@@ -198,6 +198,7 @@ label co_15_gestao:
     call evolucao_kaua_salao from _co15_kaua_salao
 
     # Resumo: ensaio de quarta à noite e sexta.
+    $ cena_dia("quarta")
     $ set_time(22, 30)
     scene bg compasso_escritorio_noite
     with fade
@@ -210,6 +211,7 @@ label co_15_gestao:
     # Rodadas, registro da reversão e escolha (quem ficou no ensaio) ou mensagem (quem descansou).
     $ cam25_sai()
     call co_ensaio_registro from _co15_ensaio_registro
+    $ cena_dia("sexta")
     $ set_time(15, 0)
     scene bg compasso_escritorio_tarde_ocupado
     with (fade if im_animacoes_ligadas() else None)

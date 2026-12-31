@@ -194,6 +194,7 @@ label st_rafa_cozinha:
 label st_rafa_quarta:
     if not st_ensaio_casa or not st_ensaio_casa["esperava"]:
         return
+    $ cena_dia("quarta")
     $ renpy.dynamic("_st_versao")
     $ set_time(9, 30)
     $ set_available("st_mentora", "st_ceo", "st_estudante")
