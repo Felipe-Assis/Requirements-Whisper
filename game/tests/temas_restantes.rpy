@@ -495,6 +495,12 @@ testsuite temas_restantes:
         pause 0.8
         screenshot rw_insp.cap("startup_5_taina")
         assert eval aprendizagem["st_vc_ok_codigo"] == (codigo == "A ideia.")
+        # O aviso às 212 pessoas: escolher a primeira frase e ler como ficou.
+        advance until screen "choice"
+        pause 0.5
+        click id "choice_opcao_0"
+        advance until screen "av_documento_tela"
+        click id "av_documento_voltar"
         advance until "Fim do trecho."
         assert eval "st_extra_prototipo" in registros and registros_contagem() == rw_antes
 
