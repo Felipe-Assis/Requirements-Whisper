@@ -465,3 +465,221 @@
 ## game/scripts/mechanics/finais_tela.rpy (1)
 
 - `Por sua conta: a ficha que lembra o que a pessoa já contou entrou na lista do projeto.`
+
+## Depois do parecer do Astra (31/12/2026)
+
+Textos novos ou reescritos desde `b812aa73`. Os que saíram estão no fim de cada arquivo e podem deixar a extração.
+
+### game/data/gente_cidade.rpy (2)
+
+- `Na fila do almoço`
+- `Janela de quem perdeu o sono`
+
+Saíram:
+
+- `Na fila do almoço, com Rayane`
+- `Janela de quem ainda está acordado`
+
+### game/logic/convivencia.rpy (1)
+
+- `De volta ao mesmo lugar`
+
+### game/logic/gente_cidade.rpy (4)
+
+- `Receita de Nair, com o tempo do forno`
+- `Luminária verde: de mesa, 42 cm de altura.`
+- `quatro da tarde`
+- `quatro e meia da tarde`
+
+Saíram:
+
+- `Medidas, escritas por Sérgio depois: luminária de mesa, 42 cm de altura; caixa de costura, 28 por 18 cm; vaso, 24 cm de altura.`
+
+### game/logic/intermissao.rpy (1)
+
+- `Você já parou para conversar com duas pessoas hoje`
+
+### game/story/gente/caminho.rpy (1)
+
+- `Pra minha pausa! Separei dez minutos pra um café e já gastei oito. Tchau!`
+
+Saíram:
+
+- `Pra tomar café com calma! Marquei comigo mesma às nove. Vê se pode! Tchau!`
+
+### game/story/gente/campeonato.rpy (24)
+
+- `Sábado eu tô livre! Mas eu aqueço antes, hein?`
+- `Pô, sábado eu já tenho partida online. Fica pra próxima.`
+- `Eu vou! Já chamou os três? Então levo o caderno e grito da beira.`
+- `É o placar do campeonato. Quem pregou isso aqui tava com raiva. Dá pra aprontar antes do jogo. Mas a emenda vai ficar aparecendo, hein?`
+- `Ficou, né? Madeira boa ajuda.`
+- `{i}Sábado, [gj_quando]. No Aterro, os dois times disputam a única sombra antes de disputar a bola.{/i}`
+- `A manutenção ficou com as duas. A gente joga às quatro.`
+- `Trilhos, [gj_n] nomes. Todo mundo maior de idade, ninguém repetido. Aí, ó. Pode entrar!`
+- `Larguei! Vinte minutos sem ninguém me perguntar a hora. Vem!`
+- `Fica com ela? Vinte minutos sem ninguém me perguntar a hora. Se ventar, segura a folha de baixo.`
+- `Fim de jogo! E agora, pelo amor de Deus, alguém me arruma uma água?`
+- `{i}Aos seis minutos, [NOME_NPC_ROOMMATE] pede para sair. Olha para o banco. Só tem o placar.{/i}`
+- `{i}[NOME_DEVELOPER_TEST] correu o jogo todo. Encostou na bola duas vezes e comemorou as duas.{/i}`
+- `{i}Você devolve a bola e vira o cartão verde com um dedo. Dessa vez o outro fica quietinho.{/i}`
+- `Mão firme no placar! Segue o jogo!`
+- `{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O cartão fica torto, e ninguém reclama.{/i}`
+- `O placar entortou! Vale! Vale, gente!`
+- `Três pessoas da turma já perguntaram quando tem outro jogo.`
+- `E o placar, aguentou? A emenda apareceu?`
+- `Aguentou o jogo inteiro`
+- `Ah, bom! Eu fiquei pensando nele a tarde toda.`
+- `Apareceu, sim. Dava para ver de longe`
+- `Que bom! Era pra aparecer.`
+- `Fiquei sem voz até terça!`
+
+Saíram:
+
+- `Sábado eu tô livre. Mas eu aqueço antes. E quem rir vai aquecer junto.`
+- `A gente vai!`
+- `Eu ia dizer que ia pensar.`
+- `Pô, sábado eu já tenho partida. Online. Lá não chove.`
+- `E o time já tá cheio, né? Melhor ainda. Levo o caderno e grito da beira.`
+- `É o placar do campeonato. Quem pregou isso aqui tava com raiva. Deixa comigo até quinta. Mas a emenda vai ficar aparecendo, hein?`
+- `Ficou, né? E olha que é só um placar. Imagina se fosse uma cadeira.`
+- `{i}Sábado, quatro da tarde. No Aterro, os dois times disputam a única sombra antes de disputar a bola.{/i}`
+- `Trilhos, [gj_n] nomes. Todo mundo adulto, ninguém em dois times. Confirmado! Confirmado mesmo, não só recebido.`
+- `Larguei! Até as quatro e vinte ninguém me pergunta horário. Vem!`
+- `Fica com ela? Até as quatro e vinte ninguém me pergunta horário. Se ventar, segura a folha de baixo.`
+- `{i}[NOME_NPC_ROOMMATE] pede substituição aos seis minutos. O reserva foi comprar água de coco.{/i}`
+- `{i}[NOME_DEVELOPER_TEST] corre o jogo todo. Encosta na bola duas vezes e comemora as duas.{/i}`
+- `{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O número fica deitado, e ninguém reclama.{/i}`
+- `E o placar marca um número deitado! Vale! Vale, gente!`
+- `Acabou! O resultado sai na página, que eu não vou discutir com placar!`
+- `Três pessoas da turma já perguntaram quando tem outro jogo. A mais nova tem sessenta e dois.`
+- `E o placar, aguentou? A emenda apareceu? ... Ah, bom.`
+- `Fiquei sem voz até terça. Lá em casa agradeceram.`
+
+### game/story/gente/encontros.rpy (65)
+
+- `Eu iria de novo`
+- `{i}Vocês refazem o melhor lance com as mãos.{/i}`
+- `Ainda bem que foi um jogo só`
+- `{i}[ga_nome] ri e concorda.{/i}`
+- `Chamar pra torcer com a gente`
+- `Chamar pro jogo do sábado da semana que vem`
+- `Chamar pro jogo deste sábado`
+- `Não vou chamar agora`
+- `{i}[gr_nome] e [gr_outro] estão no mesmo lugar da outra vez e abrem espaço para você.{/i}`
+- `{i}[gr_nome] está no mesmo lugar da outra vez e cumprimenta você.{/i}`
+- `Parar um minuto`
+- `Acenar e seguir`
+- `{i}Você acena e segue caminho.{/i}`
+- `Senta um pouquinho. Hoje o banco tá vazio.`
+- `Obrigado. Ele ia gostar desse banco.`
+- `É o que você gastou`
+- `Então escreve “gastou”. Eu olho isso na fila, com pressa.`
+- `Qual dos dois você queria ver?`
+- `O que sobrou. É o que eu procuro antes de pegar a bandeja.`
+- `Vim testar o fone. Da última vez me deram um sem pilha e um sorriso.`
+- `{i}A luz apaga para um trechinho de teste. Ela te empresta um lado do fone. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}`
+- `{i}A voz fala da chave. Na parede da cozinha tem um relógio parado, e dele ninguém fala. Quando o trecho acaba, você conta.{/i}`
+- `Agora vou pegar meu lugar. Se ficar, me espera na saída?`
+- `Lembra aquele livro que eu tava lendo aqui? O moço ainda não pediu desculpa.`
+- `Ainda?`
+- `Já faz oitenta páginas! Eu, no lugar dela, tinha mudado de cidade.`
+- `Quer uma indicação pra depois?`
+- `Quero. Mas me indica um de que você não gostou. Tô curiosa.`
+- `Agora me dá licença, que faltam duas páginas.`
+- `Vou mandar o horário por escrito`
+- `E o lugar, hein? Ainda não aprendi a adivinhar o bairro.`
+- `Posso te ligar pra contar?`
+- `Pode. E quem mais recebeu só a foto?`
+- `O moço quer que eu esconda a emenda. Vinte anos sem um arranhão. Justo agora que ela tem história!`
+- `E você vai esconder?`
+- `Pedi pra ele pensar. Ele deixou a moldura aqui, e quem deixa já tá quase aceitando.`
+- `Tá vendo? Eu também.`
+- `Se ele não vier até sexta, eu ligo.`
+- `Então me indica um filme`
+- `Hoje eu tô escolhendo pelo título. Vai por sua conta.`
+- `Hoje eu não escolho nada. Vai por sua conta.`
+- `Deixo pra segunda`
+- `Depois do café, por favor.`
+- `{i}Na padaria, [NOME_FAVOR_ADEMAR] encosta a mão na parede, na altura dos olhos. Balança a cabeça.{/i}`
+- `Bom, deixa eu pegar meu pão. Minha filha tá esperando.`
+- `Vou pedir para subirem o endereço`
+- `Pede. E põe o ponto de ônibus, que é por ele que eu chego.`
+- `O senhor gosta de futebol?`
+- `Gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela.`
+- `Agora não fica reparando nela, senão você muda alguma coisa de lugar.`
+- `Posso te pedir uma janela? É pro zine novo. Pode ser qualquer uma que você viu essa semana.`
+- `E já me diz a hora, que eu grampeio logo. Que horas são nessa janela?`
+- `Logo que escurece`
+- `Então ainda tem um azul lá fora. Dá pra fazer!`
+- `Bem tarde, com o reflexo no vidro`
+- `A difícil, né? Tá bom. Eu treino o reflexo.`
+- `Daqui a pouco eu tô grampeando. Se eu disser que só falta um desenho, não acredita.`
+- `Você não apareceu pra desempatar. Acabei ficando com a do comecinho da noite. Quer ver?`
+- `Vou deixar uns aqui na galeria, pra quem quiser levar.`
+- `{i}Você abre no celular uma tela com uma ilustração grande e um botão pequeno.{/i}`
+- `E se o botão crescer?`
+- `Aí pode ficar. Não precisa ser do tamanho da página, só não pode sumir.`
+- `Você tiraria mesmo o desenho?`
+- `Dessa tela, sim. Me dá ele que eu acho outro lugar.`
+- `Vou entrar. Se você ouvir alguém contando alto, sou eu.`
+
+Saíram:
+
+- `Convidar para jogar pelo Trilhos no sábado`
+- `Deixar o jogo para outra conversa`
+- `Senta um pouquinho. Hoje o banco tá vazio, e isso não é todo dia.`
+- `Obrigado. Ele ia gostar desse banco. Ia ocupar o banco inteiro, aliás.`
+- `Hoje uma voz conta no fone o que passa na tela, nos pedaços em que ninguém fala. Cheguei cedo pra testar. Da última vez me deram um fone sem pilha e um sorriso.`
+- `{i}A luz apaga. Ela põe um lado do fone e oferece o outro para você. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}`
+- `{i}A voz fala da chave. Na parede da cozinha tem um relógio parado, e dele ninguém fala. Na saída, você conta.{/i}`
+- `Semana que vem tem outra. Eu venho de qualquer jeito, mas com alguém pra discutir na saída é melhor.`
+- `Li aquele que você me indicou. Gostei do começo, briguei com o meio e fiquei com saudade no fim.`
+- `Brigou por quê?`
+- `Porque o moço demora oitenta páginas pra pedir desculpa. Eu, no lugar dela, já tinha mudado de cidade.`
+- `Quer outro?`
+- `Quero. Mas agora me indica um de que você não gostou. Tô curiosa.`
+- `Agora me dá licença, que faltam duas páginas pra ele se explicar de novo.`
+- `Essa aqui o dono queria que eu escondesse o conserto. Falei: moço, vinte anos inteira e um dia quebrada. O dia quebrada é a melhor história dela!`
+- `E ele aceitou?`
+- `Aceitou nada, foi pensar. Mas deixou a moldura, e quem deixa já tá quase aceitando.`
+- `Tá vendo? Você tem futuro nisso. Dinheiro eu já não garanto.`
+- `Se ele não vier até sexta, eu penduro aqui mesmo. Emenda pra frente.`
+- `{i}[NOME_FAVOR_ADEMAR] está de frente para a parede da padaria. Mede uma altura com a mão, na altura do olho, e balança a cabeça.{/i}`
+- `Hoje eu só vim buscar pão. Minha filha contou os pregos lá de casa e disse que chega.`
+- `Ó, me dá uma semana. E não fica reparando nela agora, senão você muda alguma coisa de lugar.`
+- `Tô fazendo o segundo zine. O primeiro só tinha janela daqui, e agora eu quero de outros lugares. Me dá uma? Uma que você viu essa semana.`
+- `Semana oito eu grampeio. Se eu falar que só falta um desenho, não acredita.`
+- `Vou deixar uns aqui na galeria. Se sumir algum, eu vou ficar tão feliz que nem procuro.`
+- `{i}Você faz num guardanapo uma tela qualquer, com um desenho grande e um botão pequeno.{/i}`
+- `Vou entrar. Se você ouvir alguém contando alto, sou eu. Se ouvir risada, é porque eu errei a conta.`
+
+### game/story/gente/padaria.rpy (1)
+
+- `Tchau! Depois a gente conversa direito.`
+
+Saíram:
+
+- `Tchau! Se perguntarem, eu saí daqui faz tempo.`
+
+### game/story/gente/recados.rpy (10)
+
+- `Ele disse que um virou tijolo`
+- `Então traz logo, que eu faço um direito pra ele.`
+- `Vi que a luminária da Galeria já foi. Cabia numa estante? Se aparecer outra, eu não quero perder a viagem.`
+- `Tô saindo pra Galeria. Essa luminária aí cabe numa estante ou vou perder a viagem?`
+- `{i}A luminária já foi embora. Ele acha a medida nas notas do conserto e te mostra a página no celular. Agora diz ‘de mesa, 42 centímetros’.{/i}`
+- `{i}Ele mede a luminária e te mostra a página no celular. Agora diz ‘de mesa, 42 centímetros’.{/i}`
+- `Ele reconheceu pela cortina`
+- `Então eu acertei! Vou levar um exemplar pra ele.`
+- `E pergunta se ele aceita mais um. Pô, agora quem tá esperando vaga sou eu.`
+- `Quantos apareceram lá? Aqui já tinha gente até com camisa feita.`
+
+Saíram:
+
+- `Ele comeu até o que queimou`
+- `Comeu? Então traz logo, que eu faço um direito pra ele.`
+- `Vi a página daquela loja da galeria. “Luminária verde.” Verde eu sei. Mas é de mesa? De teto? É do tamanho de quê?`
+- `{i}Ele mede a caixa ali mesmo e procura as outras medidas nas notas do conserto. A página da loja ganha uma linha.{/i}`
+- `E fala que, se ele montar um time, eu confirmo na hora. Quer dizer, recebo na hora.`
+- `É sempre assim, né? Um dia chega gente demais, e aí todo mundo aprende a escrever.`
