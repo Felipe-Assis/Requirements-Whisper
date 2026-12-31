@@ -124,6 +124,7 @@ init python:
         favor_retornar("portfolio", "retorno")
         # A história da janela (evo_gente) vem antes do passeio no Aterro; aqui a primeira parte já foi contada.
         store.convivencia_memoria = dict(convivencia_memoria, nara_janela_1=semana - 1)
+        store.gente_vistos = dict(gente_vistos, nara_janela=semana)  # nesta semana: a segunda parte ainda não abriu
         rw_cv_chegada("favor_nara", "favor_aterro", semana, "nara_aterro")
 
     def rw_cv_passado_antonio(formato="pedido", semana=5, visita=None):
@@ -171,7 +172,7 @@ testsuite convivencia:
         $ favores_dados = {}
         $ convivencia_memoria = {}
         # O pedido de opinião no fim da conversa tem prova própria em evo_gente.
-        $ gente_vistos = dict({"opiniao_" + cid: 1 for cid in GENTE_OPINIOES}, nara_janela=1)
+        $ gente_vistos = {"opiniao_" + cid: 1 for cid in GENTE_OPINIOES}
         $ im_iniciar(4)
         $ favor_iniciar("concurso_joice")
         $ favor_retornar("concurso_joice", "preparar")
