@@ -141,7 +141,17 @@ testsuite evo_mar:
         pause until "Domingo à noite." timeout 10
         assert eval persistent.mar_janeiro_visto and not momento_falta("formula")
         assert eval not rw_audio_in_transit and current_route() == rota
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until "Fim da quarta semana."
+        keysym "K_RETURN"
+        pause until "Semana repetida." timeout 3
         $ _preferences.transitions = 0
+
+    testcase pular_virada_ja_vista:
+        $ persistent.mar_janeiro_visto = True
+        run Jump("mar_teste_pulo")
+        pause until "Virada pulada." timeout 3
 
     testcase rubricas:
         python hide:
@@ -191,8 +201,11 @@ testsuite evo_mar:
         if eval opcao[0] == 2:
             pause 0.25
             $ mar_prova("vestido-" + vinculo)
-        keysym "K_RETURN"
-        pause until eval opcao[2] in _last_say_what
+        if eval opcao[0] == 3:
+            keysym "K_LCTRL"
+        else:
+            keysym "K_RETURN"
+        pause until eval opcao[2] in _last_say_what timeout 4
         assert eval amizade_joice == 10 and namoro_estado == vinculo and not namoro_joice_conq
         assert eval not mar_passeio("orla", 7, "livre")
         assert eval not renpy.showing("mar_desenho", layer="cg")
@@ -220,6 +233,16 @@ label mar_teste_virada:
     scene black
     "Antes da virada."
     call momentos_da_semana(4) from _mar_teste_virada
+    "Fim da quarta semana."
+    call momentos_da_semana(4) from _mar_teste_repetir
+    "Semana repetida."
+    return
+
+label mar_teste_pulo:
+    $ config.skipping = "slow"
+    call mar_virada from _mar_teste_pulo
+    $ config.skipping = None
+    "Virada pulada."
     return
 
 init python:

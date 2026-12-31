@@ -19,7 +19,7 @@ screen mar_passagem(luz, texto, descricao, vestido=False):
     default quadro = mar_escrito(luz, texto, vestido)
     add quadro alt descricao
     key "dismiss" action Return()
-    if not vestido and persistent.mar_janeiro_visto:
+    if vestido or persistent.mar_janeiro_visto:
         key "skip" action Return()
     timer (9.5 if vestido else 7.5) action Return()
 
@@ -214,9 +214,10 @@ label mar_joice:
         "Só olhar o desenho":
             $ mar_opcao, mar_texto = "olhar", ""
     hide mar_desenho onlayer cg
-    window hide None
-    call screen mar_passagem(mar_luz, mar_texto, _("A onda apaga o vestido e deixa a areia lisa."), vestido=True)
-    window auto
+    if not renpy.is_skipping():
+        window hide None
+        call screen mar_passagem(mar_luz, mar_texto, _("A onda apaga o vestido e deixa a areia lisa."), vestido=True)
+        window auto
     $ momento_marcar("vestido_areia")
     if mar_opcao == "joice":
         joice "Ainda bem que você pôs meu nome. Se acharem lá em Niterói, me devolvem."
