@@ -762,6 +762,20 @@ testsuite evo_celular:
         # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
         assert eval rw_cel_texto("notebook_registros", "favor_agora_varal_chuva").startswith("Agora: " if len(etapas) == 1 else "Se der vontade: ")
 
+    testcase visita_extra_e_convite_e_nao_pendencia:
+        $ rw_celular_preparar("startup", 7)
+        $ rw_cel_pessoas("startup")
+        $ im_iniciar(7)
+        $ favor_aceitar("portfolio")
+        $ rw_cel_reg = dict(_favor_registro_novo(), acesso_semana=4, escolhas={"convite": "aceito", "acesso": True}, etapas={e: {"semana": 3} for e in favor_etapas_ids("portfolio") if e != "continuidade"})
+        $ rw_cel_linhas = {}
+        python:
+            for rw_cel_caso, rw_cel_muda in (("andamento", {}), ("concluido", {"concluido": True}), ("feita", {"concluido": True, "etapas": dict(rw_cel_reg["etapas"], continuidade={"semana": 6})})):
+                favores_dados = {"portfolio": dict(rw_cel_reg, **rw_cel_muda)}
+                rw_cel_linhas[rw_cel_caso] = [s for t, s in favores_painel_dados()[0]["etapas"] if t == __(favor_etapa_info(favor_alvo("portfolio:continuidade"))["titulo"])]
+        $ print("RODAPE " + repr(rw_cel_linhas))
+        assert eval (rw_cel_linhas["andamento"][0].startswith("pendente") and rw_cel_linhas["concluido"] == [] and rw_cel_linhas["feita"] == ["feita na semana 6"])
+
     testcase relato_da_joice_e_motivo_no_cartao:
         parameter maior = [False, True]
         $ rw_celular_preparar("startup", 8)

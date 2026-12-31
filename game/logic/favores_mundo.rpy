@@ -571,6 +571,9 @@ init 6 python:
                     continue
                 if etapa == "continuidade" and registro["escolhas"].get("acesso") is not True:
                     continue
+                # Com o favor concluído, a visita extra é convite no alto do cartão, não pendência.
+                if etapa == "continuidade" and registro["concluido"] and etapa not in registro["etapas"]:
+                    continue
                 titulo = next((e["titulo"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa), None) or FAVORES_ETAPAS_EXTRA[(favor_id, etapa)]["titulo"]
                 etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa)))
             objetos = [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), favor_item_estado_texto(i)) for i in registro["itens"]
