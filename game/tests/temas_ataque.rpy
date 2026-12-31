@@ -182,7 +182,7 @@ testsuite temas_ataque:
         assert eval co_porta == {} and not co_porta_feita and not co_conq_plantao and "co_inc_conter" not in aprendizagem
 
     testcase cena_inteira:
-        parameter (aviso, regra) = [("Avisar agora", "Ligar de volta"), ("Esperar a investigação", "Perguntar o CPF"), ("Escrever no grupo", "Fazer um treinamento")]
+        parameter (aviso, regra) = [("Avisar agora", "Ligar para o número do cadastro"), ("Esperar a investigação", "Conferir CPF"), ("Escrever no grupo", "Ligar para o número que ela passar")]
         $ rw_antes = co_score
         run Jump("co_16b_incidente")
         advance until screen "co_porta_tela"
@@ -205,17 +205,17 @@ testsuite temas_ataque:
         advance until "Então são quatro linhas"
         assert eval co_inc_ok_avisar and aprendizagem["co_inc_ok_avisar"] == (aviso == "Avisar agora")
         advance until screen "choice"
-        if eval regra == "Ligar de volta":
-            click "Ligar de volta"
-        elif eval regra == "Perguntar o CPF":
-            click "Perguntar o CPF"
-        elif eval regra == "Fazer um treinamento":
-            click "Fazer um treinamento"
-        if eval regra != "Ligar de volta":
+        if eval regra == "Ligar para o número do cadastro":
+            click "Ligar para o número do cadastro"
+        elif eval regra == "Conferir CPF":
+            click "Conferir CPF"
+        elif eval regra == "Ligar para o número que ela passar":
+            click "Ligar para o número que ela passar"
+        if eval regra != "Ligar para o número do cadastro":
             advance until screen "choice"
-            click "Quem liga de volta é a central"
+            click "Espera, e passa para o plantão."
         advance until screen "co_cartao_confirmacao"
-        assert eval co_inc_ok_regra and aprendizagem["co_inc_ok_regra"] == (regra == "Ligar de volta")
+        assert eval co_inc_ok_regra and aprendizagem["co_inc_ok_regra"] == (regra == "Ligar para o número do cadastro")
         advance until "Ó, o Edson mandou uma"
         assert eval "co_extra_incidente" in registros and co_score == rw_antes and (game_hour, game_minute) == (15, 10)
 
@@ -226,7 +226,7 @@ testsuite temas_ataque:
         $ _preferences.transitions = 2
         run Jump("co_16b_regra")
         advance until screen "choice"
-        click "Ligar de volta"
+        click "Ligar para o número do cadastro"
         pause until screen "hud_avisos"
         $ _preferences.transitions = 0
         advance until screen "co_cartao_confirmacao"

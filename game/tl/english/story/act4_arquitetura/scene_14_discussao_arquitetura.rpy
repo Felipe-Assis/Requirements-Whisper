@@ -188,14 +188,14 @@ translate english strings:
     new "Qual abordagem você sugere?"
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
-    old "Defendo o monolito, priorizando simplicidade e entrega rápida."
-    new "Defendo o monolito, priorizando simplicidade e entrega rápida."
+    old "Eu começaria com um monolito. É mais simples e dá pra entregar logo."
+    new "Eu começaria com um monolito. É mais simples e dá pra entregar logo."
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
-    old "Sugiro microsserviços, pensando na escalabilidade futura."
-    new "Sugiro microsserviços, pensando na escalabilidade futura."
+    old "Eu iria de microsserviços, pensando em como o sistema vai crescer depois."
+    new "Eu iria de microsserviços, pensando em como o sistema vai crescer depois."
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
-    old "Proponho uma abordagem híbrida, com base em modularização progressiva."
-    new "Proponho uma abordagem híbrida, com base em modularização progressiva."
+    old "Eu tentaria um híbrido: começa junto e vai separando os módulos aos poucos."
+    new "Eu tentaria um híbrido: começa junto e vai separando os módulos aos poucos."
 

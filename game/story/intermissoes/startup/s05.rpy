@@ -9,7 +9,7 @@ label im_startup_abertura_5:
     "{i}Segunda, quatro da tarde. O plano das três últimas semanas está no quadro: dois itens e três riscos, cada um com dono.{/i}"
     "{i}O resto da tarde é seu.{/i}"
     if energia_cansaco():
-        "{i}Você esfrega os olhos antes de abrir o mapa. O planejamento cansou mais do que parecia, e o tempo livre de hoje vai ser mais curto.{/i}"
+        "{i}Você esfrega os olhos antes de abrir o mapa. O tempo livre de hoje vai ser mais curto.{/i}"
     $ cam25_sai(1.0)
     return
 
@@ -21,23 +21,28 @@ label im_startup_s5_ajudar_st_techlead:
     show st_techlead neutral at planos_posicao(right_zoom)
     with dissolve
     st_techlead "Puxa uma cadeira. O risco do pico ficou comigo hoje de manhã, e eu prefiro olhar isso antes que comece a doer."
-    st_techlead "Vou abrir o painel do banco da noite da festa dos mil. Entrou muita gente de uma vez, e eu quero saber o que o banco achou disso."
+    st_techlead "Vou abrir o painel do banco da noite da festa dos mil. Entrou muita gente de uma vez, e eu quero saber o que ele achou."
     "{i}A tela se enche de gráficos: uso de memória, tempo de resposta, consultas por segundo. Otávio empurra o notebook na sua direção.{/i}"
     show st_techlead thinking at planos_posicao(right_zoom)
     st_techlead "Não vou te dizer onde olhar. Procura o gráfico que subiu junto com a festa."
-    "{i}Você passa pelos gráficos devagar. O tempo de resposta sobe um pouco perto das sete da noite e volta. A memória quase não mexe.{/i}"
+
     "{i}Um gráfico pequeno, no canto, faz uma montanha na mesma hora: conexões abertas. No pico, a linha chega a 80%% do limite.{/i}"
     "{i}Você aponta. Otávio confere o horário com o registro de acessos: umas duzentas pessoas ao mesmo tempo.{/i}"
-    st_techlead "Isso. E olha que nem foram duas mil pessoas. Foram duzentas!"
+
     st_techlead "Veja bem: cada função que acorda na nuvem abre uma conexão só dela com o banco. Acordaram duzentas, foram duzentas conexões. É uma cozinha onde cada garçom traz o próprio fogão."
     show st_techlead serious at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_techlead "Agora pensa no primeiro dia de aula. O bandejão abre e todo mundo lança o almoço no mesmo minuto."
-    "{i}Você faz a conta de cabeça e não gosta do resultado.{/i}"
     show st_techlead neutral at planos_posicao(right_zoom)
-    st_techlead "Pois é. Com duzentas pessoas a gente quase bateu no limite. Anota aí, que esse risco é meu."
-    st_techlead "A solução eu ainda não sei. Mas agora pelo menos eu sei o que perguntar."
-    "{i}Você anota o número e o horário no caderno, com a palavra “conexões” sublinhada duas vezes.{/i}"
+    menu (tipo="conversa"):
+        "{i}Você faz a conta de cabeça e não gosta do resultado.{/i}"
+        "Não vai caber.":
+            st_techlead "Não vai. Com duzentas a gente quase bateu no limite."
+        "Você já sabe a solução?":
+            st_techlead "Ainda não. Mas agora eu sei o que perguntar."
+        "Isso te tira o sono?":
+            st_techlead "Tirava quando eu não tinha o gráfico."
+    st_techlead "Anota aí, que esse risco é meu."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.2)
@@ -109,15 +114,20 @@ label im_startup_s5_ajudar_st_mobile:
     st_mobile "Abre o relatório de falhas, que eu quero ver o erro que o app mandou."
     "{i}O relatório lista cada falha que o app enviou para o serviço de monitoramento. A sua está no topo, de dois minutos atrás.{/i}"
     "{i}Ao lado do erro, junto com o modelo do celular e a versão do app, aparece um campo a mais: o e-mail da pessoa.{/i}"
-    "{i}Você rola a lista. Todas as falhas da semana levam um e-mail junto, para um serviço de fora da equipe.{/i}"
+    "{i}Todas as falhas da semana levam um e-mail junto, para um serviço de fora da equipe.{/i}"
     show st_mobile serious at planos_posicao(left_zoom)
     st_mobile "É, eu sei... Botei isso lá no começo do beta, pra saber quem tava com problema."
     st_mobile "Pô, depois eu tiro. Anota aí pra me cobrar."
-    "{i}Você anota. Com nome, data e o que precisa sair.{/i}"
+    menu (tipo="conversa"):
+        "{i}A caneta já está na sua mão.{/i}"
+        "Anoto com a data de hoje.":
+            st_mobile "Com data? Agora ficou sério."
+        "Por que não agora?":
+            st_mobile "Porque a fila tá travada, mano. Mas é justo, vai pro topo."
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Agora, a fila. O app marca o gasto como “enviando” e, se ele fecha no meio, nunca mais desmarca."
-    "{i}Vocês escrevem juntos a correção: ao abrir, o app procura o que ficou preso e tenta de novo. Você fecha o app à força mais três vezes. O café sobe nas três.{/i}"
-    st_mobile "Aê! Agora pode fechar o app, que a fila anda."
+    "{i}Vocês escrevem juntos a correção: ao abrir, o app procura o que ficou preso e tenta de novo. Você fecha o app à força mais três vezes. O café sobe.{/i}"
+
     hide st_mobile
     with dissolve
     return
@@ -127,7 +137,7 @@ label im_startup_s5_conversar_st_mobile:
     show st_mobile serious at planos_posicao(left_zoom)
     with dissolve
     st_mobile "Não fala comigo. Tô de luto."
-    "{i}Na tela dele, uma pasta chamada “medalhas”. Dentro, doze ícones desenhados à mão: um cofrinho, um foguete, um pão de queijo dourado.{/i}"
+    "{i}Na tela dele, uma pasta chamada “medalhas”: um cofrinho, um foguete, um pão de queijo dourado.{/i}"
     st_mobile "Eu fiz doze medalhas. Doze! Tem até uma pra quem lança o bandejão cinco dias seguidos."
     menu (tipo="conversa"):
         "Rio junto: o pão de queijo dourado é bom demais.":
@@ -156,14 +166,21 @@ label im_startup_s5_conversar_st_mentora:
     st_mentora "Oi! Senta. Quero te contar por que eu fiz aquela pergunta mais cedo, sobre a pressão."
     show st_mentora thinking at planos_posicao(left_zoom)
     st_mentora "É que eu já fui a pessoa que respondia “tudo bem” com febre."
-    st_mentora "No banco, eu trabalhava doente pra bater meta e achava bonito. Chegava antes de todo mundo, saía depois de todo mundo."
-    st_mentora "Eu achava que cansaço era prova de dedicação. Era só cansaço."
+    st_mentora "No banco, eu trabalhava doente pra bater meta e achava bonito. Era só cansaço."
+
     show st_mentora neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
     st_mentora "As próximas três semanas vão apertar: tem lançamento, loja, demo day. E eu quero todo mundo dormindo direito."
     if energia_cansaco():
         st_mentora "E, olhando pra você agora, eu diria: saindo daqui, casa. Sério."
-    st_mentora "Se pesar, fala comigo antes de virar a noite. Combinado?"
+    menu (tipo="conversa"):
+        st_mentora "Se pesar, fala comigo antes de virar a noite. Combinado?"
+        "Combinado.":
+            st_mentora "Vou cobrar. Com carinho, mas vou."
+        "E você, fala com quem?":
+            st_mentora "Com o Otávio. Ele me manda pra casa sem levantar a voz."
+        "Às vezes eu só percebo depois.":
+            st_mentora "Eu também era assim. Então eu pergunto antes."
     hide st_mentora
     with dissolve
     $ cam25_sai(1.2)
@@ -173,12 +190,17 @@ label im_startup_s5_conversar_st_mentora:
 label im_startup_s5_estudar_sala_vidro:
     $ cam25_foco(0.70, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}O gráfico de retenção da manhã ainda está aberto no telão: uma linha só, de todo mundo, parada em 22%%.{/i}"
-    "{i}Você exporta os dados e separa as pessoas pela semana em que entraram. Quem chegou com a festa dos mil ganha uma linha só dela.{/i}"
-    "{i}As turmas antigas caem nas primeiras semanas e depois se firmam, baixas mas estáveis. A turma da festa só tem três dias e já caiu rápido: muita gente instalou na sexta e não lançou mais nada.{/i}"
-    "{i}No gráfico de cadastros, essa turma era só aquele pico bonito. Separada, dá para ver quem já foi embora.{/i}"
+    "{i}Você exporta os dados e separa as pessoas pela semana em que entraram. Quem chegou com a festa ganha uma linha só dela.{/i}"
+    "{i}As turmas antigas caem nas primeiras semanas e depois se firmam. A turma da festa caiu rápido: muita gente instalou na sexta e não lançou mais nada.{/i}"
+
     if energia_cansaco():
         "{i}Os números começam a dançar na tela. Você para, bebe água e confere a conta de novo, devagar. Ela fecha.{/i}"
-    "{i}No canto da folha, você escreve a regra antes de esquecer: primeiro defina a ação que importa e a janela. Depois, separe por quando a pessoa chegou.{/i}"
+    menu (tipo="vida"):
+        "{i}No canto da folha cabe uma linha para não esquecer.{/i}"
+        "“Separar por quando a pessoa chegou.”":
+            "{i}Você desenha as duas linhas ao lado. Uma cai, a outra fica.{/i}"
+        "“Qual ação conta como voltar?”":
+            "{i}Lançar um gasto. Só abrir o app não conta.{/i}"
     $ cam25_sai(1.0)
     return
 
@@ -198,10 +220,14 @@ label im_startup_s5_conversar_st_ceo:
     $ cam25_foco(0.25, 0.36, 1.09, t=3.0)
     st_ceo "Oi, mãe! Tô, tô trabalhando. É, aquele app. Não, não é banco."
     st_ceo "Ela quer saber o que é “retenção”. Me ajuda, uma frase só!"
-    "{i}Você sussurra uma frase curta. Ele repete no telefone.{/i}"
-    st_ceo "Mãe, é quantos voltam a usar. Isso! Não, não é empréstimo!"
+    menu (tipo="conversa"):
+        "{i}Ele tapa o microfone com a mão.{/i}"
+        "É quantos voltam a usar.":
+            st_ceo "Mãe, é quantos voltam a usar. Isso! Não, não é empréstimo!"
+        "É freguês que volta na semana seguinte.":
+            st_ceo "Mãe, é freguês que volta. É! Igual na feira!"
     show st_ceo neutral at planos_posicao(right_zoom)
-    st_ceo "Ela entendeu! Se a minha mãe entende, o investidor entende. Esse é o meu teste agora."
+    st_ceo "Ela entendeu! Se a minha mãe entende, o investidor entende."
     hide st_ceo
     with dissolve
     $ cam25_sai(1.4)
@@ -215,13 +241,20 @@ label im_startup_s5_conversar_st_estudante:
     show st_estudante thinking at planos_posicao(left_zoom)
     with dissolve
     $ cam25_foco(0.25, 0.34, 1.12, t=0)
+    if st_bia_revisao and st_bia_revisao["fim"] == "completou":
+        st_estudante "Testei o bandejão com a sua frase do lado, viu? Já contei pra Tainá o que deu."
     st_estudante "Égua, saiu a lista da monitoria! Sessenta calouros. Sessenta! Ano passado eram vinte e dois."
     st_estudante "E eu tenho que explicar limite e derivada pra quem acabou de sair do ensino médio."
-    "{i}Ela roda o chaveiro de boto no dedo, sem perceber.{/i}"
-    st_estudante "Eu ainda lembro de quando a perdida era eu. Na primeira semana, eu não achava nem a sala."
     $ cam25_sai(2.6)
     show st_estudante neutral at planos_posicao(left_zoom)
-    st_estudante "Talvez por isso eles me entendam. Eu sei onde a gente se perde."
+    menu (tipo="conversa"):
+        "{i}Ela roda o chaveiro de boto no dedo, sem perceber.{/i}"
+        "Eles vão gostar de você.":
+            st_estudante "Talvez por isso eles me entendam. Eu sei onde a gente se perde."
+        "Deu medo?":
+            st_estudante "Deu. Na minha primeira semana, eu não achava nem a sala."
+        "Sessenta numa sala só?":
+            st_estudante "Em pé cabe. Sentado, só quem chegar cedo!"
     st_estudante "Vou começar pelo dinheiro. Quanto o saldo caiu hoje? E se amanhã cair mais rápido? Pronto, já tão falando de derivada."
     hide st_estudante
     with dissolve
@@ -230,7 +263,7 @@ label im_startup_s5_conversar_st_estudante:
 
 label im_startup_s5_observar_bandejao:
     "{i}Fim de tarde no bandejão. A fila do jantar ainda não começou, e as mesas estão cheias de gente estudando.{/i}"
-    "{i}A Bia está numa mesa perto da janela, ajudando a Rayane, colega de república dela, com o app. Você senta perto, abre o caderno e não interrompe.{/i}"
+    "{i}A Bia está numa mesa perto da janela, ajudando a Rayane, colega de república dela, com o app. Você senta perto e não interrompe.{/i}"
     show st_estudante neutral at planos_posicao(left_zoom)
     with dissolve
     st_estudante "Lança o café que você tomou agora. Foi três reais, né?"
@@ -238,7 +271,7 @@ label im_startup_s5_observar_bandejao:
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Três e cinquenta. Mas meu 4G acabou. É pré-pago, acaba todo dia 20."
     "{i}Rayane lança mesmo assim. Toca em Salvar. Uma rodinha começa a girar no topo da tela.{/i}"
-    "{i}A rodinha gira. Gira mais. Nenhuma mensagem.{/i}"
+
     show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane
     st_npc_rayane "Salvou ou não salvou? Essa rodinha não me diz nada!"
     show st_estudante thinking at planos_posicao(left_zoom)
@@ -253,9 +286,13 @@ label im_startup_s5_observar_bandejao:
     hide st_estudante
     with dissolve
     $ cam25_sai(1.0)
-    "{i}Ela tira uma caneta da mochila e escreve “café 3,50” no canto do caderno. Exatamente o que a Bia faz com o caderno de capa de flores.{/i}"
-    "{i}Você anota “salvou ou não salvou?”. Logo embaixo: “salvo no celular, esperando conexão”.{/i}"
-    "{i}Não é um bug. O app fez a coisa certa. Ele só não contou para ninguém.{/i}"
+    "{i}Ela escreve “café 3,50” no canto do caderno.{/i}"
+    menu (tipo="conversa"):
+        "{i}Não é um bug. O app fez a coisa certa. Ele só não contou para ninguém.{/i}"
+        "O que você queria ler ali?":
+            st_npc_rayane "“Tá salvo aqui, sobe depois.” Eu já ia dormir em paz."
+        "Posso anotar o que você disse?":
+            st_npc_rayane "“Salvou ou não salvou?” Pode, escreve grande."
     hide st_npc_rayane
     return
 
@@ -274,7 +311,12 @@ label im_startup_s5_conversar_st_qualidade:
     else:
         st_qualidade "Tem gente que só usa o celular assim, com o leitor de tela, e usa muito bem."
     show st_qualidade neutral at planos_posicao(right_zoom)
-    st_qualidade "Agora tá lá, na definição de pronto. Quero ver alguém esquecer."
+    menu (tipo="conversa"):
+        st_qualidade "Agora tá lá. Quero ver alguém esquecer."
+        "Eu ia achar que era detalhe.":
+            st_qualidade "Todo mundo acha, até ouvir “botão, botão, botão”."
+        "Como eu testo isso?":
+            st_qualidade "Liga o leitor, fecha os olhos e tenta apagar um gasto."
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.2)

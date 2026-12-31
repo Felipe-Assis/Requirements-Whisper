@@ -98,6 +98,11 @@ label .feedback_plano:
         jump .feedback_plano
 
     hide st_estudante
+    hide st_mentora
+    with dissolve
+    call st_bia_volta from _st_15_bia_volta
+    hide st_mentora
+    with dissolve
     $ advance_minutes(25)
 
     show st_mentora neutral at st_lugar("quadro")
@@ -113,7 +118,7 @@ label .feedback_plano:
     menu (tipo="trabalho", questao="st_d15_riscos"):
         "Como tratar os riscos destas três semanas?"
 
-        "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
+        "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
             $ st_decidir("st_d15_riscos", True)
             st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
@@ -126,11 +131,11 @@ label .feedback_plano:
                 "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
                     st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
-        "Fazer uma planilha com todos os riscos possíveis, sem dono.":
+        "Listar na planilha tudo que pode dar errado, sem dizer quem cuida de cada risco.":
             $ st_decidir("st_d15_riscos", False)
             show st_qualidade serious at st_lugar("meio") behind st_mobile
             with dissolve
-            st_qualidade "São sessenta linhas que ninguém abre. E risco sem dono fica ali só de enfeite."
+            st_qualidade "Oxe, quem é que vai abrir uma planilha de sessenta linhas? Se a gente nem combinar quem vai cuidar de cada risco, vai ficar por isso mesmo."
             hide st_qualidade
             with dissolve
             menu (tipo="trabalho", questao="st_d15_riscos"):
@@ -179,7 +184,7 @@ label .feedback_plano:
     menu (tipo="trabalho", questao="st_d15_metrica"):
         "Que métrica Vinícius deve mostrar no demo day?"
 
-        "Total de downloads.":
+        "Quantos downloads o app já teve desde que chegou às lojas.":
             $ st_decidir("st_d15_metrica", False)
             show st_qualidade sentada at st_lugar("frente")
             st_qualidade "Download sobe com anúncio, sobe com festa de mil cadastros... Isso não mostra se o app ajudou alguém."
@@ -187,14 +192,14 @@ label .feedback_plano:
             menu (tipo="trabalho", questao="st_d15_metrica"):
                 "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
                     show st_ceo mesa at st_lugar("apoio")
-                    st_ceo "Gente voltando e confiando. É isso que todo fundo me pergunta!"
+                    st_ceo "Olha aí, é isso que todo fundo me pergunta! Se o pessoal confia na conta e volta a usar o app."
 
-        "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
+        "A retenção semanal e quantos estudantes fecharam o mês com o total conferido." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
             $ st_decidir("st_d15_metrica", True)
             show st_ceo mesa at st_lugar("apoio")
             st_ceo "É isso que todo fundo me pergunta: as pessoas voltam?"
 
-        "Número de funcionalidades entregues.":
+        "Quantas funcionalidades a equipe conseguiu entregar no aplicativo.":
             $ st_decidir("st_d15_metrica", False)
             hide st_ceo
             show st_techlead serious at st_lugar("janela") behind st_qualidade
@@ -206,7 +211,7 @@ label .feedback_plano:
             menu (tipo="trabalho", questao="st_d15_metrica"):
                 "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
                     show st_ceo mesa at st_lugar("apoio")
-                    st_ceo "Gente voltando e confiando. É isso que todo fundo me pergunta!"
+                    st_ceo "Olha aí, é isso que todo fundo me pergunta! Se o pessoal confia na conta e volta a usar o app."
 
     show st_qualidade sentada at st_lugar("frente")
     st_qualidade "Pra medir o total conferido, o app pergunta no fim do mês: “Seu total bate com o que você gastou?”. É um toque, sim ou não, e dá pra contar."
@@ -246,13 +251,19 @@ label .feedback_plano:
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
     scene bg startup_coworking_mesa_tarde
     $ localidades_conteudo_mostrar("coworking", "kanban")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
+    if st_brinde:
+        $ renpy.dynamic("_st_brinde")
+        $ _st_brinde = __(ST_BRINDES[st_brinde])
+        "{i}No notebook da mesa tem um papel preso com fita. É o seu brinde do terraço: “[_st_brinde]”{/i}"
 
     show st_mentora sentada at st_lugar("lado")
     with dissolve
     $ st_av_itens = "; ".join(artefato_vivo("startup")["no_ciclo"])
-    st_mentora "Ficaram no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega."
+    st_mentora "Olha o que entrou no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega."
     $ cam25_foco(0.30, 0.36, 1.14, t=3.4)
     st_mentora "Ei, antes de você ir: como você tá com essa pressão toda? Três semanas, lojas, demo day..."
 
@@ -260,7 +271,7 @@ label .feedback_plano:
     menu (tipo="conversa"):
         "Como você responde à Tainá?"
 
-        "“Com honestidade: a ansiedade aparece, mas o plano ajudou.”":
+        "“Para falar a verdade, dá um frio na barriga. Mas o plano ajudou.”":
             $ add_friendship_point("st_mentora", 1)
             show st_mentora sentada at st_lugar("lado")
             st_mentora "Obrigada por falar. Agora a gente pode ver o que dá pra mudar."
@@ -291,7 +302,7 @@ label .feedback_plano:
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.35, 0.5, 1.16, t=7.0)
-    "{i}Na disciplina, gerência de projeto era um capítulo de cronogramas. Na GranaGo, foi dizer não para medalhas, com motivo, e escolher um número que mostre se a vida da Bia melhorou.{/i}"
+    "{i}Na disciplina, você estudou gerência de projeto montando cronogramas. Hoje foi preciso dizer não para as medalhas, explicar o motivo e escolher um número que mostre se a vida da Bia melhorou.{/i}"
     $ cam25_sai()
     call recado_chegando from _recado_st_s5
     "{i}O celular está ao lado do teclado. Talvez valha conversar com alguém antes de dormir.{/i}"

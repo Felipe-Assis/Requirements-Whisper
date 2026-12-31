@@ -1,0 +1,11 @@
+[
+ {"id": "abertura_manha_4af0a946", "quem": "npc_roommate", "trechos": [["amusement", "Você pediu pra eu te acordar, hein!"], ["neutral", "Só saio daqui quando ouvir os dois pés no chão."]], "telefone": false},
+ {"id": "abertura_manha_0dda95e5", "quem": "npc_roommate", "trechos": [["neutral", "Um."]], "telefone": false},
+ {"id": "abertura_manha_c255485d", "quem": "npc_roommate", "trechos": [["neutral", "Um de novo."]], "telefone": false},
+ {"id": "abertura_manha_cb0ad98d", "quem": "npc_roommate", "trechos": [["relief", "Aí!"], ["neutral", "Tem café."]], "telefone": false},
+ {"id": "abertura_manha_25d7b0b1", "quem": "npc_roommate", "trechos": [["neutral", "Usei o restinho do pó."], ["affection", "Bota café na lista aí?"]], "telefone": false},
+ {"id": "scene_4_retorno_casa_d48278f8", "quem": "npc_roommate", "trechos": [["amusement", "E aí, sobreviveu ao primeiro dia?"], ["enthusiasm", "Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!"]], "telefone": false},
+ {"id": "joice_encontro_47299eb3", "quem": "joice", "trechos": [["affection", "Oi!"], ["neutral", "Eu sou a Joice, vim comparar uns desenhos com o pessoal. Senta aqui, se tiver um tempinho."]], "telefone": false},
+ {"id": "joice_encontro_f737c9d1", "quem": "joice", "trechos": [["neutral", "Eu estudo roupa, mas acabo reparando em tudo, até em cadeira bonita que dá dor nas costas."]], "telefone": false},
+ {"id": "joice_encontro_e3137e0e", "quem": "joice", "trechos": [["neutral", "Até a próxima. Gostei da companhia."]], "telefone": false}
+]

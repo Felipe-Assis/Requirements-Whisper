@@ -19,7 +19,7 @@ label scene_16_reuniao_gerenciamento:
     with corte_de_plano
 
     $ cam25_foco(0.28, 0.32, 1.14)
-    developer_management "Bom dia, gente. Hoje a gente revisa o cronograma e olha os riscos do projeto. Decidir o que vem primeiro conta tanto quanto codar." id scene_16_reuniao_gerenciamento_a233d7a8
+    developer_management "Bom dia, gente. Vamos rever o cronograma e os riscos do projeto? Eu sei que vocês querem voltar pro código, mas decidir o que vem primeiro é tão importante quanto programar." id scene_16_reuniao_gerenciamento_a233d7a8
     if energia_cansaco():
         developer_management "Se a semana pesou, me fala. O descanso de vocês também entra no planejamento."
     $ cam25_foco(0.8, 0.32, 1.14)
@@ -66,7 +66,7 @@ label scene_16_reuniao_gerenciamento:
             developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
         "Ainda está sob controle, mas precisamos de atenção redobrada.":
             show developer_ai positive at sa_lugar(left_zoom_2)
-            developer_ai "Se quiserem, eu faço um alerta automático de progresso e de pendência." id scene_16_reuniao_gerenciamento_db5de1d2
+            developer_ai "Se quiserem, eu faço um aviso automático pra mostrar o que já andou e o que ainda tá pendente." id scene_16_reuniao_gerenciamento_db5de1d2
             show developer_management base_positive at sa_lugar(left_zoom)
             developer_management "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência." id scene_16_reuniao_gerenciamento_1e7ea4e5
         "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time.":
@@ -155,7 +155,7 @@ label scene_16_reuniao_gerenciamento:
             $ flag_risco = "daily"
             show developer_management serious at sa_lugar(left_zoom)
             show developer_requirements positive at sa_lugar(right_zoom)
-            developer_management "Ótimo. Se a gente se fala todo dia, problema nenhum chega de surpresa." id scene_16_reuniao_gerenciamento_4386b88c
+            developer_management "Ótimo. Se a gente se falar todo dia, dá pra descobrir mais cedo quando alguma coisa não tá indo bem." id scene_16_reuniao_gerenciamento_4386b88c
             developer_requirements "Surgiu dúvida, a gente já resolve na hora!" id scene_16_reuniao_gerenciamento_5deaa2ba
         "Criar um documento de riscos e revisá-lo semanalmente.":
             $ flag_risco = "documento"
@@ -192,7 +192,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_quality positive at sa_lugar(center_zoom)
     with dissolve
     $ cam25_sai()
-    developer_quality "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade." id scene_16_reuniao_gerenciamento_62af1165
+    developer_quality "Põe tudo lá no wiki, gente! Quem chegar depois precisa entender como a gente decidiu esses prazos. Pra mim, documentação de gestão também conta na qualidade." id scene_16_reuniao_gerenciamento_62af1165
     hide developer_quality with dissolve
     call joice_cel_sa_s5 from _jc_gancho_sa_s5
 

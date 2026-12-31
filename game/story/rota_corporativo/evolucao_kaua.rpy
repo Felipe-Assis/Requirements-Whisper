@@ -29,7 +29,7 @@ label evolucao_kaua_salao:
         "O que ele faz primeiro com a agenda?"
         "Guarda uma cópia, testa como ela funciona hoje e muda só o que quebrou":
             $ co_kaua_agenda = "cuidado"
-            co_dev "Uma cópia, um teste da terça e uma mudança só. É o que a gente faz aqui com o SGC, e eu nem tinha pensado em fazer com o meu."
+            co_dev "Ué, é isso que a gente faz aqui com o SGC e nem pensei em fazer com o meu! Vou tirar uma cópia, testar a terça e mexer só no que quebrou."
         "Reescreve tudo no fim de semana, agora que sabe programar melhor":
             $ co_kaua_agenda = "reescrever"
             co_dev "Bora! Eu faço isso em... Espera. Ela tem quatorze clientes marcados no sábado, e tá tudo dentro do que eu ia jogar fora."
@@ -70,7 +70,7 @@ label evolucao_kaua_saida:
         hide co_legado
         with dissolve
     else:
-        co_dev "Sabe o que eu descobri nessas semanas? Todo sistema novo que eu escrever vai ser o legado de alguém. Tomara que a pessoa tenha paciência."
+        co_dev "Sabe o que eu fiquei pensando? Esse sistema novo que eu tô fazendo também vai virar legado um dia, e alguém vai reclamar dele igual eu reclamava do SGC. Tomara que a pessoa tenha paciência!"
     co_dev "O desenho da reescrita tá na gaveta. No verso eu anotei seis pessoas pra perguntar antes de mexer. Seu nome tá lá, se você voltar."
     hide co_dev
     with dissolve

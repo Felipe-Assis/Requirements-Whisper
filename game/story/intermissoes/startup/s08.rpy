@@ -21,23 +21,28 @@ label im_startup_abertura_8:
 # ---------------- mesa ----------------
 
 label im_startup_s8_conversar_st_mobile:
-    "{i}Davi não tira o olho do painel. A perna balança embaixo da mesa sem parar.{/i}"
+    "{i}Davi não tira o olho do painel. A perna balança sem parar.{/i}"
     show st_mobile neutral at planos_posicao(center_zoom)
     with dissolve
     st_mobile "Viu o número? Viu?"
     st_mobile "Já tem três mil pessoas cadastradas, e um botão ali fui eu que fiz. Três mil, mano!"
     if not st_d17_carga:
         show st_mobile thinking
-        st_mobile "Tá, teve os vinte minutos de lista lenta, ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco por nada."
+        st_mobile "Tá, teve os vinte minutos de lista lenta. Mas ninguém perdeu gasto, e isso eu não troco por nada."
         show st_mobile neutral
-    st_mobile "Quando eu entrei aqui, eram duzentas pessoas usando. Eu lia tanta avaliação que já sabia o nome de metade."
+    st_mobile "Quando eu entrei aqui, eram duzentas pessoas usando."
     $ cam25_foco(0.62, 0.34, 1.12, t=2.0)
-    "{i}Ele mostra o celular: uma mensagem da mãe, com três pontos de exclamação, perguntando se o app dele é o do jornal da faculdade.{/i}"
-    st_mobile "Não é o do jornal, é o do grupo da república da Bia. Mas deixa ela achar que é."
-    $ cam25_sai(1.4)
-    st_mobile "Hoje o app não travou, trabalhou. Tá, essa foi péssima. Tô com sono demais pra fazer melhor."
+    menu (tipo="conversa"):
+        "{i}Ele mostra uma mensagem da mãe: o app dele é o do jornal da faculdade?{/i}"
+        "Conta a verdade pra ela.":
+            st_mobile "Que é o do grupo da república? Ela vai gostar mais ainda."
+        "Deixa ela achar que é.":
+            st_mobile "Deixo. Ela já deve ter contado pra rua toda."
+        "Qual botão é o seu?":
+            st_mobile "O de salvar. Hoje ele não travou, trabalhou. Péssima, eu sei."
     hide st_mobile
     with dissolve
+    $ cam25_sai(1.4)
     return
 
 label im_startup_s8_conversar_st_techlead:
@@ -56,8 +61,14 @@ label im_startup_s8_conversar_st_techlead:
         show st_techlead neutral
     $ cam25_foco(0.50, 0.36, 1.08, t=4.0)
     st_techlead "Veja bem: obra boa é a que ninguém comenta. Se o vizinho reclamou, é porque alguma coisa caiu."
-    "{i}Ele bebe um gole e aponta para o horário no canto do painel.{/i}"
-    st_techlead "Hoje eu saio às seis. Amanhã tem palco, e palco eu deixo pro Vinícius."
+    menu (tipo="conversa"):
+        "{i}Ele bebe um gole e olha o horário no canto do painel.{/i}"
+        "Amanhã você sobe no palco?":
+            st_techlead "Palco eu deixo pro Vinícius. Hoje eu saio às seis."
+        "Tá com orgulho?":
+            st_techlead "Tô. Não espalha."
+        "E a caneca?":
+            st_techlead "Segue sem bug. Desde 1998."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.2)
@@ -105,14 +116,21 @@ label im_startup_s8_conversar_st_estudante:
     with dissolve
     $ cam25_foco(0.50, 0.34, 1.12, t=0)
     st_estudante "Oi! Pode sentar. Eu tô ensaiando a fala de amanhã de cabeça, e a cada cinco minutos eu esqueço tudo."
-    st_estudante "Égua, eu nunca subi num palco! Na escola eu fugia até de apresentação de grupo."
+    st_estudante "Égua, eu nunca subi num palco!"
     $ cam25_sai(2.6)
     show st_estudante neutral
     st_estudante "Mas agora há pouco uma caloura me perguntou: \"Esse app aí, o total dele mente?\""
     st_estudante "Dois meses atrás eu ia dizer que sim, por causa daquele almoço de R$ 20 que duplicou no ônibus."
     st_estudante "Aí eu falei: agora não. E é verdade!"
-    "{i}Ela sorri, meio sem graça.{/i}"
-    st_estudante "Acho que amanhã eu conto só isso. Do jeito que aconteceu, com o valor e tudo."
+
+    menu (tipo="conversa"):
+        "{i}Ela olha para a folha da fala, toda riscada.{/i}"
+        "Conta isso amanhã.":
+            st_estudante "Só isso? Com o valor e tudo? ...É, eu sei contar isso."
+        "E se você esquecer?":
+            st_estudante "Olho o caderno. Ele nunca ficou sem sinal."
+        "Quer ensaiar comigo?":
+            st_estudante "Quero. Mas faz cara de investidor, que eu preciso treinar o susto."
     hide st_estudante
     with dissolve
     return
@@ -127,9 +145,9 @@ label im_startup_s8_observar_bandejao:
     hide st_qualidade
     hide st_estudante
     with dissolve
-    "{i}Na mesa da frente, três calouros com mochila nova põem os celulares lado a lado. Três apps diferentes, três telas de cadastro.{/i}"
-    "{i}Um deles desiste do primeiro app na terceira tela: pediu o CPF antes de mostrar qualquer coisa.{/i}"
-    "{i}O segundo app fica aberto mais tempo. Tem gráfico colorido, mas o calouro não acha onde lançar o almoço.{/i}"
+    "{i}Na mesa da frente, três calouros põem os celulares lado a lado. Três apps, três telas de cadastro.{/i}"
+    "{i}Um deles desiste do primeiro: pediu o CPF antes de mostrar qualquer coisa.{/i}"
+    "{i}O segundo tem gráfico colorido, mas ele não acha onde lançar o almoço.{/i}"
     show st_estudante thinking at planos_posicao(right_zoom)
     with dissolve
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
@@ -138,29 +156,33 @@ label im_startup_s8_observar_bandejao:
     hide st_estudante
     with dissolve
     $ cam25_sai(1.0)
-    "{i}O calouro abre o GranaGo. Você acompanha cada toque, do cadastro ao primeiro gasto.{/i}"
+    "{i}O calouro abre o GranaGo. Você acompanha cada toque.{/i}"
     "{i}E-mail e senha. Uma tela explicando o que o app guarda e como apagar. Ele lê a frase curta da Tainá até o fim.{/i}"
-    "{i}Na tela principal, ele procura alguma coisa com o dedo no ar. Você anota: parou quatro segundos no total do mês, como quem procura um saldo.{/i}"
+    "{i}Na tela principal, ele procura alguma coisa com o dedo no ar. Para quatro segundos no total do mês, como quem procura um saldo.{/i}"
     "{i}Depois toca no botão de novo gasto. Digita 4,50. Escolhe \"Alimentação\". Salvar.{/i}"
-    "{i}O almoço aparece uma vez só, e o total muda na hora. Ele mostra a tela para o amigo, sem dizer nada.{/i}"
+    "{i}O almoço aparece uma vez só, e o total muda na hora.{/i}"
     show st_qualidade thinking at planos_posicao(left_zoom)
     with dissolve
     if mentoria_feitos() >= 4:
         st_qualidade "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou no mesmo lugar que o Ítalo."
     else:
         st_qualidade "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou procurando um saldo."
-    st_qualidade "Oxe, quem chega não fala \"total do mês\" mesmo. Isso vai pra retrospectiva."
+    menu (tipo="conversa"):
+        "{i}No caderno: \"CPF cedo afasta\", \"procurou saldo\". Sem nomes.{/i}"
+        "Ele queria saber quanto ainda tem.":
+            st_qualidade "Oxe, isso! E a gente mostra quanto já foi. Vai pra retrospectiva."
+        "Ele leu a frase da Tainá até o fim.":
+            st_qualidade "Eu vi! Conta pra ela, que ela ganha o dia."
     hide st_qualidade
     with dissolve
-    "{i}No caderno, você escreve: \"veterana recomendou\", \"CPF cedo afasta\", \"procurou saldo\". Sem nomes.{/i}"
     return
 
 label im_startup_s8_conversar_st_qualidade:
-    "{i}Lorena tem o tablet apoiado no copo de suco e lê avaliações em voz baixa, como quem corrige redação.{/i}"
+    "{i}Lorena lê avaliações em voz baixa, como quem corrige redação.{/i}"
     show st_qualidade neutral at planos_posicao(center_zoom)
     with dissolve
     st_qualidade "Oi! Chegou a melhor hora: saíram as primeiras avaliações da 1.0."
-    st_qualidade "Nota 4,6 nas últimas cinquenta. Cinquenta! Semana passada eu comemorava quando chegavam três."
+    st_qualidade "Nota 4,6 nas últimas cinquenta. Cinquenta!"
     show st_qualidade thinking
     st_qualidade "E cadê a evidência? Tá aqui: das cinquenta, nenhuma falou de total errado."
     if not st_d17_carga:
@@ -170,7 +192,14 @@ label im_startup_s8_conversar_st_qualidade:
     show st_qualidade neutral
     $ cam25_foco(0.50, 0.36, 1.07, t=5.0)
     st_qualidade "Teve uma que eu já copiei pro caderninho: \"o app que não me faz sentir burra com dinheiro\"."
-    st_qualidade "É a frase do ano! Ela nem fala do que o app faz, fala de vergonha. Por isso que eu gosto de testar com gente."
+    menu (tipo="conversa"):
+        "{i}Ela relê a frase em silêncio.{/i}"
+        "Ela fala de vergonha, não do app.":
+            st_qualidade "É. Por isso que eu gosto de testar com gente."
+        "Você vai responder?":
+            st_qualidade "Vou. Com \"obrigada\" e mais nada. Senão estraga."
+        "Quantas cabem nesse caderninho?":
+            st_qualidade "Faltam três folhas. Vou ter que comprar outro!"
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.2)
@@ -193,10 +222,17 @@ label im_startup_s8_ajudar_st_ceo:
     show st_ceo serious at planos_posicao(center_zoom)
     with dissolve
     st_ceo "Não. Não, não, não! Eu inverti os dígitos?"
-    st_ceo "Meu, imagina eu falando 75 no palco e alguém da primeira fila abrindo o nosso painel. Fim de carreira!"
+    menu (tipo="conversa"):
+        "{i}Você põe o celular ao lado do slide.{/i}"
+        "Cinquenta e sete. Confere comigo.":
+            st_ceo "Cinco, sete. Cinco, sete. Meu, imagina isso no palco!"
+        "57 também é bom.":
+            st_ceo "É! E é verdade, o que ajuda bastante."
+        "Quem mais viu esse slide?":
+            st_ceo "Só a minha mãe. Ela achou lindo."
     show st_ceo neutral
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
-    "{i}Ele corrige o slide na hora. Depois, você faz as perguntas chatas: de onde vem o número, quantas pessoas são, o que acontece se a internet cair na demo.{/i}"
+    "{i}Ele corrige o slide na hora. Depois, você faz as perguntas chatas: de onde vem o número, e se a internet cair na demo.{/i}"
     "{i}No fim do ensaio, a mentora da aceleradora levanta a mão de novo.{/i}"
     "{i}\"Dos estudantes que entraram há um mês, quantos ainda usam?\"{/i}"
     if pista_tem("st_p_retencao"):
@@ -211,7 +247,7 @@ label im_startup_s8_ajudar_st_ceo:
         "{i}A mentora acena. Vinícius solta o ar devagar.{/i}"
         show st_ceo neutral
         st_ceo "Ela só pergunta isso, né? Sempre a mesma coisa! Amanhã eu já vou subir com a resposta pronta."
-    st_ceo "Valeu. Sem você, eu subia amanhã com um 75 no telão e um sorriso no rosto."
+
     if energia_cansaco():
         "{i}Você boceja no meio do aplauso de mentira. Vinícius ri.{/i}"
         st_ceo "Vai pra casa dormir! Amanhã eu quero você na plateia, de cabeça descansada."
@@ -229,14 +265,19 @@ label im_startup_s8_conversar_st_ceo:
     show st_ceo neutral
     $ cam25_foco(0.28, 0.36, 1.09, t=3.0)
     st_ceo "\"Eu quase larguei a faculdade por falta de dinheiro.\""
-    "{i}Ele faz uma pausa longa, olhando para a plateia vazia.{/i}"
+
     show st_ceo thinking
-    st_ceo "...Muito dramático?"
-    "{i}Você balança a cabeça.{/i}"
+    menu (tipo="conversa"):
+        st_ceo "...Muito dramático?"
+        "Não. Fica.":
+            st_ceo "Fica! Pronto, parei de mudar."
+        "Um pouco. Fala mais rápido.":
+            st_ceo "Sem a pausa? Eu adorava a pausa."
+        "É verdade?":
+            st_ceo "É. Faltavam dois meses de aluguel."
     show st_ceo neutral
-    st_ceo "Não? Então fica."
-    st_ceo "De doze slides a gente já tinha ido pra oito. Cada um que eu cortei me deixou mais calmo."
-    st_ceo "E essa história é verdade, nem precisa enfeitar. A Tainá vive dizendo isso da Bia, acho que vale pra mim também."
+    st_ceo "Cada slide que eu cortei me deixou mais calmo."
+
     st_ceo "Amanhã a gente é o quarto da fila, com a minha mãe lá na frente, filmando na vertical. Tô pronto. Tô pronto, né?"
     hide st_ceo
     with dissolve

@@ -31,11 +31,15 @@ label st_01_chegada:
     $ renpy.hide("objeto_perto", layer="frente")
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
-    st_mentora "A gente tá em sete, então todo mundo faz um pouco de tudo."
-    st_mentora "Eu cuido do produto e dos requisitos, mas já atendi suporte, já escrevi texto de botão... Na mudança, carreguei até caixa!"
     $ cam25_sai()
-    st_mentora "Bora conhecer o pessoal? Vamos começar por quem tem menos tempo."
-    $ advance_minutes(10)
+    menu (tipo="conversa"):
+        st_mentora "Antes das apresentações, mexe nisto aqui. É um rascunho nosso, ninguém usa ainda."
+        "Deixa eu ver. O que eu faço?":
+            call st_chegada_rascunho from _st_chegada_rascunho
+        "Prefiro conhecer as pessoas primeiro.":
+            st_mentora "Justo! O rascunho não foge."
+    st_mentora "A gente tá em sete, então todo mundo faz um pouco de tudo. Bora conhecer o pessoal? Vamos começar por quem tem menos tempo."
+    $ time_at_least(9, 15)
 
     # Otávio, entre duas reuniões
     hide st_mentora with dissolve
@@ -50,7 +54,7 @@ label st_01_chegada:
     $ cam25_foco(0.52)
     st_techlead "Veja bem, aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz, que isso já evita metade dos problemas."
     $ cam25_sai()
-    st_techlead "Agora me dão licença, que investidor não espera e o café esfria."
+    st_techlead "Agora me dão licença, que eu tenho reunião com o investidor daqui a pouco e queria tomar esse café antes de esfriar."
     # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
     hide st_mentora
@@ -70,8 +74,11 @@ label st_01_chegada:
     st_mobile "Fala! Chegou na hora certa, o build acabou de passar."
     $ add_contact("st_mobile")
     $ add_friendship_point("st_mobile", 1)
-    st_mobile "Esses três são meus celulares de teste: um top de linha, um médio e um que trava se você olhar torto."
-    st_mobile "Se rodar no mais barato, roda em qualquer um. E é esse que a maioria dos estudantes tem no bolso."
+    if st_rascunho_notou == "saiu":
+        st_mobile "Eu ouvi daqui: some antes de você responder, né? A Tainá desenhou, mas quem fez mexer fui eu."
+    elif st_rascunho_notou == "igual":
+        st_mobile "Eu ouvi daqui: dois almoços iguaizinhos, né? A Tainá desenhou, mas quem fez mexer fui eu."
+    st_mobile "Esses três são de teste: um top de linha, um médio e um que trava se você olhar torto. Esse último é o que a maioria dos estudantes tem no bolso."
     hide st_mobile
     with dissolve
 
@@ -83,7 +90,7 @@ label st_01_chegada:
     st_qualidade "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela."
     $ add_contact("st_qualidade")
     $ add_friendship_point("st_qualidade", 1)
-    st_qualidade "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”."
+    st_qualidade "Eu leio todas, junto as que falam da mesma coisa e levo pra equipe. E já vou avisando que eu vivo perguntando “cadê a evidência?”"
     hide st_qualidade
     with dissolve
     $ advance_minutes(15)
@@ -91,14 +98,16 @@ label st_01_chegada:
     # O app no celular
     show st_mobile thinking at planos_posicao(right_zoom)
     with dissolve
-    st_mentora "Davi, mostra o app? Explica melhor que qualquer apresentação."
+    st_mentora "Davi, mostra o app que já tá nas lojas? Explica melhor que qualquer apresentação."
     st_mobile "Bora! É bem simples: você lança um gasto, ele entra na lista do mês e o total sobe."
 
     show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at corp_artefato zorder 45
     with dissolve
     "{i}Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
-    st_mobile "Toca no mais, digita o valor, escolhe a categoria e salva. Dá uns cinco segundos."
-    st_mobile "Essa tela da direita é um rascunho da Tainá, ainda não existe no app. Hoje, se você lança errado, não tem como apagar."
+    if st_rascunho_uso:
+        st_mobile "Essa da direita é o rascunho da Tainá, o que você mexeu. No app ele ainda não existe: hoje, se você lança errado, não tem como apagar."
+    else:
+        st_mobile "Essa tela da direita é um rascunho da Tainá, ainda não existe no app. Hoje, se você lança errado, não tem como apagar."
     st_mentora "Ainda, hein? Guarda essa palavra."
     hide st_tela_app
     with dissolve
@@ -112,7 +121,6 @@ label st_01_chegada:
     st_qualidade "A primeira, de uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
     st_qualidade "E a segunda, de duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"
     st_qualidade "E não foi só ontem. Toda semana essas duas reclamações voltam, com outras palavras."
-    "{i}Você imagina a cena: alguém abre o app no fim do mês, vê um número que não bate e já não sabe se o erro é do app ou da própria conta.{/i}"
     hide st_qualidade
     hide st_mobile
     with dissolve
@@ -125,9 +133,7 @@ label st_01_chegada:
     with dissolve
     st_mentora "Hoje são 800 estudantes no beta, e a nota nas lojas tá em 3,4."
     st_mentora "E esse aqui é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois?"
-    st_mentora "Era 40%%. Agora tá em 22%%."
-    "{i}A linha do gráfico desce sem pressa, mês após mês.{/i}"
-    st_mentora "Download a gente consegue com anúncio. Agora, pra pessoa voltar a usar, o app tem que ajudar de verdade."
+    st_mentora "Era 40%%. Agora tá em 22%%. Download a gente consegue com anúncio. Pra pessoa voltar a usar, o app tem que ajudar de verdade."
     hide st_painel
     $ localidades_conteudo_mostrar("coworking", "metricas")
     with dissolve
@@ -162,7 +168,7 @@ label st_01_chegada:
             show st_techlead neutral at planos_posicao(center_zoom)
             with dissolve
             "{i}Otávio, que voltava para encher a caneca entre uma reunião e outra, responde antes da Tainá.{/i}"
-            st_techlead "Fazendo menos coisa, mas fazendo direito."
+            st_techlead "A gente faz menos coisa. O que dá pra fazer direito entra, e o resto fica pra depois."
             st_techlead "Em 2009 eu quis fazer tudo ao mesmo tempo e derrubei um banco de dados, numa sexta-feira. De lá pra cá, eu escolho."
             hide st_techlead
             with dissolve
@@ -203,4 +209,53 @@ label st_01_chegada:
     "{i}Onze e meia. A mesa comprida volta ao barulho de teclado e conversa baixa. Você ocupa um lugar perto da janela, com o beta aberto no celular e uma lista de perguntas crescendo no caderno.{/i}"
 
     $ localidades_conteudo_limpar()
+    return
+
+
+# O rascunho na mão de quem chega. Nenhuma resposta é errada, e devolver sem mexer também vale.
+label st_chegada_rascunho:
+    $ renpy.dynamic("rw_audio_activity", "de_novo", "apagou", "toque")
+    $ de_novo = False
+    $ advance_minutes(2)
+    show st_mentora neutral at planos_posicao(left_zoom)
+    with None
+
+label st_chegada_rascunho.mexer:
+    $ st_rascunho_uso = None
+    $ rw_audio_activity = True
+    window hide
+    call screen st_rascunho(de_novo)
+    window auto
+    $ rw_audio_activity = False
+    $ apagou = (st_rascunho_uso or {}).get("apagou")
+    $ toque = (st_rascunho_uso or {}).get("toque")
+    if not de_novo:
+        $ advance_minutes(2)
+        if not toque:
+            st_mentora "Tudo bem, depois você mexe com calma."
+            return
+        elif toque[0] == "item":
+            st_mentora "Você tocou no gasto antes da lixeira. Eu também sempre tento ali primeiro."
+        elif toque[1] in ("AL-17", "AL-18"):
+            st_mentora "Foi direto na lixeira! Pelo menos o desenho dela a gente acertou."
+        else:
+            st_mentora "O almoço repetido ali, e você foi logo em outro gasto. Gostei, é assim que aparece coisa que a gente não previu."
+    if not apagou:
+        st_mentora "A lixeira fica pra outra hora, então."
+        return
+    show st_mentora thinking at planos_posicao(left_zoom)
+    menu (tipo="conversa", coluna=(1240, 860)):
+        st_mentora "Então, o que te incomodou?"
+        "O gasto saiu antes de eu responder.":
+            $ st_rascunho_notou = "saiu"
+            show st_mentora neutral at planos_posicao(left_zoom)
+            st_mentora "Isso! Ele nem esperou a sua resposta. Vou anotar com o seu nome do lado."
+        "São dois almoços iguais. Qual eu apaguei?" if apagou in ("AL-17", "AL-18"):
+            $ st_rascunho_notou = "igual"
+            show st_mentora neutral at planos_posicao(left_zoom)
+            st_mentora "Pois é, nem eu sei! Vou anotar com o seu nome do lado."
+        "Não notei nada. Posso tentar de novo?":
+            $ de_novo = True
+            show st_mentora neutral at planos_posicao(left_zoom)
+            jump st_chegada_rascunho.mexer
     return
