@@ -909,3 +909,9 @@ translate english convivencia_rosangela_praca_1ef5196b:
 
     # co_supervisora "Eu sei cantar até a hora em que ela fala. Dali pra frente, alguém vai ter que me ensinar."
     co_supervisora "I know how to sing it up to the part where she talks. From there on, someone will have to teach me."
+
+# game/story/intermissoes/convivencia.rpy:529
+translate english convivencia_rayane_orla_890aac83:
+
+    # "{i}[NOME_ST_NPC_RAYANE] espera você na orla, de celular na mão.{/i}" id convivencia_rayane_orla_890aac83
+    "{i}[NOME_ST_NPC_RAYANE] is waiting for you by the water, phone in hand.{/i}" id convivencia_rayane_orla_890aac83
