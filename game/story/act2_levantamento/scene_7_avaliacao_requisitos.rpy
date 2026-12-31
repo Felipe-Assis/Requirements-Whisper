@@ -94,29 +94,31 @@ label scene_7_avaliacao_requisitos:
     show developer_requirements neutral at sa_lugar(left_zoom, 420)
     call vn_reacao_saude from _vn_saude_classificacao
 
-    show developer_requirements neutral at sa_lugar(left_zoom)
-    # ITEM 2: não funcional
+    # ITEM 2: não funcional. Só Daiana fica no quadro enquanto a folha está aberta.
+    hide developer_requirements
+    show screen leitura_papel(_("Item 2"), _("Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema."))
+    with dissolve
     "Item 2: \"Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.\""
-    menu (tipo="trabalho", questao="saude_d7_desempenho"):
+    menu (tipo="trabalho", questao="saude_d7_desempenho", coluna=LEITURA_OPCOES):
         "2 de 3 · Como você classifica esse item?"
-        "Desejo da equipe clínica.":
-            $ decisao("saude_d7_desempenho", False)
-            show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
-        "Requisito funcional.":
-            $ decisao("saude_d7_desempenho", False)
-            show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
-        "Requisito não funcional." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
+        "Não funcional: diz em quanto tempo abre." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
             $ decisao("saude_d7_desempenho", True)
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Certo! Dá pra medir o desempenho. A gente sabe quantas pessoas vão usar o sistema juntas e quanto tempo o prontuário pode levar pra abrir."
+        "Funcional: o sistema abre o prontuário.":
+            $ decisao("saude_d7_desempenho", False)
+            show developer_quality thinking at sa_lugar(right_zoom)
+            developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
+        "Desejo: a equipe prefere abrir depressa.":
+            $ decisao("saude_d7_desempenho", False)
+            show developer_quality thinking at sa_lugar(right_zoom)
+            developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
 
     if not decisao_adequada("saude_d7_desempenho"):
-        menu (tipo="trabalho", questao="saude_d7_desempenho"):
-            "Reveja a classificação:"
-            "É não funcional: diz como o sistema precisa se comportar, com uma medida." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
-                developer_quality "Isso. E esse já nasce pronto pra testar."
+        call sa_caso_espera from _sa_caso_espera
+    hide screen leitura_papel
+    show developer_requirements neutral at sa_lugar(left_zoom)
+    with dissolve
 
     # ITEM 3: desejo
     "Item 3, o comentário da [NOME_DOUTORA_2] na saída: \"Deixar a tela inicial verdinha, porque combina com saúde.\""
@@ -173,3 +175,34 @@ label scene_7_avaliacao_requisitos:
     call joice_cel_sa_s2 from _jc_gancho_sa_s2
 
     return
+
+# Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
+label sa_caso_espera:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("Item de outra lista"), _("Mostrar quantas pessoas esperam há mais de 30 minutos."))
+    with dissolve
+
+label sa_caso_espera.pergunta:
+    menu (tipo="trabalho", questao="saude_d7_desempenho", coluna=LEITURA_OPCOES):
+        developer_quality "Esse também tem número e tempo. É do mesmo tipo que o outro?"
+        "Outro. Ele serve pra contar quem espera." (ajuda=True, orientacao=_("Os trinta minutos são de quem espera. O item descreve o que o sistema mostra, e não em quanto tempo ele responde. Por isso é funcional.")):
+            $ leitura_certo()
+        "O mesmo. Trinta minutos é o limite dele.":
+            if leitura_errar("limite"):
+                jump sa_caso_espera.outra_vez
+            developer_quality "Limite de quê? Se a conta demorar um segundo ou dez, os trinta minutos continuam lá."
+            jump sa_caso_espera.pergunta
+        "Outro. Saber da fila é gosto da recepção.":
+            if leitura_errar("gosto"):
+                jump sa_caso_espera.outra_vez
+            developer_quality "Gosto nada! Sem isso, alguém fica esquecido na sala de espera."
+            jump sa_caso_espera.pergunta
+    developer_quality "O sistema conta quantas pessoas estão esperando e mostra o total. Isso é uma função, mesmo com os trinta minutos ali no pedido."
+    return
+
+label sa_caso_espera.outra_vez:
+    if leitura_dica():
+        developer_quality "Esses trinta minutos são de quem? Do sistema ou de quem tá esperando?"
+    else:
+        call leitura_lembrar from _sa_caso_espera_lembrar
+    jump sa_caso_espera.pergunta

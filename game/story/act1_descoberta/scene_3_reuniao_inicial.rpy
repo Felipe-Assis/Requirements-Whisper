@@ -54,7 +54,7 @@ label scene_3_reuniao_inicial:
                 developer_quality "Se isso tá escrito, eu tenho o que conferir. Se não tá, eu testo o quê?"
             "Nos testes, largando uma ficha pela metade":
                 developer_quality "Eu ia pegar, sim. Só que aí o sistema já tava pronto, e alguém ia ter que refazer."
-        developer_requirements "Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer."
+        developer_quality "Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer."
         $ advance_minutes(2)
 
     # --- Pergunta interativa do jogador ---

@@ -25,7 +25,7 @@ label scene_19_testes_seguranca:
     $ cam25_sai()
     if "saude_reg_inspecao" in registros:
         call screen av_documento_tela(notebook_documento("sa_doc_fagerstrom"))
-        developer_quality "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa do 11 vieram lá da inspeção. A ficha diz o que a gente tem que testar. Mas caso escrito ainda não é caso aprovado, né?"
+        developer_quality "Lembra dos quatro pares e da recusa do 11 que a gente anotou na inspeção? A ficha diz o que a gente tem que testar. Só que estar escrito ali ainda não quer dizer que passou, né?" id scene_19_testes_seguranca_230f3204
     if energia_cansaco():
         developer_quality "Vamos devagar no checklist hoje. Com esse sono todo, é fácil pular um teste sem perceber."
 
