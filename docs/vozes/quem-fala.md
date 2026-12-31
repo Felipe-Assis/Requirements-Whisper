@@ -9,7 +9,7 @@ As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma 
 | `entrevista-bia`, `entrevista-doutoras`, `ligacao-incidente` | As três cenas importantes, inteiras, com todas as escolhas |
 | `apresentacao-*` | A chegada em cada rota e a primeira vez de cada pessoa principal |
 | `retomada` e `papo` | "Onde eu parei" e os áudios do celular, explicados abaixo |
-| `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores |
+| `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores. O `presenca-celular` tem os nove áudios da Joice: cinco na semana 3 da Saúde e quatro na semana 4 do Corporativo |
 
 Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as falas dele já existem no roteiro. Quando o texto ou a aprovação fechar, refaça o lote com a versão final, passe as falas para o lote sem `-espera` e rode o programa. O teste acusa se uma cena importante ficar com fala fora de lote.
 
@@ -20,6 +20,19 @@ Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as
 | `presenca-robo-espera` | O dono aprovar a proposta da `evo/criancas` | 21, a cena do robô inteira: Yasmin 11, Samuel 3 e Aline 7. As vozes e as falas das crianças foram reprovadas em 31/12 |
 
 Nenhum lote tem fala do telefone da `scene_2`, nem das cenas 12 e 20. Da cena 3 há só a Daiana oferecendo café, que a divisão não muda. Dos casos do Corporativo que mudam de pessoa, nenhum está em lote.
+
+## A voz que não vem do Higgs
+
+A Claire (`st_claire`) é estrangeira, e as quatro mensagens de voz dela, em `st_15_gestao.rpy`, são feitas fora do Higgs. Por isso ela não tem lote, nem direção de emoção, nem gravação de referência em `elenco.json`, e o `gera.py` nunca a vê.
+
+O jogo a trata como as outras. O `tools/voz_cena.py` pega do roteiro toda fala de quem está em `FORA_DO_HIGGS` e a põe no grupo `fora-do-higgs` do `voz_cena.json`. Falta só o áudio, em `game/audio/voz/st_claire/<identificador>.ogg`. O "(mensagem de voz)" do começo aparece na tela e não se fala.
+
+| Identificador | Como começa |
+|---|---|
+| `st_15_audio_claire_72158326` | Oi, Bia! Aqui é a Claire, do quarto de cima. |
+| `st_15_audio_claire_b46b1992` | Mas tem um botão que eu não entendi. |
+| `st_15_audio_claire_aa50d6cc` | Eu não quero jogar o meu dinheiro longe, Bia. |
+| `st_15_audio_claire_dd0e3d41` | Ah! Hoje tem bolo aqui em casa. Traz café? |
 
 ## O que fica sem voz
 
@@ -55,6 +68,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Bento (`favor_bento`) | 6 |  | Todas | `favores/14_animais.rpy` 5, `intermissoes/convivencia.rpy` 1 |
 | Bia (`st_estudante`) | 27 |  | Startup | `intermissoes/startup/mentoria.rpy` 1, `rota_startup/st_05_entrevista.rpy` 26 |
 | Celina (`favor_celina`) | 6 |  | Todas | `favores/06_cineclube.rpy` 4, `intermissoes/convivencia.rpy` 2 |
+| Claire (`st_claire`) | 4 |  | Startup | `rota_startup/st_15_gestao.rpy` 4 |
 | Colega da optativa (`favor_colega`) | 4 |  | Todas | `favores/02_prova.rpy` 4 |
 | César (`developer_test`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Daiana (`developer_quality`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act1_descoberta/scene_3_reuniao_inicial.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
@@ -73,7 +87,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Iara (`favor_iara`) | 6 |  | Todas | `favores/07_varal.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Ingrid (`co_qualidade`) | 6 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 1, `rota_corporativo/co_16b_incidente.rpy` 3 |
 | Joana (`st_npc_joana`) | 6 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 4 |
-| Joice (`joice`) | 9 |  | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3 |
+| Joice (`joice`) | 18 |  | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3, `joice_celular.rpy` 9 |
 | Jorge (`co_legado`) | 19 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 3, `rota_corporativo/co_02_ciclo_legado.rpy` 3, `rota_corporativo/co_14_comemoracao.rpy` 4, `rota_corporativo/co_16b_incidente.rpy` 9 |
 | Joseph (`developer_coding`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Kauã (`co_dev`) | 34 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_02_ciclo_legado.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 28 |
