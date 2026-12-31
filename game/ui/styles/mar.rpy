@@ -189,7 +189,7 @@ init -1 python:
             self.animado = True
             abertas = set(renpy.get_showing_tags("screens")) - set(config.overlay_screens)
             livres = getattr(store, "RW_MOVIMENTO_SEGUE", {"say", "notify", "inventory_button", "hud_avisos",
-                "skip_indicator", "pausa_conversa", "autosave_feedback", "lugar_titulo", "abertura_letreiro", "vn_emotes"})
+                "skip_indicator", "pausa_conversa", "autosave_feedback", "lugar_titulo", "vn_emotes"})
             parar = any(not nome.startswith("_") for nome in abertas - livres)
             antes = self.velocidade
             self.velocidade = max(0., min(1., antes + (-dt if parar else dt) / RW_MOVIMENTO_RAMPA))
