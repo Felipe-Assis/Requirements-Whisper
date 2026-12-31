@@ -30,3 +30,31 @@ translate english strings:
     # game/scripts/mechanics/chat_screen.rpy:76
     old "Contato"
     new "Contact"
+
+    # game/scripts/mechanics/chat_screen.rpy:51
+    old "semana {n}, {hora}"
+    new "week {n}, {hora}"
+
+    # game/scripts/mechanics/chat_screen.rpy:61
+    old "e você"
+    new "and you"
+
+    # game/scripts/mechanics/chat_screen.rpy:110
+    old "Ouvir"
+    new "Listen"
+
+    # game/scripts/mechanics/chat_screen.rpy:122
+    old "lida"
+    new "read"
+
+    # game/scripts/mechanics/chat_screen.rpy:122
+    old "enviada"
+    new "sent"
+
+    # game/scripts/mechanics/chat_screen.rpy:175
+    old "Fechar a conversa"
+    new "Close the conversation"
+
+    # game/scripts/mechanics/chat_screen.rpy:251
+    old "Ler sem responder é normal."
+    new "Reading without answering is normal."
