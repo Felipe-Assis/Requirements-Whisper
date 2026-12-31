@@ -231,6 +231,19 @@ def medir_firme(onda, fala):
     return leituras[1]
 
 
+def brilho(onda):
+    """Quanto há de agudo na fala, em dB. Voz abafada tem uns 10 dB a menos que a gravação de referência."""
+    import librosa
+    import numpy as np
+
+    forca = np.abs(librosa.stft(onda, n_fft=512, hop_length=PASSO)) ** 2
+    som = forca.sum(0)
+    forca = forca[:, som > som.max() * 1e-3]
+    hertz = librosa.fft_frequencies(sr=TAXA_MEDIDA, n_fft=512)
+    agudo, medio = forca[hertz >= 3000].sum(), forca[(hertz >= 200) & (hertz < 3000)].sum()
+    return float(10 * np.log10(max(agudo, 1e-12) / max(medio, 1e-12)))
+
+
 def medir(dados):
     import librosa
     import torch
@@ -239,7 +252,7 @@ def medir(dados):
     caminhos, falas = dados["caminhos"], dados["falas"]
     encoder = codificador(caminhos, dados["medidor"])
     energia = medidor_de_energia(caminhos, dados["medidor"])
-    matrizes = {}
+    matrizes, brilhos = {}, {}
     ondas = {f["id"]: le_para_medir(f["arq"]) for f in falas}
     medidas = {}
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as varios:
@@ -247,8 +260,11 @@ def medir(dados):
     for fala, medida in zip(falas, tons):
         ref = fala["ref"]
         if ref not in matrizes:
-            matrizes[ref] = encoder(librosa.load(ref, sr=TAXA_MEDIDA)[0])
+            gravada = librosa.load(ref, sr=TAXA_MEDIDA)[0]
+            matrizes[ref], brilhos[ref] = encoder(gravada), brilho(gravada)
         onda = ondas[fala["id"]]
+        if len(onda):
+            medida["abafado"] = round(brilhos[ref] - brilho(onda), 1)
         medida.update(sem=semelhanca(matrizes[ref], encoder(onda)), igual=0, ouviu="")
         for final in medida.get("finais", []):
             inicio, fim = final.pop("corte")
