@@ -65,7 +65,7 @@ init 1 python:
     GENTE_CAMINHO_LIMITE = 5
 
 init 4 python:
-    MAPA_LUGARES["padaria"] = {"nome": _("Padaria da esquina"), "bairro": "laranjeiras", "ancora": (420, 860),
+    MAPA_LUGARES["padaria"] = {"nome": _("Padaria da esquina"), "rotulo": _("Padaria"), "bairro": "laranjeiras", "ancora": (340, 860),
         "largura": 190, "balao": "acima", "voce": "esquerda", "interno": None, "predio": True}
     for _gc_rota in ("saude", "startup", "corporativo"):
         ROUTES[_gc_rota]["mapa"]["pois"].append({"id": "padaria", "nome": _("Padaria da esquina"), "lugar": "padaria",
