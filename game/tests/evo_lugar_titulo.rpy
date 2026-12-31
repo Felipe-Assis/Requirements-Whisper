@@ -92,7 +92,8 @@ testsuite evo_lugar_titulo:
     testcase nomes_de_todos_os_lugares:
         # Fora da lista, só a subestação, que ninguém visita.
         assert eval set(MAPA_LUGARES) - set(LUGAR_TITULOS) == {"subestacao"}
-        assert eval set(LUGAR_TITULOS) <= set(MAPA_LUGARES)
+        # O campo não está no mapa: só se vai lá no sábado do jogo.
+        assert eval set(LUGAR_TITULOS) - set(MAPA_LUGARES) == {"campo"}
         assert eval all([a and b and a != b and "(" not in a + b for a, b in [lugar_titulo_textos(l) for l in MAPA_LUGARES]])
         $ chosen_job = "saude"
         assert eval lugar_titulo_textos("predio_projeto") == ("Polo de Tecnologia", "Prédio da equipe")

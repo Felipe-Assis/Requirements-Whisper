@@ -122,6 +122,8 @@ init python:
         favor_escolher("portfolio", "aprovado", True)
         favor_retornar("portfolio", "preparar")
         favor_retornar("portfolio", "retorno")
+        # A história da janela (evo_gente) vem antes do passeio no Aterro; aqui a primeira parte já foi contada.
+        store.convivencia_memoria = dict(convivencia_memoria, nara_janela_1=semana - 1)
         rw_cv_chegada("favor_nara", "favor_aterro", semana, "nara_aterro")
 
     def rw_cv_passado_antonio(formato="pedido", semana=5, visita=None):
@@ -478,6 +480,8 @@ testsuite convivencia:
         assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
         assert eval favor_estado("concurso_joice") == rw_cv_favor
         # Semana 8, no cineclube: o assunto já foi contado, então vale a conversa de sempre.
+        # O filme escolhido pelo título, que continua o café, já passou na semana 7.
+        $ convivencia_memoria = dict(convivencia_memoria, nina_titulo=7)
         $ rw_cv_chegada("favor_nina", "favor_cine_foyer", 8, "nina_cine")
         assert eval not convivencia_tem_novidade("nina_cine")
         run Jump("rw_cv_encontro")
