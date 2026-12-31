@@ -79,7 +79,8 @@ init python:
 
         def add(self, opcao):
             foto = fotos_minhas.fotos[self.indice]
-            fotos_minhas.alterar(self.indice, mostrada_a=foto["mostrada_a"] + (self.pessoa,))
+            if self.pessoa not in foto["mostrada_a"]:
+                fotos_minhas.alterar(self.indice, mostrada_a=foto["mostrada_a"] + (self.pessoa,))
             renpy.show_screen("foto_na_mao", foto, voltar=False)
 
     class AlbumFotos(NoRollback):
@@ -349,11 +350,16 @@ init python:
         # O colega de casa já mora com quem joga. Com os outros, só depois de saber o nome.
         return pessoa == "npc_roommate" or chat_pessoa_conhecida(pessoa)
 
+    def foto_ja_mostrada(foto, pessoa):
+        """Voltar a fala desfaz a mensagem no Papo, mas não o álbum. Se a foto enviada saiu de lá, dá para mostrar de novo."""
+        return pessoa in foto["mostrada_a"] and (pessoa not in foto["enviada_a"] or any(
+            m["foto"] and m["autor"] == "user" and m["foto"]["img"] == foto["img"] for m in conversa_mensagens(pessoa)))
+
     def foto_destinos(foto):
         # so_com: a foto que Joice deixou guardar com a condição de não circular.
         if store.cg_ativa or foto_bloqueio():
             return []
-        return [tag for tag in FOTO_PESSOAS if tag not in foto["mostrada_a"]
+        return [tag for tag in FOTO_PESSOAS if not foto_ja_mostrada(foto, tag)
                 and foto.get("so_com", tag) == tag and foto_presente(tag) and foto_apresentada(tag)]
 
     def foto_casa_se_conhece():

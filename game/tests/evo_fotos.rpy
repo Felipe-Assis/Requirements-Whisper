@@ -201,6 +201,32 @@ testsuite evo_fotos:
         assert eval not foto_destinos(fotos_minhas.fotos[0])
         assert eval len(evo_fotos_enviadas("joice")) == 1
 
+    testcase mandar_e_voltar_a_fala:
+        # A mensagem e o botão andam juntos: se uma volta, o outro também.
+        $ evo_fotos_por("joice passeio_neutral", center_zoom)
+        pause 0.1
+        $ evo_fotos_guardar(("joice",))
+        run Function(foto_mostrar, 0, "joice")
+        advance until screen "choice"
+        click "Quer que eu te mande?"
+        advance until "Aqui se tira foto."
+        $ fotos_minhas.alterar(0, legenda="Outra legenda")
+        assert eval len(evo_fotos_enviadas("joice")) == 1 and not foto_destinos(fotos_minhas.fotos[0])
+        run Rollback()
+        pause until "Mais uma."
+        advance until "Aqui se tira foto."
+        $ evo_fotos_por("joice passeio_neutral", center_zoom)
+        pause 0.1
+        assert eval not evo_fotos_enviadas("joice") and foto_destinos(fotos_minhas.fotos[0]) == ["joice"]
+        run Function(foto_mostrar, 0, "joice")
+        advance until screen "choice"
+        click "Quer que eu te mande?"
+        pause until "Quero. E não apaga a sua."
+        assert eval evo_fotos_enviadas("joice") == ["Outra legenda"]
+        assert eval fotos_minhas.fotos[0]["mostrada_a"] == fotos_minhas.fotos[0]["enviada_a"] == ("joice",)
+        advance until "Aqui se tira foto."
+        assert eval not foto_destinos(fotos_minhas.fotos[0])
+
     testcase mandar_de_novo_ou_outra:
         parameter pessoa = ["joice", "st_mobile"]
         $ evo_fotos_guardar((pessoa,))
