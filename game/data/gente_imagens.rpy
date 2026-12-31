@@ -19,3 +19,14 @@ image gente_vapor_pao = Composite((700, 240),
 init 11 python hide:
     SOMBRA_PLANOS["gente_padaria_tarde"] = ((330, 118), (59, 43, 48), .43)
     SOMBRA_PLANOS["gente_padaria_noite"] = ((-210, 78), (53, 39, 43), .36)
+
+image gente_nina cinema_neutral = "images/evolucao/gente/nina_cinema_neutral.png"
+image gente_nina cinema_explicando = "images/evolucao/gente/nina_cinema_explicando.png"
+image gente_nina cinema_reacao = "images/evolucao/gente/nina_cinema_reacao.png"
+
+init 11 python hide:
+    SOMBRA_SOLAS.update({
+        "images/evolucao/gente/nina_cinema_neutral.png": ((421.0, 1516, 50.8, -10.5), (600.5, 1509, 82.6, 0)),
+        "images/evolucao/gente/nina_cinema_explicando.png": ((421.0, 1518, 51.8, -13.5), (600.0, 1511, 83.2, 0)),
+        "images/evolucao/gente/nina_cinema_reacao.png": ((421.5, 1517, 51.3, -10.0), (601.5, 1510, 83.7, 0)),
+    })
