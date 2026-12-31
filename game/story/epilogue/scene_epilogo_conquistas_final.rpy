@@ -80,8 +80,15 @@ label scene_epilogo_conquistas_final:
 #     developer_security "Você nunca esqueceu da segurança. O mundo precisa de devs assim. Parabéns!"
 #     hide developer_security
 
-    if "numero" in momentos_vistos:
+    if papel_louca is not None:
+        scene bg cozinha_noite
+        $ geladeira_prende("noite", "nova")
+        with fade
+    if "numero" in momentos_vistos and finais_vida() == "turma":
+        "{i}Quando a última pessoa vai embora, [NOME_NPC_ROOMMATE] liga para a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
+    elif "numero" in momentos_vistos:
         "{i}Quando você chega em casa, [NOME_NPC_ROOMMATE] está na cozinha, ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
+    call papel_no_epilogo from _papel_no_epilogo
 
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
     call epilogo_quarto from _epilogo_quarto
@@ -99,7 +106,7 @@ label epilogo_menu_final:
     menu:
         "[epi_vaga_fala]"
         "Começar nova partida":
-            "Uma nova partida começa no quarto, na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
+            "Uma nova partida começa na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez." id epilogo_menu_final_733607ed
             $ renpy.full_restart()
         "Ver os créditos":
             call creditos_finais from _epilogo_creditos
