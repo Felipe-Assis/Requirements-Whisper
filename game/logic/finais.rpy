@@ -36,8 +36,8 @@ init python:
         return [d for d, v in feitas if v], [d for d, v in feitas if not v]
 
     def finais_favores():
-        """Concluídos, sem o encontro com Joice: o namoro não vale pontos."""
-        return [f for f in FAVORES if f != "convite_joice" and favor_estado(f)["concluido"]]
+        """Concluídos, sem o encontro com Joice (o namoro não vale pontos) e sem os que são só lembrança."""
+        return [f for f in FAVORES if f != "convite_joice" and f not in FAVORES_SO_LEMBRANCA and favor_estado(f)["concluido"]]
 
     def finais_passeios(rota):
         """Encontros e lugares diferentes. Voltar ao mesmo lugar não soma de novo."""

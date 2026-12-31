@@ -17,22 +17,42 @@ testsuite quarto_interativo:
         pause until screen "say"
 
     testcase coleta_e_continua_abertura:
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         assert eval not item_notebook and not item_celular
-        assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "notebook"
-        click id "quarto_obj_notebook"
-        advance until screen "quarto_objetos"
-        assert eval item_notebook and not item_celular
         assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         click id "quarto_obj_celular"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
+        assert eval item_celular and not item_notebook
+        assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "notebook"
+        click id "quarto_obj_notebook"
         advance until screen "curriculo_inicial"
         assert eval item_notebook and item_celular and item_bloco_de_notas and item_caneta
         assert eval chosen_job is None or chosen_job == ""
 
     testcase alternativa_teclado_e_repeticao:
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         keysym "K_RETURN"
-        advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
         keysym "K_TAB"
         keysym "K_RETURN"
         advance until screen "curriculo_inicial"
@@ -43,22 +63,32 @@ testsuite quarto_interativo:
         assert eval item_notebook and (game_hour, game_minute) == quarto_hora_antes
 
     testcase salvar_antes_de_pegar:
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         run FileSave("quarto-teste", confirm=False)
         click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        assert eval item_notebook
+        advance until screen "choice"
+        assert eval item_celular
         run FileLoad("quarto-teste", confirm=False)
         pause until screen "quarto_objetos"
-        assert eval not item_notebook
-        assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "notebook"
+        assert eval not item_celular
+        assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        assert eval item_notebook and not item_celular
+        advance until screen "choice"
+        assert eval item_celular and not item_notebook
 
     testcase ilustracao_sobrando_sai_antes_de_pegar:
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         # A arte na camada, sem o marcador: não pode ficar por baixo dos objetos.
         $ renpy.show("cg_t1", layer="cg")

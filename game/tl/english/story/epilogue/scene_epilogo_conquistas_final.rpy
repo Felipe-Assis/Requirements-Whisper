@@ -15,8 +15,8 @@ translate english scene_epilogo_conquistas_final_52653087:
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:96
 translate english epilogo_menu_final_733607ed:
 
-    # "Uma nova partida começa no quarto, na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
-    "A new game starts in your room on the morning of the first day. The portal shows all three openings again, and you can apply as before."
+    # "Uma nova partida começa na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
+    "A new game starts on the morning of the first day. The portal shows all three openings again, and you can apply as before."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:91
 translate english creditos_finais_1acc6199:

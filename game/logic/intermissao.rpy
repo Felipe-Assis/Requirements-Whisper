@@ -323,9 +323,10 @@ init python:
         return (acao,)
 
     def im_ja_feita(semana, acao, poi, alvo, rota=None):
-        # Guardar o site cobra a atividade, mas não impede retomar a mesma etapa.
-        if acao == "favor" and str(alvo).startswith("copa_aterro:"):
-            return str(alvo).split(":")[1] in _favor_ref("copa_aterro")["etapas"]
+        # Guardar o site ou parar a tira no meio cobra a atividade, mas não impede retomar a mesma etapa.
+        if acao == "favor" and str(alvo).startswith(("copa_aterro:", "robo:")):
+            favor_id, etapa = str(alvo).split(":")[:2]
+            return etapa in _favor_ref(favor_id)["etapas"]
         if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
             reg = im_registro_bloco(semana, rota, criar=False)
         else:
@@ -746,6 +747,8 @@ init python:
         e = base["energia"]
         feita = im_ja_feita(semana, acao, poi, alvo, rota)
         motivo = cenarios_motivo(acao, _im_minutos_do_dia() + desl["minutos"], _im_minutos_do_dia() + minutos)
+        if acao == "favor" and motivo is None and alvo.startswith("robo:"):
+            motivo = ladeira_motivo(alvo, _im_minutos_do_dia() + desl["minutos"])
         if feita:
             motivo = __("Já feito hoje")
         elif minutos > store.im_minutos:

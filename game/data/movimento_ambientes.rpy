@@ -279,7 +279,7 @@ define RW_VIVOS = {
         ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
     ],
     "images/bg/escritorio_interior_manha_ocupado.png": [("poeira", (0, 120, 1600, 620), (), {"pano": (0.62, 0.0)})],
-    # Recorte da ilustração do palco, visto em rw_detalhe_celular.
+    # Recorte da ilustração do palco, visto em evolucao_vinicius_palco.
     "images/cgs/st_vinicius_palco.png": [("reflexo", (689, 271, 178, 317), (), {"boca": (778.0, 430.0, 0.0, 0.0), "ate": 3.0})],
     # Outros lugares (M04).
     "images/planos/servidores_neide_meio.webp": [("rack", (980, 320, 220, 460), (), {"boca": (1029.0, 515.0, 1029.0, 535.0), "gestos": ("bateu", "bateu")})],

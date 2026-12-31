@@ -26,10 +26,8 @@ testsuite objetos_sala_modal_capturas:
     testcase partida_real:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         pause 0.4
         screenshot rw_insp.cap("curriculo", maior)
@@ -51,6 +49,7 @@ testsuite objetos_sala_modal_capturas:
         click id "portal_candidatar"
         pause 0.3
         screenshot rw_insp.cap("portal_confirmacao", maior)
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until screen "convite_resposta"
         pause 0.3
