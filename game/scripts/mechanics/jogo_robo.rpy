@@ -2,6 +2,8 @@
 # Regras em logic/robo.rpy; a tira e o mapa em data/robo_tiras.rpy.
 
 init python:
+    import hashlib as _robo_hash
+
     ROBO_CASA = 130
     ROBO_CANTO = (80, 60)
     ROBO_GIRO = {"N": 0, "L": 90, "S": 180, "O": 270}
@@ -99,6 +101,13 @@ init python:
         if quadros and quadros[-1]["pos"] != e["r"]["pos"]:
             return " " + __("Iria até a casa {casa}.").format(casa=robo_casa(quadros[-1]["pos"]))
         return ""
+
+    def robo_voz(fala):
+        """A gravação da fala, quando ela aparece na faixa. A chave sai do texto, como em tools/voz_cena.py."""
+        if fala[0] and rw_audio_allowed() and not renpy.is_skipping():
+            arquivo = rw_voz_arquivo("robo_tira_" + _robo_hash.md5(fala[1].encode("utf-8")).hexdigest()[:8], baixar=True)
+            if arquivo:
+                renpy.music.play(arquivo, channel="voice", loop=False)
 
     def robo_som(quadro):
         som = quadro["som"]
@@ -389,6 +398,8 @@ screen robo_tela():
         timer e["rastro"][q + 1]["dt"] repeat True action [SetScreenVariable("q", q + 1), Function(robo_som, e["rastro"][q + 1])]
     elif not movimento and ultimo:
         timer 0.01 action [Function(robo_som, r)]
+    if parado:
+        timer 0.02 action Function(robo_voz, e["falas"][0], _update_screens=False)
 
     vbox:
         pos (meio + larg + 16, 28)
