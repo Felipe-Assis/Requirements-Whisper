@@ -112,13 +112,17 @@ init 1 python:
 
     # ---------------- o que muda nas páginas por causa de um recado ----------------
 
+    def gente_item_nome(item_id):
+        if item_id == "feira_receita" and gente_visto("receita_guto"):
+            return __("Receita de Nair, com o tempo do forno")
+        return __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+
     def gente_receita_corpo(base):
         return __("{base}\n\nTempo do forno: quarenta minutos. Guto testou três vezes.").format(base=base)
 
-    def gente_catalogo_medidas():
-        if not gente_visto("catalogo_medidas"):
-            return ""
-        return "\n\n" + __("Medidas, escritas por Sérgio depois: luminária de mesa, 42 cm de altura; caixa de costura, 28 por 18 cm; vaso, 24 cm de altura.")
+    def gente_loja_medidas():
+        """A linha nova da página da loja, lida no balcão. A folha dobrada de Sérgio é uma cópia datada e não muda."""
+        return "\n" + __("Luminária verde: de mesa, 42 cm de altura.") if gente_visto("catalogo_medidas") else ""
 
     def gente_documentos(rota=None):
         if (rota or current_route()) != "saude" or not gente_visto("ficha_projeto"):

@@ -45,7 +45,10 @@ label gente_recado_catalogo_duvida:
                 st_npc_joana "Eu também. Só que eu não pego ônibus por causa de um chute."
     else:
         show favor_dora alternativo_explicando
-        favor_dora "Vi a página daquela loja da galeria. “Luminária verde.” Verde eu sei. Mas é de mesa? De teto? É do tamanho de quê?"
+        if gente_viveu("catalogo", "retorno"):
+            favor_dora "Vi que a luminária da Galeria já foi. Cabia numa estante? Se aparecer outra, eu não quero perder a viagem."
+        else:
+            favor_dora "Tô saindo pra Galeria. Essa luminária aí cabe numa estante ou vou perder a viagem?"
         menu (tipo="conversa"):
             "Vou perguntar ao Sérgio":
                 favor_dora "Pergunta, por favor. Se couber na minha estante, eu tô perdida."
@@ -63,7 +66,10 @@ label gente_recado_catalogo_medidas:
             favor_sergio "O meu! Bom, o meu é gordo. ... Tá bom, tá bom. Eu escrevo em centímetros."
         "Tem uma trena aí?":
             favor_sergio "Tenho quatro. ... Tá bom, tá bom. Eu escrevo em centímetros."
-    "{i}Ele mede a caixa ali mesmo e procura as outras medidas nas notas do conserto. A página da loja ganha uma linha.{/i}"
+    if gente_viveu("catalogo", "retorno"):
+        "{i}A luminária já foi embora. Ele acha a medida nas notas do conserto e te mostra a página no celular. Agora diz ‘de mesa, 42 centímetros’.{/i}"
+    else:
+        "{i}Ele mede a luminária e te mostra a página no celular. Agora diz ‘de mesa, 42 centímetros’.{/i}"
     $ gente_marcar("catalogo_medidas")
     return
 
