@@ -164,7 +164,7 @@ init python:
 
     def foto_abrir(pelo_app=False):
         if foto_disponivel(pelo_app):
-            foto_sem_interface(renpy.invoke_in_new_context, abrir_camera, foto_bloqueio())
+            foto_sem_interface(renpy.invoke_in_new_context, abrir_camera, foto_bloqueio(), pelo_app)
 
     def foto_lugar():
         fundo = foto_fundo()

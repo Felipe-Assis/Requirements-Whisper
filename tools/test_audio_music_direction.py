@@ -233,7 +233,13 @@ class MusicDirectionTests(unittest.TestCase):
         tela(["celular_inicio"])
         tela(["app_papo"])
         tela(["chat_with_backend"])
+        tela(["app_fotos"])
+        tela([], foto_pelo_app=True)  # Captura do cenário sem a interface.
+        tela(["foto_visor"], foto_pelo_app=True)
+        tela(["foto_leitor"], foto_pelo_app=True)
+        tela(["app_fotos"])
         tela([])
+        tela(["foto_visor"])
         tela(["robo_tela"])
         tela(["robo_fim"])
         tela([])

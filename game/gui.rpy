@@ -56,15 +56,39 @@ define gui.interface_text_color = '#ffffff'
 
 ## Fonts and Font Sizes ########################################################
 
+init python:
+    def _familia_texto(prefixo, escala):
+        normal = prefixo + "Normal.ttf"
+        config.ftfont_scale[normal] = escala
+        for negrito, italico, nome in ((True, False, "Negrito"), (False, True, "Italico"), (True, True, "NegritoItalico")):
+            variante = prefixo + nome + ".ttf"
+            config.font_replacement_map[normal, negrito, italico] = (variante, False, False)
+            config.ftfont_scale[variante] = escala
+
+        # Só as faixas presentes nos oito arquivos. Símbolos como ✓, ≥ e as setas
+        # ficam na DejaVu. Os emojis continuam a cargo do Ren’Py.
+        grupo = FontGroup()
+        for inicio, fim in (
+            (0x20, 0x7e), (0xa0, 0xac), (0xae, 0xb4), (0xb6, 0x107),
+            (0x10a, 0x113), (0x116, 0x11b), (0x11e, 0x123), (0x126, 0x127),
+            (0x12a, 0x12b), (0x12e, 0x133), (0x136, 0x137), (0x139, 0x13e),
+            (0x141, 0x148), (0x150, 0x155), (0x158, 0x15b), (0x15e, 0x165),
+            (0x16a, 0x16b), (0x16e, 0x17e), (0x2013, 0x2014), (0x2018, 0x201a),
+            (0x201c, 0x201e), (0x2020, 0x2022), (0x2026, 0x2026), (0x2030, 0x2030),
+            (0x2039, 0x203a), (0x20ac, 0x20ac), (0x2212, 0x2212),
+        ):
+            grupo.add(normal, inicio, fim)
+        return grupo.add("DejaVuSans.ttf", None, None)
+
 ## The font used for in-game text.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = _familia_texto("fonts/atkinson/", 1.08)
 
 ## The font used for character names.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = gui.text_font
 
 ## The font used for out-of-game text.
-define gui.interface_text_font = "DejaVuSans.ttf"
-define gui.aparelho_text_font = gui.interface_text_font
+define gui.interface_text_font = gui.text_font
+define gui.aparelho_text_font = _familia_texto("fonts/rwtela/RWTela-", 1.12)
 define gui.sgc_text_font = "DejaVuSans.ttf"
 
 ## The size of normal dialogue text.

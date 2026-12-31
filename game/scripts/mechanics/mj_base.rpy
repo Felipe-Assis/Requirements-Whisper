@@ -146,11 +146,10 @@ screen mj_tela():
         hbox:
             pos (30, 994)
             spacing 14
-            style_prefix "co_porta"
             if pronta:
                 textbutton __("Concluir"):
                     id "mj_concluir"
-                    style "co_porta_botao"
+                    style "jl_principal"
                     text_size tam
                     default_focus 10
                     action Function(ui_manter_tela, mj_concluir, jogo)
@@ -158,36 +157,36 @@ screen mj_tela():
                 if jogo == "fio" and s["espera"]:
                     textbutton __("Ouvir a doutora"):
                         id "mj_ouvir"
-                        style "co_porta_botao"
+                        style "jl_principal"
                         text_size tam
                         default_focus 10
                         action Function(ui_manter_tela, mj_fazer, jogo, "ouvir")
                 if jogo == "fio" and s["parte"] == 1 and s["lugar"]:
                     textbutton __("Ir para a parte 2"):
                         id "mj_virar"
-                        style "co_porta_botao"
+                        style "jl_principal"
                         text_size tam
                         default_focus 10
                         action Function(ui_manter_tela, mj_fazer, jogo, "virar")
                 if jogo == "cartaz":
                     textbutton __("Pendurar"):
                         id "mj_pendurar"
-                        style "co_porta_botao"
+                        style "jl_principal"
                         text_size tam
                         action Function(ui_manter_tela, mj_fazer, jogo, "pendurar")
                 textbutton mj_ajuda_rotulo(jogo):
                     id "mj_ajuda"
-                    style "co_porta_botao"
+                    style "jl_botao"
                     text_size tam
                     action Function(ui_manter_tela, mj_ajudar, jogo)
                 textbutton __("Recomeçar"):
                     id "mj_recomecar"
-                    style "co_porta_botao"
+                    style "jl_botao"
                     text_size tam
                     action Function(ui_manter_tela, mj_recomecar, jogo)
                 textbutton __(MJ[jogo]["sair"]):
                     id "mj_sair"
-                    style "co_porta_botao"
+                    style "jl_botao"
                     text_size tam
                     action Return("equipe")
 

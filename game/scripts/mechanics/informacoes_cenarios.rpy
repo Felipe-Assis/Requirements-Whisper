@@ -81,7 +81,7 @@ init python:
         elif renpy.showing("bg favor_praca_feira_ocupada") or renpy.showing("bg favor_praca_feira_ocupada_noite"):
             quad = ((1048, 274), (1261, 247), (1260, 331), (1047, 347))
             material = Composite((800, 260), (0, 0), Solid("#00000000", xysize=(800, 260)),
-                (35, 30), Text(_("Feira das coisas\nque ainda servem"), size=68, color="#514131", xmaximum=730, text_align=0.5))
+                (35, 30), Text(_("Feira das coisas\nque ainda servem"), font="DejaVuSans.ttf", size=68, color="#514131", xmaximum=730, text_align=0.5))
             return localidade_material_projetado(material, quad), None
         elif any(renpy.showing("bg " + nome) for nome in ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite")):
             # O fundo diurno usa fit="cover" preso ao rodapé. O noturno tem recorte central.
@@ -139,16 +139,16 @@ init python:
         # gráfico com a marca da aceleradora; os dados só entram no pitch.
         if etapa == "marca":
             material = Fixed(Solid("#16324a"),
-                Text(_("ACELERADORA MARÉ"), size=92, color="#f2efe6", xalign=0.5, ypos=170),
+                Text(_("ACELERADORA MARÉ"), font="DejaVuSans.ttf", size=92, color="#f2efe6", xalign=0.5, ypos=170),
                 Transform(Solid("#e8a45a"), xysize=(760, 6), xalign=0.5, ypos=300),
-                Text(_("Demo Day · turma do semestre"), size=50, color="#a9d6ff", xalign=0.5, ypos=340),
+                Text(_("Demo Day · turma do semestre"), font="DejaVuSans.ttf", size=50, color="#a9d6ff", xalign=0.5, ypos=340),
                 xysize=(1200, 620))
         elif etapa == "apagado":
             material = Solid("#2b2f36", xysize=(1200, 620))
         else:
             material = Composite((1200, 620), (0, 0), Solid("#e0edf3", xysize=(1200, 620)),
                 (65, 50), Text(_("GranaGo · beta\n\nRetenção semanal: 41% → 57%\n312 estudantes conferiram o total do mês\n\nNovos calouros: coorte ainda sem resultado"),
-                    size=46, color="#214b63", xmaximum=1060))
+                    font="DejaVuSans.ttf", size=46, color="#214b63", xmaximum=1060))
         # Marca e projetor apagado cobrem a tela inteira, inclusive a borda azul pintada.
         quad = (((618, 198), (1296, 198), (1296, 549), (618, 549)) if etapa == "dados"
                 else ((608, 185), (1300, 185), (1300, 556), (608, 556)))
@@ -186,16 +186,16 @@ init python:
         for chave, quad in zip(mostra_ordem_cartoes(), quads):
             titulo, corpo = cartoes[chave]
             papel = Composite((300, 360), (0, 0), Solid("#00000000"),
-                (8, 12), Text(titulo, size=49, color="#28322f", xmaximum=284),
-                (10, 100), Text(corpo, size=40, color="#28322f", xmaximum=280))
+                (8, 12), Text(titulo, font="DejaVuSans.ttf", size=49, color="#28322f", xmaximum=284),
+                (10, 100), Text(corpo, font="DejaVuSans.ttf", size=40, color="#28322f", xmaximum=280))
             partes += [(0, 0), localidade_material_projetado(papel, quad, arte)]
         frase = _("Duas retiradas observadas\nDevolução: pergunta em aberto") if corrigido else _("Resolve o empréstimo")
         seta = favor_historia_valor("mostra", "formato") == "seta" and corrigido
         slide = Composite((1200, 480), (0, 0), Solid("#e0edf3"),
-            (40, 25), Text(_("Mostra · grupo da optativa"), size=44, color="#28322f"),
-            (40, 130), Text(frase, size=50, color="#28322f", xmaximum=1120),
+            (40, 25), Text(_("Mostra · grupo da optativa"), font="DejaVuSans.ttf", size=44, color="#28322f"),
+            (40, 130), Text(frase, font="DejaVuSans.ttf", size=50, color="#28322f", xmaximum=1120),
             (40, 340), Text(_("Etiqueta → retirada"),
-                size=65 if seta else 20, color="#28322f"))
+                font="DejaVuSans.ttf", size=65 if seta else 20, color="#28322f"))
         partes += [(0, 0), localidade_material_projetado(slide, telao, arte)]
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "mostra_cartoes")]
         renpy.show("mostra_cartoes", what=Composite((1920, 1080), *partes), behind=atores)

@@ -73,7 +73,7 @@ class AvisosEBotaoDeObjetosTests(unittest.TestCase):
 
     def test_chips_tempos_e_fila_nao_mudaram(self):
         for trecho in ("define HUD_TOPO = 10", "define HUD_ALTURA = 80",
-                       "define HUD_VISIVEIS = 3", "define HUD_MAPA_SLOT = (1904, 936, 384)", "define HUD_TEMPO = 1.0"):
+                       "define HUD_VISIVEIS = 3", "define HUD_MAPA_SLOT = (1904, 936, 456)", "define HUD_TEMPO = 1.0"):
             self.assertIn(trecho, HUD)
 
     def test_fila_de_pendentes_nao_descarta_avisos(self):

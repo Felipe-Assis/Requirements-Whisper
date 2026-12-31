@@ -575,11 +575,11 @@ screen im_mapa(semana):
         xpos 24 ypos IM_RODAPE + 10
         spacing 20
         textbutton _("Encerrar o tempo livre"):
-            style "nb_botao"
+            style "painel_botao"
             id "im_encerrar"
             action Return("encerrar")
         textbutton (_("Ver como mapa") if lista else _("Ver como lista")):
-            style "nb_botao"
+            style "painel_botao"
             id "im_lista"
             action [ToggleScreenVariable("lista"), SetField(persistent, "im_mapa_lista", not lista), SetScreenVariable("aberto", None)]
         frame:
@@ -587,9 +587,9 @@ screen im_mapa(semana):
             padding (12, 8)
             yalign 0.5
             if renpy.variant("touch"):
-                text (_("Role a lista e toque numa ação.") if lista else _("Toque num lugar para abrir; toque fora do painel para voltar ao mapa.")) style "nb_dica" id "im_mapa_dica"
+                text (_("Role a lista e toque numa ação.") if lista else _("Toque num lugar para abrir; toque fora do painel para voltar ao mapa.")) style "nb_dica" xmaximum 728 id "im_mapa_dica"
             else:
-                text _("Tab ou setas escolhem. Enter abre o lugar. Esc fecha a ficha.") style "nb_dica" id "im_mapa_dica"
+                text _("Tab ou setas escolhem. Enter abre o lugar. Esc fecha a ficha.") style "nb_dica" xmaximum 728 id "im_mapa_dica"
 
 
 screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
@@ -875,7 +875,15 @@ screen im_mapa_painel(est, lg):
         padding (24, 20)
         vbox:
             spacing 8
-            text lg["nome"] style "nb_titulo" size 30
+            hbox:
+                spacing 10
+                text lg["nome"] style "nb_titulo" size 30 xsize 304 yalign .5
+                textbutton _("Voltar (Esc)"):
+                    style "painel_botao"
+                    text_size (28 if texto_maior_ativo() else 24)
+                    yalign .5
+                    id "im_voltar_mapa"
+                    action SetScreenVariable("aberto", None)
             text (lg["bairro"] + ((" · " + lg["trajeto"]) if lg["trajeto"] else "")) style "nb_dica"
             viewport:
                 id "im_painel_vp"
@@ -884,15 +892,11 @@ screen im_mapa_painel(est, lg):
                 draggable True
                 scrollbars "vertical"
                 style_prefix "nb"
-                ysize IM_RODAPE - IM_TOPO - 230
+                ysize IM_RODAPE - IM_TOPO - 260
                 vbox:
                     xsize IM_PAINEL_W - 70
                     use im_painel_conteudo(lg)
             text _("Sobram {n} min de tempo livre.").format(n=im_minutos) style "nb_dica"
-            textbutton _("Voltar ao mapa"):
-                style "painel_botao"
-                id "im_voltar_mapa"
-                action SetScreenVariable("aberto", None)
 
 
 screen im_mapa_lista(est):

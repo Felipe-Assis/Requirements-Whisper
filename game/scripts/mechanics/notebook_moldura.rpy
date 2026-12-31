@@ -49,7 +49,7 @@ screen notebook_moldura(titulo, cor="#1f4a52", sub="", fundo="#fbfaf6", voltar=N
                 background pal_caixa("#00000045", "#ffffff90", 2)
                 hover_background pal_caixa("#ffffff", "#10181c", 3)
                 hover_foreground rw_marcas("#10181c", foco=True)
-                padding (18, 8)
+                padding (28, 8)
                 text_font gui.notebook_font
                 text_size tam_barra
                 text_color "#ffffff"

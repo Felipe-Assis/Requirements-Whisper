@@ -86,7 +86,7 @@ screen sa_oficina_cadastro_tela(em_cena=False):
 
     key "game_menu" action fechar
     key "K_n" action fechar
-    add Solid("#000000d0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xalign 0.5 yalign 0.5
