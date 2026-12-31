@@ -27,14 +27,20 @@ init python:
         novos = [n for n in faltam if n == topo or (topo == 5 and n == 4)]
         return novos, sorted((n for n in faltam if n not in novos), reverse=True)
 
+    def jogos_rafa_deu_a_vez():
+        """Depois da praça, a semana 6 é da primeira ida à padaria. A novidade da cozinha espera a 7 ou a 8."""
+        memoria = store.convivencia_memoria
+        return "rafa_praca" in memoria and memoria.get("rafa_padaria", 9) >= 6
+
     def jogos_rafa_novidade():
         """O label que Rafa puxa sozinho na cozinha, ou None."""
         semana = store.im_semana_atual
-        if semana == 7 and not jogos_ja_falou("rafa"):
+        novos = jogos_rafa_niveis()[0]
+        # A volta do Léo estragaria a surpresa do 720: se ela ficou esperando, vem antes.
+        if semana == 7 and not jogos_ja_falou("rafa") and not (4 in novos and jogos_rafa_deu_a_vez()):
             return "jogos_papo_rafa"
         if semana == 8 and not jogos_ja_falou("louca_escorredor"):
             return "louca_escorredor"
-        novos = jogos_rafa_niveis()[0]
         if novos:
             return "louca_nivel_%d" % novos[0]
         if 4 <= semana <= 6 and not jogos_louca_jogou() and not jogos_ja_falou("louca_nunca"):
@@ -44,11 +50,19 @@ init python:
     def jogos_rafa_mais():
         """O próximo assunto da mesma visita, para quem quiser ficar."""
         novos, antigos = jogos_rafa_niveis()
-        return "louca_nivel_%d" % (novos + antigos)[0] if novos or antigos else None
+        if store.im_semana_atual == 8 and not novos and jogos_ja_falou("rafa_volta") and not jogos_ja_falou("rafa"):
+            return "jogos_papo_rafa"
+        if novos or antigos:
+            return "louca_nivel_%d" % (novos + antigos)[0]
+        if store.im_semana_atual >= 7 and not jogos_louca_jogou() and not jogos_ja_falou("louca_nunca"):
+            return "louca_nunca"
+        return None
 
     def jogos_rafa_na_cozinha():
         # Rafa está num lugar só. A semana 5 é do banco da praça, até esse passeio acontecer.
         if store.im_semana_atual == 5 and "rafa_praca" not in store.convivencia_memoria:
+            return False
+        if store.im_semana_atual == 6 and jogos_rafa_deu_a_vez():
             return False
         return jogos_rafa_novidade() is not None
 
