@@ -47,6 +47,5 @@ screen leitura_papel(titulo, texto, novo=None, x=480, y=24, largura=760, rotulo=
                     padding (20, 12, 14, 12)
                     vbox:
                         spacing 4
-                        if rotulo:
-                            text rotulo style "doc_meta" size (tam - 5) bold True
+                        text rotulo style "doc_meta" size (tam - 5) bold True
                         text novo style "doc_texto" size tam id "leitura_novo"

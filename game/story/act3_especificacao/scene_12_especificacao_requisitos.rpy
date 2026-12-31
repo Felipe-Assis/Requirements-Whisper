@@ -374,7 +374,7 @@ label sa_caso_cerveja.outra_vez:
 
 label sa_caso_faixas:
     $ leitura_enganos = []
-    show screen leitura_papel("RF08A", _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"), _("Testes que a gente tem: 2, 3, 7 e 8"), rotulo=None)
+    show screen leitura_papel(_("RF08A · testado com 2, 3, 7 e 8"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
 
 label sa_caso_faixas.pergunta:

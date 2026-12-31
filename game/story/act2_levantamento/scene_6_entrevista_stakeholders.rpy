@@ -156,7 +156,7 @@ label scene_6_entrevista_stakeholders:
     with corte_com_gente
     menu (tipo="trabalho", questao="saude_d6_ambiguidade", coluna=LEITURA_OPCOES):
         "O que você pergunta agora?"
-        "E o que mais demora no cadastro hoje?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
+        "O que mais toma tempo nesse cadastro?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
             $ decisao("saude_d6_ambiguidade", True)
         "Com menos campos na tela já resolveria?":
             $ decisao("saude_d6_ambiguidade", False)
