@@ -18,6 +18,7 @@ def player():
     store = SimpleNamespace(rw_player_owned=False, rw_player_found=[], rw_player_selected=None,
                             rw_player_silence=None, rw_audio_context='old', main_menu=False,
                             favores_dados={}, rw_audio_label='favor_historia_animais')
+    ns.update(rw_app_apresentar=Mock(), cel_rota=lambda: 'saude', cel_semana=lambda: 1)
     renpy = Mock()
     renpy.variant.return_value = False
     renpy.music.get_playing.return_value = 'a.ogg'
@@ -25,9 +26,8 @@ def player():
     renpy.music.get_pause.return_value = False
     ns.update(store=store, renpy=renpy, RW_AUDIO_ASSETS={'music': {'a': 'a.ogg', 'b': 'b.ogg', 'menu': 'menu.ogg'}},
               rw_audio_allowed=lambda: True, rw_audio_background=lambda: 'bg campus_sala_dia',
-              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s, rw_app_apresentar=Mock(),
-              cel_rota=lambda: 'saude', cel_semana=lambda: 1,
-              persistent=SimpleNamespace(rw_player_dica_vista=False), **data())
+              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s,
+              persistent=SimpleNamespace(rw_player_dica_vista=False), FAVORES_SO_LEMBRANCA=('robo',), **data())
     return ns, store, renpy
 
 

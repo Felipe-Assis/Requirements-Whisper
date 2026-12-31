@@ -75,6 +75,22 @@ style app_nb_botao is nb_botao
 style app_nb_botao_text is nb_botao_text:
     font gui.aparelho_text_font
 
+style app_nb_documento_texto is nb_documento_texto:
+    font gui.aparelho_text_font
+
+style app_nb_documento_meta is nb_documento_meta:
+    font gui.aparelho_text_font
+
+style app_nb_painel_botao is painel_botao
+
+style app_nb_painel_botao_text is painel_botao_text:
+    font gui.aparelho_text_font
+
+style app_nb_painel_principal is painel_principal
+
+style app_nb_painel_principal_text is painel_principal_text:
+    font gui.aparelho_text_font
+
 style app_vscrollbar is nb_vscrollbar:
     xsize 10
     base_bar Solid("#0000")
