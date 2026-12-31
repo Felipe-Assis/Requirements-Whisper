@@ -861,6 +861,11 @@ testsuite rede:
         keysym "K_LEFT"
         pause 0.2
         assert eval renpy.display.focus.get_focused() is renpy.get_widget("rede_tela", "rede_painel_rola")
+        # No fim da lista, a seta para baixo também chega a Fechar.
+        $ renpy.get_widget("rede_tela", "rede_painel_rola").yadjustment.change(100000)
+        keysym "K_DOWN"
+        pause 0.2
+        assert eval renpy.display.focus.get_focused() is rw_rede_botao("rede_painel_fecha")
         keysym "K_ESCAPE"
         pause 0.3
         assert eval renpy.get_widget("rede_tela", "rede_painel") is None and rede_faixa() == ["ficha", "papeis"]

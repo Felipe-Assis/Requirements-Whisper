@@ -535,6 +535,9 @@ screen rede_aberto(qual, tempo, faixa, fechar):
                 xoffset -14
                 id "rede_painel_fecha"
                 action fechar
+        # Da lista para o Fechar. Sem isto, a primeira seta depois do foco inicial cai no primeiro botão da tela.
+        for tecla in ("focus_right", "focus_down"):
+            key tecla action Function(renpy.set_focus, "rede_tela", "rede_painel_fecha")
 
 
 screen rede_explica(k):
