@@ -207,6 +207,13 @@ init python:
     )
     COPA_FORMATOS = (("comparacao_curta", _("Pela hora"), _("Mudou de duas para quatro.")),
                      ("contexto_resumo", _("Pelo motivo"), _("A manutenção pediu o campo mais cedo.")))
+
+    def copa_aviso_comeco(formato):
+        """A primeira frase do aviso. "Pela hora" diz a hora nova do primeiro jogo."""
+        if formato == "comparacao_curta" and copa_segunda_rodada()[0] == 990:
+            return _("Mudou de duas para quatro e meia.")
+        return next(f[2] for f in COPA_FORMATOS if f[0] == formato)
+
     # O começo e o fim da régua do sábado, em minutos.
     COPA_REGUA = (825, 1035)
 
@@ -505,7 +512,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                                 for h in ((840, 870, 960, 990) if rodada == 2 else (840, 870, 900)):
                                     use app_botao(copa_hora(h), [Function(ui_manter_tela, copa_regua_poe, rodada, sel, h), SetScreenVariable("ligou", False)], "copa_app_hora_%d" % h, fundo=("#ffffff" if regua[sel] == h else "#143f27"), letra=("#143f27" if regua[sel] == h else "#ffffff"), foco="#f4c83a", larg=150, sel=(regua[sel] == h), t=27)
                         if ligou and rodada == 2 and not copa_faltam():
-                            $ quem, fala = "copa_renato", _("Falei com a pessoa responsável. Leu os dois horários de volta para mim. Agora posso marcar que recebeu.")
+                            $ quem, fala = "copa_renato", _("Falei com os quatro. Cada um leu os dois horários de volta para mim. Agora posso marcar que receberam.") if ligou == 4 else _("Falei com a pessoa responsável. Leu os dois horários de volta para mim. Agora posso marcar que recebeu.")
                         else:
                             $ quem, fala = copa_regua_fala(rodada)
                     else:
@@ -540,7 +547,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                         use copa_secao(_("Quem já sabe da hora nova"))
                         use copa_confirmacoes("#1d5b37", 264)
                         if copa_faltam() and not erros:
-                            use app_botao(_("Pedir ao Renato para ligar"), [Function(ui_manter_tela, copa_confirmar_recebimento, "D", "Renato"), SetScreenVariable("ligou", True)], "copa_app_ligar", letra="#143f27", foco="#f4c83a", t=23)
+                            use app_botao(_("Pedir ao Renato para ligar"), [Function(ui_manter_tela, copa_confirmar_recebimento, "D", "Renato"), SetScreenVariable("ligou", len(copa_faltam()))], "copa_app_ligar", letra="#143f27", foco="#f4c83a", t=23)
                         use copa_secao(_("O que essa mudança derruba"))
                         use copa_item(_("Reserva das 14h"), _("Ficou com a manutenção"), True, True)
                         use copa_item(_("Primeira tabela"), _("Continua valendo até publicar"))
@@ -556,7 +563,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                                 background Solid("#f4c83a")
                                 padding (18, 11)
                                 xfill True
-                                text next(f[2] for f in COPA_FORMATOS if f[0] == site["formato"]) id "copa_app_aviso" style "app_t" size app_tam(23) color "#1c1a08"
+                                text copa_aviso_comeco(site["formato"]) id "copa_app_aviso" style "app_t" size app_tam(23) color "#1c1a08"
                         use copa_secao(_("Antes de publicar"))
                         use copa_item(_("Um jogo por vez, na reserva"), _("Certo") if not erros else _("Falta acertar os horários"), not erros)
                         $ faltam = copa_faltam()
