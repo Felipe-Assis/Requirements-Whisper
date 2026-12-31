@@ -590,3 +590,9 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 > E lembre-se da composição, dos planos, animações, efeitos, etc
 
 Virou direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md), para a arte e para o jogo.
+
+## Só o texto na tela (30/12/2026, 23h40)
+
+> Eu gostei da parte do texto, pode seguir
+
+Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fundo mais claro nem mais escuro. A caixa continua sendo o padrão. Entra no jogo depois da revisão e dos testes.
