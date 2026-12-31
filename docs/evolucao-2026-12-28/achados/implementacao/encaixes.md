@@ -112,7 +112,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
-- [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: gravar só com a fila de testes parada ou em até duas vagas. Yasmin e Samuel precisam de voz e da escuta do dono.
+- [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
+- [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
 
 ## Anotado em 30/12, 15:00

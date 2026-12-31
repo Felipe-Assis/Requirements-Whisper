@@ -691,3 +691,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Sim, a narração não tem voz por enquanto. as cenas propostas estão ok. pode pensar em alguma interação com voz para os demais personagens, não? Já não tínhamos definido vozes para todo mundo? Está documentado? Importante todo mundo falar ao menos algumas vezes (3 falas talvez? ~ isso no caso de cenas nao estarem totalmente voiced e para npcs secundarios como nos favores).
 
 **Fixado:** gravação em português **autorizada e religada**. As três cenas (doutoras, Bia e a ligação do incidente) inteiras; narração sem voz por enquanto; **todo personagem fala com voz pelo menos cerca de 3 vezes**, inclusive os secundários dos favores, mesmo onde a cena não é toda gravada. Isso muda a regra "cena inteira ou nada" do V01: ela vale para as cenas importantes; nas outras, falas escolhidas podem ter voz.
+
+> Mas os testes gastam cpu e pouca GPU, gpu está praticamente livre.
+
+> E sobre as vozes (precisa aguardar até ter certeza q os textos nao vao mais mudar?) Ou começar pelo o q tem menos probabilidade de mudar para evitar retrabalho
+
+**Como a coordenação leu.** Gravar já, em paralelo com os testes, começando pelas falas que nenhuma frente aberta muda. Medido em 31/12: 5.309 de 5.749 falas estão paradas; a entrevista da Bia inteira, também. As cenas das doutoras e do incidente têm poucas falas em mudança, gravadas por último.
