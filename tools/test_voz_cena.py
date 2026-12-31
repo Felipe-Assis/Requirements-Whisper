@@ -19,7 +19,7 @@ CENAS = {
     "entrevista-bia": "story/rota_startup/st_05_entrevista.rpy",
 }
 # Ditos por extenso na gravação.
-POR_EXTENSO = re.compile(r".*\d.*|[A-Z]{2,}s?|R\$|Dr[aª]?")
+POR_EXTENSO = re.compile(r".*\d.*|[A-Z]{2,}s?|R\$|Dr[aª]?|ByeByeFumo")
 
 
 def palavras(texto):
@@ -39,8 +39,9 @@ class VozCenaTests(unittest.TestCase):
             with self.subTest(ident):
                 self.assertIn(ident, self.falas, "a fala mudou depois de escolhida")
                 fala = self.falas[ident][1]
-                self.assertEqual(voz, {"quem": fala.locutor, "texto": voz_cena.tela(fala.texto),
-                                       "arquivo": f"audio/voz/{fala.locutor}/{ident}.ogg", "grupo": voz["grupo"]})
+                quem = voz_cena.pessoa(fala.locutor)
+                self.assertEqual(voz, {"quem": quem, "texto": voz_cena.tela(fala.texto),
+                                       "arquivo": f"audio/voz/{quem}/{ident}.ogg", "grupo": voz["grupo"]})
                 self.assertIn(voz["grupo"], ("cena", "apresentacao", "presenca"))
 
     def test_arquivo_do_jogo_vem_dos_lotes(self):
