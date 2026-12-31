@@ -424,6 +424,42 @@ testsuite evo_notebook:
         run Hide("chat_with_backend")
         $ chat_fechar()
 
+    # A foto da câmera do jogo é um registro, e não um arquivo: em pé, também cabe no balão.
+    testcase foto_da_camera_cabe_no_balao:
+        parameter cid = ["st_mentora", "grupo_startup"]
+        $ contato_st_mentora = True
+        python hide:
+            foto = dict(img=foto_jpeg(renpy.load_surface("images/favores/artefatos/aviso_prova.png")), semana=1, data="semana 1", hora="10:00", lugar="Casa", tags=(), rosto=(),
+                        corpo=(), filtro=FOTO_FILTROS[0][0], vertical=True, legenda="Teste", mostrada_a=(), enviada_a=(), detalhe=None)
+            conversa_entregar(cid, "foto", "user", "Teste", foto=foto)
+        $ rw_notebook_lugar.update(aba="papo")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id ("notebook_papo_" + cid)
+        pause 0.3
+        $ rw_nb2_f = renpy.render(renpy.get_widget("notebook_registros", "chat_foto_0"), 1920, 1080, 0, 0).get_size()
+        $ print("FOTO_CAMERA %s %r" % (cid, rw_nb2_f))
+        $ rw_nb2.cap("foto_camera_" + cid)
+        pause 0.1
+        assert eval 200 <= rw_nb2_f[0] <= 421 and 200 <= rw_nb2_f[1] <= 421
+
+    # No celular, o recado sem resposta divide o lugar com os assuntos; aqui também.
+    testcase recado_nao_esconde_os_assuntos:
+        run Start()
+        pause until screen "say"
+        $ rw_msg.preparar("startup", 6)
+        $ recados_entregar("st_s6_davi")
+        $ rw_notebook_lugar.update(aba="papo")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_papo_st_mobile"
+        pause 0.3
+        $ rw_nb2_assuntos = [a["id"] for a in chat_roteiro_assuntos("st_mobile")]
+        assert eval rw_nb2_assuntos and rw_nb2.tem("notebook_papo_resposta_cancelou")
+        $ rw_nb2.cap("recado_e_assuntos")
+        pause 0.1
+        assert eval all(rw_nb2.tem("notebook_papo_resposta_" + a) for a in rw_nb2_assuntos)
+
     testcase botao_desligado_da_para_ler:
         $ rw_nb2_b = rw_nb2.contraste_dos_botoes()
         $ print("DESLIGADO " + repr(rw_nb2_b))

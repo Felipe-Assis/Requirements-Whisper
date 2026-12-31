@@ -26,7 +26,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C01 | Celular com ícones | Sendo feito | 2A |
 | C02 | Mensagens com lista, citação, áudio e tiques | Sendo feito | 2A |
 | C03 | Uma conversa só nos dois aparelhos | Base pronta | assunto no cabeçalho já aparece; telas na 2A e 2C |
-| C04 | Mensagens que chegam sozinhas | Pendente | 2C |
+| C04 | Mensagens que chegam sozinhas | Pronto | na main desde 31/12 (2C) |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
 | C07 | Aplicativo da empresa que evolui | Na main, em `df8573a6` | a história já publica os três; falta conferir com o celular e o notebook novos |
@@ -34,7 +34,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
-| C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
+| C12 | Linha embaixo do nome, mural e fotos do grupo | Pronto | na main desde 31/12 (2A e 2C); largura das fotos a conferir com a 2B |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
 | C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente e câmera na foto da Joice, votadas em 30/12, a fazer na 2F |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
@@ -87,7 +87,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
-| P13 | A brincadeira que virou objeto | Pendente | 3A e 3C |
+| P13 | A brincadeira que virou objeto | Sendo feito | Corporativo na main (3C); Startup na 3A |
 | P14 | A sua frase no aviso | Pendente | 3A; leitura de proteção de dados |
 | P15 | A vaga que você quase escolheu | Pendente | 3E e 3D |
 
@@ -105,10 +105,10 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J09 | Comece fazendo | Pendente | 3A |
 | J11 | Por que terminou assim? | Pendente | 3D |
 | J12 | Ao pé da letra | Pendente | 3A |
-| J13 | Por que isso está aqui? | Pendente | 3C |
+| J13 | Por que isso está aqui? | Pronto | na main desde 31/12 (3C) |
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
-| J16 | Defender a mudança no comitê | Pendente | 3C |
+| J16 | Defender a mudança no comitê | Pronto | na main desde 31/12 (3C) |
 | J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
 | J18 | "Feche a saída" com o jogo no centro da tela | Sendo feito | pedido do dono em 31/12 |
 | J19 | A gente da cidade | Sendo feito | aprovada pelo dono em 31/12; frentes de arte e de história abertas; equipe da Saúde e Rafael depois da 3B e da 2C |
@@ -118,8 +118,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | Código | Item | Estado | Falta |
 |---|---|---|---|
 | P07, P08 | Sons e suspiros | No jogo | papel, foto, cordão, suspiros, vibração, candidatura e reunião; junções `cfa8dc11` e `820dd8b6` |
-| V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
-| V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
+| V01 | Voz nas três cenas, nas apresentações e 3 falas por pessoa | Sendo feito | escolha das falas e tocador; gravar quando a placa de vídeo estiver livre |
+| V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação autorizada de novo em 31/12; 50 vozes prontas, faltam Yasmin e Samuel |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
 | E01 | Versão leve e versão completa | Leve na main, em `5c324a1b` | 703 arquivos e 442 MB na medição, sem as mudanças seguintes; falta medir de novo, conferir em celular real e decidir as vozes |
 | E02 | Créditos de arte e voz | Pendente | 4D |

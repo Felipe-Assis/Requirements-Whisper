@@ -39,6 +39,8 @@ testsuite envio_e_passos:
         $ chosen_job = "corporativo"
         $ co_ensaio_reversao = reversao
         run Jump("rw_ep_copias")
+        advance until screen "choice"
+        click "E se não der zero?"
         advance until "Depois das cópias."
         $ rw_ep_tudo = " ".join(rw_ep_falas)
         assert eval "Separei uma cópia do roteiro" in rw_ep_tudo and "seis passos" not in rw_ep_tudo

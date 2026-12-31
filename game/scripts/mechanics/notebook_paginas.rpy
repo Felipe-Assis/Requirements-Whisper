@@ -523,13 +523,22 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                         vbox:
                             spacing 8
                             xsize 860
-                            for item in opcoes or assuntos:
-                                textbutton __(item["texto"] if opcoes else item["titulo"]):
+                            for opcao in opcoes:
+                                textbutton __(opcao["texto"]):
                                     style (estilo + "_botao")
                                     xfill True
                                     text_size (tam - 2)
-                                    id ("notebook_papo_resposta_" + item["id"])
-                                    action Function(ui_manter_tela, chat_roteiro_escolher, cid, item["assunto_id"] if opcoes else item["id"], item["id"] if opcoes else None)
+                                    id ("notebook_papo_resposta_" + opcao["id"])
+                                    action Function(ui_manter_tela, chat_roteiro_escolher, cid, opcao["assunto_id"], opcao["id"])
+                            if opcoes and assuntos:
+                                text _("Ou fale de outra coisa") style "caderno_dica" size (tam - 2)
+                            for assunto in assuntos:
+                                textbutton __(assunto["titulo"]):
+                                    style (estilo + "_botao")
+                                    xfill True
+                                    text_size (tam - 2)
+                                    id ("notebook_papo_resposta_" + assunto["id"])
+                                    action Function(ui_manter_tela, chat_roteiro_escolher, cid, assunto["id"])
                 else:
                     text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "caderno_dica" size (tam - 2)
 

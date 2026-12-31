@@ -311,6 +311,8 @@ testsuite evo_revisao:
         pause 0.2
         assert eval rw_rev_etapa() == ("vpn", "vpn") and rw_rev_desenhada() == "vpn"
         run FileSave("rw-rev-vpn", slot=True, confirm=False)
+        advance until screen "choice"
+        click "Quem descobre por que ela cai?"
         advance until "Depois da central."
         pause 0.2
         assert eval rw_rev_etapa() == ("", "papel")
@@ -319,6 +321,8 @@ testsuite evo_revisao:
         $ retomada_fechar()
         pause 0.3
         assert eval rw_rev_fala("Todas as barras") and rw_rev_etapa() == ("vpn", "vpn") and rw_rev_desenhada() == "vpn"
+        advance until screen "choice"
+        click "Quem descobre por que ela cai?"
         advance until "Depois da central."
         pause 0.2
         assert eval rw_rev_etapa() == ("", "papel")

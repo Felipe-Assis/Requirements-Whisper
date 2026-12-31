@@ -52,7 +52,7 @@ init python:
         store.rw_apps_lidos, store.cel_avisos_vistos = set(), set()
         chegada = {"startup": "chegada_startup", "saude": "chegada_saude", "corporativo": "chegada_corporativo"}[rota]
         for evento, s in ((chegada, 1), ("wiki_central", 2), ("combinar_copa", 3), ("pagina_joice", 3),
-                          ("convite_rafa", 3), ("conta_sopa", 4), ("portal_aluno", 4)):
+                          ("primeiro_jogo", 3), ("conta_sopa", 4), ("portal_aluno", 4)):
             if s <= semana:
                 rw_app_apresentar(evento, rota, s)
         store.rw_apps_lidos.update(store.rw_apps_recados)
@@ -812,7 +812,7 @@ testsuite evo_celular:
         parameter caso = [("startup", 3, "grupo_startup"), ("saude", 5, "doutora_2")]
         $ rw_celular_preparar(caso[0], caso[1])
         $ rw_cel_pessoas(caso[0])
-        $ momentos_vistos = ["pudim", "aviso"]
+        $ momentos_vistos = ["pudim", "aviso", "formula"]
         # Pela virada de verdade: a agenda da semana seguinte é aberta antes da tela do fim da semana.
         run Call("im_ponto_parada", caso[1])
         advance until screen "agenda_virada"
