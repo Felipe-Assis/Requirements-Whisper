@@ -180,8 +180,8 @@ testsuite evo_startup:
         advance until screen "choice"
         pause 0.5
         screenshot rw_insp.cap("claire_escolha")
-        click resposta
-        advance until volta
+        click expression resposta
+        advance until expression volta
         advance until "Hoje tem bolo aqui em casa"
         advance until "fim do áudio"
         assert eval rw_claire == (dict(aprendizagem), dict(rw_conversas), set(contacts), [get_friendship_point(c) for c in ("st_mentora", "st_mobile", "st_qualidade", "st_estudante")])
