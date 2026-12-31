@@ -333,7 +333,7 @@
     "text": "Faz sentido. Então até quinta eu só brinco no protótipo.",
     "reaction": "concordancia",
     "reason": "Aceita aguardar a discussão da rotina de 72 horas e restringir o trabalho ao protótipo.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:190"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:191"
   },
   {
     "character": "co_legado",
@@ -347,7 +347,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:142"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:144"
   },
   {
     "character": "co_solicitante",
@@ -620,14 +620,14 @@
     "text": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:178"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:187"
   },
   {
     "character": "co_dev",
     "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:189"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:198"
   },
   {
     "character": "developer_management",
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:230",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:233",
     "curation": "e7-20261114"
   },
   {

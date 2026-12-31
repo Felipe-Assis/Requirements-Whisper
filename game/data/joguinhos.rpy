@@ -95,7 +95,7 @@ define jogos.RECORDES = dict(
             dict(quem=("st_estudante",), pontos=(None, None, 880, 880, 960, 1190)),
             dict(quem=("st_techlead",), quando=_("ontem, 20h58"), pontos=(None, None, 790, 790, 870, 870))],
         corporativo=[
-            dict(quem=("co_qualidade",), apelido="TIA NEIDE", quando=_("ontem, 23h10"), pontos=(None, None, 1480, 1760, 1760, 1760)),
+            dict(quem=("co_qualidade",), apelido="TIA NEIDE", quando="23h10", pontos=(None, None, 1480, 1760, 1760, 1760)),
             dict(quem=("co_solicitante",), pontos=(None, None, 920, 1130, 1130, 1180)),
             dict(quem=("co_legado",), pontos=(None, None, 430, 520, 520, 560))]))
 

@@ -345,7 +345,7 @@ label co_janela_reversao:
         co_qualidade "Conferi a trilha, e são nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."
         co_legado "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
-        "{i}A rotina das 72 h está pausada desde a meia-noite, então não há linha dela para perder. A restauração leva seis minutos e só desfaz o que era da carga.{/i}"
+        "{i}A restauração levou seis minutos. Como a rotina estava parada, nenhum fechamento automático sumiu.{/i}"
         co_qualidade "A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro."
     else:
         "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"

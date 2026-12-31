@@ -114,7 +114,7 @@ init 7 python:
     CHAT_SINAIS.update({
         ("joice", "joice_blusa:4"): "suspiro", ("joice", "namoro_bom_dia:2"): "coracao", ("joice", "namoro_apoio:3"): "coracao",
         ("developer_ai", "sa_frescobol:2"): "nota", ("developer_test", "sa_s7_cesar:2"): "gota", ("doutora_2", "fim_semana_5"): "brilho",
-        ("co_dev", "co_s2_moldura:3"): "confete", ("co_solicitante", "co_s8_edson:2"): "nota",
+        ("co_dev", "co_s2_moldura:4"): "confete", ("co_solicitante", "co_s8_edson:2"): "nota",
         ("npc_roommate", "louca:3"): "brilho", ("npc_roommate", "rafa_formula:3"): "suspiro",
         ("st_ceo", "st_frescobol:2"): "gota", ("st_estudante", "chega:st_s4_mil"): "exclamacao",
         ("st_estudante", "st_pombo:2"): "foguinho", ("st_estudante", "st_s7_conta:2"): "suspiro",

@@ -97,6 +97,8 @@ label co_15_gestao:
                 co_qualidade "Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo."
                 co_qualidade "Te mando o modelo. É menos chato do que parece."
 
+    call co_anexo_comite from _co15_anexo_comite
+
     "{i}Você abre o notebook na página sobre mudança controlada: RFC, CAB, janela, plano de volta, revisão depois. Pela primeira vez, a lista vira tarefa de verdade.{/i}"
     $ advance_minutes(20)
 

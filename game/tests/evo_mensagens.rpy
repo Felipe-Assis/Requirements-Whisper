@@ -410,6 +410,23 @@ testsuite evo_mensagens:
         advance until "Fim da cena."
         assert eval rw_msg.ditas_na_cena("joice") == [True, True]
 
+    # Qualquer plaquinha conta só a conversa de Kauã: o que Jorge responde fica no grupo.
+    testcase plaquinha_no_grupo:
+        parameter placa = [0, 1, 2, 3]
+        run Start()
+        pause until screen "say"
+        $ rw_msg.preparar("corporativo", 2)
+        run Jump("co_08_casa_sem2")
+        advance until screen "av_documento_tela"
+        click id "av_documento_voltar"
+        advance until screen "choice"
+        click id ("choice_opcao_%d" % placa)
+        advance until "Antes de dormir"
+        assert eval [c for c, _i in rw_msg.por_semana()[2]] == ["co_dev"] and rw_msg.fora_da_conta() == []
+        assert eval len(conversa_mensagens("grupo_corporativo")) == (0, 4, 3, 0)[placa] and not conversa_mensagens("co_legado")
+        assert eval [m["autor"] for m in conversa_mensagens("co_dev")] == ["co_dev"] * 4 + ([] if placa == 3 else ["user"]) + ["co_dev"]
+        assert eval rw_msg.sem_prefixo() == [] and CO_PLACAS[co_placa_kaua].replace("[NOME_CO_LEGADO]", "Jorge") in " ".join(m["texto"] for m in conversa_mensagens("co_dev"))
+
     testcase foto_da_camera_no_papo:
         run Start()
         pause until screen "say"
