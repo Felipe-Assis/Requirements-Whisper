@@ -397,3 +397,6 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - **Lote 17 (31/12):** quatro partidas inteiras, percursos das ligações e das mensagens e mais 22 suítes certas. As quatro falhas eram testes que não conheciam a padaria, a frase nova do convite e a ligação da Sônia (`2e398581`).
 - [ ] Olhar de novo se voltar: `favor_com_a_camera` (orla, texto maior) seguiu uma vez pelo caminho sem câmera e não repetiu em 120 tentativas.
 - **Vozes (31/12, 19h):** 361 arquivos no jogo; dez falas refeitas em `refaz-4`, no fim da fila.
+- [x] **Costura da história (`evo/costura-historia`, 26 pontos):** na junção em `3e34f463`, 122.146 para 122.716 palavras, nenhuma cena menor. Opus relê e procura mais quinze.
+- [x] **Costura das telas (`evo/costura-telas`):** na junção em `6ca2623c`. Regra em `docs/design/regra-de-tela.md` e guarda em `tools/test_regra_de_tela.py`. Opus relê e olha as pranchas. A letra dos aparelhos agora sai de `gui.aparelho_text_font`, à espera da D14.
+- [ ] Ajuda: realinhar a coluna das teclas.

@@ -438,11 +438,11 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 
 Pedido do dono: o jogo precisa parecer uma obra só. Coisa nova entra só para preencher lacuna ou ligar duas partes. Procurar erros e diferença de qualidade.
 
-- [ ] História: erros, ligações que faltam entre favores, passeios, celular e trabalho, e cenas mais fracas que as vizinhas.
+- [x] História: erros, ligações que faltam entre favores, passeios, celular e trabalho, e cenas mais fracas que as vizinhas.
 
 - [ ] Juntar `evo/fotos`, `evo/3e` e `evo/relogio` depois da prova.
 - [ ] Regra única de cena: cortes, passagem de tempo, entrada de pessoa, câmera, luz e som, com a lista do que foge dela.
-- [ ] Regra única de tela: título, Voltar, abas, avisos, cartões, espaçamento e cor por empresa, com a lista do que foge dela.
+- [x] Regra única de tela: título, Voltar, abas, avisos, cartões, espaçamento e cor por empresa, com a lista do que foge dela.
 - [ ] Aplicar as duas listas em `evo/junta`, cada uma conferida pelo outro modelo.
 - [ ] Um percurso por rota, do começo ao fim, com imagem de cada passo, visto em sequência.
 - [ ] Pendências já planejadas: letra A, inglês, vozes, guia, itens da conferência de 31/12.
