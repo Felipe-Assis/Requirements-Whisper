@@ -155,6 +155,20 @@ screen say(who, what):
                 padding (0, 0)
                 text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
 
+            $ gravacao = rw_voz_arquivo(renpy.get_translation_identifier())
+            if gravacao:
+                key "K_r" action Play("voice", gravacao)
+                textbutton _("Repetir fala  R"):
+                    id "voz_repetir"
+                    style "painel_botao"
+                    text_size (32 if maior else 27)
+                    padding (20, 10)
+                    xalign 1.0
+                    xoffset -32
+                    ypos 18
+                    alt _("Repetir fala. Tecla R.")
+                    action Play("voice", gravacao)
+
         texto_fala what:
             id "what"
             fundo (FALA_FUNDO if so_texto else "#22343a")
@@ -954,6 +968,18 @@ screen history():
                 texto_destaque what:
                     substitute False
                     size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
+
+                $ gravacao = rw_voz_arquivo(h.voice.tlid) if h.who and h.voice else None
+                if gravacao:
+                    textbutton _("Repetir"):
+                        style "painel_botao"
+                        text_size (32 if maior else 26)
+                        padding (20, 8)
+                        xpos gui.history_name_xpos
+                        xanchor 1.0
+                        ypos (180 if maior else 150)
+                        alt (__("Repetir fala") + ". " + renpy.filter_text_tags(h.who, allow=[]))
+                        action Play("voice", gravacao)
 
         if not _history_list:
             label _("Nenhuma fala ainda.")
