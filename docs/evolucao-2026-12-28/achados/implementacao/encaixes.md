@@ -330,7 +330,11 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 
 - [ ] **Falas naturais** (`7c555217`): já na junção. Faltam 15 trocas da 3B, 8 da gente-historia, as do tempo livre com a 3A e as mensagens do Papo. Depois, `tools/guia/quadros.json:4864`, `tools/guia/curadoria/saude.json` 317 a 319 e `curadoria/startup.json` 304, 828, 832 e 836 guardam textos antigos.
 - [ ] **Curtir mensagem** (`evo/curtir`, sai da junção): entra depois das mensagens do Papo.
-- [ ] **Continuidade no Corporativo:** a inspeção dura "cinco horas" em `co_11:205` e "quatro horas" em `s03:40`; a cena vai das 14h às 19h25.
+- [x] **Continuidade no Corporativo:** a inspeção dura "cinco horas" em `co_11:205` e "quatro horas" em `s03:40`; a cena vai das 14h às 19h25.
 - [ ] **Provas (13h40):** os lotes 5 a 11 pararam, com 41 suítes aprovadas, porque repetiam teste e passavam à frente das outras frentes. O resto roda uma vez só no lote 12, sobre `7c555217`. Com a 3A: `evo_mensagens` (a mensagem de Lorena na semana 8 não chega), `evo_emotes`, `temas_restantes`, `interiores_integracao`, `emotes_curadoria_20261115`, `hud_faixa`, `ponta_a_ponta` e os três pilotos da Startup.
 - **Inglês (31/12):** `evo/trad` e `evo/traducao-2a` não entram uma a uma. Entram juntas, no fim, com uma religação só: [pedido](pedidos/ingles-final.md).
 - **"Rafa" fixo (31/12):** a cada junção, procurar o nome escrito em texto de tela e trocar por `NOME_NPC_ROOMMATE`. A `evo/gente-saude` faz a primeira passada sobre `evo/junta`; faltam 3D, 3B, 3E, gente-historia e jogos-conversas.
+- [ ] **Fotos (`a475dec4`), revisão do Astra em 31/12:** corrigir antes. Em correção: câmera comum copiava o retrato privado da Joice, falas sobre gestos que a foto não mostra, gente que reconhecia quem ainda não conheceu e duas escolhas sem resposta.
+- [x] **Luz da Startup e café da Joice:** na junção desde 31/12, 14h33 (`db4e55a1`). Falta a arte de dia da sala de arquivo e da coxia, e as quatro imagens da Joice no café sem gotas no vidro; em produção na mesma frente.
+- [x] **Referências de voz:** as 50 animadas estão no elenco (`aa696dd1`). As crianças ficam com a voz B e a C aprovadas.
+- [ ] **Lote 13:** `evo_notebook_rotas` achou o fim de semana da semana 4 da Startup sem lembrete no caderno, corrigido em `a3924fac`. `jogos_conversas` corrigida em `0b73dca5`. `retornos_continuidade` falhou num caso por limite de 5 s; repetindo sozinha.
