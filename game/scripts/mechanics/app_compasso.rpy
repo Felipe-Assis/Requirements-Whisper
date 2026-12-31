@@ -256,7 +256,7 @@ screen app_co_chamado(vista, tam, chamado):
     $ escrito = "" if celular else app_co_escrito(chamado)
     $ aviso = app_co_aviso(onde)
     $ leitura = fase["vpn"]["leitura"]
-    use produto_destaque("corporativo", onde["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam)
+    use produto_destaque("corporativo", onde["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam, fonte=gui.aparelho_text_font)
     frame:
         style "app_co_cartao"
         vbox:

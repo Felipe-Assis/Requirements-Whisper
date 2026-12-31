@@ -305,13 +305,13 @@ init python:
             # Os seis blocos do plano, em duas linhas: Ingrid escreve a segunda depois da primeira.
             for i, nome in enumerate(colunas[:3 + 3 * etapa]):
                 x, y = 40 + (i % 3) * 410, 50 + (i // 3) * 290
-                partes += [(x, y), _qc_contorno(380, 240, tinta, 6), (x + 24, y + 22), Text("%d" % (i + 1), size=70, bold=True, color="#c8402f"),
-                           (x + 24, y + 130), Text(__(nome), size=54, bold=True, color=tinta)]
+                partes += [(x, y), _qc_contorno(380, 240, tinta, 6), (x + 24, y + 22), Text("%d" % (i + 1), font="DejaVuSans.ttf", size=70, bold=True, color="#c8402f"),
+                           (x + 24, y + 130), Text(__(nome), font="DejaVuSans.ttf", size=54, bold=True, color=tinta)]
             return Composite((1280, 640), *partes)
         largura = 1280 // len(colunas)
         altura = [130] * len(colunas)
         for i, nome in enumerate(colunas):
-            partes += [(i * largura + 18, 34), Text(__(nome), size=36 if len(__(nome)) < 12 else 31, bold=True, color=tinta)]
+            partes += [(i * largura + 18, 34), Text(__(nome), font="DejaVuSans.ttf", size=36 if len(__(nome)) < 12 else 31, bold=True, color=tinta)]
             if i:
                 partes += [(i * largura, 30), Solid(tinta, xysize=(5, 580))]
         for entra, coluna, texto in itens:

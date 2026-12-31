@@ -238,24 +238,24 @@ screen st_bia_app(detalhe, tam):
             xsize 612
             vbox:
                 spacing 12
-                use produto_destaque("startup", _("Total do mês"), "R$\u00a0105,00", tam)
+                use produto_destaque("startup", _("Total do mês"), "R$\u00a0105,00", tam, fonte=gui.aparelho_text_font)
                 for nome, meta, valor, icone in ((_("Bandejão"), _("corrigido, era R$ 45,00"), "4,50", "talher"), (_("Livros"), _("sebo do campus"), "40,00", "livro"), (_("Transporte"), _("ônibus"), "20,00", "onibus")):
                     use produto_linha("startup", icone):
                         hbox:
                             yalign 0.5
                             vbox:
                                 xsize 300
-                                text nome style "miudo_texto" size tam
-                                text meta style "miudo_meta" size (tam - 5)
-                            text ("R$\u00a0" + valor) style "miudo_texto" size tam bold True yalign 0.5 min_width 150 text_align 1.0
+                                text nome style "app_miudo_texto" size tam
+                                text meta style "app_miudo_meta" size (tam - 5)
+                            text ("R$\u00a0" + valor) style "app_miudo_texto" size tam bold True yalign 0.5 min_width 150 text_align 1.0
                 if detalhe:
                     frame:
                         background rw_placa("#ffffff")
                         padding (20, 14)
                         xfill True
                         vbox:
-                            text _("Conta da Bia") style "miudo_meta" size (tam - 5)
-                            text _("4,50 + 40 + 20 = 64,50") style "miudo_texto" size tam bold True id "st_bia_conta"
+                            text _("Conta da Bia") style "app_miudo_meta" size (tam - 5)
+                            text _("4,50 + 40 + 20 = 64,50") style "app_miudo_texto" size tam bold True id "st_bia_conta"
 
 screen st_bia_completar():
     modal True
