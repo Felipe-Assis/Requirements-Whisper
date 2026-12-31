@@ -87,8 +87,11 @@ label favor_robo_sala_jogo:
     show yasmin positive at ROBO_YASMIN
     $ vn_emote_mostrar("yasmin", "brilho")
     yasmin "Agora eu quero um maior."
-    if im_semana_atual == FAVORES_SEMANA_FINAL and _im_minutos_do_dia() > LADEIRA_CHEGADA_ATE:
-        # Parou aqui, voltou depois das 19h e não há outra semana.
+    # Quem parou aqui e gastou o dia não ouve um convite que o relógio já fechou. Não há outra semana.
+    if ladeira_sem_subida() == "tempo":
+        favor_aline "Hoje não dá mais tempo de subir com eles. Mas a tira fica aqui, pra quem quiser ser o robô."
+        return True
+    if ladeira_sem_subida() == "noite":
         favor_aline "Já escureceu, hoje não dá pra subir com eles. Mas a tira fica aqui, pra quem quiser ser o robô."
         return True
     if im_semana_atual == FAVORES_SEMANA_FINAL:
@@ -289,7 +292,7 @@ label favor_robo_mural:
     with g2_troca
     "{i}Na cortiça, a tira da sala, com o cartão do varal riscado. Do lado, um bilhete a caneta.{/i}"
     "{i}[robo_bilhete!ti]{/i}"
-    hide robo_mural
+    $ renpy.hide("robo_mural")
     with g2_troca
     favor_aline "Já tem gente de outra rua sendo robô. Eu nem fico mais no xis."
     menu (tipo="conversa"):

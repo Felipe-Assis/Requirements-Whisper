@@ -92,6 +92,11 @@ init 999 python in rw_ld:
     def opcao(alvo, semana):
         return next((o for o in store.im_opcoes(semana, todas=True) if o["alvo"] == alvo), None)
 
+    def pode(op, motivo):
+        """A opção está aberta, ou fechada pelo motivo esperado."""
+        assert motivo in (op["motivo"] or ""), op["motivo"]
+        return op["motivo"] is None
+
     def visitas(rota):
         """{semana: quem} com a agenda de cada semana, sem encontro anterior."""
         return {s: store.ladeira_visitante() for s in range(1, 9) if por_na_semana(s)}
@@ -321,33 +326,35 @@ testsuite evo_ladeira:
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
         assert eval rw_ld.so_luz("_dourada") and ladeira_luz() == "_noite"
 
-    # Quem parou na sala e deixou passar das 19h termina a sala de graça, mas não ganha uma primeira chegada ao largo.
+    # Quem parou na sala e gastou o dia termina a sala de graça, e a Aline só convida para subir se ainda dá.
     testcase parou_na_sala_na_ultima_semana:
-        parameter passeia = [True, False]
+        parameter (hora, livres, passeia, fala, motivo) = [((18, 30), 240, True, "Já escureceu, hoje não dá", "até as 19h"), ((18, 30), 240, False, "Hoje eu levo o giz", ""), ((16, 0), 60, True, "Hoje não dá mais tempo", "Falta tempo"), ((16, 0), 60, False, "Hoje eu levo o giz", "")]
         $ chosen_job = "startup"
         $ im_iniciar(8)
         $ im_local = "favor_pontes_sala"
-        $ im_minutos = 240
-        $ set_time(18, 30)
+        $ im_minutos = livres
+        $ set_time(*hora)
         run Call("rw_ld_etapa", 8, "preparar", "favor_pontes_sala")
         $ rw_ld.ligar(parar=1)
         pause until eval rw_ld_fim timeout 60
-        assert eval robo_estado["tira"] == "sala" and (game_hour, game_minute) == (19, 0)
+        assert eval robo_estado["tira"] == "sala" and im_minutos == livres - 30
         if eval passeia:
             $ rw_ld.espiar(True)
             $ rw_ld_fim = False
             run Call("rw_ld_passeio")
             $ rw_ld.ligar()
             pause until eval rw_ld_fim timeout 60
-            assert eval (game_hour, game_minute) == (19, 15) and rw_ld.so_luz("_noite") and rw_ld.passeio_de_noite()
+            assert eval im_minutos == livres - 45 and rw_ld.so_luz("_noite" if hora[0] == 18 else "ladeira_largo")
+            if eval hora[0] == 18:
+                assert eval rw_ld.passeio_de_noite()
         $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
         assert eval rw_ld.opcao("robo:preparar", 8)["motivo"] is None
         run Call("rw_ld_etapa", 8, "preparar", "favor_pontes_sala")
         $ rw_ld.ligar()
         pause until eval _fetapa("robo", "preparar") and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
-        assert eval rw_ld.ouviu("Já escureceu, hoje não dá pra subir") == passeia and rw_ld.ouviu("Hoje eu levo o giz") != passeia
-        assert eval ("até as 19h" in (rw_ld.opcao("robo:retorno", 8)["motivo"] or "")) == passeia
+        assert eval [f for f in ("Já escureceu, hoje não dá", "Hoje não dá mais tempo", "Hoje eu levo o giz") if rw_ld.ouviu(f)] == [fala]
+        assert eval rw_ld.igual(bool(motivo), not rw_ld.pode(rw_ld.opcao("robo:retorno", 8), motivo))
 
     # Salvar, carregar, voltar e seguir no meio da descida da pipa, para quem entra pela porta.
     testcase descida_pela_porta:

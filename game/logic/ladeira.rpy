@@ -17,6 +17,16 @@ init python:
         return (store.im_semana_atual == FAVORES_SEMANA_FINAL == _fe("robo", "parou")
                 and bool(store.robo_estado) and store.robo_estado["tira"] == {"preparar": "sala", "retorno": "largo"}.get(etapa))
 
+    def ladeira_sem_subida():
+        """Na última semana, por que não dá mais para subir depois da sala: "noite", "tempo" ou None. A primeira visita
+        à sala só é cobrada no fim da cena."""
+        falta = favor_base("robo:preparar")["min"]
+        if store.im_semana_atual != FAVORES_SEMANA_FINAL:
+            return None
+        if _im_minutos_do_dia() + falta > LADEIRA_CHEGADA_ATE:
+            return "noite"
+        return "tempo" if store.im_minutos - falta < favor_base("robo:retorno")["min"] else None
+
     def ladeira_luz():
         """O sufixo da luz da hora. A rua segue o relógio; a visita do robô cobra o tempo na entrada e nunca é de noite."""
         if time_period() != "noite":
