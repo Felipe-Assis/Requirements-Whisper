@@ -84,10 +84,13 @@ init python:
                 acesa = Transform("images/planos_g2/ladeira/acesa.webp", crop=(0, topo, 1536, 864), zoom=1.25)
                 camadas.append(ladeira_recuo(ladeira_acende(acesa) if movimento else acesa, recuo))
         if fim and not noite:
-            # Marcas das duas jogadas no cimento, perto de quem olha.
-            for x, y in ((816, 1153), (995, 1192)):
+            # As duas primeiras jogadas terminam em E3, junto à borda da amarelinha.
+            y = int(1095 - 1.25 * topo)
+            for numero, x in ((1, 1205), (2, 1142)):
                 camadas.append(Transform("images/planos_g2/ladeira/rente/tampa" + luz + ".webp",
-                    crop=(685, 458, 175, 125), zoom=0.105, pos=(x, int(y - 1.25 * topo))))
+                    crop=(685, 458, 175, 125), zoom=0.105, pos=(x, y)))
+                tinta = Text(str(numero), size=36, bold=True, outlines=[], color="#ffe4bb" if dourada else "#11234b")
+                camadas.append(Transform(tinta, zoom=0.21, anchor=(0.5, 0.5), pos=(x + 9, y + 4)))
         return Fixed(*camadas)
 
     renpy.image("bg ladeira_b2", ladeira_quadro())

@@ -10,12 +10,12 @@ Os [planos](../../../../../../game/images/planos_g2/ladeira/) têm 1536 × 1024 
 
 A [montagem](../../../../../../game/data/planos_ladeira.rpy) recorta a arte em 16∶9. Use `topo=0` para ver a pipa ou `topo=160` para ver o chão junto aos pés. Para a câmera em profundidade, use `cam25_foco` com `prof=0.0` e `desfoque=0.0`. Céu, morro e casas já têm recuos próprios. A janela, o muro, a escada, o chão e os grupos andam juntos. `ocultar=("pipa",)` retira a pessoa, a linha e a pipa. `ocultar=LADEIRA_PESSOAS` deixa o largo vazio.
 
-À noite, ficam a atendente e a dupla do dominó. Para conferir a composição fora do jogo, sobreponha os WebPs em RGBA na ordem abaixo. O sufixo `_dourada` ou `_noite` entra antes de `.webp`. Os hashes são dos bytes RGB resultantes, da esquerda para a direita e de cima para baixo.
+À noite, ficam a atendente e a dupla do dominó. Para conferir a composição fora do jogo, sobreponha os WebPs em RGBA na ordem abaixo. O sufixo `_dourada` ou `_noite` entra antes de `.webp`. Os hashes são da montagem sem giz, calculados sobre os bytes RGB resultantes, da esquerda para a direita e de cima para baixo.
 
 | Luz | Planos, do fundo para a frente | SHA-256 dos pixels |
 | --- | --- | --- |
 | Tarde | ceu, morro, casas, chao, sombra, muro, varal, linha, moto, tranca, birosca, domino, subida, pipa | `6485262f5f396a6152cdb3dedafb5a0729e9cae3f481f0b336c4a50a8d99999c` |
-| Dourada | Mesma ordem da tarde | `5d795b5190dadd453f8649750aa2c86d0e7a84fadd689c780f3bee1a4acf9ae4` |
+| Dourada | Mesma ordem da tarde | `53a2925d188cc378849ff4bc05d71b315a2fdac5ffbf134270e5e0f16405acd9` |
 | Noite | ceu, morro, casas, chao, muro, birosca, domino | `41c624b5ebf5f90b68f7c1448647deb20ee61b29e1575b724d018dcbd8d89a14` |
 
 Para repetir as gerações, use uma pasta de revisão `staging` na raiz de uma cópia completa. Gere primeiro `noite`. A encosta noturna e os planos próximos noturnos usam `staging/noite/out.png` como segunda referência de iluminação.
@@ -69,3 +69,9 @@ Para os rostos de Yasmin e Samuel, use [folha.py](../../../../../../tools/rostos
 Para repetir o preenchimento dos fundos, monte as referências com as peças de `caa20a2e` em largura integral. Em `staging/largo.png`, empilhe os primeiros 256 px dos céus da tarde, do sol baixo e da noite. Em `staging/laje.png`, empilhe os primeiros 320 px de cada céu e depois as linhas 275 a 466 de cada baía, sempre tarde antes de dourada. O fundo das áreas transparentes da baía é magenta. Use as novas pinturas só sob os recortes. Confira os galhos e a antena em movimento e a igualdade dos pixels da montagem parada.
 
 Para `staging/copas-atlas.png`, recorte a área (260, 0, 1028, 173) das montagens do largo de `caa20a2e`. Amplie os recortes em 2× e empilhe tarde, dourada e noite nessa ordem (1536 × 1038). Use a pintura nova apenas atrás das folhas do primeiro plano. Mantenha o galho na camada do muro e as copas distantes na do morro.
+
+Para corrigir a luz dourada, use `staging/retoques.png` com os recortes da laje (copa e antena) e da pipa de `e8fe89e4` em faixas de 780 × 480, 780 × 310 e 780 × 380. A referência gerada com `image_gen` completa o céu e a água atrás das peças. A linha preserva o traço original com a borda azul retirada.
+
+## Giz no largo
+
+Em 31/12/2026, `image_gen` extraiu o giz de `robo_largo.webp` da equipe do tabuleiro. Use a grade transparente de seis colunas e cinco linhas em perspectiva sobre o cimento, entre `chao` e `sombra`. Na chegada, `giz_metade` mostra os primeiros riscos. No fim, `giz_inteiro` inclui o xis em A5 e a amarelinha de D4 a E4. As duas primeiras tampinhas ficam em E3, a 1 à direita e a 2 à esquerda, como no tabuleiro antes do desvio. Cada peça tem a versão da tarde e a de sufixo `_dourada`. O passeio à noite não usa essas camadas.
