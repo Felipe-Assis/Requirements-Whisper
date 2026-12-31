@@ -542,3 +542,9 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 - **Rafa:** a conversa vai para a cozinha, sem praia e sem areia. Não precisa mais de pose nova.
 - **Areia com nome:** fica com a Joice, mais tarde, opcional.
 - **Onda que apaga o escrito:** vira a passagem de janeiro para fevereiro, nas três rotas. Este contexto foi escolha da coordenação.
+
+## Um lugar mais humilde e trabalho comunitário, 30/12/2026
+
+> Uma outra coisa que eu senti falta do jogo, faltou representatidade de algum local mais humilde no jogo. Alguma comunidade ou coisa do tipo. Poderia existir uma sidequest em um trabalho comunitário onde você dá aula de computação ou programação para crianças? Ou desenvolve algum app para ajudar alguém da comunidade. Não precisa ser uma parte grande. Vou deixar voce fazer brainstorming em paralelo com o AStra 6.3 e Fable 5.2 antes de implementar com o Opus 5.6 e Astra 6.3 /product-management:brainstorm em paralelo. use as demais skills q julgar necessárias
+
+**Como a coordenação leu.** Missão opcional e pequena. Fable e Astra pensam separados, a coordenação junta, e só depois Opus e Astra implementam.
