@@ -909,7 +909,7 @@ screen help():
 screen ajuda_linha(tecla, descricao):
     hbox:
         spacing 28
-        text tecla style "nb_secao" size menu_tam() xsize 480 textalign 1.0
+        text tecla style "nb_secao" size menu_tam() xsize 480 min_width 480 textalign 1.0
         text descricao style "nb_texto" size menu_tam() xmaximum 1100
 
 
@@ -976,11 +976,11 @@ screen confirm(message, yes_action, no_action):
 
     zorder 200
 
-    add Solid("#070d13b8")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
-        xsize 1100
+        xsize 760
         vbox:
             xfill True
             spacing 32

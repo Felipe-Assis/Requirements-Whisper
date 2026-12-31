@@ -448,7 +448,7 @@ screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, cont
                             vbox:
                                 spacing 20
                                 if "linhas" in documento:
-                                    use av_documento_conteudo(documento, tam_texto, papel=True)
+                                    use av_documento_conteudo(documento, tam_texto)
                                 else:
                                     text documento["titulo"] style "nb_documento_titulo" font gui.notebook_font size (tam_texto + 8)
                                     text documento["origem"] style "nb_documento_meta" font gui.notebook_font size tam_texto

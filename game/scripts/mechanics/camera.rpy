@@ -1,6 +1,7 @@
 init python:
     # Entrar num label dispararia cg_guarda_de_label e apagaria a ilustração.
-    def abrir_camera(bloqueio):
+    def abrir_camera(bloqueio, pelo_app=False):
+        renpy.context().foto_pelo_app = pelo_app
         foto_limpar_temporarios()
         if bloqueio:
             local = (foto_fundo(), bloqueio)
@@ -361,12 +362,23 @@ screen foto_leitor(codigo):
         align (.5,.5) xsize 900
         vbox:
             spacing 24
-            use painel_cabecalho(_("Ler código"), Return(), "foto_leitor_voltar")
+            key "game_menu" action Return()
+            fixed:
+                ysize 72
+                text _("Ler código") size 42 bold True yalign .5
+                textbutton _("Voltar (Esc)"):
+                    align (1., .5)
+                    text_size menu_tam()
+                    id "foto_leitor_voltar"
+                    default_focus aberto
+                    action Return()
             text FOTO_CODIGOS[codigo][0] size 36 color "#ffda8b"
             if aberto:
                 text __(FOTO_CODIGOS[codigo][1]) size (36 if texto_maior_ativo() else 30)
             else:
-                textbutton _("Abrir") action SetScreenVariable("aberto", True) text_size menu_tam()
+                textbutton _("Abrir"):
+                    text_size menu_tam()
+                    action [SetScreenVariable("aberto", True), Function(renpy.set_focus, "foto_leitor", "foto_leitor_voltar")]
 
 screen app_fotos(aparelho="celular"):
     modal True

@@ -74,7 +74,7 @@ screen mj_cartaz_area(s, tam, focada, pronta):
             for bid, sinal, dito, dx, dy in (("esq", "←", __("Para a esquerda"), -24, 0), ("cima", "↑", __("Para cima"), 0, -24), ("baixo", "↓", __("Para baixo"), 0, 24), ("dir", "→", __("Para a direita"), 24, 0)):
                 textbutton sinal:
                     id ("mj_seta_" + bid)
-                    style "co_porta_botao"
+                    style "jl_botao"
                     text_font "DejaVuSans.ttf"
                     text_size tam
                     alt dito
@@ -82,7 +82,7 @@ screen mj_cartaz_area(s, tam, focada, pronta):
                     action Function(ui_manter_tela, mj_fazer, "cartaz", "mover", dx, dy)
             textbutton __("Girar"):
                 id "mj_girar"
-                style "co_porta_botao"
+                style "jl_botao"
                 text_size tam
                 sensitive bool(u and not s["pendurado"])
                 action Function(ui_manter_tela, mj_fazer, "cartaz", "girar")
@@ -90,13 +90,13 @@ screen mj_cartaz_area(s, tam, focada, pronta):
             spacing 8
             textbutton (__("Diminuir") if u and s["pos"][u][3] > 1 else __("Aumentar")):
                 id "mj_crescer"
-                style "co_porta_botao"
+                style "jl_botao"
                 text_size tam
                 sensitive bool(u and not s["pendurado"])
                 action Function(ui_manter_tela, mj_fazer, "cartaz", "crescer")
             textbutton __("Tirar do cartaz"):
                 id "mj_tirar"
-                style "co_porta_botao"
+                style "jl_botao"
                 text_size tam
                 sensitive bool(u and not s["pendurado"])
                 action Function(ui_manter_tela, mj_fazer, "cartaz", "tirar", u)
@@ -105,7 +105,7 @@ screen mj_cartaz_area(s, tam, focada, pronta):
             for cor, nome, tinta in CART_TINTAS:
                 textbutton __(nome):
                     id ("mj_tinta_" + cor)
-                    style "co_porta_botao"
+                    style "jl_botao"
                     text_size (tam - 4)
                     sensitive (not s["pendurado"])
                     selected (s["cor"] == cor)

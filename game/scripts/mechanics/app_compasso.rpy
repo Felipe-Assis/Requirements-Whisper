@@ -284,7 +284,7 @@ screen app_co_chamado(vista, tam, chamado):
             xfill True
             text aviso style "app_compasso_texto" size tam bold True
     if aberto and "resolver" in fase["acoes"] and not celular and not chamado["reaberto"]:
-        use app_co_resolver(vista, tam, "app_co_claro", "compasso_principal")
+        use app_co_resolver(vista, tam, "app_co_claro", "notebook_compasso_principal")
     hbox:
         spacing 12
         box_wrap True

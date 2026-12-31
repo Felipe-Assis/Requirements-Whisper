@@ -82,7 +82,7 @@ screen st_produto_previa():
     modal True
     zorder 130
     key "game_menu" action Return()
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
@@ -172,7 +172,7 @@ screen st_gastos_tela(em_cena=True):
     key "K_s" action ShowMenu("save")
     key "game_menu" action (Function(ui_manter_tela, st_gastos_acao, "cancelar") if estado["pendente"] else fechar)
     key "K_n" action (Function(ui_manter_tela, st_gastos_acao, "cancelar") if estado["pendente"] else fechar)
-    add Solid("#000000c0")
+    add PAINEL_VEU
 
     if estado["pendente"]:
         frame:
@@ -369,7 +369,7 @@ screen st_interface_tela():
     key "K_2" action Function(ui_manter_tela, st_interface_colocar, selecionado, 1)
     key "K_3" action Function(ui_manter_tela, st_interface_colocar, selecionado, 2)
     key "K_s" action ShowMenu("save")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
@@ -419,7 +419,7 @@ screen st_interface_sugestao():
     modal True
     zorder 150
     key "game_menu" action Hide("st_interface_sugestao")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)

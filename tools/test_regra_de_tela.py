@@ -26,5 +26,5 @@ class RegraDeTela(unittest.TestCase):
                 with self.subTest(arquivo=arquivo.name):
                     fonte = arquivo.read_text(encoding="utf-8")
                     if arquivo.name.startswith("app_"):
-                        self.assertNotRegex(fonte, r'style "(?:miudo|byebyefumo|compasso)_(?:texto|titulo|meta|botao|principal)"')
+                        self.assertNotRegex(fonte, r'"(?:miudo|byebyefumo|compasso)_(?:texto|titulo|meta|botao|principal)"')
                     self.assertNotRegex(fonte, r'\bfont\s+(?:gui\.interface_text_font|"DejaVuSans)')

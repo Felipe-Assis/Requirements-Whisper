@@ -552,7 +552,11 @@ testsuite evo_camera:
         assert eval renpy.get_screen_variable("aberto", screen="foto_leitor") == False
         click "Abrir"
         assert eval renpy.get_screen_variable("aberto", screen="foto_leitor")
-        keysym "K_ESCAPE"
+        if eval codigo == "pingo":
+            # Abrir já sumiu. Enter precisa acionar a saída sem navegar até ela.
+            keysym "K_RETURN"
+        else:
+            keysym "K_ESCAPE"
         pause until screen "foto_visor"
         keysym "K_ESCAPE"
         pause until "A luz mudou."
@@ -568,6 +572,7 @@ testsuite evo_camera:
         click "Abrir a câmera"
         pause until screen "foto_visor"
         pause 0.2
+        assert eval "celular" in rw_audio_screens
         $ evo_camera_cap("visor-maior")
         keysym "K_RETURN"
         pause until screen "foto_legenda"

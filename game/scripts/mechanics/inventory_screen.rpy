@@ -116,19 +116,19 @@ screen inventory_screen():
                             use inventory_tile(item_id)
                     if rw_player_owned:
                         textbutton _("Tocador · escolher uma música encontrada"):
-                            style "nb_botao"
+                            style "painel_botao"
                             id "inventory_tocador"
                             action Show("music_player")
                     elif rw_player_reward_available() and not renpy.has_screen("app_tocador"):
                         # Com o aplicativo Tocador, a novidade chega pelo celular.
                         textbutton _("Recompensa disponível · receber o tocador"):
-                            style "nb_botao"
+                            style "painel_botao"
                             id "inventory_receber_tocador"
                             action Function(rw_player_receive_action)
                     use favores_mochila_secao
+                    if not any(getattr(store, "item_" + i) for i in ITENS_ORDER) and not favores_mochila_dados() and not rw_player_owned and not rw_player_reward_available():
+                        text _("A Mochila está vazia.") style "nb_texto" size tam id "inventory_vazia"
 
-            if not any(getattr(store, "item_" + i) for i in ITENS_ORDER) and not favores_mochila_dados() and not rw_player_owned and not rw_player_reward_available():
-                text _("A Mochila está vazia.") style "nb_texto" id "inventory_vazia"
             if caneta_emprestada_para:
                 text objeto_estado("caneta") style "nb_texto" size tam
 
@@ -142,7 +142,7 @@ screen inventory_screen():
                     text _("Passe o mouse ou use as setas para ver a descrição de um item.") style "nb_texto" size tam color "#c0c8d0"
 
             text _("Setas escolhem um item, Enter usa, Esc ou I fecha."):
-                style "nb_dica"
+                style "nb_dica" size tam
 
 # Botão de acesso ao inventário
 screen inventory_button():
