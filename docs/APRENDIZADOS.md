@@ -323,3 +323,7 @@ Em 30/12/2026 a gravação das vozes apareceu como interrompida pelo usuário. E
 ## Voz que passa na medida pode soar robotizada
 
 Em 31/12/2026, o dono ouviu a entrevista da Bia gravada em lote e achou a voz robotizada, pior que as amostras que ele já tinha aprovado. Dos 72 trechos, 49 foram ao gerador sem emoção, e “Égua! Eu achei…” virou “Égua, eu achei…”. O programa aceitava isso e dava nota máxima às frases neutras. Tom e energia medidos eram quase iguais aos das versões aprovadas. Escreva a fala enviada para o ouvido, com direção em toda frase, interjeição solta e exclamação onde há reação. Antes de gravar em volume, ponha uma cena curta para o dono ouvir ao lado da última versão aprovada. A voz do Samuel que ele achou abafada tinha 10 dB a menos de agudos que a escolhida: isso dá para medir. Regras em [diretrizes-higgs.md](vozes/diretrizes-higgs.md).
+
+## Cena com escolha nova pode ficar mais curta
+
+Em 31/12/2026, as cenas do tempo livre da Startup ganharam escolhas, o arquivo cresceu de 84 para 115 falas numa das semanas e a conta parecia boa. Quem joga, porém, lia de 10% a 37% menos: cada pessoa vê só uma alternativa, e as respostas tinham virado frases de três palavras. Contar falas do arquivo não mostra isso. Antes de juntar, rode `python tools/palavras_por_cena.py main <branch> game/story` e devolva a cena que encolheu.
