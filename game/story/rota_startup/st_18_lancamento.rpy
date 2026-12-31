@@ -158,6 +158,14 @@ label st_18_lancamento:
     # Tempo livre da semana 8, depois do pico (quarta, 13h30-17h).
     call im_intermissao(8) from _im_startup_s8
 
+    $ set_available("all")
+    $ localidades_conteudo_limpar()
+    $ time_at_least(21, 0)
+    scene bg quarto_noite
+    with (fade if im_animacoes_ligadas() else None)
+    "{i}Quarta à noite. Em casa, você deixa a roupa de amanhã em cima da cadeira.{/i}"
+    call recado_chegando from _recado_st_s8
+
     # Quinta: todos estão juntos no demo day.
     $ set_available()
     $ localidades_conteudo_limpar()

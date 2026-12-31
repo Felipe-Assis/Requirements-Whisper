@@ -54,5 +54,8 @@ init python:
             store.chat_historicos[cid] = pares
             if store.chat_contato_ativo == cid:
                 store.chat_history = pares
+        jogo = getattr(store, "RECADOS_JOGOS", {}).get(entrega)
+        if jogo:
+            store.jogos_tem.add(jogo)
         renpy.retain_after_load()
         return True

@@ -28,10 +28,14 @@ label momentos_da_semana(semana):
         call momento_tres_mangas from _momento_tres_mangas
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
-    elif semana == 4 and momento_falta("formula"):
+    elif semana == 4 and momento_falta("formula") and recados_cabe():
         call momento_a_formula from _momento_a_formula
-    elif semana == 5 and momento_falta("aviso"):
-        call momento_o_aviso from _momento_o_aviso
+    elif semana == 5:
+        if momento_falta("aviso"):
+            call momento_o_aviso from _momento_o_aviso
+        # Com a semana 4 cheia de conversa, Rafa escreve no domingo seguinte.
+        if momento_falta("formula"):
+            call momento_a_formula from _momento_a_formula_s5
     elif semana == 6 and not cartaz_sopa_visto and joice_conhece():
         call cartaz_sopa from _cartaz_sopa
     $ show_clock = momento_relogio
@@ -51,17 +55,24 @@ label momento_tres_mangas:
     show joice portrait at retrato_remoto
     with dissolve
     joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
+    $ papo_guardar("joice", "chega:joice_blusa", foto="images/momentos/blusa_parada.webp")
     joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
+    $ papo_guardar("joice", "joice_blusa:2", foto="images/momentos/blusa_braco.webp")
     window hide
     call screen momento_foto
     window auto
     menu (tipo="conversa"):
         "O que você responde a Joice?"
         "O que mudou de uma pra outra?":
+            $ papo_responder("joice", "joice_blusa:eu", _("O que mudou de uma pra outra?"))
             joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+            $ papo_guardar("joice", "joice_blusa:3")
         "Solta aí atrás e experimenta de novo.":
+            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo."))
             joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+            $ papo_guardar("joice", "joice_blusa:3")
     joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
+    $ papo_guardar("joice", "joice_blusa:4")
     hide joice
     with dissolve
     scene black
@@ -338,13 +349,19 @@ label momento_a_formula:
     show npc_roommate portrait at retrato_remoto
     with dissolve
     npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas e o total veio certinho"
+    $ papo_guardar("npc_roommate", "chega:rafa_formula")
     npc_roommate "(mensagem) só q a luz do mês passado ainda tava na planilha, e ela somou as duas. Te cobrei 30 a mais, já devolvi, blz?"
+    $ papo_guardar("npc_roommate", "rafa_formula:2")
     menu (tipo="conversa"):
         "O que você responde a [NOME_NPC_ROOMMATE]?"
         "Blz! Como vc descobriu?":
+            $ papo_responder("npc_roommate", "rafa_formula:eu", _("Blz! Como vc descobriu?"))
             npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂"
+            $ papo_guardar("npc_roommate", "rafa_formula:3")
         "Valeu por devolver! Confere o mês q vem tb":
+            $ papo_responder("npc_roommate", "rafa_formula:eu", _("Valeu por devolver! Confere o mês q vem tb"))
             npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk"
+            $ papo_guardar("npc_roommate", "rafa_formula:3")
     hide npc_roommate
     scene black
     with dissolve

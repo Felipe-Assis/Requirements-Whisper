@@ -138,6 +138,7 @@ label st_17_testes_seguranca:
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?"
+    $ papo_guardar("st_estudante", "chega:st_s7_conta")
     hide st_estudante
     with dissolve
 
@@ -244,13 +245,18 @@ label st_17_testes_seguranca:
             $ set_time(20, 0)
             $ energia_gastar(2, _("ficou até tarde sozinho"))
             $ im_hora_extra_somar(60)
-            "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
-            call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
-            show st_qualidade portrait at retrato_remoto
-            with dissolve
-            st_qualidade "(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto."
-            hide st_qualidade
-            with dissolve
+            # Joice ainda escreve nesta semana para quem está com ela: aqui, a Lorena deixa um papel.
+            if namorando() or encontro_marcado:
+                "{i}Às 20h, o bug continua lá. Debaixo da sua caneca tem um post-it da Lorena: “Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto”.{/i}"
+            else:
+                "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
+                call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
+                show st_qualidade portrait at retrato_remoto
+                with dissolve
+                st_qualidade "(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto."
+                $ papo_guardar("st_qualidade", "chega:st_s7_ainda")
+                hide st_qualidade
+                with dissolve
             "{i}Você fecha o notebook e pega a mochila. O bug fica para amanhã, agora com companhia.{/i}"
             $ st_bug_adiado = True
 

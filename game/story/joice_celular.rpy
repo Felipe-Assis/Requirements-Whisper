@@ -111,11 +111,16 @@ label joice_cel_st_s2:
     call mensagem_recebida_entrada("joice") from _jc_st_s2
     show joice portrait at retrato_remoto
     joice "(mensagem) Perguntei pra cinco amigas se usariam minha capa de chuva. As cinco disseram que sim. Já tô rica? 😅"
+    $ papo_guardar("joice", "chega:joice_st_s2")
     menu (tipo="conversa"):
         "Perguntar o que elas vestiram na última chuva":
+            $ papo_responder("joice", "joice_st_s2:eu", _("O que elas vestiram na última chuva?"))
             joice "(mensagem) Três correram, uma usou sacola de mercado e a outra nem saiu. Ninguém falou em capa. Não gostei da resposta, mas valeu por perguntar 😅"
+            $ papo_guardar("joice", "joice_st_s2:2")
         "Responder que amigas dizem sim para tudo":
+            $ papo_responder("joice", "joice_st_s2:eu", _("Amiga diz sim pra tudo"))
             joice "(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente."
+            $ papo_guardar("joice", "joice_st_s2:2")
     hide joice
     return
 
@@ -162,16 +167,22 @@ label joice_cel_st_s4:
     show joice portrait at retrato_remoto
     "{i}Na hora do almoço aparece ‘mensagem apagada’. Depois outra. Na terceira, ela desiste de apagar.{/i}"
     joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Marquei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou"
+    $ papo_guardar("joice", "chega:joice_st_s4")
     menu (tipo="conversa"):
         "É de um dos três, e você anota de qual":
+            $ papo_responder("joice", "joice_st_s4:eu", _("É de um dos três, e você anota de qual"))
             joice "(mensagem) Tá. Vou escolher um antes que eles briguem 😅"
+            $ papo_guardar("joice", "joice_st_s4:2")
         "Divide o centímetro também":
+            $ papo_responder("joice", "joice_st_s4:eu", _("Divide o centímetro também"))
             joice "(mensagem) Em três de novo? Vc quer que eu não almoce hj 😅"
+            $ papo_guardar("joice", "joice_st_s4:2")
     show st_techlead neutral at st_lugar("vidro")
     with dissolve
     $ cam25_foco(0.40, 0.36, 1.12, t=2.4)
     st_techlead "Esse centímetro me persegue. Em dinheiro ele some, e ninguém sabe onde foi parar. Ela decidiu quem fica com a sobra?"
     joice "(mensagem) A do meio ficou com 34. Anotei no molde, pra ninguém achar que foi erro"
+    $ papo_guardar("joice", "joice_st_s4:3")
     $ cam25_sai()
     st_techlead "A regra tá escrita e a soma dá cem. Diz pra ela que tem gente do ramo que não faz isso."
     hide joice
@@ -187,11 +198,16 @@ label joice_cel_st_s5:
     show joice portrait at retrato_remoto
     "{i}Uma captura de tela: a foto de uma jaqueta, com 412 curtidas.{/i}"
     joice "(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia."
+    $ papo_guardar("joice", "chega:joice_st_s5")
     menu (tipo="conversa"):
         "Perguntar qual dos números paga o tecido":
+            $ papo_responder("joice", "joice_st_s5:eu", _("E qual dos dois números paga o tecido?"))
             joice "(mensagem) As duas perguntas. Adorei as 412 curtidas, mas vou responder à minha tia"
+            $ papo_guardar("joice", "joice_st_s5:2")
         "Comemorar as curtidas e as duas perguntas":
+            $ papo_responder("joice", "joice_st_s5:eu", _("Parabéns pelas 412! E pelas duas perguntas"))
             joice "(mensagem) Comemorei as 412 curtidas e as duas perguntas tb. Aí fui responder. Vai que alguém encomenda a jaqueta"
+            $ papo_guardar("joice", "joice_st_s5:2")
     hide joice
     return
 

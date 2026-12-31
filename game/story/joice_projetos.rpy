@@ -30,13 +30,19 @@ label joice_projeto_startup:
         return
     $ renpy.dynamic("jp_conta", "jp_apoio")
     "{i}Na quinta, chega um recado de [NOME_ST_QUALIDADE]: faltou gente para a sessão de amanhã. Ela pergunta se você conhece alguém que nunca abriu o GranaGo.{/i}"
+    $ conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", __("Oi! Faltou gente pra sessão de amanhã 👀 Vc conhece alguém que nunca abriu o GranaGo?"), lida=True)
     "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
+    $ papo_responder("joice", "joice_st_s6:eu", _("Você já abriu o GranaGo? Faltou gente pra um teste amanhã de manhã, com o app"))
     joice "(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?"
+    $ papo_guardar("joice", "joice_st_s6")
     menu (tipo="conversa"):
         "Combinar com ela na sexta de manhã":
-            pass
+            $ papo_responder("joice", "joice_st_s6:eu2", _("Serve muito! Sexta, dez da manhã, no coworking"))
+            $ papo_responder("st_qualidade", "st_s6_sessao:eu", _("Achei! A Joice vai, sexta às dez"))
         "Agradecer e deixar para outra vez":
+            $ papo_responder("joice", "joice_st_s6:eu2", _("Valeu! Fica pra outra vez"))
             joice "(mensagem) Tranquilo. Continuo anotando no canto do caderno, onde ninguém soma."
+            $ papo_guardar("joice", "joice_st_s6:2")
             return
 
     $ joice_projeto_ausentes("st_mobile", "st_qualidade")

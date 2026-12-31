@@ -167,7 +167,10 @@ label st_14_comemoracao:
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
     st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?"
+    $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
+    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa. Só essa prestou, pq ninguém piscou kkk"), foto="images/bg/startup_terraco_noite.png")
+    $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente nela, Davi 🙂"))
 
     "{i}Você ri. Mais de mil cadastros. Quantos vão voltar? A pergunta da Lorena ficou com você.{/i}"
     "{i}Talvez valha mandar uma mensagem para alguém da equipe antes de dormir.{/i}"

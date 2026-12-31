@@ -154,11 +154,12 @@ init 7 python:
             return False
         store.encontro_marcado = {"programa": programa, "hora": hora, "objeto": objeto, "semana": chat_semana_contexto()}
         titulo, quando = __(ENCONTRO_PROGRAMAS[programa]["titulo"]), __(ENCONTRO_HORAS[hora][0]).lower()
-        chat_guardar("joice", "user", __("Oi! Topa sair cmg? Pensei em: {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando))
+        vez = "convite_joice:%d:" % (len(store.encontros_feitos) + 1)
+        chat_guardar("joice", "user", __("Oi! Topa sair cmg? Pensei em: {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
         if store.encontros_feitos:
-            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛 Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"))
+            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛 Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice")
         else:
-            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo! Já tô escolhendo a roupa, me ignora. Até lá 💛"))
+            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo! Já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice")
         favor_aceitar("convite_joice")
         return True
 
@@ -284,11 +285,11 @@ init 7 python:
         store._skipping = False
         renpy.pause(segundos, hard=True)
 
-    def namoro_mensagem(resposta=None):
+    def namoro_mensagem(entrega, resposta=None):
         """Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador."""
-        chat_guardar("joice", "assistant", store._last_say_what.split(") ", 1)[-1])
+        papo_guardar("joice", entrega)
         if resposta:
-            chat_guardar("joice", "user", __(resposta))
+            papo_responder("joice", entrega + ":eu", resposta)
 
     def namoro_desde_texto():
         return __("juntos desde a semana {n}").format(n=store.namoro_semana)

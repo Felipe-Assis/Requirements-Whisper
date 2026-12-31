@@ -327,6 +327,7 @@ label st_16_codificacao:
     "{i}Em casa, você deixa a mochila na cadeira e abre o beta no celular.{/i}"
     "{i}Você lembra do lanche de R$ 7 que apareceu duas vezes quando o sinal voltou. Agora tem um teste no PR para conferir isso.{/i}"
     "{i}O resto da semana segue no mesmo ritmo: um cartão de cada vez, um PR pequeno de cada vez.{/i}"
+    call recado_chegando from _recado_st_s6
     "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
 
     call screen contacts_screen

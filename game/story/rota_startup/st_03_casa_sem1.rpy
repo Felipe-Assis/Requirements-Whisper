@@ -64,8 +64,11 @@ label .chegou:
     show st_mentora portrait at retrato_remoto
     with dissolve
     st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
+    $ papo_guardar("st_mentora", "chega:st_s1_mentora")
     "{i}Você responde contando o lanche duplicado no túnel, com o horário anotado.{/i}"
+    $ papo_responder("st_mentora", "st_s1_mentora:eu", _("Aconteceu comigo! No túnel, sem sinal, toquei em Salvar duas vezes. Entraram dois lanches de R$ 7. Anotei tudo, com o horário"))
     st_mentora "(mensagem) Sério? Então você já sentiu na pele o que a gente leu nas avaliações. Guarda essa anotação, que segunda a gente vai usar. Bom descanso!"
+    $ papo_guardar("st_mentora", "st_s1_mentora:2")
     $ add_friendship_point("st_mentora", 1)
     hide st_mentora
     with dissolve

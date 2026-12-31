@@ -215,13 +215,16 @@ label encontro_vinicius:
     call mensagem_recebida_entrada("st_ceo") from _encontro_vinicius_msg
     show st_ceo portrait at retrato_remoto
     st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres."
+    $ papo_guardar("st_ceo", "chega:st_s7_loja")
     hide st_ceo
     menu (tipo="conversa"):
         "Voltar e ver a briga de perto":
-            pass
+            $ papo_responder("st_ceo", "st_s7_loja:eu", _("Tô voltando. Quero ver essa briga"))
         "Dizer que hoje não dá":
             show st_ceo portrait at retrato_remoto
+            $ papo_responder("st_ceo", "st_s7_loja:eu", _("Hoje não dá, já tô indo pra casa"))
             st_ceo "(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa."
+            $ papo_guardar("st_ceo", "st_s7_loja:2")
             hide st_ceo
             return
 
