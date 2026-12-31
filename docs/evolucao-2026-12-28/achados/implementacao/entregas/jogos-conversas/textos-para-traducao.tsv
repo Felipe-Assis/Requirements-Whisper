@@ -1,0 +1,250 @@
+arquivo	linha	tipo	quem	id	texto
+game/story/jogos/joice.rpy	9	narração			{i}Seu celular está em cima da mesa, com o jogo da louça aberto.{/i}
+game/story/jogos/joice.rpy	11	opção			Virar a tela para ela ver
+game/story/jogos/joice.rpy	13	opção			Guardar o celular
+game/story/jogos/joice.rpy	15	fala	joice		Pera. É um jogo de louça? E você joga por vontade própria?
+game/story/jogos/joice.rpy	17	opção			É só empilhar. A louça já vem limpa.
+game/story/jogos/joice.rpy	18	fala	joice		Ah, então é arquitetura! Me empresta.
+game/story/jogos/joice.rpy	19	opção			Jogo. E ainda sobra louça na pia de casa.
+game/story/jogos/joice.rpy	20	fala	joice		Não vou falar nada. No meu tempo livre eu desmancho costura. Me empresta.
+game/story/jogos/joice.rpy	21	narração			{i}Ela empilha algumas peças bem devagar. Aí afasta o celular e inclina a cabeça.{/i}
+game/story/jogos/joice.rpy	22	fala	joice		Pronto.
+game/story/jogos/joice.rpy	23	narração			{i}Lá em cima, um copo ainda espera a vez dele.{/i}
+game/story/jogos/joice.rpy	24	fala	joice		Eu vi o copo. Mas olha isso! A panela e o prato ficaram tortos pro mesmo lado. Se eu puser mais um, estraga.
+game/story/jogos/joice.rpy	26	opção			Soltar o copo mesmo assim
+game/story/jogos/joice.rpy	27	narração			{i}Cai tudo. Ela tapa a boca com a mão e ri.{/i}
+game/story/jogos/joice.rpy	28	fala	joice		Eu avisei! Mas foi uma queda linda.
+game/story/jogos/joice.rpy	29	opção			Deixar do jeito que está
+game/story/jogos/joice.rpy	30	fala	joice		Obrigada! Ninguém respeita uma pilha que já acabou.
+game/story/jogos/joice.rpy	31	opção			Contar que o jogo guarda recorde
+game/story/jogos/joice.rpy	32	fala	joice		Guarda? Então deixa ele guardar o dos outros. Eu já fiz a minha.
+game/story/jogos/joice.rpy	41	narração			{i}Um pombo encharcado pousa do lado de fora da janela e sacode as asas.{/i}
+game/story/jogos/joice.rpy	43	fala	joice		Se ele sentar no meu tecido, eu me mudo e deixo a casa pra ele.
+game/story/jogos/joice.rpy	45	fala	joice		Olha a cara dele. Tá escolhendo mesa.
+game/story/jogos/joice.rpy	47	opção			Deixar que ele espere a chuva ali
+game/story/jogos/joice.rpy	48	fala	joice		Tá bom. Mas é visita, viu, moço? Passou a chuva, tchau.
+game/story/jogos/joice.rpy	49	narração			{i}O pombo fecha os olhos. A visita vai ser longa.{/i}
+game/story/jogos/joice.rpy	50	opção			Abanar a mão para ele ir embora
+game/story/jogos/joice.rpy	51	narração			{i}Ele olha a sua mão, dá meio passo para o lado e fica.{/i}
+game/story/jogos/joice.rpy	52	fala	joice		Eu entendo ele. Também não saía nessa chuva.
+game/story/jogos/joice.rpy	53	narração			Contar que você molha pombo no celular
+game/story/jogos/joice.rpy	54	fala	joice		De propósito? Então hoje o céu tá ganhando de você.
+game/story/jogos/joice.rpy	55	narração			{i}O pombo vira de costas para os dois.{/i}
+game/story/jogos/joice.rpy	65	narração			{i}Na noite seguinte, o celular acende em cima da cama.{/i}
+game/story/jogos/joice.rpy	67	narração			{i}Domingo à noite. O celular acende em cima da cama.{/i}
+game/story/jogos/joice.rpy	71	fala	joice		(mensagem) Colei o forro da peça e tenho que ficar 10 min sem encostar. Eu vou encostar
+game/story/jogos/joice.rpy	73	fala	joice		(mensagem) Baixei um de frescobol pra me segurar. Joga uma comigo?
+game/story/jogos/joice.rpy	76	narração			Bora
+game/story/jogos/joice.rpy	78	fala	joice		(mensagem) Só aviso q eu corro pra bola errada
+game/story/jogos/joice.rpy	79	narração			Peraí que eu baixo
+game/story/jogos/joice.rpy	81	fala	joice		(mensagem) Espero. A cola tb
+game/story/jogos/joice.rpy	82	opção			Hoje não consigo
+game/story/jogos/joice.rpy	84	fala	joice		(mensagem) Tranquilo! Vou ficar olhando pra cola então. Ela responde menos q vc 😅
+game/story/jogos/joice.rpy	91	fala	joice		(mensagem) A cola secou e eu nem vi. Funcionou!
+game/story/jogos/joice.rpy	94	fala	joice		(mensagem) A próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛
+game/story/jogos/joice.rpy	96	fala	joice		(mensagem) Um dia a gente joga um de verdade, na areia. Eu levo a canga
+game/story/jogos/joice.rpy	106	fala	joice		Eu corri pra bola errada umas cinco vezes. E me diverti nas cinco!
+game/story/jogos/papos.rpy	12	fala	developer_security		Baixei aquele jogo da louça. A primeira coisa que ele pede é a sua agenda. Pra empilhar prato!
+game/story/jogos/papos.rpy	14	narração			Acho que eu aceitei sem ler
+game/story/jogos/papos.rpy	15	fala	developer_security		Quase todo mundo aceita. Por isso a lista vem cheia.
+game/story/jogos/papos.rpy	16	opção			E você jogou mesmo assim?
+game/story/jogos/papos.rpy	17	fala	developer_security		Joguei. Ele funciona sem a agenda. Só não gosta.
+game/story/jogos/papos.rpy	18	narração			Eu teria fechado na hora
+game/story/jogos/papos.rpy	19	fala	developer_security		Eu quase fechei. Aí vi que dava pra dizer não. Ele funciona sem a agenda. Só não gosta.
+game/story/jogos/papos.rpy	20	narração			{i}Ele tira um papel dobrado da carteira. Está escrito 810, com a data e a hora.{/i}
+game/story/jogos/papos.rpy	21	fala	developer_security		Meu recorde. Não aparece em lista nenhuma, então eu anotei.
+game/story/jogos/papos.rpy	31	narração			{i}O celular dele acende no banco. Na tela tem um pão, uma fila de pombos e um nome: SOMBRA BOA.{/i}
+game/story/jogos/papos.rpy	33	opção			SOMBRA BOA é o senhor?
+game/story/jogos/papos.rpy	34	fala	saude_npc_ivo		Sou eu. Não contei pra ninguém porque ninguém perguntou.
+game/story/jogos/papos.rpy	35	opção			O senhor não gosta de pombo?
+game/story/jogos/papos.rpy	36	fala	saude_npc_ivo		Gosto. Com esses daqui eu me dou bem. É só no telefone que a gente briga.
+game/story/jogos/papos.rpy	38	fala	saude_npc_ivo		Ih, você passou de mim. Vi ontem, sentado aqui.
+game/story/jogos/papos.rpy	40	fala	saude_npc_ivo		Pus esse nome por causa da árvore. Achei que ninguém ia juntar uma coisa com a outra.
+game/story/jogos/papos.rpy	42	narração			{i}Um pombo de verdade pousa perto do sapato dele. Seu Ivo encolhe o pé para dar passagem.{/i}
+game/story/jogos/papos.rpy	50	fala	doutora_1		Ah, e trinta e quatro trocas sem cair. É o nosso recorde no frescobol do celular, meu e da [NOME_DOUTORA_2].
+game/story/jogos/papos.rpy	51	fala	doutora_1		Semana passada ela não jogou. Estava escrevendo resumo à mão até tarde, e eu não chamei.
+game/story/jogos/papos.rpy	53	opção			Quem das duas erra primeiro?
+game/story/jogos/papos.rpy	54	fala	doutora_1		Eu. Ela corre atrás até da bola que eu mandei errado.
+game/story/jogos/papos.rpy	55	opção			Vocês conversam enquanto jogam?
+game/story/jogos/papos.rpy	56	fala	doutora_1		Conversamos. Só não vale falar dos avisos do sistema. Foi o que a gente combinou.
+game/story/jogos/papos.rpy	57	fala	doutora_1		Ela quer chegar a cinquenta. Eu disse que cinquenta é muito, e ela já marcou para quinta.
+game/story/jogos/papos.rpy	65	narração			{i}Do celular dela sai uma voz muito rápida: ‘Pombo, coluna três. Pombo, coluna quatro. Pão inteiro.’{/i}
+game/story/jogos/papos.rpy	66	fala	st_npc_joana		É jogo. O capítulo pode esperar, que eu tô quase no meu recorde.
+game/story/jogos/papos.rpy	68	narração			Pera. NO DOBRO é você?
+game/story/jogos/papos.rpy	69	fala	st_npc_joana		Ué. Quem mais ia ouvir pombo no dobro da velocidade?
+game/story/jogos/papos.rpy	70	opção			Você entende o que ele fala?
+game/story/jogos/papos.rpy	71	fala	st_npc_joana		Entendo. No começo eu ouvia devagar, igual vocês.
+game/story/jogos/papos.rpy	72	opção			Dá para jogar só de ouvido?
+game/story/jogos/papos.rpy	73	fala	st_npc_joana		No modo sem pressa dá. Ele fala a coluna, eu molho. Nem tiro o celular da bolsa.
+game/story/jogos/papos.rpy	75	fala	st_npc_joana		A [NOME_ST_NPC_RAYANE] jura que tem truque. Deixa ela procurar.
+game/story/jogos/papos.rpy	83	fala	st_techlead		Minha filha me pôs num jogo de frescobol. Sexta a gente ficou quarenta minutos no telefone, e metade foi ela rindo de mim.
+game/story/jogos/papos.rpy	85	opção			Quem erra mais?
+game/story/jogos/papos.rpy	86	fala	st_techlead		Eu. Ela diz que eu olho pra bola como quem lê log.
+game/story/jogos/papos.rpy	87	opção			Ela joga bem?
+game/story/jogos/papos.rpy	88	fala	st_techlead		Muito melhor do que eu. Aí ela me espera e finge que não tá esperando.
+game/story/jogos/papos.rpy	89	fala	st_techlead		Antes era só o manjericão e tchau. Agora ela fica, a gente joga.
+game/story/jogos/papos.rpy	97	fala	co_legado		Me explica uma coisa. O [NOME_CO_DEV] veio me dar parabéns por um jogo de pombo. Diz que a TIA NEIDE está em primeiro.
+game/story/jogos/papos.rpy	98	fala	co_legado		Eu jogo com o meu nome. Estou com quinhentos e vinte, e não tenho vergonha.
+game/story/jogos/papos.rpy	100	opção			Todo mundo acha que é você
+game/story/jogos/papos.rpy	101	fala	co_legado		Eu sei. Alguém pegou o nome da minha máquina. E está usando bem, o que é pior.
+game/story/jogos/papos.rpy	102	opção			Será que não é a própria?
+game/story/jogos/papos.rpy	103	fala	co_legado		A máquina? Ligada a noite toda ela fica. Só não tem dedo, né?
+game/story/jogos/papos.rpy	104	fala	co_legado		O último recorde foi às onze e dez da noite. Às onze e dez eu já dormi e já acordei uma vez.
+game/story/jogos/papos.rpy	112	narração			{i}O celular dela acende ao lado do teclado. Um pão na chapa, nenhum pombo e um nome no alto: TIA NEIDE.{/i}
+game/story/jogos/papos.rpy	113	fala	co_qualidade		Você não viu isso.
+game/story/jogos/papos.rpy	115	opção			Vi, e o [NOME_CO_LEGADO] está levando a fama
+game/story/jogos/papos.rpy	116	fala	co_qualidade		Eu sei. Ele veio me perguntar quem era. Eu disse que ia apurar.
+game/story/jogos/papos.rpy	117	opção			Por que esse apelido?
+game/story/jogos/papos.rpy	118	fala	co_qualidade		Porque eu só jogo aqui embaixo, ao lado dela, enquanto a cópia termina.
+game/story/jogos/papos.rpy	120	fala	co_qualidade		Mas pode conferir o pão. Nenhum pombo encostou nele. Nenhum.
+game/story/jogos/papos.rpy	128	fala	co_solicitante		Ah, e eu e a [NOME_CO_SUPERVISORA] fizemos trinta e uma trocas no frescobol do celular. Sem deixar cair!
+game/story/jogos/papos.rpy	130	opção			Vocês dois? Jogando?
+game/story/jogos/papos.rpy	131	fala	co_solicitante		Pois é. Eu só ligava pra cobrar chamado. Agora ela atende e pergunta se eu tô com sinal.
+game/story/jogos/papos.rpy	132	opção			Quem chamou quem?
+game/story/jogos/papos.rpy	133	fala	co_solicitante		Ela. Mandou o convite no meio de uma cobrança minha. Achei que era pra eu calar a boca.
+game/story/jogos/papos.rpy	134	fala	co_solicitante		A gente passou duas semanas parado em nove. Eu mandava a bola e o sinal sumia.
+game/story/jogos/papos.rpy	147	fala	developer_management		Aquela partida foi boa. Deixei marcado de novo, se você puder.
+game/story/jogos/papos.rpy	152	fala	developer_ai		Eu juro que aquela última eu ia pegar!
+game/story/jogos/papos.rpy	157	fala	st_estudante		Eu corri tanto atrás daquela bola que passei do ponto do ônibus!
+game/story/jogos/papos.rpy	162	fala	st_ceo		Meu, desculpa aquela bolada. Eu me empolgo.
+game/story/jogos/papos.rpy	167	fala	co_qualidade		Você manda sempre para o mesmo lado. Não estou reclamando.
+game/story/jogos/papos.rpy	172	fala	co_dev		Foi mal, acelerei, né? A [NOME_CO_QUALIDADE] já tinha me falado.
+game/story/jogos/pausa.rpy	7	narração			Como você usa a pausa?
+game/story/jogos/pausa.rpy	8	opção			Descansar
+game/story/jogos/pausa.rpy	10	opção			Jogar uma rodada no celular
+game/story/jogos/pausa.rpy	13	narração			{i}A rodada acaba e a pausa também.{/i}
+game/story/jogos/pausa.rpy	29	fala	developer_test		Cabe Mais Um? Nem me mostra. Abri na fila da padaria e a fila andou sem mim.
+game/story/jogos/pausa.rpy	31	opção			E o pão?
+game/story/jogos/pausa.rpy	32	fala	developer_test		Acabou. Levei biscoito e falei que era de propósito.
+game/story/jogos/pausa.rpy	33	opção			Quanto você fez?
+game/story/jogos/pausa.rpy	34	fala	developer_test		Novecentos e oitenta. Perdi a vez, mas a pilha ficou em pé.
+game/story/jogos/pausa.rpy	43	fala	st_mobile		Olha como a peça amassa um tiquinho quando cai. É isso que eu quero aprender a fazer.
+game/story/jogos/pausa.rpy	45	opção			Eu nem tinha reparado
+game/story/jogos/pausa.rpy	46	fala	st_mobile		Então! Se tirar, você sente falta e nem sabe do quê.
+game/story/jogos/pausa.rpy	47	opção			Dava para pôr no nosso botão de salvar?
+game/story/jogos/pausa.rpy	48	fala	st_mobile		Um tiquinho só? Dava. Vou testar numa cópia antes de mostrar.
+game/story/jogos/pausa.rpy	57	fala	co_dev		Baixei só pra ver como era feito. Fui dormir uma da manhã.
+game/story/jogos/pausa.rpy	59	opção			E descobriu como é feito?
+game/story/jogos/pausa.rpy	60	fala	co_dev		Descobri nada. Descobri que eu sou ruim de copo.
+game/story/jogos/pausa.rpy	61	opção			E como você acordou hoje?
+game/story/jogos/pausa.rpy	62	fala	co_dev		No terceiro despertador. Quando eu cheguei, o [NOME_CO_LEGADO] já tava na segunda caneca.
+game/story/jogos/rafa_louca.rpy	13	fala	npc_roommate		Você viu que eu parei no meio pra atender a porta, né? Foi mal, a bola era minha.
+game/story/jogos/rafa_louca.rpy	24	opção			Continuar falando do jogo
+game/story/jogos/rafa_louca.rpy	26	opção			Deixar ele jogar
+game/story/jogos/rafa_louca.rpy	32	narração			{i}[NOME_NPC_ROOMMATE] está encostado na pia, com o celular na mão. Atrás dele, a pilha de louça de verdade.{/i}
+game/story/jogos/rafa_louca.rpy	33	fala	npc_roommate		Nem olha pra pia. Eu tô treinando.
+game/story/jogos/rafa_louca.rpy	35	opção			Por que você gosta desse jogo?
+game/story/jogos/rafa_louca.rpy	36	fala	npc_roommate		Porque acaba. A louça daqui não acaba nunca, já reparou?
+game/story/jogos/rafa_louca.rpy	37	fala	npc_roommate		Em semana de prova eu jogava no ônibus. Chegava em casa e até lavava um prato.
+game/story/jogos/rafa_louca.rpy	38	opção			Ficar olhando uma rodada
+game/story/jogos/rafa_louca.rpy	39	narração			{i}Ele empilha onze peças e perde tudo por causa de um copo.{/i}
+game/story/jogos/rafa_louca.rpy	40	fala	npc_roommate		O copo. É sempre o copo.
+game/story/jogos/rafa_louca.rpy	41	fala	npc_roommate		E o 720 nem é meu, tá? É do Léo, meu primo. Mas não espalha.
+game/story/jogos/rafa_louca.rpy	43	opção			Lavar a louça de verdade
+game/story/jogos/rafa_louca.rpy	44	fala	npc_roommate		Pô, assim eu fico mal. Deixa a panela comigo.
+game/story/jogos/rafa_louca.rpy	45	narração			{i}Vocês terminam em dez minutos. O escorredor fica cheio até a borda.{/i}
+game/story/jogos/rafa_louca.rpy	46	fala	npc_roommate		Olha isso. Na vida real também cabe mais um.
+game/story/jogos/rafa_louca.rpy	51	fala	npc_roommate		Da sua primeira rodada eu lembro. Ouvi prato quebrando lá do quarto.
+game/story/jogos/rafa_louca.rpy	53	fala	npc_roommate		E aí, jogou? Eu ouvi prato quebrando lá do quarto.
+game/story/jogos/rafa_louca.rpy	55	opção			Quebrei tudo
+game/story/jogos/rafa_louca.rpy	56	fala	npc_roommate		Todo mundo quebra. A minha primeira pilha tinha dois pratos.
+game/story/jogos/rafa_louca.rpy	57	fala	npc_roommate		Olha a panela: o cabo pesa. Põe ela um pouquinho pro outro lado.
+game/story/jogos/rafa_louca.rpy	58	opção			Nada para em cima do copo
+game/story/jogos/rafa_louca.rpy	59	fala	npc_roommate		Não para mesmo. Eu guardo o copo e só ponho no fim.
+game/story/jogos/rafa_louca.rpy	60	fala	npc_roommate		Tem o modo sem pressa também. Eu uso quando tô com sono.
+game/story/jogos/rafa_louca.rpy	66	fala	npc_roommate		Três rodadas já? Dá pra servir o café da manhã.
+game/story/jogos/rafa_louca.rpy	68	fala	npc_roommate		Lembra de quando você fez duzentos pontos? Já dava pra servir o café da manhã.
+game/story/jogos/rafa_louca.rpy	70	fala	npc_roommate		Duzentos pontos. Já dá pra servir o café da manhã.
+game/story/jogos/rafa_louca.rpy	72	opção			Como você faz sequência?
+game/story/jogos/rafa_louca.rpy	73	fala	npc_roommate		Eu miro no prato de baixo. Se eu olho pro que tá caindo, erro.
+game/story/jogos/rafa_louca.rpy	74	fala	npc_roommate		Ficou torto? A próxima vai pro outro lado e pronto.
+game/story/jogos/rafa_louca.rpy	75	opção			Que peça você odeia?
+game/story/jogos/rafa_louca.rpy	76	fala	npc_roommate		Tampa. Quando o pote chega, ela já foi.
+game/story/jogos/rafa_louca.rpy	77	fala	npc_roommate		Tem um pote assim em cima do armário, sem tampa faz meses.
+game/story/jogos/rafa_louca.rpy	81	fala	npc_roommate		Vamos apostar? Quem perder lava a louça da janta.
+game/story/jogos/rafa_louca.rpy	83	opção			Topar
+game/story/jogos/rafa_louca.rpy	84	narração			{i}Cada um joga uma rodada. A pilha do [NOME_NPC_ROOMMATE] cai na décima peça, por causa de um copo.{/i}
+game/story/jogos/rafa_louca.rpy	85	fala	npc_roommate		Tá, eu lavo. Mas o copo tava molhado.
+game/story/jogos/rafa_louca.rpy	86	narração			{i}Ele lava. Você seca, porque a panela é grande.{/i}
+game/story/jogos/rafa_louca.rpy	87	opção			Melhor cada um lavar a sua
+game/story/jogos/rafa_louca.rpy	88	fala	npc_roommate		Sem graça, hein? Mas é justo.
+game/story/jogos/rafa_louca.rpy	89	narração			{i}Vocês lavam lado a lado. Ele guarda o copo por último.{/i}
+game/story/jogos/rafa_louca.rpy	93	fala	npc_roommate		Pera. Você passou de 720? Deixa eu ver isso.
+game/story/jogos/rafa_louca.rpy	94	narração			{i}Ele olha a tela, olha para você e puxa uma cadeira.{/i}
+game/story/jogos/rafa_louca.rpy	96	fala	npc_roommate		O Léo vai passar mal. Ele fez 720 de primeira, no meu celular, no meio de um almoço.
+game/story/jogos/rafa_louca.rpy	98	fala	npc_roommate		Preciso contar uma coisa. O 720 não é meu.
+game/story/jogos/rafa_louca.rpy	99	fala	npc_roommate		É do Léo, meu primo. Ele pegou meu celular num almoço e fez de primeira.
+game/story/jogos/rafa_louca.rpy	102	opção			E o seu, de verdade?
+game/story/jogos/rafa_louca.rpy	103	fala	npc_roommate		Quinhentos e dez. Num dia muito bom.
+game/story/jogos/rafa_louca.rpy	104	fala	npc_roommate		Agora você passou o Léo. Eu vou ligar pra ele só pra ouvir o silêncio.
+game/story/jogos/rafa_louca.rpy	105	opção			Eu não conto para ninguém
+game/story/jogos/rafa_louca.rpy	106	fala	npc_roommate		Valeu. Eu já falei 720 pra metade do prédio.
+game/story/jogos/rafa_louca.rpy	107	fala	npc_roommate		Me ensina a não derrubar o copo? Mas de porta fechada.
+game/story/jogos/rafa_louca.rpy	111	fala	npc_roommate		O Léo viu sua pontuação. Mandou um áudio de quarenta segundos. E trinta é ele calado.
+game/story/jogos/rafa_louca.rpy	112	fala	npc_roommate		Ele perguntou quem é você. Eu falei: mora comigo e deixa caneca na pia.
+game/story/jogos/rafa_louca.rpy	114	opção			Jogar junto com ele
+game/story/jogos/rafa_louca.rpy	115	narração			{i}Você aponta e ele solta. Prato, prato, panela, prato. A pilha passa do teto.{/i}
+game/story/jogos/rafa_louca.rpy	116	fala	npc_roommate		Passou! Você viu? Não respira, eu vou tirar foto.
+game/story/jogos/rafa_louca.rpy	117	fala	npc_roommate		Essa vai pro Léo. Sem legenda.
+game/story/jogos/rafa_louca.rpy	118	opção			Mandar um áudio para o Léo
+game/story/jogos/rafa_louca.rpy	119	narração			{i}Você grava: ‘Guarda o copo pro fim.’{/i}
+game/story/jogos/rafa_louca.rpy	120	fala	npc_roommate		Ele respondeu. É a foto de um copo. Só isso, um copo.
+game/story/jogos/rafa_louca.rpy	121	fala	npc_roommate		Acho que ele gostou de você.
+game/story/jogos/rafa_louca.rpy	127	narração			{i}No escorredor, a louça da semana chega até o armário. Tem um papel preso na torneira: ‘Não encosta. Cabe mais um.’{/i}
+game/story/jogos/rafa_louca.rpy	128	fala	npc_roommate		Quarenta minutos. Era mais rápido secar, eu sei. Mas olha que bonito.
+game/story/jogos/rafa_louca.rpy	130	opção			Pôr sua caneca em cima
+game/story/jogos/rafa_louca.rpy	131	narração			{i}A pilha balança e fica.{/i}
+game/story/jogos/rafa_louca.rpy	132	fala	npc_roommate		Coube. Eu não acredito que coube.
+game/story/jogos/rafa_louca.rpy	133	opção			Pegar um pano e secar
+game/story/jogos/rafa_louca.rpy	134	fala	npc_roommate		Tá certo. Mas começa por cima, pelo amor de Deus.
+game/story/jogos/rafa_louca.rpy	141	fala	npc_roommate		Vou te contar, mas não espalha. O 720 é do Léo, meu primo. O meu é 510.
+game/story/jogos/rafa_louca.rpy	145	fala	npc_roommate		O Léo viu seu número e foi lavar louça de verdade. Minha tia mandou foto.
+game/story/jogos/rafa_louca.rpy	147	opção			Ele desistiu?
+game/story/jogos/rafa_louca.rpy	148	fala	npc_roommate		Ele falou que se aposentou. Ele tem duas panelas pra lavar ainda.
+game/story/jogos/rafa_louca.rpy	149	opção			Manda um abraço para ele
+game/story/jogos/rafa_louca.rpy	150	fala	npc_roommate		Mando. Vai doer mais.
+game/story/jogos/rafa_louca.rpy	153	fala	npc_roommate		O Léo voltou. Fez [leo_revanche]. Passou você por pouquinho.
+game/story/jogos/rafa_louca.rpy	154	fala	npc_roommate		Ele não escreveu nada. Só mandou a foto, com o dedão em cima do seu nome.
+game/story/jogos/rafa_louca.rpy	156	opção			Eu passo ele hoje
+game/story/jogos/rafa_louca.rpy	157	fala	npc_roommate		Ele tá esperando isso. Tá com o celular na tomada desde o almoço.
+game/story/jogos/rafa_louca.rpy	158	opção			Deixa ele ganhar essa
+game/story/jogos/rafa_louca.rpy	159	fala	npc_roommate		Posso contar que você deixou? Não, né? Aí ele não dorme.
+game/story/jogos/rafa_louca.rpy	160	opção			E você, quanto fez?
+game/story/jogos/rafa_louca.rpy	161	fala	npc_roommate		Hoje, quatrocentos e trinta. Caiu um copo de verdade no meio. Não valeu.
+game/story/jogos/rafa_louca.rpy	163	fala	npc_roommate		Ele ligou pra saber se alguém já tinha passado dele. Eu falei que tá quase.
+game/story/jogos/rafa_louca.rpy	165	opção			Quase quem?
+game/story/jogos/rafa_louca.rpy	166	fala	npc_roommate		Eu, pô. Faltam duzentos e dez pontos. É quase.
+game/story/jogos/rafa_louca.rpy	167	opção			Podia ter falado que ninguém chegou perto
+game/story/jogos/rafa_louca.rpy	168	fala	npc_roommate		Aí ele para de ligar.
+game/story/jogos/recados.rpy	30	narração			{i}Domingo à noite. O celular vibra em cima da mesa.{/i}
+game/story/jogos/recados.rpy	34	fala	st_mobile		(mensagem) fala! abri o joguinho da louça agora, primeira vez na semana
+game/story/jogos/recados.rpy	36	fala	st_mobile		(mensagem) sabia q brilha quando a tampa acha o pote? fiquei olhando o brilho e caiu tudo
+game/story/jogos/recados.rpy	39	opção			Brilho, é?
+game/story/jogos/recados.rpy	41	fala	st_mobile		(mensagem) é q eu desenhei um pão de queijo dourado pra gente. com brilho. ficou pra depois da 1.0
+game/story/jogos/recados.rpy	43	fala	st_mobile		(mensagem) tá guardado. ninguém mexe naquela pasta
+game/story/jogos/recados.rpy	45	opção			Quanto você fez?
+game/story/jogos/recados.rpy	47	fala	st_mobile		(mensagem) nessa? 140. até o Tijolo joga melhor, e ele é o celular mais velho da mesa
+game/story/jogos/recados.rpy	49	fala	st_mobile		(mensagem) vou jogar mais uma, só pra não dormir com 140
+game/story/jogos/recados.rpy	59	narração			{i}De manhã, antes de você levantar, o celular vibra.{/i}
+game/story/jogos/recados.rpy	63	fala	saude_npc_ivo		(mensagem) Bom dia. Baixei um jogo de pombo. Pus o nome da árvore, SOMBRA BOA.
+game/story/jogos/recados.rpy	66	narração			Então era o senhor no primeiro lugar!
+game/story/jogos/recados.rpy	68	fala	saude_npc_ivo		(mensagem) Era. Ninguém perguntou, eu também não falei.
+game/story/jogos/recados.rpy	69	opção			O senhor não gosta de pombo?
+game/story/jogos/recados.rpy	71	fala	saude_npc_ivo		(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga.
+game/story/jogos/recados.rpy	72	opção			É um bom nome. A árvore merece
+game/story/jogos/recados.rpy	74	fala	saude_npc_ivo		(mensagem) Merece. Ela não joga, mas aparece em primeiro.
+game/story/jogos/recados.rpy	84	narração			{i}De manhã, antes de você levantar, o celular vibra.{/i}
+game/story/jogos/recados.rpy	88	fala	st_npc_joana		(mensagem) me contaram que tem gente procurando truque no jogo do pombo
+game/story/jogos/recados.rpy	91	narração			NO DOBRO é você?
+game/story/jogos/recados.rpy	93	fala	st_npc_joana		(mensagem) quem mais ia ouvir pombo no dobro da velocidade?
+game/story/jogos/recados.rpy	94	narração			Que jogo é esse?
+game/story/jogos/recados.rpy	96	fala	st_npc_joana		(mensagem) um de espantar pombo do pão. eu jogo de ouvido, com a voz acelerada. meu nome lá é NO DOBRO
+game/story/jogos/recados.rpy	97	opção			E tem truque?
+game/story/jogos/recados.rpy	99	fala	st_npc_joana		(mensagem) nenhum. eu jogo de ouvido, com a voz no dobro. está até no meu apelido, NO DOBRO
+game/logic/jogos_conversas.rpy	86	texto			Na cozinha, de celular na mão
+game/data/namoro.rpy	92	texto			Sabe a pilha de louça, na mesa do campus? Eu falei que parei porque tava bonita. Parei porque ia cair.
+game/data/namoro.rpy	93	texto			Eu sabia.
+game/data/namoro.rpy	93	texto			Sabia e não falou nada? Que pessoa boa.
+game/data/namoro.rpy	94	texto			Era bonita mesmo assim.
+game/data/namoro.rpy	94	texto			Era, né? Por uns três segundos foi a minha melhor obra.
+game/data/namoro.rpy	205	texto			Ainda penso naquela pilha de louça. Ia cair, tá? Eu é que não quis ver.
