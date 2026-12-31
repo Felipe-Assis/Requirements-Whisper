@@ -141,6 +141,9 @@ init 7 python:
         semana = semana or chat_semana_contexto()
         if hora == "sabado_tarde" and semana == 6 and favor_aceito("copa_aterro"):
             return __("A copa do Aterro é neste sábado à tarde.")
+        # Com a ligação da manhã já atendida, uma segunda à noite cairia no mesmo dia.
+        if hora.startswith("sabado") and not ligacao_dia_livre(semana, "sabado"):
+            return __("O sábado já começou.")
         return None
 
     def encontro_horas(programa, semana=None):

@@ -68,6 +68,7 @@ label joice_cel_sa_s5:
     if not joice_celular_pode("sa_s5"):
         return
     $ joice_celular["sa_s5"] = True
+    $ ligacao_dia_marcar(5, "sexta")
     call chamada_recebida_entrada("joice") from _jc_sa_s5
     "{i}O celular vibra em cima da mesa. É [NOME_JOICE].{/i}"
     "{i}Você atende e põe no viva-voz.{/i}"
@@ -148,6 +149,7 @@ label joice_cel_st_s3:
     if not joice_celular_pode("st_s3"):
         return
     $ joice_celular["st_s3"] = True
+    $ ligacao_dia_marcar(3, "segunda")
     call chamada_recebida_entrada("joice") from _jc_st_s3
     "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. Você atende no viva-voz bem na hora em que [NOME_ST_MOBILE] volta para pegar o carregador.{/i}"
     show joice portrait at retrato_remoto

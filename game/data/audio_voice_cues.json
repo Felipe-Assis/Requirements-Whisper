@@ -228,7 +228,7 @@
     "text": "Faz sentido. A gente entrega o que mais importa e já mostra resultado.",
     "reaction": "concordancia_aham",
     "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:104"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:105"
   },
   {
     "character": "developer_test",
@@ -242,7 +242,7 @@
     "text": "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto.",
     "reaction": "duvida",
     "reason": "Levanta hipótese concreta sobre critérios de pronto que podem não estar claros; tom de reflexão, não confirmação.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:57"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:58"
   },
   {
     "character": "developer_security",
@@ -270,7 +270,7 @@
     "text": "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:94"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:99"
   },
   {
     "character": "st_qualidade",
@@ -515,14 +515,14 @@
     "text": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:269"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:272"
   },
   {
     "character": "st_ceo",
     "text": "Então no demo day eu mostro a Bia confiando no total, e o consentimento como próximo passo. Gostei! Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:271"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:274"
   },
   {
     "character": "st_techlead",
@@ -1117,7 +1117,7 @@
     "text": "Falando em bug, amanhã eu abro um PR. Pequeno, prometo.",
     "reaction": "risadinha",
     "reason": "Pequeno, prometo, sobre o PR.",
-    "source": "game/story/rota_startup/st_07_social.rpy:74",
+    "source": "game/story/rota_startup/st_07_social.rpy:93",
     "curation": "e7-20261114"
   },
   {
@@ -1149,7 +1149,7 @@
     "text": "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:46",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:47",
     "curation": "e7-20261114"
   },
   {
@@ -1325,7 +1325,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:183",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:184",
     "curation": "e7-20261114"
   },
   {
@@ -1333,7 +1333,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:240",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:241",
     "curation": "e7-20261114"
   },
   {
@@ -1654,77 +1654,77 @@
     "text": "Engraçado, a gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:292"
+    "source": "game/story/favores/22_um_convite.rpy:309"
   },
   {
     "character": "joice",
     "text": "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:273"
+    "source": "game/story/favores/22_um_convite.rpy:290"
   },
   {
     "character": "joice",
     "text": "Trouxe mate! O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:276"
+    "source": "game/story/favores/22_um_convite.rpy:293"
   },
   {
     "character": "joice",
     "text": "Eles estão ali. Eu ainda não olhei... Tava te esperando pra ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:288"
+    "source": "game/story/favores/22_um_convite.rpy:305"
   },
   {
     "character": "joice",
     "text": "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:195"
+    "source": "game/story/favores/22_um_convite.rpy:210"
   },
   {
     "character": "joice",
     "text": "Errei o ângulo. Eu, que vivo de ângulo.",
     "reaction": "risada_aberta",
     "reason": "Ri do beijo torto.",
-    "source": "game/story/favores/22_um_convite.rpy:466"
+    "source": "game/story/favores/22_um_convite.rpy:483"
   },
   {
     "character": "joice",
     "text": "Então a gente tá em dia. Isso não acontece nem com o meu caderno.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:154"
+    "source": "game/story/favores/22_um_convite.rpy:169"
   },
   {
     "character": "joice",
     "text": "Par de amizade! Gostei. Tem carteirinha?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:221"
+    "source": "game/story/favores/22_um_convite.rpy:238"
   },
   {
     "character": "joice",
     "text": "Ah, então isso foi um sim! Nem deu tempo de você responder.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:708"
+    "source": "game/story/favores/22_um_convite.rpy:725"
   },
   {
     "character": "joice",
     "text": "Eu pensei nisso também. E acho que a gente é tão bom nessa amizade... Não quero trocar uma coisa certa por uma que eu ainda não sei.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:212"
+    "source": "game/story/favores/22_um_convite.rpy:229"
   },
   {
     "character": "joice",
     "text": "Com calma é a minha velocidade preferida. Depois de 'atrasada'.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:217"
+    "source": "game/story/favores/22_um_convite.rpy:234"
   },
   {
     "character": "co_legado",

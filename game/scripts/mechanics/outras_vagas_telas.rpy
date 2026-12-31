@@ -7,17 +7,29 @@ define RAFA_GASTOS = [
     dict(id="RF-3", nome=_("Café · ontem"), valor=500, icone="cafe"),
     dict(id="RF-4", nome=_("Ônibus · hoje"), valor=430, icone="onibus"),
 ]
+define VAGA_VIU = {
+    "pergunta": _("O {nome} queria apagar um dos almoços, mas tinha medo de apagar o errado. Agora ele pode conferir antes de confirmar e desfazer se precisar."),
+    "app": _("O {nome} tinha dois almoços iguais na lista, e o total contava os dois. Na demonstração, dá para escolher um gasto e excluir."),
+    "saude": _("Na página do ByeByeFumo, a ficha guarda o que já foi preenchido. Quem sai no meio volta para o mesmo ponto."),
+    "corporativo": _("O Compasso vai funcionar ao lado do sistema antigo, que continua ligado. Quem abre um chamado vai saber o que foi feito."),
+}
 define VAGA_BB_CAMPOS = (("nome", _("Nome"), _("Pessoa Gama (fictícia)")), ("nascimento", _("Nascimento"), "03/03/1984"),
                          ("mae", _("Nome da mãe"), _("Mãe da Pessoa Gama (fictícia)")))
+# O que a pessoa mexeu na página aberta: fica no store para continuar igual depois de carregar.
+default vaga_tela = {}
+# A comparação que a pessoa guardou: {"viu": ("pergunta",), ...}. O notebook relê daqui; Notas tem uma cópia.
+default vaga_comparacao = None
+
 define RAFA_LINHA = {
+    "startup": (_("O que a pessoa fez não pode sumir"), _("No GranaGo, quem apaga um gasto precisa ver qual é, confirmar e poder desfazer. O total tem que acompanhar.")),
     "saude": (_("E se a ficha ficar pela metade?"), _("Se a médica sair antes de terminar a ficha do paciente, quando voltar precisa encontrar tudo o que já tinha digitado.")),
     "corporativo": (_("Reabrir não apaga o que foi tentado"), _("No Compasso, quando alguém reabre o chamado, ainda dá para ler a solução anterior. Assim a equipe sabe o que já tentou.")),
 }
 
 init python:
     def rafa_vista():
-        """O mesmo aplicativo de app_granago.rpy, com os gastos do Rafa. O que se faz aqui não toca nos produtos da rota."""
-        fase = {"acoes": ("lancar", "abrir"), "reenvio_unico": True, "patch": "confirmar", "ordem": ("total", "lancamentos", "acoes")}
+        """A demonstração da semana 7 (fases_startup.rpy), com os gastos do Rafa. O que se faz aqui não toca nos produtos da rota."""
+        fase = rw_fase_produto("startup", 7)
         return dict(rota="startup", aparelho="celular", chave="rafa", fase=fase, lado={"icone": "frasco"},
                     uso=rw_app_uso.get("rafa") or app_st_inicio(fase, RAFA_GASTOS))
 
@@ -38,7 +50,38 @@ init python:
             return __("Voltou! Igual a Ctrl+Z da planilha.")
         if uso["novos"] and uso["tela"] == "lista":
             return __("Entrou uma vez só. Milagre.")
+        almocos = len([l for l in uso["linhas"] if l["icone"] == "talher"])
+        if almocos == 1:
+            return __("Agora sim, um almoço só. Foi o que eu comi!")
+        if not almocos:
+            return __("Ô, um deles era de verdade! Agora parece que eu não almocei.")
         return __("Tá vendo? Dois almoços. Eu almocei uma vez só.")
+
+    def vaga_mudar(**dados):
+        store.vaga_tela = dict(store.vaga_tela, **dados)
+
+    def vaga_toque(**dados):
+        return Function(ui_manter_tela, vaga_mudar, **dados)
+
+    def vaga_textos(viu):
+        """(título, o que você viu, no seu projeto) da comparação."""
+        titulo, projeto = RAFA_LINHA[current_route()]
+        return __(titulo), "\n".join(__(VAGA_VIU[v]).format(nome=__(NOME_NPC_ROOMMATE)) for v in viu), __(projeto)
+
+    def vaga_guardar(viu):
+        """Vai para o notebook e para Notas, no celular."""
+        titulo, visto, projeto = vaga_textos(viu)
+        store.vaga_comparacao = {"viu": tuple(viu)}
+        rw_nota_guardar(titulo, "%s\n%s" % (visto, projeto))
+
+    def vaga_documentos(rota=None):
+        if not store.vaga_comparacao or (rota or current_route()) != current_route():
+            return []
+        titulo, visto, projeto = vaga_textos(store.vaga_comparacao["viu"])
+        return [{"id": "vaga_doc_comparacao", "titulo": titulo,
+                 "origem": __("Conversa com {nome}, em casa").format(nome=__(NOME_NPC_ROOMMATE)),
+                 "estado": _("Guardado na semana 7"),
+                 "corpo": "%s\n%s\n\n%s\n%s" % (__("O que você viu"), visto, __("No seu projeto"), projeto)}]
 
 style vaga_texto is text:
     font gui.interface_text_font
@@ -65,7 +108,7 @@ screen rafa_granago():
                 add contato_redondo("npc_roommate", 96)
                 text im_nome("npc_roommate") style "app_painel_texto" size (tam + 6) bold True yalign 0.5 substitute False
             text "“%s”" % rafa_fala(vista["uso"]) style "app_painel_texto" size (tam + 2) xsize 530 id "rafa_fala" substitute False
-            text _("Os dois são da semana passada. A versão nova não repete mais, mas não apaga sozinha o que já entrou.") style "app_painel_texto" size (tam - 2) color "#d9d2ee" xsize 530
+            text _("Os dois são da semana passada. A demonstração não repete mais, mas não apaga sozinha o que já entrou.") style "app_painel_texto" size (tam - 2) color "#d9d2ee" xsize 530
     frame:
         background rw_placa(APP_CORES["startup"]["fundo"])
         pos (1306, 200)
@@ -73,7 +116,7 @@ screen rafa_granago():
         padding (30, 28)
         vbox:
             spacing 22
-            text _("Demonstração") style "app_painel_texto" size (tam + 4) bold True color APP_CORES["startup"]["realce"]
+            text vista["fase"]["selo"] style "app_painel_texto" size (tam + 4) bold True color APP_CORES["startup"]["realce"]
             text _("Os gastos são de exemplo. Exclua um almoço, cancele, desfaça ou lance outro gasto, e confira o total.") style "app_painel_texto" size tam xsize 530
             textbutton _("Devolver o celular"):
                 style "app_chip"
@@ -81,29 +124,28 @@ screen rafa_granago():
                 id "rafa_devolver"
                 action Return()
 
-screen rafa_linha_notebook():
+screen rafa_linha_notebook(viu):
     modal True
     zorder 115
     $ tam = 32 if texto_maior_ativo() else 27
-    $ titulo, projeto = RAFA_LINHA["corporativo" if current_route() == "corporativo" else "saude"]
-    $ viu = __("O {nome} queria apagar um dos almoços, mas tinha medo de apagar o errado. Agora ele pode conferir antes de confirmar e desfazer se precisar.").format(nome=__(NOME_NPC_ROOMMATE))
+    $ titulo, visto, projeto = vaga_textos(viu)
     use notebook_moldura(__("Notebook"), APP_CORES[current_route()]["cor"], voltar=_("Fechar")):
         vbox:
             pos (90, 60)
             xsize 1400
             spacing 26
-            text _("Dá para desfazer a exclusão?") style "vaga_texto" size (tam + 20) bold True
+            text (_("Dá para desfazer a exclusão?") if "pergunta" in viu else titulo) style "vaga_texto" size (tam + 20) bold True
             text _("Semana 7, na cozinha de casa") style "vaga_texto" size tam color "#4b5160"
             hbox:
                 spacing 40
-                for alto, texto in ((_("O que você viu"), viu), (_("No seu projeto"), projeto)):
+                for alto, texto in ((_("O que você viu"), visto), (_("No seu projeto"), projeto)):
                     vbox:
                         xsize 660
                         spacing 10
                         text alto style "vaga_texto" size tam bold True
-                        text texto style "vaga_texto" size tam
+                        text texto style "vaga_texto" size tam substitute False
             null height 10
-            text _("Guardar é escolha sua. A linha vai para Notas, no celular.") style "vaga_texto" size tam
+            text _("Guardar é escolha sua. Fica em Documentos, aqui no notebook, e em Notas, no celular.") style "vaga_texto" size tam
             hbox:
                 spacing 18
                 textbutton _("Guardar esta linha"):
@@ -112,7 +154,7 @@ screen rafa_linha_notebook():
                     hover_background Solid("#10181c")
                     text_size tam
                     id "rafa_linha_guardar"
-                    action [Function(rw_nota_guardar, titulo, "%s\n%s" % (viu, __(projeto))), Return()]
+                    action [Function(vaga_guardar, viu), Return()]
                 textbutton _("Deixar para lá"):
                     style "produto_principal"
                     background Solid("#5d6472")
@@ -124,9 +166,8 @@ screen rafa_linha_notebook():
 screen outra_vaga_byebyefumo():
     modal True
     zorder 115
-    default campos = ("nome", "nascimento")
-    default fechada = False
-    default aviso = ""
+    $ campos = vaga_tela.get("campos", ("nome", "nascimento"))
+    $ fechada, aviso = vaga_tela.get("fechada", False), vaga_tela.get("aviso", "")
     $ tam = 32 if texto_maior_ativo() else 26
     $ cor = APP_CORES["saude"]["cor"]
     use notebook_moldura(__("Página pública do ByeByeFumo"), cor, voltar=_("Voltar à cozinha"), icone=HUD_ROTA_MARCA["saude"][0]):
@@ -148,7 +189,7 @@ screen outra_vaga_byebyefumo():
                             style "byebyefumo_principal"
                             text_size tam
                             id "vaga_abrir"
-                            action [SetScreenVariable("fechada", False), SetScreenVariable("aviso", "voltou")]
+                            action vaga_toque(fechada=False, aviso="voltou")
                     else:
                         for cid, rotulo, valor in VAGA_BB_CAMPOS:
                             button:
@@ -156,7 +197,7 @@ screen outra_vaga_byebyefumo():
                                 hover_background Solid("#d6e4fb")
                                 id ("vaga_campo_" + cid)
                                 alt "%s, %s" % (__(rotulo), __(valor) if cid in campos else __("Tocar para preencher"))
-                                action SetScreenVariable("campos", tuple(c for c in campos if c != cid) if cid in campos else campos + (cid,))
+                                action vaga_toque(campos=tuple(c for c in campos if c != cid) if cid in campos else tuple(campos) + (cid,))
                                 vbox:
                                     text rotulo style "vaga_texto" size (tam - 4) color "#46566e"
                                     text (valor if cid in campos else _("Tocar para preencher")) style "vaga_texto" size tam bold (cid in campos)
@@ -164,7 +205,7 @@ screen outra_vaga_byebyefumo():
                             style "byebyefumo_principal"
                             text_size tam
                             id "vaga_fechar"
-                            action [SetScreenVariable("fechada", True), SetScreenVariable("aviso", "fechou")]
+                            action vaga_toque(fechada=True, aviso="fechou")
                     if aviso:
                         text (_("Você fechou sem salvar.") if aviso == "fechou" else _("A ficha voltou como estava.")) style "vaga_texto" size tam id "vaga_aviso"
                 vbox:
@@ -179,7 +220,7 @@ screen outra_vaga_byebyefumo():
 screen outra_vaga_compasso():
     modal True
     zorder 115
-    default porque = False
+    $ porque = vaga_tela.get("porque", False)
     $ tam = 32 if texto_maior_ativo() else 27
     use notebook_moldura(__("Notícias da cidade"), APP_CORES["corporativo"]["cor"], voltar=_("Voltar à cozinha")):
         vbox:
@@ -201,7 +242,7 @@ screen outra_vaga_compasso():
                             style "compasso_principal"
                             text_size tam
                             id "vaga_experimentar"
-                            action SetScreenVariable("porque", True)
+                            action vaga_toque(porque=True)
                 vbox:
                     spacing 10
                     add Transform("images/bg/torre_vertice_exterior_tarde.png", xysize=(600, 400), fit="cover")

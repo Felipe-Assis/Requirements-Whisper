@@ -6,6 +6,7 @@ label gente_copa_pedido(semana):
         return
     $ renpy.dynamic("gp_quando")
     $ gp_quando = __("no sábado da semana que vem") if semana == 5 else __("neste sábado")
+    $ ligacao_dia_marcar(semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1])
     call chamada_recebida_entrada("copa_tomas") from _gente_copa_chamada
     "{i}O celular toca. É [NOME_COPA_TOMAS], da copa do Aterro.{/i}"
     show screen chamada_recebida_aviso("copa_tomas", atendida=True, particular=True)

@@ -1,6 +1,9 @@
 # st_07_social.rpy
 # Rota Startup, semana 2, quinta, 17h30 a 19h15. Bíblia: docs/rotas/startup.md (st_07).
 
+# Otávio perguntou o horário do gasto repetido pessoalmente, porque o celular já tinha três conversas.
+default st_horario_ao_vivo = False
+
 label st_07_social:
     $ set_available("st_mentora", "st_techlead", "st_ceo", "st_estudante")
     $ set_time(17, 30)
@@ -22,10 +25,26 @@ label st_07_social:
     st_qualidade "Vou junto! Eu li avaliação o dia inteiro, tô precisando de comida e de gente."
 
     $ advance_minutes(10)
-    play sound "audio/effects/xicara_cafe.ogg"
     hide st_mobile
     hide st_qualidade
     with dissolve
+    # A mesma pergunta que ele faria por mensagem na sexta (st_08).
+    if not recados_cabe("horario"):
+        $ st_horario_ao_vivo = True
+        show st_techlead neutral at planos_pessoa(960, 1150, 0.58)
+        with dissolve
+        "{i}[NOME_ST_TECHLEAD] alcança você antes da escada, com um bloquinho na mão.{/i}"
+        st_techlead "Um minuto só. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel, e eu fiquei curioso com uma coisa."
+        st_techlead "Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor."
+        if st_incidente_sabado:
+            "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+        else:
+            "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+        st_techlead "Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."
+        $ add_friendship_point("st_techlead", 1)
+        hide st_techlead
+        with dissolve
+    play sound "audio/effects/xicara_cafe.ogg"
     scene bg cafe_casarao_tarde
     with fade
     "{i}Vocês descem a escada. O cheiro de pão de queijo chega antes do balcão.{/i}"

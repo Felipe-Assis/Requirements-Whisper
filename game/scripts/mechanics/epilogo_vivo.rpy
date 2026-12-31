@@ -56,7 +56,7 @@ init python:
     }
     # O que ficou da demonstração vista com Rafa, para reconhecer a vaga.
     EPI_VISTO_NA_COZINHA = {
-        "saude": _("Você e o {nome} viram a ficha de exemplo que parou no meio."),
+        "saude": _("Você e o {nome} viram uma ficha de exemplo na página do ByeByeFumo."),
         "startup": _("Você e o {nome} viram os dois almoços na lista de exemplo."),
         "corporativo": _("Você e o {nome} leram sobre a troca do sistema que o Grupo Vértice usa desde 2008."),
     }

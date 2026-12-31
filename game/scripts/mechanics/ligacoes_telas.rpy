@@ -89,7 +89,7 @@ screen ligacao_tocando(lid):
             vbox:
                 spacing 8
                 text ligacao_dia(lid).capitalize() style "cel_texto" size (30 if maior else 25) color "#ffd36b" bold True substitute False
-                text __(LIGACOES[lid]["texto"]) style "cel_texto" size (34 if maior else 28) id "ligacao_texto" substitute False
+                text __(LIGACOES[lid].get("texto_depois" if lid in ligacoes_mudaram else "texto") or LIGACOES[lid]["texto"]) style "cel_texto" size (34 if maior else 28) id "ligacao_texto" substitute False
 
 # A etiqueta é a do aviso antigo: a câmera fecha e as mensagens não apitam durante qualquer ligação.
 screen ligacao_faixa(lid, ligando=False, caiu=False):

@@ -61,22 +61,23 @@ label st_08_casa_sem2:
 
     $ cam25_sai(1.0)
     $ advance_minutes(15)
-    call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46
-    show st_techlead portrait at retrato_remoto
-    with dissolve
-    st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."
-    $ papo_guardar("st_techlead", "chega:st_s2_horario")
-    st_techlead "(mensagem) Fiquei curioso com uma coisa. Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor."
-    $ papo_guardar("st_techlead", "st_s2_horario:2")
-    if st_incidente_sabado:
-        "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
-        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sábado, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
-    else:
-        "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
-        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sexta, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
-    st_techlead "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."
-    $ papo_guardar("st_techlead", "st_s2_horario:3")
-    $ add_friendship_point("st_techlead", 1)
+    if not st_horario_ao_vivo:
+        call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46
+        show st_techlead portrait at retrato_remoto
+        with dissolve
+        st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."
+        $ papo_guardar("st_techlead", "chega:st_s2_horario")
+        st_techlead "(mensagem) Fiquei curioso com uma coisa. Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor."
+        $ papo_guardar("st_techlead", "st_s2_horario:2")
+        if st_incidente_sabado:
+            "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+            $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sábado, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
+        else:
+            "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+            $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sexta, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
+        st_techlead "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."
+        $ papo_guardar("st_techlead", "st_s2_horario:3")
+        $ add_friendship_point("st_techlead", 1)
     hide st_techlead
     with dissolve
 

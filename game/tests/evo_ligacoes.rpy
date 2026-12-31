@@ -21,6 +21,22 @@ label rw_lig_volta:
     "Voltou."
     return
 
+# O fim de uma semana inteiro, com o autopiloto só até o cartão da semana seguinte.
+label rw_lig_parada(semana):
+    scene bg quarto_noite
+    "Antes da cena."
+    call im_ponto_parada(semana) from rw_lig_parada_ponto
+    $ autopiloto.desligar()
+    "Depois da cena."
+    return
+
+label rw_lig_nada:
+    return
+
+screen rw_lig_quadro(quadro):
+    zorder 200
+    add quadro align (.5, .5)
+
 init python:
     def rw_lig_preparar(rota="startup", semana=3):
         rw_celular_preparar(rota, semana)
@@ -29,6 +45,45 @@ init python:
         store.momentos_vistos = []
         store.vo_ligacao, store.vo_recado = None, 3
         store.epi_vaga_explorada, store.rafa_almoco_apagado, store.print_equipe = None, False, None
+        store.ligacao_em_curso, store.ligacoes_mudaram, store.ligacoes_dias, store.ligacoes_explicadas = None, {}, [], []
+        store.vo_parou, store.vo_corte = None, 0
+        store.print_rascunho, store.vaga_tela, store.vaga_comparacao, store.rw_notas = None, {}, None, []
+        store.encontro_marcado, store.encontros_feitos, store.namoro_estado = None, [], None
+
+    def rw_lig_escrito():
+        """O que está desenhado em rw_lig_quadro, mesmo dentro de um Composite."""
+        from renpy.text.text import Text
+        achados = []
+        renpy.get_screen("rw_lig_quadro").visit_all(lambda d: achados.append("".join(str(t) for t in d.text)) if isinstance(d, Text) else None)
+        return " | ".join(achados)
+
+    def rw_lig_beta():
+        return app_vista("startup", "celular", app_st_lados, None, "beta")
+
+    def rw_lig_joice_aceita():
+        return True
+
+    RW_LIG_DIAS = ("segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo")
+
+    def rw_lig_passo(semana, dia, hora, minuto):
+        renpy._rw_lig_passos.append((semana, RW_LIG_DIAS.index(dia), hora * 60 + minuto))
+
+    def rw_lig_no_label(label, _abnormal):
+        # Só as cenas com dia e hora contam; o resto do fim de semana não mostra o relógio.
+        if renpy._rw_lig_passos is None:
+            return
+        if label == "encontro_joice":
+            m = store.encontro_marcado
+            rw_lig_passo(m["semana"], m["hora"].split("_")[0], *ENCONTRO_HORAS[m["hora"]][1:3])
+        elif label == "encontro_ligacao" and store.encontros_feitos:
+            m = store.encontros_feitos[-1]
+            rw_lig_passo(m["semana"], m["hora"].split("_")[0], store.game_hour, store.game_minute)
+
+    config.label_callbacks.append(rw_lig_no_label)
+
+    def rw_lig_no_livro(trecho):
+        """Se dá para achar a fala no Histórico, de onde ela iria para o livro ou tocaria de novo."""
+        return any(trecho in (h.what or "") for h in store._history_list)
 
     def rw_lig_amizades():
         return {n: getattr(store, n) for n in dir(store) if n.startswith("amizade_") and isinstance(getattr(store, n), (int, float))}
@@ -63,6 +118,10 @@ init python:
     def rw_lig_anotar_fala(event, interact=True, **kwargs):
         if event == "end" and renpy._rw_lig_ditas is not None:
             renpy._rw_lig_ditas.append(renpy.substitute(store._last_say_what or "", translate=False))
+        # Só as cenas que acertam também a hora; as outras do fim de semana dizem o dia e deixam o relógio parado.
+        if (event == "end" and renpy._rw_lig_passos is not None and store.cel_dia and store.cel_dia[1] in RW_LIG_DIAS
+                and renpy.get_filename_line()[0].endswith(("story/ligacoes.rpy", "story/vo.rpy", "story/outras_vagas.rpy", "22_um_convite.rpy"))):
+            rw_lig_passo(store.cel_dia[0], store.cel_dia[1], store.game_hour, store.game_minute)
 
     config.all_character_callbacks.append(rw_lig_anotar_fala)
 
@@ -83,6 +142,7 @@ init python:
 init 999 python:
     renpy._rw_lig_menu = store.menu
     renpy._rw_lig_ditas = None
+    renpy._rw_lig_passos = None
 
 testsuite evo_ligacoes:
     before testcase:
@@ -100,6 +160,8 @@ testsuite evo_ligacoes:
         $ rw_lig_antes = rw_lig_amizades()
 
     after testcase:
+        $ autopiloto.desligar()
+        $ renpy._rw_lig_passos = None
         $ persistent.texto_maior = False
         $ rw_lig_menus(None)
 
@@ -117,6 +179,10 @@ testsuite evo_ligacoes:
         advance until "Depois da cena."
         assert eval ligacoes[dado[0]] == "perdida"
         assert eval rw_lig_linha(dado[0])["tipo"] == "perdida" and not rw_lig_linha(dado[0]).get("ouvido")
+        # Recentes não conta o motivo antes da história. Rafa, Davi, Vinícius e César já se explicam na própria cena.
+        assert eval (ligacao_resumo(dado[0]) == "Tocou, e você não atendeu.") == (dado[0] not in ("rafa_s5", "davi_s6", "vinicius_s7", "cesar_s6"))
+        $ ligacao_explicar(dado[0])
+        assert eval ligacao_resumo(dado[0]) != "Tocou, e você não atendeu." or dado[0] in ("vo_s3", "edson_s7")
         assert eval rw_lig_amizades() == rw_lig_antes
         # Uma vez por partida.
         run Call("rw_lig_cena", "ligacao_" + dado[0])
@@ -162,9 +228,30 @@ testsuite evo_ligacoes:
         run Call("rw_lig_cena", "ligacao_jorge_s4")
         advance until screen "ligacao_tocando"
         click id "ligacao_atender"
+        advance until "Contei para eles"
+        # A legenda aparece, e nada é recolhido, nem num jogo salvo no meio.
+        assert eval ligacao_ouvido is None and not rw_lig_no_livro("Contei para eles")
+        run FileSave("rw_lig_j", confirm=False)
+        pause 0.3
+        run FileLoad("rw_lig_j", confirm=False)
+        pause until "Contei para eles"
+        assert screen "ligacao_faixa"
+        assert eval ligacao_ouvido is None
+        if eval dado[1] == "ouviu":
+            advance until "Ficou todo mundo quieto"
+            run Rollback()
+            pause until screen "say"
+            assert screen "ligacao_faixa"
         advance until "Depois da cena."
         assert eval ligacoes["jorge_s4"] == dado[1]
         assert eval not rw_lig_linha("jorge_s4").get("ouvido")
+        assert eval not any(rw_lig_no_livro(t) for t in ("Contei para eles", "Ficou todo mundo quieto", "não apita", "no bolso", "boa-noite", "Ninguém diz alô"))
+        # Desligou: o Histórico volta a guardar.
+        advance
+        run Call("rw_lig_cena", "rw_lig_nada")
+        pause until "Antes da cena."
+        advance until "Depois da cena."
+        assert eval rw_lig_no_livro("Antes da cena.")
         assert eval "sem querer" in ligacao_resumo("jorge_s4")
 
     # Salvar com o telefone tocando e no meio da fala; carregar e voltar uma fala.
@@ -178,7 +265,7 @@ testsuite evo_ligacoes:
         run FileLoad("rw_lig_a", confirm=False)
         pause until screen "ligacao_tocando"
         click id "ligacao_atender"
-        pause until "Sou eu, do quarto"
+        pause until "Tô ligando da padaria"
         assert screen "ligacao_faixa"
         advance until "Nenhum!"
         assert eval len(ligacao_ouvido) == 1
@@ -266,16 +353,118 @@ testsuite evo_ligacoes:
         click id "ligacao_atender"
         advance until "Depois da cena."
         assert eval vo_ligacao == "meio" and vo_recado == 2 and vo_pode_ligar()
+        assert eval vo_parou == "abertura"
+        $ rw_lig_uma, rw_lig_corte = list(rw_lig_linha("vo_s3")["ouvido"]), vo_corte
+        # Segunda interrupção, já no segundo menu.
+        $ rw_lig_menus(["O meu é de anotar gasto", "Acho que não foi ela", "Não é aqui, vó", "tenho que ir"])
+        run Call("rw_lig_volta")
+        advance until "Onde é que a gente tava"
+        advance until "Voltou."
+        assert eval vo_ligacao == "meio" and vo_parou == "sistema" and vo_corte > rw_lig_corte
+        $ rw_lig_duas = list(rw_lig_linha("vo_s3")["ouvido"])
+        assert eval len(rw_ligacoes) == 1
+        # A volta final: retoma no segundo menu, com cada fala uma vez só e a despedida no fim.
         $ rw_lig_menus("primeira")
         run Call("rw_lig_volta")
         advance until "Onde é que a gente tava"
         advance until "Voltou."
         assert eval vo_ligacao == "feita" and vo_recado == 0
-        assert eval any("tenho que ir" not in f for f in rw_lig_linha("vo_s3")["ouvido"])
+        $ rw_lig_ouvido = list(rw_lig_linha("vo_s3")["ouvido"])
+        assert eval len(rw_ligacoes) == 1 and len(set(rw_lig_ouvido)) == len(rw_lig_ouvido)
+        assert eval rw_lig_ouvido[:rw_lig_corte] == rw_lig_uma[:rw_lig_corte] and not set(rw_lig_uma[rw_lig_corte:]) & set(rw_lig_ouvido)
+        assert eval rw_lig_ouvido[:vo_corte] == rw_lig_duas[:vo_corte]
+        # Já terminou: nem o botão nem o label ligam de novo.
+        assert eval not vo_pode_ligar()
+        $ rw_lig_antes_vo = list(rw_ligacoes)
+        run Call("rw_lig_volta")
+        pause until "No meio de outra cena."
+        advance
+        pause until "Voltou."
+        assert not screen "ligacao_faixa"
+        assert eval rw_ligacoes == rw_lig_antes_vo
         # Na semana 5 ela já resolveu.
         $ vo_ligacao = "meio"
         $ agenda_semana_atual = 5
         assert eval not vo_pode_ligar()
+
+    # Com alguém na linha, o botão some e o label recusa: a primeira ligação não perde a transcrição.
+    testcase uma_ligacao_de_cada_vez:
+        $ rw_lig_preparar("startup", 4)
+        $ ligacoes, vo_ligacao, contato_vo = {"vo_s3": "perdida"}, "perdida", True
+        assert eval vo_pode_ligar()
+        $ rw_lig_menus("primeira")
+        run Call("rw_lig_cena", "ligacao_lorena_s4")
+        advance until screen "ligacao_tocando"
+        assert eval not vo_pode_ligar()
+        click id "ligacao_atender"
+        advance until screen "ligacao_faixa"
+        pause until screen "say"
+        advance
+        pause until screen "say"
+        assert eval ligacao_em_curso == "lorena_s4" and not vo_pode_ligar()
+        run Call("ligacao_de_volta", "vo_s3")
+        pause until screen "say"
+        assert eval ligacao_aberta == "lorena_s4" and ligacoes["vo_s3"] == "perdida" and vo_ligacao == "perdida"
+        advance until "Depois da cena."
+        assert eval ligacao_em_curso is None and vo_pode_ligar()
+        assert eval len(rw_lig_linha("lorena_s4")["ouvido"]) >= 1 and rw_lig_linha("vo_s3") is None
+
+    # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
+    testcase hora_do_retorno:
+        $ rw_lig_preparar("startup", 3)
+        run Call("rw_lig_cena", "ligacao_vo_s3")
+        advance until screen "ligacao_tocando"
+        click id "ligacao_nao"
+        advance until "Depois da cena."
+        assert eval (rw_lig_linha("vo_s3")["semana"], rw_lig_linha("vo_s3")["hora"]) == (3, "10:05")
+        $ agenda_semana_atual, cel_dia = 4, None
+        $ game_hour, game_minute = 18, 20
+        $ rw_lig_menus("primeira")
+        run Call("rw_lig_volta")
+        advance until "Voltou."
+        assert eval (rw_lig_linha("vo_s3")["semana"], rw_lig_linha("vo_s3")["hora"], rw_lig_linha("vo_s3")["dia"]) == (4, "18:20", None)
+        assert eval rw_lig_linha("vo_s3")["tipo"] == "feita" and len(rw_ligacoes) == 1
+
+    # Encontro com Joice no dia da ligação: a ligação cede o dia, o encontro fica e o relógio não volta.
+    testcase dia_do_encontro:
+        parameter dado = [("startup", 6, "praca", "sabado_tarde", "davi_s6", (6, "domingo", (7, 20))),
+                          ("startup", 7, "praca", "domingo_manha", "vinicius_s7", (8, "segunda", (7, 30))),
+                          ("startup", 7, "cinema", "sabado_noite", "vinicius_s7", (7, "domingo", (20, 30))),
+                          ("saude", 3, "praca", "domingo_manha", "vo_s3", (4, "segunda", (8, 5))),
+                          ("corporativo", 5, "praca", "domingo_manha", "rafa_s5", (6, "segunda", (7, 0))),
+                          ("saude", 6, "praca", "domingo_manha", "cesar_s6", (7, "segunda", (19, 0))),
+                          ("saude", 7, "cinema", "sabado_noite", None, None)]
+        $ rw_lig_preparar(dado[0], dado[1])
+        $ rw_lig_aceita, encontro_joice_aceita = encontro_joice_aceita, rw_lig_joice_aceita
+        $ joice_conhecida, joice_projetos, amizade_joice = True, {}, 10
+        $ encontro_marcado = {"programa": dado[2], "hora": dado[3], "objeto": "nada", "semana": dado[1]}
+        $ autopiloto.ligar(dado[0], "primeira", forcar=["Quero namorar você."], mapa="pular")
+        $ renpy._rw_lig_passos = []
+        run Call("rw_lig_parada", dado[1])
+        pause until "Depois da cena." timeout 240
+        $ encontro_joice_aceita = rw_lig_aceita
+        assert eval autopiloto.ap.erros == []
+        assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
+        assert eval renpy._rw_lig_passos == sorted(renpy._rw_lig_passos)
+        # O encontro e a ligação estão entre os passos: a ordem acima não passa por falta do que olhar.
+        assert eval (dado[1], RW_LIG_DIAS.index(dado[3].split("_")[0])) in [p[:2] for p in renpy._rw_lig_passos]
+        assert eval not dado[4] or (dado[5][0], RW_LIG_DIAS.index(dado[5][1])) in [p[:2] for p in renpy._rw_lig_passos]
+        if eval dado[4]:
+            assert eval dado[4] in ligacoes and ligacao_data(dado[4]) == dado[5]
+            assert eval dado[5][:2] in ligacoes_dias and (dado[1], dado[3].split("_")[0]) in ligacoes_dias
+        # Um dia, uma ligação: a de Joice e as que ficaram em Recentes.
+        $ rw_lig_dias = [(l["semana"], l["dia"]) for l in rw_ligacoes if l.get("lid")] + [(dado[1], dado[3].split("_")[0])]
+        assert eval len(set(rw_lig_dias)) == len(rw_lig_dias)
+        if eval dado[1] == 7:
+            assert eval epi_vaga_explorada
+
+    # Quem já falou com Davi no sábado cedo não marca o encontro para o mesmo sábado.
+    testcase sabado_ja_tocou:
+        $ rw_lig_preparar("startup", 6)
+        $ joice_conhecida, joice_projetos, amizade_joice = True, {}, 10
+        $ ligacao_dia_marcar(6, "sabado")
+        assert eval all(m for h, m in encontro_horas("praca") if h.startswith("sabado"))
+        assert eval any(m is None for h, m in encontro_horas("praca") if h.startswith("domingo"))
 
     # O Papo da Vó: a mensagem da gaveta, o mamoeiro e o recado da semana 8. Só o visto quando ela não escreve de volta.
     testcase vo_no_papo:
@@ -328,18 +517,28 @@ testsuite evo_ligacoes:
         click id "app_excluir_RF-1"
         pause 0.3
         screenshot rw_insp.cap("rafa_pergunta_" + rota, maior)
+        # Salvar com a pergunta aberta: ela volta aberta.
+        run FileSave("rw_lig_c", confirm=False)
+        pause 0.3
         click id "app_cancelar"
         pause 0.2
         assert eval rafa_almocos() == 2
-        run FileSave("rw_lig_c", confirm=False)
-        pause 0.3
         run FileLoad("rw_lig_c", confirm=False)
         pause until screen "rafa_granago"
+        pause 0.3
+        assert eval rafa_vista()["uso"]["pendente"]
+        assert id "app_confirmar"
+        click id "app_cancelar"
+        pause 0.2
+        # É a demonstração da tabela de versões, e não o beta da loja.
+        assert eval rafa_vista()["fase"] == rw_fase_produto("startup", 7) and rafa_vista()["fase"]["selo"] == "Demonstração"
         click id "app_excluir_RF-1"
         pause 0.2
         click id "app_confirmar"
         pause 0.2
         assert eval rafa_almocos() == 1
+        # Tocar em outro gasto não traz de volta "dois almoços".
+        assert eval "Dois almoços" not in rafa_fala(dict(rafa_vista()["uso"], aviso=None))
         click id "app_desfazer"
         pause 0.2
         assert eval rafa_almocos() == 2
@@ -354,12 +553,35 @@ testsuite evo_ligacoes:
         click id "rafa_linha_guardar"
         advance until "Depois da cena."
         assert eval len(rw_notas) == 1 and rafa_almoco_apagado
+        # A mesma comparação se relê no notebook.
+        assert eval vaga_comparacao["viu"] == ("pergunta",)
+        assert eval "dois almoços" not in notebook_documento("vaga_doc_comparacao")["corpo"] and "apagar um dos almoços" in notebook_documento("vaga_doc_comparacao")["corpo"]
         assert eval epi_outra_vaga()["rota"] == "startup" and epi_outra_vaga()["visto"]
         run Call("rw_lig_cena", "recado_rafa_almoco")
         advance until screen "recado_aviso"
         click id "recado_depois"
         advance until "Depois da cena."
         assert eval [o["id"] for o in recado_respostas("npc_roommate")] == ["planilha", "almoca"]
+
+    # Só olhou, sem abrir a pergunta: a comparação aparece do mesmo jeito. Quem deixa para lá não guarda em lugar nenhum.
+    testcase cozinha_so_olhou:
+        parameter rota = ["saude", "corporativo"]
+        parameter guarda = [True, False]
+        $ rw_lig_preparar(rota, 7)
+        $ rw_app_uso = {}
+        $ rw_lig_menus("primeira")
+        run Call("rw_lig_cena", "cozinha_outra_vaga")
+        advance until screen "rafa_granago"
+        click id "rafa_devolver"
+        advance until screen "rafa_linha_notebook"
+        pause 0.3
+        screenshot rw_insp.cap("rafa_linha_so_olhou_" + rota, False)
+        if eval guarda:
+            click id "rafa_linha_guardar"
+        else:
+            click id "rafa_linha_deixar"
+        advance until "Depois da cena."
+        assert eval (len(rw_notas) == 1) == guarda and (notebook_documento("vaga_doc_comparacao") is not None) == guarda
 
     testcase cozinha_recusa:
         parameter rota = ["startup", "saude", "corporativo"]
@@ -389,6 +611,26 @@ testsuite evo_ligacoes:
         assert id "vaga_andamento"
         click id "vaga_abrir"
         pause 0.2
+        # Preenche um campo, apaga outro, fecha a ficha e carrega: tudo como ficou.
+        click id "vaga_campo_mae"
+        pause 0.2
+        click id "vaga_campo_nome"
+        pause 0.2
+        click id "vaga_campo_nascimento"
+        pause 0.2
+        click id "vaga_fechar"
+        pause 0.2
+        run FileSave("rw_lig_f", confirm=False)
+        pause 0.3
+        click id "vaga_abrir"
+        pause 0.2
+        run FileLoad("rw_lig_f", confirm=False)
+        pause until screen "outra_vaga_byebyefumo"
+        pause 0.3
+        assert id "vaga_andamento"
+        assert eval vaga_tela["campos"] == ("mae",)
+        click id "vaga_abrir"
+        pause 0.2
         screenshot rw_insp.cap("vaga_byebyefumo", maior)
         assert eval epi_vaga_explorada == "saude"
         click id "notebook_voltar"
@@ -396,11 +638,24 @@ testsuite evo_ligacoes:
         click id "vaga_experimentar"
         pause 0.2
         assert id "vaga_porque"
+        run FileSave("rw_lig_n", confirm=False)
+        pause 0.3
+        run FileLoad("rw_lig_n", confirm=False)
+        pause until screen "outra_vaga_compasso"
+        pause 0.3
+        assert id "vaga_porque"
         screenshot rw_insp.cap("vaga_compasso", maior)
         assert eval epi_vaga_explorada == "corporativo"
         $ rw_lig_menus("ultima")
         click id "notebook_voltar"
+        # Na Startup a comparação também vai para o notebook, com as duas páginas vistas.
+        advance until screen "rafa_linha_notebook"
+        pause 0.4
+        screenshot rw_insp.cap("rafa_linha_startup", maior)
+        click id "rafa_linha_guardar"
         advance until "Depois da cena."
+        assert eval vaga_comparacao["viu"] == ("saude", "corporativo") and len(rw_notas) == 1
+        assert eval all(t in notebook_documento("vaga_doc_comparacao")["corpo"] for t in ("ByeByeFumo", "Compasso", "GranaGo"))
         # Duas vistas, e vale a última: também depois de carregar e na tela do convite.
         run FileSave("rw_lig_v", confirm=False)
         pause 0.3
@@ -421,18 +676,18 @@ testsuite evo_ligacoes:
         $ persistent.texto_maior = maior
         $ rw_lig_preparar(dado[0], 3)
         $ rw_app_uso = {}
-        $ print_equipe = None
         $ st_viu_duplicado = True
         $ contato_doutora_2 = True
         $ rw_lig_antes = rw_lig_amizades()
-        run Show("print_riscado", rota=dado[0])
+        $ print_abrir(dado[0], app_vista("startup", "celular", app_st_lados, None, "beta")["uso"]["linhas"] if dado[0] == "startup" else None)
+        run Show("print_riscado")
         pause until screen "print_riscado"
         pause 0.4
         assert not id "print_mandar"
         # Um risco no meio do pedaço, arrastando.
         drag pos (dado[2][0] - 80, dado[2][1]) to pos (dado[2][0] + 80, dado[2][1] + 20) steps 12
         pause 0.3
-        assert eval renpy.get_screen("print_riscado").scope["area"] == dado[1]
+        assert eval print_rascunho["area"] == dado[1]
         screenshot rw_insp.cap("print_" + dado[0], maior)
         click id "print_apagar"
         pause 0.2
@@ -448,6 +703,7 @@ testsuite evo_ligacoes:
         screenshot rw_insp.cap("print_enviado_" + dado[0], maior)
         click id "print_fechar"
         assert not screen "print_riscado"
+        assert eval print_rascunho is None
         assert eval [m["autor"] == "user" for m in conversa_mensagens("grupo_" + dado[0])] == [True, False]
         $ agenda_semana_atual = 6
         $ print_voltar()
@@ -463,9 +719,101 @@ testsuite evo_ligacoes:
         screenshot rw_insp.cap("print_conversa_" + dado[0], maior)
         assert eval rw_lig_amizades() == rw_lig_antes
 
+    # O café lançado antes do print entra nele, no total e na comparação da semana 6; o que vem depois, não.
+    testcase print_com_mais_gastos:
+        $ rw_lig_preparar("startup", 3)
+        $ rw_app_uso, st_viu_duplicado = {}, True
+        $ app_usar(rw_lig_beta(), app_st_operar, "novo")
+        $ app_usar(rw_lig_beta(), app_st_operar, "categoria", "cafe")
+        $ app_usar(rw_lig_beta(), app_st_operar, "salvar")
+        assert eval sum(l["valor"] for l in rw_lig_beta()["uso"]["linhas"]) == 2400
+        $ print_abrir("startup", rw_lig_beta()["uso"]["linhas"])
+        run Show("print_riscado")
+        pause until screen "print_riscado"
+        pause 0.3
+        click id "print_area_repetido"
+        pause 0.2
+        screenshot rw_insp.cap("print_quatro_gastos", False)
+        # O contorno abraça os dois biscoitos, onde quer que eles estejam na lista.
+        assert eval [print_area("startup", [(500, 240 + i * print_passo(print_rascunho["linhas"]) + 30)], print_rascunho["linhas"]) for i in (1, 2)] == ["repetido", "repetido"]
+        click id "print_mandar"
+        pause 0.2
+        click id "print_fechar"
+        $ app_usar(rw_lig_beta(), app_st_operar, "novo")
+        $ app_usar(rw_lig_beta(), app_st_operar, "salvar")
+        assert eval sum(l["valor"] for l in print_equipe["linhas"]) == 2400
+        assert eval sum(l["valor"] for l in print_sem_repetir(print_equipe["linhas"])) == 1700
+        # Muitos gastos também cabem.
+        $ print_equipe = dict(print_equipe, linhas=print_equipe["linhas"] + [dict(id="NV-%02d" % (n + 9), nome="Ônibus", valor=430, icone="onibus") for n in range(9)])
+        run Show("rw_lig_quadro", quadro=Fixed(Transform(print_captura("startup", print_equipe["linhas"]), zoom=.9), xysize=(900, 648)))
+        pause 0.2
+        screenshot rw_insp.cap("print_muitos_gastos", False)
+        run Hide("rw_lig_quadro")
+
+    # O depois do Compasso é a cópia da semana 6, sem inventar quem atendeu.
+    testcase print_compasso_depois:
+        $ rw_lig_preparar("corporativo", 6)
+        assert eval rw_fase_produto("corporativo", 6)["vpn"]["estado"] == "Em atendimento" and not rw_fase_produto("corporativo", 6)["vpn"]["atendente"]
+        run Show("rw_lig_quadro", quadro=print_captura("corporativo", None, True))
+        pause 0.2
+        assert eval "Em atendimento" in rw_lig_escrito() and "Central" not in rw_lig_escrito()
+        run Hide("rw_lig_quadro")
+
+    # Pelo aplicativo de verdade: riscar, salvar antes de enviar, carregar e achar o risco no lugar.
+    testcase print_salvo_no_meio:
+        $ rw_lig_preparar("startup", 3)
+        $ rw_app_uso, st_viu_duplicado = {}, True
+        run Jump("rw_lig_celular")
+        advance until screen "celular_inicio"
+        click id "celular_app_granago"
+        pause until screen "app_empresa"
+        pause 0.3
+        click id "app_momento_1"
+        pause 0.3
+        click id "print_tirar"
+        pause until screen "print_riscado"
+        pause 0.3
+        drag pos (610, 571) to pos (770, 591) steps 12
+        pause 0.3
+        $ renpy._rw_lig_risco = [list(r) for r in print_rascunho["riscos"]]
+        assert eval print_rascunho["area"] == "repetido" and len(renpy._rw_lig_risco) == 1
+        run FileSave("rw_lig_p", confirm=False)
+        pause 0.3
+        click id "print_apagar"
+        pause 0.2
+        run FileLoad("rw_lig_p", confirm=False)
+        pause until screen "print_riscado"
+        pause 0.3
+        assert eval print_rascunho["area"] == "repetido" and [list(r) for r in print_rascunho["riscos"]] == renpy._rw_lig_risco
+        assert id "print_mandar"
+        click id "print_mandar"
+        pause 0.3
+        click id "print_fechar"
+        pause 0.3
+        assert not screen "print_riscado"
+        assert screen "app_empresa"
+        assert eval print_rascunho is None and len(conversa_mensagens("grupo_startup")) == 2
+        # Desistir também limpa.
+        $ print_equipe = None
+
+    # A lista de quem está no grupo cabe sem o retrato ao lado: Texto maior, Saúde.
+    testcase grupo_da_saude:
+        parameter maior = [True, False]
+        $ persistent.texto_maior = maior
+        $ rw_lig_preparar("saude", 6)
+        $ conversa_entregar("grupo_saude", "teste", "developer_test", "Bom dia!")
+        run Jump("rw_lig_celular")
+        advance until screen "celular_inicio"
+        click id "celular_app_papo"
+        pause until screen "app_papo"
+        click id "papo_grupo_saude"
+        pause until screen "chat_with_backend"
+        pause 0.4
+        screenshot rw_insp.cap("grupo_saude", maior)
+
     testcase print_so_com_o_defeito:
         $ rw_lig_preparar("startup", 3)
-        $ rw_app_uso, print_equipe = {}, None
+        $ rw_app_uso = {}
         $ st_viu_duplicado = False
         assert eval not print_pode(app_vista("startup", "celular", app_st_lados, None, "beta"))
         $ st_viu_duplicado = True

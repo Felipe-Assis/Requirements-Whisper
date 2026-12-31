@@ -216,8 +216,30 @@ label encontro_sonia:
 # -------------------------------
 # STARTUP: oitenta letras, com Vinícius
 # -------------------------------
+# Ele chamou pessoalmente, porque o celular já tinha três conversas na semana.
+default st_loja_ao_vivo = False
+
 label encontro_vinicius:
     $ time_at_least(18, 50)
+    if not recados_cabe("loja"):
+        $ st_loja_ao_vivo = True
+        if game_hour >= 20:
+            "{i}Você ainda está na escada do casarão, de mochila nas costas, quando [NOME_ST_CEO] chama lá de cima.{/i}"
+        else:
+            "{i}Você já está com a mochila nas costas quando [NOME_ST_CEO] aparece do lado da mesa.{/i}"
+        show st_ceo neutral at st_lugar("perto")
+        with dissolve
+        st_ceo "Ainda bem que eu te peguei! Dá um pulo aqui no fundo? Tô brigando pra fazer o texto caber em 80 caracteres."
+        menu (tipo="conversa"):
+            "Voltar e ver a briga de perto":
+                "{i}Ele vai na frente, já resmungando o texto. Você larga a mochila e vai atrás.{/i}"
+                hide st_ceo
+                jump encontro_vinicius_briga
+            "Dizer que hoje não dá":
+                st_ceo "Tranquilo! Amanhã eu tento cortar mais umas letras desse texto. Descansa."
+                hide st_ceo
+                with dissolve
+                return
     # Num dos caminhos a cena já disse que você foi embora: o recado chega na escada.
     if game_hour >= 20:
         "{i}Você ainda está na escada do casarão, de mochila nas costas, quando o celular vibra outra vez.{/i}"
@@ -237,6 +259,7 @@ label encontro_vinicius:
             hide st_ceo
             return
 
+label encontro_vinicius_briga:
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("st_ceo"), renpy.music.get_playing()
     play music music_home_reflecting fadein 1.0

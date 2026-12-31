@@ -10,13 +10,11 @@
 default encontro_avisado = False
 
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
-label encontro_do_fim_de_semana(semana):
-    $ joice_pontos_acertar()
-    if tintas_pode() and recados_cabe():
-        call joice_tintas from _joice_tintas_semana
-    if encontro_situacao() == "pode" and not encontro_avisado:
-        $ encontro_avisado = True
-        call encontro_oferecer from _encontro_oferecer_semana
+label encontro_do_fim_de_semana(semana, sexta=True):
+    # im_ponto_parada já passou pela sexta; o que veio depois dela ainda pode abrir o convite.
+    if sexta:
+        call encontro_da_sexta from _encontro_da_sexta
+    call encontro_convidar_na_semana from _encontro_convidar_semana
     if encontro_marcado:
         call encontro_joice from _encontro_joice_semana
         # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega, na mesma noite da ligação.
@@ -24,6 +22,21 @@ label encontro_do_fim_de_semana(semana):
             call namoro_fim_de_semana(semana, mesma_noite=True) from _namoro_fim_de_semana_encontro
     elif namorando():
         call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
+    return
+
+# Sexta: a tarde das tintas e o convite, antes de qualquer ligação ou programa do fim de semana.
+label encontro_da_sexta:
+    $ joice_pontos_acertar()
+    if tintas_pode() and recados_cabe():
+        call joice_tintas from _joice_tintas_semana
+    call encontro_convidar_na_semana from _encontro_convidar_sexta
+    return
+
+label encontro_convidar_na_semana:
+    $ joice_pontos_acertar()
+    if encontro_situacao() == "pode" and not encontro_avisado:
+        $ encontro_avisado = True
+        call encontro_oferecer from _encontro_oferecer_semana
     return
 
 # Última ocasião: antes de o epílogo começar a se despedir.
@@ -90,6 +103,8 @@ label encontro_joice(ultima=False):
     $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_look", "ej_roupa", "ej_cg", "ej_outra", "ej_fim", "ej_perdeu")
     $ ej = dict(encontro_marcado)
     $ ej_hora = (game_hour, game_minute, show_clock)
+    if not ultima:
+        $ cena_dia("domingo" if ej["hora"].startswith("domingo") else "sabado")
     $ encontro_dia = 0
     $ ej_lembrancas = encontro_lembrancas()
     # A hora do encontro vale só aqui: o relógio da semana não anda.
@@ -203,6 +218,8 @@ label encontro_joice(ultima=False):
         $ game_hour, game_minute = (22, 20) if ej["programa"] == "cinema" else (21, 10)
         call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim
         call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto
+        if not ultima:
+            $ ligacao_dia_marcar(ej["semana"], "domingo" if ej["hora"].startswith("domingo") else "sabado")
         call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao
     elif ej_fim == "calma":
         joice "Eu gosto dessa ideia. Só que... a gente pode ir um pouquinho mais devagar?"
