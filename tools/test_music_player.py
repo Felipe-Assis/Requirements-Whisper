@@ -18,6 +18,7 @@ def player():
     store = SimpleNamespace(rw_player_owned=False, rw_player_found=[], rw_player_selected=None,
                             rw_player_silence=None, rw_audio_context='old', main_menu=False,
                             favores_dados={}, rw_audio_label='favor_historia_animais')
+    ns.update(rw_app_apresentar=Mock(), cel_rota=lambda: 'saude', cel_semana=lambda: 1)
     renpy = Mock()
     renpy.variant.return_value = False
     renpy.music.get_playing.return_value = 'a.ogg'
@@ -49,6 +50,7 @@ class MusicPlayerTests(unittest.TestCase):
         self.assertTrue(s.rw_player_owned)
         self.assertFalse(ns['rw_player_receive']())
         ns['rw_audio_ui'].assert_called_once_with('reward_object', 2)
+        ns['rw_app_apresentar'].assert_called_once_with('primeiro_favor', 'saude', 1)
 
     def test_collection_requires_real_start_and_excludes_menu_skip_and_pause(self):
         ns, s, r = player()

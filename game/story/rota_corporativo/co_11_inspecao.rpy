@@ -185,6 +185,7 @@ label co_11_inspecao:
         co_mentora "Tudo bem deixar em aberto. Outro dia, com mais calma, a gente escreve."
 
     $ co_registrar("co_reg_inspecao")
+    $ rw_app_apresentar("wiki_central", cel_rota(), cel_semana())
 
     $ cam25_corta()
     scene bg compasso_escritorio_janela_noite

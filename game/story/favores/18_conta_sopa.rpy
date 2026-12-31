@@ -478,6 +478,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Esse papel eu vou guardar. Ninguém nunca tinha sentado pra fazer conta comigo. Obrigado, de verdade."
     call convivencia_trocar_contato("favor_lia") from _favor_conta_sopa_contato_lia
     $ favor_retornar("conta_sopa", "preparar")
+    $ rw_app_apresentar("conta_sopa", cel_rota(), cel_semana())
     return True
 
 

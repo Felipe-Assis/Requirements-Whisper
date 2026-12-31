@@ -33,6 +33,7 @@ init 21 python:
         if not rw_player_reward_available():
             return False
         store.rw_player_owned = True
+        rw_app_apresentar("primeiro_favor", cel_rota(), cel_semana())
         renpy.retain_after_load()
         # Só no resgate efetivo: a posse impede um segundo True, e o aviso
         # ignora skip e rollback.
