@@ -95,6 +95,7 @@ label scene_18_codificacao_implementacao:
     call sa_oficina_cadastro from _s18_oficina_cadastro
     $ telas_etapa = "codigo"
     call sa_evo_comparar_fichas from _s18_evo_comparar
+    call sa_recusa_animada from _s18_recusa_animada
 
     # Simulação de avanço do tempo
     scene bg escritorio_tarde_bancada

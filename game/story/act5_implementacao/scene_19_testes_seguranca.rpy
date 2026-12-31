@@ -42,6 +42,17 @@ label scene_19_testes_seguranca:
         else:
             developer_test "Rodei de novo um caso na sequência guardada e comparei as fichas de antes e de depois. Tá tudo no notebook. Ajuda, mas hoje ainda tem os testes de acesso e de segurança."
         hide developer_test
+        with None
+
+    # C07: de manhã, na mesa, o rascunho passa. A Dra. Nathalia digita à tarde (saude_ficha_volta).
+    if not renpy.is_skipping():
+        show developer_test enthusiastic at sa_lugar(right_zoom2)
+        with dissolve
+        developer_test "Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois."
+        call teste_animado("sa_ficha") from _s19_teste_ficha
+        developer_quality "Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        hide developer_test
+        with dissolve
 
     # Exibe checklist baseado nos artefatos reais
     "{i}No notebook, você abre o checklist de testes:{/i}"

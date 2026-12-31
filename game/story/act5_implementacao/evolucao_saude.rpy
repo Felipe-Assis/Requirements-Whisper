@@ -70,3 +70,19 @@ label sa_evo_comparar_fichas:
     hide developer_test
     with dissolve
     return
+
+
+# C07: depois do resultado da bancada, a mesma recusa nas duas ordens, uma vez por partida.
+label sa_recusa_animada:
+    if "sa_recusa" in ta_vistos or renpy.is_skipping():
+        return
+    show developer_coding mesa serious at sa_lugar(left_zoom)
+    show developer_test enthusiastic at sa_lugar(right_zoom)
+    with dissolve
+    developer_test "Quer ver a ordem fazendo diferença? Montei as duas, uma do lado da outra. A mesma ficha entra nas duas."
+    call teste_animado("sa_recusa") from _sa_teste_recusa
+    show developer_coding mesa neutral
+    developer_coding "Isso aí vai pro repositório como teste. Se alguém trocar a ordem, eu quero saber no mesmo dia."
+    hide developer_test
+    with dissolve
+    return

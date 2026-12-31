@@ -62,7 +62,7 @@ LUGARES = {
     "developer_coding mesa": (
         "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
         "act5_implementacao/scene_18_2_codificacao_final.rpy", "act5_implementacao/scene_18_codificacao_implementacao.rpy",
-        "act5_implementacao/scene_20_deploy_final.rpy"),
+        "act5_implementacao/scene_20_deploy_final.rpy", "act5_implementacao/evolucao_saude.rpy"),
     "developer_management mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_project mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_quality bandeja": ("act3_especificacao/scene_11_almoco_equipe.rpy",),

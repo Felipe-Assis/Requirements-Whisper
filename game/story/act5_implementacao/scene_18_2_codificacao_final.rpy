@@ -22,6 +22,7 @@ label scene_18_2_codificacao_final:
 
     call sa_oficina_cadastro from _s18_2_oficina_cadastro
     call sa_evo_comparar_fichas from _s18_2_evo_comparar
+    call sa_recusa_animada from _s18_2_recusa_animada
 
     # Mini-game visual: revisão/correção final
     "{i}Você abre o PR (Pull Request) no sistema de versionamento para a revisão final.{/i}"

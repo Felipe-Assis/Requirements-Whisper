@@ -299,10 +299,67 @@ testsuite evo_saude:
         pause 0.5
         screenshot rw_insp.cap("h11_7_folha" + sufixo, modo[0])
 
+    # C07 ----------------------------------------------------------------
+    testcase recusa_animada:
+        parameter modo = [(False, False), (True, False), (False, True)]
+        $ rw_evo_sa.modo(maior=modo[0], parado=modo[1])
+        $ persistent.vida_movimento = not modo[1]
+        $ sufixo = "_parado" if modo[1] else ""
+        run Jump("rw_teste_recusa")
+        advance until screen "teste_animado_tela"
+        assert eval ta_estado["caso"] == "sa_recusa" and ta_estado["modo"] == "ver"
+        pause 0.3
+        screenshot rw_insp.cap("c07_1_abre" + sufixo, modo[0])
+        $ ta_quadro(1)
+        $ renpy.restart_interaction()
+        pause 0.3
+        # Na ordem errada a ficha recusada está na lista; na certa, nunca aparece.
+        assert eval ta_estado_app(0).get("entrou") and not ta_estado_app(1).get("entrou")
+        screenshot rw_insp.cap("c07_2_gravou" + sufixo, modo[0])
+        $ ta_quadro(3)
+        $ renpy.restart_interaction()
+        pause 0.3
+        assert eval ta_etiqueta(0) == (False, "Três fichas, uma sem nome") and ta_etiqueta(1) == (True, "Duas fichas, como antes")
+        assert eval not ta_estado_app(1).get("entrou")
+        screenshot rw_insp.cap("c07_3_conta" + sufixo, modo[0])
+        click id "ta_seguir"
+        advance until "Fim da recusa."
+        $ persistent.vida_movimento = True
+        # Só uma vez por partida.
+        run Jump("rw_teste_recusa")
+        pause until eval _history_list and _history_list[-1].what == "Fim da recusa."
+        assert eval renpy.get_screen("teste_animado_tela") is None
+
+    testcase recusa_conversa:
+        parameter modo = [(False, False), (False, True)]
+        $ rw_evo_sa.modo(so_texto=modo[1])
+        run Jump("rw_teste_recusa")
+        advance until eval rw_evo_sa.falou("Quer ver a ordem")
+        pause 1.0
+        screenshot rw_insp.cap("c07_0_conversa" + ("_so_texto" if modo[1] else ""), False)
+
+    testcase ficha_na_mesa_de_manha:
+        run Jump(rw_teste_fala_interna("scene_19_testes_seguranca", "Antes do checklist, olha isso"))
+        advance until screen "teste_animado_tela"
+        assert eval ta_estado["caso"] == "sa_ficha"
+        click id "ta_sem_palpite"
+        click id "ta_pular"
+        click id "ta_fazer"
+        click id "ta_decisao_0"
+        click id "ta_seguir"
+        pause until screen "say"
+        advance until eval rw_evo_sa.falou("Na mesa, passou")
+
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:
     $ set_time(16, 0)
     $ cenario_exibir("saude_recepcao")
     call im_saude_s2_observar_ambulatorio
     "Fim do teste do balcão."
+    return
+
+label rw_teste_recusa:
+    scene bg escritorio_tarde_bancada
+    call sa_recusa_animada
+    "Fim da recusa."
     return
