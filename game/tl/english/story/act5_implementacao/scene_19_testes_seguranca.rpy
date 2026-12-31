@@ -78,12 +78,6 @@ translate english scene_19_testes_seguranca_d606a842:
     # "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
     "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
 
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:100
-translate english scene_19_testes_seguranca_ae69a02b:
-
-    # developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
-    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
-
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:125
 translate english scene_19_testes_seguranca_26108af3:
 

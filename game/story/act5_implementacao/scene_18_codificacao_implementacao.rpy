@@ -183,12 +183,8 @@ label scene_18_codificacao_implementacao:
         $ cam25_sai()
         hide developer_ai
 
-    # Estatísticas/mini ranking do dia
-    "{i}Resumo da codificação:{/i}"
-    "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
-    "{i}• Bugs detectados: [bugs_detectados]{/i}"
     if bugs_detectados == 0:
-        "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+        "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
         $ inventario.append("selo_codigo_sem_bugs")
 
     play sound "audio/effects/feedback_positive.ogg"

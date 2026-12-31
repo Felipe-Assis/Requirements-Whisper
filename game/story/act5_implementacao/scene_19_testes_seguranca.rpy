@@ -190,8 +190,6 @@ label scene_19_testes_seguranca:
     hide developer_security
     with dissolve
 
-    "{i}O notebook soma os pontos dos testes de segurança e das respostas e mostra o nível de maturidade do time, de Inexistente a Excelente.{/i}"
-
     $ maturidade_percentual = s19_pontos_maturidade * 100 // 12
     if maturidade_percentual >= 91:
         $ nivel_maturidade = "Excelente"
@@ -206,7 +204,7 @@ label scene_19_testes_seguranca:
 
     show developer_quality mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.34, 0.3, 1.22)
-    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade]."
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."
@@ -272,6 +270,7 @@ label scene_19_testes_seguranca:
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
     $ telas_etapa = "teste"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
+    call saude_ficha_volta from _s19_ficha_volta
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.
     call im_intermissao(7) from _im_saude_s7
@@ -281,7 +280,6 @@ label scene_19_testes_seguranca:
     # Fechamento: Reflexão e estatísticas
     scene bg escritorio_interior_noite_ocupado
     with fade
-    call saude_ficha_volta from _s19_ficha_volta
     "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
 
     # Feedback final e conquistas

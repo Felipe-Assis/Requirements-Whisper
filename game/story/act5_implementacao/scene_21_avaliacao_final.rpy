@@ -74,13 +74,10 @@ label scene_21_avaliacao_final:
 
     # Apresentação: decisões técnicas e flags
     if "docker" in inventario or "badge_devops" in inventario:
-        "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}" id scene_21_avaliacao_final_9ba9ca26
         $ resultado_tech = "DevOps"
     elif "badge_team_work" in inventario:
-        "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}" id scene_21_avaliacao_final_41772c7a
         $ resultado_tech = "Teamwork"
     else:
-        "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}" id scene_21_avaliacao_final_f4669367
         $ resultado_tech = "Padrao"
 
     # A avaliação é em volta da mesa, com a equipe de pé atrás.
@@ -119,17 +116,13 @@ label scene_21_avaliacao_final:
             doutora_2 "Mas primeiro eu quero conferir esse cadastro com vocês. Só depois eu levo a revisão pro plantão."
     elif resultado_tech == "Teamwork":
         doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
-        doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando." id scene_21_avaliacao_final_9de1cc6b
     else:
         if _sa_avaliacao["status"] == "consistente":
             doutora_2 "Gostei de acompanhar vocês conferindo o cadastro. Deu pra entender o que mudou e o que cada teste mostrou."
         else:
             doutora_2 "Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, é bom poder conversar sem pressa."
-        doutora_1 "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto." id scene_21_avaliacao_final_4094140e
 
-    $ _sa_despedida = projeto_epilogo_texto("saude")
     $ cam25_foco(0.5, 0.4, 1.10, t=6.0)
-    "[_sa_despedida]"
     if projeto_relacoes("saude")["proxima"]:
         doutora_1 "Obrigada por continuarem ouvindo a gente. Vamos marcar logo a próxima revisão?"
     else:
@@ -142,11 +135,11 @@ label scene_21_avaliacao_final:
     $ _sa_prox = _sa_fecho["proxima"]
     show developer_requirements entrevista enthusiastic
     if _sa_fecho["nivel"] == "propria":
-        developer_requirements "O que tá no relatório você rodou e conferiu na sua sequência, é evidência sua. E a correção não apaga o que você tentou primeiro."
+        developer_requirements "O que tá no relatório foi você que rodou e conferiu."
     elif _sa_fecho["nivel"] == "com_ajuda":
-        developer_requirements "Uma parte você conferiu com a equipe. Na próxima, tenta repetir sem ajuda, e a gente vê o que já ficou claro."
+        developer_requirements "Uma parte você conferiu com a equipe, e tá escrito assim no relatório."
     else:
-        developer_requirements "Você leu, anotou, conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e tá escrito assim no relatório."
+        developer_requirements "Ainda não tem caso aprovado pra mostrar, e tá escrito assim no relatório."
     $ cam25_foco(0.25, 0.4, 1.10)
     developer_requirements "[_sa_evid]"
 
@@ -173,7 +166,6 @@ label scene_21_avaliacao_final:
 
     # Padding: clima de celebração e encerramento da reunião
     play sound "audio/effects/aplausos.ogg"
-    "{i}A reunião termina com os resultados e os próximos passos registrados.{/i}"
 
     call scene_21_foto from _jc_scene_21_foto
     # Reflexão e aprendizado final

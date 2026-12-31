@@ -350,6 +350,41 @@ testsuite evo_saude:
         pause until screen "say"
         advance until eval rw_evo_sa.falou("Na mesa, passou")
 
+    # P11 ----------------------------------------------------------------
+    testcase crise_lembra_o_combinado:
+        parameter caso = [("daily", "um número só", "Então é nessa virada"), ("documento", "Abri o documento de riscos", "Então a gente descobre agora"), ("ad_hoc", "um de cada vez", "E o que a gente ainda não sabe"), ("", "Segura o deploy", "Segura o deploy")]
+        $ flag_risco = caso[0]
+        run Jump(rw_teste_fala_interna("scene_20_deploy_final", "Segura o deploy"))
+        advance until screen "choice"
+        assert eval rw_evo_sa.falou(caso[1]) and rw_evo_sa.falou(caso[2])
+        assert eval rw_evo_sa.falou("Mil passa. Mil e um trava") == (caso[0] in ("documento", "ad_hoc"))
+        $ rw_selos = len([i for i in inventario if i.startswith("badge_")])
+        click "Identifico vazamento de memória e otimizo a função."
+        advance until eval rw_evo_sa.falou("Deploy realizado com sucesso")
+        # O selo entra na hora e só é contado depois, com o sistema no ar.
+        assert eval "badge_bug_buster" in inventario and not rw_evo_sa.falou("Você ganhou o selo 'Bug Crítico Resolvido'")
+        advance until eval rw_evo_sa.falou("Você ganhou o selo 'Bug Crítico Resolvido'")
+
+    testcase crise_capturas:
+        parameter caso = [("daily", "um número só"), ("documento", "Abri o documento de riscos"), ("ad_hoc", "um de cada vez")]
+        $ rw_evo_sa.modo(so_texto=True)
+        $ flag_risco = caso[0]
+        run Jump(rw_teste_fala_interna("scene_20_deploy_final", "O time se olha e sorri"))
+        advance until eval rw_evo_sa.falou(caso[1])
+        pause 1.0
+        screenshot rw_insp.cap("p11_" + caso[0], False)
+
+    testcase crise_volta_a_fala:
+        $ flag_risco = "documento"
+        run Jump(rw_teste_fala_interna("scene_20_deploy_final", "Segura o deploy"))
+        advance until eval rw_evo_sa.falou("Abri o documento de riscos")
+        run FileSave("evo_sa_crise", confirm=False)
+        advance until screen "choice"
+        run FileLoad("evo_sa_crise", confirm=False)
+        pause until screen "say"
+        assert eval flag_risco == "documento" and "Abri o documento de riscos" in _history_list[-1].what
+        run FileDelete("evo_sa_crise", confirm=False)
+
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:
     $ set_time(16, 0)
