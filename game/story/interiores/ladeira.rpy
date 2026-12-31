@@ -142,17 +142,17 @@ label ladeira_pingo_no_pombo:
     $ ladeira_corte("ladeira_escada")
     call favor_robo_turno from _ladeira_robo_turno
     show samuel locutor at ROBO_SAMUEL
-    samuel "Ó o robô! Hoje tu tá de folga?"
+    samuel "Olha quem tá aí! Hoje o robô não trabalha?"
     menu (tipo="conversa"):
         "O Pingo fez dez pontos no jogo do pombo.":
             show samuel thinking at ROBO_SAMUEL
-            samuel "De pata? Vale isso?"
-            yasmin "Vale. Ele só tem pata."
+            samuel "Ahn? De pata? Vale jogar de pata?"
+            yasmin "Vale, ué! Ele só tem pata."
             if jogos.recorde("pombo") < 10:
                 show samuel rindo at ROBO_SAMUEL
-                samuel "E tu fez quanto?... Tu perdeu pro Pingo?"
+                samuel "E tu fez quanto? Peraí… Hahaha! Tu perdeu pro Pingo?"
             else:
-                samuel "Vou contar pra ele. Ele quer revanche."
+                samuel "Ih, vou contar pra ele! Ele vai querer revanche."
         "Hoje eu só tô de passagem":
             favor_aline "Passa aí. O xis tá sempre no mesmo lugar."
     return
