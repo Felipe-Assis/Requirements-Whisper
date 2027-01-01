@@ -84,8 +84,10 @@ init python:
                         set_time(*hora)
                         bg = im_poi_bg(poi, semana, rota)
                         assert bg, (rota, semana, poi)
-                        if rota == "saude" and poi == "praca" and bg != "empresa_exterior_" + time_period():
-                            erros.add((poi, time_period(), bg))
+                        if rota == "saude" and poi == "praca":
+                            esperado = "poente" if hora == (17, 30) else time_period()
+                            if bg != "empresa_exterior_" + esperado:
+                                erros.add((poi, esperado, bg))
                         for cid, eid in visitas or [(None, None)]:
                             # A agenda pode repetir o mesmo plano, pessoa e luz em várias semanas.
                             chave = (poi, bg, cid, eid, sol_baixo())

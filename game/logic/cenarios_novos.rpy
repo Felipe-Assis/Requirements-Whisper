@@ -9,6 +9,8 @@ default cenario_local_ativo = None
 
 init python:
     def cenario_cafe_luz(bg):
+        if bg.startswith(("empresa_exterior_", "fachada_instituto_", "favor_orla_", "praia_areia_")):
+            return bg.rsplit("_", 1)[0] + "_" + cenario_luz_externa()
         if bg.startswith("aterro_parque_"):
             return "aterro_parque_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "dia")
         if bg.startswith("startup_coworking_"):
@@ -120,6 +122,8 @@ init python:
     def cenario_arquivo(local, minutos=None):
         periodo = cenario_periodo(minutos)
         if local == "praia_areia":
+            if sol_baixo(minutos):
+                return "images/evolucao/cidade/praia_areia_poente.webp"
             return "images/evolucao/cidade/praia_areia_%s.png" % periodo
         periodo = "noite" if periodo == "noite" else "dia"
         pasta = "campus" if local in ("biblioteca", "laboratorio") else "interiores"
@@ -153,13 +157,20 @@ init python:
             sufixo = "_noite"
         return "images/bg/transicao_%s%s.png" % (meio, sufixo)
 
+    def cenario_luz_externa():
+        return "poente" if sol_baixo() else time_period()
+
     def cenario_fachada(lugar):
         # Fachadas diurnas compartilhadas entre manhã/tarde; noite tem arte própria.
         if lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"):
+            if lugar != "republica" and sol_baixo():
+                return "images/bg/%s_exterior_poente.webp" % lugar
             periodo = "noite" if time_period() == "noite" else ("dia" if lugar != "republica" else "tarde" if sol_baixo() else "manha")
             return "images/bg/%s_exterior_%s.png" % (lugar, periodo)
         if lugar == "praca_campus" and "feira" in _favor_sala_bg_dia("favor_praca", store.im_semana_atual):
             return None
+        if lugar == "orla" and sol_baixo():
+            return "images/favores/bg/orla_poente.webp"
         if lugar in ("praca_campus", "orla"):
             return "images/favores/bg/%s_%s.png" % (lugar.split("_")[0], time_period())
         if lugar == "aterro":
@@ -167,6 +178,8 @@ init python:
             return "images/bg/%s.png" % cenario_cafe_luz("aterro_parque_dia")
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
+        if base and lugar != "casarao" and sol_baixo():
+            return "images/bg/%s_poente.webp" % base
         # A arte da tarde do casarão é de pôr do sol.
         periodo = "manha" if lugar == "casarao" and time_period() == "tarde" and not sol_baixo() else time_period()
         return "images/bg/%s_%s.png" % (base, periodo) if base else None

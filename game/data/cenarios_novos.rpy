@@ -51,6 +51,7 @@ init 5 python:
 # Quem chega à areia pelo mapa vê o mesmo mar da história (im_fundo_vivo).
 image vivo praia_areia_manha = mar_vivo("manha")
 image vivo praia_areia_tarde = mar_vivo("tarde")
+image vivo praia_areia_poente = mar_vivo("poente")
 image vivo praia_areia_noite = mar_vivo("noite")
 
 image bg mostra_auditorio = bg_cobrir("images/bg/mostra_auditorio.png")
