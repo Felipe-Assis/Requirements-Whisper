@@ -1,0 +1,144 @@
+# Guia visual: preparo da atualização final
+
+Branch `evo/perguntas`. Modelo: Claude Opus 5.6, esforço alto; quatro subagentes do mesmo modelo propuseram textos, e eu revisei e apliquei.
+@@ESTADO@@
+
+## O que mudou no texto
+
+- Todas as citações do guia foram comparadas com o roteiro por `tools/guia/citacoes.py`. Hoje ela acusa **0** escolhas, **0** trechos e **0** falas de print desatualizados. Antes: 41 escolhas e 222 falas de print.
+- Revisão dos textos: 20 trechos da GranaGo, 11 do Corporativo, 48 da Saúde, 9 dos favores, 2 da abertura, 2 do final e 1 do movimento.
+- `aplica_falas.py`: as duas frases de energia citadas lá foram atualizadas.
+- `mundo.json` veio do jogo de hoje (padaria, favor do robô, Vó, ilustrações novas), com o nome de Rafa no lugar do nome interno.
+
+## O que entrou
+
+- **Atividades (17)**: encontros pelo caminho; celular por dentro; recados; ligações; câmera e álbum; aplicativos da cidade; produtos das três empresas; espiar as outras vagas; joguinhos; ser o robô; brincadeiras da ladeira; jogar na Copa; teste animado; palavra que se explica; imagem da semana; Preferências com "Só o texto"; vozes.
+- **Favor** O robô sou eu. **Joice**: o vestido na areia.
+- **Somados a entradas que já existiam**: Papo e curtidas, mesa do notebook, frases guardadas, exceção de um registro, Onde eu parei, Carregar e Salvar, duas bancadas, mapa no celular, comparação das vagas, curta e mural do final, bilhete dias depois e o caso da Bia.
+- **Cidade**: padaria no mapa e o largo da Rua da Ladeira dentro de Pontes (19 lugares).
+- **Elenco**: Vó, Yasmin e Samuel (50 pessoas).
+- **O que se move**: chegada com letreiro, sinais, janeiro apagado pela onda e a tarde no largo.
+
+## O que saiu, e por quê
+
+Nenhuma entrada, nenhum quadro e nenhum clipe saiu: comparei os ids e a ordem dos quadros antes e depois.
+
+- Saiu um objeto: o "Cartão de consulta do Compasso" (`artifacts/co_farol_consulta`). O jogo não usa mais essa arte; a cena mostra o cartão montado na hora.
+- Um objeto foi trocado: o expositor vazio de Nara pela banca das gravuras, que é a que aparece hoje.
+- As frases trocadas citavam falas ou fatos que mudaram no roteiro.
+
+## Fotos da versão final
+
+São 156 prints avulsos, além das campanhas, dos favores e dos clipes. Rode na raiz, depois de juntar as três frentes, nesta ordem:
+
+```bash
+cd <worktree com a versão final e com docs/catalogo no disco>
+export PYTHONUTF8=1 VEZ_ESPERA=1500
+python tools/guia/citacoes.py
+python tools/guia/capturar.py --saida X:/dev-tmp/requirements-whisper/guia-visual-final --paralelos 2 --limite 14400 --vez X:/dev-tmp/requirements-whisper/evolucao/vez.sh
+python tools/guia/suites.py --capturas X:/dev-tmp/requirements-whisper/guia-visual-final --paralelos 2 --limite 7200 --vez X:/dev-tmp/requirements-whisper/evolucao/vez.sh
+python tools/guia/recasar.py --capturas X:/dev-tmp/requirements-whisper/guia-visual-final --folha X:/dev-tmp/requirements-whisper/guia-visual-final/recasar   # olhe as folhas antes de seguir
+python tools/guia/recasar.py --capturas X:/dev-tmp/requirements-whisper/guia-visual-final --folha X:/dev-tmp/requirements-whisper/guia-visual-final/recasar --grava
+python tools/guia/montar.py --capturas X:/dev-tmp/requirements-whisper/guia-visual-final
+python tools/guia/filmar.py --saida X:/dev-tmp/requirements-whisper/guia-visual-final-clipes --ffmpeg <ffmpeg.exe> --vez X:/dev-tmp/requirements-whisper/evolucao/vez.sh
+python tools/guia/montar.py
+python tools/guia/montar.py --check
+```
+
+- `suites.py` não repete a suíte que já entregou todos os prints e diz o nome dos que faltaram.
+- O limite de tempo inclui a espera na fila. `<ffmpeg.exe>`: não há ffmpeg no PATH desta máquina; use o da última gravação.
+- Olhe as folhas de `recasar` antes de montar: os quadros das campanhas mudam de número a cada captura.
+- Os clipes novos são `movimento-cidade-5`, `movimento-rostos-3`, `movimento-lugares-1` e `movimento-lugares-2`.
+
+Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<nome>.png`:
+
+| Suíte | Prints |
+|---|---|
+| `guia_fotos` | `quarto_contraplano`, `sair_confirmar`, `ladeira_largo` |
+| `temas_restantes` | `cartaz_2_inicio`, `cartaz_3_montado`, `cartaz_5_cozinha`, `celular_2_vinicius`, `celular_3_davi_ve_tudo`, `celular_5_pronto`, `fio_3_tapada`, `fio_6_ligado`, `fio_8_resumo`, `momento_1_mangas`, `momento_2_rafa`, `momento_3_pudim_b`, `momento_5_aviso` |
+| `temas_ataque` | `porta_1_ordem` |
+| `pagina_joice` | `pagina_bilhetes`, `pagina_olhos`, `pagina_sombra` |
+| `abertura_joice` | `joice_abertura` |
+| `namoro::convite_pelo_celular` | `nm_chat_marcado`, `nm_chat_pode`, `nm_convite` |
+| `namoro::celular_de_quem_namora` | `nm_contatos` |
+| `namoro::momentos_de_casal` | `nm_casal_saude_bom_dia`, `nm_casal_saude_rafa` |
+| `namoro_lugares::do_lugar_ao_sim` | `nm_atividade_orla`, `nm_onibus_orla`, `nm_deixa_orla`, `nm_ligacao_menu_orla`, `nm_onibus`, `nm_beijo` |
+| `joice_tintas::mistura_com_o_mouse_e_responde` | `ti_cor_maior`, `ti_mensagem`, `ti_tigela`, `ti_tigela_maior` |
+| `looks_do_encontro::da_chegada_ao_beijo` | `lk_lembranca_amarelo`, `lk_lembranca_azul`, `lk_lembranca_marrom`, `lk_lembranca_preto`, `lk_lembranca_rosa`, `lk_lembranca_vermelho` |
+| `finais_telas::desfecho_e_quadros` | `fin_saude_cheio_1`, `fin_saude_cheio_2`, `fin_saude_cheio_3`, `fin_saude_cheio_4`, `fin_saude_cheio_6`, `fin_saude_cheio_album`, `fin_saude_cheio_cena` |
+| `jogos_convivencia` | `joice-1-convite-True`, `joice-3-apagao`, `joice-4-vela`, `joice-5-desenho`, `lanterna-1-comeco-False`, `lanterna-3-fosforos-False`, `tapa-1-comeco-False`, `tapa-3-bilhete-False`, `tapa-7-fim-False` |
+| `jogos_ludicos` | `lampada_2_testa`, `lampada_3_achou`, `lampada_7_fim`, `sombra_10_ademar`, `sombra_1_abre`, `sombra_8_banca_pronta` |
+| `dispositivos_capturas` | `vagas_comparar` |
+| `evo_final::joice_no_banco_da_praca` | `final_joice_2` |
+| `evo_final::j04_caso_inteiro` | `final_bia` |
+| `evo_final.noite::h05_do_filme_ao_coracao` | `final_curta`, `final_mural` |
+| `evo_final.noite::h08_caneca_e_bilhete` | `final_bilhete` |
+| `evo_final.noite::j14_dias_depois` | `final_mesa` |
+| `evo_partidas` | `salvos_automaticos`, `partida_parei`, `partida_carregar`, `partida_salvar` |
+| `evo_preferencias::paginas_cabem_sem_rolagem` | `prefs_texto`, `prefs_som`, `prefs_imagem` |
+| `evo_telas::palavra_abre_guarda_e_nao_avanca` | `palavra_fala`, `palavra_aberta` |
+| `evo_caixa` | `so_texto` |
+| `evo_celular::inicio_capturas` | `celular_inicio`, `celular_arrumar`, `celular_avisos` |
+| `evo_celular::papel_de_parede_e_save` | `celular_papel` |
+| `evo_celular::papo_e_contatos` | `celular_papo` |
+| `evo_celular::primeira_conversa` | `celular_assunto` |
+| `evo_celular::agenda_e_notas` | `celular_agenda`, `celular_notas` |
+| `evo_celular::mapa_no_trabalho` | `celular_mapa` |
+| `evo_curtir::teclado_e_dois_aparelhos` | `celular_curtir` |
+| `evo_mensagens::foto_da_camera_no_papo` | `celular_foto` |
+| `evo_mensagens::ler_agora` | `recado_aviso`, `recado_conversa` |
+| `evo_ligacoes::vo_no_papo` | `recado_vo` |
+| `evo_ligacoes::atender_em_todas` | `ligacao_toca`, `ligacao_faixa` |
+| `evo_ligacoes::recentes_e_ligar_de_volta` | `ligacao_recentes` |
+| `evo_ligacoes::cozinha_granago` | `vaga_granago` |
+| `evo_ligacoes::cozinha_startup` | `vaga_byebyefumo`, `vaga_compasso` |
+| `evo_notebook::mesa_abre_primeiro_e_reabre_onde_estava` | `notebook_mesa` |
+| `evo_notebook::frases_guardadas_com_nota` | `notebook_palavras` |
+| `evo_notebook::excecao_so_aparece_depois_de_encontrada` | `notebook_excecao` |
+| `evo_camera::salvar_voltar_e_recomecar` | `camera_visor`, `camera_legenda` |
+| `evo_camera::limite` | `camera_album` |
+| `evo_camera::app` | `camera_mostrar` |
+| `evo_aplicativos::copa_no_celular` | `app_copa` |
+| `evo_aplicativos::contas_no_celular_lanca_valor` | `app_contas` |
+| `evo_aplicativos::portal_do_aluno` | `app_portal` |
+| `evo_aplicativos::joice_nas_quatro_fases` | `app_joice` |
+| `evo_aplicativos::tocador_por_musica` | `app_tocador` |
+| `evo_aplicativos::wiki_cresce_com_a_historia` | `app_wiki` |
+| `evo_produtos_capturas::doze` | `produto_granago`, `produto_byebyefumo`, `produto_compasso` |
+| `evo_produtos_capturas::outras` | `produto_sgc` |
+| `evo_jogos_capturas_frescobol` | `jogo_app`, `jogo_frescobol`, `jogo_recordes` |
+| `evo_jogos_capturas_pombo` | `jogo_pombo` |
+| `evo_jogos_capturas_louca` | `jogo_louca` |
+| `evo_robo::capturas` | `robo_sala`, `robo_escolhe`, `robo_largo`, `robo_fim` |
+| `evo_voltas::brincadeiras` | `ladeira_tres`, `ladeira_placar`, `ladeira_pombo` |
+| `evo_ladeira::capturas` | `ladeira_laje`, `favor_robo_sala`, `favor_robo_largo`, `favor_robo_janela`, `favor_robo_laje`, `favor_robo_pingo`, `favor_robo_mural` |
+| `evo_gente::encontro_novo` | `encontro_ademar`, `encontro_rafa` |
+| `evo_gente::caminho_cena` | `encontro_caminho` |
+| `evo_gente::pedido` | `sabado_pedido` |
+| `evo_gente::placar` | `sabado_placar` |
+| `evo_gente::jogo_com_movimento` | `sabado_bola`, `sabado_cartao` |
+| `evo_mar::vestido` | `areia_menu`, `areia_onda` |
+| `evo_bancadas.compasso::regua_e_convite` | `bancada_limite` |
+| `evo_bancadas.granago::versao_anterior_mostra_a_perda_na_abertura` | `bancada_exclusao` |
+| `teste_animado` | `teste_palpite`, `teste_mostra`, `teste_fazer`, `teste_decide` |
+| `voz_cena::opcoes` | `voz_som` |
+| `voz_cena::corte_e_mixagem` | `voz_fala` |
+| `ultima_imagem::cartao` | `semana_imagem` |
+
+## Textos prontos para as três frentes
+
+Só entram quando cada branch estiver na versão conjunta. As descrições saem dos títulos dos commits; confira no jogo antes de colar.
+
+- **`evo/abertos`** (652c9082, bfe51114): clipe no fim de `movimento-lugares`. Título: "O Aterro inteiro respira." Texto: "O mar, a barca, o bondinho, as nuvens e as copas andam juntos enquanto você conversa." Depois, em `lugares.json`, `aterro`: "Ao fundo, o bondinho sobe e desce o morro."
+- **`evo/ar-ladeira`** (1807ef3b, 70adfd8c, 152d15dc, 72bd4fa4): o clipe "A tarde no largo" já existe; some ao texto: "O mesmo vento passa no varal e nas folhas." A foto da laje e o clipe do largo só valem depois dela.
+- **`evo/luz-gente`** (5ba7e236, 7ac8f8b0): em "O que se move", clipe novo. Título: "A luz é a do lugar." Texto: "As pessoas recebem a luz de onde estão, e a sombra cai para o lado oposto." Muda todos os retratos em cena, então as fotos dependem dela.
+
+@@VALIDACAO@@
+
+## Dúvidas para quem conferir as fotos
+
+- **Corporativo**: no quadro 01079 de co_16, o cartão pode depender do que a pessoa testou. Se mostrar outro estado, use: "Na homologação, o cartão do 48213, com linha do tempo, atendente e botão de reabrir." O anexo de perfis (semanas 5, 7 e 8) não é citado.
+- **Saúde**: horas da abertura (07:03 e 07:05 no guia; por volta de 07:15 hoje), scene_4 quadro 1 e scene_9 quadro 4.
+- **GranaGo**: o texto segue o caminho de quem acerta; o suco do bandejão (st_08) e a fila (st_17) são do tempo livre. A frase de ajuda e o café no túnel (st_18) não são citados.
+- **Vozes**: 827 falas previstas e 746 arquivos na minha contagem; faltavam 81. O texto do guia diz "parte das conversas", que vale nos dois casos.
+- `docs/guia/perguntas-e-respostas.csv` ainda traz a pergunta antiga da senha. Não é do guia visual e não mexi.
