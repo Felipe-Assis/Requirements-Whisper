@@ -4,6 +4,9 @@ init python:
         # parede, independentemente da luz das casas do outro lado do vidro.
         arte = RW_VIVOS_FUNDOS[fundo]
         vivo = rw_movimento_ativo()
+        if isinstance(vivo, RwTelas):
+            vivo = vivo.sala
+        assert vivo.arquivo == arte, fundo
         acesos = []
         for efeito, modelo in zip(RW_VIVOS[arte], vivo.modelos):
             tipo, (x, y, w, h), imagens, dados = efeito

@@ -224,7 +224,9 @@ init 910 python hide:
             continue
         bg = "bg " + nome
         original = renpy.get_registered_image(bg)
-        if nome in RW_TELAS["artes"] or nome in ("compasso_escritorio_aberto", "startup_coworking_aberto",
+        # Uma arte de monitor pode ter vários nomes na história. A luz da sala
+        # já fica atrás das telas, inclusive nos planos da chegada e da baia.
+        if isinstance(original, RwTelas) or nome in RW_TELAS["artes"] or nome in ("compasso_escritorio_aberto", "startup_coworking_aberto",
                 "central_atendimento_manha", "central_atendimento_tarde", "central_atendimento_noite"):
             continue
         if isinstance(original, RwRua):

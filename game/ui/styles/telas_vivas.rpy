@@ -4,7 +4,7 @@
 # -------------------------------
 # A arte não é retocada. Por cima dela vão a luz das telas e, só dentro da máscara de cada aparelho, o quadro
 # do que ele mostra (RW_TELAS_MOMENTOS, data/telas_vivas.rpy). A cor da luz é a cor média do que está na tela.
-# Mesmo relógio, mesmas pausas e mesma saída de RwVivo: desligado ou com falha, fica a ilustração.
+# Sem movimento, os monitores mostram um quadro fixo da etapa atual.
 init python:
     import json as _rw_telas_json
     RW_TELAS = _rw_telas_json.loads(renpy.file("data/telas_vivas.json").read().decode("utf-8"))
@@ -90,6 +90,9 @@ init python:
             # O que mais se mexe nesta sala, fora dos monitores.
             self.sala = RwVivo(self.dados["arquivo"]) if self.dados["arquivo"] in RW_VIVOS else None
 
+        def tem_conteudo(self):
+            return True
+
         def conteudos(self):
             cena = self.dados["cena"]
             momento = rw_telas_momento(cena, "_noite" in self.arte)
@@ -116,8 +119,8 @@ init python:
         def poe(self, rv, escala, tempo):
             momento, conteudos = self.conteudos()
             if self.modelos is None or momento != self.momento:
-                self.modelos, self.momento, self.comeco = {}, momento, tempo
-            tempo = (tempo - self.comeco) % RW_MOVIMENTO_CICLO
+                self.modelos, self.momento, self.comeco = {}, momento, tempo or 0.
+            tempo = (tempo - self.comeco) % RW_MOVIMENTO_CICLO if self.ligado else 0.
             largura, altura = rv.get_size()
             x0, y0, w, h = self.dados["recorte"]
             noite = 1.0 if "_noite" in self.arte else 0.0
@@ -171,7 +174,7 @@ init python:
                             self.modelos[qual].uniform("u_rw_h" + nome, linha)
                 if qual and self.modelos[qual]:
                     rv.blit(self.modelos[qual].render(int(pw * k + .5), int(ph * k + .5), 0, 0), (px * k, py * k))
-            if self.sala:
+            if self.ligado and self.sala:
                 self.sala.nasceu, self.sala.desde = self.nasceu, self.desde
                 self.sala.poe(rv, largura / 1600.0, tempo)
 

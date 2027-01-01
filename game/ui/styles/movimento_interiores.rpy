@@ -5,8 +5,7 @@
 # A arte fica parada. Por cima dela entram só os quadros de RW_VIVOS (data/movimento_ambientes.rpy), presos
 # ao mesmo desenho: a câmera leva os dois juntos. Param com as mesmas pausas dos lugares de fora.
 #
-# Uso: rw_vivo(arquivo). Sem entrada em RW_VIVOS, com o movimento desligado ou se algo falhar,
-# aparece a imagem de sempre.
+# Uso: rw_vivo(arquivo). Sem movimento, o conteúdo da cena permanece no primeiro quadro.
 init python:
     class RwVivo(renpy.Displayable):
         nosave = ["modelos", "atraso", "falhou", "ligado", "nasceu", "folga", "acento"]
@@ -37,8 +36,13 @@ init python:
         def figuras(self):
             return [f for efeito in RW_VIVOS[self.arquivo] for f in efeito[2]]
 
+        def tem_conteudo(self):
+            # A figura do café servido pertence à xícara mesmo sem o fio de vapor.
+            return any(e[0] == "figura" for e in RW_VIVOS.get(self.arquivo, ()))
+
         def visit(self):
-            return [self.parado] + ([Image(f) for f in self.figuras()] if im_animacoes_ligadas() else [])
+            mostrar = im_animacoes_ligadas() or self.tem_conteudo()
+            return [self.parado] + ([Image(f) for f in self.figuras()] if mostrar else [])
 
         def per_interact(self):
             # Fundo e móvel da frente podem estar vivos ao mesmo tempo: cada um recomeça depois da pausa.
@@ -55,7 +59,7 @@ init python:
                 self.nasceu = renpy.display.core.get_time()
             self.ligado = tempo is not None
             base = renpy.render(self.parado, width, height, st, at)
-            if not self.ligado or self.falhou:
+            if self.falhou or not (self.ligado or self.tem_conteudo()):
                 return base
             largura, altura = base.get_size()
             rv = renpy.Render(largura, altura)
@@ -68,7 +72,7 @@ init python:
                 self.falhou = True
                 renpy.display.log.write("Movimento de %s: %r", self.arquivo, erro)
                 return base
-            if st < self.ate and not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
+            if self.ligado and st < self.ate and not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
                 rw_movimento_pede(self, self.cada)
             return rv
 
@@ -86,11 +90,13 @@ init python:
                         if chave not in ("ate", "gestos"):
                             modelo.uniform("u_rw_" + chave, valor)
                     self.modelos.append((modelo, int(x), int(y), int(w), int(h), valores.get("gestos")))
-            for modelo, x, y, w, h, gestos in self.modelos:
+            for i, (modelo, x, y, w, h, gestos) in enumerate(self.modelos):
+                if tempo is None and RW_VIVOS[self.arquivo][i][0] != "figura":
+                    continue
                 if gestos:
                     modelo.uniform("u_rw_gesto", tuple(rw_gesto_desde(g, self.nasceu) for g in gestos))
                 # O ruído do vapor não fecha ciclo: recomeça uma vez por hora, e não a cada dez minutos.
-                modelo.uniform("u_rw_tempo", tempo % 3600)
+                modelo.uniform("u_rw_tempo", (tempo or 0.) % 3600)
                 modelo.uniform("u_rw_desde", self.desde)
                 modelo.uniform("u_rw_acento", self.acento)
                 rv.blit(modelo.render(w, h, 0, 0), (x, y))

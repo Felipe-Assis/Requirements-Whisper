@@ -171,10 +171,10 @@ init 890 python:
         rw_claridade((1130, 330, 438, 259), (.054, .117, .216)),
         rw_claridade((115, 301, 334, 228), (.051, .095, .189)))
     for _nome in ("bandejao_universitario_noite", "bandejao_universitario_noite_ocupado"):
-        rw_luz_local(_nome, "bg/%s.png" % _nome, rw_claridade((732, 455, 775, 431), (.10, .082, .051)),
-            rw_xicara(1086, 418, 109.))
+        rw_luz_local(_nome, "bg/%s.png" % _nome, rw_claridade((732, 455, 775, 431), (.10, .082, .051)))
+    # Vemos as costas do monitor. A luz vem do spot refletido no piso, atrás da mesa.
     rw_luz_local("escritorio_noite_bancada", "bg/profundidade/escritorio_noite_bancada.webp",
-        rw_claridade((0, 338, 447, 274), (.063, .136, .23)))
+        rw_claridade((725, 512, 305, 90), (.18, .105, .046)))
     rw_luz_local("compasso_escritorio_janela_noite", "planos/compasso_janela_noite_fundo.webp",
         rw_claridade((0, 280, 670, 289), (.023, .045, .08)))
     rw_luz_local("compasso_escritorio_telas_noite", "planos/compasso_telas_noite_fundo.webp",

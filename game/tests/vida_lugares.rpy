@@ -53,7 +53,8 @@ init python:
         mudou = sum(d >= 2 for d in delta)
         media = sum(delta) / len(delta)
         print("MOVIMENTO", nome, camera, mudou, round(media, 4), max(delta))
-        return mudou >= 10 and .004 <= media <= 45.
+        assert media <= 45., (nome, camera, media)
+        return mudou >= 10 and media >= .004
 
     def rw_plano_gotas(fundo):
         # O mesmo instante sem e com gotas isola o vidro do vento e da luz.
@@ -153,7 +154,12 @@ testsuite vida_retorno:
             pause 3.2
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
-        assert eval rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
+        # Um brilho lento pode mudar menos de dois níveis em 0,8 s.
+        # Nesse caso compare com a mesma referência após 2,4 s no total.
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
         $ renpy.save("vida_retorno")
         $ rw_cena_nome = "cozinha_noite" if fundo != "cozinha_noite" else "quarto_noite"
         run Jump("rw_cena_viva")
@@ -167,7 +173,10 @@ testsuite vida_retorno:
             pause 0.25
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
-        assert eval rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
         run FileLoad("vida_retorno", confirm=False, slot=True)
         pause until "Depois da chegada."
         if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
@@ -177,7 +186,10 @@ testsuite vida_retorno:
         assert eval renpy.showing("bg " + fundo)
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
-        assert eval rw_mede_plano(fundo, rw_plano_antes, "carga")
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "carga")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "carga")
 
 testsuite vida_acaso:
     setup:
