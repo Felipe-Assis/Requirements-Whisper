@@ -918,3 +918,17 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > evolucao-2026-12-28/antes-e-depois.html das telas e cenarios ficou bom. A sala de servidores aparece na cena do hack / invasor? poderia ter luzes vermelhas piscando nesse caso para adicionar algum drama. veja se faz sentido.
 
 **Página aprovada. Luz de alerta em andamento** (frente `evo/alerta`, pedido em `achados/auditoria-final/pedidos/alerta.md`). A sala só aparecia num quadro do minijogo do incidente, sem sinal de alerta. Entra um plano curto da sala vazia com a luz vermelha pulsando devagar, e o quadro do minijogo acompanha: alerta com o invasor dentro, normal quando a porta fecha.
+
+## Músicas antigas na publicação, 01/01/2027
+
+Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse que elas são geradas por IA, mas os arquivos têm etiqueta da Artlist."
+
+> sim, tem meu ok. outra coisa, quais sao aos 4 frentes? E nada pode ser feito em paralelo?
+
+**Autorizado pelo dono.** As 11 faixas vão na publicação. Nada mais depende dele para publicar quando os testes passarem. Abertas mais duas frentes em paralelo: preparação da versão 2.0.0 e página para escutar vozes e sons.
+
+## Sons e vozes aprovados, 01/01/2027
+
+> Eu acho que vou aprovar logo os sons, pois esta demorando muito ja. se precisar, eu mando refazer alguma parte do audio depois
+
+**Aprovado.** As vozes publicadas (838 falas), a Claire e os sons novos entram como estão. A lista de falas para ele escutar deixa de ser etapa antes da publicação, e a frente `evo/escuta` foi encerrada. Se ele pedir, refaz-se só o trecho apontado: por isso as matrizes, as receitas de `docs/vozes/` e os modelos locais ficam guardados.
