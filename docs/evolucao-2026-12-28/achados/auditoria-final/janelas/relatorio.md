@@ -2,7 +2,7 @@
 
 Base `evo/junta`, ramo `evo/janelas`. Modelo pedido e usado: claude-opus-5-6, esforço high.
 
-Em andamento. Este arquivo é escrito aos poucos.
+Entregue em `ec7d0b827` e juntado pela coordenação na `evo/junta` em `b9771cea2`.
 
 ## Conferência a olho dos recortes com vento no cadastro e sem programa que desloque a copa
 
@@ -107,3 +107,21 @@ Nenhum texto novo. Nenhum encaixe pedido a outra frente.
 Seis testes de ferramenta param em `FileNotFoundError` porque procuram documentos que não estão nesta cópia de trabalho: test_catalog_preservation, test_catalogo_extras_manifest, test_harmonizacao, test_interiores_integracao, test_revisao_rayane_italo e test_varal_serie. `test_full_catalog` não foi rodado, por regra.
 
 Os pares `provas/<lugar>_antes.png` e `_depois.png` do grupo A mostram a composição igual. A contagem de pontos da tela inteira não serve de prova neles, porque a claridade da sala já variava. A prova do vento é `copa_cadastrada_anda`, que mede dentro do vidro, e a sobreposição em `provas/encaixe/`.
+
+No SHA entregue, `ec7d0b827`: janelas completo (246), `conferir_fundos` (2), `mapa_vivo` (7), lint sem avisos, `test_janelas` e `test_vida_lugares`. As demais suítes da tabela rodaram nas junções anteriores do mesmo dia, `4553be4c9` a `2b473a64c`.
+
+`vida_retorno`: a primeira rodada estourou 15 minutos com 66 lugares e nenhuma falha. Repetida em quartos, o 1/4 e o 3/4 passaram (64 cada). O 2/4 e o 4/4 foram parados a pedido da coordenação, que os roda.
+
+## Commits
+
+5633e64cd foto final; 559834f2e onze janelas e quadro do casarão; 1867e441a saguão; 5c73fca3c ônibus; 5d6a76efc teste da copa; 28fd71786 máscara pelo cadastro; f0b083e01 coworking e cozinha; 9926e1c4c Joice, casarão, mostra, ateliê, cinema e galeria; a1d646535 medida da porta e da sombra de nuvem; 16a495ddf enquadramento dos favores; f6e2baa69 junção do grupo B; 9487cc734 saguão noturno fora do cadastro de luz; 9d6123fe8 três máscaras alinhadas.
+
+## Arquivos tocados
+
+- Jogo: `game/data/vida_lugares.json`, `luz_ambientes.rpy`, `luz_planos.rpy`, `audio_local.json`, `cenarios_novos.rpy`; `game/logic/audio_local.rpy`, `cenarios_novos.rpy`; `game/ui/styles/ar_lugares.rpy`; `game/story/ligacoes.rpy`, `rota_corporativo/co_01_chegada.rpy`, `act5_implementacao/scene_21_avaliacao_final.rpy`; `game/images/movimento/vivo_janela_*.webp`.
+- Testes: `game/tests/janelas.rpy`, `janelas_pendentes.txt` (vazio), `luz.tsv`; `tools/test_janelas.py`.
+- Ferramenta: `tools/movimento/janelas.py`.
+
+## Limpeza
+
+Apagados: as cópias `projeto` e `depois`, as capturas brutas, os saves de teste e as cópias intermediárias de `guarda`. Ficam `relatorio.md`, `provas/`, `ferramentas/`, `logs/` e as listas em texto. O worktree `evo-janelas` fica para a coordenação remover.
