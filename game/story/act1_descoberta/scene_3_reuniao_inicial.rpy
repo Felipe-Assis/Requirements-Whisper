@@ -3,9 +3,8 @@ label scene_3_reuniao_inicial:
     $ set_available()
     scene bg sala_reunioes_tarde
     show polo_pauta
-    with dissolve
+    with fade
 
-    play music music_office_concentrated_1 fadein 2.0
 
     $ advance_minutes(15)
     "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}" id scene_3_reuniao_inicial_32918e0b
@@ -20,7 +19,7 @@ label scene_3_reuniao_inicial:
     scene bg sala_reunioes_mesa_tarde
     show developer_requirements enthusiastic at reuniao_de_pe
     show developer_ai mesa positive at reuniao_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
     developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
     developer_ai "Já! Eu fico de olho em que parte do projeto a gente tá, pra ver se dá tempo de testar uma ideia nova sem atrasar o resto." id scene_3_reuniao_inicial_b64e8aeb
@@ -85,6 +84,7 @@ label scene_3_reuniao_inicial:
             with dissolve
             developer_quality "Isso, e a equipe tá em todas. Na elicitação, por exemplo, a gente confere o roteiro de entrevista e o formulário dos stakeholders, pra ver se faltou alguma coisa." id scene_3_reuniao_inicial_43090c33
             hide developer_quality
+            with dissolve
         "E se uma etapa não for bem feita, o que pode acontecer?":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality mesa serious at reuniao_meio
@@ -92,6 +92,7 @@ label scene_3_reuniao_inicial:
             developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando." id scene_3_reuniao_inicial_d2fc8840
             developer_requirements "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo." id scene_3_reuniao_inicial_7d844e92
             hide developer_quality
+            with dissolve
         "Vocês usam métodos ágeis ou tradicionais?":
             $ add_friendship_point("developer_management", 1)
             developer_management "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo." id scene_3_reuniao_inicial_1e23a1ad
@@ -152,6 +153,7 @@ label scene_3_reuniao_inicial:
             with dissolve
             developer_coding "Faz bem. Se travar em alguma coisa, me chama e a gente olha o código junto." id scene_3_reuniao_inicial_a3b9d649
             hide developer_coding
+            with dissolve
         "Gosto de observar e anotar tudo antes de tentar.":
             $ add_friendship_point("developer_requirements", 1)
             developer_requirements "Adoro gente organizada! Nesse começo, anotar tudo ajuda muito." id scene_3_reuniao_inicial_94edb7e6

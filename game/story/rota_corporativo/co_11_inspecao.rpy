@@ -8,7 +8,6 @@ label co_11_inspecao:
     $ set_available("co_legado", "co_dev", "co_supervisora", "co_solicitante")
     $ set_time(14, 0)
 
-    play music music_office_focused_2 fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
@@ -42,7 +41,7 @@ label co_11_inspecao:
     hide co_mentora
     show co_qualidade thinking at corp_pos(1560, 0.62)
     show screen leitura_papel(_("RF-05"), _("O solicitante pode reabrir um chamado resolvido."), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_insp_ausente", coluna=CO_OPCOES):
         "O que falta no RF-05?"
         "Até quando dá para reabrir." (ajuda=True, orientacao=_("O texto já diz quem reabre e em que estado está o chamado. Faltam prazo, exigência de motivo e destino da solução anterior.")):
@@ -62,7 +61,7 @@ label co_11_inspecao:
     hide screen leitura_papel
     show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     show co_qualidade neutral at corp_pos(1240, 0.62)
-    with corp_corte
+    with corte_de_plano
 
     $ advance_minutes(25)
     $ corp_foco("co_qualidade", 1.12)
@@ -182,7 +181,7 @@ label co_11_inspecao:
     show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     show co_qualidade neutral at corp_pos(1240, 0.62)
     $ corp_foco(0.66, 1.12, t=0, desfoque=0)
-    with corte_de_plano
+    with passa_o_tempo
     $ corp_foco("co_mentora", 1.14, t=3.0)
     if co_escrita_status == "rascunho":
         co_mentora "Guardei o rascunho. Quando o [NOME_CO_SOLICITANTE] voltar, quero ouvir o que ele entendeu."
@@ -194,7 +193,7 @@ label co_11_inspecao:
 
     $ cam25_corta()
     scene bg compasso_escritorio_janela_noite
-    with fade
+    with passa_o_tempo
     $ set_time(19, 10)
     show co_mentora neutral at corp_pos(700, 0.60)
     show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)

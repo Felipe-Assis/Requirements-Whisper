@@ -33,7 +33,7 @@ default sa_aviso_testes = ""
 label sa_equipe_avisos:
     scene bg escritorio_tarde_bancada
     show developer_ai positive at sa_lugar(center_zoom, 900, 0.70)
-    with dissolve
+    with fade
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     "{i}O celular de [NOME_DEVELOPER_AI] vibra na mesa. Ele vira a tela pra baixo, sem olhar.{/i}"
     developer_ai "Quarenta avisos. Só hoje. Adivinha quem teve a brilhante ideia de mandar um toda vez que os testes rodam?"

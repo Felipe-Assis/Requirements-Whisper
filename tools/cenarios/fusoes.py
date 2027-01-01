@@ -3,8 +3,8 @@
   python tools/cenarios/fusoes.py [arquivo.rpy ...]   # sem arquivo, lê toda a história
 
 O dissolve mistura o quadro de antes com o de depois. A personagem que está nos dois só não dobra se a pose, a
-posição, o plano e a câmera forem os mesmos. Leitura linha a linha: não segue desvios nem `call`,
-e não sabe quem está pintado numa ilustração (`cg_mostrar`): nesse caso a figura precisa sair antes.
+posição, o plano e a câmera forem os mesmos. Cada ramo de menu ou de if parte da cena de antes dele.
+Não segue `call` nem `jump`, e não sabe quem está pintado numa ilustração (`cg_mostrar`): nesse caso a figura precisa sair antes.
 """
 
 import re
@@ -16,8 +16,8 @@ PESSOA = re.compile(r"(developer_|doutora_|co_|st_|copa_|npc_|saude_npc_|joice\b
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
-# corte_g1 passa por um escuro e surge_g1 troca a pose de uma vez (cenarios_g1.rpy).
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_g1\b|surge_g1\b|corte_com_gente\b|corp_corte\b|cidade_corte\b")
+# corte_de_plano, fade e passa_o_tempo passam por um escuro (passagens.rpy); surge_g1 troca a pose de uma vez.
+SEM_FUSAO = re.compile(r"None\b|(fade|corte_de_plano|passa_o_tempo|surge_g1|corte_g1|corte_com_gente)\b|Fade\(")
 # Ajudantes de cenarios_g1.rpy e planos_g2.rpy que tiram todo mundo de cena antes de trocar o plano.
 TIRA_GENTE = re.compile(r"\$ (g1_tira_gente|campus_corte|atelie_corte|campus_avesso_lugar|g2_corte|g2_cg)\(")
 LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e tiram todos
@@ -26,6 +26,7 @@ LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e ti
 def fusoes(texto):
     """(linha, motivo, personagem) de cada transição que dobra alguém."""
     antes, agora, motivos, achadas = {}, {}, set(), []
+    ramos = {}  # recuo do ramo: quem estava em cena antes do primeiro irmão
 
     def assenta():
         antes.clear()
@@ -34,6 +35,15 @@ def fusoes(texto):
 
     for n, linha in enumerate(texto.splitlines(), 1):
         s = linha.split(" #")[0].strip()
+        recuo = len(linha) - len(linha.lstrip())
+        if re.match(r"if\b.*:$", s):
+            ramos[recuo] = dict(agora)
+        elif re.match(r"menu\b.*:$", s):
+            ramos[recuo + 4] = dict(agora)
+        elif recuo in ramos and re.match(r'(elif|else)\b.*:$|".*:$', s):
+            agora.clear()
+            agora.update(ramos[recuo])
+            assenta()
         if s.startswith(("label ", "elif etapa ")):
             # Cada etapa de um favor é uma cena à parte.
             agora.clear()

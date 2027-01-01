@@ -36,12 +36,12 @@ label ligacao_rafa_s5:
     if "rafa_s5" in ligacoes_mudaram:
         $ cena_dia("segunda")
         scene bg quarto_manha
-        with dissolve
+        with fade
         "{i}Segunda, sete da manhã. Você está de fone, separando as coisas da semana. O celular acende.{/i}"
     else:
         $ cena_dia("domingo")
         scene bg quarto_noite
-        with dissolve
+        with fade
         "{i}Domingo, sete da noite. Você está de fone, com o notebook no colo. O celular acende.{/i}"
     call ligacao_toca("rafa_s5") from _lig_rafa_toca
     if not _return:
@@ -85,7 +85,7 @@ label ligacao_rafa_s5_subiu:
 label ligacao_rafa_s5_fim:
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -182,7 +182,7 @@ label ligacao_davi_s6:
 label ligacao_davi_s6_fim:
     hide st_mobile
     scene black
-    with dissolve
+    with fade
     return
 
 label ligacao_vinicius_s7:
@@ -193,12 +193,12 @@ label ligacao_vinicius_s7:
     if "vinicius_s7" in ligacoes_mudaram:
         $ cena_dia("segunda")
         scene bg quarto_manha
-        with dissolve
+        with fade
         "{i}Segunda, sete e meia da manhã.{/i}"
     else:
         $ cena_dia("domingo")
         scene bg quarto_noite
-        with dissolve
+        with fade
         "{i}Domingo, oito e meia da noite.{/i}"
     call ligacao_toca("vinicius_s7") from _lig_vinicius_toca
     if not _return:
@@ -246,7 +246,7 @@ label ligacao_vinicius_s7:
 label ligacao_vinicius_s7_fim:
     hide st_ceo
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -284,7 +284,7 @@ label ligacao_cesar_s6:
     $ renpy.dynamic(**ligacao_quando("cesar_s6"))
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     if "cesar_s6" in ligacoes_mudaram:
         $ cena_dia("segunda")
         "{i}Segunda à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
@@ -325,7 +325,7 @@ label ligacao_cesar_s6:
 label ligacao_cesar_s6_fim:
     hide developer_test
     scene black
-    with dissolve
+    with fade
     return
 
 # No meio do encontro com Joice (encontros_semana7.rpy): é ela quem se apresenta.
@@ -424,10 +424,10 @@ label ligacao_edson_s7:
     if not ligacao_falta("edson_s7"):
         return
     $ time_at_least(11, 50)
-    scene expression bg_cobrir("images/bg/transicao_elevador.png") as bg
+    $ cenario_mostrar("images/bg/transicao_elevador.png", bg_cobrir)
     show co_qualidade neutral at corp_pos(620, 0.58)
     show co_dev neutral at corp_pos(1300, 0.58)
-    with dissolve
+    with fade
     "{i}Dez para o meio-dia. Vocês três descem para almoçar. No saguão ninguém fala, todo mundo olha para o próprio crachá.{/i}"
     call ligacao_toca("edson_s7") from _lig_edson_toca
     if not _return:
@@ -480,7 +480,7 @@ label ligacao_ingrid_s8:
     $ cena_dia("quinta")
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Quinta, dez e quarenta da noite. Amanhã é a noite da implantação.{/i}"
     call ligacao_toca("ingrid_s8") from _lig_ingrid_toca
     if not _return:
@@ -502,5 +502,5 @@ label ligacao_ingrid_s8:
 label ligacao_ingrid_s8_fim:
     hide co_qualidade
     scene black
-    with dissolve
+    with fade
     return

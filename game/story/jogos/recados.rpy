@@ -20,7 +20,7 @@ label jogos_fim_de_semana(semana):
     $ cam25_corta()
     call expression jogos_recado from _jogos_recado_cena
     scene black
-    with dissolve
+    with fade
     $ show_clock = jogos_relogio
     return
 
@@ -28,7 +28,7 @@ label jogos_papo_davi:
     $ cena_dia("domingo")
     $ jogos_conversas.add("davi")
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Domingo à noite. O celular vibra em cima da mesa.{/i}"
     call mensagem_recebida_entrada("st_mobile") from _jogos_davi_mensagem
     show st_mobile portrait at retrato_remoto
@@ -57,7 +57,7 @@ label jogos_papo_davi:
 label jogos_recado_ivo:
     $ jogos_conversas.add("ivo")
     scene bg quarto_manha
-    with dissolve
+    with fade
     "{i}De manhã, antes de você levantar, o celular vibra.{/i}"
     call mensagem_recebida_entrada("saude_npc_ivo") from _jogos_ivo_mensagem
     show saude_npc_ivo portrait at retrato_remoto
@@ -85,7 +85,7 @@ label jogos_recado_ivo:
 label jogos_recado_joana:
     $ jogos_conversas.add("joana")
     scene bg quarto_manha
-    with dissolve
+    with fade
     "{i}De manhã, antes de você levantar, o celular vibra.{/i}"
     call mensagem_recebida_entrada("st_npc_joana") from _jogos_joana_mensagem
     show st_npc_joana portrait at retrato_remoto

@@ -7,7 +7,7 @@
 # por tools/cenarios/planos_g2.py. Um corte de plano dentro de um favor é
 #     $ g2_corte("feira_mesa")
 #     show favor_nair neutral at planos_pessoa(1590, 1180, 0.66)
-#     with g2_entra
+#     with corte_de_plano
 # O corte não usa "scene": a história do favor devolve ao chamador o que já estava na tela.
 
 init python:
@@ -68,32 +68,26 @@ init python:
                    at_list=[transform], zorder=zorder)
 
     def g2_some():
-        """Tira o elenco de cena. Antes de um corte ou de uma ilustração, para a transição
-        nunca fundir duas poses da mesma pessoa."""
+        """Tira o elenco de cena, antes de um corte ou de uma ilustração."""
         for tag in FAVORES_TAGS_CENA + tuple(COPA_POSES) + ("servico_local", "varal_exposicao"):
             renpy.hide(tag)
 
     def g2_corte(nome=None, foco=None, some=True):
-        """Troca o enquadramento em dois tempos: aqui entra o fundo novo, já vazio; quem
-        continua é mostrado depois, com "with g2_entra". Sem nome, só troca de lugar no
-        mesmo fundo. foco: onde a câmera já está quando o plano abre."""
+        """Troca o enquadramento. Quem continua é mostrado depois, e "with corte_de_plano" abre
+        tudo junto. Sem nome, só troca de lugar no mesmo fundo. foco: onde a câmera já está
+        quando o plano abre."""
         g2_some()
         if nome:
             cam25_corta()
             renpy.show("bg " + g2_plano(nome))
         if foco:
             cam25_foco(*foco, t=0)
-        renpy.with_statement(g2_troca if nome else g2_entra)
 
     def g2_cg(cid):
         """Ilustração: as pessoas saem antes, e a cena volta sem elas."""
         g2_some()
         cam25_corta()
-        renpy.with_statement(g2_entra)
         cg_mostrar(cid)
-
-define g2_troca = Dissolve(0.55)
-define g2_entra = Dissolve(0.25)
 
 init 2 python:
     for _g2_nome, (_g2_movel, _g2_piso, _g2_som) in G2_PLANOS.items():

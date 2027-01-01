@@ -64,12 +64,6 @@ init python:
     def epi_tam(base):
         return base + (6 if texto_maior_ativo() else 0) + (6 if renpy.variant("small") else 0)
 
-    def epi_transicao():
-        # Versão estática com transições desligadas ou movimento reduzido.
-        if _preferences.transitions == 0 or not persistent.vida_movimento:
-            return None
-        return Dissolve(0.8)
-
     # ---------- notebook ----------
     def epi_entrega():
         # No Corporativo, a entrega é o Compasso; "SGC" sozinho é o sistema antigo.
@@ -364,7 +358,7 @@ label epilogo_quarto_ficar:
     if rw_player_owned:
         $ rw_player_devolver_roteiro()
     show epi_escuro
-    $ renpy.with_statement(epi_transicao())
+    with dissolve
     window auto
     return
 

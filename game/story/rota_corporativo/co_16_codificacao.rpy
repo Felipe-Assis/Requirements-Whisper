@@ -7,7 +7,6 @@ label co_16_codificacao:
     $ set_available("co_mentora", "co_qualidade", "co_supervisora", "co_solicitante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg compasso_escritorio_quadro_manha
     show quadro_corp equipe_0 at corp_tela
     with fade
@@ -33,7 +32,7 @@ label co_16_codificacao:
     scene bg compasso_escritorio_telas_manha
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     $ corp_foco(0.35, 1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_dev", 1.12, t=3.0, y=0.4)
     "{i}Você abre o código. De um lado, o Compasso, novo e com testes. Do outro, a ponte para o SGC e dezesseis anos de regras espalhadas.{/i}"
 
@@ -46,7 +45,7 @@ label co_16_codificacao:
     hide co_dev
     show co_legado thinking at corp_pos(1560, 0.58)
     show screen leitura_papel(_("A mudança de hoje"), _("Resolver passa a exigir descrição. A rotina das 72 h continua fechando senha sozinha."), _("4 mil linhas, nenhum teste."), rotulo=_("Tela de fechamento"), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_abordagem", coluna=CO_OPCOES):
         "Como começar a mudança?"
         "Arrumo a tela antiga e mudo a regra.":
@@ -66,14 +65,10 @@ label co_16_codificacao:
     if not co_ok_abordagem:
         call co_caso_abordagem from _co_caso_abordagem
     hide screen leitura_papel
-    show co_legado neutral at corp_pos(620, 0.58)
-    show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
-    with corp_corte
-
-    $ advance_minutes(90)
     hide co_legado
-    with dissolve
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
+    $ advance_minutes(90)
+    with passa_o_tempo
 
     "{i}Você e [NOME_CO_DEV] fazem pair. Quando um escreve o teste, quem está do lado lê em voz alta o que ele confere.{/i}"
     $ corp_foco("co_dev", 1.12, t=2.0)
@@ -141,7 +136,7 @@ label co_16_codificacao:
 
     $ set_time(14, 0)
     scene bg compasso_escritorio_telas_tarde
-    with dissolve
+    with passa_o_tempo
 
     show co_dev mesa_neutral at corp_mesa(1010, 375, 0.44)
     with dissolve
@@ -203,7 +198,7 @@ label co_16_codificacao:
     scene bg compasso_escritorio_tarde_ocupado
     show co_dev neutral at corp_pos(1130, 0.42)
     show co_legado neutral at corp_pos(690, 0.72)
-    with corp_corte
+    with passa_o_tempo
     $ corp_foco("co_legado", 1.10)
     co_legado "Agora é a sua vez de ouvir. Li o seu pull request e tenho dois comentários."
     co_legado "O primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos alguém vê isso falhar e não sabe o que quebrou."
@@ -237,11 +232,10 @@ label co_16_codificacao:
             co_legado "Funcionar hoje é o mínimo. Esse teste é para quem for mexer nisso daqui a cinco anos."
             co_legado "Pode ser você, pode ser alguém que não vai ter como me ligar."
 
-    play music music_office_relaxed fadein 1.5
     $ cam25_sai()
     scene bg compasso_escritorio_quadro_tarde
     show quadro_corp equipe_1 at corp_tela
-    with fade
+    with passa_o_tempo
     $ cena_dia("quarta")
     $ set_time(16, 30)
 
@@ -282,12 +276,7 @@ label co_16_codificacao:
     if "corporativo" not in joice_projetos:
         "{i}No fim do dia, você desce até o metrô e vai para casa.{/i}"
 
-    scene black
-    with fade
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana() from _fecha_co_16_codificacao
     "Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado."
 
     return
@@ -296,6 +285,7 @@ label co_16_codificacao:
 label co_caso_abordagem:
     $ leitura_enganos = []
     show co_legado thinking at corp_pos(1560, 0.58)
+    with dissolve
     co_legado "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?"
     show screen leitura_papel(_("A mudança de hoje"), _("Resolver passa a exigir descrição. A rotina das 72 h continua fechando senha sozinha."), _("Você esperava: Em atendimento.\nO SGC fez: Resolvido, sem descrição."), rotulo=_("Teste: senha, 72 h sem retorno"), largura=CO_PAPEL)
     with dissolve

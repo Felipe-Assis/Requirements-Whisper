@@ -9,21 +9,19 @@ label scene_13_retorno_casa_sem3:
         with fade
         "{i}É sexta à noite. Já em casa, você tira o notebook da mochila.{/i}"
     else:
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (dissolve if im_animacoes_ligadas() else None)
+        with fade
 
         $ advance_minutes(32)
         "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
         scene bg onibus_noite
-        with corte_de_plano
+        with fade
     "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}" id scene_13_retorno_casa_sem3_406ccac4
 
-    play music music_home_reflecting fadein 1.5
     if not im_retorno_apresentado(3):
         $ advance_minutes(20)
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
     "{i}No seu quarto, você abre o documento de ontem no notebook.{/i}" id scene_13_retorno_casa_sem3_d7f7994d
     scene bg quarto_noite_mesa
@@ -65,6 +63,7 @@ label scene_13_retorno_casa_sem3:
     developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente começa a falar de arquitetura."
     $ papo_guardar("grupo_saude", "sa_s3_documento", "developer_requirements")
     hide developer_requirements
+    with dissolve
 
     "{i}Antes de guardar o celular, você relê a linha dos dois segundos que vocês discutiram na inspeção. Falta perguntar a quem vai programar o que entendeu dela.{/i}"
 
@@ -74,14 +73,7 @@ label scene_13_retorno_casa_sem3:
     call recado_chegando from _recado_sa_s3
     call screen contacts_screen
 
-
-    play music music_home_dreamy fadein 1.0
-    scene black
-    with fade
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_scene_13_retorno_casa_sem3
     "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar." id scene_13_retorno_casa_sem3_5c1b70b4
 
     return

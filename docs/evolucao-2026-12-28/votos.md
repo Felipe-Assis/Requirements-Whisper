@@ -834,3 +834,55 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Todas essas musicas sao geradas por IA, entao n precisa se preocupar com licença e n precisa trocar
 
 **Fixado.** As dez músicas ficam. As etiquetas dos arquivos citam a Artlist com artista e álbum, então a coordenação avisou e pediu a confirmação dele antes de publicar. Os créditos seguem com os nomes dos artistas.
+
+### As perguntas de quem joga no Papo (31/12, 21h25)
+
+> Ja revisou as falas, peguei uma estranha aqui nas mensagens "da pra bater papo mesmo sem desenho novo?" me soa meio estranho e nao natural
+
+**Fixado.** A revisão anterior cuidou de quem responde. As frases de quem joga ficaram com cara de questionário ("Você prefere manhã ou noite?") e as 43 aberturas repetem um molde ("posso falar com você fora de…?"). Todas as frases de quem joga no Papo são relidas em voz alta e refeitas, com a resposta acertada junto quando precisar. Nenhuma conversa encurta.
+
+### Acabamento das cenas: movimento, luz e profundidade (31/12, 21h35)
+
+> Na cena da ladeira, podia ter mais movimento e animacoes e efeitos, nao? Me parece que a qualidade entre as cenas esta variada, por exemplo, o movimento da pipa, movimento das nuvens quando convier, movimento do mar ao fundo, etc
+> De os toques finais onde fizer sentido ser mais cinematico, assim como efeitos de iluminacao, sombra, filtros, transicoes, paralaxe, reflexoes, hd 2.5D, etc. mas nao necessariamente mudar a composicao das cenas q ja existem ou refazer do zero. é uma etapa de aperfeioçamento, em paralelo, se possivel
+
+**Fixado.** Etapa de acabamento em paralelo, sem refazer cena nem mudar composição. Na ladeira: pipa com vento de verdade, nuvens, mar ao fundo, copa, varal, luz e sombra. No resto do jogo: mapa de todos os lugares, com a cena mais fraca subindo ao nível da melhor. Frentes `evo/ar-ladeira` (Opus) e `evo/acabamento` (Astra), revisão cruzada, e uma página de antes e depois em movimento para o dono ver.
+
+### Auditoria independente do que foi aprovado (31/12, 21h55)
+
+> Lembre-se de fazer uma auditoria independente e verificar se todas as ideias foram de fato implementadas (embora possam ter sido melhoradas e evoluidas em outros ciclos). por exemplo, estava vendo um exemplo de jogatina do agente testando e notei q as luzes na sala do servidor nao estava piscando. muito cuidado para nao ter pertido ou regredido coisas q ja estavam decididas, aprovadas ou implementadas na hora de unificar os codigos, etc
+
+> Entao, deve revisar os changelogs, aprendizados, htmls aprovados, etc e procurar referencia se algo de repente sumiu. mas siga implementando e orquestrando. Parece q na outra cena nao tinha as luzes né, entao um problema de inconsistencia, justamente o q eu mandei ter atencao na revisao.
+
+**Fixado.** Dois auditores que não implementaram nada conferem, item por item, as páginas aprovadas, os votos, as decisões, o plano, o changelog e os aprendizados contra o jogo rodando. O que sumiu volta. Todos os planos do mesmo lugar têm os mesmos efeitos: na sala dos servidores, as luzes dos racks piscam no plano aberto e ficam paradas no da Neide, onde a cena passa quase toda. A auditoria se repete na versão final, antes de publicar.
+
+### Pequenos cuidados nas cenas (31/12, 22h)
+
+> Varal balançando ocasionalemnte com o vento, etc, seja criativo nesses pequenos ajustes que passam um cuidado e carinho com a composicao das cenas, mantendo a essencia mais tornando mais detalhada e cuidada
+
+**Fixado.** Além do movimento de fundo, cada lugar importante ganha de um a três acontecimentos pequenos e raros, próprios dele, sem virar ciclo. A essência e a composição ficam.
+
+### O mesmo cuidado em todas as cenas (31/12, 22h05)
+
+> mas essas diretrizes precisam ser consistentes e ter nas outras cenas tambem, caso contrario nao passa no teste de consistencia e uma fica mais detalhada do q a outra, lembre-se. pequenos movimentos, alguma fumaça, iluminação, céu, vento, transicao, mar, reflexo, etc
+
+**Fixado.** O acabamento vale para todas as cenas, não só para a ladeira e os lugares mais vistos. O que a arte mostra, se mexe: céu, folha, pano, fumaça, luz, água e reflexo. Cena abaixo do piso reprova no teste de consistência.
+
+### Achados guardados depois da sessão (31/12, 22h10)
+
+> muito cuidado para nao se perder e sempre mantenha arquivos separados q persistentem apos o termino de uma sessao para posterior conferencia dos achados
+
+**Fixado.** Os achados de cada frente ficam no Git, em arquivos separados, com índice e roteiro de retomada em [achados/auditoria-final](achados/auditoria-final/README.md).
+
+### Janelas (31/12, 22h10)
+
+> outro exemplo, o leve movimento de nuvens ou arvore atraves da janela, coisas bem sutis, luzes dos outros predios ou casas, acho q em parte ja tem mas é bom verificar
+
+**Fixado.** Toda janela do jogo é conferida: de dia, nuvem e árvore se mexem de leve; de noite, as luzes dos outros prédios e casas acendem e apagam de vez em quando. Bem sutil: quem olha percebe, quem lê não se distrai.
+
+### O bondinho no Aterro e as cenas que perderam alguma coisa (31/12, 22h15)
+
+> No aterro por exemplo, poderia te ro bondinho se mexendo, etc. De uma atencao especial as cenas, por favor. veja o que se perdeu. tente adaptar para se integrar a versao atual sem regredir nada.
+> Acredito que pode ter mais cenas com regressoes e coisas q se perderam na parte dos multi planos, paralax, reflexos, iluminacoes, efeitos, animacoes, transicoes, pequenos itens q se mexem onde convem, mar, vendo, folhas, passaros, nuvens, sol, arvores, luzes de predios na janela q mudam, filtros, iluminacoes,  2.5hd, etc. novamente, nao eh para refazer do zero, apenas corrigir onde convem e faz sentido.
+
+**Fixado.** O bondinho sobe e desce no Pão de Açúcar, onde ele aparece. Cada cena é comparada com a melhor versão que já teve: o que se perdeu volta, adaptado à versão atual, sem refazer nem tirar o que entrou depois.

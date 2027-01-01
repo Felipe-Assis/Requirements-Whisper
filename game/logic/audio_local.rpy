@@ -304,15 +304,16 @@ init 20 python:
                 continue
             if text != renpy.substitute(cue["text"]):
                 continue
-            if cue["event"] == "day_end":
-                rw_audio_feedback("fim_dia")
-                rw_player_pause(end_day=True)
-                for channel in ("rw_ambience", "rw_atmosphere"):
-                    renpy.music.stop(channel=channel, fadeout=1.)
-            else:
-                rw_audio_ui("travel_arrive")
+            rw_audio_ui("travel_arrive")
             rw_audio_log("transition", cue["event"])
             return
+
+    def rw_audio_fim_do_dia():
+        """A semana fecha: o toque de fim do dia, e a música e o lugar silenciam."""
+        rw_audio_feedback("fim_dia")
+        rw_player_pause(end_day=True)
+        for channel in ("rw_ambience", "rw_atmosphere"):
+            renpy.music.stop(channel=channel, fadeout=1.)
 
     def rw_audio_character(event, interact=True, what=None, rw_audio_character=None, **kwargs):
         if event != "begin" or not interact or not rw_audio_allowed():
@@ -552,7 +553,15 @@ init 20 python:
         # O plano próximo da festa é a mesma sala.
         bg = {"bg compasso_escritorio_festa_bolo": "bg compasso_escritorio_festa"}.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
-        alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+        alias = {"bg torre_vertice_exterior_manha": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_tarde": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+                 "bg empresa_exterior_tarde": "bg empresa_exterior_manha",
+                 "bg republica_exterior_tarde": "bg republica_exterior_manha",
+                 "bg startup_terraco_poente": "bg startup_terraco_dia",
+                 "bg casarao_exterior_manha": "bg republica_exterior_manha",
+                 "bg casarao_exterior_tarde": "bg republica_exterior_manha",
+                 "bg casarao_exterior_noite": "bg republica_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",
                  "bg fachada_instituto_noite": "bg fachada_instituto_tarde",
                  "bg empresa_cafe_tarde_balcao": "bg empresa_cafe_tarde",

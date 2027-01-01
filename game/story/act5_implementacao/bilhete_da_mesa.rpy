@@ -97,7 +97,7 @@ label sa_bilhete_da_mesa:
     scene bg escritorio_tarde_bancada
     # Com x, o lugar é o de quem está de pé atrás da bancada, e não o da cadeira.
     show developer_requirements neutral at sa_lugar(left_zoom, x=760)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.62, 0.42, 1.08, t=4.0)
     "{i}Vocês atravessam a praça para buscar o que ficou. Na sua mesa sobraram o monitor e um bloco de papel.{/i}"
     $ cam25_foco(0.32, 0.36, 1.14, t=2.0)

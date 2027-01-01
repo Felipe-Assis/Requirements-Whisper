@@ -8,9 +8,8 @@ label co_12_casa_sem3:
     if im_retorno_apresentado(3):
         $ time_at_least(19, 10)
         # A volta de sexta já foi mostrada ao encerrar o tempo livre.
-        play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         if co_escrita_status == "rascunho":
             "{i}Sexta à noite. Em casa, você abre o rascunho que guardou na quinta, sobre reabrir chamado.{/i}"
         else:
@@ -18,9 +17,8 @@ label co_12_casa_sem3:
     else:
         $ set_time(19, 10)
 
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         "{i}Sexta-feira, sete da noite. O ônibus anda devagar pela avenida, e você consegue um lugar na janela.{/i}"
         if co_escrita_status == "rascunho":
@@ -39,9 +37,8 @@ label co_12_casa_sem3:
     else:
         "{i}Pela janela, uma fila de caminhões da empresa de energia passa no sentido contrário. Alguém, em algum lugar, vai abrir um chamado hoje à noite.{/i}"
 
-        play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         $ set_time(20, 15)
 
         "{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}"
@@ -97,13 +94,8 @@ label co_12_casa_sem3:
     call screen contacts_screen
 
     $ set_time(22, 0)
-    scene black
-    show ultima_imagem co_3
-    with fade
-    window hide
-    pause 1.1
-    window show
 
+    call fecha_semana("co_3") from _fecha_co_12_casa_sem3
     "Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo."
     hide ultima_imagem
     with dissolve

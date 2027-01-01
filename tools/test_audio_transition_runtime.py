@@ -12,10 +12,10 @@ class DayTransitionTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         source = (root/'game/logic/audio_local.rpy').read_text(encoding='utf-8')
         tree = ast.parse(textwrap.dedent(source.split('init 20 python:\n', 1)[1]))
-        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'rw_audio_scene_transition']
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('rw_audio_scene_transition', 'rw_audio_fim_do_dia')]
         calls = []
-        ns = {'RW_AUDIO_TRANSITION_CUES': [{'character': None, 'text': 'Você apaga a luz.',
-               'source': 'game/story/example.rpy:10', 'event': 'day_end'}],
+        ns = {'RW_AUDIO_TRANSITION_CUES': [{'character': None, 'text': 'Você chega.',
+               'source': 'game/story/example.rpy:10', 'event': 'scene_arrive'}],
               'renpy': SimpleNamespace(substitute=lambda s: s,
                        music=SimpleNamespace(stop=lambda **kwargs: calls.append(('stop', kwargs)))),
               'rw_audio_allowed': lambda: True,
@@ -29,19 +29,19 @@ class DayTransitionTests(unittest.TestCase):
 
     def test_sleep_closes_music_and_beds_without_touching_the_clock(self):
         ns, calls = self.runtime()
-        ns['rw_audio_scene_transition'](None, 'Você apaga a luz.', 'game/story/example.rpy')
+        ns['rw_audio_fim_do_dia']()
         # Fim do dia é evento semântico único; o manifesto escolhe o som.
         self.assertIn(('feedback', ('fim_dia',)), calls)
         self.assertIn(('day_end', {'end_day': True}), calls)
         self.assertIn(('stop', {'channel': 'rw_ambience', 'fadeout': 1.}), calls)
         self.assertIn(('stop', {'channel': 'rw_atmosphere', 'fadeout': 1.}), calls)
 
-    def test_skip_mention_or_wrong_scene_does_not_close_the_day(self):
+    def test_skip_mention_or_wrong_scene_does_not_play_the_arrival(self):
         ns, calls = self.runtime()
-        ns['rw_audio_scene_transition'](None, 'Antes de dormir, confira o celular.', 'game/story/example.rpy')
-        ns['rw_audio_scene_transition'](None, 'Você apaga a luz.', 'game/story/other.rpy')
+        ns['rw_audio_scene_transition'](None, 'Antes de chegar, confira o celular.', 'game/story/example.rpy')
+        ns['rw_audio_scene_transition'](None, 'Você chega.', 'game/story/other.rpy')
         ns['rw_audio_allowed'] = lambda: False
-        ns['rw_audio_scene_transition'](None, 'Você apaga a luz.', 'game/story/example.rpy')
+        ns['rw_audio_scene_transition'](None, 'Você chega.', 'game/story/example.rpy')
         self.assertEqual(calls, [])
 
     def test_transition_sources_and_events_are_real(self):
@@ -49,7 +49,7 @@ class DayTransitionTests(unittest.TestCase):
         cues = json.loads((root/'game/data/audio_transition_cues.json').read_text(encoding='utf-8'))
         for cue in cues:
             path, line = cue['source'].rsplit(':', 1)
-            self.assertIn(cue['event'], ('day_end', 'scene_arrive'))
+            self.assertEqual(cue['event'], 'scene_arrive')
             lines = (root/path).read_text(encoding='utf-8').splitlines()
             literals = [re.sub(r'\{[^}]*\}', '', ast.literal_eval(l.strip())) for l in lines
                         if re.fullmatch(r'\s*"(?:[^"\\]|\\.)*"\s*', l)]

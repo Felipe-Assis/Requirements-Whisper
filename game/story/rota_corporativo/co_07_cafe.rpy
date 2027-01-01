@@ -7,7 +7,6 @@ label co_07_cafe:
     $ set_available("co_mentora", "co_qualidade", "co_supervisora", "co_solicitante")
     $ set_time(15, 30)
 
-    play music music_coffee_break_energized fadein 1.0
     scene bg copa_torre_tarde
     with fade
 
@@ -24,7 +23,7 @@ label co_07_cafe:
     scene bg copa_torre_maquina
     show co_legado neutral at corp_pos(1160, 0.60)
     show co_dev celular at corp_pos(560, 0.76)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_dev", 1.20, t=1.0)
     "{i}[NOME_CO_DEV] vira o celular. Na tela, um trecho de código antigo com um comentário em letras maiúsculas: \"NAO MEXER - JT 2010\".{/i}"
     co_dev "JT, de [NOME_CO_LEGADO] Takeda! Tô certo ou tô certo?"
@@ -112,7 +111,7 @@ label co_07_cafe:
     show co_legado neutral at corp_pos(1000, 0.58)
     show co_dev neutral at corp_pos(620, 0.42)
     $ corp_foco(0.42, 1.14, t=0)
-    with corp_corte
+    with corte_de_plano
     $ cam25_sai(3.0)
     if jc_feitos.get("tapa"):
         "{i}O expresso sai de primeira, seguindo o bilhete. Os três voltam para as mesas.{/i}"
@@ -151,7 +150,7 @@ label co_07_tapa:
             scene bg copa_torre_maquina
             show co_legado neutral at corp_pos(1160, 0.60)
             show co_dev anota at corp_pos(560, 0.76)
-            with dissolve
+            with corte_de_plano
             $ corp_foco("co_dev", 1.14)
             co_dev "Pronto, colado! Agora ela tem documentação, coisa que muita rotina do SGC não tem."
             $ corp_foco("co_legado", 1.14)

@@ -9,8 +9,7 @@ init python:
                     linhas.append("%s · %s" % (chamado, registro.get("estado_publico", "")))
                 texto = "\n".join(linhas) + "\n" + _("Esta amostra não mede a fila real nem um SLA.")
             return (_("Central Farol"), texto)
-        if ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
-                or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
+        if renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo"):
             return (_("Bancada didática · amostra fictícia"),
                     _("Antes: três lembretes.\nApós cancelar: dois lembretes.\nMensagem: Cancelado.\n\nCompare o estado, além da mensagem."))
         if any(renpy.showing("bg " + nome) for nome in ("favor_praca_feira_ocupada", "favor_praca_feira_ocupada_noite")):
@@ -31,7 +30,9 @@ init python:
         if any(renpy.showing("bg " + nome) for nome in ("favor_galeria_balcao", "favor_galeria_balcao_noite")):
             return (_("Galeria Estação · peças únicas"),
                     __("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras.") + gente_loja_medidas())
-        if store.cenario_local_ativo == "saude_recepcao" and not renpy.get_attributes("bg"):
+        # A foto da equipe usa a mesma recepção sem a TV de serviço.
+        if renpy.showing("servico_local") and (
+                renpy.showing("bg saude_recepcao_dia") or renpy.showing("bg saude_recepcao_noite")):
             return (_("Recepção · atendimento"),
                     _("Apresente-se à recepção para conferir seu cadastro e a agenda com a equipe. Informações de pacientes não ficam expostas neste quadro."))
         return None
@@ -68,8 +69,7 @@ init python:
                 ((609, 251), (893, 251), (893, 382), (609, 382)), tamanho),
                 (0, 0), localidade_material_projetado(mural,
                 ((354, 290), (523, 294), (521, 401), (352, 398)), tamanho)), None
-        elif ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
-                or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
+        elif renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo"):
             tamanho = (1671, 941)
             quadro = letreiro_texto(texto, 650, 390, 42, "#2b494d", False)
             monitor = Composite((500, 320), (0, 0), Solid("#16344adc", xysize=(500, 320)),
@@ -95,7 +95,7 @@ init python:
         elif renpy.showing("bg favor_galeria_balcao") or renpy.showing("bg favor_galeria_balcao_noite"):
             # No balcão, a folha deitada duplicava a consulta e só mostrava riscos.
             return Null(), None
-        elif store.cenario_local_ativo == "saude_recepcao":
+        elif renpy.showing("bg saude_recepcao_dia") or renpy.showing("bg saude_recepcao_noite"):
             tamanho = (1672, 941)
             quad = ((1331, 204), (1415, 172), (1423, 291), (1340, 305))
             texto = _("Recepção\n\nConfira cadastro e agenda com a equipe.\n\nSem dados de pacientes neste painel.")

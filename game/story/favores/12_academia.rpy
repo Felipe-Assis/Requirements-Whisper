@@ -41,7 +41,7 @@ label favor_historia_academia(etapa="preparar"):
         favor_malu "E eu também prometo demais, quando quero receber bem. ‘A gente adapta’ é fácil de dizer antes de ouvir o que a pessoa precisa."
         $ favor_historia_pessoa("malu", "neutral", lugar=MALU_PERTO)
         $ cg_retirar(animar=False)
-        with g3_passagem
+        with corte_de_plano
         call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))
         if _return is False:
             favor_malu "Pode deixar, a gente vê isso outro dia. Por enquanto eu deixo o mural como tá."

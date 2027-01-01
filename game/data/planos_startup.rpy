@@ -45,6 +45,11 @@ define PLANOS_STARTUP = {
         "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
         "pos": {"esquerda": (650, 0.62), "centro": (870, 0.50), "direita": (1500, 0.58)},
     },
+    "startup_terraco_poente": {
+        "fundo": "images/evolucao/interiores/startup_terraco_poente.webp", "piso": (510, 1080),
+        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "pos": {"esquerda": (650, 0.62), "centro": (870, 0.50), "direita": (1500, 0.58)},
+    },
     "startup_sala_vidro_dia": {
         "fundo": "images/evolucao/interiores/trocado_entrevista_dia.png", "meio": "images/planos/sala_vidro_dia_meio.webp",
         "piso": (480, 1080),
@@ -221,11 +226,11 @@ init 2 python:
     # A mesa da chegada (escritorios_profundidade.rpy) ganha os mesmos lugares da tarde e da noite.
     CENARIO_PLANOS["startup_coworking_chegada"]["lugares"] = PLANOS_STARTUP["startup_coworking_mesa_tarde"]["lugares"]
 
-    def st_anda(de, para, t=1.1):
+    def st_anda(de, para):
         """Entrada andando entre dois lugares do mesmo plano."""
         ponto = lambda n: st_lugar(n).context.context  # noqa: E731
         a, b = ponto(de), ponto(para)
-        return st_passo(a["x"], a["y"], a["z"], b["x"], b["y"], b["z"], t if im_animacoes_ligadas() else 0)
+        return pessoa_chega((a["x"], a["y"], a["z"]), (b["x"], b["y"], b["z"]))
 
     # Telão visto da coxia (demoday_telao, informacoes_cenarios.rpy): na câmera 2.5D, recua com a parede.
     CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("demoday_slide",)
@@ -314,12 +319,6 @@ init 2 python:
         # A última caixa precisa ficar acima da fala mesmo com Texto maior.
         renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.34, 0.17), (1920, 1080)),
                    behind=[t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")])
-
-transform st_passo(x0, y0, z0, x1, y1, z1, t):
-    subpixel True
-    xanchor 0.5 yanchor 1.0
-    pos (x0, y0) zoom z0
-    ease t pos (x1, y1) zoom z1
 
 # Depois de audio_local.rpy, que lê RW_AUDIO do JSON.
 init 25 python:

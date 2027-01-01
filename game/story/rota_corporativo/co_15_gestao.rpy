@@ -8,7 +8,6 @@ label co_15_gestao:
     $ set_available("co_supervisora", "co_solicitante")
     $ set_time(9, 0)
 
-    play music music_office_focused fadein 1.0
     scene bg torre_reuniao_dia
     with fade
 
@@ -22,7 +21,7 @@ label co_15_gestao:
     show co_mentora neutral at torre_mesa_de_pe
     show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
     $ corp_foco(0.30, 1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_qualidade", 1.14, t=2.6)
     co_qualidade "É uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
 
@@ -108,7 +107,7 @@ label co_15_gestao:
     show co_qualidade ilha_neutral at corp_tela
     show co_legado ilha_serious at corp_tela
     $ cam25_foco(0.70, y=0.42, z=1.16, t=0)
-    with corp_corte
+    with corte_de_plano
     $ cam25_sai(2.5)
     co_legado "Agora a parte que me preocupa de verdade, a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."
     $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
@@ -172,7 +171,6 @@ label co_15_gestao:
     hide co_mentora
     hide co_legado
     hide co_qualidade
-    with dissolve
 
     $ set_time(14, 0)
     scene bg compasso_escritorio_tarde_ocupado
@@ -185,7 +183,6 @@ label co_15_gestao:
     with dissolve
     "{i}O diagrama da semana passada vai como anexo. Cada caixa ganha um responsável e um teste.{/i}"
     hide co_diagrama
-    with dissolve
     scene bg compasso_escritorio_janela_tarde
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     $ corp_foco(0.35, 1.12, t=0, desfoque=0)
@@ -202,7 +199,7 @@ label co_15_gestao:
     $ cena_dia("quarta")
     $ set_time(22, 30)
     scene bg compasso_escritorio_noite
-    with fade
+    with passa_o_tempo
 
     $ corp_foco(0.60, 1.12, t=5.0, y=0.36, desfoque=0)
     if co_ok_risco:
@@ -215,7 +212,7 @@ label co_15_gestao:
     $ cena_dia("sexta")
     $ set_time(15, 0)
     scene bg compasso_escritorio_tarde_ocupado
-    with (fade if im_animacoes_ligadas() else None)
+    with passa_o_tempo
     $ corp_foco(0.40, 1.08, t=4.0, y=0.4, desfoque=0)
     "{i}Na sexta, às três da tarde, [NOME_CO_QUALIDADE] devolve a RFC com dois comentários pequenos. Nenhum sobre o plano de volta.{/i}"
 
@@ -225,13 +222,7 @@ label co_15_gestao:
     $ recados_entregar()
     call im_intermissao(5) from _im_corporativo_s5
 
-    scene black
-    show ultima_imagem co_5
-    with fade
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana("co_5") from _fecha_co_15_gestao
     "Fim da Semana 5\n\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7."
     hide ultima_imagem
     with dissolve

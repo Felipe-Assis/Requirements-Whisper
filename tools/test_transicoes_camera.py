@@ -9,7 +9,7 @@ CENAS = sorted(HISTORIA.rglob("*.rpy"))
 # cam25_sai(0) e t=0 cortam na hora: não há movimento para misturar.
 ANDA = re.compile(r"\$ (?:cam25_(?:sai|foco)|corp_foco)\((?!.*\bt=0[,)])(?!0\))")
 # Passam por uma cor ou trocam a imagem de uma vez.
-SEM_MISTURA = re.compile(r"with (None|fade\b|Fade\(|corte_com_gente|corte_g1|surge_g1|corp_corte|cidade_corte)")
+SEM_MISTURA = re.compile(r"with (None|fade|corte_de_plano|passa_o_tempo|surge_g1|corte_g1|corte_com_gente)\b")
 FALA = re.compile(r'("|\w+ "|\w+ \w+ "|menu\b|call\b|pause\b|label |jump |return|elif |else:)')
 
 
@@ -40,7 +40,7 @@ class TransicoesCameraTests(unittest.TestCase):
         self.assertEqual(camera_dentro_de_transicao("$ cam25_sai(1.0)\nhide bia\nwith dissolve"), [3])
         self.assertEqual(camera_dentro_de_transicao("$ cam25_foco(0.2, 0.4, 1.1, t=0)\nwith dissolve"), [])
         self.assertEqual(camera_dentro_de_transicao("$ cam25_sai(0)\nwith dissolve"), [])
-        self.assertEqual(camera_dentro_de_transicao("$ cam25_sai()\nwith corte_com_gente"), [])
+        self.assertEqual(camera_dentro_de_transicao("$ cam25_sai()\nwith corte_de_plano"), [])
 
 
 if __name__ == "__main__":

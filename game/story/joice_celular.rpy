@@ -256,6 +256,7 @@ label joice_cel_co_s2:
             joice "(mensagem) testei sem tirar nada. Ficou certinha! Agora quero saber pq mandaram tirar"
             $ papo_guardar("joice", "joice_co_s2:2")
     show co_legado thinking
+    with dissolve
     $ corp_foco("co_legado", 1.12, t=2.4)
     co_legado "É amiga sua? Diz para ela procurar quem escreveu antes de parar. Quando eu deixo um ‘sempre’ desses é porque alguma coisa já deu errado."
     joice "(mensagem) achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava e o de hj não estica. Posso parar!"
@@ -280,6 +281,7 @@ label joice_cel_co_s3:
     joice "(mensagem) vestido de mentira! Pano barato, só pra ver onde puxa. Minha colega achou tão bonito que quer usar na festa de sábado"
     $ papo_guardar("joice", "chega:joice_co_s3")
     show co_dev mesa_serious
+    with dissolve
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Não deixa! Eu conheço essa história. A gente empresta o protótipo uma vez pra alguém usar e depois não consegue pegar de volta."
     joice "(mensagem) avisei que tem alfinete. Ela disse que toma cuidado na hora de sentar"

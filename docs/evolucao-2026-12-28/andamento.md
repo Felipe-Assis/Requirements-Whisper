@@ -55,7 +55,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M09 | Letreiro com o nome do lugar | No jogo | desde `eee91a8b`, sozinho na tela na primeira visita |
 | M10 | Água viva | No jogo | desde `94c635af` |
 | M11 | A onda vira o mês | No jogo | desde `94c635af` |
-| P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
+| P01 | Luz do lugar no personagem | Parcial | só nas seis primeiras cenas; `evo/luz-gente` leva às demais; falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
@@ -162,3 +162,5 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 **31/12, 13h50.** Na junção (`14bdff01`): 1.001 mensagens do celular mais informais, cada pessoa do seu jeito, com médicas e grupos de trabalho escrevendo certo; tempo livre da Startup completo (14.360 para 15.545 palavras, 8% a mais); áudio da Claire; direção de 508 falas com voz, incluindo os nove áudios da Joice. Das 49 gravações de referência com emoção, 35 entraram no elenco com a da Bia, a da Yasmin e a do Samuel; 14 estão sendo refeitas porque a voz subiu demais. Em seguida, as três cenas inteiras. O cabelo preso da Nina foi conferido e aprovado. O "Feche a saída" voltou para um último conserto: a partida continuava andando enquanto se lia a fala do fim da sala.
 
 **31/12, 18h20.** A pedido do dono, a prioridade é juntar, terminar o planejado e dar unidade. Coisa nova só para preencher lacuna ou ligar duas partes. Três correções em curso (`evo/fotos`, `evo/3e`, `evo/relogio`). Abre a costura: uma regra só para transição, entrada, câmera, luz, telas e som, com a lista do que foge dela, e o conserto depois que as três voltarem. As músicas antigas ficam.
+
+**31/12, 22h10.** A pedido do dono: auditoria independente em duas metades (o que se vê, com o Opus; história, sistemas e junções, com o Astra), piso de acabamento em todas as cenas e achados guardados em [achados/auditoria-final](achados/auditoria-final/README.md). As ligações entraram na junção (`7828f361`). Em curso: acabamento, ladeira, falas de quem joga no Papo, pendências, relógio e costura das cenas.

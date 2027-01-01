@@ -49,7 +49,6 @@ label joice_projeto_startup:
     $ joice_projeto_ausentes("st_mobile", "st_qualidade")
     $ cena_dia("sexta")
     $ set_time(10, 0)
-    play music music_office_concentrated_2 fadein 1.0
     $ cam25_sai(0)
     scene bg startup_coworking_aberto
     show joice campus_neutral at g1_vem(430, 0.30, 380, 0.48)
@@ -90,7 +89,7 @@ label joice_projeto_startup:
     scene bg startup_coworking_chegada
     show joice campus_neutral at planos_posicao(left_zoom, x=800)
     show st_mobile neutral at planos_posicao(right_zoom)
-    with corte_g1
+    with corte_de_plano
     "{i}Você combina as regras: quem está em teste é o app, ela pode parar quando quiser, e pensar em voz alta ajuda. Depois lê a tarefa: ‘Ontem você gastou R$ 18 com material para uma peça. Registre no app.’{/i}"
     joice "Linha, zíper e dois botões. Posso falar sozinha?"
     st_mobile "Deve. Quanto mais alto, melhor."
@@ -167,7 +166,6 @@ label joice_projeto_saude:
     "{i}Você troca de roupa e vai a pé até o café da esquina.{/i}"
     $ joice_projeto_ausentes("developer_test")
     $ set_time(16, 30)
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     scene bg cafe_esquina_exterior_dia
     show developer_test retorno_thinking at g1_pe(1320, 0.48)
@@ -259,7 +257,6 @@ label joice_projeto_corporativo:
     if game_hour < 17:
         $ set_time(17, 15)
     $ advance_minutes(5)
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     scene bg cafe_torre_terreo_dia
     if time_period() == "noite":

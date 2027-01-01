@@ -13,9 +13,8 @@ label st_03_casa_sem1:
 label .retorno_legado:
     $ set_time(19, 30)
 
-    play music music_streets_focused fadein 1.5
     scene bg transito_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}Sexta-feira, sete e meia da noite. O ônibus de volta está cheio, mas você consegue um lugar na janela.{/i}"
     "{i}No colo, um pacote de biscoito comprado na saída do coworking: R$ 7. Hora de cumprir o combinado com a Tainá e lançar tudo no beta.{/i}"
@@ -38,9 +37,8 @@ label .retorno_legado:
         $ advance_minutes(30)
 
 label .chegou:
-    play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}"
     scene bg quarto_noite_mesa
@@ -79,7 +77,7 @@ label .chegou:
     call screen contacts_screen
 
     scene bg cozinha_noite
-    with dissolve
+    with fade
     $ advance_minutes(25)
     "{i}Na cozinha, o colega de república esquenta a janta e olha o celular ao mesmo tempo.{/i}"
     scene bg cozinha_noite_mesa
@@ -105,15 +103,10 @@ label .chegou:
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     # A última imagem da semana: a lista do ônibus, com o lanche repetido.
-    scene black
-    show ultima_imagem st_1
-    with fade
-    window hide
-    pause 1.0
-    window show
 
+    call fecha_semana("st_1") from _fecha_st_03_casa_sem1
     "{i}Fim da Semana 1{/i}"
-    scene black
+    hide ultima_imagem
     with dissolve
 
     return
@@ -122,12 +115,12 @@ label .chegou:
 label st_03_casa_sem1.volta_pulada_legada:
     $ time_at_least(19, 15)
     scene bg transito_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Na sexta, você pega o ônibus para voltar do coworking à república.{/i}"
     $ advance_minutes(15)
     call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Em casa, você guarda as coisas e descansa depois da semana.{/i}"
     jump st_03_casa_sem1.sabado
 
@@ -137,11 +130,11 @@ label st_03_casa_sem1.sabado:
         $ cena_dia("sabado")
         $ set_time(9, 0)
         scene bg quarto_manha
-        with (Dissolve(0.8) if im_animacoes_ligadas() else None)
+        with passa_o_tempo
         call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado
         "{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}"
         $ set_time(19, 0)
-        scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
+        $ cenario_mostrar(cenario_fachada("casarao"), cenario_cobrir)
         with fade
         "{i}Ao anoitecer, você compra um pacote de biscoito perto do metrô e vai para o ponto de ônibus.{/i}"
         $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")
@@ -151,7 +144,11 @@ label st_03_casa_sem1.sabado:
         $ st_sabado_desl["marcador"] = False
         call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto
         $ advance_minutes(st_sabado_minutos)
-        scene expression im_transicao_fundo(st_sabado_desl) as bg
+        if st_sabado_desl["imagem"] and renpy.loadable(st_sabado_desl["imagem"]):
+            $ cenario_mostrar(st_sabado_desl["imagem"], cenario_cobrir)
+        else:
+            $ renpy.scene()
+            $ renpy.show("bg mapa_cidade", what=im_mapa_base())
         call st_incidente_onibus from _st_sabado_incidente
         call cenario_chegada("republica", forcar=True, dia="sabado") from _st_sabado_chegada
     jump st_03_casa_sem1.chegou

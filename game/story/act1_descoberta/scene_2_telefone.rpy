@@ -10,7 +10,7 @@ label saude_telefone:
     show developer_project serious at chegada_a(1560, 0.84)
     show developer_requirements recepcao at chegada_recepcao
     $ cam25_foco(0.35, 0.5, z=1.06, t=0)
-    with corte_com_gente
+    with corte_de_plano
     call chamada_recebida_entrada(_("Recepção do Instituto")) from _sa_telefone_toca
     developer_requirements "É da recepção do Instituto. Atende no viva-voz pra mim? [NOME_DEVELOPER_PROJECT], abre aquela foto do cadastro."
     show screen chamada_recebida_aviso(_("Recepção do Instituto"), atendida=True)

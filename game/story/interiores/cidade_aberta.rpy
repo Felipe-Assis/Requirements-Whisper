@@ -35,6 +35,7 @@ label cidade_oficina:
     "{i}A Aceleradora reservou uma mesa do auditório para uma oficina aberta. [NOME_DEVELOPER_QUALITY] participa como facilitadora convidada; hoje o assunto é uma mostra do bairro, sem dados dos estágios.{/i}"
     # No corredor entre as fileiras: o piso à direita é das cadeiras da plateia.
     show developer_quality positive at g2_oficina_corredor
+    with dissolve
     $ cam25_foco(0.56, 0.40, 1.06, t=3.0)
     developer_quality "A gente tem quarenta e cinco minutos. Vamos escolher por onde começar, pra ajudar quem chega na mostra a encontrar uma atividade."
     if cidade_ultima_escolha == "escuta":
@@ -42,10 +43,8 @@ label cidade_oficina:
     elif cidade_ultima_escolha == "prototipo":
         developer_quality "Da última vez você começou pelo rascunho. Dá pra comparar com outra versão ou voltar nas perguntas que ele deixou."
     # Ela chega para este lado das fileiras; o telão e o meio ficam livres para a escolha.
-    hide developer_quality
-    with g2_entra
     show developer_quality positive at g2_oficina_perto
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.64, 0.36, 1.05, t=2.6)
     menu:
         "Ouvir uma dúvida de quem visita a mostra":

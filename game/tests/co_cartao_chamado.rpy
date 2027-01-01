@@ -36,7 +36,7 @@ testsuite co_cartao_chamado:
         assert eval not renpy.get_screen("co_cartao_auditoria")
         run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Vinte segundos! Isso cabe"))
         advance until screen "co_cartao_auditoria"
-        advance until "Na auditoria interna de 2021"
+        advance until "na auditoria de 2021"
         assert eval not renpy.get_screen("co_cartao_auditoria")
         assert eval rw_antes == (repr(co_farol_amostra), repr(co_farol_testes))
 

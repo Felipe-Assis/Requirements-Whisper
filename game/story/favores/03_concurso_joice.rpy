@@ -110,11 +110,9 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
                 joice "Então fica com o desenho antigo na mão. Se eu travar, você levanta ele."
             "Respira primeiro":
                 joice "Nossa, isso eu tinha esquecido."
-        $ g1_escurece("j3")
         $ cg_mostrar("j3")
         joice "Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!"
         "{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}"
-        $ g1_escurece()
         $ cg_retirar()
         $ cam25_foco(0.62, 0.3, z=1.08, t=2.6)
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":

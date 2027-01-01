@@ -36,7 +36,7 @@ label st_bastao_papel:
     $ localidades_conteudo_limpar()
     scene bg startup_coworking_tarde
     show st_mentora neutral at planos_posicao(right_zoom)
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Vocês passam no casarão para guardar o celular da demo. A sua mesa já está quase vazia.{/i}"
     st_mentora "Segunda tem gente nova nessa cadeira. Quer deixar um papel no monitor? Cabem dois avisos."
     menu (tipo="conversa"):
