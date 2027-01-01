@@ -24,10 +24,17 @@ init python:
         # do computador; sem o max, ligar a opção diminuiria o texto.
         return max(maior, base + 5)
 
-    def altura_caixa_fala(maior):
+    def altura_dialogo(maior):
         if not maior:
             return gui.textbox_height
         return 440 if renpy.variant("small") else 390
+
+    def altura_rodape():
+        return 112 if renpy.variant("touch") else 42
+
+    def altura_caixa_fala(maior):
+        # As telas da história já reservam 42 px abaixo da caixa.
+        return altura_dialogo(maior) + altura_rodape() - 42
 
 
 ################################################################################
@@ -127,6 +134,7 @@ screen say(who, what):
     $ inicio_texto = 340 if retrato else 180
     $ so_texto = fala_so_texto()
     $ borda = fala_borda()
+    $ altura = altura_dialogo(maior)
 
     if so_texto and what:
         add fala_sombra(altura_caixa_fala(maior))
@@ -135,9 +143,9 @@ screen say(who, what):
         id "window"
         xfill False
         xsize 1840
-        yoffset -42
-        ysize altura_caixa_fala(maior)
-        background (None if so_texto else moldura_dialogo(altura_caixa_fala(maior)))
+        yoffset (-altura_rodape())
+        ysize altura
+        background (None if so_texto else moldura_dialogo(altura))
 
         if retrato:
             add fala_retrato(retrato):
@@ -179,10 +187,6 @@ screen say(who, what):
             size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
             line_spacing 6
             color "#f5f0e7"
-
-    ## No toque, a barra de botões não tem fundo próprio.
-    if so_texto and renpy.variant("touch"):
-        add Solid("#142b30ed") yalign 1.0 ysize 42
 
 
     ## If there's a side image, display it above the text. Do not display on the
@@ -329,13 +333,13 @@ screen choice_selo(t, maior=False):
     $ selo = MENU_TIPOS[t]
     frame:
         style "choice_selo"
-        xsize CHOICE_SELO_LARGURA[maior]
+        xsize (316 if renpy.variant("touch") else CHOICE_SELO_LARGURA[maior])
         yalign 0.5
         hbox:
             spacing 8
             add Solid(selo["cor"]) xsize 5 ysize (34 if maior else 28) yalign 0.5
             text selo["icone"] style "choice_selo_text" font "DejaVuSans.ttf" prefer_emoji False color selo["cor"] size (30 if maior else 24) yalign 0.5
-            text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
+            text selo["rotulo"] style "choice_selo_text" color selo["cor"] size ((34 if maior else 31) if renpy.variant("touch") else (24 if maior else 20)) yalign 0.5
 
 screen choice_orientacao(items, maior, largura, estreita_maior=False):
     # estreita_maior: Texto maior numa coluna estreita, com letra entre a comum e a maior.
@@ -359,7 +363,16 @@ screen choice(items, tipo=None, questao=None, coluna=None):
 
     $ maior = texto_maior_ativo()
     $ altura_fala = altura_caixa_fala(maior) + 42
-    $ base = config.screen_height - (altura_fala + 10 if renpy.get_screen("say") else 60)
+    $ toque = renpy.variant("touch")
+    $ base = config.screen_height - (altura_fala + 10 if renpy.get_screen("say") else altura_rodape() + 18)
+    $ largura = min(gui.choice_button_width, 1380) if toque and menu_ajudas(items) else gui.choice_button_width
+    $ topo = 30
+    if toque and coluna in (LEITURA_OPCOES, CO_OPCOES):
+        # O papel e as opções usam a mesma coluna. Só a lista pode rolar.
+        $ folha = renpy.get_widget("leitura_papel", "leitura_folha")
+        if folha is not None:
+            # Em ymaximum, um número decimal seria uma fração da tela.
+            $ topo = 24 + int(renpy.render(folha, config.screen_width, config.screen_height, 0, 0).height) + 10
     default orientacao_visivel = False
     default orientacao_menu = None
     # Usa o identificador da instrução, não seu tipo ("menu"/"say").
@@ -376,6 +389,8 @@ screen choice(items, tipo=None, questao=None, coluna=None):
     ## coluna=(centro, largura): lista estreita no vão sem rostos. O selo do tipo sai uma vez,
     ## no alto, para o texto caber sem rolar.
     $ lados = {"xsize": coluna[1], "left_padding": 24, "right_padding": 24, "top_padding": 2, "bottom_padding": 2} if coluna else {}
+    if toque and not coluna:
+        $ lados = {"xsize": largura}
 
     viewport:
         id "choice_scroll"
@@ -387,7 +402,7 @@ screen choice(items, tipo=None, questao=None, coluna=None):
         # Encostada na caixa de fala, ou no pé da tela quando não há fala: no meio, cobria os rostos.
         ypos base
         yanchor 1.0
-        ymaximum (base - 30)
+        ymaximum (max(112, base - topo) if toque else base - 30)
         mousewheel True
         draggable True
         pagekeys True
@@ -397,7 +412,7 @@ screen choice(items, tipo=None, questao=None, coluna=None):
         vbox:
             ypos 0
             yanchor 0.0
-            spacing (6 if coluna else gui.choice_spacing)
+            spacing (6 if coluna else 10 if toque else gui.choice_spacing)
             if coluna and menu_tipo(items[0], tipo):
                 fixed:
                     xsize coluna[1]
@@ -417,14 +432,17 @@ screen choice(items, tipo=None, questao=None, coluna=None):
                         id ("choice_opcao_%d" % indice)
                         left_padding 24
                         right_padding 110
+                        properties lados
                         action [Function(aprendizagem_submeter, questao), i.action]
                         alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else ""))
                         selected orientada and i in menu_ajudas(items)
                         hbox:
+                            if toque:
+                                yalign 0.5
                             spacing 12
                             use choice_selo(t, maior)
                             fixed:
-                                xsize CHOICE_TEXTO_LARGURA[maior]
+                                xsize (largura - 24 - 316 - 12 - 110 if toque else CHOICE_TEXTO_LARGURA[maior])
                                 fit_first "height"
                                 yalign 0.5
                                 text menu_legenda(i, recomendada, tipo):
@@ -446,6 +464,8 @@ screen choice(items, tipo=None, questao=None, coluna=None):
                             style "choice_button_text"
                             size ((36 if coluna else tamanho_texto_maior(gui.choice_button_text_size, 42)) if maior else gui.choice_button_text_size)
                             xalign 0.5
+                            if toque:
+                                yalign 0.5
                             text_align 0.5
             if orientada and menu_ajudas(items) and not coluna:
                 use choice_orientacao(items, maior, 1300)
@@ -465,11 +485,14 @@ screen choice(items, tipo=None, questao=None, coluna=None):
     if menu_ajudas(items):
         textbutton _("Ver uma orientação"):
             style "doc_botao"
-            text_size (34 if maior else 28)
+            text_size (34 if maior else 31 if toque else 28)
+            if toque:
+                yminimum 112
+                text_yalign 0.5
             xsize 410
             xpos (config.screen_width - 30)
             xanchor 1.0
-            ypos (config.screen_height - altura_fala - 90)
+            ypos (config.screen_height - altura_fala - (122 if toque else 90))
             id "choice_resolver"
             alt _("Revela uma solução possível e explica o motivo, sem escolher por você.")
             # Mantém o foco aqui: Enter segurado só repete a revelação.
@@ -489,6 +512,10 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+
+style choice_button:
+    variant "touch"
+    yminimum 112
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -1320,12 +1347,11 @@ screen quick_menu():
 
     zorder 100
 
-    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento"):
+    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento") and not sala_modal_por_cima(ignorar=()):
 
         $ com_camera = foto_disponivel()
         $ motivo = foto_bloqueio() if com_camera else None
-        if motivo:
-            add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize 42
+        add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize altura_rodape()
 
         hbox:
             style_prefix "quick"
@@ -1343,6 +1369,16 @@ screen quick_menu():
                 if motivo and renpy.has_screen("app_notas"):
                     textbutton _("Abrir Notas") action Call("celular_abrir", "notas")
 
+
+style quick_button:
+    variant "touch"
+    padding (32, 0)
+    yminimum 112
+
+style quick_button_text:
+    variant "touch"
+    size 34
+    yalign 0.5
 
 style window:
     variant "small"
