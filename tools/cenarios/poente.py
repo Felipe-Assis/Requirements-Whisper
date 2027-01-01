@@ -32,6 +32,26 @@ TROCAS = (
       "cidade/torre_tarde_gente.webp": "cidade/torre_tarde_gente_dia.webp",
       "bg/profundidade/onibus_cidade_tarde.webp": "bg/profundidade/onibus_cidade_dia.webp"}, 1.45, 1.12),
 )
+# Nuvem rosada que a troca deixa para trás: onde fica o céu (esquerda, alto, direita, baixo).
+CEU_DE_DIA = {
+    "bg/profundidade/onibus_cidade_dia.webp": (0, 0, 1920, 345),
+    "cidade/casarao_tarde_gente_dia.webp": (1604, 0, 1920, 330),
+    "cidade/torre_tarde_gente_dia.webp": (1236, 0, 1920, 330),
+}
+
+
+def nuvem_branca(arte, quadro):
+    """Clareia o pêssego e o rosa claros do céu; folha, telhado e morro têm pouca luz ou muita cor e ficam."""
+    x, y, x2, y2 = quadro
+    ceu = np.asarray(arte).astype(float)
+    parte = ceu[y:y2, x:x2]
+    luz = parte @ (0.3, 0.59, 0.11)
+    quente = ((parte[..., 0] - parte[..., 2]) / 40).clip(0, 1) * ((luz - 150) / 35).clip(0, 1)
+    quente *= ((125 - (parte.max(-1) - parte.min(-1))) / 30).clip(0, 1)
+    quente *= ((y2 - np.arange(y, y2)) / 25).clip(0, 1)[:, None]
+    branca = (luz * 1.06)[..., None] * (0.965, 0.995, 1.04)
+    ceu[y:y2, x:x2] = parte + quente[..., None] * (branca - parte)
+    return Image.fromarray(ceu.clip(0, 255).astype("uint8"))
 
 
 def abre(nome):
@@ -70,6 +90,8 @@ def main():
             arte = Image.fromarray(arte.clip(0, 255).astype("uint8"))
             if realce:
                 arte = ImageEnhance.Contrast(ImageEnhance.Color(arte).enhance(realce[0])).enhance(realce[1])
+            if sai in CEU_DE_DIA:
+                arte = nuvem_branca(arte, CEU_DE_DIA[sai])
             arte.save(IMAGENS / sai, quality=92, method=6)
             print(sai)
 

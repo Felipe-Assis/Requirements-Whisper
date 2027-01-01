@@ -103,7 +103,7 @@ label scene_18_codificacao_implementacao:
     scene bg escritorio_tarde_bancada
     show developer_coding mesa neutral at sa_lugar(left_zoom)
     show developer_test thinking at sa_lugar(right_zoom)
-    with corte_de_plano
+    with passa_o_tempo
     $ time_at_least(15, 30)
     if tempo_gasto <= 2:
         "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"

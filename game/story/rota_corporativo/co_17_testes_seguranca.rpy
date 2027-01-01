@@ -144,17 +144,13 @@ label co_17_testes_seguranca:
     if not co_ok_regressao:
         call co_caso_regressao from _co_caso_regressao
     hide screen leitura_papel
-    show co_qualidade neutral at corp_pos(1010, 0.64)
-    show co_dev neutral at corp_pos(1480, 0.50)
-    with corte_de_plano
-
     $ advance_minutes(45)
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     show co_qualidade neutral at corp_pos(620, 0.58)
     $ cam25_foco(0.53, y=0.36, z=1.12, t=0)
-    with corte_de_plano
+    with passa_o_tempo
     if pista_tem("co_p_senha"):
         co_dev "Tá na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."
         $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)

@@ -46,7 +46,7 @@
  {"id": "robo_tira_2eccaeb2", "quem": "yasmin", "trechos": [["confusion", "Hummm!"], ["contemplation", "E se ele deitar no meio do caminho?"]], "telefone": false},
  {"id": "robo_tira_2bf90d98", "quem": "favor_aline", "trechos": [["amusement", "Tá escrito mesa aí?"]], "telefone": false},
  {"id": "robo_tira_223853b4", "quem": "favor_aline", "trechos": [["affection", "Faz só o que tá escrito, tá?"]], "telefone": false},
- {"id": "robo_tira_4b918be9", "quem": "favor_aline", "trechos": [["amusement", "Desviou, ué!"]], "telefone": false},
+ {"id": "robo_tira_4b918be9", "quem": "favor_aline", "trechos": [["amusement", "Desviou... Ué!"]], "telefone": false},
  {"id": "robo_tira_cda7d770", "quem": "favor_aline", "trechos": [["surprise", "Ih, Yasmin!"], ["amusement", "Aí já vai ter que fazer a versão cinco!"]], "telefone": false},
  {"id": "robo_tira_80cbaaa6", "quem": "favor_bento", "trechos": [["contentment", "Tô no intervalo."], ["surprise", "Que que é isso no chão?"]], "telefone": false},
  {"id": "robo_tira_f6497088", "quem": "favor_bento", "trechos": [["contentment", "Cheguei!"], ["surprise", "Que que é isso no chão?"]], "telefone": false},

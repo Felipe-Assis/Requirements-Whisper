@@ -134,7 +134,9 @@ label co_18_implantacao_avaliacao:
             hide co_qualidade
             show co_mentora neutral at corp_pos(1560, 0.58)
             with dissolve
+            $ corp_foco(0.52, 1.16)
             co_mentora "Ainda bem que a gente combinou o critério de parada antes. Imagina ter que decidir isso agora, às 2h da manhã!"
+            $ cam25_sai(0)
         "Desfazer tudo e marcar uma outra janela.":
             $ co_erro("co_ok_janela")
             hide co_qualidade
@@ -486,7 +488,11 @@ label co_caso_janela:
     hide co_dev
     show co_mentora thinking at corp_pos(1560, 0.58)
     with dissolve
+    # A mira mais central mantém o balão de pensamento à direita do papel.
+    $ corp_foco(0.52, 1.16, desfoque=4.0)
     co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"
+    $ cam25_sai(0)
+    with None
     show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), _("200 mil registros, 1 corrompido, de 2009."), rotulo=_("E se fosse um só?"), largura=CO_PAPEL)
     with dissolve
 

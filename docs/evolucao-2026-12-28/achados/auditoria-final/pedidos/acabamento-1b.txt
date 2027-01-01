@@ -1,0 +1,12 @@
+Olhei o lote 980d5211 em movimento, seis lugares lado a lado, com o mapa do que muda entre quadros (X:/dev-tmp/requirements-whisper/evolucao/ver/acab1.jpg). O recorte da luz pela mesa e pelos objetos está ótimo, e a composição ficou igual. O problema é que não se percebe: a média do movimento fica entre 1 e 5 em 255, e quem joga vai dizer que a cena continua parada. O dono pediu diferença que se veja.
+
+Antes dos exteriores, refaça este lote com a causa à vista:
+- **Janela é o que mais chama o olho.** No escritório, na torre, no bandejão, no campus e no arquivo, o céu e as copas atrás do vidro estão congelados. Ponha nuvens andando e folhagem com vento ali, recortadas pela esquadria. Você já tem "copa" e "janela" em movimento_interiores.
+- **Sol no chão:** as manchas de luz do escritório e da sala de estudo devem mexer com a folha lá de fora e escurecer de leve quando passa nuvem, com atraso de um vento só. Não um clarão parado por cima.
+- **Poeira** só dentro do facho, poucas partículas, mas que se vejam a um metro da tela.
+- **Noite (cozinha, quarto, campus, laboratório):** o reflexo no piso sozinho não basta. Use o que a cena já mostra: vapor da garrafa, luz da coifa, tela acesa, cidade piscando na janela.
+- Referência de força: compare com `cafe_mesinha`, `quarto_manha` e a fachada do mercado. Meça o movimento desses três do mesmo jeito e ponha o seu na mesma faixa, sem passar dela durante a fala.
+
+No mapa, os dois lugares mais vistos do jogo (bandejão ocupado, 1.427 s, e chegada do coworking, 1.541 s) estão como "parado, plano breve ou secundário". O motivo não vale para eles nem para outros com mais de 300 s. Reveja as decisões pelo tempo de tela e escreva o motivo próprio de cada lugar que ficar parado.
+
+Mande de novo com um quadro de antes, depois e mapa do movimento. Siga para os exteriores em seguida.

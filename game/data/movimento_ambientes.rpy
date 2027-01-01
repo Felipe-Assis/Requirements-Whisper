@@ -289,6 +289,10 @@ define RW_VIVOS = {
         ("sol_recua", (0, 0, 1600, 900), ("images/movimento/gesto_sol_tarde.webp",), {"gestos": ("sol", "sol")}),
         ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
     ],
+    "images/bg/escritorio_interior_poente_ocupado.webp": [
+        ("sol_recua", (0, 0, 1600, 900), ("images/movimento/gesto_sol_tarde.webp",), {"gestos": ("sol", "sol")}),
+        ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
+    ],
     "images/bg/escritorio_interior_manha_ocupado.png": [("poeira", (0, 120, 1600, 620), (), {"pano": (0.62, 0.0)})],
     # Recorte da ilustração do palco, visto em evolucao_vinicius_palco.
     "images/cgs/st_vinicius_palco.png": [("reflexo", (689, 271, 178, 317), (), {"boca": (778.0, 430.0, 0.0, 0.0), "ate": 3.0})],

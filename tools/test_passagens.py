@@ -107,6 +107,11 @@ class Passagens(unittest.TestCase):
         ramos = "label a:\n    if x:\n        show joice neutral at x\n        with dissolve\n        \"Oi.\"\n    else:\n        show joice laugh at x\n        \"Oi.\"\n"
         self.assertEqual(estalos(ramos), [(7, [("entra", "joice")])])
 
+    def test_o_dia_nao_volta_depois_das_19h(self):
+        for arquivo in sorted(JOGO.rglob("*.rpy")):
+            if "tests" not in arquivo.parts:
+                self.assertNotIn('ConditionSwitch("sol_baixo()"', arquivo.read_text(encoding="utf-8-sig"), arquivo.name)
+
     def test_as_regras_acusam(self):
         self.assertTrue(passagem_estranha(["    with Dissolve(0.3)"]))
         self.assertTrue(passagem_estranha(["    with (fade if im_animacoes_ligadas() else None)"]))
