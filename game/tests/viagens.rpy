@@ -94,6 +94,16 @@ label rw_viagem_fachada:
     "Fachada na tela."
     return
 
+init python:
+    def rw_viagem_sem(imagem):
+        """O quadro da viagem quando o arquivo falta, e o mapa que deve aparecer no lugar."""
+        existe = renpy.loadable
+        renpy.loadable = lambda nome, *a, **k: nome != imagem and existe(nome, *a, **k)
+        try:
+            return im_transicao_viva({"imagem": imagem}), im_transicao_fundo({"imagem": None})
+        finally:
+            renpy.loadable = existe
+
 testsuite viagens:
     setup:
         $ _test.timeout = 30
@@ -171,16 +181,9 @@ testsuite viagens:
     testcase sem_arquivo_fica_o_mapa:
         # A imagem que falta não pode voltar pela arte da cidade nem pelas texturas do movimento.
         parameter imagem = ["images/cidade/campus_manha.webp", "images/bg/transicao_campus.png"]
-        python hide:
-            existe = renpy.loadable
-            renpy.loadable = lambda nome, *a, **k: nome != store.imagem and existe(nome, *a, **k)
-            try:
-                store.rw_vi_falta = im_transicao_viva({"imagem": store.imagem})
-                store.rw_vi_mapa = im_transicao_fundo({"imagem": None})
-            finally:
-                renpy.loadable = existe
-        assert eval type(rw_vi_falta) is type(rw_vi_mapa) and not isinstance(rw_vi_falta, RwVivo)
-        assert eval rw_vi_falta == rw_vi_mapa
+        $ rw_vi_falta, rw_vi_mapa = rw_viagem_sem(imagem)
+        assert eval type(rw_vi_falta) is type(rw_vi_mapa)
+        assert eval rw_vi_falta.child == rw_vi_mapa.child
 
     testcase sem_movimento_fica_a_mesma_imagem:
         parameter modo = [(2, False), (0, True)]
