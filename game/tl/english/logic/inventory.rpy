@@ -4,9 +4,8 @@ translate english strings:
 
     # game/logic/inventory.rpy:10
     old "Item adicionado ao inventário: {item}"
-    new "Item adicionado ao inventário: {item}"
+    new "Item added to inventory: {item}"
 
     # game/logic/inventory.rpy:12
     old "Item não reconhecido."
-    new "Item não reconhecido."
-
+    new "Item not recognized."
