@@ -63,3 +63,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 31/12, 23h33 | 35 de 49 falas gravadas e recusadas estavam certas: o conferidor estranhava a grafia (“avó” por “vó”) | conferidor corrigido em `b5fa8539`; regravação na fila |
 | 31/12, 23h33 | Interiores: madeira presa ao vidro e 46 lugares novos em `efafd9d8` e `090125c4` | em revisão pelo Opus |
 | 31/12, 23h44 | Interiores `090125c4` devolvidos: a correção da madeira cortou a nuvem em quadrado dentro do vidro ([imagem](provas/acabamento-090-nuvem-quadrada.jpg)) em sete fundos | com `evo/acabamento`, com teste pedido |
+| 31/12, 23h48 | **Juntados em `evo/junta` (`1e1973ac`):** cortes de cena (31 tipos de problema, `6d9ddea1`) e cenários com nome. Lint limpo, 123.240 para 123.237 palavras, sem citação de linha perdida. Lote 25 testando a versão conjunta | falta juntar relogio, pendencias, perguntas, acabamento, abertos, ar-ladeira, luz-gente e pontas-visuais |
