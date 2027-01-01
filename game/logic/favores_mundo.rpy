@@ -556,7 +556,7 @@ init 6 python:
             if registro["estado"] == "documento" and item_id in FAVORES_HISTORIAS_ITENS:
                 documentos.append({"id": "favor_doc_" + item_id, "titulo": gente_item_nome(item_id),
                                    "origem": __(FAVORES[registro["favor"]]["titulo"]),
-                                   "estado": _("Recebido na semana {n}").format(n=registro["semana"]),
+                                   "estado": __("Recebido na semana {n}").format(n=registro["semana"]),
                                    "corpo": favor_documento_corpo(item_id)})
         return documentos
 

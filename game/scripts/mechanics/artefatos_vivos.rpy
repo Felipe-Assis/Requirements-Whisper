@@ -70,7 +70,7 @@ screen av_kanban(dados, tam):
         vbox:
             spacing 8
             use produto_assinatura("startup", _("Quadro do ciclo"), tam)
-            text (_("Capacidade adicional: {n} de {total} vagas ocupadas").format(n=dados["ocupadas"], total=dados["capacidade"])) style "miudo_texto" size tam id "av_capacidade"
+            text (__("Capacidade adicional: {n} de {total} vagas ocupadas").format(n=dados["ocupadas"], total=dados["capacidade"])) style "miudo_texto" size tam id "av_capacidade"
             text _("O plano reserva trabalho. Os casos da bancada mostram o que foi observado.") style "miudo_meta" size (tam - 2)
             text _("Adiar preserva a capacidade de duas vagas: itens fora do ciclo não foram implementados por aparecerem neste quadro.") style "miudo_meta" size (tam - 2)
             if "st_reg_metricas" in registros:
@@ -96,7 +96,7 @@ screen av_kanban(dados, tam):
             vbox:
                 spacing 18
                 text _("Evidência da bancada") style "miudo_titulo" size (tam + 2)
-                text (_("Revisão {n}").format(n=dados["revisao"])) style "miudo_meta" size tam
+                text (__("Revisão {n}").format(n=dados["revisao"])) style "miudo_meta" size tam
                 if dados["casos"]:
                     for caso, ok in dados["casos"]:
                         $ nome_caso = {"cancelar": _("Cancelar exclusão"), "confirmar": _("Confirmar exclusão"), "desfazer": _("Desfazer exclusão")}.get(caso, __(caso))
@@ -129,7 +129,7 @@ screen av_cadastro(dados, tam):
         vbox:
             spacing 16
             use produto_assinatura("saude", _("Cadastro · sequência e fichas"), tam)
-            text (_("Revisão {n} · amostras fictícias").format(n=dados["revisao"])) style "byebyefumo_meta" size tam
+            text (__("Revisão {n} · amostras fictícias").format(n=dados["revisao"])) style "byebyefumo_meta" size tam
             text _("Sequência escolhida") style "byebyefumo_texto" size tam bold True
             text " → ".join(__(SA_CADASTRO_PASSOS[p]) for p in dados["ordem"]) style "byebyefumo_texto" size tam id "av_cadastro_fluxo"
             text (_("CPF pendente: alternativa confirmada com a equipe") if dados["provisorio"] else _("CPF pendente: alternativa ainda sem confirmação")) style "byebyefumo_meta" size tam
@@ -146,7 +146,7 @@ screen av_cadastro(dados, tam):
                     vbox:
                         spacing 14
                         text titulo style "byebyefumo_titulo" size (tam + 2)
-                        text (_("{n} fichas na cópia").format(n=len(fichas))) style "byebyefumo_meta" size tam
+                        text (__("{n} fichas na cópia").format(n=len(fichas))) style "byebyefumo_meta" size tam
                         use av_fichas(fichas, tam)
         text (_("Gravação indevida: a ficha da tentativa permaneceu mesmo após a recusa.") if ensaio["indevida"] else _("Fichas anteriores preservadas. Este resultado pertence apenas ao caso mostrado.")) style "nb_texto" size tam bold True
     else:
@@ -164,12 +164,12 @@ screen av_farol(dados, tam, chamado_id):
             use produto_assinatura("corporativo", _("Regra e linha de eventos"), tam)
             text _("RN-07: Reset de senha sem resposta por 72 h pode ser resolvido pela rotina, com descrição padrão e autor sistema. Não é um SLA universal para todos os chamados.") style "compasso_texto" size tam
             text _("Antes e depois: os eventos abaixo pertencem à amostra e à revisão identificadas. Reabertura acrescenta um evento e conserva a solução anterior; entrega é uma cópia separada.") style "compasso_texto" size tam
-    text (_("Compasso / revisão {n} · {mudanca}").format(n=dados["revisao"], mudanca=__(dict(CO_FAROL_PATCHES)[dados["patch"]]))) style "nb_texto" size tam bold True
+    text (__("Compasso / revisão {n} · {mudanca}").format(n=dados["revisao"], mudanca=__(dict(CO_FAROL_PATCHES)[dados["patch"]]))) style "nb_texto" size tam bold True
     if dados["caso"]:
         text (_("Caso correspondente à amostra atual: ") + __(dict(CO_FAROL_CASOS + CO_FAROL_PERFIS)[dados["caso"]])) style "nb_texto" size tam
         $ chamado = dados["atual"].get(chamado_id)
         if chamado and chamado["estado"] != chamado["estado_publico"]:
-            text (_("Estados divergentes: SGC — {interno}; portal — {publico}.").format(interno=__(chamado["estado"]), publico=__(chamado["estado_publico"]))) style "nb_texto" size tam bold True id "av_farol_divergencia"
+            text (__("Estados divergentes: SGC — {interno}; portal — {publico}.").format(interno=__(chamado["estado"]), publico=__(chamado["estado_publico"]))) style "nb_texto" size tam bold True id "av_farol_divergencia"
         hbox:
             spacing 24
             for titulo, registros in ((_("Antes do ensaio"), dados["antes"]), (_("Depois / consulta pública"), dados["atual"])):

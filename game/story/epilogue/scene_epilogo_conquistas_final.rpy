@@ -8,7 +8,7 @@ label scene_epilogo_conquistas_final:
     hide screen epilogo_titulo
 
     $ projeto_registrar_resultado_historico(current_route())
-    $ autosave_solicitar(_("Semana {n} concluída").format(n=8))
+    $ autosave_solicitar(__("Semana {n} concluída").format(n=8))
     # A demonstração completa (projeto_painel) é consulta no notebook do quarto.
 
     call favores_epilogo_oferecer from _epilogo_favores_oferecer

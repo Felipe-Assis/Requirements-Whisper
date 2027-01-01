@@ -135,15 +135,15 @@ init python:
     def co_fila_fala_edson(ids):
         r = co_fila_simular_ordem(ids)
         if ids.index("48301") < ids.index("48303"):
-            return _("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
-        return _("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+            return __("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return __("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
         for c in CO_FILA_CHAMADOS:
             prazo = c["chegada"] + c["prazo"]
-            limite = (_("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else _("prazo no dia seguinte"))
-            linhas.append(_("{id} · {prio} · chegou {h} · {limite} · {titulo}").format(
+            limite = (__("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else __("prazo no dia seguinte"))
+            linhas.append(__("{id} · {prio} · chegou {h} · {limite} · {titulo}").format(
                 id=c["id"], prio=__(CO_FILA_PRIORIDADES[c["prioridade"]]), h=co_fila_hora(c["chegada"]),
                 limite=limite, titulo=__(c["titulo"])))
         return "\n".join(linhas)
@@ -152,9 +152,9 @@ init python:
         r = co_fila_simular(regra)
         ordem = ", ".join(c["id"] for c in r["ordem"])
         if not r["atrasados"]:
-            return _("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
+            return __("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
         c = next(c for c in CO_FILA_CHAMADOS if c["id"] == r["atrasados"][0])
-        return _("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
+        return __("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
             ordem=ordem, id=c["id"], titulo=__(c["titulo"]), m=r["atraso_max"])
 
     def co_triagem_comparar():
@@ -186,14 +186,14 @@ init python:
         if pri["atrasados"] and not prazo["atrasados"]:
             return __("Na amostra da fila de sábado, comparei dois desempates. Pela hora de chegada, o {id} terminou {m} min depois do prazo. Pelo prazo mais curto, todo mundo ficou a tempo.").format(
                 id=pri["atrasados"][0], m=pri["atraso_max"])
-        return _("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
+        return __("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
             a=", ".join(c["id"] for c in pri["ordem"]), b=", ".join(c["id"] for c in prazo["ordem"]))
 
     def co_triagem_observacoes(escolha):
         """Devolutiva da triagem por ideia da folha de IA: tipo_erro vale para qualquer escolha;
         conferencia só quando uma sugestão ordenou a fila."""
         t = co_triagem_comparar()
-        obs = {"tipo_erro": _("Na amostra de {n} chamados, as duas sugestões acertaram {k}. A A deixou passar {pa} urgentes sem alarme falso; a B achou os {u} urgentes e deu {fb} alarmes falsos.").format(
+        obs = {"tipo_erro": __("Na amostra de {n} chamados, as duas sugestões acertaram {k}. A A deixou passar {pa} urgentes sem alarme falso; a B achou os {u} urgentes e deu {fb} alarmes falsos.").format(
             n=t["total"], k=t["a"]["acertos"], pa=t["urgentes"] - t["a"]["urgentes_achados"],
             u=t["urgentes"], fb=t["b"]["alarmes_falsos"])}
         obs["tipo_erro"] += " " + {"a": _("Escolhi a A."), "b": _("Escolhi a B e conferi à mão os cinco que ela marcou."),
@@ -228,7 +228,7 @@ init python:
         if av["status"] == "consistente":
             texto = _("Os sete casos passaram numa cópia, não na produção inteira. Falta ver o relatório mensal da diretoria com a rotina nova. Eu confiro na primeira virada de mês.")
         elif av["status"] == "pendente":
-            texto = _("A bancada deixou casos sem comprovar: {casos}. Eu conferiria isso antes de pedir a próxima janela.").format(
+            texto = __("A bancada deixou casos sem comprovar: {casos}. Eu conferiria isso antes de pedir a próxima janela.").format(
                 casos="; ".join(__(p) for p in av["pendencias"][:2]))
         elif av["status"] == "revisao":
             texto = _("A bancada registrou uma falha crítica. A correção vem antes de qualquer pedido de nova janela.")

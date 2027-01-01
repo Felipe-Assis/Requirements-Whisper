@@ -62,7 +62,7 @@ label vn_reacao_startup:
 label vn_reacao_corporativo:
     show co_qualidade serious
     with None
-    show screen vn_folha(_("RF-03 · exceção da rotina RN-07"), _("Solução: “Encerrado automaticamente após 72 h sem retorno do solicitante”.\n\nNa trilha, autor: sistema."), _("Resposta de {nome} · anotação para revisão").format(nome=NOME_CO_SUPERVISORA))
+    show screen vn_folha(__("RF-03 · exceção da rotina RN-07"), __("Solução: “Encerrado automaticamente após 72 h sem retorno do solicitante”.\n\nNa trilha, autor: sistema."), __("Resposta de {nome} · anotação para revisão").format(nome=NOME_CO_SUPERVISORA))
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.{/i}"

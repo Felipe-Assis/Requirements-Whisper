@@ -134,7 +134,7 @@ init 1 python:
             return []
         return [{"id": "gente_doc_ficha", "titulo": _("ByeByeFumo · item novo na lista"),
                  "origem": _("Conversa com um paciente, fora do ambulatório"),
-                 "estado": _("Aceito na semana {n}").format(n=store.gente_vistos["ficha_projeto"]),
+                 "estado": __("Aceito na semana {n}").format(n=store.gente_vistos["ficha_projeto"]),
                  "corpo": __("O que o paciente já contou aparece para quem atende depois, com a data. Ninguém precisa contar de novo uma perda na família só porque mudou quem está no balcão.\n\nHeitor guarda o relato uma vez, ligado ao histórico. O nome de quem deu a ideia não entra na lista.")}]
 
 # ---------------- falta gente no time ----------------

@@ -98,9 +98,9 @@ init python:
             # Notifica nome amigável, se possível
             try:
                 nome = AMIGOS_DATA[contact_id]["name"]
-                renpy.notify(_("Contato adicionado: {nome}").format(nome=nome))
+                renpy.notify(__("Contato adicionado: {nome}").format(nome=nome))
             except:
-                renpy.notify(_("Contato adicionado: {nome}").format(nome=contact_id.replace('_',' ').capitalize()))
+                renpy.notify(__("Contato adicionado: {nome}").format(nome=contact_id.replace('_',' ').capitalize()))
         else:
             renpy.notify(_("Contato já adicionado."))
 
@@ -133,7 +133,7 @@ init python:
                 nome = AMIGOS_DATA[character_id]["name"]
             except:
                 nome = character_id.replace('_',' ').capitalize()
-            aviso = _("Pontos de amizade com {nome} +{amount} (Total: {new_value})").format(nome=nome, amount=amizade_fmt(amount), new_value=amizade_fmt(new_value))
+            aviso = __("Pontos de amizade com {nome} +{amount} (Total: {new_value})").format(nome=nome, amount=amizade_fmt(amount), new_value=amizade_fmt(new_value))
             if laco:
                 aviso += " " + __("Laço firme.")
             renpy.notify(aviso)

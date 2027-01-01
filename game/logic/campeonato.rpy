@@ -184,7 +184,7 @@ init python:
             erros.append(_("Tem jogo fora da reserva do Tomás, que vai das 16h às 17h."))
         for time in "ABCD":
             if site["recebimentos"].get(time, "pendente") == "pendente":
-                erros.append(_("Falta confirmação de {time}; versão pública não alterada.").format(time=__(COPA_TIMES[time])))
+                erros.append(__("Falta confirmação de {time}; versão pública não alterada.").format(time=__(COPA_TIMES[time])))
         if not site["formato"]:
             erros.append(_("Escolha como explicar o antigo e o novo horário."))
         return erros
@@ -205,26 +205,26 @@ init python:
 
     def copa_documento():
         site = copa_estado()
-        linhas = [__(COPA_REGULAMENTO), _("Política: {p}").format(p=_("ordem dos pedidos completos") if site["politica"] == "ordem_completos" else _("janela de recebimento e sorteio registrado") if site["politica"] == "janela_sorteio" else _("a combinar")),
-                  _("Versão pública: {v}. Consulta não altera publicação.").format(v=site["publica"]),
-                  _("Casos efetivamente conferidos:")]
+        linhas = [__(COPA_REGULAMENTO), __("Política: {p}").format(p=__("ordem dos pedidos completos") if site["politica"] == "ordem_completos" else __("janela de recebimento e sorteio registrado") if site["politica"] == "janela_sorteio" else __("a combinar")),
+                  __("Versão pública: {v}. Consulta não altera publicação.").format(v=site["publica"]),
+                  __("Casos efetivamente conferidos:")]
         for caso, resultado in site["casos"].items():
             linhas.append("%s — %s: %s" % (__(COPA_CASOS[caso]), resultado["autor"], __(resultado["resultado"])))
         for registro in site["historico"]:
-            linhas.append(_("v{v} · {estado} · semana {s} · {autor} · {motivo}").format(
-                v=registro["versao"], estado=registro["estado"], s=registro["quando"]["semana"],
-                autor=registro["autor"], motivo=registro["motivo"]))
+            linhas.append(__("v{v} · {estado} · semana {s} · {autor} · {motivo}").format(
+                v=registro["versao"], estado=__(registro["estado"]), s=registro["quando"]["semana"],
+                autor=registro["autor"], motivo=__(registro["motivo"])))
         for tentativa in site["tentativas"]:
-            linhas.append(_("Horário de teste: {h} · {estado} · conferência: {autor}").format(
+            linhas.append(__("Horário de teste: {h} · {estado} · conferência: {autor}").format(
                 h="%02d:%02d" % divmod(tentativa["horario"], 60),
-                estado=_("pendente: conflito ou fora da reserva") if tentativa["erros"] else _("dentro da reserva"), autor=tentativa["autor"]))
+                estado=__("pendente: conflito ou fora da reserva") if tentativa["erros"] else __("dentro da reserva"), autor=tentativa["autor"]))
         for pedido in site["pedidos_historico"]:
-            linhas.append(_("Pedido de teste {time}: {n} adultos · {canal} · {estado} · {autor}").format(
-                time=__(COPA_TIMES[pedido["time"]]), n=pedido["quantidade"], canal=pedido["canal"], estado=pedido["estado"], autor=pedido["autor"]))
-        linhas.append(_("Campo da revisão: {c}.").format(c=_("confirmado por Tomás") if site["campo"] else _("não solicitado")))
+            linhas.append(__("Pedido de teste {time}: {n} adultos · {canal} · {estado} · {autor}").format(
+                time=__(COPA_TIMES[pedido["time"]]), n=pedido["quantidade"], canal=__(pedido["canal"]), estado=__(pedido["estado"]), autor=pedido["autor"]))
+        linhas.append(__("Campo da revisão: {c}.").format(c=__("confirmado por Tomás") if site["campo"] else __("não solicitado")))
         for time, recebido in site["recebimentos"].items():
             linhas.append(__(COPA_TIMES[time]) + ": " + (_("aguardando resposta") if recebido == "pendente" else _("ciência confirmada por Renato")))
-        linhas.append(_("Ajuda: {a}. Crédito: {c}.").format(a=", ".join(site["ajudas"]) or _("nenhuma solicitada"), c=site["credito"] or _("não autorizado")))
+        linhas.append(__("Ajuda: {a}. Crédito: {c}.").format(a=", ".join(__(ajuda) for ajuda in site["ajudas"]) or __("nenhuma solicitada"), c=__(site["credito"]) if site["credito"] else __("não autorizado")))
         if site["externa"]:
             linhas.append(_("Relato posterior: a organização publicou v2 fora do seu encontro. Isso não conclui sua etapa nem acrescenta testes ao seu nome."))
         linhas.append(_("Resultados esportivos não registrados aqui. Recebimento de aviso não comprova presença na partida."))
