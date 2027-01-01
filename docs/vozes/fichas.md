@@ -2,7 +2,7 @@
 
 Gerado por `monta_fichas.py`. Não edite aqui: mude `fichas.json` ou `elenco.json` e rode de novo.
 
-São 71 pessoas; 50 já têm gravação de referência. Quem é cada uma está em [personagens](../personagens.md), que manda nos fatos. A idade serve para a voz e não entra na história.
+São 71 pessoas; 52 já têm gravação de referência. Quem é cada uma está em [personagens](../personagens.md), que manda nos fatos. A idade serve para a voz e não entra na história.
 
 ## Saúde
 
@@ -592,7 +592,7 @@ Risca o largo com Yasmin e marca com tampinhas o lugar do robô. 10 anos.
 - **Jeito de falar:** A definir na evo/criancas, com as falas reescritas.
 - **Evitar:** Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.
 - **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
-- **Gravação:** falta. Criar com os passos do README antes de gravar.
+- **Gravação:** [samuel.flac](matrizes/samuel.flac), criada por descrição no VoxCPM2. Tom entre 250 e 500 Hz.
 
 ### Seu Ademar (`favor_ademar`)
 
@@ -666,4 +666,4 @@ Escreve as tiras de "O robô sou eu" na sala de Aline e no largo da ladeira. 10 
 - **Jeito de falar:** A definir na evo/criancas, com as falas reescritas.
 - **Evitar:** Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.
 - **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
-- **Gravação:** falta. Criar com os passos do README antes de gravar.
+- **Gravação:** [yasmin.flac](matrizes/yasmin.flac), criada por descrição no VoxCPM2. Tom entre 270 e 520 Hz.

@@ -15,7 +15,7 @@ label favor_historia_catalogo(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.45, 0.35, 1.08, t=3.0)
         "{i}No balcão da Galeria Estação, o telefone toca. [NOME_FAVOR_SERGIO], que conserta e vende peças usadas, tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"
-        favor_sergio "A verde tá reservada. Não, não tenho uma igualzinha escondida!"
+        favor_sergio "A verde tá reservada. E não, não tem outra igualzinha escondida!"
         call convivencia_trocar_contato("favor_sergio")
         # A luminária fica no balcão, reservada; na volta o lugar dela está vazio.
         $ g3_objeto("sergio_luminaria", 1290, 672, 190, zorder=NO_MEIO_ZORDER)
