@@ -136,7 +136,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_coding "Código de teste também segue o padrão, hein. Qualquer dúvida, me chama." id scene_11_almoco_equipe_2c509335
                     hide developer_coding
-                "E essa IA já ajuda mesmo em hospital?":
+                "Curti essa ideia da IA! Tem algo bom pra eu ler?":
                     $ add_friendship_point("developer_ai", 1)
                     if get_friendship_point("developer_ai") >= 4:
                         show developer_ai positive at refeitorio_meio
@@ -196,7 +196,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_test "É verdade! E anota todo caso de erro, que depois fica muito mais fácil de corrigir." id scene_11_almoco_equipe_9b8961bc
                     hide developer_test
-                "Qual ataque vocês mais veem por aí?":
+                "Quais ataques eu devia aprender a reconhecer primeiro?":
                     $ add_friendship_point("developer_security", 1)
                     if get_friendship_point("developer_security") >= 4:
                         show developer_security serious at refeitorio_meio

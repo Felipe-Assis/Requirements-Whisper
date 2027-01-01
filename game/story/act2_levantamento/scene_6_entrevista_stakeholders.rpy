@@ -190,7 +190,7 @@ label scene_6_entrevista_stakeholders:
         "E o histórico dos pacientes, como vocês mantêm em dia?":
             doutora_1 "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão."
             doutora_2 "É, muita coisa a gente ainda anota no papel, e depois eu tenho que digitar. Ia ser ótimo poder anexar arquivo e ver a data da última atualização do histórico."
-        "E com álcool, cigarro e outras drogas, tem alguma coisa dando problema?":
+        "Sobre álcool, cigarro e outras drogas, tem coisa faltando na ficha?":
             doutora_2 "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar."
             doutora_1 "E para mim seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir e quem já parou de fumar."
 

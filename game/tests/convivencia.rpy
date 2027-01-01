@@ -330,7 +330,7 @@ testsuite convivencia:
         $ rw_cv_passado_sergio("vitrine")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Duvido que você consiga olhar sem pôr preço"
+        click "Duvido que você consiga olhar sem procurar defeito"
         advance until "A luminária verde já foi. Deixei a história lá e escrevi ‘Já entregue’ do lado."
         assert eval not convivencia_assuntos
         advance until screen "choice"

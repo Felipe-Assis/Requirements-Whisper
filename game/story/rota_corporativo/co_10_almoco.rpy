@@ -68,7 +68,7 @@ label co_10_almoco:
                 $ corp_foco("co_legado", 1.20, t=2.6, desfoque=4.0)
                 co_legado "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria."
                 $ cam25_sai()
-            "O que é esse tal de post-mortem?":
+            "Já ouvi falar de post-mortem. O que é isso?":
                 co_qualidade "É a reunião que a gente faz depois de um incidente. Conta o que aconteceu, hora a hora, e procura o que falhou no processo, em vez de procurar um culpado."
                 co_qualidade "Se a pessoa tem medo de ser punida, ela esconde o erro, e a gente nunca fica sabendo o que consertar."
 

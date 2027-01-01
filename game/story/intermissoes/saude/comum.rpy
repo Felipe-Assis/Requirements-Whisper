@@ -672,7 +672,7 @@ label im_saude_fio_doutora_2_1:
     show doutora_2 positive at sa_lugar(center_zoom)
     doutora_2 "E na sétima deu certo. Sabe o que mudou? Uma enfermeira do posto ligava pra ele toda semana, só pra perguntar como ele tava."
     menu (tipo="conversa"):
-        "Ele soube que a senhora virou médica por isso?":
+        "Ele chegou a saber que a senhora virou médica?":
             doutora_2 "Soube! Ele foi na minha formatura, sem cigarro no bolso, e chorou mais do que eu."
         "O que essa enfermeira fazia de tão especial?":
             doutora_2 "Ela não esquecia dele, só isso. Parece pouco, mas pra quem tá tentando parar é quase tudo."
