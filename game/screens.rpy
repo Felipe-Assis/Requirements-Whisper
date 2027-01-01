@@ -619,7 +619,7 @@ screen navegacao_itens():
 
     if main_menu:
 
-        textbutton _("Começar") action Start() id "nav_comecar"
+        textbutton _("Começar") action titulo_acao("nav_comecar", Start()) hovered titulo_avisa unhovered titulo_avisa id "nav_comecar"
 
     else:
 
@@ -627,14 +627,14 @@ screen navegacao_itens():
 
         textbutton _("Salvar") action ShowMenu("save")
 
-    textbutton _("Carregar") action ShowMenu("load") id "nav_carregar"
+    textbutton _("Carregar") action titulo_acao("nav_carregar", ShowMenu("load")) hovered titulo_avisa unhovered titulo_avisa id "nav_carregar"
 
-    textbutton _("Preferências") action ShowMenu("preferences") id "nav_preferencias"
+    textbutton _("Preferências") action titulo_acao("nav_preferencias", ShowMenu("preferences")) hovered titulo_avisa unhovered titulo_avisa id "nav_preferencias"
 
     ## Só depois do primeiro final, para não anunciar nada a quem está começando.
     if main_menu and finais_album_total()[0]:
 
-        textbutton _("Finais vistos") action Show("finais_album") id "nav_finais"
+        textbutton _("Finais vistos") action titulo_acao("nav_finais", Show("finais_album")) hovered titulo_avisa unhovered titulo_avisa id "nav_finais"
 
     if _in_replay:
 
@@ -644,18 +644,18 @@ screen navegacao_itens():
 
         textbutton _("Menu principal") action MainMenu()
 
-    textbutton _("Sobre") action ShowMenu("about") id "nav_sobre"
+    textbutton _("Sobre") action titulo_acao("nav_sobre", ShowMenu("about")) hovered titulo_avisa unhovered titulo_avisa id "nav_sobre"
 
     if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
         ## Help isn't necessary or relevant to mobile devices.
-        textbutton _("Ajuda") action ShowMenu("help") id "nav_ajuda"
+        textbutton _("Ajuda") action titulo_acao("nav_ajuda", ShowMenu("help")) hovered titulo_avisa unhovered titulo_avisa id "nav_ajuda"
 
     if renpy.variant("pc"):
 
         ## The quit button is banned on iOS and unnecessary on Android and
         ## Web.
-        textbutton _("Sair") action Quit(confirm=not main_menu) id "nav_sair"
+        textbutton _("Sair") action titulo_acao("nav_sair", Quit(confirm=not main_menu)) hovered titulo_avisa unhovered titulo_avisa id "nav_sair"
 
 
 ## Main Menu screen ############################################################
@@ -670,6 +670,10 @@ screen main_menu():
     tag menu
 
     $ maior = texto_maior_ativo()
+
+    on ("show", "replace") action SetField(titulo_vida, "toque", None)
+    if titulo_vida.toque:
+        timer TITULO_TOQUE action Function(titulo_abre)
 
     add titulo_varanda
     add TITULO_VEU xysize (config.screen_width, config.screen_height)
@@ -694,8 +698,8 @@ screen main_menu():
         vbox:
             style_prefix ("titulo_maior" if maior else "titulo")
             id "titulo_opcoes"
-            # No navegador do celular, a borda esquerda é do botão ≡ da página (tools/web_retoma.py).
-            xpos (120 if renpy.variant("web") and renpy.variant("touch") else 46)
+            # No navegador, a borda esquerda é do botão ≡ da página (tools/web_retoma.py).
+            xpos titulo_margem()
             yalign 0.42
             use navegacao_itens
 
@@ -728,11 +732,13 @@ style titulo_button:
     variant "touch"
     yminimum 112
     hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-22)
+    selected_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-22)
 
 style titulo_button_text is text:
     font gui.interface_text_font
     color "#f6edd8"
     hover_color "#ffdc82"
+    selected_color "#ffdc82"
     outlines [(2, "#04191fb0", 0, 1)]
     size 36
     yalign 0.5
@@ -751,6 +757,7 @@ style titulo_maior_button:
     variant "touch"
     yminimum 112
     hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-18)
+    selected_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-18)
 
 style titulo_maior_button_text:
     size 44

@@ -16,12 +16,15 @@ define TITULO_OBJETOS = {
     "nav_ajuda": dict(nome="celular", onde=(1352, 458, 195, 190), origem=(1420, 590, 151), ganho=1.0, soma=(.62, .54, .40), tempo=.4),
     "nav_sair": dict(nome="mochila", onde=(222, 501, 298, 411), origem=(385, 660, 256), ganho=1.38, soma=(.12, .075, .02), tempo=.5),
 }
-define TITULO_VEU = "gui/titulo/veu_toque.webp" if renpy.variant("touch") else "gui/titulo/veu.webp"
+# No navegador a coluna recua para o botão da página e entra na mochila: o véu de lá é o largo, como no toque.
+define TITULO_VEU = "gui/titulo/veu_toque.webp" if renpy.variant("touch") or renpy.variant("web") else "gui/titulo/veu.webp"
 define TITULO_ENTRA = .3
 define TITULO_SAI = .6
 # Quanto o resto do quadro recua, e quanto espera para voltar: passar depressa pela lista não faz a tela piscar.
 define TITULO_RECUA = .20
 define TITULO_ESPERA = .2
+# No toque, quanto a opção fica marcada antes de a tela trocar.
+define TITULO_TOQUE = .15
 
 # Recorte na pintura (x, y), até onde vai para cada lado, segundos de uma ponta à outra.
 define TITULO_BARCOS = [
@@ -36,6 +39,8 @@ init 3 python:
         preso = None
         # O traço dourado só se desenha na primeira vez que o menu aparece, não a cada volta de um submenu.
         desenhado = False
+        # (opção, ação) do dedo que acabou de soltar; a tela abre a ação em seguida.
+        toque = None
 
         def agora(self):
             if self.preso is not None:
@@ -45,18 +50,83 @@ init 3 python:
             return renpy.display.core.get_time() - self.inicio
 
         def recomeca(self):
-            self.desenhado = False
+            self.desenhado, self.toque = False, None
 
     titulo_vida = TituloVida()
     config.start_callbacks.append(titulo_vida.recomeca)
 
     def titulo_foco():
-        """A opção em que o mouse, o teclado, o controle ou o dedo está. O motor não avisa o foco que já vem com a tela."""
+        """A opção em que o mouse, o teclado, o controle ou o dedo está."""
+        if titulo_vida.toque:
+            return titulo_vida.toque[0]
         quem = renpy.display.focus.get_focused()
         if quem is None or not renpy.get_screen("main_menu"):
             return None
         # O id de um textbutton é o da letra, que fica dentro do botão.
         return next((i for i in TITULO_OBJETOS if renpy.get_widget("main_menu", i) in (quem, getattr(quem, "child", quem))), None)
+
+    def titulo_avisa():
+        """O foco entrou numa opção ou saiu dela. Com a varanda parada, só isto pede outro desenho."""
+        renpy.redraw(titulo_varanda, 0)
+
+    class TituloToque(Action, FieldEquality):
+        """Ao soltar o dedo o motor já tira o foco: a opção fica escolhida por um instante, e só então a ação acontece."""
+        identity_fields = ["acao"]
+        equality_fields = ["quem"]
+
+        def __init__(self, quem, acao):
+            self.quem, self.acao, self.alt = quem, acao, getattr(acao, "alt", None)
+
+        def __call__(self):
+            if not renpy.get_screen("main_menu"):
+                return renpy.run(self.acao)
+            if not titulo_vida.toque:
+                titulo_vida.toque = (self.quem, self.acao)
+                renpy.restart_interaction()
+
+        def get_selected(self):
+            return titulo_vida.toque[0] == self.quem if titulo_vida.toque else renpy.is_selected(self.acao)
+
+        def get_sensitive(self):
+            return renpy.is_sensitive(self.acao)
+
+    def titulo_acao(quem, acao):
+        return TituloToque(quem, acao) if main_menu and renpy.variant("touch") else acao
+
+    def titulo_abre():
+        acao = titulo_vida.toque and titulo_vida.toque[1]
+        titulo_vida.toque = None
+        return renpy.run(acao)
+
+    # Quantas unidades do jogo o botão ≡ cobre a partir da borda esquerda do quadro, contando a área segura.
+    # Em pé o botão sobe para fora do quadro e não cobre nada. Ao girar o aparelho, a página pede outra medida.
+    TITULO_PAGINA = """(function () {
+        if (!window.rwTituloOuve) {
+            let espera = 0;
+            window.rwTituloOuve = () => { clearTimeout(espera); espera = setTimeout(() => renpy_exec("renpy.store.titulo_pagina_mudou()"), 200); };
+            window.addEventListener('resize', window.rwTituloOuve);
+        }
+        const botao = document.getElementById('ContextButton'), canvas = document.getElementById('canvas');
+        if (!botao || !canvas) return 0;
+        const b = botao.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+        const w = Math.min(c.width, c.height * 16 / 9), h = w * 9 / 16, x = c.left + (c.width - w) / 2, y = c.top + (c.height - h) / 2;
+        if (!w || !b.width || b.bottom <= y || b.top >= y + h) return 0;
+        return Math.max(0, Math.ceil((b.right - x) * 1920 / w));
+    })()"""
+
+    def titulo_pagina_mudou():
+        if renpy.get_screen("main_menu"):
+            renpy.restart_interaction()
+
+    def titulo_botao_pagina():
+        if not renpy.emscripten:
+            return 0
+        import emscripten
+        return emscripten.run_script_int(TITULO_PAGINA)
+
+    def titulo_margem():
+        """Onde começa a coluna das opções."""
+        return max(120 if renpy.variant("web") and renpy.variant("touch") else 46, titulo_botao_pagina() + 4)
 
     def titulo_orelhas(tempo):
         """Ângulo de cada orelha. A cada 9 a 15 segundos uma delas dá dois toques rápidos."""
@@ -84,19 +154,19 @@ init 3 python:
             self.parado = Transform(arte, fit="cover", xysize=(config.screen_width, config.screen_height), align=(.5, .5))
             self.modelo, self.focos, self.luzes, self.aceso, self.visto, self.anda = None, {}, {}, None, None, False
             self.escuro, self.solto = 0., 0.
+            self.mascaras = [Image("gui/titulo/%s.webp" % f) for f in ("mexe", "longe", "agua_limpa", "manchas")]
+            self.barcos = {b[0]: Image("gui/titulo/%s.webp" % b[0]) for b in TITULO_BARCOS}
+            self.luz = {quem: [Image("gui/titulo/%s_%s.webp" % (f, d["nome"])) for f in (("luz", "risco") if "papel" in d else ("luz", "luz"))]
+                for quem, d in TITULO_OBJETOS.items()}
 
         def visit(self):
-            figuras = ["mexe", "longe", "agua_limpa", "manchas"] + [b[0] for b in TITULO_BARCOS]
-            figuras += ["luz_" + d["nome"] for d in TITULO_OBJETOS.values()] + ["risco_mapa", "risco_caderno"]
-            return [self.parado, self.arte] + [Image("gui/titulo/%s.webp" % f) for f in figuras]
+            # Parada, a tela não carrega o que só serve ao movimento.
+            move = self.mascaras + list(self.barcos.values()) if im_animacoes_ligadas() and RW_MOVIMENTO_PROGRAMAS.get("rw.titulo", True) else []
+            return [self.parado, self.arte] + move + [i for par in self.luz.values() for i in par]
 
-        def event(self, ev, x, y, st):
-            # Sem movimento nada pede outro desenho; aqui se percebe que o foco ou a preferência mudou.
-            if not self.anda:
-                if im_animacoes_ligadas() and rw_movimento_programa("rw.titulo") or titulo_foco() != self.aceso:
-                    renpy.redraw(self, 0)
-                    renpy.redraw(titulo_letreiro, 0)
-                renpy.timeout(.1)
+        def per_interact(self):
+            # A tela acabou de chegar, ou uma preferência mudou: o primeiro desenho confere de novo.
+            renpy.redraw(self, 0)
 
         def acende(self, anda):
             """Passa o tempo na luz de cada objeto: {id: [até onde a luz chegou, força]}."""
@@ -133,22 +203,23 @@ init 3 python:
             if anda:
                 if self.modelo is None:
                     self.modelo = Model(size=(largura, altura)).shader("rw.titulo").texture(self.arte)
-                    for figura in ("mexe", "longe", "agua_limpa", "manchas"):
-                        self.modelo.texture(Image("gui/titulo/%s.webp" % figura))
+                    for figura in self.mascaras:
+                        self.modelo.texture(figura)
                 self.modelo.uniform("u_rw_tempo", tempo % RW_MOVIMENTO_CICLO).uniform("u_ti_orelhas", titulo_orelhas(tempo))
                 rv.blit(self.modelo.render(largura, altura, 0, 0), (0, 0))
                 for barco in TITULO_BARCOS:
                     self.navega(rv, tempo, escala, *barco)
             else:
                 rv.blit(renpy.render(self.parado, largura, altura, st, at), (0, 0))
-            if self.luzes or self.escuro:
+            # Sem o programa da luz nada se acende, e então o resto também não recua: a marca fica só na opção.
+            if (self.luzes or self.escuro) and rw_movimento_programa("rw.titulo_luz"):
                 self.ilumina(rv, escala)
             if anda:
                 renpy.redraw(self, 0)
             return rv
 
         def navega(self, rv, tempo, escala, nome, x, y, antes, depois, leva):
-            desenho = renpy.render(Image("gui/titulo/%s.webp" % nome), 200, 200, 0, 0)
+            desenho = renpy.render(self.barcos[nome], 200, 200, 0, 0)
             w, h = desenho.get_size()
             dx, lado = titulo_barco(tempo, antes, depois, leva)
             lado = math.copysign(max(.12, abs(lado)), lado)
@@ -166,16 +237,13 @@ init 3 python:
             escuro.add_uniform("u_renpy_alpha", TITULO_RECUA * rw_liso(self.escuro))
             escuro.add_uniform("u_renpy_over", 1.0)
             rv.blit(escuro, (0, 0))
-            if not rw_movimento_programa("rw.titulo_luz"):
-                return
             for quem, (abre, forca) in self.luzes.items():
                 d = TITULO_OBJETOS[quem]
                 x, y, w, h = d["onde"]
                 tam = int(w * escala + .5), int(h * escala + .5)
                 if quem not in self.focos:
-                    risco = "risco_" + d["nome"] if "papel" in d else "luz_" + d["nome"]
                     m = Model(size=tam).shader("rw.titulo_luz").texture(self.arte)
-                    m.texture(Image("gui/titulo/luz_%s.webp" % d["nome"])).texture(Image("gui/titulo/%s.webp" % risco))
+                    m.texture(self.luz[quem][0]).texture(self.luz[quem][1])
                     m.uniform("u_rw_onde", tuple(map(float, d["onde"]))).uniform("u_ti_origem", tuple(map(float, d["origem"])))
                     m.uniform("u_ti_soma", d["soma"] + (d["ganho"],)).uniform("u_ti_papel", d.get("papel", (0., 0., 0.)) + (d.get("linha", 0.),))
                     self.focos[quem] = m
@@ -190,24 +258,30 @@ init 3 python:
             super(RwLetreiro, self).__init__(**properties)
             self.lugar, self.modelos, self.desde = (x, y), None, -9.
 
+            self.figuras = [Image("gui/titulo/%s.webp" % f) for f in ("traco", "nome")]
+            self.manchas = Image("gui/titulo/manchas.webp")
+
         def visit(self):
-            return [Image("gui/titulo/%s.webp" % f) for f in ("nome", "traco", "manchas")]
+            return self.figuras + ([self.manchas] if im_animacoes_ligadas() and RW_MOVIMENTO_PROGRAMAS.get("rw.titulo_nome", True) else [])
+
+        def per_interact(self):
+            renpy.redraw(self, 0)
 
         def render(self, width, height, st, at):
             largura, altura = self.TAM
             rv = renpy.Render(largura, altura)
             if not im_animacoes_ligadas() or not rw_movimento_programa("rw.titulo_nome"):
                 titulo_vida.desenhado = True
-                for figura in ("traco", "nome"):
-                    rv.blit(renpy.render(Transform("gui/titulo/%s.webp" % figura, xysize=self.TAM), largura, altura, 0, 0), (0, 0))
+                for figura in self.figuras:
+                    rv.blit(renpy.render(Transform(figura, xysize=self.TAM), largura, altura, 0, 0), (0, 0))
                 return rv
             if not titulo_vida.desenhado:
                 self.desde, titulo_vida.desenhado = titulo_vida.agora(), True
             if self.modelos is None:
                 k = 1672. / config.screen_width
-                self.modelos = [Model(size=self.TAM).shader("rw.titulo_nome").texture(Image("gui/titulo/%s.webp" % f)).texture(
-                    Image("gui/titulo/manchas.webp")).uniform("u_rw_onde", (self.lugar[0] * k, self.lugar[1] * k, largura * k, altura * k))
-                    for f in ("traco", "nome")]
+                self.modelos = [Model(size=self.TAM).shader("rw.titulo_nome").texture(f).texture(
+                    self.manchas).uniform("u_rw_onde", (self.lugar[0] * k, self.lugar[1] * k, largura * k, altura * k))
+                    for f in self.figuras]
             for i, modelo in enumerate(self.modelos):
                 modelo.uniform("u_rw_tempo", titulo_vida.agora() % RW_MOVIMENTO_CICLO)
                 modelo.uniform("u_ti_traco", 2. if i else .20 + .70 * rw_liso((titulo_vida.agora() - self.desde - .45) / .95))

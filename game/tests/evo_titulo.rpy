@@ -98,6 +98,66 @@ init 5 python:
             del store.rw_ti_total
         renpy.restart_interaction()
 
+    RW_TI_PROGRAMAS = ["rw.titulo", "rw.titulo_luz", "rw.titulo_nome"]
+
+    def rw_ti_recusa(sim):
+        """Faz a placa recusar os programas da tela de título, pelo mesmo caminho de uma recusa de verdade."""
+        cache = renpy.display.draw.shader_cache
+        cache.__dict__.pop("get", None)
+        for nome in RW_TI_PROGRAMAS:
+            RW_MOVIMENTO_PROGRAMAS.pop(nome, None)
+        if sim:
+            pega = cache.get
+            def get(nomes, *args, **kwargs):
+                if set(nomes) & set(RW_TI_PROGRAMAS):
+                    raise Exception("recusa forçada pelo teste")
+                return pega(nomes, *args, **kwargs)
+            cache.get = get
+        renpy.restart_interaction()
+
+    def rw_ti_margem(unidades):
+        """O que a página responderia: quanto o botão ≡ cobre."""
+        if not hasattr(store, "rw_ti_pagina"):
+            store.rw_ti_pagina = titulo_botao_pagina
+        store.titulo_botao_pagina = store.rw_ti_pagina if unidades is None else lambda: unidades
+        renpy.restart_interaction()
+
+    class RwTiSono(object):
+        """Conta quem desenha, pede desenho ou marca despertador enquanto a tela descansa."""
+        def __init__(self):
+            self.conta = {"desenhos": 0, "pedidos": 0, "despertadores": 0}
+            self.antes = (titulo_varanda.render, titulo_letreiro.render, renpy.redraw, renpy.timeout)
+            titulo_varanda.render = self.soma("desenhos", titulo_varanda.render)
+            titulo_letreiro.render = self.soma("desenhos", titulo_letreiro.render)
+            renpy.redraw = self.soma("pedidos", renpy.redraw)
+            renpy.timeout = self.soma("despertadores", renpy.timeout)
+
+        def soma(self, nome, faz):
+            def conta(*args, **kwargs):
+                self.conta[nome] += 1
+                return faz(*args, **kwargs)
+            return conta
+
+        def fim(self):
+            del titulo_varanda.render, titulo_letreiro.render
+            renpy.redraw, renpy.timeout = self.antes[2:]
+
+    class RwTiToque(object):
+        """Quantos quadros desenhados, e por quanto tempo, mostram a opção escolhida com a tela de título ainda aberta."""
+        def __init__(self, quem):
+            self.quem, self.quadros, self.visto, self.comeco, self.durou = quem, 0, None, None, 0.
+            config.periodic_callbacks.append(self)
+
+        def __call__(self):
+            quadro = renpy.display.interface.frame_time
+            letra = renpy.get_widget("main_menu", self.quem) if renpy.get_screen("main_menu") else None
+            if not titulo_vida.toque or not letra or quadro == self.visto or not letra.style.prefix.startswith("selected"):
+                return
+            if self.comeco is None:
+                # Sem foto aqui: ela demora mais que o próprio toque.
+                self.comeco = quadro
+            self.visto, self.quadros, self.durou = quadro, self.quadros + 1, quadro - self.comeco
+
     class RwTiPassada(object):
         """O foco correndo pela lista; guarda o escuro do quadro e a força da luz mais forte."""
         def __init__(self, quem):
@@ -165,6 +225,8 @@ testsuite evo_titulo:
         pause 0.6
 
     after testcase:
+        $ rw_ti_recusa(False)
+        $ rw_ti_margem(None)
         run Hide("rw_ti_fundo")
         $ rw_ti_mostrar_finais(False)
         $ titulo_vida.preso = None
@@ -230,6 +292,25 @@ testsuite evo_titulo:
         $ print("RW_TI contraste", {k: round(min(p[k] for p in rw_ti_p), 2) for k in rw_ti_c})
         assert eval min(min(p.values()) for p in rw_ti_p) >= 4.5
 
+    testcase botao_da_pagina:
+        # A coluna recuada para o botão ≡ num celular de 568 x 320, o mais estreito: 149 unidades. Também cabe e se lê.
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_ti_mostrar_finais(True)
+        $ rw_ti_margem(149)
+        pause 0.8
+        $ rw_ti_cap("recuado" + ("_maior" if maior else ""))
+        assert eval min(x for x, _y, _w, _h in rw_ti_opcoes().values()) >= 150
+        assert eval rw_ti_sobrepostas() == [] and rw_ti_fora() == []
+        $ rw_ti_c = {k: v for k, v in rw_ti_caixas().items() if k != "nome"}
+        run Show("rw_ti_fundo")
+        $ titulo_vida.preso = 31.
+        pause 0.4
+        $ rw_ti_p = rw_ti_contraste(rw_ti_foto(), rw_ti_c)
+        $ print("RW_TI recuado", maior, {k: round(v, 2) for k, v in rw_ti_p.items()})
+        # O recuo só existe no navegador, que tem o véu mais largo.
+        assert eval min(rw_ti_p.values()) >= 4.5 or not (renpy.variant("touch") or renpy.variant("web"))
+
     testcase opcao_acende_objeto:
         parameter quem = ["nav_comecar", "nav_carregar", "nav_preferencias", "nav_finais", "nav_sobre", "nav_ajuda", "nav_sair"]
         $ rw_ti_mostrar_finais(True)
@@ -251,8 +332,9 @@ testsuite evo_titulo:
             assert eval titulo_varanda.luzes == {}
             # O mouse acende do mesmo jeito.
             move id quem
-            pause 0.5
-            assert eval titulo_foco() == quem and list(titulo_varanda.luzes) == [quem] and titulo_varanda.luzes[quem][1] == 1.
+            # A luz anda no máximo 0,1 s por quadro: espera ela chegar, e não um tempo fixo.
+            pause until eval titulo_foco() == quem and titulo_varanda.luzes.get(quem, [0, 0])[1] == 1. timeout 5.0
+            assert eval list(titulo_varanda.luzes) == [quem]
             move pos (1000, 30)
 
     testcase passar_depressa_nao_pisca:
@@ -294,9 +376,17 @@ testsuite evo_titulo:
         pause until screen "main_menu"
 
     testcase um_clique_abre:
-        # Um clique ou um toque basta; a luz não pede um segundo.
+        # Um clique ou um toque basta, mesmo com o dedo descendo e subindo no mesmo quadro.
+        # No toque a opção aparece marcada antes de a tela trocar, e outro toque nesse instante não conta.
+        $ rw_ti_d = RwTiToque("nav_sobre")
         click id "nav_sobre"
         pause until screen "about"
+        $ config.periodic_callbacks.remove(rw_ti_d)
+        $ print("RW_TI toque: marcada em %d quadros, por %.2f s" % (rw_ti_d.quadros, rw_ti_d.durou))
+        assert eval titulo_vida.toque is None
+        if eval renpy.variant("touch"):
+            # O teste só olha a cada 0,05 s: a marca real dura até 0,1 s a mais do que ele vê.
+            assert eval rw_ti_d.quadros >= 2 and .05 <= rw_ti_d.durou < .5
         keysym "K_ESCAPE"
         pause until screen "main_menu"
 
@@ -340,6 +430,64 @@ testsuite evo_titulo:
         assert eval rw_ti_muda(rw_ti_a, rw_ti_b, (480, 640, 840, 860), 5)[1] > .2
         pause 0.8
         assert eval rw_ti_muda(rw_ti_b, rw_ti_foto(), (0, 0, 1672, 941), 5) == (0., 0.)
+
+    testcase parada_ninguem_acorda:
+        parameter porque = ["preferencia", "programa"]
+        # Sem movimento, ou sem o programa de vídeo, nada pede desenho nem despertador até o foco mudar.
+        if eval porque == "preferencia":
+            $ persistent.vida_movimento = False
+        else:
+            $ rw_ti_recusa(True)
+        $ renpy.display.focus.clear_focus()
+        run ShowMenu("main_menu")
+        move pos (1000, 30)
+        pause 1.0
+        $ rw_ti_s = RwTiSono()
+        pause 2.0
+        $ rw_ti_s.fim()
+        $ print("RW_TI sono", porque, rw_ti_s.conta)
+        assert eval rw_ti_s.conta == {"desenhos": 0, "pedidos": 0, "despertadores": 0}
+        # O mouse e o teclado continuam marcando a opção.
+        move id "nav_carregar"
+        pause 0.4
+        assert eval titulo_varanda.aceso == "nav_carregar"
+        keysym "K_DOWN"
+        pause 0.4
+        assert eval titulo_varanda.aceso == "nav_preferencias"
+        move pos (1000, 30)
+        pause 0.4
+        assert eval titulo_varanda.aceso is None
+        $ rw_ti_recusa(False)
+
+    testcase so_carrega_o_que_usa:
+        $ rw_ti_v = titulo_varanda.visit()
+        assert eval all(i in rw_ti_v for i in titulo_varanda.mascaras + list(titulo_varanda.barcos.values()))
+        # As mesmas imagens, e não outras a cada quadro.
+        assert eval [id(i) for i in rw_ti_v] == [id(i) for i in titulo_varanda.visit()]
+        $ persistent.vida_movimento = False
+        $ rw_ti_v = titulo_varanda.visit() + titulo_letreiro.visit()
+        assert eval not any(i in rw_ti_v for i in titulo_varanda.mascaras + list(titulo_varanda.barcos.values()))
+
+    testcase sem_programa_de_video:
+        # A placa recusou os três programas: ficam a pintura, o letreiro e o menu, com a opção marcada.
+        $ rw_ti_mostrar_finais(True)
+        $ rw_ti_recusa(True)
+        run ShowMenu("main_menu")
+        $ renpy.set_focus("main_menu", "nav_comecar")
+        pause 1.0
+        assert eval [RW_MOVIMENTO_PROGRAMAS[n] for n in RW_TI_PROGRAMAS] == [False] * 3
+        assert eval titulo_foco() == "nav_comecar" and not titulo_varanda.anda
+        $ rw_ti_cap("sem_programa")
+        assert eval rw_ti_sobrepostas() == []
+        $ rw_ti_c = {k: v for k, v in rw_ti_caixas().items() if k != "nome"}
+        # O letreiro está lá: letras claras sobre a parede escura.
+        $ rw_ti_a = rw_ti_foto()
+        assert eval max(rw_ti_luminancia(rw_ti_a.get_at((x, 130))) for x in range(60, 480)) > .7
+        run Show("rw_ti_fundo")
+        pause 0.4
+        $ rw_ti_p = rw_ti_contraste(rw_ti_foto(), rw_ti_c)
+        $ print("RW_TI sem programa", {k: round(v, 2) for k, v in rw_ti_p.items()})
+        assert eval min(rw_ti_p.values()) >= 4.5
 
 # Não é prova: grava os quadros do filme de demonstração.
 testsuite evo_titulo_filme:
