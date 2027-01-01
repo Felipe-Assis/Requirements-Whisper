@@ -54,7 +54,52 @@ init python:
         media = sum(delta) / len(delta)
         print("MOVIMENTO", nome, camera, mudou, round(media, 4), max(delta))
         assert media <= 45., (nome, camera, media)
+        rw_ciclo.soma(antes)
+        rw_ciclo.soma(depois)
         return mudou >= 10 and media >= .004
+
+    # Dois ou três níveis ninguém vê. Limites medidos em 8 s, com a câmera parada e andando: a luz larga dos lugares
+    # aprovados muda 8 níveis em 5,2% da grade ou mais; vapor, folha no vidro e LED mudam 16 níveis em 0,28% ou mais.
+    # O cinema escuro que parecia parado marcava 0,06% e zero.
+    RW_CICLO_LARGO, RW_CICLO_NITIDO = (8, .04), (16, .002)
+
+    def rw_adianta(segundos):
+        """Leva as luzes, o vento e o travelling a outro ponto do ciclo, sem esperar."""
+        inicio, posicao, velocidade = rw_movimento_marco
+        store.rw_movimento_marco = (inicio, posicao + segundos, velocidade)
+
+    class RwCiclo(python_object):
+        """Quanto cada ponto variou desde limpa(). Quem já se mexe na leitura curta não percorre o resto dos 8 s."""
+        def limpa(self):
+            self.faixa, self.voltas, self.espera, self.vive = {}, 0, 0., None
+
+        def soma(self, pontos):
+            for p, cor in pontos.items():
+                f = self.faixa.get(p)
+                self.faixa[p] = (cor, cor) if f is None else (tuple(map(min, f[0], cor)), tuple(map(max, f[1], cor)))
+
+        def percorre(self, nome, camera):
+            if self.vive is not None:
+                return True
+            agora = renpy.display.core.get_time()
+            if agora < self.espera:
+                return False
+            if self.voltas:
+                self.soma(rw_vivo_pontos())
+            faixas = [max(b - a for a, b in zip(*f)) for f in self.faixa.values()]
+            areas = [sum(f >= niveis for f in faixas) / float(len(faixas)) for niveis, _area in (RW_CICLO_LARGO, RW_CICLO_NITIDO)]
+            vive = areas[0] >= RW_CICLO_LARGO[1] or areas[1] >= RW_CICLO_NITIDO[1]
+            if vive or self.voltas == 5:
+                self.vive = vive
+                print("CICLO", nome, camera, *[round(100 * a, 2) for a in areas], self.voltas)
+                return True
+            # A luz da sala leva dez segundos: o primeiro salto cai perto do lado oposto do ciclo.
+            rw_adianta(1.5 if self.voltas else 4.)
+            self.voltas, self.espera = self.voltas + 1, agora + .12
+            return False
+
+    rw_ciclo = RwCiclo()
+    rw_ciclo.limpa()
 
     def rw_plano_gotas(fundo):
         # O mesmo instante sem e com gotas isola o vidro do vento e da luz.
@@ -90,7 +135,11 @@ testsuite vida_lugares:
         run Hide("quarto_ambiente")
         $ hud_avisos_limpar()
     before testcase:
+        $ cam25_sai(t=0)
+        $ rw_movimento_iniciar()
         $ _preferences.text_cps = 0
+        # A caixa de fala maior cobre parte da grade medida.
+        $ persistent.texto_maior = False
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
     teardown:
@@ -101,8 +150,12 @@ testsuite vida_lugares:
         parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")[(lambda p: slice(int(p[0]) - 1, None, int(p[1])))(__import__("os").environ.get("RW_PARTE", "1/1").split("/"))]
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
+        # Sem sorteio: a lâmpada que oscila uma vez por minuto não conta como vida do lugar.
+        $ ar_sossega(120)
         run Jump("rw_cena_viva")
         pause until "Uma cena."
+        $ rw_adianta(9.4 if isinstance(renpy.get_registered_image("bg " + fundo), RwRua) else 0)
+        $ rw_ciclo.limpa()
         pause 0.18
         assert eval im_animacoes_ligadas() and renpy.showing("bg " + fundo)
         $ rw_plano_antes = rw_vivo_pontos()
@@ -113,20 +166,25 @@ testsuite vida_lugares:
             pause 1.6
             $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, False)
         assert eval rw_plano_mexeu
+        pause until eval rw_ciclo.percorre(fundo, False)
+        assert eval rw_ciclo.vive
         run Jump("rw_cena_camera")
         pause until "Sem câmera."
         advance
         pause until "Uma cena."
         pause 0.22
         assert eval cam25_camera
+        $ rw_ciclo.limpa()
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
         $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, True)
         if eval not rw_plano_mexeu:
             pause 1.6
             $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, True)
-        $ cam25_sai(t=0)
         assert eval rw_plano_mexeu
+        pause until eval rw_ciclo.percorre(fundo, True)
+        $ cam25_sai(t=0)
+        assert eval rw_ciclo.vive
 
 testsuite vida_retorno:
     setup:

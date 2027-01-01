@@ -198,9 +198,12 @@ init 890 python:
         rw_claridade((640, 320, 420, 300), (.19, .115, .05)),
         rw_claridade((0, 330, 210, 190), (.085, .12, .17)),
         rw_claridade((0, 50, 260, 280), (.15, .085, .042)))
+    rw_luz_local("favor_galeria_balcao_g3", "planos/g3/galeria_balcao_fundo.webp",
+        rw_claridade((120, 420, 1300, 240), (.205, .17, .11)),
+        rw_claridade((1130, 60, 270, 320), (.19, .165, .115)))
     rw_luz_local("favor_galeria_balcao_g3_noite", "planos/g3/galeria_balcao_fundo_noite.webp",
-        rw_claridade((120, 430, 1300, 230), (.18, .115, .05)),
-        rw_claridade((1130, 60, 270, 320), (.16, .11, .055)))
+        rw_claridade((120, 420, 1300, 240), (.21, .134, .058)),
+        rw_claridade((1130, 60, 270, 320), (.19, .13, .065)))
     # O monitor bate na parede atrás de quem atende; o basculante fosco só clareia.
     rw_luz_local("saude_atendimento_noite", "evolucao/interiores/saude_atendimento_noite.png",
         rw_claridade((780, 270, 520, 330), (.08, .135, .19)),
