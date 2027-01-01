@@ -108,7 +108,7 @@ init 10 python hide:
     """)
     # Ar livre no fim da tarde.
     luzes((.975, .945, .925), 1, (33, 21, 8), .13, .4, .1, 1.8, """
-        favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde
+        favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde empresa_exterior_tarde
     """)
     luzes((.975, .94, .92), -1, (33, 21, 8), .13, .4, .1, 1.8, """
         praia_areia_tarde aterro_parque_tarde gente_campo_mar ladeira_laje_dourada
@@ -198,7 +198,7 @@ init 10 python hide:
     """)
     # Rua à noite com luz quente em volta: praça, jardim e largo.
     luzes((.93, .865, .84), -1, (31, 21, 6), .15, .24, .15, 1.0, """
-        favor_praca_noite cidade_calcada_noite favor_praca_feira_noite
+        favor_praca_noite cidade_calcada_noite favor_praca_feira_noite empresa_exterior_noite
         favor_praca_feira_ocupada_noite favor_jardim_joice_noite pontes_calcada_noite
     """)
     luzes((.93, .865, .84), 1, (31, 21, 6), .15, .24, .15, 1.0, """
@@ -291,7 +291,7 @@ init 10 python hide:
         gente_campo_beira gente_campo_gol
     """)
     luzes((.97, .975, .985), -1, (28, 23, 12), .12, .34, .15, 1.8, """
-        praia_areia_manha aterro_parque_dia
+        praia_areia_manha aterro_parque_dia empresa_exterior_manha
     """)
     # Dia nublado ou de chuva: claro e sem sol.
     luzes((.94, .95, .975), 1, (13, 13, 14), .09, .1, .3, 1.0, """

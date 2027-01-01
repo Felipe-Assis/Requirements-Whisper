@@ -185,8 +185,9 @@ copa_mesa_noite	Mesa da Copa no Aterro	noite	direita	teto	quente	forte	a arte mo
 creditos	-	a mesma arte o dia todo	-	-	-	nenhuma	tela dos créditos	-	nenhuma	ninguém em cena	0
 empresa_cafe_manha	Café da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 empresa_cafe_noite	Café da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
-empresa_exterior_manha	Fachada da Saúde	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
-empresa_exterior_noite	Fachada da Saúde	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+empresa_exterior_manha	Praça em frente à empresa	manhã	esquerda	esquerda	dourada	forte	a luz atravessa a copa à esquerda	sim	forte	os pés aparecem na calçada	0
+empresa_exterior_noite	Praça em frente à empresa	noite	esquerda	esquerda	quente	suave	a entrada iluminada fica à esquerda de quem fala	sim	forte	os pés aparecem na calçada	0
+empresa_exterior_tarde	Praça em frente à empresa	tarde	direita	direita	dourada	forte	as sombras das palmeiras caem para a esquerda	sim	forte	os pés aparecem na calçada	0
 escritorio_interior_manha	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
 escritorio_interior_noite	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 escritorio_interior_noite_ocupado	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0

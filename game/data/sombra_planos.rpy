@@ -55,6 +55,10 @@ init 10 python hide:
     pisos((150, 330), (26, 18, 34), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
     # Os pés encostam na mureta: a sombra corre pelo piso, rente a ela, sem subir na parede.
     pisos((330, 96), (40, 27, 50), .60, "ladeira_laje_dourada")
+    # Na praça da Saúde os pés ficam junto à borda da calçada, no limite do quadro.
+    pisos((555, 80), (49, 41, 52), .60, "empresa_exterior_manha")
+    pisos((-555, 80), (49, 41, 52), .60, "empresa_exterior_tarde")
+    pisos((480, 78), (23, 21, 36), .60, "empresa_exterior_noite")
     pisos((-555, 165), (49, 41, 52), .60, "cidade_calcada_manha cidade_calcada_centro_tarde")
     pisos((300, 110), (23, 21, 36), .36, "cidade_calcada_noite")
     pisos((210, 78), (28, 26, 34), .36, "cidade_calcada_chuva")

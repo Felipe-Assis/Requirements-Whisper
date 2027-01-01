@@ -54,6 +54,7 @@ image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png"
 
 # Empresa/Escritório - Exterior
 image bg empresa_exterior_manha = bg_cobrir("images/bg/empresa_exterior_manha.png")
+image bg empresa_exterior_tarde = bg_cobrir("images/bg/empresa_exterior_tarde.png")
 image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.png")
 
 # Escritório - Interior

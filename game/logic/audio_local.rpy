@@ -556,7 +556,6 @@ init 20 python:
         alias = {"bg torre_vertice_exterior_manha": "bg empresa_exterior_manha",
                  "bg torre_vertice_exterior_tarde": "bg empresa_exterior_manha",
                  "bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
-                 "bg empresa_exterior_tarde": "bg empresa_exterior_manha",
                  "bg republica_exterior_tarde": "bg republica_exterior_manha",
                  "bg startup_terraco_poente": "bg startup_terraco_dia",
                  "bg casarao_exterior_manha": "bg republica_exterior_manha",
