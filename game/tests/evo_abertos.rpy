@@ -70,9 +70,26 @@ init python:
         w, h = tela.get_size()
         return {(x, y): tela.get_at((w * x // 1600, h * y // 900))[:3] for x in range(8, 1600, 8) for y in range(8, 640, 8)}
 
+    def rw_aberto_ambiente():
+        """O lugar de fora que está na cena, também por baixo da luz e do reflexo de RwPlano."""
+        vivo = rw_movimento_ativo()
+        return vivo.parado if isinstance(vivo, RwPlano) else vivo
+
+    def rw_aberto_na_arte(p):
+        """O ponto da tela de 1600x900 que a câmera 2.5D mostra em p, com a câmera no neutro."""
+        cena = renpy.game.context().scene_lists
+        camera = getattr(cena.camera_transform.get("master"), "state", None)
+        if camera is None or not camera.perspective:
+            return p
+        # A projeção de frente_camera25, para o fundo.
+        d, longe = config.perspective[1], -cena.get_displayable_by_tag("master", "bg").state.zpos
+        ate = d + longe + (camera.zpos or 0)
+        return [c + (v - c + (desvio or 0) / 1.2 * d / ate) * ate / (d + longe)
+            for v, c, desvio in zip(p, (800, 450), (camera.xoffset, camera.yoffset))]
+
     def rw_aberto_partes():
         """{parte: pontos da tela de 1600x900}, pelas máscaras do lugar que está na cena."""
-        vivo = rw_movimento_ativo()
+        vivo = rw_aberto_ambiente()
         camadas = vivo.camadas()
         mascara, luzes, longe = [renpy.load_surface(camadas[i].filename) for i in (2, 7, 4)]
         x0, y0, largura = vivo.quadro
@@ -83,7 +100,8 @@ init python:
             return m.get_at((min(w - 1, int(x * w / 1536)), min(h - 1, int(y * h / 1024))))
         partes = {"ceu": [], "folha": [], "agua": [], "chao": []}
         for p in rw_aberto_pontos():
-            x, y = x0 - largura / 2.0 + p[0] * largura / 1600.0, topo + p[1] * largura / 1600.0
+            na_arte = rw_aberto_na_arte(p)
+            x, y = x0 - largura / 2.0 + na_arte[0] * largura / 1600.0, topo + na_arte[1] * largura / 1600.0
             r, g = cor(mascara, x, y)[:2]
             if r > 200:
                 partes["folha"].append(p)
@@ -110,7 +128,7 @@ init python:
 
     def rw_aberto_foto(nome=None):
         """Três fotos por momento; na última, com nome, a medida de cada parte."""
-        assert rw_movimento_ativo() is not None and not rw_movimento_ativo().falhou
+        assert rw_aberto_ambiente() is not None and not rw_aberto_ambiente().falhou and not rw_movimento_ativo().falhou
         store.rw_aberto_fotos.append(rw_aberto_pontos())
         if nome:
             store.rw_aberto_medidas[nome] = rw_aberto_mexeu(rw_aberto_partes(), *store.rw_aberto_fotos)
@@ -166,6 +184,35 @@ init python:
                 assert sum(abs(a - b) for a, b in zip(aqui, depois)) > 40, (t, x, y, aqui, depois)
         rw_aberto_sobe_e_desce()
 
+    def rw_aberto_fase(w):
+        """Deixa o bondinho do lugar em cena no segundo w da subida."""
+        lugar = rw_aberto_ambiente()
+        RW_RELOGIO.bonde, RW_RELOGIO.sobe = w - (lugar.lido - lugar.salto) % RW_BONDINHO_VOLTA, False
+
+    def rw_aberto_subindo():
+        """(altura, cor do vidro) da cabine que sobe, ou None se ela não está no céu; e a tela inteira, para comparar depois."""
+        lugar = rw_aberto_ambiente()
+        dados, tempo = RW_AMBIENTES[lugar.lugar], lugar.lido - lugar.salto
+        k, flecha = dados["bonde"]
+        s = rw_bondinho(tempo)
+        via, f = (dados["cabo"][0], 1 - s) if (tempo + RW_RELOGIO.bonde) % RW_BONDINHO_VOLTA < 42 else (dados["cabo"][1], s)
+        x, y = via[0] + (via[2] - via[0]) * f + 1.5 * k, via[1] + (via[3] - via[1]) * f + flecha * 4 * f * (1 - f) + 4.4 * k
+        mascara = renpy.load_surface(lugar.camadas()[2].filename)
+        if mascara.get_at((int(x), int(y)))[1] < 128:
+            return None
+        # O corte de 16:9 da arte, na tela inteira.
+        x0, y0, largura = lugar.quadro
+        tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
+        w, h = tela.get_size()
+        return y, (int((x - x0 + largura / 2) * w / largura), int((y - y0 + largura * .28125) * w / largura)), tela
+
+    def rw_aberto_sobe_na_fala(antes, depois):
+        # Duas fotos da mesma fala: a cabine está nas duas, mais alta na segunda, e o lugar de cada uma muda de cor.
+        if not antes or not depois or not depois[0] < antes[0] - 1:
+            return False
+        return all(sum(abs(a - b) for a, b in zip(*[foto[2].get_at(ponto)[:3] for foto in (antes, depois)])) > 40
+            for ponto in (antes[1], depois[1]))
+
     def rw_aberto_sobe_e_desce():
         # Uma cabine sobe enquanto a outra desce, e param nas estações.
         assert rw_bondinho(8.0) < rw_bondinho(20.0) < rw_bondinho(33.0) == rw_bondinho(41.0) == 1.0
@@ -217,7 +264,8 @@ testsuite evo_abertos:
     testcase vivo_depois_da_chegada:
         # Depois do clique, na segunda visita da mesma hora, ao carregar e com a câmera: nada congela.
         parameter lugar = ["praca_campus", "orla", "aterro", "pontes"]
-        parameter hora = [9, 17, 20]
+        # Às 18h o sol está baixo: a arte do Aterro é outra.
+        parameter hora = [9, 17, 18, 20]
         $ rw_aberto_lugar, rw_aberto_hora = lugar, hora
         $ chosen_job = "corporativo" if lugar == "aterro" else "saude"
         $ cenarios_fachadas_vistas = []
@@ -265,10 +313,14 @@ testsuite evo_abertos:
         $ rw_aberto_foto()
         pause 0.9
         $ rw_aberto_foto("camera")
-        assert eval ("chao" in rw_aberto_medidas["clique"]) == ((lugar, hora) == ("praca_campus", 17) or (lugar == "aterro" and hora != 20))
         $ print("ABERTO", lugar, hora, rw_aberto_medidas)
         run FileDelete("evo_abertos", confirm=False)
-        assert eval all(partes.get("folha", 99) > 20 and partes.get("ceu", 99) > 5 and partes.get("chao", 99) > 20 for partes in rw_aberto_medidas.values())
+        # As partes que cada lugar mostra a essa hora: uma que suma também reprova. Nuvem e sombra no chão andam devagar; parada, qualquer parte mede 0.
+        $ rw_aberto_espera = {"praca_campus": "ceu folha", "orla": "ceu folha agua", "aterro": "ceu folha agua", "pontes": "folha"}[lugar].split()
+        if eval (lugar == "praca_campus" and hora in (17, 18)) or (lugar == "aterro" and hora != 20):
+            $ rw_aberto_espera.append("chao")
+        assert eval sorted(rw_aberto_medidas) == ["camera", "carregou", "clique", "segunda"]
+        assert eval all(partes.get(nome, 0) > (5 if nome in ("ceu", "chao") else 20) for partes in rw_aberto_medidas.values() for nome in rw_aberto_espera)
 
     testcase vivo_na_historia:
         # As cenas da história que mostram a fachada sem passar pela chegada.
@@ -321,8 +373,8 @@ testsuite evo_abertos:
         pause 1.0
         $ rw_aberto_foto("camera")
         $ print("CENARIO", caso[0], rw_aberto_medidas)
-        assert eval all(partes.get(nome, 0) > (5 if nome == "ceu" else 20) for partes in rw_aberto_medidas.values() for nome in caso[1].split())
-        assert eval rw_movimento_ativo().chuva == (caso[0] == "favor_jardim_joice_chuva")
+        assert eval all(partes.get(nome, 0) > (5 if nome in ("ceu", "chao") else 20) for partes in rw_aberto_medidas.values() for nome in caso[1].split())
+        assert eval rw_aberto_ambiente().chuva == (caso[0] == "favor_jardim_joice_chuva")
 
     testcase conversa_ao_ar_livre:
         # Nos planos de conversa as folhas se mexem com a câmera e sem ela; o ônibus, o piso e o céu sem varal não.
@@ -363,6 +415,27 @@ testsuite evo_abertos:
         $ _preferences.transitions = 2
         $ RW_RELOGIO.bonde = 0.0
         $ (rw_aberto_cabines_vivo if arquivo in RW_VIVOS else rw_aberto_cabines)(arquivo)
+
+    testcase bondinho_sobe_na_fala:
+        # Escondidas as duas cabines (0, 27 e 38), uma entra no vão; à vista (12), nada pula; saindo (24), a seguinte não demora.
+        parameter fase = [0, 12, 24, 27, 38]
+        $ set_time(17, 45)
+        $ energia_semana = 8
+        run Jump("im_corporativo_s6_descansar_aterro")
+        pause until eval renpy.showing("bg aterro_parque_tarde") and rw_aberto_ambiente().lido is not None
+        pause 0.5
+        $ rw_aberto_fase(fase)
+        $ rw_aberto_bonde = RW_RELOGIO.bonde
+        advance until "bondinho sobe devagar"
+        pause (6.0 if fase == 24 else 4.0)
+        assert eval (RW_RELOGIO.bonde == rw_aberto_bonde) == (fase == 12)
+        $ rw_aberto_a = rw_aberto_subindo()
+        screenshot rw_insp.cap("bondinho_fala_%d_a" % fase)
+        pause 3.0
+        $ rw_aberto_b = rw_aberto_subindo()
+        screenshot rw_insp.cap("bondinho_fala_%d_b" % fase)
+        $ print("BONDINHO", fase, rw_aberto_a and rw_aberto_a[:2], rw_aberto_b and rw_aberto_b[:2])
+        assert eval rw_aberto_sobe_na_fala(rw_aberto_a, rw_aberto_b)
 
     testcase terraco_anoitece_com_quem_esta_nele:
         # A ação começa às 18h20 e é cobrada no fim: o terraço não fica no pôr do sol depois das 19h.

@@ -27,7 +27,13 @@ label rw_gesto_pausa:
 
 init python:
     def rw_gesto_sem_cabo():
-        return {p: c for p, c in rw_vivo_pontos().items() if not (680 <= p[0] <= 890 and 215 <= p[1] <= 310)}
+        # Nem a faixa de água: ela segue andando depois que a palmeira passa.
+        return {p: c for p, c in rw_vivo_pontos().items() if not (680 <= p[0] <= 890 and 215 <= p[1] <= 310)
+            and not (p[0] >= 540 and 432 <= p[1] <= 480)}
+
+    def rw_gesto_mudou(antes, depois):
+        """Os pontos que mudaram mais do que a claridade e o reflexo da janela mudam."""
+        return [p for p, c in antes.items() if max(abs(i - j) for i, j in zip(c, depois[p])) > 16]
 
     def rw_gesto_claro(pontos, x0, x1):
         v = [sum(c) for (x, y), c in pontos.items() if x0 <= x < x1]
@@ -67,7 +73,7 @@ testsuite evo_gestos:
         assert eval rw_vivo_pontos() != rw_cena_a
 
     testcase a_palmeira_passa_uma_vez:
-        # O bondinho segue andando no cabo: ele fica fora da conta.
+        # O bondinho, a água e o reflexo do vidro seguem: eles ficam fora da conta.
         $ rw_cena_nome = "cidade_onibus_janela_tarde"
         run Jump("rw_gesto_cena")
         pause until "Um momento."
@@ -78,8 +84,8 @@ testsuite evo_gestos:
         $ rw_cena_b = rw_gesto_sem_cabo()
         screenshot rw_insp.cap("palmeira_depois")
         pause 0.6
-        assert eval rw_gesto_sem_cabo() == rw_cena_b
-        $ rw_cena_mexeu = [p for p, c in rw_cena_a.items() if max(abs(i - j) for i, j in zip(c, rw_cena_b[p])) > 8]
+        assert eval not rw_gesto_mudou(rw_cena_b, rw_gesto_sem_cabo())
+        $ rw_cena_mexeu = rw_gesto_mudou(rw_cena_a, rw_cena_b)
         $ print("PALMEIRA", len(rw_cena_mexeu), max(x for x, y in rw_cena_mexeu))
         assert eval rw_cena_mexeu and max(x for x, y in rw_cena_mexeu) < 540
 
