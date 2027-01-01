@@ -4,26 +4,27 @@
 
 - Você chegou à sala do projeto no primeiro dia.
 - A recepção ligou: “Perdi tudo de novo!”
-- Conhecer a equipe na reunião.
+- Participar da reunião de abertura do projeto.
 - Você terminou a primeira semana, e a equipe já sabe o seu nome.
 - O roteiro da entrevista ainda está em branco.
 - Ouvir as duas doutoras.
 - A [NOME_DOUTORA_2] contou que perdeu um histórico inteiro no meio do plantão.
-- Salvar sozinho está nas suas anotações. Ainda não está em nenhum documento.
+- Você anotou que o sistema precisa salvar o histórico enquanto a médica preenche a ficha.
 - Escrever os casos de uso do cadastro.
 - Você terminou a semana 3. O documento de requisitos ficou pronto.
-- Salvar a ficha durante a consulta está no documento. Ainda ninguém fez.
+- Falta testar se o sistema recusa 11 na escala de Fagerström.
 - Conversar sobre a arquitetura do sistema.
 - A equipe escolheu a arquitetura e fez a festa do [NOME_DEVELOPER_SECURITY].
-- O que entra primeiro ainda não foi combinado.
+- A equipe combinou como tratar a integração com o Adeus Cigarro. Falta fechar o cronograma.
 - Planejar a primeira entrega.
 - Vocês fecharam o plano da primeira entrega.
-- O cadastro está no plano. Ainda não tem código.
-- Programar o cadastro de pacientes.
+- A primeira entrega inclui salvar o histórico automaticamente e calcular a escala HAD.
+- Começar a programação com a equipe.
 - O cadastro de pacientes já tem código.
-- A ficha que volta sozinha ainda não passou pela mão de nenhuma médica.
+- Falta conferir o que acontece com a ficha se a rede cair.
 - Testar o sistema e revisar a segurança.
 - A [NOME_DOUTORA_2] testou a ficha com a rede caindo. Só o fim da última resposta não voltou.
+- A equipe terminou a semana de testes e segurança. (no lugar da anterior, para quem não passou pelo teste da rede)
 - O sistema ainda não está no ar.
 - Publicar e mostrar ao Instituto.
 - Ouvir quem usa o app.
@@ -37,7 +38,7 @@
 - Escrever as histórias e os critérios.
 - Abrir o desenho do SGC com a equipe.
 - Planejar a mudança que vai ao comitê.
-- Corrigir o código antigo do SGC.
+- Testar a regra atual e ajustar a validação na camada entre o Compasso e o SGC.
 - Testar o sistema e revisar a segurança.
 - Pôr o Compasso no ar.
 
@@ -46,7 +47,7 @@ As duas primeiras linhas da Startup e do Corporativo são as de `CADERNO_SEMANAS
 ## Bilhete da mesa (`game/scripts/mechanics/bilhete_mesa.rpy`)
 
 Nenhum texto novo. Saíram dos arquivos das rotas: “Primeiro aviso. ”, “Segundo aviso. ”, “Para quem chegar na segunda”, “Escolha dois avisos. O primeiro fica em cima.”, “Oi! Esta mesa era minha.”, “Colar no monitor”, “Sem papel”.
-Com o encaixe da Startup, deixa de ser usado: “Escolha dois. O primeiro que você marcar fica em cima.”
+Com a Startup na mesma tela, deixa de ser usado: “Escolha dois. O primeiro que você marcar fica em cima.”
 
 ## “da Joice” e “do Guto”
 
@@ -82,10 +83,16 @@ Com o encaixe da Startup, deixa de ser usado: “Escolha dois. O primeiro que vo
 
 Ficaram como estavam: “desenho de Joice”, a assinatura, e “O desenho é de Joice, feito à mão”.
 
-## Só se os encaixes entrarem
+## Dos encaixes, já na branch
 
 - Abrir a Mesa
 - {i}Vocês conversam mais um pouco, e logo você volta para o quarto.{/i} (id `scene_4_retorno_casa_054ba4dc`)
 - {i}(…) Você aproveita para dar mais uma olhada nas suas anotações no celular: (…){/i} (id `scene_5_preparacao_entrevista_093ee42c`)
 - {i}Pouco depois chegam as médicas, as suas stakeholders, com uma pilha de fichas e aquele olhar de quem já viveu muitos plantões.{/i}
-- As frases com “da Joice” nas cenas, listadas em `encaixes.md`
+- “com o nome da [NOME_JOICE]” (`encontros_semana7.rpy`)
+- “amiga da [NOME_JOICE]” e “Autoria e decisão final da Joice” (`favores/03_concurso_joice.rpy`)
+- “No notebook da [NOME_JOICE]” (`favores/17_versoes_joice.rpy`)
+- “O celular da [NOME_JOICE]” (`favores/21_pagina_joice.rpy`)
+- “uma mensagem da [NOME_JOICE]”, “Ouvir a mensagem da [NOME_JOICE]”, “Na sala da [NOME_JOICE]” e “Abrir o caderno da Joice” (`joice.rpy`)
+
+Nenhuma destas linhas está em `game/data/voz_cena.json`. As duas com tradução já tinham `id` fixo.

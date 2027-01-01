@@ -4,3 +4,84 @@ test_aplica_falas.py	0	17	OK
 test_apps_pessoais.py	0	20	OK
 test_artefatos_vivos.py	0	5	OK
 test_audio_activity_direction.py	0	4	OK
+test_audio_cenarios.py	0	4	OK
+test_audio_crossfade.py	0	15	OK
+test_audio_local.py	0	7	OK
+test_audio_music_direction.py	0	22	OK
+test_audio_music_install.py	0	5	OK
+test_audio_npc_direction.py	0	10	OK
+test_audio_sfx_runtime.py	0	18	OK
+test_audio_transition_runtime.py	0	3	OK
+test_autopiloto_prioridades.py	0	4	OK
+test_avatares_favores.py	0	1	OK
+test_build_itch_web.py	0	8	OK (skipped=1)
+test_campeonato.py	0	20	OK
+test_catalog_occurrences.py	0	6	OK
+test_catalog_preservation.py	1	0	FAILED (errors=1)
+test_catalogo_extras_manifest.py	1	8	FAILED (errors=8)
+test_cena_olhar.py	0	6	OK
+test_cgs.py	0	10	OK (skipped=1)
+test_chat_contextual.py	0	11	OK
+test_chat_roteiro.py	0	24	OK
+test_cidade_aberta.py	0	4	OK
+test_conquistas_consulta.py	0	6	OK
+test_convivencia.py	0	78	OK
+test_corp_transicoes.py	0	2	OK
+test_corpos_favores.py	0	4	OK
+test_cronologia_quarto.py	0	6	OK
+test_desfecho_saude.py	0	3	OK
+test_edson_revisao_20261115.py	0	1	OK
+test_emotes.py	0	6	OK
+test_encaixe.py	0	1	OK
+test_entrega_projeto.py	0	11	OK
+test_fala_dinamica.py	0	4	OK
+test_favores.py	0	5	OK
+test_favores_avisos_sala.py	0	8	OK
+test_favores_integracao.py	0	44	OK
+test_favores_portas.py	0	9	OK
+test_figurinos.py	0	10	OK
+test_figurinos_expressoes.py	0	4	OK
+test_full_catalog.py	omitido	Git
+test_fusoes.py	0	3	OK
+test_game_guide.py	0	4	OK
+test_harmonizacao.py	1	3	FAILED (errors=3)
+test_hud_resumo.py	0	3	OK
+test_identidades_ui.py	0	3	OK
+test_interiores_exploracao.py	0	25	OK
+test_interiores_integracao.py	1	5	FAILED (errors=9)
+test_joice.py	0	12	OK
+test_joice_arte.py	0	2	OK
+test_joice_celular.py	0	2	OK
+test_joice_previa.py	0	11	OK
+test_leitura_corporativo.py	0	3	OK
+test_leitura_saude.py	0	3	OK
+test_leitura_startup.py	0	3	OK
+test_linhas_citadas.py	0	1	OK
+test_localizacao.py	1	11	FAILED (errors=4)
+test_mainquest_documentos.py	0	7	OK
+test_mapa_rotulos.py	0	9	OK
+test_mensagens_recebidas.py	0	3	OK
+test_mundo_rotina.py	0	11	OK
+test_music_player.py	0	10	OK
+test_nomes_unicos.py	0	2	OK
+test_notebook_contraste.py	0	4	OK
+test_notebook_inicial.py	0	5	OK
+test_objetos_apoio.py	0	4	OK
+test_otavio_barba_cheia.py	0	1	OK
+test_pacote_sem_sobras.py	0	5	OK
+test_pagina_joice.py	0	11	OK
+test_passagens.py	0	8	OK
+test_presenca_elenco.py	0	10	OK
+test_regra_de_tela.py	0	3	OK
+test_retornos_pessoas.py	0	6	OK
+test_revisao_rayane_italo.py	1	3	FAILED (errors=14)
+test_sombra_solas.py	0	4	OK
+test_story_docs.py	0	5	OK
+test_tampos.py	0	3	OK
+test_terraco_diurno.py	0	3	OK
+test_transicoes_camera.py	0	2	OK
+test_universidade.py	0	39	OK
+test_varal_serie.py	1	9	FAILED (errors=9)
+test_voz_cena.py	0	15	OK
+test_web_chat_imports.py	0	3	OK
+test_world_routine.py	0	13	OK

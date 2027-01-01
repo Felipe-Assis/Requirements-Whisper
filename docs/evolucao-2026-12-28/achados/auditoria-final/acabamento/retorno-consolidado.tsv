@@ -1,0 +1,763 @@
+﻿fundo	momento	amostras	media	maxima	arquivo	amostras em 0.8 s
+animais_sala	carga	4209	1.2178	30	volta_final_0.log	4209
+animais_sala	segunda visita	6113	1.428	13	volta_final_0.log	6113
+animais_sala	segundo clique	6306	1.7309	27	volta_final_0.log	6306
+animais_sala_noite	carga	380	0.57	6	volta_final_0.log	380
+animais_sala_noite	segunda visita	5830	1.2011	4	volta_final_0.log	5830
+animais_sala_noite	segundo clique	3420	0.9349	13	volta_final_0.log	3420
+atelie_livre	carga	4654	1.3307	51	volta_final_0.log	4654
+atelie_livre	segunda visita	4662	1.2436	35	volta_final_0.log	4662
+atelie_livre	segundo clique	5875	1.6956	51	volta_final_0.log	5875
+atelie_livre_camisas	carga	6281	1.7848	45	volta_final_0.log	6281
+atelie_livre_camisas	segunda visita	4711	1.2694	29	volta_final_0.log	4711
+atelie_livre_camisas	segundo clique	6200	1.7257	37	volta_final_0.log	6200
+atelie_livre_camisas_noite	carga	3914	0.9917	43	volta_final_0.log	3914
+atelie_livre_camisas_noite	segunda visita	3707	0.92	22	volta_final_0.log	3707
+atelie_livre_camisas_noite	segundo clique	3965	0.9955	42	volta_final_0.log	3965
+atelie_livre_noite	carga	1949	0.7781	56	volta_final_0.log	1949
+atelie_livre_noite	segunda visita	3760	0.9454	30	volta_final_0.log	3760
+atelie_livre_noite	segundo clique	3530	0.9576	46	volta_final_0.log	3530
+atelie_mesa	carga	5613	1.5714	28	volta_final_0.log	5613
+atelie_mesa	segunda visita	4414	1.0475	18	volta_final_0.log	4414
+atelie_mesa	segundo clique	5089	1.3292	22	volta_final_0.log	5089
+atelie_mesa_camisas	carga	5274	1.4764	26	volta_final_0.log	5274
+atelie_mesa_camisas	segunda visita	4295	1.0312	17	volta_final_0.log	4295
+atelie_mesa_camisas	segundo clique	5198	1.376	22	volta_final_0.log	5198
+atelie_mesa_camisas_noite	carga	1790	0.5564	27	volta_final_0.log	1790
+atelie_mesa_camisas_noite	segunda visita	3320	0.7159	21	volta_final_0.log	3320
+atelie_mesa_camisas_noite	segundo clique	2545	0.6543	19	volta_final_0.log	2545
+atelie_mesa_noite	carga	1309	0.5571	38	volta_final_0.log	1309
+atelie_mesa_noite	segunda visita	3366	0.7431	23	volta_final_0.log	3366
+atelie_mesa_noite	segundo clique	2571	0.6952	41	volta_final_0.log	2571
+bandejao_universitario_noite	carga	64	0.0414	2	retorno_corrigido.log	64
+bandejao_universitario_noite	segunda visita	269	0.0794	3	retorno_corrigido.log	269
+bandejao_universitario_noite	segundo clique	72	0.0551	2	retorno_corrigido.log	72
+bandejao_universitario_noite_ocupado	carga	95	0.0457	2	retorno_corrigido.log	95
+bandejao_universitario_noite_ocupado	segunda visita	264	0.0793	3	retorno_corrigido.log	264
+bandejao_universitario_noite_ocupado	segundo clique	67	0.0545	2	retorno_corrigido.log	67
+bandejao_universitario_tarde	carga	2595	0.9248	116	volta_final_0.log	2595
+bandejao_universitario_tarde	segunda visita	3132	1.0055	100	volta_final_0.log	3132
+bandejao_universitario_tarde	segundo clique	2967	1.4027	155	volta_final_0.log	2967
+bandejao_universitario_tarde_ocupado	carga	3401	1.3038	130	volta_final_0.log	3401
+bandejao_universitario_tarde_ocupado	segunda visita	3186	1.0631	90	volta_final_0.log	3186
+bandejao_universitario_tarde_ocupado	segundo clique	2776	1.2821	162	volta_final_0.log	2776
+biblioteca_dia	carga	10391	3.4141	43	volta_final_0.log	10391
+biblioteca_dia	segunda visita	7873	1.7943	47	volta_final_0.log	7873
+biblioteca_dia	segundo clique	8400	2.3736	38	volta_final_0.log	8400
+biblioteca_noite	carga	6950	1.5418	5	volta_final_0.log	6950
+biblioteca_noite	segunda visita	6971	1.5303	5	volta_final_0.log	6971
+biblioteca_noite	segundo clique	4604	1.109	32	volta_final_0.log	4604
+cafe_casarao_dia	carga	141	0.1537	110	volta_final_0.log	141
+cafe_casarao_dia	segunda visita	148	0.1775	156	volta_final_0.log	148
+cafe_casarao_dia	segundo clique	157	0.1681	152	volta_final_0.log	157
+cafe_casarao_mesinha	carga	2870	3.4854	198	retorno_corrigido.log	2870
+cafe_casarao_mesinha	segunda visita	2777	3.0738	156	retorno_corrigido.log	2777
+cafe_casarao_mesinha	segundo clique	2816	4.0032	170	retorno_corrigido.log	2816
+cafe_casarao_mesinha_noite	carga	2601	3.3442	167	volta_final_0.log	2601
+cafe_casarao_mesinha_noite	segunda visita	2512	2.9568	143	volta_final_0.log	2512
+cafe_casarao_mesinha_noite	segundo clique	2580	3.5322	176	volta_final_0.log	2580
+cafe_casarao_noite	carga	90	0.0653	52	volta_final_0.log	90
+cafe_casarao_noite	segunda visita	97	0.0551	39	volta_final_0.log	97
+cafe_casarao_noite	segundo clique	103	0.0716	49	volta_final_0.log	103
+cafe_casarao_tarde	carga	90	0.0648	41	volta_final_0.log	90
+cafe_casarao_tarde	segunda visita	98	0.0698	51	volta_final_0.log	98
+cafe_casarao_tarde	segundo clique	111	0.0962	63	volta_final_0.log	111
+cafe_esquina_chuva	carga	8656	2.279	93	volta_final_0.log	8656
+cafe_esquina_chuva	segunda visita	6349	1.5342	77	volta_final_0.log	6349
+cafe_esquina_chuva	segundo clique	5434	1.5111	89	volta_final_0.log	5434
+cafe_esquina_chuva_noite	carga	6646	1.3935	128	volta_final_0.log	6646
+cafe_esquina_chuva_noite	segunda visita	5798	1.1951	78	volta_final_0.log	5798
+cafe_esquina_chuva_noite	segundo clique	4337	1.029	66	volta_final_0.log	4337
+cafe_esquina_manha	carga	3611	1.9904	165	volta_final_0.log	3611
+cafe_esquina_manha	segunda visita	2807	1.6857	135	volta_final_0.log	2807
+cafe_esquina_manha	segundo clique	4669	2.4717	177	volta_final_0.log	4669
+cafe_esquina_noite	carga	31	0.0604	137	volta_final_0.log	31
+cafe_esquina_noite	segunda visita	110	0.0331	16	volta_final_0.log	110
+cafe_esquina_noite	segundo clique	16	0.0179	2	volta_final_0.log	16
+cafe_esquina_tarde	carga	2819	1.3373	139	volta_final_0.log	2819
+cafe_esquina_tarde	segunda visita	2346	1.1377	141	volta_final_0.log	2346
+cafe_esquina_tarde	segundo clique	4144	1.7055	138	volta_final_0.log	4144
+cafe_torre_mesa_noite	carga	1979	0.6352	43	volta_final_0.log	1979
+cafe_torre_mesa_noite	segunda visita	5117	1.1223	5	volta_final_0.log	5117
+cafe_torre_mesa_noite	segundo clique	5176	1.1172	6	volta_final_0.log	5176
+cafe_torre_terreo_dia	carga	10499	3.1779	41	volta_final_0.log	10499
+cafe_torre_terreo_dia	segunda visita	8088	1.8467	50	volta_final_0.log	8088
+cafe_torre_terreo_dia	segundo clique	7267	2.0537	47	volta_final_0.log	7267
+cafe_torre_terreo_noite	carga	6854	1.4427	58	volta_final_0.log	6854
+cafe_torre_terreo_noite	segunda visita	6411	1.3403	5	volta_final_0.log	6411
+cafe_torre_terreo_noite	segundo clique	4410	1.1238	6	volta_final_0.log	4410
+camadas_fundo	carga	10128	2.6841	34	volta_final_0.log	10128
+camadas_fundo	segunda visita	7199	1.7533	34	volta_final_0.log	7199
+camadas_fundo	segundo clique	6636	1.7963	32	volta_final_0.log	6636
+campus_sala_dia	carga	1822	0.55	90	volta_final_1.log	1822
+campus_sala_dia	segunda visita	3079	1.0132	115	volta_final_1.log	3079
+campus_sala_dia	segundo clique	3548	1.2849	101	volta_final_1.log	3548
+campus_sala_estudo	carga	1701	0.5281	75	volta_final_1.log	1701
+campus_sala_estudo	segunda visita	2609	0.7469	109	volta_final_1.log	2609
+campus_sala_estudo	segundo clique	3477	1.1475	129	volta_final_1.log	3477
+campus_sala_noite	carga	235	0.1638	138	retorno_corrigido.log	5
+campus_sala_noite	segunda visita	36	0.0508	17	retorno_corrigido.log	36
+campus_sala_noite	segundo clique	17	0.0441	2	retorno_corrigido.log	17
+campus_sala_quadro	carga	5587	1.4696	5	volta_final_1.log	5587
+campus_sala_quadro	segunda visita	6174	1.7099	6	volta_final_1.log	6174
+campus_sala_quadro	segundo clique	6701	1.7826	6	volta_final_1.log	6701
+campus_sala_quadro_noite	carga	5845	1.5716	6	volta_final_1.log	5845
+campus_sala_quadro_noite	segunda visita	5263	1.2757	4	volta_final_1.log	5263
+campus_sala_quadro_noite	segundo clique	5637	1.4165	5	volta_final_1.log	5637
+casarao_reuniao_dia	carga	2228	0.5518	51	volta_final_1.log	2228
+casarao_reuniao_dia	segunda visita	1824	0.4716	95	volta_final_1.log	1824
+casarao_reuniao_dia	segundo clique	3285	0.8417	50	volta_final_1.log	3285
+casarao_reuniao_mesa	carga	2072	0.5729	151	volta_final_1.log	2072
+casarao_reuniao_mesa	segunda visita	2399	0.5974	87	volta_final_1.log	2399
+casarao_reuniao_mesa	segundo clique	3598	1.1286	72	volta_final_1.log	3598
+casarao_reuniao_quadro	carga	2330	0.6884	127	volta_final_1.log	2330
+casarao_reuniao_quadro	segunda visita	1770	0.358	63	volta_final_1.log	1770
+casarao_reuniao_quadro	segundo clique	1725	0.4413	12	volta_final_1.log	1725
+central_atendimento_baia	carga	4223	2.0592	187	retorno_telas.log	4223
+central_atendimento_baia	segunda visita	2007	0.6253	114	retorno_telas.log	2007
+central_atendimento_baia	segundo clique	3291	0.7976	108	retorno_telas.log	3291
+central_atendimento_baia_poente	carga	3072	0.8607	89	retorno_corrigido.log	3072
+central_atendimento_baia_poente	segunda visita	3740	0.9107	121	retorno_corrigido.log	3740
+central_atendimento_baia_poente	segundo clique	4303	2.0273	186	retorno_corrigido.log	4303
+central_atendimento_manha	carga	5719	1.8919	187	volta_final_1.log	5719
+central_atendimento_manha	segunda visita	6020	1.6426	195	volta_final_1.log	6020
+central_atendimento_manha	segundo clique	6184	2.109	185	volta_final_1.log	6184
+central_atendimento_noite	carga	1780	0.7132	207	volta_final_1.log	1780
+central_atendimento_noite	segunda visita	1757	0.5944	205	volta_final_1.log	1757
+central_atendimento_noite	segundo clique	2147	0.9362	206	volta_final_1.log	2147
+central_atendimento_tarde	carga	3666	1.2627	190	retorno_corrigido.log	3666
+central_atendimento_tarde	segunda visita	5351	1.2877	54	retorno_corrigido.log	5351
+central_atendimento_tarde	segundo clique	5311	1.568	185	retorno_corrigido.log	5311
+cidade_casarao_escada_gente	carga	5803	1.8266	8	volta_final_0.log	5803
+cidade_casarao_escada_gente	segunda visita	10275	2.9929	12	volta_final_0.log	10275
+cidade_casarao_escada_gente	segundo clique	10229	2.9613	11	volta_final_0.log	10229
+cidade_instituto_corredor	carga	9089	2.8864	56	volta_final_1.log	9089
+cidade_instituto_corredor	segunda visita	10303	2.9197	39	volta_final_1.log	10303
+cidade_instituto_corredor	segundo clique	10975	3.6244	25	volta_final_1.log	10975
+cidade_metro_plataforma_cheia	carga	1152	0.4467	3	volta_final_0.log	1152
+cidade_metro_plataforma_cheia	segunda visita	2973	0.7705	6	volta_final_0.log	2973
+cidade_metro_plataforma_cheia	segundo clique	3526	0.8681	6	volta_final_0.log	3526
+cidade_metro_vagao_cheio	carga	7301	2.8836	48	volta_final_1.log	7301
+cidade_metro_vagao_cheio	segunda visita	10296	10.9324	180	volta_final_1.log	10296
+cidade_metro_vagao_cheio	segundo clique	9684	7.9674	143	volta_final_1.log	9684
+cidade_metro_vagao_noite	carga	5680	2.3785	37	volta_final_1.log	5680
+cidade_metro_vagao_noite	segunda visita	6634	2.5582	39	volta_final_1.log	6634
+cidade_metro_vagao_noite	segundo clique	7458	3.9091	69	volta_final_1.log	7458
+cidade_onibus_em_pe_manha	carga	10577	8.4933	119	volta_final_1.log	10577
+cidade_onibus_em_pe_manha	segunda visita	9915	3.6729	36	volta_final_1.log	9915
+cidade_onibus_em_pe_manha	segundo clique	10666	6.0828	85	volta_final_1.log	10666
+cidade_onibus_janela_chuva	carga	681	0.8572	194	volta_final_1.log	681
+cidade_onibus_janela_chuva	segunda visita	911	1.0401	198	volta_final_1.log	911
+cidade_onibus_janela_chuva	segundo clique	786	1.0083	165	volta_final_1.log	786
+cidade_onibus_janela_tarde	carga	5884	1.6097	63	volta_final_1.log	5884
+cidade_onibus_janela_tarde	segunda visita	6634	3.3123	85	volta_final_1.log	6634
+cidade_onibus_janela_tarde	segundo clique	5383	1.4618	76	volta_final_1.log	5383
+cidade_predio_corredor	carga	9742	3.1007	47	volta_final_1.log	9742
+cidade_predio_corredor	segunda visita	10228	2.9874	69	volta_final_1.log	10228
+cidade_predio_corredor	segundo clique	10647	3.4342	56	volta_final_1.log	10647
+cidade_torre_elevador	carga	8977	2.3556	10	volta_final_1.log	8977
+cidade_torre_elevador	segunda visita	8360	2.1095	6	volta_final_1.log	8360
+cidade_torre_elevador	segundo clique	8916	2.4302	11	volta_final_1.log	8916
+compasso_escritorio_aberto	carga	4663	2.2708	189	volta_final_1.log	4663
+compasso_escritorio_aberto	segunda visita	5494	1.3612	9	volta_final_1.log	5494
+compasso_escritorio_aberto	segundo clique	5653	2.495	187	volta_final_1.log	5653
+compasso_escritorio_chegada	carga	3461	0.8949	64	retorno_telas.log	3461
+compasso_escritorio_chegada	segunda visita	4058	1.0719	72	retorno_telas.log	4058
+compasso_escritorio_chegada	segundo clique	3488	1.0603	159	retorno_telas.log	3488
+compasso_escritorio_festa	carga	5130	1.5035	34	volta_final_1.log	5130
+compasso_escritorio_festa	segunda visita	5405	1.3385	30	volta_final_1.log	5405
+compasso_escritorio_festa	segundo clique	4359	1.108	34	volta_final_1.log	4359
+compasso_escritorio_festa_bolo	carga	3833	1.0665	26	volta_final_1.log	3833
+compasso_escritorio_festa_bolo	segunda visita	4680	1.185	31	volta_final_1.log	4680
+compasso_escritorio_festa_bolo	segundo clique	4298	1.1644	23	volta_final_1.log	4298
+compasso_escritorio_janela_manha	carga	3529	0.9383	47	volta_final_1.log	3529
+compasso_escritorio_janela_manha	segunda visita	3571	0.8581	113	volta_final_1.log	3571
+compasso_escritorio_janela_manha	segundo clique	3514	1.1105	71	volta_final_1.log	3514
+compasso_escritorio_janela_noite	carga	443	0.1381	2	volta_final_1.log	443
+compasso_escritorio_janela_noite	segunda visita	470	0.1388	4	volta_final_1.log	470
+compasso_escritorio_janela_noite	segundo clique	339	0.1291	48	volta_final_1.log	339
+compasso_escritorio_janela_poente	carga	1806	0.7378	10	volta_final_1.log	1806
+compasso_escritorio_janela_poente	segunda visita	1622	0.6853	10	volta_final_1.log	1622
+compasso_escritorio_janela_poente	segundo clique	1897	0.9034	12	volta_final_1.log	1897
+compasso_escritorio_janela_tarde	carga	3691	0.9958	54	volta_final_1.log	3691
+compasso_escritorio_janela_tarde	segunda visita	3531	0.8298	112	volta_final_1.log	3531
+compasso_escritorio_janela_tarde	segundo clique	3337	0.867	23	volta_final_1.log	3337
+compasso_escritorio_manha	carga	4918	2.0022	189	volta_final_1.log	4918
+compasso_escritorio_manha	segunda visita	5534	1.362	9	volta_final_1.log	5534
+compasso_escritorio_manha	segundo clique	5201	2.4757	187	volta_final_1.log	5201
+compasso_escritorio_manha_ocupado	carga	4612	1.2843	11	volta_final_1.log	4612
+compasso_escritorio_manha_ocupado	segunda visita	5543	1.3757	9	volta_final_1.log	5543
+compasso_escritorio_manha_ocupado	segundo clique	5340	2.3817	187	volta_final_1.log	5340
+compasso_escritorio_noite	carga	226	0.4999	157	volta_final_1.log	226
+compasso_escritorio_noite	segunda visita	1405	0.7069	131	volta_final_1.log	1405
+compasso_escritorio_noite	segundo clique	1076	0.6063	151	volta_final_1.log	1076
+compasso_escritorio_noite_ocupado	carga	180	0.4884	151	volta_final_2.log	180
+compasso_escritorio_noite_ocupado	segunda visita	1330	0.698	131	volta_final_2.log	1330
+compasso_escritorio_noite_ocupado	segundo clique	996	0.6077	149	volta_final_2.log	996
+compasso_escritorio_poente	carga	3287	0.9366	146	volta_final_2.log	3287
+compasso_escritorio_poente	segunda visita	4583	1.0536	6	volta_final_2.log	4583
+compasso_escritorio_poente	segundo clique	4567	2.2372	187	volta_final_2.log	4567
+compasso_escritorio_poente_ocupado	carga	3140	0.9224	146	volta_final_2.log	3140
+compasso_escritorio_poente_ocupado	segunda visita	4444	1.0246	6	volta_final_2.log	4444
+compasso_escritorio_poente_ocupado	segundo clique	4433	2.1278	187	volta_final_2.log	4433
+compasso_escritorio_quadro_manha	carga	516	0.1563	11	volta_final_2.log	516
+compasso_escritorio_quadro_manha	segunda visita	866	0.2243	10	volta_final_2.log	866
+compasso_escritorio_quadro_manha	segundo clique	664	0.1849	10	volta_final_2.log	664
+compasso_escritorio_quadro_tarde	carga	528	0.1532	10	volta_final_2.log	528
+compasso_escritorio_quadro_tarde	segunda visita	844	0.2152	11	volta_final_2.log	844
+compasso_escritorio_quadro_tarde	segundo clique	611	0.1688	10	volta_final_2.log	611
+compasso_escritorio_tarde	carga	3561	1.1073	146	volta_final_2.log	3561
+compasso_escritorio_tarde	segunda visita	5198	1.2655	8	volta_final_2.log	5198
+compasso_escritorio_tarde	segundo clique	4446	1.5414	184	volta_final_2.log	4446
+compasso_escritorio_tarde_ocupado	carga	3893	1.1784	146	volta_final_2.log	3893
+compasso_escritorio_tarde_ocupado	segunda visita	5292	1.3023	8	volta_final_2.log	5292
+compasso_escritorio_tarde_ocupado	segundo clique	4744	1.5777	184	volta_final_2.log	4744
+compasso_escritorio_telas_manha	carga	4823	1.1791	74	retorno_telas.log	4823
+compasso_escritorio_telas_manha	segunda visita	4716	1.2424	172	retorno_telas.log	4716
+compasso_escritorio_telas_manha	segundo clique	4178	1.2191	159	retorno_telas.log	4178
+compasso_escritorio_telas_noite	carga	550	0.1642	3	volta_final_2.log	550
+compasso_escritorio_telas_noite	segunda visita	979	0.2294	4	volta_final_2.log	979
+compasso_escritorio_telas_noite	segundo clique	17	0.0706	2	volta_final_2.log	17
+compasso_escritorio_telas_poente	carga	3877	1.0251	8	volta_final_2.log	3877
+compasso_escritorio_telas_poente	segunda visita	4272	1.0121	7	volta_final_2.log	4272
+compasso_escritorio_telas_poente	segundo clique	3532	0.8704	7	volta_final_2.log	3532
+compasso_escritorio_telas_tarde	carga	1715	0.4857	87	volta_final_2.log	1715
+compasso_escritorio_telas_tarde	segunda visita	1792	0.4927	213	volta_final_2.log	1792
+compasso_escritorio_telas_tarde	segundo clique	2889	0.6668	108	volta_final_2.log	2889
+copa_aterro_dia	carga	8988	2.6158	51	volta_final_2.log	8988
+copa_aterro_dia	segunda visita	9027	2.2877	68	volta_final_2.log	9027
+copa_aterro_dia	segundo clique	8618	2.6536	60	volta_final_2.log	8618
+copa_aterro_noite	carga	7438	1.5391	6	volta_final_2.log	7438
+copa_aterro_noite	segunda visita	6603	1.3521	5	volta_final_2.log	6603
+copa_aterro_noite	segundo clique	6888	1.4507	7	volta_final_2.log	6888
+copa_casarao_almoco	carga	7244	2.2208	75	volta_final_2.log	7244
+copa_casarao_almoco	segunda visita	7263	1.9066	73	volta_final_2.log	7263
+copa_casarao_almoco	segundo clique	6680	1.9872	68	volta_final_2.log	6680
+copa_casarao_mesa	carga	8083	2.3126	52	volta_final_2.log	8083
+copa_casarao_mesa	segunda visita	6991	1.6665	42	volta_final_2.log	6991
+copa_casarao_mesa	segundo clique	7268	2.2249	58	volta_final_2.log	7268
+copa_casarao_tarde	carga	10003	3.0002	73	volta_final_2.log	10003
+copa_casarao_tarde	segunda visita	8059	2.0732	72	volta_final_2.log	8059
+copa_casarao_tarde	segundo clique	7855	2.3274	74	volta_final_2.log	7855
+copa_mesa	carga	8926	3.2195	76	volta_final_2.log	8926
+copa_mesa	segunda visita	7965	2.5686	80	volta_final_2.log	7965
+copa_mesa	segundo clique	7117	2.7596	81	volta_final_2.log	7117
+copa_mesa_noite	carga	5585	1.3574	52	volta_final_2.log	5585
+copa_mesa_noite	segunda visita	5040	1.2767	52	volta_final_2.log	5040
+copa_mesa_noite	segundo clique	6011	1.5597	61	volta_final_2.log	6011
+copa_torre_maquina	carga	138	0.1254	78	retorno_corrigido.log	138
+copa_torre_maquina	segunda visita	173	0.126	90	retorno_corrigido.log	173
+copa_torre_maquina	segundo clique	175	0.1405	68	retorno_corrigido.log	175
+copa_torre_tarde	carga	9527	2.4729	10	volta_final_2.log	9527
+copa_torre_tarde	segunda visita	7870	1.7746	6	volta_final_2.log	7870
+copa_torre_tarde	segundo clique	7436	1.9683	9	volta_final_2.log	7436
+cozinha_noite	carga	1279	0.3659	74	volta_final_2.log	1279
+cozinha_noite	segunda visita	1225	0.3525	57	volta_final_2.log	1225
+cozinha_noite	segundo clique	951	0.2896	45	volta_final_2.log	951
+cozinha_noite_mesa	carga	846	0.2322	4	volta_final_2.log	846
+cozinha_noite_mesa	segunda visita	679	0.1948	4	volta_final_2.log	679
+cozinha_noite_mesa	segundo clique	599	0.1894	7	volta_final_2.log	599
+cozinha_risoto_noite	carga	816	0.2015	5	volta_final_2.log	816
+cozinha_risoto_noite	segunda visita	455	0.1198	3	volta_final_2.log	455
+cozinha_risoto_noite	segundo clique	320	0.102	3	volta_final_2.log	320
+demo_day_auditorio	carga	639	0.6483	59	volta_final_2.log	639
+demo_day_auditorio	segunda visita	430	0.2134	22	volta_final_2.log	430
+demo_day_auditorio	segundo clique	512	0.3673	49	volta_final_2.log	512
+demo_day_coxia	carga	9591	2.5523	156	volta_final_2.log	9591
+demo_day_coxia	segunda visita	9810	2.4795	160	volta_final_2.log	9810
+demo_day_coxia	segundo clique	8636	2.2439	64	volta_final_2.log	8636
+empresa_cafe_manha	carga	10184	2.8479	46	volta_final_2.log	10184
+empresa_cafe_manha	segunda visita	8499	1.964	51	volta_final_2.log	8499
+empresa_cafe_manha	segundo clique	8168	2.2571	48	volta_final_2.log	8168
+empresa_cafe_noite	carga	7003	1.5527	49	volta_final_2.log	7003
+empresa_cafe_noite	segunda visita	6785	1.4917	37	volta_final_2.log	6785
+empresa_cafe_noite	segundo clique	5474	1.2317	98	volta_final_2.log	5474
+empresa_cafe_tarde	carga	317	0.3861	95	volta_final_2.log	317
+empresa_cafe_tarde	segunda visita	272	0.2873	112	volta_final_2.log	272
+empresa_cafe_tarde	segundo clique	275	0.2312	103	volta_final_2.log	275
+empresa_cafe_tarde_balcao	carga	8173	1.9551	14	volta_final_2.log	8173
+empresa_cafe_tarde_balcao	segunda visita	7783	1.731	17	volta_final_2.log	7783
+empresa_cafe_tarde_balcao	segundo clique	6883	1.8036	10	volta_final_2.log	6883
+escritorio_chegada_perto	carga	3065	0.9287	119	volta_final_2.log	3065
+escritorio_chegada_perto	segunda visita	2347	0.8024	117	volta_final_2.log	2347
+escritorio_chegada_perto	segundo clique	5153	1.7145	132	volta_final_2.log	5153
+escritorio_festa_bolo	carga	6883	1.9551	34	volta_final_2.log	6883
+escritorio_festa_bolo	segunda visita	7346	1.8166	34	volta_final_2.log	7346
+escritorio_festa_bolo	segundo clique	6582	2.2182	34	volta_final_2.log	6582
+escritorio_interior_festa	carga	5268	1.4806	34	volta_final_2.log	5268
+escritorio_interior_festa	segunda visita	5844	1.5592	34	volta_final_2.log	5844
+escritorio_interior_festa	segundo clique	5231	1.4402	34	volta_final_2.log	5231
+escritorio_interior_manha	carga	3757	1.1296	136	volta_final_3.log	3757
+escritorio_interior_manha	segunda visita	5756	1.6052	147	volta_final_3.log	5756
+escritorio_interior_manha	segundo clique	4625	1.8024	215	volta_final_3.log	4625
+escritorio_interior_manha_ocupado	carga	3408	1.0485	86	volta_final_3.log	3408
+escritorio_interior_manha_ocupado	segunda visita	5287	1.4531	150	volta_final_3.log	5287
+escritorio_interior_manha_ocupado	segundo clique	4726	1.9588	213	volta_final_3.log	4726
+escritorio_interior_noite	carga	581	0.3856	123	volta_final_3.log	581
+escritorio_interior_noite	segunda visita	1216	0.5424	125	volta_final_3.log	1216
+escritorio_interior_noite	segundo clique	978	0.4592	129	volta_final_3.log	978
+escritorio_interior_noite_ocupado	carga	420	0.3867	122	volta_final_3.log	420
+escritorio_interior_noite_ocupado	segunda visita	1210	0.5457	125	volta_final_3.log	1210
+escritorio_interior_noite_ocupado	segundo clique	958	0.4714	138	volta_final_3.log	958
+escritorio_interior_poente_ocupado	carga	4632	1.1551	120	volta_final_3.log	4632
+escritorio_interior_poente_ocupado	segunda visita	4647	1.2103	150	volta_final_3.log	4647
+escritorio_interior_poente_ocupado	segundo clique	4430	1.8494	213	volta_final_3.log	4430
+escritorio_interior_tarde	carga	3032	1.383	160	volta_final_3.log	3032
+escritorio_interior_tarde	segunda visita	3224	1.3415	204	volta_final_3.log	3224
+escritorio_interior_tarde	segundo clique	4723	1.6826	161	volta_final_3.log	4723
+escritorio_interior_tarde_ocupado	carga	3377	1.0227	147	volta_final_3.log	3377
+escritorio_interior_tarde_ocupado	segunda visita	4992	1.3295	150	volta_final_3.log	4992
+escritorio_interior_tarde_ocupado	segundo clique	4163	1.8518	213	volta_final_3.log	4163
+escritorio_interior_vazio	carga	3883	1.1147	48	volta_final_3.log	3883
+escritorio_interior_vazio	segunda visita	4747	1.1151	43	volta_final_3.log	4747
+escritorio_interior_vazio	segundo clique	3789	0.9804	35	volta_final_3.log	3789
+escritorio_manha_bancada	carga	3179	0.9125	126	volta_final_3.log	3179
+escritorio_manha_bancada	segunda visita	2622	0.7259	149	volta_final_3.log	2622
+escritorio_manha_bancada	segundo clique	4066	1.3084	133	volta_final_3.log	4066
+escritorio_manha_quadro	carga	2525	0.9365	129	volta_final_3.log	2525
+escritorio_manha_quadro	segunda visita	2429	0.8263	151	volta_final_3.log	2429
+escritorio_manha_quadro	segundo clique	2505	0.7112	85	volta_final_3.log	2505
+escritorio_medica	carga	2238	0.6486	125	volta_final_3.log	2238
+escritorio_medica	segunda visita	2151	0.5819	118	volta_final_3.log	2151
+escritorio_medica	segundo clique	3634	1.053	119	volta_final_3.log	3634
+escritorio_medica_mesa	carga	2492	0.9862	106	volta_final_3.log	2492
+escritorio_medica_mesa	segunda visita	2791	0.8896	117	volta_final_3.log	2791
+escritorio_medica_mesa	segundo clique	4497	1.4777	107	volta_final_3.log	4497
+escritorio_noite_bancada	carga	105	0.027	5	retorno_corrigido.log	105
+escritorio_noite_bancada	segunda visita	159	0.0395	7	retorno_corrigido.log	159
+escritorio_noite_bancada	segundo clique	122	0.0307	4	retorno_corrigido.log	122
+escritorio_tarde_bancada	carga	3125	0.9612	146	volta_final_3.log	3125
+escritorio_tarde_bancada	segunda visita	2472	0.7156	152	volta_final_3.log	2472
+escritorio_tarde_bancada	segundo clique	3554	0.9163	87	volta_final_3.log	3554
+escritorio_tarde_quadro	carga	3020	1.0618	131	volta_final_3.log	3020
+escritorio_tarde_quadro	segunda visita	2412	0.8138	148	volta_final_3.log	2412
+escritorio_tarde_quadro	segundo clique	2573	0.7293	75	volta_final_3.log	2573
+favor_academia_estudio	carga	9443	2.5197	25	volta_final_3.log	9443
+favor_academia_estudio	segunda visita	8367	1.9103	50	volta_final_3.log	8367
+favor_academia_estudio	segundo clique	7741	2.1662	46	volta_final_3.log	7741
+favor_academia_estudio_noite	carga	5636	1.3196	6	volta_final_3.log	5636
+favor_academia_estudio_noite	segunda visita	7571	1.5859	25	volta_final_3.log	7571
+favor_academia_estudio_noite	segundo clique	7491	1.643	7	volta_final_3.log	7491
+favor_academia_recepcao_manha	carga	9023	2.4103	56	volta_final_3.log	9023
+favor_academia_recepcao_manha	segunda visita	8211	1.9077	59	volta_final_3.log	8211
+favor_academia_recepcao_manha	segundo clique	7903	2.1716	70	volta_final_3.log	7903
+favor_academia_recepcao_noite	carga	6361	1.3644	10	volta_final_3.log	6361
+favor_academia_recepcao_noite	segunda visita	6808	1.4279	5	volta_final_3.log	6808
+favor_academia_recepcao_noite	segundo clique	5094	1.2112	8	volta_final_3.log	5094
+favor_academia_recepcao_tarde	carga	9338	2.5488	47	volta_final_3.log	9338
+favor_academia_recepcao_tarde	segunda visita	8039	1.8761	34	volta_final_3.log	8039
+favor_academia_recepcao_tarde	segundo clique	7679	2.1793	27	volta_final_3.log	7679
+favor_aterro_abrigo	carga	9473	2.5328	31	volta_final_3.log	9473
+favor_aterro_abrigo	segunda visita	8390	1.9847	38	volta_final_3.log	8390
+favor_aterro_abrigo	segundo clique	8210	2.3682	40	volta_final_3.log	8210
+favor_aterro_abrigo_exposicao	carga	10062	2.8006	51	volta_final_3.log	10062
+favor_aterro_abrigo_exposicao	segunda visita	8128	1.9272	51	volta_final_3.log	8128
+favor_aterro_abrigo_exposicao	segundo clique	7564	2.2225	49	volta_final_3.log	7564
+favor_aterro_abrigo_noite	carga	6344	1.3306	5	volta_final_3.log	6344
+favor_aterro_abrigo_noite	segunda visita	6168	1.2883	5	volta_final_3.log	6168
+favor_aterro_abrigo_noite	segundo clique	3500	0.9987	8	volta_final_3.log	3500
+favor_cine_cabine_g3	carga	2333	0.49	4	volta_final_3.log	2333
+favor_cine_cabine_g3	segunda visita	1982	0.4358	3	volta_final_3.log	1982
+favor_cine_cabine_g3	segundo clique	1216	0.3627	4	volta_final_3.log	1216
+favor_cine_foyer	carga	8015	1.6576	16	volta_final_3.log	8015
+favor_cine_foyer	segunda visita	6088	1.4123	18	volta_final_3.log	6088
+favor_cine_foyer	segundo clique	5561	1.344	13	volta_final_3.log	5561
+favor_cine_foyer_noite	carga	5386	1.1598	5	volta_final_3.log	5386
+favor_cine_foyer_noite	segunda visita	5262	1.1241	5	volta_final_3.log	5262
+favor_cine_foyer_noite	segundo clique	3210	0.882	3	volta_final_3.log	3210
+favor_cine_plateia_g3	carga	409	0.1052	4	volta_final_3.log	409
+favor_cine_plateia_g3	segunda visita	349	0.0982	4	volta_final_3.log	349
+favor_cine_plateia_g3	segundo clique	78	0.0592	2	volta_final_3.log	78
+favor_cine_sala_acesa	carga	2853	0.6721	4	volta_final_3.log	2853
+favor_cine_sala_acesa	segunda visita	2565	0.6009	4	volta_final_3.log	2565
+favor_cine_sala_acesa	segundo clique	2149	0.4747	4	volta_final_3.log	2149
+favor_cine_sala_acesa_noite	carga	2715	0.6238	4	volta_final_3.log	2715
+favor_cine_sala_acesa_noite	segunda visita	2536	0.5892	4	volta_final_3.log	2536
+favor_cine_sala_acesa_noite	segundo clique	2154	0.4761	4	volta_final_3.log	2154
+favor_cine_sala_acesa_publico	carga	2892	0.6915	4	volta_final_3.log	2892
+favor_cine_sala_acesa_publico	segunda visita	2569	0.6003	4	volta_final_3.log	2569
+favor_cine_sala_acesa_publico	segundo clique	2348	0.5154	4	volta_final_3.log	2348
+favor_cine_sala_escura	carga	308	0.0742	9	retorno_corrigido.log	8
+favor_cine_sala_escura	segunda visita	73	0.0311	2	retorno_corrigido.log	73
+favor_cine_sala_escura	segundo clique	314	0.0735	5	retorno_corrigido.log	6
+favor_cine_sala_escura_noite	carga	303	0.0722	9	retorno_corrigido.log	4
+favor_cine_sala_escura_noite	segunda visita	74	0.0313	2	retorno_corrigido.log	74
+favor_cine_sala_escura_noite	segundo clique	293	0.0705	8	retorno_corrigido.log	5
+favor_cine_sala_escura_publico	carga	32	0.0279	4	retorno_corrigido.log	0
+favor_cine_sala_escura_publico	segunda visita	77	0.0317	2	retorno_corrigido.log	77
+favor_cine_sala_escura_publico	segundo clique	340	0.0841	6	retorno_corrigido.log	340
+favor_cine_sala_projecao	carga	217	0.2718	2	volta_final_4.log	217
+favor_cine_sala_projecao	segunda visita	2499	0.597	4	volta_final_4.log	2499
+favor_cine_sala_projecao	segundo clique	2095	0.4892	3	volta_final_4.log	2095
+favor_cine_sala_projecao_publico	carga	209	0.2678	2	volta_final_4.log	209
+favor_cine_sala_projecao_publico	segunda visita	2438	0.5754	4	volta_final_4.log	2438
+favor_cine_sala_projecao_publico	segundo clique	2097	0.5081	7	volta_final_4.log	2097
+favor_cozinha_mesa_g3	carga	2886	0.8552	6	volta_final_4.log	2886
+favor_cozinha_mesa_g3	segunda visita	3562	0.8986	6	volta_final_4.log	3562
+favor_cozinha_mesa_g3	segundo clique	4021	0.9552	6	volta_final_4.log	4021
+favor_cozinha_mesa_g3_noite	carga	111	0.2304	17	volta_final_4.log	111
+favor_cozinha_mesa_g3_noite	segunda visita	1938	0.4654	4	volta_final_4.log	1938
+favor_cozinha_mesa_g3_noite	segundo clique	1237	0.3449	3	volta_final_4.log	1237
+favor_galeria_artistas_g3	carga	3399	1.1901	10	volta_final_4.log	3399
+favor_galeria_artistas_g3	segunda visita	7782	1.7973	25	volta_final_4.log	7782
+favor_galeria_artistas_g3	segundo clique	6605	1.9491	19	volta_final_4.log	6605
+favor_galeria_artistas_g3_noite	carga	903	0.6731	4	volta_final_4.log	903
+favor_galeria_artistas_g3_noite	segunda visita	6966	1.4484	4	volta_final_4.log	6966
+favor_galeria_artistas_g3_noite	segundo clique	4291	1.0665	5	volta_final_4.log	4291
+favor_galeria_balcao	carga	2745	1.0413	5	volta_final_4.log	2745
+favor_galeria_balcao	segunda visita	6953	1.5597	5	volta_final_4.log	6953
+favor_galeria_balcao	segundo clique	6447	1.7265	11	volta_final_4.log	6447
+favor_galeria_balcao_g3	carga	135	0.1775	2	retorno_corrigido.log	135
+favor_galeria_balcao_g3	segunda visita	1444	0.3302	4	retorno_corrigido.log	1444
+favor_galeria_balcao_g3	segundo clique	384	0.1887	3	retorno_corrigido.log	384
+favor_galeria_balcao_g3_noite	carga	32	0.127	2	volta_final_4.log	32
+favor_galeria_balcao_g3_noite	segunda visita	1318	0.3029	3	volta_final_4.log	1318
+favor_galeria_balcao_g3_noite	segundo clique	328	0.1779	3	volta_final_4.log	328
+favor_galeria_balcao_noite	carga	5554	1.2337	6	volta_final_4.log	5554
+favor_galeria_balcao_noite	segunda visita	6556	1.3469	5	volta_final_4.log	6556
+favor_galeria_balcao_noite	segundo clique	4835	1.1376	6	volta_final_4.log	4835
+favor_galeria_bancada	carga	5074	1.3469	6	volta_final_4.log	5074
+favor_galeria_bancada	segunda visita	6936	1.5655	5	volta_final_4.log	6936
+favor_galeria_bancada	segundo clique	6691	1.8024	9	volta_final_4.log	6691
+favor_galeria_bancada_noite	carga	1025	0.6768	3	volta_final_4.log	1025
+favor_galeria_bancada_noite	segunda visita	6459	1.3315	4	volta_final_4.log	6459
+favor_galeria_bancada_noite	segundo clique	4602	1.0862	4	volta_final_4.log	4602
+favor_galeria_corredor	carga	5879	1.5802	20	volta_final_4.log	5879
+favor_galeria_corredor	segunda visita	7674	1.7292	20	volta_final_4.log	7674
+favor_galeria_corredor	segundo clique	7106	2.1024	21	volta_final_4.log	7106
+favor_galeria_corredor_noite	carga	2599	0.9195	7	volta_final_4.log	2599
+favor_galeria_corredor_noite	segunda visita	6744	1.4406	6	volta_final_4.log	6744
+favor_galeria_corredor_noite	segundo clique	5408	1.5025	12	volta_final_4.log	5408
+favor_galeria_oficina_g3	carga	4547	1.3711	36	volta_final_4.log	4547
+favor_galeria_oficina_g3	segunda visita	7187	1.705	34	volta_final_4.log	7187
+favor_galeria_oficina_g3	segundo clique	6743	1.8947	29	volta_final_4.log	6743
+favor_galeria_oficina_g3_noite	carga	3537	0.9621	10	volta_final_4.log	3537
+favor_galeria_oficina_g3_noite	segunda visita	6182	1.3124	6	volta_final_4.log	6182
+favor_galeria_oficina_g3_noite	segundo clique	3654	0.9826	5	volta_final_4.log	3654
+favor_mercado_atelie	carga	3444	1.12	29	volta_final_4.log	3444
+favor_mercado_atelie	segunda visita	6158	1.4627	29	volta_final_4.log	6158
+favor_mercado_atelie	segundo clique	5653	1.5525	17	volta_final_4.log	5653
+favor_mercado_atelie_noite	carga	973	0.6065	4	volta_final_4.log	973
+favor_mercado_atelie_noite	segunda visita	4838	1.1178	4	volta_final_4.log	4838
+favor_mercado_atelie_noite	segundo clique	2696	0.8227	5	volta_final_4.log	2696
+favor_mercado_salao	carga	5418	1.4252	6	volta_final_4.log	5418
+favor_mercado_salao	segunda visita	7025	1.6121	5	volta_final_4.log	7025
+favor_mercado_salao	segundo clique	6719	1.8337	9	volta_final_4.log	6719
+favor_mercado_salao_noite	carga	2607	0.8971	5	volta_final_4.log	2607
+favor_mercado_salao_noite	segunda visita	6780	1.57	5	volta_final_4.log	6780
+favor_mercado_salao_noite	segundo clique	5108	1.2359	6	volta_final_4.log	5108
+favor_pontes_fazer_g3	carga	7456	1.9451	48	volta_final_4.log	7456
+favor_pontes_fazer_g3	segunda visita	7696	2.1505	86	volta_final_4.log	7696
+favor_pontes_fazer_g3	segundo clique	7210	1.9543	44	volta_final_4.log	7210
+favor_pontes_fazer_g3_noite	carga	2580	0.8039	30	volta_final_4.log	2580
+favor_pontes_fazer_g3_noite	segunda visita	6579	1.5486	58	volta_final_4.log	6579
+favor_pontes_fazer_g3_noite	segundo clique	3653	0.9394	94	volta_final_4.log	3653
+favor_pontes_sala_fazer	carga	5089	1.4083	55	volta_final_4.log	5089
+favor_pontes_sala_fazer	segunda visita	7125	1.7134	64	volta_final_4.log	7125
+favor_pontes_sala_fazer	segundo clique	6439	1.7669	82	volta_final_4.log	6439
+favor_pontes_sala_fazer_noite	carga	4616	1.09	117	volta_final_4.log	4616
+favor_pontes_sala_fazer_noite	segunda visita	5956	1.3221	34	volta_final_4.log	5956
+favor_pontes_sala_fazer_noite	segundo clique	3977	0.9885	10	volta_final_4.log	3977
+favor_pontes_sala_janela	carga	8677	2.1307	35	volta_final_4.log	8677
+favor_pontes_sala_janela	segunda visita	7976	1.7463	26	volta_final_4.log	7976
+favor_pontes_sala_janela	segundo clique	7237	1.9485	18	volta_final_4.log	7237
+favor_pontes_sala_janela_noite	carga	3269	0.9211	52	volta_final_4.log	3269
+favor_pontes_sala_janela_noite	segunda visita	6271	1.3432	61	volta_final_4.log	6271
+favor_pontes_sala_janela_noite	segundo clique	3620	0.9706	32	volta_final_4.log	3620
+favor_pontes_sala_plantao	carga	8557	2.1271	49	volta_final_4.log	8557
+favor_pontes_sala_plantao	segunda visita	7777	1.6935	25	volta_final_4.log	7777
+favor_pontes_sala_plantao	segundo clique	6958	1.908	22	volta_final_4.log	6958
+favor_pontes_sala_plantao_noite	carga	2840	0.8653	43	volta_final_4.log	2840
+favor_pontes_sala_plantao_noite	segunda visita	6280	1.3444	61	volta_final_4.log	6280
+favor_pontes_sala_plantao_noite	segundo clique	3563	0.9622	31	volta_final_4.log	3563
+favor_republica_cozinha	carga	2480	0.5383	67	volta_final_4.log	2480
+favor_republica_cozinha	segunda visita	3065	0.7085	101	volta_final_4.log	3065
+favor_republica_cozinha	segundo clique	2987	0.6703	31	volta_final_4.log	2987
+favor_republica_cozinha_noite	carga	634	0.1538	4	volta_final_4.log	634
+favor_republica_cozinha_noite	segunda visita	939	0.2337	5	volta_final_4.log	939
+favor_republica_cozinha_noite	segundo clique	638	0.1658	4	volta_final_4.log	638
+favor_republica_porta	carga	7848	1.8011	8	volta_final_4.log	7848
+favor_republica_porta	segunda visita	7020	1.5093	6	volta_final_4.log	7020
+favor_republica_porta	segundo clique	6697	1.6764	6	volta_final_4.log	6697
+favor_republica_porta_noite	carga	3682	0.9351	3	volta_final_5.log	3682
+favor_republica_porta_noite	segunda visita	6892	1.3322	4	volta_final_5.log	6892
+favor_republica_porta_noite	segundo clique	4709	1.0913	4	volta_final_5.log	4709
+gente_metro	carga	669	0.4501	3	volta_final_5.log	669
+gente_metro	segunda visita	2882	0.7097	4	volta_final_5.log	2882
+gente_metro	segundo clique	1978	0.6047	4	volta_final_5.log	1978
+gente_onibus	carga	2927	0.9714	44	volta_final_5.log	2927
+gente_onibus	segunda visita	6465	1.525	13	volta_final_5.log	6465
+gente_onibus	segundo clique	6083	1.6387	47	volta_final_5.log	6083
+gente_padaria_balcao	carga	4048	1.2663	18	volta_final_5.log	4048
+gente_padaria_balcao	segunda visita	7654	1.6971	44	volta_final_5.log	7654
+gente_padaria_balcao	segundo clique	6731	1.9423	46	volta_final_5.log	6731
+gente_padaria_mesa	carga	9301	2.7212	76	volta_final_5.log	9301
+gente_padaria_mesa	segunda visita	9203	2.0866	55	volta_final_5.log	9203
+gente_padaria_mesa	segundo clique	7086	1.9442	38	volta_final_5.log	7086
+gente_padaria_noite	carga	7279	1.6864	24	volta_final_5.log	7279
+gente_padaria_noite	segunda visita	7273	1.5762	6	volta_final_5.log	7273
+gente_padaria_noite	segundo clique	6000	1.3862	14	volta_final_5.log	6000
+gente_padaria_salao_dia	carga	11528	6.5578	196	volta_final_5.log	11528
+gente_padaria_salao_dia	segunda visita	12239	4.1537	208	volta_final_5.log	12239
+gente_padaria_salao_dia	segundo clique	10497	5.8975	201	volta_final_5.log	10497
+gente_padaria_salao_noite	carga	10528	5.0874	231	volta_final_5.log	10528
+gente_padaria_salao_noite	segunda visita	10215	3.9784	211	volta_final_5.log	10215
+gente_padaria_salao_noite	segundo clique	9425	3.9626	223	volta_final_5.log	9425
+gente_padaria_tarde	carga	8682	2.0727	13	volta_final_5.log	8682
+gente_padaria_tarde	segunda visita	8682	2.023	38	volta_final_5.log	8682
+gente_padaria_tarde	segundo clique	8473	2.534	54	volta_final_5.log	8473
+joice_casa_chuva	carga	4311	1.3365	28	volta_final_5.log	4311
+joice_casa_chuva	segunda visita	5260	1.3393	60	volta_final_5.log	5260
+joice_casa_chuva	segundo clique	6603	1.9043	63	volta_final_5.log	6603
+joice_casa_chuva_noite	carga	4714	1.081	109	volta_final_5.log	4714
+joice_casa_chuva_noite	segunda visita	4453	0.9598	30	volta_final_5.log	4453
+joice_casa_chuva_noite	segundo clique	3659	0.9103	142	volta_final_5.log	3659
+joice_casa_dia	carga	7141	2.0501	36	volta_final_5.log	7141
+joice_casa_dia	segunda visita	5406	1.3971	44	volta_final_5.log	5406
+joice_casa_dia	segundo clique	6523	2.0211	49	volta_final_5.log	6523
+joice_casa_noite	carga	1704	0.5396	25	volta_final_5.log	1704
+joice_casa_noite	segunda visita	3756	0.8455	26	volta_final_5.log	3756
+joice_casa_noite	segundo clique	2422	0.6478	38	volta_final_5.log	2422
+joice_casa_tarde	carga	5208	1.4294	8	volta_final_5.log	5208
+joice_casa_tarde	segunda visita	4271	1.1348	6	volta_final_5.log	4271
+joice_casa_tarde	segundo clique	5104	1.4686	11	volta_final_5.log	5104
+joice_casa_vela	carga	325	0.192	75	volta_final_5.log	325
+joice_casa_vela	segunda visita	265	0.1165	12	volta_final_5.log	265
+joice_casa_vela	segundo clique	651	0.2449	71	volta_final_5.log	651
+joice_chao_dia	carga	7777	2.4079	73	volta_final_5.log	7777
+joice_chao_dia	segunda visita	8704	2.0816	76	volta_final_5.log	8704
+joice_chao_dia	segundo clique	7691	2.352	73	volta_final_5.log	7691
+joice_chao_noite	carga	2455	0.7585	3	volta_final_5.log	2455
+joice_chao_noite	segunda visita	6176	1.3832	14	volta_final_5.log	6176
+joice_chao_noite	segundo clique	4269	1.0199	11	volta_final_5.log	4269
+joice_chao_tarde	carga	6455	1.8819	8	volta_final_5.log	6455
+joice_chao_tarde	segunda visita	7164	1.6698	8	volta_final_5.log	7164
+joice_chao_tarde	segundo clique	6690	1.9073	12	volta_final_5.log	6690
+joice_escrivaninha	carga	1176	0.362	11	volta_final_5.log	1176
+joice_escrivaninha	segunda visita	1922	0.5654	15	volta_final_5.log	1922
+joice_escrivaninha	segundo clique	2781	1.1233	27	volta_final_5.log	2781
+joice_escrivaninha_noite	carga	778	0.2818	9	volta_final_5.log	778
+joice_escrivaninha_noite	segunda visita	1592	0.4598	13	volta_final_5.log	1592
+joice_escrivaninha_noite	segundo clique	1532	0.4655	23	volta_final_5.log	1532
+joice_escrivaninha_tarde	carga	1398	0.4159	10	volta_final_5.log	1398
+joice_escrivaninha_tarde	segunda visita	1868	0.5424	17	volta_final_5.log	1868
+joice_escrivaninha_tarde	segundo clique	2624	1.0512	29	volta_final_5.log	2624
+joice_sofa_apagao	carga	245	0.1494	76	volta_final_5.log	245
+joice_sofa_apagao	segunda visita	230	0.1305	70	volta_final_5.log	230
+joice_sofa_apagao	segundo clique	192	0.1793	9	volta_final_5.log	192
+joice_sofa_chuva	carga	869	0.2499	142	volta_final_5.log	869
+joice_sofa_chuva	segunda visita	1020	0.2779	122	volta_final_5.log	1020
+joice_sofa_chuva	segundo clique	797	0.2212	61	volta_final_5.log	797
+joice_sofa_chuva_noite	carga	904	0.2542	71	volta_final_5.log	904
+joice_sofa_chuva_noite	segunda visita	961	0.2653	99	volta_final_5.log	961
+joice_sofa_chuva_noite	segundo clique	833	0.3049	174	volta_final_5.log	833
+joice_sofa_vela	carga	917	0.3024	69	volta_final_5.log	917
+joice_sofa_vela	segunda visita	803	0.2963	106	volta_final_5.log	803
+joice_sofa_vela	segundo clique	722	0.2704	125	volta_final_5.log	722
+joice_tapete_dia	carga	9801	3.0216	46	volta_final_5.log	9801
+joice_tapete_dia	segunda visita	8004	2.0283	58	volta_final_5.log	8004
+joice_tapete_dia	segundo clique	7487	2.3163	76	volta_final_5.log	7487
+joice_tapete_noite	carga	6534	1.4503	14	volta_final_5.log	6534
+joice_tapete_noite	segunda visita	5906	1.3303	21	volta_final_5.log	5906
+joice_tapete_noite	segundo clique	5095	1.2458	59	volta_final_5.log	5095
+joice_tapete_tarde	carga	8248	1.7983	10	volta_final_5.log	8248
+joice_tapete_tarde	segunda visita	5243	1.4062	8	volta_final_5.log	5243
+joice_tapete_tarde	segundo clique	6939	2.0593	86	volta_final_5.log	6939
+laboratorio_dia	carga	4691	1.2935	34	volta_final_5.log	4691
+laboratorio_dia	segunda visita	5246	1.2894	34	volta_final_5.log	5246
+laboratorio_dia	segundo clique	4832	1.2752	28	volta_final_5.log	4832
+laboratorio_dia_ativo	carga	2882	0.9566	116	volta_final_5.log	2882
+laboratorio_dia_ativo	segunda visita	2923	0.9036	133	volta_final_5.log	2923
+laboratorio_dia_ativo	segundo clique	2781	0.8052	82	volta_final_5.log	2781
+laboratorio_monitor	carga	2261	0.5745	5	volta_final_5.log	2261
+laboratorio_monitor	segunda visita	2102	0.5248	4	volta_final_5.log	2102
+laboratorio_monitor	segundo clique	1729	0.4172	4	volta_final_5.log	1729
+laboratorio_noite	carga	1762	0.4294	10	volta_final_5.log	1762
+laboratorio_noite	segunda visita	1538	0.4032	9	volta_final_5.log	1538
+laboratorio_noite	segundo clique	1112	0.3324	17	volta_final_5.log	1112
+laboratorio_noite_ativo	carga	802	0.201	53	volta_final_6.log	802
+laboratorio_noite_ativo	segunda visita	1180	0.3234	6	volta_final_6.log	1180
+laboratorio_noite_ativo	segundo clique	1212	0.411	86	volta_final_6.log	1212
+laboratorio_visita_dia	carga	4107	1.1411	34	volta_final_6.log	4107
+laboratorio_visita_dia	segunda visita	5543	1.4403	34	volta_final_6.log	5543
+laboratorio_visita_dia	segundo clique	5410	1.5625	22	volta_final_6.log	5410
+laboratorio_visita_noite	carga	739	0.2838	8	volta_final_6.log	739
+laboratorio_visita_noite	segunda visita	1456	0.4018	4	volta_final_6.log	1456
+laboratorio_visita_noite	segundo clique	1371	0.3858	4	volta_final_6.log	1371
+mostra_auditorio	carga	6396	1.6509	7	volta_final_6.log	6396
+mostra_auditorio	segunda visita	7656	2.0216	6	volta_final_6.log	7656
+mostra_auditorio	segundo clique	6416	2.0223	10	volta_final_6.log	6416
+mostra_palco	carga	6182	1.6352	7	volta_final_6.log	6182
+mostra_palco	segunda visita	7980	3.466	220	volta_final_6.log	7980
+mostra_palco	segundo clique	5914	1.8217	9	volta_final_6.log	5914
+quarto_manha	carga	725	0.7025	150	volta_final_6.log	725
+quarto_manha	segunda visita	729	0.7746	201	volta_final_6.log	729
+quarto_manha	segundo clique	704	0.9523	210	volta_final_6.log	704
+quarto_manha_cabeceira	carga	3996	1.1693	46	volta_final_6.log	3996
+quarto_manha_cabeceira	segunda visita	8046	10.4427	123	volta_final_6.log	8046
+quarto_manha_cabeceira	segundo clique	5719	1.6739	41	volta_final_6.log	5719
+quarto_noite	carga	512	0.3468	119	volta_final_6.log	512
+quarto_noite	segunda visita	537	0.4002	161	volta_final_6.log	537
+quarto_noite	segundo clique	593	0.5363	203	volta_final_6.log	593
+quarto_noite_mesa	carga	134	0.0623	3	volta_final_6.log	134
+quarto_noite_mesa	segunda visita	3703	7.6165	243	volta_final_6.log	3703
+quarto_noite_mesa	segundo clique	244	0.106	8	volta_final_6.log	244
+refeitorio_almoco_sonia	carga	9232	2.5422	34	volta_final_6.log	9232
+refeitorio_almoco_sonia	segunda visita	8089	1.8865	33	volta_final_6.log	8089
+refeitorio_almoco_sonia	segundo clique	6870	1.9052	36	volta_final_6.log	6870
+refeitorio_noite	carga	6875	1.4715	6	volta_final_6.log	6875
+refeitorio_noite	segunda visita	6806	1.4581	5	volta_final_6.log	6806
+refeitorio_noite	segundo clique	5934	1.2945	6	volta_final_6.log	5934
+refeitorio_noite_ocupado	carga	2677	0.8442	5	volta_final_6.log	2677
+refeitorio_noite_ocupado	segunda visita	6448	1.3624	4	volta_final_6.log	6448
+refeitorio_noite_ocupado	segundo clique	4826	1.1086	5	volta_final_6.log	4826
+refeitorio_tarde	carga	7211	1.9116	49	volta_final_6.log	7211
+refeitorio_tarde	segunda visita	7816	1.7924	43	volta_final_6.log	7816
+refeitorio_tarde	segundo clique	7395	1.9671	68	volta_final_6.log	7395
+refeitorio_tarde_ocupado	carga	6863	1.7842	42	volta_final_6.log	6863
+refeitorio_tarde_ocupado	segunda visita	7700	1.7538	60	volta_final_6.log	7700
+refeitorio_tarde_ocupado	segundo clique	7574	2.0183	44	volta_final_6.log	7574
+refeitorio_tarde_perto	carga	6634	1.8251	71	volta_final_6.log	6634
+refeitorio_tarde_perto	segunda visita	7652	1.8022	73	volta_final_6.log	7652
+refeitorio_tarde_perto	segundo clique	6988	2.025	83	volta_final_6.log	6988
+refeitorio_torre_mesa	carga	8193	2.3846	76	volta_final_6.log	8193
+refeitorio_torre_mesa	segunda visita	7749	1.9514	81	volta_final_6.log	7749
+refeitorio_torre_mesa	segundo clique	7310	2.1257	73	volta_final_6.log	7310
+refeitorio_torre_mesa_meio	carga	7472	2.1391	69	volta_final_6.log	7472
+refeitorio_torre_mesa_meio	segunda visita	8005	1.9714	76	volta_final_6.log	8005
+refeitorio_torre_mesa_meio	segundo clique	7523	2.192	81	volta_final_6.log	7523
+refeitorio_torre_noite	carga	3962	0.9886	5	volta_final_6.log	3962
+refeitorio_torre_noite	segunda visita	6949	1.4638	4	volta_final_6.log	6949
+refeitorio_torre_noite	segundo clique	4681	1.0726	5	volta_final_6.log	4681
+refeitorio_torre_noite_ocupado	carga	4851	1.0961	5	volta_final_6.log	4851
+refeitorio_torre_noite_ocupado	segunda visita	6742	1.4393	5	volta_final_6.log	6742
+refeitorio_torre_noite_ocupado	segundo clique	4270	1.0212	5	volta_final_6.log	4270
+refeitorio_torre_tarde	carga	6810	1.8938	80	volta_final_6.log	6810
+refeitorio_torre_tarde	segunda visita	7705	1.8331	68	volta_final_6.log	7705
+refeitorio_torre_tarde	segundo clique	7889	2.2185	65	volta_final_6.log	7889
+refeitorio_torre_tarde_ocupado	carga	8368	2.2838	50	volta_final_6.log	8368
+refeitorio_torre_tarde_ocupado	segunda visita	7846	1.8656	79	volta_final_6.log	7846
+refeitorio_torre_tarde_ocupado	segundo clique	7133	1.9885	66	volta_final_6.log	7133
+sala_arquivo_mesa	carga	5954	1.5971	69	volta_final_6.log	5954
+sala_arquivo_mesa	segunda visita	6705	1.5452	99	volta_final_6.log	6705
+sala_arquivo_mesa	segundo clique	5572	1.5242	41	volta_final_6.log	5572
+sala_arquivo_tarde	carga	7846	2.3426	59	volta_final_6.log	7846
+sala_arquivo_tarde	segunda visita	7387	1.7961	142	volta_final_6.log	7387
+sala_arquivo_tarde	segundo clique	5680	1.4552	72	volta_final_6.log	5680
+sala_reunioes_manha	carga	2191	0.8947	175	volta_final_6.log	2191
+sala_reunioes_manha	segunda visita	1969	0.7032	123	volta_final_6.log	1969
+sala_reunioes_manha	segundo clique	4021	1.2327	96	volta_final_6.log	4021
+sala_reunioes_mesa_manha	carga	1835	0.6101	99	volta_final_6.log	1835
+sala_reunioes_mesa_manha	segunda visita	2394	0.7465	83	volta_final_6.log	2394
+sala_reunioes_mesa_manha	segundo clique	2520	0.8401	100	volta_final_6.log	2520
+sala_reunioes_mesa_noite	carga	5882	1.3261	32	volta_final_6.log	5882
+sala_reunioes_mesa_noite	segunda visita	6080	1.4057	45	volta_final_6.log	6080
+sala_reunioes_mesa_noite	segundo clique	4117	1.0361	60	volta_final_6.log	4117
+sala_reunioes_mesa_tarde	carga	1569	0.6139	87	volta_final_6.log	1569
+sala_reunioes_mesa_tarde	segunda visita	2392	0.7914	89	volta_final_6.log	2392
+sala_reunioes_mesa_tarde	segundo clique	2505	0.8891	113	volta_final_6.log	2505
+sala_reunioes_noite	carga	5646	1.3055	79	volta_final_6.log	5646
+sala_reunioes_noite	segunda visita	6294	1.4569	67	volta_final_6.log	6294
+sala_reunioes_noite	segundo clique	4145	1.0526	33	volta_final_6.log	4145
+sala_reunioes_tarde	carga	2086	0.8684	101	volta_final_6.log	2086
+sala_reunioes_tarde	segunda visita	2073	0.7627	109	volta_final_6.log	2073
+sala_reunioes_tarde	segundo clique	4014	1.2464	111	volta_final_6.log	4014
+sala_reunioes_tarde_equipe	carga	9608	2.7459	33	volta_final_6.log	9608
+sala_reunioes_tarde_equipe	segunda visita	7516	1.7844	34	volta_final_6.log	7516
+sala_reunioes_tarde_equipe	segundo clique	6725	2.1802	149	volta_final_6.log	6725
+sala_servidores	carga	222	0.5094	203	volta_final_6.log	222
+sala_servidores	segunda visita	124	0.2347	206	volta_final_6.log	124
+sala_servidores	segundo clique	222	0.5017	204	volta_final_6.log	222
+sala_servidores_neide	carga	403	0.5346	200	volta_final_6.log	403
+sala_servidores_neide	segunda visita	323	0.3121	202	volta_final_6.log	323
+sala_servidores_neide	segundo clique	442	0.5711	202	volta_final_6.log	442
+saude_atendimento_dia	carga	5799	1.3556	8	volta_final_7.log	5799
+saude_atendimento_dia	segunda visita	8597	1.8969	7	volta_final_7.log	8597
+saude_atendimento_dia	segundo clique	7435	1.9469	8	volta_final_7.log	7435
+saude_atendimento_noite	carga	3643	0.9001	3	volta_final_7.log	3643
+saude_atendimento_noite	segunda visita	7187	1.6359	5	volta_final_7.log	7187
+saude_atendimento_noite	segundo clique	10437	6.0861	12	volta_final_7.log	10437
+saude_consultorio_mesa_noite	carga	2649	0.8643	107	volta_final_7.log	2649
+saude_consultorio_mesa_noite	segunda visita	6811	1.5565	74	volta_final_7.log	6811
+saude_consultorio_mesa_noite	segundo clique	4048	1.0462	59	volta_final_7.log	4048
+saude_consultorio_noite	carga	2493	0.8691	68	volta_final_7.log	2493
+saude_consultorio_noite	segunda visita	6811	1.577	58	volta_final_7.log	6811
+saude_consultorio_noite	segundo clique	4524	1.0724	66	volta_final_7.log	4524
+saude_recepcao_dia	carga	4215	1.146	26	volta_final_7.log	4215
+saude_recepcao_dia	segunda visita	8158	1.8268	49	volta_final_7.log	8158
+saude_recepcao_dia	segundo clique	7189	2.0324	50	volta_final_7.log	7189
+saude_recepcao_noite	carga	1597	0.7292	3	volta_final_7.log	1597
+saude_recepcao_noite	segunda visita	7416	1.6132	5	volta_final_7.log	7416
+saude_recepcao_noite	segundo clique	5100	1.1638	19	volta_final_7.log	5100
+startup_coworking_aberto	carga	3671	1.2887	116	volta_final_7.log	3671
+startup_coworking_aberto	segunda visita	7985	1.7541	34	volta_final_7.log	7985
+startup_coworking_aberto	segundo clique	6620	1.7632	84	volta_final_7.log	6620
+startup_coworking_chegada	carga	3505	1.3987	155	volta_final_7.log	3505
+startup_coworking_chegada	segunda visita	2224	1.0728	151	volta_final_7.log	2224
+startup_coworking_chegada	segundo clique	3037	1.2276	149	volta_final_7.log	3037
+startup_coworking_janela	carga	893	1.82	159	volta_final_7.log	893
+startup_coworking_janela	segunda visita	884	1.5533	184	volta_final_7.log	884
+startup_coworking_janela	segundo clique	910	1.8118	177	volta_final_7.log	910
+startup_coworking_janela_noite	carga	806	1.2149	153	volta_final_7.log	806
+startup_coworking_janela_noite	segunda visita	792	0.9822	160	volta_final_7.log	792
+startup_coworking_janela_noite	segundo clique	824	1.1042	149	volta_final_7.log	824
+startup_coworking_janela_tarde	carga	852	1.2728	127	volta_final_7.log	852
+startup_coworking_janela_tarde	segunda visita	859	1.1401	117	volta_final_7.log	859
+startup_coworking_janela_tarde	segundo clique	872	1.3774	137	volta_final_7.log	872
+startup_coworking_manha	carga	4638	1.3994	116	volta_final_7.log	4638
+startup_coworking_manha	segunda visita	7847	1.7248	34	volta_final_7.log	7847
+startup_coworking_manha	segundo clique	6525	1.7381	84	volta_final_7.log	6525
+startup_coworking_mesa_noite	carga	71	0.4251	23	volta_final_7.log	71
+startup_coworking_mesa_noite	segunda visita	5052	1.0798	28	volta_final_7.log	5052
+startup_coworking_mesa_noite	segundo clique	2206	0.6926	29	volta_final_7.log	2206
+startup_coworking_mesa_tarde	carga	2832	1.0183	6	volta_final_7.log	2832
+startup_coworking_mesa_tarde	segunda visita	6010	1.3056	6	volta_final_7.log	6010
+startup_coworking_mesa_tarde	segundo clique	5114	1.3493	7	volta_final_7.log	5114
+startup_coworking_noite	carga	468	0.6017	173	volta_final_7.log	468
+startup_coworking_noite	segunda visita	5674	1.2054	4	volta_final_7.log	5674
+startup_coworking_noite	segundo clique	2750	0.8317	25	volta_final_7.log	2750
+startup_coworking_parede	carga	3253	1.1114	163	volta_final_7.log	3253
+startup_coworking_parede	segunda visita	2451	0.9326	121	volta_final_7.log	2451
+startup_coworking_parede	segundo clique	2607	0.8744	134	volta_final_7.log	2607
+startup_coworking_parede_tarde	carga	5425	1.4416	6	volta_final_7.log	5425
+startup_coworking_parede_tarde	segunda visita	7703	1.6709	6	volta_final_7.log	7703
+startup_coworking_parede_tarde	segundo clique	6270	1.668	7	volta_final_7.log	6270
+startup_coworking_tarde	carga	3859	1.2119	116	volta_final_7.log	3859
+startup_coworking_tarde	segunda visita	7125	1.5416	6	volta_final_7.log	7125
+startup_coworking_tarde	segundo clique	5776	1.4685	84	volta_final_7.log	5776
+startup_mesa_visita_noite	carga	161	0.4299	23	volta_final_7.log	161
+startup_mesa_visita_noite	segunda visita	4871	1.0508	28	volta_final_7.log	4871
+startup_mesa_visita_noite	segundo clique	1952	0.6587	32	volta_final_7.log	1952
+startup_sala_vidro_dia	carga	5734	1.5854	66	volta_final_7.log	5734
+startup_sala_vidro_dia	segunda visita	4665	1.2258	55	volta_final_7.log	4665
+startup_sala_vidro_dia	segundo clique	5676	1.3394	60	volta_final_7.log	5676
+startup_sala_vidro_noite	carga	2249	0.5503	4	volta_final_7.log	2249
+startup_sala_vidro_noite	segunda visita	2912	0.6665	4	volta_final_7.log	2912
+startup_sala_vidro_noite	segundo clique	2087	0.5179	3	volta_final_7.log	2087
+torre_cab_dia	carga	3795	1.0462	10	volta_final_7.log	3795
+torre_cab_dia	segunda visita	5721	1.4077	12	volta_final_7.log	5721
+torre_cab_dia	segundo clique	5130	1.272	13	volta_final_7.log	5130
+torre_cab_noite	carga	845	0.3025	3	volta_final_7.log	845
+torre_cab_noite	segunda visita	1428	0.3961	5	volta_final_7.log	1428
+torre_cab_noite	segundo clique	848	0.3071	3	volta_final_7.log	848
+torre_reuniao_dia	carga	1737	0.5347	108	volta_final_7.log	1737
+torre_reuniao_dia	segunda visita	1555	0.4845	95	volta_final_7.log	1555
+torre_reuniao_dia	segundo clique	2625	0.6195	67	volta_final_7.log	2625
+torre_reuniao_ilha	carga	2433	0.7854	151	volta_final_7.log	2433
+torre_reuniao_ilha	segunda visita	2267	0.6874	143	volta_final_7.log	2267
+torre_reuniao_ilha	segundo clique	3052	0.7724	78	volta_final_7.log	3052
+torre_reuniao_mesa	carga	2045	0.5233	122	volta_final_7.log	2045
+torre_reuniao_mesa	segunda visita	2047	0.4832	39	volta_final_7.log	2047
+torre_reuniao_mesa	segundo clique	4106	1.231	83	volta_final_7.log	4106
+transito_manha_ponto	carga	3797	1.5281	79	volta_final_7.log	3797
+transito_manha_ponto	segunda visita	5353	3.9381	241	volta_final_7.log	5353
+transito_manha_ponto	segundo clique	4712	1.7622	82	volta_final_7.log	4712
+transito_noite	carga	1213	1.7737	123	volta_final_7.log	1213
+transito_noite	segunda visita	5006	11.4633	228	volta_final_7.log	5006
+transito_noite	segundo clique	1382	1.7975	103	volta_final_7.log	1382
+varal_corda	carga	7208	1.8617	39	volta_final_7.log	7208
+varal_corda	segunda visita	7346	1.6904	45	volta_final_7.log	7346
+varal_corda	segundo clique	6561	1.842	50	volta_final_7.log	6561
+varal_corda_noite	carga	4074	1.0548	31	volta_final_7.log	4074
+varal_corda_noite	segunda visita	5898	1.2116	8	volta_final_7.log	5898
+varal_corda_noite	segundo clique	3040	0.9311	25	volta_final_7.log	3040
