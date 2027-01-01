@@ -7,7 +7,6 @@ label st_16_codificacao:
     $ set_available("st_mentora", "st_qualidade", "st_ceo", "st_estudante")
     $ set_time(10, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -31,6 +30,7 @@ label st_16_codificacao:
 
     hide st_mobile
     hide st_techlead
+    with dissolve
     show expression "images/artifacts/st_app_gastos.png" as tela_app at corp_artefato zorder 45
     with dissolve
 
@@ -118,6 +118,7 @@ label st_16_codificacao:
     call st_oficina_exclusao from _st16_oficina_exclusao
 
     show st_mobile sentado at st_lugar("digitando")
+    with dissolve
     $ renpy.dynamic("_st_comparacao", "_st_alvo", "_st_antes", "_st_depois", "_st_concluido")
     $ _st_concluido = _return == "concluido"
     $ _st_comparacao = st_gastos_primeira_comparacao()
@@ -133,10 +134,7 @@ label st_16_codificacao:
         st_mobile "Aí sim! Na versão antiga, era só abrir que já removia. No candidato, cancelar manteve as quatro linhas, confirmar tirou só a AL-18, e desfazer trouxe ela de volta. Tá tudo no rastro."
     else:
         st_mobile "Deixei a bancada como pendente, porque esse ensaio não terminou. O PR da equipe segue em revisão, e no rastro dá pra ver o que ainda falta você conferir."
-    hide st_mobile
-    with dissolve
-
-    $ advance_minutes(90)
+    call tempo_passa(90, sai=("st_mobile",)) from _tempo_st_16
     if st_candidata_efetiva() == "A":
         "{i}Aos poucos, a exclusão toma forma. Pouco depois do meio-dia, o teste de confirmar fica verde. O de cancelar continua vermelho, e você escreve isso no PR: esperar a resposta fica para depois.{/i}"
     else:
@@ -147,7 +145,7 @@ label st_16_codificacao:
     $ telas_etapa = "codigo"
     scene bg startup_coworking_janela
     show st_mobile digitando at st_lugar("digitando")
-    with dissolve
+    with passa_o_tempo
     $ set_time(14, 0)
 
     "{i}Depois do almoço, a luz entra pelas janelas em arco. Davi gira a cadeira na sua direção.{/i}"
@@ -174,7 +172,7 @@ label st_16_codificacao:
     hide st_mobile
     show st_techlead thinking at st_lugar("perto")
     show screen leitura_papel(_("No PR do Davi"), _("log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTeste: um envio, um gasto guardado."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="st_d16_review", coluna=LEITURA_OPCOES):
         "Que comentário você deixa no PR do Davi?"
 
@@ -202,7 +200,7 @@ label st_16_codificacao:
     hide screen leitura_papel
     show st_techlead neutral at st_lugar("atras")
     show st_mobile sentado at st_lugar("digitando")
-    with corte_com_gente
+    with corte_de_plano
     st_mobile "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá."
     st_mobile "E o teste do id repetido é, tipo, o motivo do PR existir. Já tô corrigindo."
     st_techlead "Antes de pôr qualquer coisa no log, pensa se você mostraria aquilo pra Bia. Se não mostraria, deixa de fora."
@@ -260,7 +258,6 @@ label st_16_codificacao:
     else:
         st_techlead "Quadro conferido. Agora os PRs vão pra Lorena."
     hide st_techlead
-    with dissolve
 
     $ set_time(17, 10)
     # Lorena chega e sai da lista de quem pode receber mensagem.
@@ -268,7 +265,7 @@ label st_16_codificacao:
 
     # Ela atravessa a sala desde o sofá.
     scene bg startup_coworking_manha
-    with corte_de_plano
+    with passa_o_tempo
     show st_qualidade neutral at st_anda("longe", "corredor")
     with dissolve
 
@@ -285,10 +282,9 @@ label st_16_codificacao:
         st_qualidade "A sua bancada ainda tem pendência, e eu deixei isso separado no relatório. Esses testes no celular são da versão do PR da equipe."
 
     hide st_qualidade
-    with dissolve
     scene bg startup_coworking_chegada
     show st_qualidade sentada at st_lugar("sentada")
-    with dissolve
+    with corte_de_plano
     $ advance_minutes(50)
     show bg startup_coworking_mesa_tarde
     hide cenario_meio
@@ -355,7 +351,6 @@ label st_16_codificacao:
     call im_intermissao(6) from _im_startup_s6
 
     stop music fadeout 1.0
-    play music music_home_reflecting fadein 1.5
     $ time_at_least(21, 30)
     scene bg quarto_noite
     with fade
@@ -365,7 +360,7 @@ label st_16_codificacao:
     "{i}Você lembra do lanche de R$ 7 que apareceu duas vezes quando o sinal voltou. Agora tem um teste no PR para conferir isso.{/i}"
     call st_rafa_cozinha from _st16_rafa_cozinha
     scene bg quarto_noite
-    with dissolve
+    with fade
     call recado_chegando from _recado_st_s6
     "{i}Os dois recibos da cozinha ainda estão na sua cabeça. Você abre os contatos da equipe. Quem costuma dividir as contas de casa pelo celular?{/i}"
 
@@ -376,18 +371,11 @@ label st_16_codificacao:
     # A sexta da mesma semana: Vinícius e o app feito em duas noites. O dia fica até o fim da cena.
     $ cena_dia("sexta")
     call st_16b_duas_noites from _st_16b_duas_noites
-    $ rw_player_pause(end_day=True)
-    stop music fadeout 1.5
-    scene black
-    show ultima_imagem st_6
-    with fade
 
+    call fecha_semana("st_6") from _fecha_st_16_codificacao
     "{i}Fim da Semana 6\n\nO semestre está chegando. Ninguém sabe ainda se o app aguenta os calouros todos de uma vez.{/i}"
     hide ultima_imagem
     with dissolve
-
-    window hide
-    pause 1.0
 
     return
 

@@ -6,6 +6,16 @@ label rw_cena_viva:
     "Uma cena."
     return
 
+label rw_cena_camera:
+    window hide
+    $ renpy.scene()
+    $ renpy.show("bg " + rw_cena_nome)
+    "Sem câmera."
+    $ cam25_foco(0.6, 0.45, z=1.10, t=0, prof=0.0, desfoque=0.0)
+    "Uma cena."
+    $ cam25_sai(t=0)
+    return
+
 label rw_cena_final:
     window hide
     $ renpy.scene()
@@ -89,6 +99,58 @@ testsuite evo_cenas:
         # Com sol, a poeira anda no ar por cima da sala: aí só vale o que a máscara deixa.
         assert eval rw_cena_mexeu[0][0] + rw_cena_mexeu[1][0] > 0
         assert eval len(RW_VIVOS[RW_VIVOS_FUNDOS[fundo]]) > 1 or not any(fora for dentro, fora in rw_cena_mexeu)
+
+    testcase o_poente_mexe_como_a_tarde:
+        parameter fundo = ["escritorio_interior_tarde_ocupado", "central_atendimento_tarde", "compasso_escritorio_tarde_ocupado"]
+        $ rw_cena_nome = fundo
+        $ set_time(14, 0)
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        pause 1.0
+        $ rw_cena_a = rw_vivo_pontos()
+        pause 1.6
+        $ rw_cena_dia = sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        $ set_time(18, 0)
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        pause 1.0
+        $ rw_cena_a = rw_vivo_pontos()
+        pause 1.6
+        $ rw_cena_poente = sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        screenshot rw_insp.cap("poente_%s" % fundo)
+        assert eval rw_cena_dia > 20 and rw_cena_poente > rw_cena_dia * .4
+        # Carregar devolve as variáveis ao começo da fala: as medidas esperam fora do jogo.
+        $ renpy._rw_cena_horas = (rw_cena_dia, rw_cena_poente)
+        run FileSave("rw_cena_poente", confirm=False)
+        pause 0.3
+        run FileLoad("rw_cena_poente", confirm=False)
+        pause until "Uma cena."
+        pause 1.0
+        $ rw_cena_a = rw_vivo_pontos()
+        pause 1.6
+        $ rw_cena_carga = sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        $ print("POENTE", fundo, renpy._rw_cena_horas, rw_cena_carga)
+        assert eval rw_cena_carga > renpy._rw_cena_horas[0] * .4
+
+    testcase a_camera_nao_apaga_o_movimento:
+        # A câmera 2.5D troca o móvel da frente e o fundo do quarto: luz, vapor, folha e cortina continuam.
+        parameter fundo = ["sala_servidores_neide", "copa_torre_maquina", "quarto_manha"]
+        $ rw_cena_nome = fundo
+        run Jump("rw_cena_camera")
+        pause until "Sem câmera."
+        advance
+        pause until "Uma cena."
+        pause 1.0
+        assert eval cam25_camera and (not cenario_meio() or "perto" in renpy.get_attributes("cenario_meio"))
+        $ rw_cena_mudancas = 0
+        $ rw_cena_a = rw_vivo_pontos()
+        pause 0.7
+        $ rw_cena_mudancas += sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        pause 1.1
+        $ rw_cena_mudancas += sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        $ print("CAMERA", fundo, rw_cena_mudancas)
+        screenshot rw_insp.cap("camera_%s" % fundo)
+        assert eval rw_cena_mudancas > 20
 
     testcase confete_por_tras:
         parameter rota = ["saude", "startup", "corporativo"]

@@ -13,7 +13,6 @@ label scene_17b_resumos_ia:
     $ set_available("developer_requirements", "developer_management", "developer_quality", "developer_project", "developer_security", "developer_test")
     $ set_time(14, 10)
 
-    play music music_office_relaxed fadein 1.0
     $ cam25_corta()
     scene bg escritorio_interior_tarde_ocupado
     with fade
@@ -75,7 +74,7 @@ label scene_17b_resumos_ia:
     scene bg escritorio_interior_tarde_ocupado
     show developer_ai positive at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with fade
+    with passa_o_tempo
     $ cam25_foco(0.40, 0.36, 1.10, t=2.4)
     developer_ai "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito."
     developer_coding "E dá pra testar. Foi o que eu pedi."
@@ -147,7 +146,7 @@ label scene_17b_hoje:
     hide developer_coding
     show developer_ai mesa serious at sa_leitura_perto
     show screen leitura_papel(_("Já saíram do Instituto"), _("14 anotações, com idade, bairro, trabalho e dia do grupo."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="sa_ia_ok_hoje", coluna=LEITURA_OPCOES):
         developer_ai "E aí, qual é a primeira coisa que ela faz hoje?"
         "Continuar, sem o nome dos pacientes.":
@@ -155,15 +154,19 @@ label scene_17b_hoje:
             hide developer_ai
             show developer_coding thinking at sa_lugar(right_zoom, 1590)
             with dissolve
+            $ cam25_foco(0.83, 0.34, z=1.10, t=1.8)
             developer_coding "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade vai ser igual."
+            $ cam25_sai(0)
         "Contar para a encarregada de dados." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
             $ sa_ia_ok_hoje = True
             $ decisao("sa_ia_ok_hoje", True)
         "Trocar por um modelo do Instituto.":
             $ decisao("sa_ia_ok_hoje", False)
             show developer_ai mesa concentrated at sa_leitura_perto
+            $ cam25_foco(0.82, 0.34, z=1.08, t=1.8)
             developer_ai "Dá vontade, porque o texto não ia mais sair de lá. Mas quem cuida dessa máquina na semana que vem? E quem pode entrar nela?"
             developer_ai "E o adesivo ia continuar errado. Rodar aqui dentro não faz a resposta ficar certa."
+            $ cam25_sai(0)
 
     if not sa_ia_ok_hoje:
         call sa_caso_catorze from _sa_caso_catorze
@@ -171,7 +174,7 @@ label scene_17b_hoje:
     hide screen leitura_papel
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
 
     doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"
     show developer_ai mesa positive at sa_lugar(left_zoom)
@@ -184,6 +187,7 @@ label scene_17b_hoje:
 # Decisão 2: o requisito.
 label scene_17b_requisito:
     show developer_coding serious at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
     developer_coding "Agora a minha parte. \"O sistema sugere um resumo.\" O que é que eu testo aí?"
     $ cam25_sai()
@@ -191,7 +195,7 @@ label scene_17b_requisito:
     hide developer_ai
     show developer_coding serious at sa_lugar(right_zoom, 1590)
     show screen leitura_papel(_("O pedido"), _("O sistema sugere um resumo."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="sa_ia_ok_requisito", coluna=LEITURA_OPCOES):
         developer_coding "Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?"
         "Cada resumo avisa que pode ter erros.":
@@ -211,7 +215,7 @@ label scene_17b_requisito:
     hide screen leitura_papel
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     developer_ai "Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo."
     doutora_2 "(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho."
 

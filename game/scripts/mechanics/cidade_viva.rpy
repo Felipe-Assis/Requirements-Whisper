@@ -6,7 +6,7 @@
 #     call cidade_trajeto("republica", "torre_vertice") from _cv_co_04
 # Um plano só, com a narração escrita na cena:
 #     $ cidade_mostrar("fachada", "casarao")
-#     with cidade_corte()
+#     with fade
 #     "{i}Às nove, você empurra o portão do casarão.{/i}"
 # Um plano só, com a narração pronta (corredor, escada, elevador ou fachada):
 #     call cidade_passagem("interno", "torre_vertice") from _cv_co_10
@@ -99,9 +99,6 @@ init python:
         return bool(dia) and any([rw_tempo(current_route(), cel_semana(), dia, desl["hora_fim"] // 60 % 24, lugar)["chove"]
                                   for lugar in (desl.get("de"), desl.get("para"))])
 
-    def cidade_corte():
-        return fade if im_transicoes_ligadas() else None
-
     def cidade_fala(pid):
         """Narração do plano; alterna quando ele volta a aparecer."""
         falas = CIDADE_PLANOS[pid]["falas"]
@@ -118,7 +115,7 @@ label cidade_passagem(tipo, lugar, fala=None, chuva=False):
     $ renpy.dynamic("cd_plano", "cd_texto")
     $ cd_plano = cidade_mostrar(tipo, lugar, chuva=chuva)
     if cd_plano or fala:
-        with cidade_corte()
+        with fade
         if tipo == "fachada":
             $ lugar_titulo_chegar(lugar)
         $ cd_texto = fala or cidade_fala(cd_plano)
@@ -141,7 +138,7 @@ label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False, hora=None):
         $ cd_plano = cidade_mostrar(cd_meio, chuva=chuva, de=de, para=para)
         if cd_plano:
             $ im_tocar_som(CIDADE_SOM_SAIDA.get(cd_meio))
-            with cidade_corte()
+            with fade
             $ cd_texto = fala or cidade_fala(cd_plano)
             $ cidade_contar(cd_plano)
             "{i}[cd_texto!ti]{/i}"
@@ -151,7 +148,7 @@ label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False, hora=None):
         $ set_time(*hora)
     if fala or chegada or cd_vezes < 2 or cd_vezes % 2 == 1:
         $ cd_plano = cidade_mostrar("fachada", para, chuva=chuva)
-        with cidade_corte()
+        with fade
         $ lugar_titulo_chegar(para)
         if chegada:
             "{i}[chegada!ti]{/i}"

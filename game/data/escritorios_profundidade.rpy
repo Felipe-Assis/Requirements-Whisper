@@ -22,8 +22,6 @@ image bg compasso_escritorio_aberto = Composite((1920, 1080), (0, 0), bg_cobrir(
 image bg startup_coworking_chegada = "images/planos/startup_chegada_fundo.webp"
 image bg compasso_escritorio_chegada = "images/planos/compasso_chegada_fundo.webp"
 
-define corte_de_plano = Dissolve(0.8)
-
 image st_mentora chegada = "images/characters/st_mentora/chegada.png"
 image st_mobile chegada = "images/characters/st_mobile/chegada.png"
 image co_mentora chegada = "images/characters/co_mentora/chegada.png"

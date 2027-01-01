@@ -104,6 +104,7 @@ label im_corporativo_s2_conversar_co_supervisora:
         "Quanto tempo a sua equipe aguenta?":
             show co_supervisora neutral at corp_pos(1110, 0.56)
             co_supervisora "No fim do turno, quase nenhum. Por isso eu pedi modelo pronto."
+    $ corp_foco("co_supervisora", 1.22, t=2.4, desfoque=4.0)
     co_supervisora "Quando tiver o modelo, eu cronometro com a minha equipe. Aí a gente conversa com número de verdade."
     hide co_supervisora
     with dissolve
@@ -135,17 +136,19 @@ label im_corporativo_s2_observar_central:
         co_supervisora "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela." id im_corporativo_s2_observar_central_1822e978
         "Olha aqui. Nem botei o nome dela.":
             show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
+            $ corp_foco("co_supervisora", 1.16, t=1.8)
             co_supervisora "Isso. É assim que a gente trata incidente aqui também."
         "Eu anotei a hora. Tiro também?":
             show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
+            $ corp_foco("co_supervisora", 1.16, t=1.8)
             co_supervisora "Põe \"fim de turno\". Já explica tudo, e podia ser qualquer um."
+    $ cam25_sai()
     if energia_cansaco():
         "{i}O barulho da troca de turno ainda ecoa no elevador.{/i}"
     else:
         "{i}No elevador, você pensa na descrição obrigatória que a [NOME_CO_SUPERVISORA] aceitou na quarta. Obrigatória, sim. Mas e se a descrição for só espaço?{/i}"
     hide co_supervisora
     with dissolve
-    $ cam25_sai()
     return
 
 
@@ -160,6 +163,7 @@ label im_corporativo_s2_conversar_co_solicitante:
     co_solicitante "Fala! Vim deixar o notebook do Wellington na TI, de novo. Aí aproveitei o café, porque o da subestação é um crime."
     show co_solicitante thinking at corp_pos(1120, 0.54)
     co_solicitante "A semana foi dura. Choveu na Baixada, alagou uma subestação, e eu passei a terça inteira com água na canela."
+    $ corp_foco("co_solicitante", 1.18, t=1.8)
     co_solicitante "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo! Dessa vez eu nem liguei, vim pessoalmente."
     show co_solicitante neutral at corp_pos(1120, 0.54)
     $ cam25_sai()
@@ -202,10 +206,12 @@ label im_corporativo_s2_conversar_co_mentora:
         co_mentora "Me conta, o que mais te surpreendeu essa semana?" id im_corporativo_s2_conversar_co_mentora_bd0d871b
         "A [NOME_CO_SUPERVISORA] achar os dezoito por cento no próprio relatório.":
             show co_mentora thinking at corp_pos(760, 0.58)
+            $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
             co_mentora "Eu também me surpreendi! Fazia anos que ela não olhava o relatório por esse lado."
         "O [NOME_CO_SOLICITANTE] contando a história do Wellington.":
             show co_mentora thinking at corp_pos(760, 0.58)
             "{i}Ela mexe o chá, sem pressa.{/i}"
+            $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
             co_mentora "Eu também fiquei pensando nele. Sou capaz de esquecer os números todos e ainda lembrar do Wellington."
     co_mentora "Segunda a gente pega o caso do Wellington e põe numa frase só, que a equipe inteira leia do mesmo jeito."
     show co_mentora neutral at corp_pos(760, 0.58)

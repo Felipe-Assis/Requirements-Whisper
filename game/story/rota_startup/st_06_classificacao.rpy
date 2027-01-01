@@ -6,7 +6,6 @@ label st_06_classificacao:
     $ set_available("st_techlead", "st_mobile", "st_ceo", "st_estudante")
     $ set_time(10, 0)
 
-    play music music_office_focused fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -136,12 +135,7 @@ label st_06_classificacao:
     $ quadro_cena_mostrar("st06", 4)
     "{i}Os outros post-its vão mais rápido. O modo escuro vai para ideia a validar. \"Apagar a conta e os dados\" vai para funcional, com um post-it de restrição ao lado: LGPD e regras das lojas.{/i}"
     $ rw_audio_direct("social")
-    hide st_mentora
-    hide st_qualidade
-    with dissolve
-
     $ advance_minutes(150)
-    play music music_office_focused fadein 1.0
     # Lorena puxa a cadeira: o mesmo dia, agora à mesa e de tarde.
     scene bg startup_coworking_chegada
     with fade
@@ -195,13 +189,12 @@ label st_06_classificacao:
             "\"[NOME_ST_ESTUDANTE] procurou o botão de apagar na lista e não achou.\""
 
     hide st_qualidade
-    with dissolve
     $ advance_minutes(115)
     scene bg startup_coworking_parede
     $ quadro_cena_mostrar("st06", 4)
     show st_mentora neutral at st_lugar("meio")
     show st_qualidade positive at st_lugar("perto")
-    with corte_de_plano
+    with passa_o_tempo
     "{i}No fim da tarde, vocês três param na frente da parede.{/i}"
     st_mentora "Olha que bonito! De um lado tá o que é necessidade confirmada, do outro o que ainda é aposta."
     $ cam25_foco(0.74, 0.36, 1.08, t=2.2)

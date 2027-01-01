@@ -94,8 +94,8 @@ label im_corporativo_s3_conversar_co_solicitante:
     $ corp_plano("central_atendimento_baia")
     with corte_de_plano
     show co_solicitante retorno at corp_pos(1060, 0.58)
-    "{i}Hoje [NOME_CO_SOLICITANTE] veio de camisa clara sob o colete refletivo.{/i}"
     with dissolve
+    "{i}Hoje [NOME_CO_SOLICITANTE] veio de camisa clara sob o colete refletivo.{/i}"
     $ corp_foco(0.58, 1.12)
     "{i}[NOME_CO_SOLICITANTE] está em pé perto da mesa da supervisora, com o celular na mão e o capacete debaixo do braço.{/i}"
     co_solicitante "Fala! O [NOME_CO_DEV] me mandou um print da tela nova, e eu mandei na hora pro Wellington."

@@ -95,3 +95,7 @@ O dono perguntou se o Maya1 ajudaria, para uma versão 3 do jogo. Teste local: r
 - A voz vem da descrição, sem gravação de referência no teste, então não repete as vozes já aprovadas.
 
 **Decisão:** o Higgs fica nesta versão. Vale repetir o teste se sair um modelo treinado em português. Comparação para ouvir: `docs/evolucao-2026-12-28/maya1.html`.
+
+## Recusada não quer dizer ruim
+
+Em 31/12, 35 de 49 falas recusadas só tinham sido ouvidas com outra grafia: “vó” virava “avó”, “xis” virava “X”, “Aaah” virava “Ah”. As equivalências ficam em `mede.py` (`EQUIVALENCIAS`), com teste em `testes.py`; o limite de 95% das palavras não mudou. Antes de redirigir uma fala, leia no recibo o que o transcritor ouviu.

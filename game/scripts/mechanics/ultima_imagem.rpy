@@ -1,10 +1,14 @@
 # A última imagem da semana (P10 e P16): um objeto na frente do lugar desfocado, com uma pergunta em aberto.
 # Só entra o que a história já contou. O leitor de tela lê o texto de cada peça; nas imagens prontas, o alt,
 # que fica na Image porque o Transform o perde ao ser duplicado.
-#     show ultima_imagem st_3
+#     call fecha_semana("st_3") from _fecha_...
+#     "Fim da Semana 3..."
+#     hide ultima_imagem
+#     with dissolve
 init python:
     ULTIMAS = {
         "sa_1": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_5": "images/bg/profundidade/quarto_noite_mesa.webp",
         "sa_7": "images/bg/profundidade/escritorio_noite_bancada.webp",
         "st_1": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_2": "images/bg/profundidade/quarto_noite_mesa.webp",
@@ -114,11 +118,20 @@ init python:
                 Window(VBox(Text(__("RFC"), style="compasso_titulo", size=tam + 14), *[linha(__(t), True) for t in feitos] + [linha(__("Aprovação do CAB"), False)], spacing=16),
                     style="compasso_documento", xfill=True, yminimum=0)), xsize=780, yfit=True)
 
+    def _ultima_mensagem():
+        tam = 36 if texto_maior_ativo() else 30
+        return Window(VBox(
+            Text(NOME_DOUTORA_2, size=tam - 4, bold=True, color="#1f5f8b"),
+            Text(__("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"), size=tam, color="#16212b"),
+            spacing=10), style="empty", background=Solid("#f4f8fb"), padding=(34, 28), xsize=860)
+
     def _ultima_conteudo(nome):
         """Peças e posições (x, y do centro)."""
         tam = 32 if texto_maior_ativo() else 27
         if nome == "sa_1":
             return [(_ultima_papel(__("Entrevista"), [("%d." % n, None) for n in range(1, 5)], h=560, passo=100), 960, 325)]
+        if nome == "sa_5":
+            return [(_ultima_mensagem(), 960, 330)]
         if nome == "sa_7":
             return [(_ultima_memoria(tam), 960, 330)]
         if nome == "st_1":
@@ -171,3 +184,15 @@ init python:
     for _nome in ULTIMAS:
         renpy.image("ultima_imagem " + _nome, DynamicDisplayable(_ultima_imagem, _nome))
     del _nome
+
+# O fechamento é o mesmo nas três rotas e nas oito semanas: preto (ou a última imagem), silêncio, e o texto.
+label fecha_semana(imagem=None):
+    $ rw_audio_fim_do_dia()
+    scene black
+    if imagem:
+        $ renpy.show("ultima_imagem " + imagem)
+    with fade
+    window hide
+    pause 1.2
+    window show
+    return

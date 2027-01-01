@@ -43,6 +43,7 @@ label convivencia_ademar_padaria:
         hide gente_detalhe
         with corte_de_plano
     show favor_ademar alternativo_explicando
+    with dissolve
     favor_ademar "Todo dia é um café e um pão na chapa. O rapaz nem pergunta mais. Se um dia eu pedir outra coisa, ele chama a ambulância."
     $ g2_passeio_camera("ademar_padaria", 1)
     menu (tipo="conversa"):
@@ -65,6 +66,7 @@ label convivencia_dora_padaria:
     if _return == "passou":
         return "passou"
     show favor_dora alternativo_explicando
+    with dissolve
     favor_dora "Anda comigo? Não? Então fala daí, que eu vou mastigando."
     $ g2_passeio_camera("dora_padaria", 1)
     menu (tipo="conversa"):

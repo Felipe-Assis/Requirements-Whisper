@@ -71,5 +71,5 @@ label papel_no_epilogo:
     hide screen geladeira_papeis
     $ geladeira_solta()
     scene black
-    with dissolve
+    with fade
     return

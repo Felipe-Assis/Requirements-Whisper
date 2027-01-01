@@ -8,7 +8,6 @@ label co_13_arquitetura:
     $ set_available("co_supervisora", "co_solicitante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg torre_reuniao_dia
     with fade
 
@@ -27,7 +26,7 @@ label co_13_arquitetura:
     show co_qualidade ilha_neutral at corp_tela
     show co_legado ilha_thinking at corp_tela
     $ cam25_foco(0.70, y=0.42, z=1.14, t=0)
-    with corp_corte
+    with corte_de_plano
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Deixa eu contar o que está pendurado no SGC hoje."
     $ corp_foco("co_legado", 1.22, t=3.0, desfoque=4.0)
     co_legado "São 14 relatórios, e um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana."
@@ -86,7 +85,7 @@ label co_13_arquitetura:
     hide co_qualidade
     $ cam25_corta()
     scene bg torre_reuniao_dia
-    with dissolve
+    with corte_de_plano
     show expression "images/artifacts/co_farol_arquitetura.png" as co_diagrama at artefato_tela
     with dissolve
     "{i}[NOME_CO_MENTORA] projeta o diagrama. À esquerda, o SGC com o JSF e o Oracle. No meio, a camada anticorrupção e a API de chamados. À direita, o módulo Compasso.{/i}"
@@ -104,7 +103,7 @@ label co_13_arquitetura:
 
     show co_qualidade thinking at corp_pos(1560, 0.62)
     show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
         "Como guardar quem mudou o quê no chamado?"
         "Uma linha por chamado, com a última mudança.":
@@ -125,7 +124,7 @@ label co_13_arquitetura:
         call co_caso_auditoria from _co_caso_auditoria
     hide screen leitura_papel
     show co_qualidade thinking at corp_pos(800, 0.62)
-    with corp_corte
+    with corte_de_plano
 
     $ cam25_foco(0.42, y=0.30, z=1.12)
     co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\", do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
@@ -161,7 +160,6 @@ label co_13_arquitetura:
 
     hide co_dev
     hide co_legado
-    with dissolve
     $ cam25_sai()
 
     # Tarde: Edson e Kauã com o jogador; o resto da equipe fora.
@@ -261,7 +259,7 @@ label co_caso_auditoria:
     show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), _("10h02: de Em atendimento para Resolvido.\n10h05: o atendente viu o engano."), rotulo=_("Histórico do 48213"), largura=CO_PAPEL)
     hide co_qualidade
     show co_legado thinking at corp_pos(1560, 0.62)
-    with corp_corte
+    with corte_de_plano
 
 label co_caso_auditoria.pergunta:
     menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):

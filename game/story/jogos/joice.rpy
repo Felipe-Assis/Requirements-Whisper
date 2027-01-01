@@ -64,7 +64,7 @@ label jogos_joice_frescobol:
     $ cena_dia("domingo")
     $ cena_hora(21, 0)
     scene bg quarto_noite
-    with dissolve
+    with fade
     if papo_entregue("joice", "chega:namoro_apoio"):
         # Na noite do apoio, no sábado, ela já mandou a pessoa dormir.
         "{i}Na noite seguinte, já em casa.{/i}"

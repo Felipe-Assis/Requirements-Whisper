@@ -1,6 +1,5 @@
 label scene_11_almoco_equipe:
     $ set_available()
-    play music music_coffee_break_friendly fadein 1.0
 
     $ set_time(13, 12)
 
@@ -42,7 +41,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_coding serious at refeitorio_perto
             show developer_project thinking at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_coding", 1)
@@ -69,6 +68,7 @@ label scene_11_almoco_equipe:
                         developer_project "Com MVC dá pra separar a tela das regras. E se o cadastro crescer, como é que você dividiria o resto?" id scene_11_almoco_equipe_edbf58a1
                     # Interrupção de developer_quality
                     show developer_quality positive at refeitorio_fundo behind developer_coding, developer_project
+                    with dissolve
                     developer_quality "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!" id scene_11_almoco_equipe_e9f46732
                     hide developer_quality
                 "Tenho curiosidade sobre microsserviços e coisas novas.":
@@ -80,6 +80,7 @@ label scene_11_almoco_equipe:
                         show developer_project positive at refeitorio_meio
                         developer_project "Gosto dessa curiosidade. A gente pode estudar junto o que disso serve pro nosso caso." id scene_11_almoco_equipe_3fa88bd3
                     show developer_ai positive at refeitorio_fundo behind developer_coding, developer_project
+                    with dissolve
                     developer_ai "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa." id scene_11_almoco_equipe_84bfdcde
                     hide developer_ai
                 "Na verdade, ainda estou aprendendo sobre o assunto.":
@@ -90,10 +91,12 @@ label scene_11_almoco_equipe:
                         show developer_coding neutral at refeitorio_perto
                         developer_coding "Sem pressa. Esse projeto é bom pra ir testando e pegando o jeito." id scene_11_almoco_equipe_ee008f95
                     show developer_requirements positive at refeitorio_fundo behind developer_coding, developer_project
+                    with dissolve
                     developer_requirements "Se quiser um material bem básico, eu te passo depois!" id scene_11_almoco_equipe_1c6b5d27
                     hide developer_requirements
             hide developer_coding
             hide developer_project
+            with dissolve
 
         "Sentar com [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI].":
             hide developer_coding
@@ -106,7 +109,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_test enthusiastic at refeitorio_perto
             show developer_ai positive at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_test", 1)
@@ -130,6 +133,7 @@ label scene_11_almoco_equipe:
                         developer_test "Depois do almoço, se quiser, eu abro uns scripts e umas ferramentas pra você ver!" id scene_11_almoco_equipe_66c100f9
                     # Interrupção de developer_coding
                     show developer_coding neutral at refeitorio_fundo behind developer_test, developer_ai
+                    with dissolve
                     developer_coding "Código de teste também segue o padrão, hein. Qualquer dúvida, me chama." id scene_11_almoco_equipe_2c509335
                     hide developer_coding
                 "Tenho curiosidade sobre IA aplicada à saúde.":
@@ -142,6 +146,7 @@ label scene_11_almoco_equipe:
                         developer_ai "Tá surgindo muita coisa nova! Se quiser ler, eu separo uns artigos legais." id scene_11_almoco_equipe_6acf7ffd
                     # Interrupção de developer_project
                     show developer_project serious at refeitorio_fundo behind developer_test, developer_ai
+                    with dissolve
                     developer_project "Só valida os dados antes. Se entrar coisa errada, como é que você vai confiar na previsão da IA?" id scene_11_almoco_equipe_0ec69cc2
                     hide developer_project
                 "Prefiro só ouvir e aproveitar o clima descontraído.":
@@ -151,6 +156,7 @@ label scene_11_almoco_equipe:
                     developer_test "Um almoço inteiro sem falar de bug? Será que eu consigo?" id scene_11_almoco_equipe_dc26948f
             hide developer_test
             hide developer_ai
+            with dissolve
 
         "Sentar com [NOME_DEVELOPER_QUALITY] e [NOME_DEVELOPER_SECURITY].":
             hide developer_coding
@@ -163,7 +169,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_quality positive at refeitorio_perto
             show developer_security serious at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_quality", 1)
@@ -187,6 +193,7 @@ label scene_11_almoco_equipe:
                         developer_quality "Revisão, teste e um checklist bem feito. Depois eu te mostro como é a nossa rotina." id scene_11_almoco_equipe_a6a564e3
                     # Interrupção de developer_test
                     show developer_test enthusiastic at refeitorio_fundo behind developer_quality, developer_security
+                    with dissolve
                     developer_test "É verdade! E anota todo caso de erro, que depois fica muito mais fácil de corrigir." id scene_11_almoco_equipe_9b8961bc
                     hide developer_test
                 "Quero saber sobre ataques de segurança mais comuns.":
@@ -199,6 +206,7 @@ label scene_11_almoco_equipe:
                         developer_security "Phishing, senha fraca, SQL injection... Eu posso te mostrar uns exemplos, e como se proteger de cada um." id scene_11_almoco_equipe_4ac06749
                     # Interrupção de developer_ai
                     show developer_ai positive at refeitorio_fundo behind developer_quality, developer_security
+                    with dissolve
                     developer_ai "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar." id scene_11_almoco_equipe_9d4794ba
                     hide developer_ai
                 "Conto o que deu errado na minha escala de louça.":
@@ -210,6 +218,7 @@ label scene_11_almoco_equipe:
                         developer_quality "Quem aqui nunca passou um perrengue desses? Eu mesma aprendi muito assim." id scene_11_almoco_equipe_7d198a04
                     # Interrupção de developer_requirements
                     show developer_requirements positive at refeitorio_fundo behind developer_quality, developer_security
+                    with dissolve
                     developer_requirements "Conta isso no grupo depois! Tem gente ali que vai se reconhecer." id scene_11_almoco_equipe_7836dc50
                     hide developer_requirements
             hide developer_quality
@@ -220,6 +229,7 @@ label scene_11_almoco_equipe:
 
     # Após a conversa principal, todos fazem pequenas interações cruzadas para dar mais vida ao almoço:
     show developer_requirements positive at refeitorio_perto
+    with dissolve
     if get_friendship_point("developer_requirements") >= 4:
         developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
     else:
@@ -253,9 +263,8 @@ label scene_11_almoco_equipe:
     "{i}O almoço termina com a [NOME_DEVELOPER_QUALITY] raspando o fundo do potinho de pudim. Do outro lado da mesa, alguém ainda tenta negociar uma colherada.{/i}" id scene_11_almoco_equipe_85fdb29d
 
     $ cam25_sai(0)
-    play music music_office_focused fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     $ advance_minutes(12)
     "{i}Na sua mesa, você abre o rascunho da manhã e manda os casos de uso para a [NOME_DEVELOPER_QUALITY], como ela pediu antes do almoço.{/i}" id scene_11_almoco_equipe_cff86b0c
 

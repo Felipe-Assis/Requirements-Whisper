@@ -6,9 +6,8 @@ label st_14_comemoracao:
     $ set_available("st_estudante")
     $ time_at_least(19, 10)
 
-    play music music_coffee_break_energized fadein 1.0
     $ cidade_mostrar("fachada", "casarao")
-    with cidade_corte()
+    with fade
     "{i}Da calçada já dá para ouvir a música lá em cima. Quem passa olha para o terraço e sorri.{/i}"
     call ligacao_lorena_s4 from _st14_ligacao_lorena
     scene bg startup_terraco_noite
@@ -102,12 +101,11 @@ label st_14_comemoracao:
     hide st_techlead
     hide st_ceo
     hide st_mobile
-    with dissolve
 
     $ advance_minutes(30)
     $ cam25_corta()
     scene bg startup_terraco_noite
-    with corte_de_plano
+    with passa_o_tempo
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     st_ceo "Atenção, time! Brinde! E quem faz é a pessoa mais nova da casa. A palavra é sua!"
@@ -155,7 +153,7 @@ label st_14_comemoracao:
     $ set_time(20, 40)
     $ rw_audio_direct("conversa")
     scene bg startup_terraco_mureta
-    with corte_de_plano
+    with passa_o_tempo
     "{i}Mais tarde, a música baixa e a equipe se espalha pelos puffs. Você vai até o guarda-corpo pegar um pouco de vento. Otávio já está lá.{/i}"
 
     show st_techlead mureta at st_lugar("mureta")
@@ -169,13 +167,9 @@ label st_14_comemoracao:
     $ cam25_sai()
     "{i}Ele bate de leve no guarda-corpo, como quem encerra o assunto, e volta para a mesa da pizza.{/i}"
 
-    hide st_techlead
-    with dissolve
-
     # Volta para casa.
     $ set_available("all")
     $ set_time(21, 30)
-    play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
     with fade
 
@@ -187,6 +181,7 @@ label st_14_comemoracao:
     st_estudante "(mensagem) égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein? 😂"
     $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
+    with dissolve
     $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
     $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente na foto, Davi!"))
 
@@ -198,15 +193,10 @@ label st_14_comemoracao:
     call screen contacts_screen
 
     # A última imagem da semana: mil cadastros e, ao lado, quantos voltam.
-    scene black
-    show ultima_imagem st_4
-    with fade
-    window hide
-    pause 1.1
-    window show
 
+    call fecha_semana("st_4") from _fecha_st_14_comemoracao
     "{i}Fim da Semana 4{/i}"
-    scene black
+    hide ultima_imagem
     with dissolve
 
     return
@@ -215,7 +205,7 @@ label st_14_comemoracao:
 label st_14_lampada:
     $ rw_audio_ui("epilogo_interruptor")
     scene bg startup_terraco_apagado
-    with dissolve
+    with None
     "{i}O varal pisca duas vezes e apaga inteiro. Sobram as luminárias da parede e a cidade lá embaixo.{/i}"
     show st_techlead neutral at st_lugar("meio")
     show st_mobile thinking at st_lugar("caixa")
@@ -233,7 +223,7 @@ label st_14_lampada:
             scene bg startup_terraco_noite
             show st_techlead neutral at st_lugar("meio")
             show st_ceo neutral at st_lugar("caixa")
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
             "{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}"
             st_ceo "Voltou! E a gente resolveu antes de a pizza chegar! Vou contar essa no próximo pitch."
@@ -246,10 +236,9 @@ label st_14_lampada:
             st_techlead "Deixa comigo, são uns quatro testes."
             hide st_mobile
             hide st_techlead
-            with dissolve
             $ rw_audio_sfx("cable_connect")
             scene bg startup_terraco_noite
-            with dissolve
+            with None
             "{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e joga a lâmpada queimada no lixo.{/i}"
     hide st_techlead
     with dissolve

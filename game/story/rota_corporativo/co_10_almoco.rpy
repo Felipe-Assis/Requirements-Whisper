@@ -7,9 +7,8 @@ label co_10_almoco:
     $ set_available("co_supervisora", "co_solicitante")
     $ set_time(12, 30)
 
-    play music music_coffee_break_friendly fadein 1.0
     $ cidade_mostrar("interno", "torre_vertice")
-    with cidade_corte()
+    with fade
     "{i}Na hora do almoço, o elevador para em todos os andares. Alguém segura a porta para quem vem correndo pelo corredor.{/i}"
     scene bg refeitorio_torre_tarde_ocupado
     $ cenario_servico_mostrar()
@@ -43,7 +42,7 @@ label co_10_almoco:
         show co_legado mesa_neutral at corp_mesa(1390, 185, 0.36)
         show co_qualidade mesa_neutral at corp_mesa(700, 215, 0.36)
         $ corp_foco(0.42, 1.14, t=0)
-        with corp_corte
+        with corte_de_plano
         $ corp_foco("co_legado", 1.12, t=2.4)
         co_legado "Senta aí! Esta é a mesa dos veteranos e dos desconfiados."
         $ corp_foco("co_qualidade", 1.14)
@@ -78,7 +77,7 @@ label co_10_almoco:
         scene bg refeitorio_torre_mesa_meio
         show co_mentora mesa_neutral at corp_mesa(560, 195, 0.34)
         show co_dev mesa_neutral at corp_mesa(1180, 200, 0.37)
-        with corp_corte
+        with corte_de_plano
         co_mentora "Chega mais! O [NOME_CO_DEV] está me mostrando o pico das nove como se fosse novidade."
         $ corp_foco("co_dev", 1.16)
         co_dev "É novidade em gráfico! Olha essa curva, segunda depois de feriado parece uma montanha."
@@ -111,7 +110,6 @@ label co_10_almoco:
     hide co_qualidade
     hide co_mentora
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg compasso_escritorio_tarde_ocupado

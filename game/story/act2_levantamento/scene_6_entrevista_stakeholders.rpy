@@ -6,7 +6,6 @@ label scene_6_entrevista_stakeholders:
     # As doutoras só viram contato no fim da cena.
     $ set_available("developer_ai", "developer_coding", "developer_management", "developer_project", "developer_quality", "developer_security", "developer_test")
 
-    play music music_office_relaxed fadein 1.0
     call cidade_passagem("interno", "instituto") from _cv_sa_entrevista
     scene bg escritorio_medica
     show saude_entrevista
@@ -41,7 +40,7 @@ label scene_6_entrevista_stakeholders:
     hide doutora_2
     show developer_requirements entrevista thinking at sa_entrevista_perto
     show screen leitura_papel(_("Falta descobrir"), _("Onde o sistema atrapalha.\nCom quem acontece.\nO que se perde."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="saude_d6_abertura", coluna=LEITURA_OPCOES):
         developer_requirements "(baixinho) Olha essas três coisas que a gente precisa descobrir. O que você perguntaria primeiro?"
         "O que mais atrapalha vocês no sistema?":
@@ -51,7 +50,7 @@ label scene_6_entrevista_stakeholders:
             doutora_2 "Nossa, por onde eu começo? Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel."
             "{i}Você anota \"trava e pede login\". Mas em que parte do atendimento? E o que ela perdeu?{/i}"
             $ cam25_sai(0)
-        "Que função ajudaria mais no atendimento?":
+        "Que função nova ajudaria mais vocês no atendimento?":
             $ decisao("saude_d6_abertura", False)
             call sa_volta_entrevista from _sa_volta_funcao
             $ cam25_foco(0.49, 0.38, 1.18)
@@ -69,6 +68,7 @@ label scene_6_entrevista_stakeholders:
     doutora_2 "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou."
     show doutora_1 mesa serious
     show doutora_2 mesa serious
+    with dissolve
     $ cam25_foco(0.76, 0.36, 1.14)
     doutora_2 "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!" id scene_6_entrevista_stakeholders_bc900623
     menu (tipo="conversa"):
@@ -153,7 +153,7 @@ label scene_6_entrevista_stakeholders:
     hide doutora_2
     show developer_requirements entrevista thinking at sa_entrevista_perto
     show screen leitura_papel("[NOME_DOUTORA_2]", _("\"Um cadastro mais prático.\""))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="saude_d6_ambiguidade", coluna=LEITURA_OPCOES):
         "O que você pergunta agora?"
         "O que mais toma tempo nesse cadastro?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
@@ -165,7 +165,7 @@ label scene_6_entrevista_stakeholders:
             doutora_2 "Qual você tiraria? O telefone eu uso quando alguém falta."
             "{i}Você ainda não sabe quais campos ela usa em cada atendimento.{/i}"
             $ cam25_sai(0)
-        "Prático como? Mais moderno, mais bonito?":
+        "Prático como? Mais moderno e bonito?":
             $ decisao("saude_d6_ambiguidade", False)
             call sa_volta_entrevista from _sa_volta_bonito
             $ cam25_foco(0.76, 0.36, 1.14)
@@ -210,7 +210,7 @@ label scene_6_entrevista_stakeholders:
     hide doutora_2
     show doutora_1 neutral at center_zoom
     show doutora_2 neutral at right_zoom
-    with corte_com_gente
+    with corte_de_plano
     "{i}Ao final, as doutoras se levantam e pegam o celular.{/i}"
     doutora_1 "Qualquer dúvida, me chama pelo app. Prefiro resolver direto com quem está fazendo o sistema." id scene_6_entrevista_stakeholders_1bc1ceab
     show doutora_2 positive
@@ -220,7 +220,6 @@ label scene_6_entrevista_stakeholders:
     hide developer_requirements
     hide doutora_1
     hide doutora_2
-    with dissolve
 
     scene
     $ renpy.show("bg fachada_instituto_" + time_period(), what=cenario_cobrir(cenario_fachada("instituto")))
@@ -250,7 +249,7 @@ label sa_volta_entrevista:
     show developer_requirements entrevista neutral at cafe_lugar
     show doutora_1 mesa neutral at cafe_lugar
     show doutora_2 mesa neutral at cafe_lugar
-    with corte_com_gente
+    with corte_de_plano
     return
 
 
@@ -260,7 +259,7 @@ label sa_caso_abertura:
     "{i}As duas se voltam para a pilha de fichas. [NOME_DEVELOPER_REQUIREMENTS] se inclina de novo e propõe um exemplo.{/i}"
     call sa_perto_entrevista from _sa_perto_abertura
     show screen leitura_papel(_("Faz de conta que responderam assim"), _("\"Ah, esse sistema vive travando. Um tormento, viu?\""))
-    with corte_com_gente
+    with corte_de_plano
 
 label sa_caso_abertura.pergunta:
     menu (tipo="trabalho", questao="saude_d6_abertura", coluna=LEITURA_OPCOES):
@@ -293,7 +292,7 @@ label sa_caso_pratico:
     "{i}A [NOME_DOUTORA_1] mostra uma ficha à colega, e [NOME_DEVELOPER_REQUIREMENTS] aproveita.{/i}"
     call sa_perto_entrevista from _sa_perto_pratico
     show screen leitura_papel(_("Dois jeitos de ler \"prático\""), _("Quem desenha: tirou o telefone da ficha.\nQuem programa: pôs o endereço pelo CEP."))
-    with corte_com_gente
+    with corte_de_plano
 
 label sa_caso_pratico.pergunta:
     menu (tipo="trabalho", questao="saude_d6_ambiguidade", coluna=LEITURA_OPCOES):

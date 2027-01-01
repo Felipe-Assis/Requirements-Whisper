@@ -337,3 +337,34 @@ Em 31/12/2026, sete lotes de junção passavam à frente da fila comum e cada um
 Em 31/12/2026, 49 pessoas ganharam uma gravação de referência com emoção. Seis não passaram e sete passaram com o tom muito acima da voz aprovada: o Heitor, que é calmo, foi de 146 para 201 Hz. As emoções `surprise` e `elation`, com `!!`, empurram a voz para o agudo, e a faixa de tom do elenco é larga porque vale para as falas da cena.
 
 **Regra prática:** na gravação de referência, use a emoção do temperamento da pessoa e aceite só até 3,5 semitons de distância do centro da faixa dela. Confira o tom de cada uma antes de trocar a matriz. Está em [vozes](vozes/README.md).
+
+## Matriz de voz com tom médio certo pode ter gritos
+
+Em 31/12/2026, as sete falas do Sérgio foram recusadas por tom e semelhança. A mediana da matriz dele era boa (94 Hz), mas um décimo dela passava de 419 Hz, e toda fala copiava o grito.
+
+**Regra prática:** ao aceitar uma matriz, confira também o percentil 90 do tom: acima de 1,8 vez a mediana, recuse. Se quase todas as falas de uma pessoa são recusadas, meça a matriz antes de mexer nas falas.
+
+## Fala recusada não é refeita sozinha
+
+Em 31/12/2026, o `gera.py` pulava as falas em "revisar" porque o recibo tinha a mesma chave. Para gravar de novo sem mudar a direção, mova o WAV e o recibo para fora da pasta de saída. Mudar trecho, emoção ou matriz muda a chave e já basta.
+
+## Aviso que aparece por cima da viagem
+
+Em 31/12/2026, o aviso "Jogo salvo" cobria a dica de pular durante o trajeto no mapa. A captura do teste mostrou o que parecia só um teste velho. O aviso agora espera a tela `im_transicao` sair (`93847038`, caso `movimento_reduzido_trajeto_estatico`).
+
+**Regra prática:** aviso rápido novo precisa esperar as telas de transição. Antes de culpar o teste, abra a captura da falha.
+
+## `_()` com `.format()` não traduz
+
+`_("{x} (Esc)").format(x=y)` só marca o texto para extração: o botão fica em português mesmo com a tradução pronta. Use `__("{x} (Esc)").format(x=__(y))`. A releitura de 31/12/2026 achou 136 casos.
+
+## Trocar a letra do jogo não troca só a letra do jogo
+
+Em 31/12/2026, a letra nova das falas entrou também em botões do celular, do notebook e do sistema antigo, porque os estilos herdam uns dos outros. A busca por nome de fonte não via isso. A guarda `tools/test_regra_de_tela.py` agora segue a herança; ela achou 50 casos na versão que parecia pronta.
+- 31/12/2026 | Movimento de cena | A câmera 2.5D trocava o móvel e o fundo por `Image(...)` e apagava luz, vapor e folha; o teste só media sem câmera, e as partidas automáticas rodam com as transições desligadas | Fundo, móvel e frente entram com `rw_vivo(...)`. Efeito só conta como pronto depois de medido com a câmera ligada (`evo_cenas::a_camera_nao_apaga_o_movimento`) e com a foto conferida: uma medição feita no lugar errado dá zero e parece defeito
+- 31/12/2026 | Publicação de vozes | Os áudios do Papo têm o caminho no roteiro, não no `voz_cena.json`, e o `publica.py` os ignorava sem erro | Quem leva arquivo ao jogo conta também o que o roteiro cita e ainda não existe
+- 31/12/2026 | Movimento de cena | Os testes mediam a chegada ao lugar, que se mexia; o clique seguinte punha a imagem parada por cima e ninguém viu | Medir todo lugar também depois do segundo clique, na segunda visita da mesma hora e depois de carregar
+- 31/12/2026 | Letra nova | Trocar a letra mudou onde as linhas quebram, e três respostas certas ficaram sozinhas no tamanho | Depois de mudar letra ou tamanho, rodar `evo_saude::leitura_tela` e as iguais das outras rotas
+- 31/12/2026 | Nome do fundo | Fundo mostrado com `what=` ou `scene expression ... as bg` fica sem nome, e toda regra que pergunta o lugar falha calada | Mostrar sempre com o nome cadastrado; conferir fala a fala com o jogo rodando, não só no código
+- 31/12/2026 | Voto que "começa por" alguns lugares | A luz na roupa entrou nas seis cenas do exemplo e foi marcada como pronta | Marcar como parcial até cobrir todos os lugares, com a lista do que falta
+- 31/12/2026 | Resposta de pergunta de leitura | Alongar uma resposta errada para igualar as linhas na tela quebrou a regra de tamanho do texto (máximo 1,35 vez a menor) | Ao mexer numa opção, rodar as duas: `tools.test_leitura_<rota>` e `evo_<rota>::leitura_tela`

@@ -25,7 +25,7 @@ label cartaz_sopa:
     $ cartaz_sopa_visto = True
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     # Guto só é apresentado no jantar, que é opcional. Para quem não o conhece, o convite vem de Rafa,
     # que divide a república com quem joga.
     $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem", "cartaz_ajuda", "cartaz_foto")
@@ -52,7 +52,7 @@ label cartaz_sopa:
             $ papo_guardar("favor_guto", "sopa_cartaz:2")
             hide favor_guto
             scene black
-            with dissolve
+            with fade
             return
     hide favor_guto
 
@@ -60,7 +60,7 @@ label .cozinha:
     # Primeiro só Guto e quem joga.
     scene bg favor_republica_cozinha_noite
     show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
-    with corte_de_plano
+    with fade
     $ cam25_foco(0.56, 0.36, 1.08, t=2.4)
     if not cartaz_conhece_guto:
         favor_guto "Oi! Foi o [NOME_NPC_ROOMMATE] que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer."
@@ -160,7 +160,7 @@ label .cozinha:
     hide npc_roommate
     hide favor_lia
     if cartaz_ajuda:
-        with g2_entra
+        with dissolve
     $ cg_mostrar("_".join(["j11"] + cartaz_ajuda))
     if cartaz_ajuda == ["rafa", "lia"]:
         "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, [NOME_NPC_ROOMMATE] ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
@@ -213,7 +213,7 @@ label .cozinha:
     hide npc_roommate
     hide favor_lia
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -222,7 +222,7 @@ label cartaz_sopa_ajuda:
     $ cam25_sai(0)
     if "rafa" in cartaz_ajuda:
         show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
-        with g2_entra
+        with dissolve
         if cartaz_conhece_guto:
             npc_roommate "Hoje não tem planilha, né? Então eu ajudo."
             favor_guto "Só papel. Aqui você pode escrever ‘reais’ à vontade."
@@ -231,7 +231,7 @@ label cartaz_sopa_ajuda:
         "{i}[NOME_NPC_ROOMMATE] puxa a terceira cadeira e pega a outra tesoura.{/i}"
     if "lia" in cartaz_ajuda:
         show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
-        with g2_entra
+        with dissolve
         favor_lia "Barulho de tesoura a essa hora? É comida ou é papel?"
         favor_guto "É papel. Hoje ninguém cozinha."
         if favor_historia_valor("jantar", "tarefa") == "lavar":
@@ -262,5 +262,5 @@ label cartaz_sopa_convite_rafa:
             $ papo_guardar("npc_roommate", "rafa_cartaz:3")
             hide npc_roommate
             scene black
-            with dissolve
+            with fade
             return False

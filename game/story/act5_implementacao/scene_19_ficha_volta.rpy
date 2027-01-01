@@ -105,5 +105,5 @@ label saude_ficha_volta:
     hide screen sa_folha
     $ time_at_least(15, 15)
     scene bg escritorio_interior_tarde_ocupado
-    with corte_de_plano
+    with fade
     return

@@ -33,14 +33,14 @@ label cozinha_outra_vaga:
     $ cam25_corta()
     scene bg cozinha_noite
     show npc_roommate neutral at planos_pessoa(1210, 1500, 0.92)
-    with dissolve
+    with fade
     if current_route() == "startup":
         call cozinha_vagas_startup from _cozinha_vagas_startup
     else:
         call cozinha_granago_rafa from _cozinha_granago_rafa
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 # ---------------- Saúde e Corporativo: o GranaGo no celular dele ----------------
@@ -83,7 +83,7 @@ label cozinha_granago_rafa:
 label vaga_linha_no_quarto:
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Já no quarto, você abre o notebook para fechar a semana.{/i}"
     $ game_hour, game_minute = 22, 5
     window hide
@@ -99,10 +99,10 @@ label recado_rafa_almoco:
     $ cena_dia(cozinha_manha_seguinte())
     $ cam25_corta()
     scene bg quarto_manha
-    with dissolve
+    with passa_o_tempo
     call recado_chegando("rafa_almoco") from _recado_rafa_almoco
     scene black
-    with dissolve
+    with fade
     return
 
 # ---------------- Startup: o que dá para ver das outras duas ----------------

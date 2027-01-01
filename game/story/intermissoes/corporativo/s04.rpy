@@ -60,8 +60,8 @@ label im_corporativo_s4_conversar_co_legado:
 label im_corporativo_s4_conversar_co_supervisora:
     "{i}Na central, [NOME_CO_SUPERVISORA] está de pé ao lado do painel de filas, com um fichário grosso debaixo do braço.{/i}"
     show co_supervisora retorno at corp_pos(870, 0.60)
-    "{i}[NOME_CO_SUPERVISORA] trocou a camisa verde por um blazer vinho. Os fones continuam no pescoço.{/i}"
     with dissolve
+    "{i}[NOME_CO_SUPERVISORA] trocou a camisa verde por um blazer vinho. Os fones continuam no pescoço.{/i}"
     $ corp_foco(0.46, 1.14)
     co_supervisora "Fiquei sabendo da reunião de terça. Vai ter uma tabela que guarda quem mudou o quê, e ninguém consegue apagar. É isso mesmo?"
     "{i}Você confirma: cada mudança vira uma linha nova, com autor, perfil e horário.{/i}"

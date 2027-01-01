@@ -3,6 +3,10 @@
 Toda a arte gerada com IA neste projeto passou pelo Codex (skill `imagegen`, ferramenta `image_gen` embutida, sem
 chave de API). Esta pasta guarda o necessário para regerar ou modificar qualquer imagem.
 
+## Regra de cena
+
+Cortes, entradas, câmera, luz e som seguem a [regra de cena](regra-de-cena.md).
+
 ## Retratos atuais do celular
 
 A [revisão dos 47 contatos](retratos-contatos-2026-11-14/README.md) garante retratos próprios de cabeça/ombros na grade e no chat. Os 16 casos que usavam sprites receberam retratos; Rafa também teve o arquivo antigo de cabelo marrom atualizado. Usar o campo `portrait` do cadastro atual, sem voltar ao recorte genérico de corpo inteiro. Os sprites de cena e os 31 retratos já adequados foram preservados.

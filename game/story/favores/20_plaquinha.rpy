@@ -100,7 +100,7 @@ label favor_plaquinha_procurar:
     $ g2_animal("pingo_cadarco", 520, 736, 0.22)
     $ g2_bento("neutral")
     $ g2_cam25_animal(0.26, 0.56, 1.20, t=0)
-    with g2_entra
+    with corte_de_plano
     "{i}O recado no mural do Centro Pontes era de [NOME_FAVOR_BENTO]: ‘Procuro alguém que saiba cortar texto. É para um cachorro.’ Você passa os dias enxugando requisito. Respondeu que vinha.{/i}"
     "{i}Na sala, Pingo dorme de lado. Em volta do pescoço, no lugar da coleira, há um cadarço azul.{/i}"
     $ g2_cam25_animal(0.66, 0.38, 1.08, t=3.0)
@@ -125,7 +125,7 @@ label favor_plaquinha_procurar:
     $ g2_corte()
     $ g2_animal("pingo_cadarco", 520, 736, 0.22)
     $ g2_bento("neutral", 1150, 1202, 0.70)
-    with g2_entra
+    with corte_de_plano
     $ trio_tela("placa_pingo", "vazia", "direita")
     $ g2_cam25_animal(0.48, 0.34, 1.05, t=2.4)
     "{i}O espaço é este: três centímetros. Você pede que ele leia o que quer pôr.{/i}"
@@ -173,7 +173,7 @@ label favor_plaquinha_procurar:
     $ g2_animal("pingo_cadarco", 520, 736, 0.22)
     $ g2_bento("thinking", 1050, 1202, 0.70)
     show joice fita_neutral at g1_pe(1590, 0.62)
-    with corte_g1
+    with corte_de_plano
     $ g2_cam25_animal(0.52, 0.32, 1.10, t=2.6)
     menu (tipo="conversa", coluna=(560, 760)):
         favor_bento "E se fosse hoje? Se eu te ligasse no meio da chuva, ia incomodar?"
@@ -257,7 +257,7 @@ label favor_plaquinha_coleira:
 label favor_plaquinha_conferir:
     # A calçada de acesso, na luz da hora. O portão fica no fundo, à esquerda.
     $ placa_de_perto()
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.42, 0.50, 1.10, t=2.8)
     "{i}[NOME_FAVOR_BENTO] precisa de alguém que o Pingo não conheça tão bem para fazer de conta que o encontrou. Pediu que fosse você. [NOME_JOICE] veio junto, para ver a costura funcionar.{/i}"
     "{i}Pingo usa a coleira nova com a naturalidade de quem sempre foi elegante. [NOME_FAVOR_BENTO] segura a guia com as duas mãos.{/i}"
@@ -265,7 +265,7 @@ label favor_plaquinha_conferir:
     $ g2_animal("pingo_sentado", 1130, 1000, 0.18)
     $ g2_bento("guia_neutral", 800, 1283, 0.62)
     show joice campus_neutral at g1_pe(1400, 0.58)
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.52, 0.46, 1.08, t=2.8)
     menu (tipo="conversa", coluna=(330, 620)):
         favor_bento "Hoje a estrela é tu! Já achou um cachorro na rua?"
@@ -282,13 +282,13 @@ label favor_plaquinha_conferir:
     $ g2_animal("pingo_sentado", 1010, 1020, 0.20)
     $ g2_bento(*PLACA_PORTAO)
     show joice campus_neutral at g1_pe(1130, 0.58)
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.50, 0.46, 1.06, t=2.4)
     joice "Ele já tá interferindo com os olhos."
     favor_bento "Qual foi? Eu só tô piscando! Piscar pode."
     # Na altura de quem se abaixa: Pingo de perto, Bento no portão.
     $ placa_de_perto()
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.50, 0.58, 1.10, t=2.4)
     "{i}Você se abaixa como quem acabou de encontrar o Pingo. A plaquinha está virada para dentro. Precisa girar.{/i}"
     joice "Você achou o primeiro defeito! O peso ficou do lado errado. Anotei. Continua."
@@ -300,7 +300,7 @@ label favor_plaquinha_conferir:
     $ g2_animal("pingo_sentado", 1010, 1020, 0.20)
     $ g2_bento(*PLACA_PORTAO)
     show joice campus_neutral at g1_pe(1130, 0.58)
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.42, 0.44, 1.12, t=2.2)
     favor_bento "Ué, mas ontem abria!"
     favor_bento "Ontem ela se chamava ‘pingo’. De noite eu achei meio seco e botei ‘pingo, cão simpático’. Mas eu só mudei o nome!"
@@ -336,7 +336,7 @@ label favor_plaquinha_conferir:
     favor_bento "Falta testar com pouca luz, molhada e com outro telefone, que o meu já sabe o caminho. Bora com o seu?"
     $ trio_tela()
     $ placa_de_perto()
-    with g2_entra
+    with corte_de_plano
     $ trio_tela("placa_pingo", "molhada", "direita")
     $ g2_cam25_animal(0.50, 0.58, 1.08, t=2.4)
     "{i}Na segunda plaquinha, a câmera do seu celular abre a página do Pingo. Você molha a plaquinha com a água da garrafa e apaga a lanterna. Na frente, os números continuam legíveis. Você liga.{/i}"
@@ -362,7 +362,7 @@ label favor_plaquinha_conferir:
     $ g2_animal("pingo_sentado", 1010, 1020, 0.20)
     show joice campus_neutral at g1_pe(1130, 0.58)
     $ placa_bento_corre()
-    with g2_entra
+    with corte_de_plano
     "{i}São dez metros. [NOME_FAVOR_BENTO] vem correndo assim mesmo.{/i}"
     $ g2_cam25_animal(0.56, 0.48, 1.12, t=2.4)
     joice "Eu sei que era teste, mas eu quase chorei em cima do meu molde."
@@ -380,7 +380,7 @@ label favor_plaquinha_folheto:
     $ g2_animal("pingo_deitado", 520, 736, 0.22)
     $ g2_bento_pose("bento_sentado", g2_bento_cadeira, zorder=42)
     show joice campus_neutral at g1_pe(1060, 0.62)
-    with g2_entra
+    with corte_de_plano
     $ g2_cam25_animal(0.30, 0.44, 1.10, t=3.0)
     $ foto_codigo = "fixo"
     favor_bento "Tu veio! O combinado era o folheto, eu sei, mas deixa eu te contar uma parada primeiro. Aconteceu! Ontem, nove da noite, me ligaram de um número que eu não conhecia."

@@ -10,7 +10,7 @@
 #     show co_dev neutral at corp_chega(1240, 0.55)            # vem andando da porta do lugar
 #     show co_legado mesa_neutral at corp_mesa(520, 250, 0.33) # sentado: x, topo da cabeça, zoom
 #     $ corp_foco("co_legado", 1.16)                           # câmera 2.5D em quem fala; cam25_sai() volta
-#     with corp_corte      # troca de plano com a mesma pessoa nos dois: não funde duas poses
+#     with corte_de_plano
 # A altura dos pés sai da distância: mudar só o zoom faria a pessoa flutuar.
 # O rosto de quem fala tem 110 px a partir de zoom 0.55 (0.50 com a câmera aproximada).
 # Composição por cena e motivos: docs/evolucao25d/corporativo.md.
@@ -66,10 +66,6 @@ image co_paulo baia = "images/characters/figurantes_corp/paulo.png"
 image co_legado apoiado = "images/characters/co_legado/apoiado.png"
 image co_qualidade quadro = "images/characters/co_qualidade/quadro.png"
 image co_dev celular = "images/characters/co_dev/celular.png"
-
-# Dissolver entre dois planos com a mesma pessoa mostraria mãos e rosto em dobro. Aqui um plano
-# some antes de o outro entrar. Com gente diferente (ou ninguém) vale o corte_de_plano.
-define corp_corte = Fade(0.16, 0.0, 0.34, color="#141c26")
 
 init 2 python:
 
@@ -160,7 +156,7 @@ init 2 python:
             return
         nome = ("cenario_meio", "perto") if ligada else ("cenario_meio",)
         renpy.hide("cenario_meio")
-        renpy.show(nome, what=Image(cenario_meio()), zorder=MEIO_ZORDER,
+        renpy.show(nome, what=rw_vivo(cenario_meio()), zorder=MEIO_ZORDER,
                    at_list=[corp_movel_perto(perto)] if ligada else [corp_movel_volta(perto)] if cam25_camera and cam_tempo(1) else [])
 
     config.start_interact_callbacks.append(corp_movel_sincroniza)
@@ -206,10 +202,9 @@ init 2 python:
         renpy.show(("bg", fundo if renpy.has_image("bg " + fundo) else "compasso_escritorio_noite_ocupado"))
 
     def corp_chega(x, z):
-        """Vem andando da porta. Sem movimento ou sem transições, já aparece no lugar."""
-        if not persistent.vida_movimento or not _preferences.transitions:
-            return corp_pos(x, z)
-        return corp_anda(x, corp_pe(z), z)
+        """Vem andando da porta."""
+        porta_x, porta_z = corp_porta()
+        return pessoa_chega((porta_x, corp_pe(porta_z), porta_z), (x, corp_pe(z), z))
 
 init 21 python:
     # O som é o do plano aberto do mesmo lugar.
@@ -227,13 +222,6 @@ init 21 python:
     ):
         RW_AUDIO["bindings"]["bg " + _corp_novo] = RW_AUDIO["bindings"]["bg " + _corp_igual]
     del _corp_novo, _corp_igual
-
-# Mesmos nomes de parâmetro de planos_pessoa: a sombra dos pés depende deles.
-transform corp_anda(x, y, z):
-    subpixel True
-    xanchor 0.5 yanchor 1.0
-    xpos corp_porta()[0] ypos corp_pe(corp_porta()[1]) zoom corp_porta()[1]
-    easeout 1.5 xpos x ypos y zoom z
 
 # Quem já está em cena anda até outro ponto.
 transform corp_vai_andando(x, y, z):

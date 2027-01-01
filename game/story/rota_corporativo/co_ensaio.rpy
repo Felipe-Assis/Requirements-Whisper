@@ -248,7 +248,7 @@ label co_ensaio_registro:
 
     if co_ensaio_papel == "descanso" or not co_ensaio_papel:
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Em casa, você recebe a mensagem de [NOME_CO_QUALIDADE]: \"Carga ok na segunda rodada. Testamos a reversão de dois jeitos. Restaurar a tabela apagou 14 linhas da rotina das 72 h, que grava na mesma tabela. Apagar pela marca da carga não apagou nenhuma. O roteiro da janela fica com a marca.\"{/i}"
         $ co_ensaio_reversao = "marca"
         $ co_ensaio_decidido_por = "equipe"
@@ -257,7 +257,7 @@ label co_ensaio_registro:
     if co_ensaio_papel == "rollback":
         scene bg compasso_escritorio_telas_noite
         show co_legado mesa_neutral at corp_mesa(980, 205, 0.46)
-        with corte_de_plano
+        with fade
         $ cam25_foco(0.51, y=0.34, z=1.14)
         "{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}"
         co_legado "Eu escrevi os dois e só confio em um. Não vou dizer qual, olha o registro e me fala."

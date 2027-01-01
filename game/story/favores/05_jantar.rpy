@@ -108,7 +108,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         show favor_lia neutral at jantar_lia_fogao
         show favor_guto reacao at jantar_guto(18)
         show npc_roommate neutral at favor_colega_cozinha
-        with g3_passagem
+        with corte_de_plano
         call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))
         if _return is False:
             favor_lia "Pode deixar que eu assumo daqui. Depois a gente te conta o que conseguiu combinar."
@@ -145,7 +145,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         else:
             "{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}"
         $ jantar_sentar()
-        with g3_passagem
+        with corte_de_plano
         "{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}"
         $ cam25_foco(0.3, 0.3, 1.07, t=2.2)
         if favor_historia_valor("jantar", "cardapio") == "partes":
@@ -261,6 +261,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ favor_retornar("jantar", "retorno")
     elif etapa == "continuidade":
         show favor_lia alternativo_neutral at jantar_lia_fogao
+        with dissolve
         $ cam25_foco(0.32, 0.35, 1.16, t=2.4)
         favor_lia "Tô pensando na receita pro próximo jantar. Aqui diz ‘uma panela’. Custava dizer o tamanho? Pra sete pessoas, qual você ia usar?"
         menu (tipo="conversa"):

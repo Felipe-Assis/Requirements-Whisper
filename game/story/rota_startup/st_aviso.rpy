@@ -40,6 +40,7 @@ init python:
 
 label st_aviso_escreve:
     show st_ceo thinking at st_lugar("passagem")
+    with dissolve
     st_ceo "O resto eu já escrevi. Só não consigo começar. Como é que se começa um negócio desses?"
 
 label st_aviso_escreve.pergunta:

@@ -8,7 +8,6 @@ label scene_7_avaliacao_requisitos:
     $ disponivel_developer_quality = False
 #     $ disponivel_developer_security = True
 #     $ disponivel_developer_test = True
-    play music music_office_focused fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
     with fade
 
@@ -57,7 +56,7 @@ label scene_7_avaliacao_requisitos:
     scene bg escritorio_tarde_quadro
     show developer_requirements enthusiastic at sa_lugar(left_zoom)
     show developer_quality positive at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.26, 0.34, 1.14)
     developer_requirements "Antes de documentar, a gente tem que separar o que é requisito funcional, o que é não funcional e o que é só opinião ou desejo."
     developer_requirements "Separei três itens. Dois saíram da entrevista. O do tempo é meta nossa, e eu ainda vou conferir com as doutoras. Você me diz o que é cada um."
@@ -109,7 +108,7 @@ label scene_7_avaliacao_requisitos:
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
-        "Desejo: a equipe prefere abrir depressa.":
+        "Desejo: a equipe prefere que abra depressa.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
@@ -155,16 +154,18 @@ label scene_7_avaliacao_requisitos:
 
     scene bg escritorio_tarde_bancada
     show developer_requirements mesa serious at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.35, 0.34, 1.12, t=5.0)
     developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
 
     show developer_quality thinking at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_sai()
     developer_quality "Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar."
     $ advance_minutes(2)
 
     hide developer_quality
+    with dissolve
     show developer_requirements mesa enthusiastic
     developer_requirements "Bom trabalho! Agora vai tomar um café, que parte do pessoal tá lá na copa."
 

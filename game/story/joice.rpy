@@ -117,7 +117,7 @@ label joice_encontro:
         $ joice_plano("casa")
     elif (plano_nome() or "").startswith("campus_sala_quadro"):
         $ campus_corte("mesa")
-    with dissolve
+    with corte_de_plano
     $ cam25_sai(0.5)
     return
 
@@ -127,7 +127,7 @@ label joice_levanta:
     if campus_na_mesa() and joice_roupa() == "campus":
         $ campus_corte("quadro")
         show expression joice_sprite("positive") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
     return
 
 
@@ -202,7 +202,7 @@ label joice_semana_2:
         $ cam25_sai(0)
         $ joice_sentar("cafe")
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
     else:
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
     if joice_lugar:
@@ -228,7 +228,6 @@ label joice_semana_2:
             else:
                 "{i}Joice fecha a garrafa e se recosta devagar.{/i}"
             if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and time_period() != "noite":
-                $ g1_escurece("j7_casual_preto")
                 $ cg_mostrar("j7_casual_preto")
                 window hide
                 pause 1.0
@@ -236,7 +235,6 @@ label joice_semana_2:
             joice "Essa cadeira é confortável ou a gente tá com medo de levantar?"
             "{i}Ela se inclina um pouco, escuta o rangido e ri antes que você responda.{/i}"
             joice "Retiro a pergunta. Ela já deu a opinião dela."
-            $ g1_escurece()
             $ cg_retirar()
             menu (tipo="conversa"):
                 "Ela pediu mais cinco minutos.":
@@ -265,7 +263,7 @@ label joice_semana_3:
         # Recebe de pé e senta no tapete para mostrar o desenho.
         $ joice_sentar("tapete")
         show expression joice_sprite("neutral") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
         $ joice_camera()
     show expression joice_sprite("thinking") as joice at joice_enquadramento()
     joice "Tô tentando fazer uma peça que fique bonita em movimento. Parada, no desenho, é fácil. Eu quero que a pessoa consiga sentar, andar, pegar uma coisa no alto."
@@ -315,13 +313,13 @@ label joice_semana_4:
                         # Só para o abraço ela se levanta e dá a volta na mesa.
                         $ campus_corte("quadro")
                         show joice abraco_neutral at planos_pessoa(980, 1167, 0.74)
-                        with corte_g1
+                        with corte_de_plano
                         $ cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)
                     "{i}Vocês se abraçam por um instante. Ela espera você se afastar antes de perguntar se quer sentar.{/i}"
                     if joice_de_pe:
                         $ campus_corte("mesa")
                         show expression joice_sprite("caring") as joice at joice_enquadramento()
-                        with corte_g1
+                        with corte_de_plano
                 "Preferir só a companhia":
                     $ joice_escolha = "companhia"
                     joice "Tá bom. Eu guardo os desenhos e fico aqui com você."
@@ -354,7 +352,7 @@ label joice_semana_5:
         $ cam25_sai(0)
         $ joice_sentar("sofa")
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
         $ joice_camera()
     else:
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
@@ -373,7 +371,6 @@ label joice_semana_5:
             $ joice_janela()
             "{i}Joice acompanha uma borda escura da nuvem com o dedo no ar.{/i}"
             if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and time_period() != "noite":
-                $ g1_escurece("j8_chuva")
                 $ cg_mostrar("j8_chuva")
                 window hide
                 pause 1.0
@@ -382,7 +379,6 @@ label joice_semana_5:
             "{i}Ela desenha uma alça invisível, inclina a cabeça e desiste com uma risada curta.{/i}"
             joice "Ficou pior. Agora parece que eu tentei."
             $ joice_camera()
-            $ g1_escurece()
             $ cg_retirar()
             menu (tipo="conversa"):
                 "Serve para guardar preocupação.":
@@ -410,7 +406,7 @@ label joice_semana_6:
         $ cam25_sai(0)
         $ joice_sentar("tapete")
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
     else:
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
     "{i}No desenho novo, a peça tem menos recortes. Ao lado, uma anotação sobre movimento e conforto. Ela aponta uma costura que deixou de existir.{/i}"
@@ -422,7 +418,7 @@ label joice_semana_6:
         $ joice_plano("joice_escrivaninha")
         $ joice_lugar = "escrivaninha"
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
-        with corte_g1
+        with corte_de_plano
         $ joice_camera()
         pause 0.4
     menu (tipo="conversa"):
@@ -430,7 +426,6 @@ label joice_semana_6:
             $ joice_escolha = "ouvir"
             "{i}Joice alisa a folha mais antiga. Uma ponta insiste em levantar.{/i}"
             if im_semana_atual == 6 and im_local == "joice_casa" and joice_roupa() == "casa" and (game_hour >= 16 or game_hour < 6):
-                $ g1_escurece("j9_casa_noite" if time_period() == "noite" else "j9_casa")
                 $ cg_mostrar("j9_casa_noite" if time_period() == "noite" else "j9_casa")
                 window hide
                 pause 1.0
@@ -438,7 +433,6 @@ label joice_semana_6:
             joice "Essa linha tava em tudo. Eu tirei e fiquei procurando onde ela tinha ido parar."
             "{i}Ela aproxima a versão nova sem cobrir a primeira.{/i}"
             joice "Aqui ficou melhor pra mexer o braço. Mas eu precisei daquela bagunça pra perceber."
-            $ g1_escurece()
             $ cg_retirar()
             menu (tipo="conversa"):
                 "Guardar as duas lado a lado.":
@@ -476,14 +470,12 @@ label joice_semana_7:
     joice "Gosto dessa sombra. Parece uma estampa que muda toda vez que a gente olha."
     "{i}Joice abre a mão sob uma faixa de sombra. Quando tenta alinhar os dedos, o vento desmonta a forma.{/i}"
     if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and time_period() != "noite":
-        $ g1_escurece("j10_praia")
         $ cg_mostrar("j10_praia")
         window hide
         pause 1.0
         window auto
     joice "Ficou boa! Durou meio segundo."
     joice "Essa eu não vou nem fotografar."
-    $ g1_escurece()
     $ cg_retirar()
     show expression joice_sprite("thinking") as joice at joice_enquadramento()
     $ joice_aproxima()
@@ -548,11 +540,9 @@ label joice_semana_8:
         else:
             joice "Se você encontrar o [NOME_CO_SOLICITANTE], pergunta da alça do colete. Eu costurei, mas quem diz se ficou bom é ele."
     show expression joice_sprite("positive") as joice at joice_enquadramento()
-    $ g1_escurece("j5_casa" if im_local == "joice_casa" else "j5_campus")
     $ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")
     joice "Eu gosto de ter você por perto. Quando o desenho sai bom e quando eu só quero enfiar tudo numa gaveta."
     "{i}Vocês brindam com o que tem na mesa.{/i}"
-    $ g1_escurece()
     $ cg_retirar()
     if namorando():
         call namoro_brinde from _namoro_brinde

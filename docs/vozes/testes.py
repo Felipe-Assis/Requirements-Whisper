@@ -236,6 +236,9 @@ def roda():
     assert palavras("Não há erro.") != palavras("Não erro.") and palavras("Haha, ahh, tá.") == palavras("Tá.")
     assert palavras("Vinte reais, às onze e doze, dezoito por cento.") == palavras("R$ 20 às 11h12, 18%.")
     assert palavras("É da Joyce, o CPF, desde 2008, às 18h30.") == palavras("É da Joice, o cê pê éfe, desde dois mil e oito, às dezoito e trinta.")
+    assert palavras("Aaah! Pra minha vó! Fica no xis, hummm.") == palavras("Ah! Pra minha avó. Fica no X, hmm...")
+    assert palavras("Nãão, é goool!") == palavras("Não, é gol.") and palavras("É gol.") != palavras("É Gu.")
+    assert palavras("Minha vó.") != palavras("Meu avô.")
     assert palavras("1999 e 1.200") == palavras("mil novecentos e noventa e nove e mil e duzentos")
     print("OK: o riso sai da comparação, e a palavra 'há' fica")
 

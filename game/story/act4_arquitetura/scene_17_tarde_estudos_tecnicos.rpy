@@ -1,23 +1,11 @@
 # Acertos do quiz extra; None quando o jogador não fez as perguntas extras.
 default acertos_extra = None
 
-init python:
-    def sa_mensagem_resumos(st, at):
-        # A mensagem da Nathalia fica na tela enquanto a semana fecha.
-        tam = 36 if texto_maior_ativo() else 30
-        return Window(VBox(
-            Text(NOME_DOUTORA_2, size=tam - 4, bold=True, color="#1f5f8b"),
-            Text(__("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"), size=tam, color="#16212b"),
-            spacing=10), style="empty", background=Solid("#f4f8fb"), padding=(34, 28), xsize=860), None
-
-image sa_mensagem_resumos = DynamicDisplayable(sa_mensagem_resumos)
-
 label scene_17_tarde_estudos_tecnicos:
     $ set_available("developer_coding", "developer_management", "developer_requirements", "developer_project", "developer_security", "developer_test")
 
-    play music music_office_relaxed fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
 
     $ advance_minutes(11)
     "{i}Após a reunião de gerenciamento, a equipe retorna ao trabalho. Você decide aproveitar a tarde para revisar algumas teorias essenciais no notebook.{/i}"
@@ -88,7 +76,7 @@ label scene_17_tarde_estudos_tecnicos:
 
             # Meia hora depois: ainda é tarde, e o tempo livre da semana vem em seguida.
             scene bg escritorio_interior_tarde_ocupado
-            with fade
+            with passa_o_tempo
             $ advance_minutes(32)
         "Prefiro avançar para as próximas tarefas.":
             "{i}Você guarda as duas questões extras para outro dia e confere as respostas que marcou até aqui.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95
@@ -118,6 +106,7 @@ label scene_17_tarde_estudos_tecnicos:
         "Quer se aprofundar em alguma coisa?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
+            with dissolve
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
             developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!" id scene_17_tarde_estudos_tecnicos_c4cf07e1
             $ add_friendship_point("developer_quality", 1)
@@ -125,6 +114,7 @@ label scene_17_tarde_estudos_tecnicos:
             hide developer_quality
         "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
             show developer_ai positive at sa_lugar(right_zoom)
+            with dissolve
             developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico." id scene_17_tarde_estudos_tecnicos_af359fe0
             developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!" id scene_17_tarde_estudos_tecnicos_0acf9764
             $ add_friendship_point("developer_ai", 1)
@@ -148,6 +138,7 @@ label scene_17_tarde_estudos_tecnicos:
     else:
         developer_test "Quadro conferido. Semana que vem essa bateria roda inteira na pipeline."
     hide developer_test
+    with dissolve
 
     call sa_equipe_avisos from _s17_avisos
     $ inventario.append("anotacoes_tecnicas")
@@ -155,7 +146,6 @@ label scene_17_tarde_estudos_tecnicos:
     call im_intermissao(5) from _im_saude_s5
     $ time_at_least(19, 10)
     $ set_available('all')
-    play music music_home_reflecting fadein 1.3
     scene bg quarto_noite
     with fade
     $ advance_minutes(18)
@@ -175,13 +165,8 @@ label scene_17_tarde_estudos_tecnicos:
     # O mesmo ID do ponto de parada, que senão mandaria o recado de novo.
     $ papo_guardar("doutora_2", "fim_semana_5")
     hide doutora_2
-    show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
-    with dissolve
 
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana("sa_5") from _fecha_scene_17_tarde_estudos_tecnicos
     "Fim da Semana 5" id scene_17_tarde_estudos_tecnicos_3ea72cf3
     hide ultima_imagem
     with dissolve

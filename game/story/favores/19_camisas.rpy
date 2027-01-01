@@ -197,7 +197,7 @@ label favor_camisas_procurar:
     $ atelie_corte("livre_camisas")
     show joice fita_neutral at g1_pe(1330, 0.60)
     show copa_danilo camisa_maos at g1_pe(640, 0.74)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.36, 0.26, z=1.10, t=2.6)
     menu (tipo="conversa"):
         copa_danilo "E tu? No meu lugar, fazia o quê?"
@@ -229,6 +229,7 @@ label favor_camisas_procurar:
 # Falta quem corte a nona camisa e borde os códigos: Danilo pergunta, e quem joga chama Joice.
 label favor_camisas_quem_costura:
     show copa_danilo a_pendencia at g1_pe(1010, 0.76)
+    with dissolve
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.0)
     copa_danilo "Vai de A1 até A9! Só que o código tem que ir na camisa, e ainda falta uma. E a costureira meteu o pé ontem, foi viajar. Deixou um beijo e a máquina!"
     menu (tipo="conversa"):
@@ -334,7 +335,7 @@ label favor_camisas_conferir:
     hide copa_danilo
     hide joice
     $ cam25_sai(0)
-    with g2_entra
+    with dissolve
     show joice campus_neutral at g1_pe(1290, 0.66)
     show copa_danilo camisa23_neutral at g1_pe(780, 0.71)
     with corte_de_plano
@@ -373,6 +374,7 @@ label favor_camisas_chamar:
             show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
             "{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}"
             show joice campus_laugh at g1_pe(1080, 0.60)
+            with dissolve
             joice "Dois! Na lista eu já sabia, mas ao vivo é muito melhor."
             show joice campus_neutral at g1_pe(1080, 0.60)
             menu (tipo="conversa"):
@@ -381,7 +383,7 @@ label favor_camisas_chamar:
                     $ favor_escolher("camisas", "chamou", "camisa_nova")
                     hide joao_atrasado
                     hide joao_goleiro
-                    with g2_entra
+                    with dissolve
                     show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
                     show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)
                     "{i}O goleiro veste a dele e volta para o gramado. Você chama de novo. Vêm os dois.{/i}"
@@ -391,7 +393,7 @@ label favor_camisas_chamar:
                 "Chamar pelo código":
                     pass
             hide joao_goleiro
-            with g2_entra
+            with dissolve
             "{i}Você confere a barra da camisa e chama: A3! O goleiro, que é o A4, volta para o gol. O outro fica, com um tênis na mão.{/i}"
         "Esperar o João que se atrasa":
             $ favor_escolher("camisas", "chamou", "esperar")

@@ -82,7 +82,7 @@ label ladeira_birosca:
 label ladeira_encontro_co_solicitante:
     $ ladeira_corte("ladeira_balcao")
     show co_solicitante thinking at LADEIRA_BALCAO
-    with g2_entra
+    with dissolve
     "{i}Uma pessoa anda pelo largo de braço erguido, com o celular na mão e uma marmita na outra.{/i}"
     ladeira_edson "Aqui pega? Não pega. Ali pega? Então é ali que eu almoço."
     menu (tipo="conversa"):
@@ -97,7 +97,7 @@ label ladeira_encontro_co_solicitante:
 label ladeira_encontro_favor_ademar:
     $ ladeira_corte("ladeira_balcao")
     show favor_ademar neutral at LADEIRA_BALCAO
-    with g2_entra
+    with dissolve
     "{i}Debaixo do toldo, um senhor assiste ao dominó em pé, com as mãos para trás.{/i}"
     ladeira_ademar "Eu tô esperando a vez. Ele disse que sai quando perder."
     ladeira_ademar "Eu devia ter perguntado quando foi a última vez."
@@ -111,7 +111,7 @@ label ladeira_encontro_favor_ademar:
 label ladeira_encontro_npc_roommate:
     $ ladeira_corte("ladeira_balcao")
     show npc_roommate retorno at LADEIRA_BALCAO
-    with g2_entra
+    with dissolve
     "{i}Quem está no balcão, com um salgado em cada mão, é o [NOME_NPC_ROOMMATE].{/i}"
     npc_roommate "Ih! Me pegaram!" id ladeira_encontro_npc_roommate_9ae36436
     npc_roommate "Dez minutos a pé, e é mais barato que lá embaixo. Não espalha lá em casa, senão vira fila."
@@ -125,7 +125,7 @@ label ladeira_encontro_npc_roommate:
 label ladeira_encontro_st_npc_rayane:
     $ ladeira_corte("ladeira_balcao")
     $ renpy.show(npc_sprite("st_npc_rayane", "neutral"), at_list=[LADEIRA_BALCAO])
-    with g2_entra
+    with dissolve
     "{i}Uma bicicleta está encostada no muro. A dona dela bebe água direto da garrafa, sem pressa.{/i}"
     ladeira_rayane "Subi sem parar até aqui. Agora eu paro o quanto eu quiser."
     menu (tipo="conversa"):

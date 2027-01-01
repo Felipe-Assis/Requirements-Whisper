@@ -531,7 +531,7 @@ label momento_mural_copa:
         return
     $ momento_marcar("mural_copa")
     $ cam25_corta()
-    scene expression ("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
+    $ cenario_mostrar("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
     $ momento_mural_novo(True)
     with dissolve
     if im_semana_atual == 6:

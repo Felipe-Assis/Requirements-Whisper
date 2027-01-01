@@ -10,7 +10,6 @@ label st_11_inspecao:
     call cidade_passagem("fachada", "casarao") from _cv_st_inspecao
     $ set_time(14, 0)
 
-    play music music_office_focused_2 fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -74,7 +73,7 @@ label st_11_inspecao:
     hide st_mentora
     show st_qualidade sentada at st_lugar("ponta_sentada")
     show screen leitura_papel("RF05", _("Ao excluir um gasto, ele é removido da lista."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="st_d11_ausente", coluna=LEITURA_OPCOES):
         st_qualidade "Lê o RF05 aqui em cima. O que falta nele?"
         "Falta dizer em que tela fica o botão.":
@@ -92,7 +91,7 @@ label st_11_inspecao:
     hide screen leitura_papel
     show st_qualidade sentada at st_lugar("sentada")
     show st_mentora neutral at st_lugar("atras")
-    with corte_com_gente
+    with corte_de_plano
     st_mentora "Do jeito que tava, o principal da conversa com a Bia ficava de fora."
     call vn_reacao_startup from _vn_startup_cancelamento
     $ advance_minutes(25)
@@ -167,7 +166,7 @@ label st_11_inspecao:
     $ advance_minutes(120)
     scene bg startup_coworking_mesa_tarde
     show st_mentora neutral at st_lugar("atras")
-    with dissolve
+    with passa_o_tempo
     if st_escrita_concluida:
         st_mentora "Conferiu os quatro pontos e guardou? Ótimo. Não precisa ficar perfeito, só claro o bastante pra gente discutir."
         st_mentora "Quando eu falar com a Bia de novo, levo o seu texto, e a gente vê se era isso que ela queria."
@@ -176,7 +175,7 @@ label st_11_inspecao:
         st_mentora "O pedido fica no seu notebook, e quando quiser você retoma de onde parou."
 
     scene bg startup_coworking_noite
-    with fade
+    with passa_o_tempo
     $ set_time(19, 10)
 
     "{i}Lá fora já escureceu. As luminárias pendentes acendem só sobre a mesa longa, e os outros lugares estão vazios.{/i}"
