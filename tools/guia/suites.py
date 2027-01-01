@@ -22,7 +22,7 @@ BASH = r"C:\Program Files\Git\bin\bash.exe"  # o bash do PATH pode ser o do WSL
 
 # suíte ou suíte::caso: prints que ela grava. "nome" quando é igual no guia; "guia=arquivo" quando muda.
 SUITES = {
-    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo",
+    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo idioma_ingles",
     "temas_restantes": "cartaz_2_inicio cartaz_3_montado cartaz_5_cozinha celular_2_vinicius celular_3_davi_ve_tudo celular_5_pronto "
                        "fio_3_tapada fio_6_ligado fio_8_resumo momento_1_mangas momento_2_rafa momento_3_pudim_b momento_5_aviso",
     "temas_ataque": "porta_1_ordem=porta_2_inicio",
@@ -81,7 +81,7 @@ SUITES = {
     "evo_jogos_capturas_louca": "jogo_louca=louca-7",
     "evo_robo::capturas": "robo_sala=sala_abre robo_escolhe=sala_escolhe robo_largo=largo_amarelinha robo_fim=largo_fim",
     "evo_voltas::brincadeiras": "ladeira_tres=volta_1 ladeira_placar=placar ladeira_pombo=pombo",
-    "evo_ladeira::capturas": "ladeira_laje=cena_laje favor_robo_sala=cena_sala favor_robo_largo=cena_escada favor_robo_janela=cena_janela "
+    "evo_ladeira::capturas": "favor_robo_sala=cena_sala favor_robo_largo=cena_escada favor_robo_janela=cena_janela "
                             "favor_robo_laje=cena_laje favor_robo_pingo=cena_chao favor_robo_mural=cena_mural",
     "evo_gente::encontro_novo": "encontro_ademar=evo_gente_ademar_padaria_2 encontro_rafa=evo_gente_rafa_padaria_2",
     "evo_gente::caminho_cena": "encontro_caminho=evo_gente_caminho_dora",
@@ -99,6 +99,8 @@ SUITES = {
 
 # Cada suíte grava onde a sua variável manda; aqui todas apontam para a mesma pasta.
 PASTAS = "RW_INSPECAO_DIR RW_ROBO_DIR RW_MAR_PROVAS RW_CONVIVIO_DIR RW_JOGOS_DIR".split()
+# Nestas, o aviso de conquista ou de amizade ficaria por cima da cena (fotos_guia.rpy tira).
+SEM_AVISOS = ("evo_ladeira::capturas", "ultima_imagem::cartao")
 LIGAR = "RW_CONVIVIO_CAPTURAS RW_JOGOS_CAPTURAS RW_FINAIS_CAPTURA RW_NAMORO_CAPTURA".split()
 
 
@@ -122,6 +124,8 @@ def rodar(suite, projeto, base, destino, vez, limite):
     perfil.mkdir(exist_ok=True)
     ambiente = dict(os.environ, RENPY_PATH_TO_SAVES=str(perfil), SDL_AUDIODRIVER="dummy", RW_INSPECAO_FASE="atual",
                     **{v: trabalho.as_posix() for v in PASTAS}, **{v: "1" for v in LIGAR})
+    if suite in SEM_AVISOS:
+        ambiente["RW_GUIA_SEM_AVISOS"] = "1"
     comando = [str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"), str(projeto), "test", suite,
                "--savedir", str(perfil), "--overwrite-screenshots"]
     if vez:

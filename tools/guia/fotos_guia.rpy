@@ -1,5 +1,14 @@
 # fotos_guia.rpy — copiado por suites.py para game/tests/ de uma cópia descartável.
-# Três prints do guia que nenhuma suíte do jogo tira.
+# Prints do guia que nenhuma suíte do jogo tira.
+
+init 1002 python:
+    def guia_sem_avisos():
+        if hud_fila.itens:
+            del hud_fila.itens[:]
+            renpy.restart_interaction()
+
+    if __import__("os").environ.get("RW_GUIA_SEM_AVISOS"):
+        config.periodic_callbacks.append(guia_sem_avisos)
 
 label guia_foto_largo:
     $ favor_cena_limpar()
@@ -29,8 +38,8 @@ testsuite guia_fotos:
         run Jump("abertura_manha")
         advance until screen "choice"
         click "Desligar o despertador"
-        pause until "Você pediu pra eu te acordar"
-        pause 3.5
+        # A câmera leva três segundos para abrir o quarto.
+        pause 5.0
         screenshot rw_insp.cap("quarto_contraplano")
 
     testcase sair:
@@ -47,3 +56,13 @@ testsuite guia_fotos:
         pause until eval renpy.showing("bg favor_ladeira_largo")
         pause 1.0
         screenshot rw_insp.cap("ladeira_largo")
+
+    testcase idioma:
+        $ rw_lig_preparar("corporativo", 6)
+        $ show_clock, inventory_enabled = True, True
+        run Language("english")
+        run Jump("co_16b_regra")
+        advance until screen "choice"
+        pause 3.0
+        screenshot rw_insp.cap("idioma_ingles")
+        run Language(None)

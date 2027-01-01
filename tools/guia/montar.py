@@ -107,7 +107,7 @@ def objeto(arte):
 
 
 # Lugar montado em camadas pelo jogo: não há um arquivo de fundo, então vale o print.
-FOTOGRAFADOS = {"favor_ladeira_largo": "atividade-ladeira-5"}
+FOTOGRAFADOS = {"favor_ladeira_largo": "atividade-ladeira-4"}
 
 
 def fundo(nome, mini=False):

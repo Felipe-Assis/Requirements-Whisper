@@ -738,6 +738,27 @@
       ]
     },
     {
+      "id": "atividade-idioma",
+      "titulo": "Jogar em português ou inglês",
+      "texto": [
+        "As 10.357 falas do jogo estão em português e em inglês, e os textos das telas também. Você troca o idioma nas Preferências, em Texto, e pode mudar no meio de uma cena.",
+        "As vozes são só em português."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/idioma_ingles.png",
+          "legenda": "A regra da senha, na central do Grupo Vértice, com o jogo em inglês."
+        }
+      ],
+      "onde": [
+        [
+          "Corporativo, semana 6",
+          "corporativo-co_16b_incidente"
+        ]
+      ],
+      "fica": "O idioma vale para todas as partidas."
+    },
+    {
       "id": "atividade-noite",
       "titulo": "Viver fora do trabalho",
       "texto": [
@@ -956,10 +977,6 @@
         {
           "quadro": "suites/ladeira_pombo.png",
           "legenda": "Como o pombo sabe que a água pegou nele?"
-        },
-        {
-          "quadro": "suites/ladeira_laje.png",
-          "legenda": "Na laje de Samuel, a cidade inteira embaixo."
         },
         {
           "quadro": "suites/ladeira_largo.png",
