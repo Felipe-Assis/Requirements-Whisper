@@ -85,3 +85,7 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h35 | Lote 26 (`c2a77492`): 14 de 15 suítes certas, inclusive `evo_mensagens`; `revisao_percursos` repetindo | lote 27 em andamento sobre `6a797e51` |
 | 01/01, 0h40 | Interiores: 7 cortinas da Joice corrigidas e 15 cafés (lote C) aprovados, 51 fundos conferidos pela coordenação | faltam o retorno nos 254, as folhas do resto dos 111, peso web e filmes |
 | 01/01, 0h43 | Pontas visuais devolvidas: quarto à noite às 15h29, folha com furo nas letras, mesa da festa flutuando, itálico desigual no fim da semana ([revisão](rev-pontas/relatorio.md), [pedido](pedidos/pontas-ajustes.md)) | com `evo/pontas-visuais`, depois da revisão do relógio |
+| 01/01, 0h56 | Relógio, já em `evo/junta`, **tem quatro correções a fazer**: Joice repete o convite das tintas na mesma sexta; resumo no preto quando não há trajeto; tintas no epílogo como quarto recado, voltando para sexta; Papo sem hora para Davi e Joice ([revisão](rev-relogio/relatorio.md)) | com `evo/relogio`; não levar à main sem elas |
+| 01/01, 0h56 | `colega_jantar` explicado: o teste procurava frase antiga, já corrigida nos dois lados | fechado |
+| 01/01, 0h56 | `compatibilidade_continuidade` exige saves preparados na versão antiga e vem desligado por padrão; saves antigos não precisam funcionar | fora do lote, não é defeito |
+| 01/01, 0h56 | `revisao_percursos` (lote 27) caiu na preparação com "Possible infinite loop", com o processador em 100% | repetir sozinho; causa não confirmada |
