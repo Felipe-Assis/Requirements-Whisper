@@ -867,3 +867,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > mas essas diretrizes precisam ser consistentes e ter nas outras cenas tambem, caso contrario nao passa no teste de consistencia e uma fica mais detalhada do q a outra, lembre-se. pequenos movimentos, alguma fumaça, iluminação, céu, vento, transicao, mar, reflexo, etc
 
 **Fixado.** O acabamento vale para todas as cenas, não só para a ladeira e os lugares mais vistos. O que a arte mostra, se mexe: céu, folha, pano, fumaça, luz, água e reflexo. Cena abaixo do piso reprova no teste de consistência.
+
+### Achados guardados depois da sessão (31/12, 22h10)
+
+> muito cuidado para nao se perder e sempre mantenha arquivos separados q persistentem apos o termino de uma sessao para posterior conferencia dos achados
+
+**Fixado.** Os achados de cada frente ficam no Git, em arquivos separados, com índice e roteiro de retomada em [achados/auditoria-final](achados/auditoria-final/README.md).
