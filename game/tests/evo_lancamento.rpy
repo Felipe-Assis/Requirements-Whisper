@@ -200,6 +200,8 @@ testsuite evo_lancamento:
         advance until screen "st_tunel_cafe"
         assert eval renpy.get_widget("st_tunel_cafe", "st_tunel_cafe_unico") is not None
         click id "st_tunel_mostrar"
+        # Depois do túnel, a janela continua com a luz de antes dele.
+        assert eval renpy.showing("bg onibus_dia")
         advance until "fim do túnel"
 
     # No avanço rápido o café aparece, e ninguém escolheu esperar.

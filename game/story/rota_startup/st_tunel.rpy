@@ -68,7 +68,7 @@ label st_tunel_volta:
 init python:
     def st_tunel_luz(luz):
         """O túnel escurece o ônibus e quem está nele. O celular continua aceso."""
-        renpy.show(("bg", "onibus_tarde"), at_list=[demoday_luz(luz)])
+        renpy.show(("bg", "onibus_dia"), at_list=[demoday_luz(luz)])
         # O lugar vai por fora: a transform de fora herda o estado da anterior, e o zoom contaria duas vezes.
         for pessoa in ("st_ceo", "st_qualidade"):
             renpy.show((pessoa, "neutral"), at_list=[demoday_luz(luz), planos_pessoa(*ST_TUNEL_LUGAR[pessoa])])

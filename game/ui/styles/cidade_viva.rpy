@@ -39,7 +39,7 @@ init 1 python:
             p = CIDADE_PLANOS[pid]
             arte = cidade_arquivo(pid)
             if p.get("poente"):
-                arte = ConditionSwitch("sol_baixo()", arte, "True", cidade_arquivo(pid + "_dia"))
+                arte = ConditionSwitch("sol_baixo() or time_period() == 'noite'", arte, "True", cidade_arquivo(pid + "_dia"))
             super(RwRua, self).__init__(cidade_arquivo(pid), parado=Transform(arte, xysize=(1920, 1080)), **properties)
             self.pid = pid
             self.pessoa = None
