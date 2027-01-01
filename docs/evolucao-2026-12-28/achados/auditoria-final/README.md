@@ -150,3 +150,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | Proposta `encaixe-sombra-laje.patch` | dispensada: a revisão aprovou a sombra atual da laje |
 | 01/01/2027 | Suítes sem aprovação recente (`cobertura/resumo.tsv`): 127 verdes, 2.356 casos. Reprovam e podem ser perda: `cgs_capturas` (gesto da Joice na orla), `corpos_favores` (Nina), `fachadas_transporte` (três viagens), `audio_reacoes`, `figurinos` e `gestos_figurinos_retornos` (índice 19), `preservacao_integracao` | com a frente de cobertura, nessa ordem |
 | 01/01/2027 | Lotes 53 e 54: ladeira, mapa vivo, robô, voltas, fotos, celular, mar e cidade viva na versão conjunta | nove suítes aprovadas |
+| 01/01/2027 | As 63 janelas paradas e mais onze (`janelas/relatorio.md`, `janelas-b/relatorio.md`): 80 sobreposições olhadas, só a folha se desloca; lista de pendentes vazia | na junção em `b9771cea` |
+| 01/01/2027 | `favores_campanha` inteira: 33 histórias completas e três jantares, 36 de 36, em duas horas | agora aceita `RW_PARTE`; em quatro partes, perto de meia hora |
+| 01/01/2027 | O conferidor de consistência não conhecia os cenários registrados por Python | corrigido; zero achados em 480 fontes |
