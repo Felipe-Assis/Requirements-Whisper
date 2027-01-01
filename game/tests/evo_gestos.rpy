@@ -31,6 +31,10 @@ init python:
         return {p: c for p, c in rw_vivo_pontos().items() if not (680 <= p[0] <= 890 and 215 <= p[1] <= 310)
             and not (p[0] >= 540 and 432 <= p[1] <= 480)}
 
+    def rw_gesto_palmeira(antes, depois):
+        """A palmeira passa à esquerda, até 540. À direita, a copa tem vento o tempo todo."""
+        return [p for p in rw_gesto_mudou(antes, depois) if p[0] < 540]
+
     def rw_gesto_mudou(antes, depois):
         """Os pontos que mudaram mais do que a claridade e o reflexo da janela mudam."""
         return [p for p, c in antes.items() if max(abs(i - j) for i, j in zip(c, depois[p])) > 16]
@@ -84,10 +88,10 @@ testsuite evo_gestos:
         $ rw_cena_b = rw_gesto_sem_cabo()
         screenshot rw_insp.cap("palmeira_depois")
         pause 0.6
-        assert eval not rw_gesto_mudou(rw_cena_b, rw_gesto_sem_cabo())
-        $ rw_cena_mexeu = rw_gesto_mudou(rw_cena_a, rw_cena_b)
-        $ print("PALMEIRA", len(rw_cena_mexeu), max(x for x, y in rw_cena_mexeu))
-        assert eval rw_cena_mexeu and max(x for x, y in rw_cena_mexeu) < 540
+        assert eval not rw_gesto_palmeira(rw_cena_b, rw_gesto_sem_cabo())
+        $ rw_cena_mexeu = rw_gesto_palmeira(rw_cena_a, rw_cena_b)
+        $ print("PALMEIRA", len(rw_cena_mexeu))
+        assert eval len(rw_cena_mexeu) > 100
 
     testcase a_festa_perde_luz_e_volta:
         $ rw_cena_nome = "startup_terraco_mureta"
