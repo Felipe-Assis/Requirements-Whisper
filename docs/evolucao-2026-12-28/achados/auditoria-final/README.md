@@ -27,6 +27,7 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 ## Achados já confirmados
 | Quando | Achado | Situação |
 |---|---|---|
-| 31/12, 21h55 | Sala dos servidores: o pisca-pisca foi ligado ao plano aberto, e a cena passa quase toda no plano da Neide, que só tem o efeito da batida no rack. Não se perdeu em junção: nunca entrou nesse plano | com `evo/acabamento` |
+| 31/12, 21h55 | Sala dos servidores, no plano da Neide: só a máquina antiga pisca. As luzes dos racks do corredor ficam paradas, e no plano aberto elas piscam ([quadros e mapa do movimento](provas/servidores-movimento.jpg)). Não se perdeu em junção: nunca entrou nesse plano | com `evo/acabamento` |
+| 31/12, 22h05 | As partidas de teste desligam as transições (`game/tests/global.rpy`, `autopiloto.rpy`), e isso para todo movimento de cena. Quem assiste a um teste vê tudo parado, e nenhum piloto acusa efeito perdido | fazer: uma partida por rota com os efeitos ligados na prova final |
 | 31/12, 22h | Os cenários mais vistos (bandejão ocupado e chegada do coworking) estavam marcados para ficar parados | devolvido |
 | 31/12, 22h05 | O primeiro lote de luz quase não se percebia | devolvido |
