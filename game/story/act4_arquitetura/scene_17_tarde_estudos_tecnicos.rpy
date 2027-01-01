@@ -167,7 +167,7 @@ label scene_17_tarde_estudos_tecnicos:
     hide doutora_2
 
     call fecha_semana("sa_5") from _fecha_scene_17_tarde_estudos_tecnicos
-    "Fim da Semana 5" id scene_17_tarde_estudos_tecnicos_3ea72cf3
+    "{i}Fim da Semana 5{/i}" id scene_17_tarde_estudos_tecnicos_3ea72cf3
     hide ultima_imagem
     with dissolve
 

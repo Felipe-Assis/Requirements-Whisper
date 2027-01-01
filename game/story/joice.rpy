@@ -5,9 +5,9 @@ label joice_apresentacao:
     $ joice_intro_vista = True
     $ joice_entrada_semana = 1
     $ joice_apresentar()
-    "{i}Antes de escolher uma vaga, você vê uma mensagem de [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
+    "{i}Antes de escolher uma vaga, você vê uma mensagem da [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
     menu:
-        "Ouvir a mensagem de [NOME_JOICE]":
+        "Ouvir a mensagem da [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
             joice "(mensagem) é hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer"
@@ -510,7 +510,7 @@ label joice_semana_7:
 
 label joice_semana_8:
     if im_local == "joice_casa":
-        "{i}Na sala de [NOME_JOICE], a mesa de criação está arrumada para uma pequena comemoração. Os desenhos continuam no mural; os copos ganharam espaço entre eles.{/i}"
+        "{i}Na sala da [NOME_JOICE], a mesa de criação está arrumada para uma pequena comemoração. Os desenhos continuam no mural; os copos ganharam espaço entre eles.{/i}"
     else:
         "{i}[NOME_JOICE] aparece no campus com uma roupa de comemoração e uma sacola pequena. Trouxe um lanche para dividir na mesa.{/i}"
     joice "Terminei uma sequência dos meus estudos! Ainda não é uma coleção pronta, mas já é um pedaço do caminho, e eu queria comemorar."
@@ -606,7 +606,7 @@ label joice_olhar_caderno:
     if not renpy.loadable("images/evolucao/joice/caderno_colecao.png"):
         return
     menu (tipo="conversa"):
-        "Abrir o caderno de Joice":
+        "Abrir o caderno da Joice":
             $ joice_caderno_visto.add(im_semana_atual)
             window hide
             call screen joice_caderno

@@ -801,7 +801,7 @@ testsuite evo_celular:
         $ im_iniciar(8)
         $ favores_dados["concurso_joice"] = dict(_favor_registro_novo(), etapas={"preparar": {"semana": 5}, "confirmar": {"semana": 6}})
         assert eval (favor_proxima("concurso_joice")["etapa"] == "relato")
-        assert eval any(l["titulo"] == "Receber o relato de Joice" for l in cel_agenda())
+        assert eval any(l["titulo"] == "Receber o relato da Joice" for l in cel_agenda())
         $ favor_aceitar("portfolio")
         $ im_semana_atual = agenda_semana_atual = 7
         $ energia_semana = 0

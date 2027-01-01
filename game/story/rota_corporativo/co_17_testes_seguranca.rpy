@@ -336,7 +336,7 @@ label co_17_testes_seguranca:
     call encontro_kaua from _co17_encontro_kaua
 
     call fecha_semana("co_7") from _fecha_co_17_testes_seguranca
-    "Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite."
+    "{i}Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite.{/i}"
     hide ultima_imagem
     with dissolve
 

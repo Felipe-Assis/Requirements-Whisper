@@ -110,6 +110,11 @@ init python in jogos_prova:
             tecla(k)
             tecla(k, False)
 
+    def tem_regra(fala, jogo):
+        """True se a fala traz alguma linha da coluna de regras da partida."""
+        return any(t in fala for titulo, linhas, solto in store.jogos.COMANDOS[jogo].values()
+                   for t in [solto] + [x for linha in linhas for x in linha] if t and len(t) > 9)
+
     def totais():
         """Os totais ditos: um item por fala, True se ela esperou a voz e disse o valor da hora."""
         return [not cortou and s == "%s pontos." % pts for s, cortou, pts in renpy._rw_falas if s.endswith(" pontos.")]
@@ -547,6 +552,39 @@ testsuite evo_jogos:
         run Preference("self voicing", "disable")
         pause .1
         assert not id "jogos_pontos"
+
+    # Decidido em 01/01/2027: quem volta da pausa ouve onde está, e não as regras outra vez.
+    testcase voltar_da_pausa_nao_repete_as_regras:
+        parameter jogo = ["louca", "frescobol", "pombo"]
+        parameter modo = ["jogos_jogar", "jogos_calma"]
+        $ jogos_prova.ouve(.2)
+        run Preference("self voicing", "enable")
+        run Call("joguinhos_abrir", jogo)
+        pause until screen "joguinhos"
+        click id modo
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.tecla, 27)
+        pause until eval jogos.mesa.para
+        pause .6
+        # As regras foram lidas ao começar, e não na volta.
+        assert eval jogos_prova.tem_regra(" ".join(x[0] for x in renpy._rw_falas), jogo)
+        $ rw_jogos_r = len(renpy._rw_falas)
+        click id "jogos_continuar"
+        pause until eval not jogos.mesa.para
+        pause 1.2
+        $ rw_jogos_r = [x[0].strip() for x in renpy._rw_falas[rw_jogos_r:] if x[0] != "Continuar"]
+        assert eval rw_jogos_r[0].startswith("Pombo, " if (jogo, modo) == ("pombo", "jogos_calma") else "De volta ao jogo.")
+        assert eval "" not in rw_jogos_r and not [x for x in rw_jogos_r if "Aperte Q" in x or jogos_prova.tem_regra(x, jogo)]
+        # Outra pausa volta a dizer onde o foco caiu, e outra partida lê as regras de novo.
+        run Function(jogos_prova.tecla, 27)
+        pause until eval jogos.mesa.para
+        pause .6
+        assert eval "Continuar" in renpy._rw_falas[-1][0]
+        $ rw_jogos_r = len(renpy._rw_falas)
+        click id "jogos_de_novo"
+        pause until eval not jogos.mesa.para
+        pause 1.2
+        assert eval jogos_prova.tem_regra(" ".join(x[0] for x in renpy._rw_falas[rw_jogos_r:]), jogo)
 
     testcase agora_fica_com_a_orientacao:
         $ jogos_prova.ouve(.2)

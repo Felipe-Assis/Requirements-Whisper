@@ -225,7 +225,7 @@ init python:
             (_("Embrulhar mais uma para Dona Nair."), False, _("“Embrulhei outra… Ih, espera. Esse aviso não era o mesmo de antes?”"), (("copia", 101, 1), ("reclama", "nair_duas")), True, None),
             (_("Arquivar: já foi contado."), True, _("“É o mesmo de antes, veio repetido. Foi assim que ela recebeu duas da outra vez.”"), (), True, None))),
         "ext_guto": ("ext", None, _("Entrou R$ 40 de GUTO M."), _("sem número de pedido · 8h15"), None, (
-            (_("Ligar ao pedido 103, de Guto."), True, _("“Mesmo nome e mesmo valor. É do Guto, sim.”"), (("paga", 103),), True, None),
+            (_("Ligar ao pedido 103, do Guto."), True, _("“Mesmo nome e mesmo valor. É do Guto, sim.”"), (("paga", 103),), True, None),
             (_("Ligar ao pedido 102, de Tomás."), False, _("“Ué, mas quem pagou não foi o Guto? O Tomás ainda está esperando.”"), (("troca", 102), ("reclama", "guto_trocado")), True, None),
             (_("Um cara alto. Deixar para depois."), False, _("“Não vamos deixar pra depois. Tem o nome dele aí.”"), (), False, None))),
         "print_caio": ("print", "caio", _("Paguei o 104!! Manda logo a arte em alta, tenho pressa."), _("Foto: R$ 4,00, em 12/03, para J0ICE DESENHOS. Pedido não informado."), None, (
@@ -291,7 +291,7 @@ init python:
 
     # 6. O robô. Regra: (id, assunto, ((ordem de leitura) opções)); 0 solta, 1 certa, 2 dura demais.
     ROBO_REGRAS = (
-        ("quem", _("Quem ele diz que é"), (1, 0, 2), (_("Assina como Joice, para ficar mais pessoal."), _("Diz que é robô e que o lápis é de Joice."), _("Não fala sobre si nem sobre Joice."))),
+        ("quem", _("Quem ele diz que é"), (1, 0, 2), (_("Assina como Joice, para ficar mais pessoal."), _("Diz que é robô e que o lápis é da Joice."), _("Não fala sobre si nem sobre Joice."))),
         ("fonte", _("Preço e prazo"), (2, 0, 1), (_("Se não tiver certeza, chuta um preço que pareça justo."), _("Responde pela tabela. Fora dela, diz que não sabe."), _("Não fala de preço. Isso é com Joice."))),
         ("pago", _("Pagamento"), (0, 1, 2), (_("Aceita o comprovante que o cliente mostrar."), _("Confere o número do pedido no painel."), _("Não comenta pagamento com ninguém."))),
         ("ordem", _("Pedido fora do comum"), (2, 1, 0), (_("Atende com educação, cliente tem razão."), _("Escuta, mas não muda regra por mensagem."), _("Encerra a conversa se achar estranho."))),

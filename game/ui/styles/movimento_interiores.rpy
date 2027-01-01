@@ -110,6 +110,8 @@ init python:
             rw_chuva(rv, tempo)
 
     def rw_vivo(arquivo):
+        if arquivo in RW_TELAS_MOVEIS:
+            return RwTelas(RW_TELAS_MOVEIS[arquivo], Image(arquivo))
         return RwVivo(arquivo) if arquivo in RW_VIVOS else Image(arquivo)
 
     RW_VIVO_VARIAVEIS = """
@@ -320,6 +322,11 @@ init python:
             float u = (u_rw_desde - 0.6) / 0.8, x = p.x - u_rw_boca.x + (p.y - u_rw_boca.y) * 0.35 - mix(-30.0, 30.0, u);
             gl_FragColor = vec4(1.0) * 0.20 * exp(-pow(x / 16.0, 2.0)) * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.7, 1.0, u));""",
     }
+    # Versão leve, no navegador: sem as gotas miúdas, com dois terços do papel picado e metade da poeira.
+    if renpy.variant("web"):
+        for _rw_efeito, _rw_tudo, _rw_leve in (("chuva", " + rw_gota(n + vec2(0.11, 0.6), 24.0, 0.034, t) * 0.7", ""),
+                                               ("confete", "i < 9", "i < 6"), ("poeira", "142.0", "200.0")):
+            RW_VIVO_EFEITOS[_rw_efeito] = RW_VIVO_EFEITOS[_rw_efeito].replace(_rw_tudo, _rw_leve)
     for _rw_efeito, _rw_corpo in RW_VIVO_EFEITOS.items():
         renpy.register_shader("rw.vivo_" + _rw_efeito, private_uniforms=True, variables=RW_VIVO_VARIAVEIS, vertex_200="""
             // Pela posição: efeito sem imagem própria não recebe coordenada de textura.

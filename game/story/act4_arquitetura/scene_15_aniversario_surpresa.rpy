@@ -198,8 +198,10 @@ label scene_15_aniversario_surpresa:
     "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
     call ligacao_heitor_s4 from _s15_ligacao_heitor
 
-    call fecha_semana() from _fecha_scene_15_aniversario_surpresa
+    call fecha_semana("sa_4") from _fecha_scene_15_aniversario_surpresa
     "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}" id scene_15_aniversario_surpresa_cbb316fc
+    hide ultima_imagem
+    with dissolve
 
     return
 

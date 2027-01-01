@@ -216,7 +216,7 @@ testsuite temas_ataque:
             click "Espera, e passa para o plantão."
         advance until screen "co_cartao_confirmacao"
         assert eval co_inc_ok_regra and aprendizagem["co_inc_ok_regra"] == (regra == "Ligar para o número do cadastro")
-        advance until "Ó, o Edson mandou uma"
+        advance until "O Edson mandou uma foto"
         assert eval "co_extra_incidente" in registros and co_score == rw_antes and (game_hour, game_minute) == (15, 10)
 
     testcase aviso_espera_o_cartao:
