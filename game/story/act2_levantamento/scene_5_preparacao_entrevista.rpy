@@ -89,9 +89,6 @@ label scene_5_preparacao_entrevista:
     "{i}Vocês atravessam a praça do campus a caminho do Instituto. Até a metade da praça, você ensaia a primeira pergunta em silêncio. Daí até a porta, tenta dizer a mesma coisa sem olhar o roteiro.{/i}"
     hide developer_requirements
 
-    # Transição/padding antes da próxima cena
-    scene black
-    with fade
     $ advance_minutes(15)
     $ cidade_mostrar("fachada", "instituto")
     with fade

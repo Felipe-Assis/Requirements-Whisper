@@ -180,7 +180,7 @@ label scene_18_2_codificacao_final:
     # Fechamento da semana
     play music music_home_reflecting fadeout 1.0 fadein 1.2
     $ advance_minutes(12)
-    scene expression interior_exploracao_fundo("quarto") as bg
+    $ cenario_mostrar(interior_exploracao_fundo("quarto"))
     with fade
 
     $ set_available('all')

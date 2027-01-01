@@ -134,7 +134,7 @@ label st_03_casa_sem1.sabado:
         call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado
         "{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}"
         $ set_time(19, 0)
-        scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
+        $ cenario_mostrar(cenario_fachada("casarao"), cenario_cobrir)
         with fade
         "{i}Ao anoitecer, você compra um pacote de biscoito perto do metrô e vai para o ponto de ônibus.{/i}"
         $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")
@@ -144,7 +144,11 @@ label st_03_casa_sem1.sabado:
         $ st_sabado_desl["marcador"] = False
         call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto
         $ advance_minutes(st_sabado_minutos)
-        scene expression im_transicao_fundo(st_sabado_desl) as bg
+        if st_sabado_desl["imagem"] and renpy.loadable(st_sabado_desl["imagem"]):
+            $ cenario_mostrar(st_sabado_desl["imagem"], cenario_cobrir)
+        else:
+            $ renpy.scene()
+            $ renpy.show("bg mapa_cidade", what=im_mapa_base())
         call st_incidente_onibus from _st_sabado_incidente
         call cenario_chegada("republica", forcar=True, dia="sabado") from _st_sabado_chegada
     jump st_03_casa_sem1.chegou

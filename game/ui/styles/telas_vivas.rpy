@@ -266,11 +266,11 @@ init 900 python:
         (871, 262), "images/planos/calendario.webp"))
     for _rw_hora in ("manha", "tarde", "noite"):
         renpy.image("bg central_atendimento_" + _rw_hora, rw_telas("farol_central_%s_ocupado" % ("noite" if _rw_hora == "noite" else "dia")))
-    # À tarde, o plano aberto acompanha o relógio, como a sala do arquivo e a baia.
+    # À tarde, o plano aberto acompanha o relógio, como a sala do arquivo e a baia. Quem fica depois das 19h não vê o dia voltar.
     for _rw_nome, _rw_dia, _rw_poente in (
         ("central_atendimento_tarde", "farol_central_dia_ocupado", "farol_central_poente_ocupado"),
         ("compasso_escritorio_tarde", "compasso_escritorio_tarde", "compasso_escritorio_poente"),
         ("compasso_escritorio_tarde_ocupado", "compasso_escritorio_tarde_ocupado", "compasso_escritorio_poente_ocupado"),
         ("escritorio_interior_tarde_ocupado", "escritorio_interior_tarde_ocupado", "escritorio_interior_poente_ocupado"),
     ):
-        renpy.image("bg " + _rw_nome, ConditionSwitch("sol_baixo()", rw_telas(_rw_poente), "True", rw_telas(_rw_dia)))
+        renpy.image("bg " + _rw_nome, ConditionSwitch("sol_baixo() or time_period() == 'noite'", rw_telas(_rw_poente), "True", rw_telas(_rw_dia)))

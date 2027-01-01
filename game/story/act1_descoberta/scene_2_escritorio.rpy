@@ -35,19 +35,17 @@ label scene_2_escritorio:
         "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}" id scene_2_escritorio_d94e3c95
         $ advance_minutes(2)
         # Emily fica perto; cada colega aparece onde estava trabalhando na sala.
-        $ cg_retirar()
+        # As duas pessoas já estão na sala quando a ilustração sai; depois, quem sai e quem chega trocam numa fusão só.
         show developer_requirements enthusiastic at chegada_a(620, 0.78)
-        with dissolve
-
         # developer_test - animado/eficiente
         show developer_test enthusiastic at chegada_a(1120, 0.52)
-        with dissolve
+        $ cg_retirar()
         developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
         $ add_contact("developer_test")
         developer_test "Oi, mais gente no time, que bom! Eu adoro um teste difícil, então nem estranha se me vir automatizando até o café!"
         $ add_friendship_point("developer_test")
         pause 0.4
-        hide developer_test with dissolve
+        hide developer_test
 
         # developer_coding - experiente/sério
         show developer_coding serious at chegada_a(1010, 0.40)
@@ -57,7 +55,7 @@ label scene_2_escritorio:
         developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
         $ add_friendship_point("developer_coding")
         pause 0.4
-        hide developer_coding with dissolve
+        hide developer_coding
 
         # developer_management - gerente, querido/organizado
         show developer_management thinking at chegada_a(1300, 0.70)
@@ -67,7 +65,7 @@ label scene_2_escritorio:
         developer_management "Olá! Se tiver dúvida de prazo ou não achar algum documento, pode falar comigo. Ah, e eu passo chamando todo mundo pra daily, viu? Ninguém escapa!" id scene_2_escritorio_e4da3218
         $ add_friendship_point("developer_management")
         pause 0.4
-        hide developer_management with dissolve
+        hide developer_management
 
         # developer_project - arquitetura, fala pouco, pontual
         hide developer_requirements
@@ -78,7 +76,7 @@ label scene_2_escritorio:
         developer_project "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo." id scene_2_escritorio_0062e3f4
         $ add_friendship_point("developer_project")
         pause 0.3
-        hide developer_project with dissolve
+        hide developer_project
         show developer_requirements neutral at chegada_a(620, 0.78)
 
         # developer_quality - comunicativa, ensina, ajuda em requisitos
@@ -89,7 +87,7 @@ label scene_2_escritorio:
         developer_quality "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!" id scene_2_escritorio_e56d40fe
         $ add_friendship_point("developer_quality")
         pause 0.3
-        hide developer_quality with dissolve
+        hide developer_quality
 
         # developer_ai - entusiasmado, rápido, ideias novas
         show developer_ai positive at chegada_a(1340, 0.82)
@@ -101,7 +99,7 @@ label scene_2_escritorio:
         $ add_friendship_point("developer_ai")
         $ cam25_sai()
         pause 0.3
-        hide developer_ai with dissolve
+        hide developer_ai
 
         # developer_security - sério, fala devagar
         show developer_security serious at chegada_a(1090, 0.44)
@@ -111,7 +109,6 @@ label scene_2_escritorio:
         developer_security "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes." id scene_2_escritorio_a933aa93
         $ add_friendship_point("developer_security")
         pause 0.3
-        hide developer_security with dissolve
 
         # developer_requirements retoma a apresentação
         # Plano próximo: a conversa se junta em volta do notebook, com a estante do NETT atrás.

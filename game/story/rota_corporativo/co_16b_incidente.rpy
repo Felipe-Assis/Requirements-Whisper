@@ -302,14 +302,19 @@ label co_16b_regra:
             $ co_inc_ok_regra = True
             $ decisao("co_inc_ok_regra", True)
             show co_supervisora neutral at corp_pos(1560, 0.60)
+            $ corp_foco("co_supervisora", 1.14)
             co_supervisora "Essa funciona até com sono. Dá pra seguir sem ter que adivinhar nada."
             co_supervisora "E, se ninguém atender lá, não troca: vai pro plantão."
+            $ cam25_sai(0)
         "Ligar para o número que ela passar.":
             $ decisao("co_inc_ok_regra", False)
             hide co_supervisora
             show co_dev serious at corp_pos(1560, 0.60)
             with dissolve
+            $ corp_foco(0.54, 1.16)
             co_dev "Aí quem escolhe o telefone é quem tá ligando. Se for golpe, a pessoa atende e diz que é ela mesma."
+            $ cam25_sai(0)
+            with None
             hide co_dev
             show co_supervisora thinking at corp_pos(1560, 0.60)
             with dissolve

@@ -88,14 +88,14 @@
     "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
     "reaction": "suspiro",
     "reason": "Suspiro escrito, dono explícito.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:129"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:130"
   },
   {
     "character": "co_solicitante",
     "text": "Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.",
     "reaction": "risada_curta",
     "reason": "Ele ri da própria provocação à diretoria.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:175"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:179"
   },
   {
     "character": "co_qualidade",
@@ -340,7 +340,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:413"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:409"
   },
   {
     "character": "co_solicitante",
@@ -1325,7 +1325,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:185",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:187",
     "curation": "e7-20261114"
   },
   {
@@ -1333,7 +1333,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:242",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:244",
     "curation": "e7-20261114"
   },
   {
