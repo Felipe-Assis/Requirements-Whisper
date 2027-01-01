@@ -1035,3 +1035,9 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > "[Image #23] esse aqui mesmo, esta bem estranho"
 
 **Confirmado, entra na 2.0.2.** É o rapaz de polo verde ao fundo da festa de aniversário (`escritorio_interior_festa`): tronco para um lado e cabeça para o outro, com o olho de frente num rosto de perfil. Refazer só essa pessoa, sem mudar a composição, e conferir ampliada toda pessoa pintada nos fundos das três rotas, da cidade e dos favores.
+
+## 01/01/2027, 17h50: publicar a 2.0.2 assim que der
+
+> "Assim q terminar o q for possivel publicar a revisao"
+
+**Autorizado.** A 2.0.2 leva a tela de título, a festa da Saúde corrigida, o modo celular, as janelas e os itens pequenos da conferência. A varredura das pessoas nos fundos e a comparação de cada cena com a melhor versão não seguram a publicação: o que acharem vai para a 2.0.3.
