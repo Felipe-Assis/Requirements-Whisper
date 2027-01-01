@@ -57,3 +57,4 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Placas e papéis sobre o cenário | Objeto pintado no estilo do jogo, sem texto, com o texto do jogo por cima. O que só repete a fala sai | Ele disse “Voce decide” em 30/12. As imagens entram na página de revisão |
 | Sobras de recorte e móveis repetidos (D13) | Retocar só a área do defeito no fundo, sem perda no resto | O casarão tinha restos da mesa e a Central tinha duas cadeiras no mesmo lugar. Os originais estão no Git |
 | Nome do prédio nas legendas do final | “Prédio da equipe”, igual ao mapa | Antes havia dois nomes para o mesmo lugar |
+| Perguntas que o roteiro fazia e deixava sem fim | Gasto de mês fechado muda o mês em que a pessoa gastou; os catorze pacientes foram avisados pela Nathalia e pela encarregada | A releitura da história mostrou que ninguém respondia |
