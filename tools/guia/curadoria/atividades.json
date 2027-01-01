@@ -5,7 +5,8 @@
       "titulo": "Decidir onde passar o tempo livre",
       "texto": [
         "O expediente acaba e a cidade abre no mapa. Cada visita gasta minutos e energia, e não cabe tudo na mesma tarde.",
-        "Os balões mostram quem está em cada lugar. Ao entrar, você conversa, observa a sala ou aceita um favor."
+        "Os balões mostram quem está em cada lugar. Ao entrar, você conversa, observa a sala ou aceita um favor.",
+        "No celular, o Mapa também abre no meio do dia, para ver quem está onde antes de decidir."
       ],
       "quadros": [
         {
@@ -23,6 +24,10 @@
         {
           "quadro": "saude/00143",
           "legenda": "No fim, o que você fez e o que ficou para outra vez."
+        },
+        {
+          "quadro": "suites/celular_mapa.png",
+          "legenda": "O mesmo mapa, aberto pelo celular."
         }
       ],
       "onde": [
@@ -31,6 +36,35 @@
           "cidade"
         ]
       ]
+    },
+    {
+      "id": "atividade-encontros",
+      "titulo": "Esbarrar em gente pelo caminho",
+      "texto": [
+        "Nem todo encontro está marcado. Rafa conta os pães na padaria da esquina, Ademar guarda a mesa da janela, e Dora passa mastigando. Você pode parar para conversar ou só acenar e seguir.",
+        "Quem você já conhece também aparece na rua, na orla e na galeria, e comenta o que vocês viveram."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/encontro_rafa.png",
+          "legenda": "Rafa no balcão da padaria, com um café pela metade."
+        },
+        {
+          "quadro": "suites/encontro_ademar.png",
+          "legenda": "Ademar na mesa dele, de frente para o ponto de ônibus."
+        },
+        {
+          "quadro": "suites/encontro_caminho.png",
+          "legenda": "Um encontro no caminho, sem hora marcada."
+        }
+      ],
+      "onde": [
+        [
+          "No tempo livre das três histórias",
+          "cidade"
+        ]
+      ],
+      "fica": "A conversa. Quem você encontrou pode se lembrar dela depois."
     },
     {
       "id": "atividade-ambiguidade",
@@ -160,6 +194,14 @@
         {
           "quadro": "corporativo/01588",
           "legenda": "Compasso: quatro chamados na fila e um deles vai atrasar."
+        },
+        {
+          "quadro": "suites/bancada_limite.png",
+          "legenda": "Compasso: você muda o limite e vê qual chamado troca de cor."
+        },
+        {
+          "quadro": "suites/bancada_exclusao.png",
+          "legenda": "GranaGo: cancelar não pode mexer em nada, e a bancada mostra se mexeu."
         }
       ],
       "onde": [
@@ -215,11 +257,56 @@
       "fica": "O quadro com as suas ligações, guardado no notebook."
     },
     {
+      "id": "atividade-teste",
+      "titulo": "Ver o teste antes de fazer",
+      "texto": [
+        "Algumas perguntas ficam mais fáceis de ver do que de ler. Você dá um palpite, e a tela mostra os dois jeitos lado a lado, toque por toque. Depois é a sua vez de repetir.",
+        "Se as animações estiverem desligadas, o teste avança passo a passo, no seu tempo."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/teste_palpite.png",
+          "legenda": "Primeiro, o palpite."
+        },
+        {
+          "quadro": "suites/teste_mostra.png",
+          "legenda": "Os mesmos toques, em duas versões."
+        },
+        {
+          "quadro": "suites/teste_fazer.png",
+          "legenda": "Agora é você quem testa."
+        },
+        {
+          "quadro": "suites/teste_decide.png",
+          "legenda": "Com o resultado na tela, fica mais fácil decidir."
+        }
+      ]
+    },
+    {
+      "id": "atividade-palavra",
+      "titulo": "Tocar na palavra que você não conhece",
+      "texto": [
+        "Uma palavra com pontinhos embaixo guarda uma explicação. Toque nela, leia duas linhas e volte para a conversa, que não sai do lugar.",
+        "O que você abriu fica guardado no notebook. Quem já conhece os termos desliga as marcas nas Preferências."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/palavra_fala.png",
+          "legenda": "A palavra marcada dentro da fala."
+        },
+        {
+          "quadro": "suites/palavra_aberta.png",
+          "legenda": "A explicação abre por cima, e a cena espera."
+        }
+      ]
+    },
+    {
       "id": "atividade-celular",
       "titulo": "Mandar mensagem",
       "texto": [
         "Os contatos aparecem conforme você conhece as pessoas. Quem está na mesma sala fica indisponível: é só falar com a pessoa.",
-        "Cada pessoa ou grupo tem uma conversa só, que continua de onde parou. O alto da tela diz o assunto do trabalho que vocês têm em comum, e quem está ocupado deixa reler o que já foi dito."
+        "Cada pessoa ou grupo tem uma conversa só, que continua de onde parou. O alto da tela diz o assunto do trabalho que vocês têm em comum, e quem está ocupado deixa reler o que já foi dito.",
+        "Dá para curtir uma mensagem e desfazer com outro toque. As pessoas também curtem as suas. Uma foto que você mandou fica na conversa."
       ],
       "quadros": [
         {
@@ -229,14 +316,306 @@
         {
           "quadro": "suites/celular_assunto.png",
           "legenda": "Emily prefere uma pergunta de cada vez. No alto, o assunto que vocês dividem."
+        },
+        {
+          "quadro": "suites/celular_papo.png",
+          "legenda": "No Papo, cada conversa mostra a última mensagem."
+        },
+        {
+          "quadro": "suites/celular_curtir.png",
+          "legenda": "Uma curtida na mensagem de Davi."
+        },
+        {
+          "quadro": "suites/celular_foto.png",
+          "legenda": "A foto que você tirou, dentro da conversa."
         }
       ]
+    },
+    {
+      "id": "atividade-telefone",
+      "titulo": "Usar o celular por dentro",
+      "texto": [
+        "O celular tem uma tela inicial de verdade. Os aplicativos chegam com a história: primeiro as vagas, depois o da empresa, a wiki, a copa, a página de Joice. Um aviso mostra o que é novo.",
+        "Em Arrumar, você muda os ícones de lugar ou põe em Guardados o que não usa. O papel de parede pode ser uma foto sua."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/celular_inicio.png",
+          "legenda": "A tela inicial, com o que chegou até esta semana."
+        },
+        {
+          "quadro": "suites/celular_arrumar.png",
+          "legenda": "Arrumar: escolha um aplicativo e depois o lugar."
+        },
+        {
+          "quadro": "suites/celular_avisos.png",
+          "legenda": "Os avisos contam o que mudou."
+        },
+        {
+          "quadro": "suites/celular_papel.png",
+          "legenda": "O papel de parede, escolhido por você."
+        },
+        {
+          "quadro": "suites/celular_agenda.png",
+          "legenda": "A agenda, com o que foi combinado e o que ainda cabe."
+        },
+        {
+          "quadro": "suites/celular_notas.png",
+          "legenda": "As notas, da lista de compras ao que ficou do trabalho."
+        }
+      ],
+      "fica": "A arrumação e o papel de parede seguem com você até o fim."
+    },
+    {
+      "id": "atividade-recados",
+      "titulo": "Receber um recado",
+      "texto": [
+        "Às vezes o celular vibra sem você ter chamado ninguém. O recado aparece num canto, com o nome e a primeira frase, e você escolhe “Ler agora” ou “Depois”.",
+        "Joice manda uma ideia, Joseph lembra do risoto, e a sua avó escreve pouco e prefere o áudio. Deixar para depois não chateia ninguém: a mensagem espera no Papo."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/recado_aviso.png",
+          "legenda": "O recado chega no canto da tela, sem parar a cena."
+        },
+        {
+          "quadro": "suites/recado_conversa.png",
+          "legenda": "A conversa se abre com respostas para escolher."
+        },
+        {
+          "quadro": "suites/recado_vo.png",
+          "legenda": "Sua avó manda um áudio. O texto aparece embaixo."
+        }
+      ],
+      "onde": [
+        [
+          "Nas três histórias",
+          "campanha"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-ligacoes",
+      "titulo": "Atender ou deixar tocar",
+      "texto": [
+        "Algumas pessoas ligam. Lorena quer gelo no meio da festa, Heitor procura o dono de um guarda-chuva, e o telefone de Jorge liga sozinho, do bolso. Você escolhe “Atender” ou “Agora não”, sem pressa nenhuma.",
+        "Recusar não muda a história nem a amizade. Em Recentes, fica uma linha sobre o assunto. Para a sua avó, você pode ligar de volta."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/ligacao_toca.png",
+          "legenda": "Lorena liga do andar de cima."
+        },
+        {
+          "quadro": "suites/ligacao_faixa.png",
+          "legenda": "Durante a chamada, uma faixa mostra quem fala."
+        },
+        {
+          "quadro": "suites/ligacao_recentes.png",
+          "legenda": "Recentes guarda quem ligou e o que queria."
+        }
+      ],
+      "onde": [
+        [
+          "Startup, semana 4",
+          "startup-st_14_comemoracao"
+        ],
+        [
+          "Saúde, semana 4",
+          "saude-scene_15_aniversario_surpresa"
+        ],
+        [
+          "Corporativo, semana 4",
+          "corporativo-co_14_comemoracao"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-camera",
+      "titulo": "Fotografar e guardar",
+      "texto": [
+        "O botão da câmera, ou a tecla C, abre o visor sobre a cena. Aproxime, escolha foto em pé ou deitada, experimente um dos seis filtros e escreva uma legenda.",
+        "O álbum guarda 24 fotos desta partida. Você pode mostrar uma foto a alguém, pôr no papel de parede ou apagar. Na ficha de um paciente e em área restrita, a câmera não abre e explica por quê."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/camera_visor.png",
+          "legenda": "O visor sobre a cena, com o enquadramento na sua mão."
+        },
+        {
+          "quadro": "suites/camera_legenda.png",
+          "legenda": "A legenda é sua, mas há três sugestões."
+        },
+        {
+          "quadro": "suites/camera_album.png",
+          "legenda": "O álbum, com as fotos desta partida."
+        },
+        {
+          "quadro": "suites/camera_mostrar.png",
+          "legenda": "Mostrar a foto a quem está com você."
+        }
+      ],
+      "fica": "As fotos, só nesta partida."
+    },
+    {
+      "id": "atividade-aplicativos",
+      "titulo": "Abrir os aplicativos da cidade",
+      "texto": [
+        "A Copa mostra a inscrição, as rodadas e as regras. Contas divide a sopa da república, Portal guarda as aulas da optativa, e a página de Joice recebe encomendas. O Tocador junta as músicas, e a Wiki do Grupo Vértice explica de onde veio a regra das 72 horas.",
+        "Cada um muda quando a história muda. Se um favor corrigiu o botão da copa, é esse botão que aparece no seu celular."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/app_copa.png",
+          "legenda": "A Copa, antes de o botão mudar de nome."
+        },
+        {
+          "quadro": "suites/app_contas.png",
+          "legenda": "Contas: o gás não entrou na soma."
+        },
+        {
+          "quadro": "suites/app_portal.png",
+          "legenda": "O Portal, com as aulas da optativa."
+        },
+        {
+          "quadro": "suites/app_joice.png",
+          "legenda": "A página de Joice, do jeito que vocês deixaram."
+        },
+        {
+          "quadro": "suites/app_tocador.png",
+          "legenda": "O Tocador, com as músicas que você já ouviu."
+        },
+        {
+          "quadro": "suites/app_wiki.png",
+          "legenda": "A Wiki do Grupo Vértice, com o histórico da página."
+        }
+      ],
+      "onde": [
+        [
+          "No favor da copa",
+          "favor-copa_aterro"
+        ],
+        [
+          "No favor da sopa",
+          "favor-conta_sopa"
+        ],
+        [
+          "No favor da página de Joice",
+          "favor-pagina_joice"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-produtos",
+      "titulo": "Usar o produto que você ajuda a fazer",
+      "texto": [
+        "O aplicativo da sua empresa fica no celular ou no notebook e acompanha as semanas: começa com falhas, ganha o que a equipe entregou e termina na versão da última semana.",
+        "No GranaGo, você lança e apaga gastos. No ByeByeFumo, preenche uma ficha fictícia e vê o que acontece quando a rede cai. No Compasso, acompanha o chamado 48213 ao lado do SGC."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/produto_granago.png",
+          "legenda": "GranaGo: apagar um gasto e conferir o total."
+        },
+        {
+          "quadro": "suites/produto_byebyefumo.png",
+          "legenda": "ByeByeFumo: a ficha de teste, com dados inventados."
+        },
+        {
+          "quadro": "suites/produto_compasso.png",
+          "legenda": "Compasso: o 48213 e o que já aconteceu com ele."
+        },
+        {
+          "quadro": "suites/produto_sgc.png",
+          "legenda": "O SGC, que continua valendo ao lado do sistema novo."
+        }
+      ],
+      "onde": [
+        [
+          "Startup, semana 1",
+          "startup-st_01_chegada"
+        ],
+        [
+          "Saúde, semana 1",
+          "saude-scene_2_escritorio"
+        ],
+        [
+          "Corporativo, semana 1",
+          "corporativo-co_02_ciclo_legado"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-vagas",
+      "titulo": "Espiar as vagas que você não escolheu",
+      "texto": [
+        "No fim da semana 7, na cozinha, Rafa quer saber que fim levaram as outras vagas do portal. Ele já baixou o GranaGo, achou uma notícia do Grupo Vértice ou abriu a página do ByeByeFumo.",
+        "Você mexe numa demonstração pequena de cada produto, ou diz que hoje não. É um gosto do que as outras histórias têm para contar."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/vaga_granago.png",
+          "legenda": "Rafa empresta o celular, sem soltar de verdade."
+        },
+        {
+          "quadro": "suites/vaga_byebyefumo.png",
+          "legenda": "A página do ByeByeFumo no notebook dele."
+        },
+        {
+          "quadro": "suites/vaga_compasso.png",
+          "legenda": "A notícia sobre o sistema do Grupo Vértice."
+        }
+      ],
+      "onde": [
+        [
+          "Nas três histórias, semana 7",
+          "campanha"
+        ]
+      ],
+      "veja": [
+        [
+          "Comparar as três vagas",
+          "vagas"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-joguinhos",
+      "titulo": "Jogar uma rodada no celular",
+      "texto": [
+        "Os Joguinhos chegam por convite. Em Cabe Mais Um, você empilha a louça da república até a torre balançar. Em Frescobol, devolve a bola para a dupla sem deixar cair. Em Xô, Pombo!, borrifa água nos pombos antes que levem o pão.",
+        "Cada rodada leva pouco mais de um minuto, tem níveis e recordes de gente que você conhece. Quem quiser liga “Sem pressa”. Nada disso vale ponto no estágio, e um deles cabe na pausa do trabalho."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/jogo_app.png",
+          "legenda": "Três jogos, cada um indicado por alguém."
+        },
+        {
+          "quadro": "suites/jogo_louca.png",
+          "legenda": "Cabe Mais Um: a pilha ficou em pé, por enquanto."
+        },
+        {
+          "quadro": "suites/jogo_frescobol.png",
+          "legenda": "Frescobol: a bola volta, e o sol atrapalha."
+        },
+        {
+          "quadro": "suites/jogo_pombo.png",
+          "legenda": "Xô, Pombo!: o pão ainda está na mesa."
+        },
+        {
+          "quadro": "suites/jogo_recordes.png",
+          "legenda": "Nos recordes, os números de quem você conhece."
+        }
+      ],
+      "fica": "Os recordes. Rafa acompanha o seu até a última noite."
     },
     {
       "id": "atividade-notebook",
       "titulo": "Guardar o que aprendeu",
       "texto": [
-        "O notebook junta registros, documentos, mensagens, conquistas, favores e a agenda da semana."
+        "O notebook junta registros, documentos, mensagens, conquistas, favores e a agenda da semana.",
+        "A mesa do notebook guarda as pastas e os aplicativos, que mudam com a hora e com a semana. O livro do estágio também reúne as palavras que você consultou, e um registro pode ganhar uma exceção quando a prática mostra um caso que a regra não previa."
       ],
       "quadros": [
         {
@@ -246,6 +625,18 @@
         {
           "quadro": "capturas-interacoes/agenda_disponivel.jpg",
           "legenda": "Na agenda, duas noites no campus para usar como quiser."
+        },
+        {
+          "quadro": "suites/notebook_mesa.png",
+          "legenda": "A mesa do notebook, com as pastas e os aplicativos."
+        },
+        {
+          "quadro": "suites/notebook_palavras.png",
+          "legenda": "As palavras que você guardou durante as conversas."
+        },
+        {
+          "quadro": "suites/notebook_excecao.png",
+          "legenda": "O registro aprendido ganhou uma exceção."
         }
       ]
     },
@@ -254,7 +645,8 @@
       "titulo": "Parar e continuar outro dia",
       "texto": [
         "Fechou a janela no meio de uma cena? A partida fica guardada num espaço só dela, antes mesmo de o jogo perguntar se você quer sair.",
-        "O jogo também salva sozinho quando você termina uma semana, conclui um favor ou ganha uma conquista. Um “Jogo salvo” aparece no canto. Quem não quiser desliga o salvamento automático em Preferências."
+        "O jogo também salva sozinho quando você termina uma semana, conclui um favor ou ganha uma conquista. Um “Jogo salvo” aparece no canto. Quem não quiser desliga o salvamento automático em Preferências.",
+        "Ao voltar, um cartão conta o que aconteceu por último, o que ficou no meio e o que vem agora. Depois de três dias sem jogar, quem orienta você também diz uma palavra. Dá para desligar o cartão ali mesmo."
       ],
       "fica": "Em Carregar, na página Automáticos, cada espaço mostra a cena, a data e o momento da história.",
       "quadros": [
@@ -265,6 +657,83 @@
         {
           "quadro": "suites/salvos_automaticos.png",
           "legenda": "Os momentos mais recentes e, no último espaço, o ponto em que você saiu."
+        },
+        {
+          "quadro": "suites/partida_parei.png",
+          "legenda": "Onde você parou, o que ficou no meio e o que vem agora."
+        },
+        {
+          "quadro": "suites/partida_carregar.png",
+          "legenda": "Cada partida guardada mostra a imagem, a semana e a cena."
+        },
+        {
+          "quadro": "suites/partida_salvar.png",
+          "legenda": "Seis espaços por página, e a página pode ter o nome que você quiser."
+        }
+      ]
+    },
+    {
+      "id": "atividade-semana",
+      "titulo": "Guardar uma imagem da semana",
+      "texto": [
+        "Até a sétima, cada semana fecha com uma imagem pequena do que aconteceu: um papel, um objeto, um canto da sala. Embaixo, uma frase curta sobre ela.",
+        "A imagem muda conforme o que você fez, e a luz acompanha a hora em que a semana terminou."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/semana_imagem.png",
+          "legenda": "A última imagem da semana, com a frase embaixo."
+        }
+      ],
+      "onde": [
+        [
+          "Nas três histórias",
+          "campanha"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-preferencias",
+      "titulo": "Deixar o jogo do seu jeito",
+      "texto": [
+        "As Preferências têm quatro partes: Texto, Som, Imagem e Salvar. Aumente a letra, mude a velocidade, desligue o movimento ou os sinais. Os botões de teste mostram o resultado antes de você voltar.",
+        "Em Caixa de fala, a opção “Só o texto” tira a moldura, e as palavras ficam direto sobre o cenário."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/prefs_texto.png",
+          "legenda": "Texto: tamanho, velocidade, palavras marcadas."
+        },
+        {
+          "quadro": "suites/prefs_som.png",
+          "legenda": "Som: um volume para cada coisa, com teste."
+        },
+        {
+          "quadro": "suites/prefs_imagem.png",
+          "legenda": "Imagem: movimento, transições e sinais."
+        },
+        {
+          "quadro": "suites/so_texto.png",
+          "legenda": "Só o texto, sem a caixa. Dá para ver a cena inteira."
+        }
+      ],
+      "fica": "As preferências valem para todas as partidas."
+    },
+    {
+      "id": "atividade-vozes",
+      "titulo": "Ouvir as falas",
+      "texto": [
+        "Parte das conversas tem voz. Ela começa desligada: ligue “Voz das cenas” em Som. São vozes sintéticas, em português, e o texto continua na tela.",
+        "Perdeu uma frase? A tecla R repete. Nas ligações, a voz soa como no telefone."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/voz_som.png",
+          "legenda": "A voz das cenas, com o volume dela."
+        },
+        {
+          "quadro": "suites/voz_fala.png",
+          "legenda": "Uma fala com voz. O botão repete."
         }
       ]
     },
@@ -434,6 +903,114 @@
         ]
       ],
       "fica": "O bilhete no notebook e a conquista Tapa documentado."
+    },
+    {
+      "id": "atividade-robo",
+      "titulo": "Ser o robô",
+      "texto": [
+        "Yasmin escreve numa tira de papel o que o robô deve fazer, e você faz ao pé da letra. Se a tira diz “anda”, até onde? O robô pode bater na mesa, parar em três pisos ou perguntar.",
+        "Depois de cada tentativa, você devolve a tira com o que faltou dizer. Na sala, o robô guarda os lápis. No largo da ladeira, precisa chegar à birosca."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/robo_sala.png",
+          "legenda": "O xis, a fita no chão e a tira que Yasmin escreveu."
+        },
+        {
+          "quadro": "suites/robo_escolhe.png",
+          "legenda": "A mesma ordem, lida de três jeitos."
+        },
+        {
+          "quadro": "suites/robo_largo.png",
+          "legenda": "No largo, a amarelinha de giz fica no caminho."
+        },
+        {
+          "quadro": "suites/robo_fim.png",
+          "legenda": "A última ordem, e a birosca logo ali."
+        }
+      ],
+      "onde": [
+        [
+          "No favor O robô sou eu",
+          "favor-robo"
+        ]
+      ],
+      "fica": "A tira, que passa para a próxima criança."
+    },
+    {
+      "id": "atividade-ladeira",
+      "titulo": "Inventar regra de brincadeira",
+      "texto": [
+        "Depois do robô, você pode voltar ao largo de dia, uma vez por semana. Yasmin e Samuel inventam um jogo e sempre falta combinar alguma coisa: três pulos ou três vezes tudo? Se a bola encostou na linha, foi gol? Duas pessoas cabem na mesma casa?",
+        "Você escolhe a regra, eles testam na hora, e a regra volta na brincadeira seguinte. A última se chama Corre, Tampa! e é lida por uma menina que não estava lá."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/ladeira_tres.png",
+          "legenda": "A tira pede três. Três de quê?"
+        },
+        {
+          "quadro": "suites/ladeira_placar.png",
+          "legenda": "O placar de giz, com a linha das seguidas."
+        },
+        {
+          "quadro": "suites/ladeira_pombo.png",
+          "legenda": "Como o pombo sabe que a água pegou nele?"
+        },
+        {
+          "quadro": "suites/ladeira_laje.png",
+          "legenda": "Na laje de Samuel, a cidade inteira embaixo."
+        },
+        {
+          "quadro": "suites/ladeira_largo.png",
+          "legenda": "O largo à tarde, com a cidade ao fundo."
+        }
+      ],
+      "onde": [
+        [
+          "No favor O robô sou eu",
+          "favor-robo"
+        ]
+      ],
+      "veja": [
+        [
+          "O largo da ladeira",
+          "lugar-pontes"
+        ]
+      ]
+    },
+    {
+      "id": "atividade-sabado",
+      "titulo": "Jogar na copa",
+      "texto": [
+        "Tomás liga porque falta gente no time. Você joga, fica na beira do campo ou diz que não pode. Se for, pode chamar até três pessoas, e cada uma responde do seu jeito.",
+        "No sábado, a bola sobra para você: tocar para Tomás, chutar ou esperar Danilo passar direto. Da beira, dá para devolver a bola ou virar o cartão do placar que você ajudou Sérgio a consertar. Renato narra tudo."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/sabado_pedido.png",
+          "legenda": "Tomás liga, e o time ainda está com quatro."
+        },
+        {
+          "quadro": "suites/sabado_placar.png",
+          "legenda": "Na galeria, Sérgio põe uma ripa clara no placar quebrado."
+        },
+        {
+          "quadro": "suites/sabado_bola.png",
+          "legenda": "A bola sobra no seu pé, e Tomás está livre."
+        },
+        {
+          "quadro": "suites/sabado_cartao.png",
+          "legenda": "Da beira do campo, a vez de virar o cartão."
+        }
+      ],
+      "onde": [
+        [
+          "No favor da Copa do Aterro",
+          "favor-copa_aterro"
+        ]
+      ],
+      "fica": "Quem foi ao jogo lembra dele na mensagem seguinte."
     },
     {
       "id": "atividade-lanterna",

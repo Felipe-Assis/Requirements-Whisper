@@ -25,8 +25,8 @@
       "sala": "Seu quarto",
       "luz": "manha",
       "texto": [
-        "Você olha em volta e junta o que precisa: o notebook na escrivaninha, o celular que vibra, o bloco e a caneta no fundo da mochila.",
-        "No notebook, você atualiza o currículo, compara as três vagas do portal e envia uma candidatura. A resposta chega pouco depois. Só falta a garrafinha."
+        "Rafa acorda você, e a sua avó manda um recado para não aceitar qualquer serviço por causa de dinheiro. Você olha em volta e junta o que precisa: o notebook na escrivaninha, o celular que vibra, o bloco de notas e a caneta azul.",
+        "No notebook, você atualiza o currículo, compara as três vagas do portal, da equipe ao que se aprende em cada uma, e envia uma candidatura. A resposta chega pouco depois. Só falta a garrafinha."
       ],
       "quadros": [
         {
@@ -58,11 +58,16 @@
         },
         {
           "quadro": "saude/00010",
-          "legenda": "A mochila sai do armário para receber o kit."
+          "legenda": "Com o convite lido, é hora de separar o que vai levar."
         },
         {
           "quadro": "saude/00019",
           "legenda": "A garrafinha quase ficou para trás."
+        },
+        {
+          "quadro": "suites/vagas_comparar.png",
+          "legenda": "A comparação lado a lado: produto, propósito, equipe, atividades e temas.",
+          "roteiro": "game/story/act1_descoberta/scene_1_quarto.rpy"
         }
       ]
     }

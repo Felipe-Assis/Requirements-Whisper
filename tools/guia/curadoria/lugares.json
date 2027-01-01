@@ -1,5 +1,5 @@
 {
-  "lide": "Entre uma cena e outra, o Rio do jogo é seu por algumas horas: dezoito lugares para visitar, encontrar gente e se atrasar um pouco.",
+  "lide": "Entre uma cena e outra, o Rio do jogo é seu por algumas horas: dezenove lugares para visitar, encontrar gente e se atrasar um pouco.",
   "lugares": {
     "republica": {
       "texto": "Sua casa nas três histórias. O quarto muda com o que você traz da rua, e a cozinha é de todo mundo.",
@@ -196,11 +196,22 @@
       ]
     },
     "pontes": {
-      "texto": "Oficinas, plantões e uma sala de fazer com chave no gancho. Aline cuida da escala, e Bento aparece com Pingo.",
+      "texto": "Oficinas, plantões e uma sala de fazer com chave no gancho. Aline cuida da escala, e Bento aparece com Pingo. Subindo a Rua da Ladeira, o largo tem birosca, mureta e criança brincando na rua. Dá para pedir um guaraná no balcão, sentar um pouco e olhar a vista da laje.",
       "vistas": {},
       "gente": [
         "favor_aline",
-        "favor_bento"
+        "favor_bento",
+        "yasmin",
+        "samuel"
+      ]
+    },
+    "padaria": {
+      "texto": "Pão quente, balcão e uma mesa com vista para o ponto de ônibus. Rafa tem uma página só dele no caderno de fiado, e Ademar nunca precisa fazer o pedido.",
+      "vistas": {},
+      "gente": [
+        "npc_roommate",
+        "favor_ademar",
+        "favor_dora"
       ]
     }
   }

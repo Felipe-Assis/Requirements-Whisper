@@ -82,11 +82,11 @@
             "efeito": "Jorge lembra que a reescrita herdaria o pior problema: não saber o que o sistema velho faz. Foi isso que matou a tentativa de 2016. Valéria volta à pergunta e você refaz a resposta."
           },
           {
-            "texto": "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar.",
+            "texto": "Entender o SGC e combinar testes de regressão.",
             "efeito": "Valéria concorda: primeiro se conhece, depois se protege, só então se muda. Se algo que funcionava parar, o teste avisa antes da central, às nove da manhã, com a fila cheia."
           },
           {
-            "texto": "Alterar direto a tela de fechamento; é uma mudança pequena.",
+            "texto": "Alterar direto a tela de fechamento. É uma mudança pequena.",
             "efeito": "Ingrid conta que em 2019 uma mudança pequena no fechamento quebrou o relatório mensal da diretoria. Pequena no código não quer dizer pequena no efeito."
           }
         ]
@@ -122,7 +122,7 @@
       "sala": "Baia do Compasso, central e sala do arquivo",
       "texto": [
         "Na segunda, Valéria entrega a pilha dos 30 chamados do mês passado. Você marca os estranhos e descobre que nove estão como o 48213: Resolvido, com a Solução vazia. Antes de entrevistar quem usa o sistema, ela quer saber onde buscar o que o SGC faz de verdade, e Jorge entra na conversa avisando que o manual cita um estado, Pendente, que sumiu em 2015.",
-        "Na central, você passa uma hora ao lado da Neusa, atendente há doze anos, e ouve seis ligações, todas sobre problemas antigos. À tarde, na sala do arquivo, você cruza os nove chamados vazios com o banco: sete são de reset de senha e foram fechados exatamente 72 horas depois de abertos. Jorge reconhece a rotina TRG_FECHA_SENHA_72H, que nasceu em 2013, depois de uma greve, e que ninguém registrou."
+        "Na central, você passa uma hora ao lado da Neusa, atendente há quase vinte anos, e ouve seis ligações, todas sobre problemas antigos. À tarde, na sala do arquivo, você cruza os nove chamados vazios com o banco: sete são de reset de senha e foram fechados exatamente 72 horas depois de abertos. Jorge reconhece a rotina TRG_FECHA_SENHA_72H, que nasceu em 2013, depois de uma greve, e que ninguém registrou."
       ],
       "quadros": [
         {"quadro": "corporativo/00202", "legenda": "O SGC em tela: um chamado fechado que não diz o que foi feito."},
@@ -136,7 +136,7 @@
         "pergunta": "Antes da entrevista, onde buscar o comportamento real do SGC?",
         "opcoes": [
           {
-            "texto": "No manual de 2011; é a documentação oficial.",
+            "texto": "No manual de 2011. É a documentação oficial.",
             "efeito": "Jorge mostra que o manual fala do estado Pendente, que sumiu em 2015. Você perguntaria à Rosângela sobre algo que não existe, e ela acharia que a TI nem conhece o próprio sistema."
           },
           {
@@ -144,7 +144,7 @@
             "efeito": "Valéria confirma: cada fonte mostra um pedaço, e quando duas discordam aparece uma boa pergunta para a entrevista. Jorge acrescenta que, se as três concordarem, convém desconfiar um pouco."
           },
           {
-            "texto": "Perguntar só ao Jorge; ele fez o sistema.",
+            "texto": "Perguntar só ao Jorge. Ele fez o sistema.",
             "efeito": "Jorge agradece a confiança, mas lembra que sabe o que ele fez, não o que os outros mudaram depois. Se a resposta mora só na cabeça dele, o projeto tem um problema."
           }
         ]
@@ -176,7 +176,7 @@
             "efeito": "Valéria sussurra que isso já é solução: ainda não se sabe o que precisa mudar, e se a resposta for aplicativo, o grupo constrói sem saber para quê."
           },
           {
-            "texto": "Peço que contem a última vez em que acompanhar um chamado deu errado.",
+            "texto": "Pergunto da última vez que um chamado deu errado.",
             "efeito": "Valéria faz um sinal de aprovação: um episódio mostra quem sofre, o que acontece e quanto custa, tudo de uma vez."
           },
           {
@@ -194,7 +194,7 @@
       "sala": "Baia do Compasso",
       "texto": [
         "Na quinta à tarde, Valéria relê o resumo da entrevista que você escreveu na véspera e comenta o que você fez, não só o que a equipe ouviu. Depois Ingrid puxa uma cadeira e desenha no quadro quatro colunas: funcional, não funcional, restrição e desejo.",
-        "O 'tema escuro com mascote' que apareceu no grupo da equipe vai para a coluna dos desejos, assim como o aviso por WhatsApp do Edson, registrado sem data. 'Desejo não é lixo, é fila de espera', diz Ingrid, que um dia classificou 'relatório em PDF' como restrição e passou vergonha no CAB."
+        "O 'tema escuro com mascote' que apareceu no grupo da equipe vai para a coluna dos desejos, assim como o aviso por WhatsApp do Edson, registrado sem data. 'As colunas servem para isto: cada tipo se confere de um jeito', diz Ingrid, que um dia classificou 'relatório em PDF' como restrição e passou vergonha no CAB."
       ],
       "quadros": [
         {"quadro": "corporativo/00322", "legenda": "Valéria comenta o resumo da entrevista que você escreveu."},
@@ -230,7 +230,7 @@
       "sala": "Café do andar",
       "texto": [
         "Sexta às 15h30, no café do andar, Kauã mostra no celular um trecho do código de fechamento com um comentário em maiúsculas: 'NAO MEXER - JT 2010'. JT é Jorge Takeda, que confessa: o cálculo do prazo do SLA pula feriados, e os feriados estão escritos à mão no código. Toda virada de ano alguém acrescenta uma linha, e ninguém teve coragem de trocar tudo por uma tabela.",
-        "A conversa chega ao assunto que divide a equipe: o SGC vai ter que morrer? Jorge responde que sistema grande não morre, é substituído aos pedaços, como a figueira mata-pau que nasce em cima de uma árvore velha e desce raízes em volta dela. Kauã resume: em vez de demolir o prédio, construir ao lado e mudar os moradores aos poucos."
+        "A conversa chega ao assunto que divide a equipe: o SGC vai ter que morrer? Jorge responde que sistema grande não morre, é substituído aos pedaços, como a figueira mata-pau que nasce em cima de uma árvore velha e desce raízes em volta dela. Kauã traduz: pôr só a consulta no Compasso primeiro, com a central ainda no SGC."
       ],
       "quadros": [
         {"quadro": "corporativo/00358", "legenda": "O café do andar, com a máquina de expresso no balcão."},
@@ -249,7 +249,7 @@
       "sala": "Quarto da república",
       "texto": [
         "Em casa, na sexta à noite, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas. No quarto, você sublinha uma pergunta: quando os chamados dizem uma coisa e quem atende diz outra, quem está certo?",
-        "O celular vibra: Kauã mandou a foto do comentário 'NAO MEXER - JT 2010' numa moldura dourada, com uma plaquinha 'Patrimônio tombado'. Ele já mandou imprimir, e na segunda o quadro vai para a parede, ao lado do calendário da Ingrid. Antes de dormir, você abre a lista de contatos para ver quem ainda está online."
+        "O celular vibra: Kauã mandou a foto do comentário 'NAO MEXER - JT 2010' numa moldura dourada, com a plaquinha em branco, e você pode escolher o que vai escrito nela. Ele já mandou imprimir, e na segunda o quadro vai para a parede, perto do calendário da Ingrid. Antes de dormir, você abre a lista de contatos para ver quem ainda está online."
       ],
       "quadros": [
         {"quadro": "corporativo/00444", "legenda": "No quarto, você repassa o que descobriu na semana."},
@@ -291,7 +291,7 @@
             "efeito": "Valéria avisa que repetir o estado não explica nada: Edson leria 'Resolvido: Resolvido', o chamado 48213 de novo, com outra roupa."
           },
           {
-            "texto": "Proponho manter Em atendimento e orientar o preenchimento, e confirmo com a Rosângela.",
+            "texto": "Mantenho Em atendimento, peço a descrição e confirmo com a Rosângela.",
             "efeito": "Valéria aprova: o chamado não muda de estado com a solução vazia, a tela diz o que falta e quem decide a regra da central é a Rosângela."
           },
           {
@@ -309,7 +309,7 @@
       "sala": "Refeitório",
       "texto": [
         "Terça, meio-dia e meia. O refeitório ocupa um andar inteiro, e a equipe se divide sem combinar: Jorge e Ingrid pegam uma mesa perto da janela, Valéria e Kauã ficam na do meio. Você para com a bandeja na mão e escolhe onde sentar.",
-        "Na mesa da janela, Jorge garante que o estrogonofe de quarta nunca falhou desde 2008, e Ingrid responde que ninguém abriu chamado, o que não quer dizer que não houve incidente. Ela conta a sexta de 2019 em que uma mudança pequena subiu às cinco da tarde sem plano de volta, e o post-mortem perguntou o que deixou o erro passar, não quem errou. Na volta, Jorge marca meia hora na sexta para mostrar o código da rotina das 72 horas, e Ingrid oferece pôr seu nome na lista do CAB como ouvinte."
+        "Na mesa da janela, Jorge garante que o estrogonofe nunca falhou desde 2008, e Ingrid responde que ninguém abriu chamado, o que não quer dizer que não houve incidente. Ela conta a sexta de 2019 em que uma mudança pequena subiu às cinco da tarde sem plano de volta, e o post-mortem perguntou o que deixou o erro passar, não quem errou. Na volta, Jorge marca meia hora na sexta para mostrar o código da rotina das 72 horas, e Ingrid oferece pôr seu nome na lista do CAB como ouvinte."
       ],
       "quadros": [
         {"quadro": "corporativo/00558", "legenda": "O refeitório da torre na hora do almoço, com a equipe se dividindo em duas mesas."},
@@ -355,16 +355,16 @@
         "pergunta": "O documento tem duas regras que brigam: o bloqueio de chamados sem descrição (RF-03) e a rotina das 72 horas herdada do SGC (RN-07). O que fazer?",
         "opcoes": [
           {
-            "texto": "Apagar a RN-07; é regra velha do legado.",
+            "texto": "Suspender a RN-07 até que todo chamado tenha uma descrição escrita por uma pessoa.",
             "efeito": "Ingrid lembra que a rotina fecha uns 300 chamados de senha por semana, e sem ela a fila da central volta a crescer. Regra velha tem motivo: essa nasceu de uma greve."
           },
           {
-            "texto": "Apontar o conflito e levar a decisão à Rosângela, dona da regra, com uma proposta.",
+            "texto": "Apontar o conflito e levar a decisão, com uma proposta, à Rosângela.",
             "efeito": "Ingrid concorda: inconsistência não se resolve na mesa da equipe. Valéria propõe manter a rotina com descrição padrão e registro na trilha, e Rosângela aceita, com o autor 'sistema'."
           },
           {
-            "texto": "Manter as duas; o código decide qual roda primeiro.",
-            "efeito": "Ingrid avisa que o comportamento passaria a depender da ordem de execução: um teste aprova, outro reprova, e ninguém sabe qual está certo."
+            "texto": "Manter as duas e deixar cada rotina conferir só a sua regra.",
+            "efeito": "Ingrid avisa que a rotina das 72 horas cumpriria a dela e quebraria a outra: um teste aprova, outro reprova, e ninguém sabe qual está certo."
           }
         ]
       }
@@ -436,7 +436,7 @@
             "efeito": "Kauã avisa que teria de cortar o bloqueio da descrição vazia, e Edson percebe que receberia aviso de um chamado 'Resolvido' sem nada escrito. A conversa volta à pergunta."
           },
           {
-            "texto": "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data.",
+            "texto": "Entregar consulta e bloqueio primeiro. Investigar o WhatsApp na próxima rodada, sem data.",
             "efeito": "Edson aceita ver primeiro o que fizeram no chamado, e Kauã promete investigar junto, sem data inventada. Você escreve o acordo no quadro e confirma com os dois."
           },
           {
@@ -457,8 +457,8 @@
       "lugar": "torre_vertice",
       "sala": "Baia do Compasso",
       "texto": [
-        "Na sexta, a intranet avisa que Jorge completa 25 anos de Grupo Vértice, e ele não disse nada a ninguém. Cada um pega uma tarefa para montar a surpresa em uma hora e meia: bolo, vaquinha ou cartão coletivo. Quando Jorge abre a porta às 17h30, o andar inteiro grita parabéns, e a central manda por áudio uma cantoria desafinada.",
-        "No meio da festa, Jorge anuncia que se aposenta em março. Ingrid pergunta o que será das rotinas noturnas do SGC, que não estão em documento nenhum, e Valéria dá nome ao problema: fator ônibus, ou seja, o que vai embora junto com uma pessoa que sai. Jorge admite que está tudo na cabeça dele e que isso é um risco, e você propõe uma homenagem."
+        "Na sexta, a intranet avisa que Jorge completa 25 anos de Grupo Vértice, e ele não disse nada a ninguém. Cada um pega uma tarefa para montar a surpresa em uma hora e meia: bolo, vaquinha ou cartão coletivo. Quando Jorge abre a porta às 18h30, o andar inteiro grita parabéns, e a central manda por áudio uma cantoria desafinada.",
+        "No meio da festa, Jorge anuncia que se aposenta em março. Ingrid pergunta o que será das rotinas noturnas do SGC, que não estão em documento nenhum, e Valéria dá nome ao problema: fator ônibus, ou seja, o que vai embora junto com uma pessoa que sai. Jorge admite que está tudo na cabeça dele e que isso é um risco, e você propõe uma homenagem. Mais tarde, já em casa, o celular toca: é Jorge, que ligou sem perceber."
       ],
       "quadros": [
         {"quadro": "corporativo/00860", "legenda": "Valéria descobre na intranet o aniversário de casa que Jorge não contou."},
@@ -508,16 +508,16 @@
         "pergunta": "Jorge está preocupado com a carga de 200 mil descrições antigas. Como tratar o risco?",
         "opcoes": [
           {
-            "texto": "Deixar o Jorge de sobreaviso; ele resolve se der problema.",
-            "efeito": "Jorge lembra que em março não estará mais lá: risco com plano é risco gerenciado, e risco com ele de sobreaviso é sorte, que não entra em RFC."
+            "texto": "Deixar o Jorge de sobreaviso. Ele resolve se der problema.",
+            "efeito": "Jorge lembra que em março não estará mais lá e pergunta quem vai saber parar e desfazer a carga, e o que a RFC diz se ele não atender."
           },
           {
-            "texto": "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão.",
+            "texto": "Ensaiar numa cópia, com parada e volta testadas.",
             "efeito": "Jorge e Ingrid aprovam: o ensaio usa dados de verdade, e o critério de parada é combinado antes, para que ninguém decida nada às 2h da manhã."
           },
           {
-            "texto": "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.",
-            "efeito": "Jorge lembra que os 50 de teste foram escritos na véspera, e os de 2008 têm acento de outro padrão e campos de 4 mil caracteres: o script passa no teste e quebra na janela, com a central esperando."
+            "texto": "Rodar a carga direto na janela. O script funcionou com 50 chamados de teste.",
+            "efeito": "Jorge lembra que os 50 de teste foram escritos na sexta, e os de 2008 têm acento de outro padrão e campos de 4 mil caracteres: o script passa no teste e quebra na janela, com a central esperando."
           }
         ]
       }
@@ -626,7 +626,7 @@
       "sala": "Baia do Compasso e central de atendimento",
       "texto": [
         "Na segunda, Ingrid apresenta o plano de testes com seis blocos, cada um com dono, data e evidência. Para os perfis, você escreve doze casos negativos: o solicitante tenta abrir o chamado de outra pessoa, o atendente tenta abrir a trilha, e o acesso é negado. Um caso falha, porque o perfil supervisor consegue editar perfis, e Kauã corrige antes do almoço.",
-        "Nesse dia, Kauã encontra no repositório a senha do usuário de integração, marcada como 'provisório' desde 2012, e Ingrid pede calma e um relato sem procurar culpados. Na quarta, Neusa e Paulo testam o Compasso na central, e Rosângela aprova, com a condição de treinar a equipe antes da janela. Na quinta, Ingrid volta do CAB com a mudança aprovada: janela de sábado, da meia-noite às quatro, e nenhuma pergunta."
+        "Nesse dia, Kauã encontra no repositório a senha do usuário de integração, marcada como 'provisório' desde 2012, e Ingrid pede calma e um relato sem procurar culpados. Na terça, Kauã acha uma regra antiga que segura os chamados novos da madrugada de sábado, e você lê duas de três pistas no arquivo antes de decidir o que fazer com ela. Na quarta, Neusa e Paulo testam o Compasso na central, e Rosângela aprova, com a condição de treinar a equipe antes da janela. Na quinta, Ingrid volta do CAB com a mudança aprovada: janela de sábado, da meia-noite às quatro, e nenhuma pergunta. Perto do almoço, o celular toca: é Edson, querendo saber se a mudança passou."
       ],
       "quadros": [
         {"quadro": "corporativo/01286", "legenda": "Ingrid e Kauã dividem os seis blocos do plano de testes."},
@@ -667,7 +667,7 @@
       "sala": "Sala de guerra do andar e central de atendimento",
       "texto": [
         "Na sexta às 23h30, o andar está quase vazio e a sala virou sala de guerra, com pizza fria e o roteiro de seis passos aprovado pelo CAB impresso na mesa. Jorge confere o backup com você na sala de servidores, onde o rack bege da Tia Neide pisca. O Compasso sobe desligado, a camada e a regra entram, e a carga das 200 mil descrições antigas começa.",
-        "Às 2h10, a validação acusa registros com caractere quebrado, e o critério de parada, zero registro corrompido, não é cumprido. Kauã, que escreveu o script da carga, anda de um lado para o outro, e Ingrid quer ouvir o que você faria. O Compasso é ligado às 3h52, e na segunda você conduz a conversa com Rosângela e Edson: as ligações de cobrança de andamento, antes 18% da central, já caíram, e Edson reabre pelo celular o chamado do Wellington, que voltou a perder a VPN."
+        "Às 2h10, a validação acusa registros com caractere quebrado, e o critério de parada, zero registro corrompido, não é cumprido. Kauã, que escreveu o script da carga, anda de um lado para o outro, e Ingrid quer ouvir o que você faria. O Compasso é ligado às 3h52, e na segunda você conduz a conversa com Rosângela e Edson: as ligações de cobrança de andamento, antes 18% da central, já caíram, e Edson conta que, no sábado, reabriu pelo celular o chamado do Wellington, que voltou a perder a VPN. Antes de sair, você deixa dois avisos na mesa para quem chegar depois."
       ],
       "quadros": [
         {"quadro": "corporativo/01509", "legenda": "Valéria e Ingrid na sala de guerra, de olho no roteiro e nos monitores."},
@@ -680,19 +680,19 @@
         {"quadro": "corporativo/01558", "legenda": "O chamado do Wellington volta a Em atendimento, com a solução anterior guardada."}
       ],
       "escolha": {
-        "pergunta": "A carga do histórico não passou no critério de parada e faltam menos de duas horas de janela. O que fazer?",
+        "pergunta": "A carga do histórico passou do limite combinado, e faltam menos de duas horas de janela. O que fazer?",
         "opcoes": [
           {
-            "texto": "Corrigir os registros na mão direto no banco de produção.",
+            "texto": "Corrigir a carga e ir para o passo cinco.",
             "efeito": "Ingrid corta: é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, ninguém consegue explicar o que mudou, e às duas da manhã, com sono, ele erra."
           },
           {
-            "texto": "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga.",
+            "texto": "Desfazer a carga e ir para o passo cinco.",
             "efeito": "Valéria lembra que é para isso que serve o critério de parada: ninguém precisa ser herói às 2h da manhã. Jorge roda o script de reversão testado no ensaio, e Ingrid registra um problema, não um incidente, porque nada parou."
           },
           {
-            "texto": "Seguir assim; quase ninguém consulta chamado antigo.",
-            "efeito": "O telefone toca em viva-voz: Rosângela ouviu tudo pela linha aberta e lembra que a auditoria interna consulta, e o critério aprovado no CAB diz zero registro corrompido."
+            "texto": "Desfazer tudo e marcar uma outra janela.",
+            "efeito": "Jorge conferiu o backup e Kauã testou a leitura: pelo plano, só a carga volta."
           }
         ]
       }

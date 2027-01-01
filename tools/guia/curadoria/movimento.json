@@ -164,6 +164,25 @@
             "segundos": 9,
             "capa": 2
           }
+        },
+        {
+          "titulo": "Aqui é o Instituto.",
+          "texto": "Na chegada, o nome do lugar aparece sobre a fachada, com um desenho só dele, e some antes da conversa.",
+          "onde": "Saúde, semana 2: Ensaio para uma entrevista",
+          "cena": "saude-scene_5_preparacao_entrevista",
+          "alt": "A fachada do Instituto com o nome do lugar escrito sobre a imagem",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_5_preparacao_entrevista",
+            "quando": {
+              "tela": "lugar_titulo"
+            },
+            "segundos": 3.5,
+            "capa": 1.5,
+            "estado": {
+              "game_hour": 9
+            }
+          }
         }
       ]
     },
@@ -184,7 +203,7 @@
             "rota": "saude",
             "cena": "scene_5_preparacao_entrevista",
             "quando": {
-              "fala": "Perguntas abertas ajudam"
+              "fala": "Faz pergunta aberta, que rende mais"
             },
             "segundos": 8,
             "corte": [
@@ -215,6 +234,25 @@
               3.5
             ],
             "segundos": 8,
+            "estado": {
+              "game_hour": 15
+            }
+          }
+        },
+        {
+          "titulo": "Um sinal diz o resto.",
+          "texto": "Um bocejo, uma gota, um coração: 21 sinais aparecem ao lado da cabeça quando a fala não conta tudo. Dá para desligar.",
+          "onde": "No tempo livre, com Mateus",
+          "cena": "cidade",
+          "alt": "Mateus com o sinal de sono ao lado da cabeça",
+          "gravar": {
+            "rota": "saude",
+            "cena": "im_saude_s4_conversar_developer_security",
+            "quando": {
+              "fala": "Log, café, mais log"
+            },
+            "segundos": 5,
+            "capa": 2,
             "estado": {
               "game_hour": 15
             }
@@ -293,6 +331,50 @@
               "game_hour": 17
             },
             "capa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "movimento-lugares",
+      "titulo": "Lugares que continuam sem você",
+      "texto": [
+        "As nuvens passam, as folhas balançam, a onda volta e a luz da janela muda com a hora. Nada disso pede a sua atenção; é só o dia andando."
+      ],
+      "clipes": [
+        {
+          "titulo": "Janeiro acaba.",
+          "texto": "No fim da quarta semana, a palavra está escrita na areia. Uma onda apaga janeiro, e começa fevereiro.",
+          "onde": "Nas três histórias, da semana 4 para a 5",
+          "cena": "campanha",
+          "alt": "A palavra janeiro escrita na areia, com uma onda chegando",
+          "gravar": {
+            "rota": "saude",
+            "cena": "mar_virada",
+            "quando": {
+              "tela": "mar_passagem"
+            },
+            "segundos": 7.5,
+            "capa": 2
+          }
+        },
+        {
+          "titulo": "A tarde no largo.",
+          "texto": "As nuvens andam sobre a Torre, e o largo segue a vida dele.",
+          "onde": "No favor O robô sou eu",
+          "cena": "favor-robo",
+          "alt": "O largo da Rua da Ladeira à tarde, com a cidade ao fundo",
+          "gravar": {
+            "rota": "saude",
+            "cena": "guia_largo",
+            "quando": {
+              "fundo": "favor_ladeira_largo"
+            },
+            "segundos": 8,
+            "capa": 3,
+            "estado": {
+              "game_hour": 15
+            }
           }
         }
       ]

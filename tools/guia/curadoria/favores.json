@@ -42,7 +42,7 @@
             "efeito": "Quem tem pendência recebe a lista do que falta, e vale o horário em que o pedido fica completo, por qualquer canal. Até o pedido no papel ganha comprovante. Depois, Danilo mostra a um time na espera quando o pedido dele ficou completo, com a mesma regra para os quatro."
           },
           {
-            "texto": "Janela de recebimento; mais de quatro, sorteio registrado.",
+            "texto": "Janela de recebimento. Mais de quatro, sorteio registrado.",
             "efeito": "A velocidade da conexão deixa de dar vantagem. Se chegarem mais de quatro pedidos, há sorteio, e o registro dele é público. O quinto time vê o registro e não precisa adivinhar quem Danilo favoreceu."
           }
         ]
@@ -380,8 +380,8 @@
       "cg": "favor_cineclube",
       "texto": [
         "Celina chama você para conferir a sessão do cineclube antes de ela começar. A cópia de “Quando a rua acorda” chegou e termina em 12 minutos, com um ônibus vazio virando a esquina. Celina lembrava de outra última cena.",
-        "Seu Ademar, que aparece conversando numa antiga parada, perguntou se teria tempo de fala. Na cópia que chegou, a conversa dele não está. Ele topa conversar se combinarem antes: não quer surpresa diante do público.",
-        "Você ajuda a decidir o que o cartaz anuncia e depois participa da sessão. No fim, escolhe se autoriza uma lembrança do grupo e se guarda por escrito o relato de Ademar."
+        "Seu Ademar, que aparece conversando numa antiga parada, conta que a filha perguntou se ele teria tempo de fala. Na cópia que chegou, a conversa dele não está. Ele topa conversar se combinarem antes: não quer surpresa diante do público.",
+        "Você ajuda a decidir o que o cartaz anuncia e depois participa da sessão. No fim, escolhe se autoriza uma lembrança do grupo e se guarda por escrito o relato de Ademar. Depois, se quiser, ainda faz um filme de sombras na tela com Celina e Ademar."
       ],
       "quadros": [
         {
@@ -490,7 +490,7 @@
         "opcoes": [
           {
             "texto": "Rodízio anunciado, com as três janelas juntas depois",
-            "efeito": "O primeiro grupo sobe agora. Dora faz a troca depois que você sai e avisa os horários na entrada. O segundo grupo traz as três janelas quando a mãe de Iara chegar, sem hora marcada."
+            "efeito": "O primeiro grupo sobe agora. Dora faz a troca depois que você sai e avisa na entrada. O segundo grupo traz as três janelas quando a mãe de Iara chegar, sem hora marcada."
           },
           {
             "texto": "Foto da tarde e história contada por Iara",
@@ -574,8 +574,8 @@
       "cg": "j2_orla",
       "texto": [
         "Joice tem muitas fotos dos trabalhos e quase nenhuma dela de que goste. Pede um passeio com algumas fotos, sem produção, e uma imagem em que não esteja segurando nada para provar que fez alguma coisa.",
-        "Vocês escolhem um banco, na orla de Botafogo ou no café, se a chuva apertar. Joice testa uma pose, recolhe o braço e descobre o que fazer com as mãos. Quando alguém entra ao fundo, você espera passar para fotografar.",
-        "Das duas fotos, quem escolhe qual guardar é Joice: a do riso ou a tranquila. Ela também pode preferir ficar só com o passeio e apagar as duas. Se autorizar, você guarda uma cópia só sua, fora de perfil e de grupo."
+        "Vocês escolhem um banco, na orla de Botafogo ou no café, se a chuva apertar. Joice testa uma pose, recolhe o braço e descobre o que fazer com as mãos.",
+        "Na hora de fotografar, você escolhe: no susto ou com calma. Com calma, você enquadra pelo celular e pergunta se a foto fica. No susto, saem duas, a do riso e a tranquila, e Joice escolhe qual guardar. Ela também pode preferir ficar só com o passeio e apagar as duas. Se ela autorizar, você guarda uma cópia só sua, fora de perfil e de grupo."
       ],
       "quadros": [
         {
@@ -616,7 +616,7 @@
         "pergunta": "Joice autoriza uma cópia privada da foto que escolheu. O que você faz?",
         "opcoes": [
           {
-            "texto": "Entregar e guardar a cópia privada autorizada",
+            "texto": "Vou guardar uma só pra mim",
             "efeito": "Você fica com uma cópia só sua, fora de perfil e de grupo. Depois Joice oferece uma moldura com a foto impressa, ou um bilhete se você preferir."
           },
           {
@@ -687,9 +687,9 @@
       "id": "favor-catalogo",
       "cg": "favor_catalogo",
       "texto": [
-        "Sérgio atende o telefone segurando uma luminária cuja haste cede. A página da loja diz que ele tem uma igualzinha, mas a verde está reservada. A página, segundo ele, diz muita coisa.",
+        "Sérgio atende o telefone segurando uma luminária cuja haste cede. A verde está reservada, e não há outra igual. A página da loja, segundo ele, faz parecer que são duas.",
         "Você revisa com ele três objetos e o que cada um realmente tem: a luminária verde, reservada até sexta, a caixa de costura, disponível para consulta, e o vaso azul, um exemplo já entregue. O botão “Comprar” promete o que ninguém faz por essa página.",
-        "Sérgio fez duas páginas que dizem a verdade em ordens diferentes. Você escolhe como abrir a loja e como manter o cartão atualizado. Mais tarde, a luminária sai do balcão, e ele atualiza a página sozinho."
+        "Sérgio fez duas páginas que dizem a verdade em ordens diferentes. Antes de decidir, dá para ensaiar um telefonema e ver onde cada página responde. Você escolhe como abrir a loja e como manter o cartão atualizado. Mais tarde, a luminária sai do balcão, e ele atualiza a página sozinho."
       ],
       "quadros": [
         {
@@ -1027,15 +1027,15 @@
         "pergunta": "Por onde a gente começa?",
         "opcoes": [
           {
-            "texto": "Escolher um mês e fazer a conta no papel",
+            "texto": "Escolher um mês e fazer a conta no papel, para comparar",
             "efeito": "A diferença aparece em dez minutos. O gás ficou fora da soma."
           },
           {
-            "texto": "Digitar o valor certo por cima",
+            "texto": "Escrever o valor certo por cima do resultado",
             "efeito": "Naquele mês funciona. No seguinte, volta a dar 50."
           },
           {
-            "texto": "Fazer uma planilha nova",
+            "texto": "Apagar tudo e montar uma planilha nova",
             "efeito": "A fórmula vai junto na cópia e erra igual."
           }
         ]
@@ -1045,7 +1045,7 @@
       "id": "favor-pagina_joice",
       "texto": [
         "Joice desenha há anos, e está tudo guardado em caderno. Agora ela quer uma página. O favor acompanha trabalho por algumas semanas: a foto sem sombra, a descrição de cada desenho, os pedidos anotados em bilhetes, o painel e o robô que responde o básico.",
-        "Você também colore um desenho no ateliê dela. No fim, Bento encomenda uma pintura, e Joice precisa dizer o preço e parar de falar."
+        "Você também colore um desenho no ateliê dela. No fim, ela entrega a pintura que Bento encomendou e precisa dizer o preço e parar de falar."
       ],
       "quadros": [
         {
@@ -1077,15 +1077,15 @@
         "pergunta": "Se está na internet, o que Joice escreve embaixo dos desenhos?",
         "opcoes": [
           {
-            "texto": "O que pode e o que não pode, um uso de cada vez",
+            "texto": "Escrever o que pode e o que não pode, um uso de cada vez",
             "efeito": "Quem lê já sabe o que fazer, sem precisar perguntar."
           },
           {
-            "texto": "Só “todos os direitos reservados”",
+            "texto": "Escrever só “todos os direitos reservados”",
             "efeito": "Uma prima que quer postar as cerejas no aniversário da mãe não sabe se pode."
           },
           {
-            "texto": "“Pode usar, é só dar crédito”",
+            "texto": "Escrever “pode usar, é só dar crédito”",
             "efeito": "Uma loja venderia caneca com a bruxa, e pela frase estaria tudo certo."
           }
         ]
@@ -1134,15 +1134,15 @@
         "pergunta": "Como separar uma camisa da outra na lista?",
         "opcoes": [
           {
-            "texto": "Dar um código que nunca muda",
+            "texto": "Dar a cada camisa um código que nunca muda, e tratar nome, número e tamanho como informação dela",
             "efeito": "De A1 a A9. O número e o nome podem mudar sem confundir a camisa."
           },
           {
-            "texto": "Usar o número da camisa",
+            "texto": "Usar o número da camisa, já que não se repete",
             "efeito": "Há dois pedidos de 10, e número também se troca."
           },
           {
-            "texto": "Usar nome e sobrenome",
+            "texto": "Escrever nome e sobrenome",
             "efeito": "Os dois são João Silva."
           }
         ]
@@ -1191,7 +1191,7 @@
         "pergunta": "Se fosse você que achasse o Pingo, o que precisava estar escrito?",
         "opcoes": [
           {
-            "texto": "Nome, um telefone e o medo de guarda-chuva",
+            "texto": "Na frente, só Pingo, um telefone e ‘tenho medo de guarda-chuva’",
             "efeito": "Cabe, dá para ler de longe, e o resto Bento conta por telefone."
           },
           {
@@ -1210,7 +1210,7 @@
       "texto": [
         "Antes do convite, numa sexta, Joice chama você para salvar as tintas que estão secando. No meio da conversa ela pergunta a sua cor, e não diz para quê.",
         "Você escreveu e apagou a mesma frase duas vezes. Quando a mensagem sai, Joice responde com um “Topo!” e um emoji nervoso.",
-        "No encontro, ela lembra coisas que vocês viveram, cobra o que ficou pendente e propõe um desenho sem olhar para o papel. No fim, vocês conversam sobre o que querem. Dá para namorar, marcar outro encontro ou ficar na amizade.",
+        "No encontro, ela lembra coisas que vocês viveram, cobra o que ficou pendente e propõe uma brincadeira que muda com o lugar. No fim, vocês conversam sobre o que querem. Dá para namorar, marcar outro encontro ou ficar na amizade.",
         "Se der namoro, a noite ainda passa pelo ponto de ônibus, e um de vocês liga ao chegar em casa.",
         "O encontro cabe no fim de semana e não gasta tempo livre nem energia."
       ],
@@ -1252,6 +1252,41 @@
           "legenda": "Se der namoro, a moldura dela muda nos contatos."
         }
       ]
+    },
+    {
+      "id": "favor-robo",
+      "texto": [
+        "O computador do Centro Pontes está ocupado com a prestação de contas, e Yasmin resolve fazer o jogo no chão da sala. Ela escreve as ordens numa tira de papel, e você faz exatamente o que está escrito.",
+        "Da próxima vez, o robô sobe a ladeira. No largo, Samuel risca o chão, a avó de Yasmin olha da janela azul, e Pingo se deita no meio do jogo. Na pausa, dá para subir à laje e ver a cidade.",
+        "Semanas depois, um bilhete no mural mostra que gente de outra rua também está brincando."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/favor_robo_sala.png",
+          "legenda": "Yasmin explica o jogo que escreveu para o chão da sala."
+        },
+        {
+          "quadro": "suites/favor_robo_largo.png",
+          "legenda": "No largo, Samuel quer ver dois passos."
+        },
+        {
+          "quadro": "suites/favor_robo_janela.png",
+          "legenda": "Da janela azul, a avó de Yasmin manda começar."
+        },
+        {
+          "quadro": "suites/favor_robo_laje.png",
+          "legenda": "Na laje de Samuel, a pipa azul agarrou na antena."
+        },
+        {
+          "quadro": "suites/favor_robo_pingo.png",
+          "legenda": "Pingo cheira o giz e escolhe onde deitar."
+        },
+        {
+          "quadro": "suites/favor_robo_mural.png",
+          "legenda": "O bilhete no mural, ao lado da tira da sala."
+        }
+      ],
+      "objetos": []
     }
   ]
 }

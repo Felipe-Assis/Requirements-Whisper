@@ -131,6 +131,14 @@ label guia_cinema:
     call cinema_sessao("ponte_nuvens")
     return
 
+label guia_largo:
+    $ favor_cena_limpar()
+    $ cam25_corta()
+    $ renpy.show("bg favor_ladeira_largo", what=ladeira_quadro(animar=True))
+    window hide
+    $ renpy.pause(60, hard=True)
+    return
+
 label guia_mapa:
     call im_intermissao(1)
     return

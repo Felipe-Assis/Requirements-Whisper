@@ -19,6 +19,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[2]
 SDK = Path(r"C:\Program Files (x86)\renpy-8.5.3-sdk")
+BASH = r"C:\Program Files\Git\bin\bash.exe"  # o bash do PATH pode ser o do WSL
 DESTINO = RAIZ / "docs/catalogo/guia/clipes"
 FPS = 24
 
@@ -54,6 +55,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--saida", type=Path, required=True)
     p.add_argument("--ffmpeg", required=True)
+    p.add_argument("--vez", type=Path, help="script que espera a vez de abrir o jogo")
     p.add_argument("--clipes", help="ids separados por vírgula; sem isso, todos")
     a = p.parse_args()
     if a.saida.resolve().is_relative_to(RAIZ):
@@ -73,9 +75,12 @@ def main():
     ambiente = dict(os.environ, RW_FILME_LISTA=str(a.saida / "clipes.json"), RW_FILME_DIR=str(quadros), RENPY_HIGHDPI="1",
                     RENPY_PATH_TO_SAVES=str(perfil), SDL_AUDIODRIVER="dummy")
     with open(a.saida / "saida.txt", "w", encoding="utf-8") as saida:
-        subprocess.run([str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"), str(projeto), "test", "guia_clipes",
-                        "--savedir", str(perfil), "--report-detailed"], cwd=projeto, env=ambiente, stdout=saida,
-                       stderr=subprocess.STDOUT, timeout=3000, creationflags=subprocess.CREATE_NO_WINDOW)
+        codigo = 75  # com fila, 75 é "sem vaga, repita"
+        while codigo == 75:
+            codigo = subprocess.run(([BASH, str(a.vez)] if a.vez else []) + [
+                str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"), str(projeto), "test", "guia_clipes",
+                "--savedir", str(perfil), "--report-detailed"], cwd=projeto, env=ambiente, stdin=subprocess.DEVNULL, stdout=saida,
+                stderr=subprocess.STDOUT, timeout=3000, creationflags=subprocess.CREATE_NO_WINDOW).returncode
     prontos = [codificar(clipe, quadros / clipe["id"], a.ffmpeg) for clipe in lista]
     return 0 if all(prontos) else 1
 

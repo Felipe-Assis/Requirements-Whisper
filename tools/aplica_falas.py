@@ -39,9 +39,9 @@ CHAT = "data/chat_roteiros.rpy"
 # A 0B entrega D5. A revisão oral da R8 ainda indicava a posição antiga da energia.
 D5 = {
     ("story/intermissoes/corporativo/s01.rpy", 19):
-        "No mapa, a energia aparece ao lado do relógio. Ajudar e estudar cansam. Descansar recupera.",
+        "No mapa, a energia aparece ao lado do relógio. Quando você ajuda alguém ou estuda, ela diminui. Se descansar um pouco, você recupera.",
     ("story/intermissoes/saude/s01.rpy", 15):
-        "No mapa, a energia aparece ao lado do relógio. Ajudar alguém cansa; descansar recupera.",
+        "No mapa, a energia aparece ao lado do relógio. Quando você ajuda alguém, gasta um pouco. Pra recuperar, é só descansar.",
     ("story/intermissoes/startup/s01.rpy", 18):
         "Ajudar alguém e observar gente usando o app cansam mais. No mapa, a energia aparece ao lado do relógio. Descansar também é escolha, viu?",
 }

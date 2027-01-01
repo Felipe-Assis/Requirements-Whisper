@@ -106,8 +106,14 @@ def objeto(arte):
     return webp(IMAGENS / (arte + ".png"), "objetos/" + arte.replace("/", "-") + ".webp", 360)
 
 
+# Lugar montado em camadas pelo jogo: não há um arquivo de fundo, então vale o print.
+FOTOGRAFADOS = {"favor_ladeira_largo": "atividade-ladeira-5"}
+
+
 def fundo(nome, mini=False):
     """nome de um `image bg`; os declarados em laço (biblioteca, praia) são achados pelo arquivo."""
+    if nome in FOTOGRAFADOS:
+        return f"guia/cenas/{FOTOGRAFADOS[nome]}.webp"
     pastas = ("bg", "evolucao/campus", "evolucao/cidade", "evolucao/interiores")
     origem = FUNDOS.get(nome) or next((p for p in (IMAGENS / pasta / f"{nome}.png" for pasta in pastas) if p.exists()), IMAGENS / nome)
     base = nome.replace("/", "-") + ".webp"
@@ -124,6 +130,8 @@ def ler_fundos():
     for arq in sorted([*(RAIZ / "game/data").glob("*.rpy"), *(RAIZ / "game/ui/styles").glob("*.rpy")]):
         for nome, caminho in re.findall(r'^\s*image bg (\w+) = .*?"(images/[^"]+)"', arq.read_text(encoding="utf-8"), re.M):
             mapa[nome] = RAIZ / "game" / caminho
+    # A porta e o atendente da padaria entram por código, sobre este fundo.
+    mapa["gente_padaria_salao_dia"] = mapa["gente_padaria_tarde"]
     return mapa
 
 
@@ -187,7 +195,8 @@ def importar(capturas):
     for copia in copias:
         copia.result()
     (AQUI / "quadros.json").write_text(json.dumps(fatos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    shutil.copy2(next(capturas.glob("*/mundo.json")), AQUI / "mundo.json")
+    for mundo in list(capturas.glob("*/mundo.json"))[:1]:  # só com as suítes, ficam os fatos de antes
+        shutil.copy2(mundo, AQUI / "mundo.json")
     print(f"{len(fatos)} prints importados")
 
 
@@ -398,9 +407,8 @@ def elenco():
             for roupa, arquivo in poses(pid):
                 nome = arquivo.stem if arquivo.stem.startswith(pid) else f"{pid}-{arquivo.stem}"
                 variantes.append({"src": webp(arquivo, f"elenco/{nome}.webp", 700, 82, altura=760), "roupa": ROUPA[roupa]})
-            if not variantes:
-                erros.append(f"{pid}: sem sprite")
-                continue
+            if not variantes:  # só fala pelo celular: fica o retrato
+                variantes.append({"src": retrato(pid), "roupa": "No celular"})
             pessoas.append(f'''<li id="pessoa-{pid}"><a href="{variantes[0]['src']}" data-poses="{escape(json.dumps(variantes, ensure_ascii=False), quote=True)}">
 {img(variantes[0]['src'])}<strong>{t(p['name'])}</strong><span>{t(p['desc'])}</span></a></li>''')
         blocos.append(f'<section class="grupo" data-rota="{rid}"><h3>{titulo}</h3><ul class="fila">{"".join(pessoas)}</ul></section>')
@@ -565,6 +573,7 @@ def main():
     if a.capturas:
         importar(a.capturas)
     MUNDO = ler_json(AQUI / "mundo.json")
+    MUNDO["AMIGOS_DATA"] |= ler_json(AQUI / "curadoria/gente.json")  # quem aparece na história e não é contato do celular
     QUADROS = ler_json(AQUI / "quadros.json", {})
     CURADORIA = {f.stem: ler_json(f) for f in (AQUI / "curadoria").glob("*.json")}
     linha = (CATALOGO / "timeline-data.js").read_text(encoding="utf-8")
