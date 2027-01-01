@@ -30,7 +30,7 @@
  {"id": "favor_historia_feira_cena_eca55d8f", "quem": "favor_nair", "trechos": [["affection", "Quando quiser olhar de novo é só chegar! Não precisa trazer nada."], ["contentment", "E o que a gente combinou continua valendo."]], "telefone": false},
  {"id": "favor_historia_jantar_cena_7b57b8a4", "quem": "npc_roommate", "trechos": [["enthusiasm", "E aí? Vai comer por aqui?"], ["contentment", "A gente tá fazendo uma coisa pequena."]], "telefone": false},
  {"id": "favor_historia_jantar_cena_ed3a2100", "quem": "favor_guto", "trechos": [["amusement", "Pequena com sete pessoas!!"]], "telefone": false},
- {"id": "favor_historia_jantar_cena_636aac9d", "quem": "favor_lia", "trechos": [["confusion", "Sete? Como assim, sete??"]], "telefone": false},
+ {"id": "favor_historia_jantar_cena_636aac9d", "quem": "favor_lia", "trechos": [["amusement", "Sete? Como assim, sete??"]], "telefone": false},
  {"id": "favor_historia_jantar_cena_f7e22eba", "quem": "npc_roommate", "trechos": [["amusement", "Agora são sete! Acabaram de confirmar no grupo!"]], "telefone": false},
  {"id": "favor_historia_jantar_cena_b90176c0", "quem": "favor_lia", "trechos": [["determination", "Você tem uma hora?"], ["amusement", "Me diz o que topa fazer antes de eu te entregar uma faca!"]], "telefone": false},
  {"id": "favor_historia_jantar_cena_2d1ce996", "quem": "favor_lia", "trechos": [["anger", "Eu combinei macarrão pra três!!"], ["amusement", "Pra sete vai ser macarrão com uma lembrança de molho!"]], "telefone": false},

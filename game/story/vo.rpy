@@ -245,7 +245,7 @@ label vo_conversa_saude_abertura:
         "\"Acho que não foi ela, vó. No consultório daqui acontece igual.\"":
             $ vo_recado = 0
             $ vo_olhar(0.62, 0.36, 1.16)
-            abertura_vo "(telefone) Ah, então não é só lá. E esse que vocês tão fazendo guarda? Se parar no meio?" id lig_vo_sa_04
+            abertura_vo "(telefone) Ah, então não é só lá. E esse que vocês fazem, guarda? Se parar no meio?" id lig_vo_sa_04
             jump vo_conversa_saude_sistema
         "\"Eu pergunto pra médica o que atrapalha e escrevo pro pessoal fazer.\"":
             $ vo_recado = 1
