@@ -4,7 +4,7 @@ amizade_laco	comportamento	game/tests/amizade_laco.rpy:30	fracao_sem_fabricar_de
 audio_cenarios	comportamento	game/tests/audio_cenarios.rpy:9	identidade_dinamica, homenagem_e_recuperacao, cinema_saida_e_load	lista
 audio_direction	comportamento	game/tests/audio_direction.rpy:16	porta_luz_preserva_incidente_e_reduz_na_ajuda, foco_com_identidade_da_rota, homenagem_faz_silencio_e_volta_ao_bolo	lista
 audio_favor_piloto	comportamento	game/tests/audio_favor_piloto.rpy:2	candidata_e_acervo_no_mixer_real	lista
-audio_favores	comportamento	game/tests/audio_local.rpy:681	percursos_com_audio	lista
+audio_favores	comportamento	game/tests/audio_local.rpy:685	percursos_com_audio	lista
 audio_favores_entrega	comportamento	game/tests/audio_favores_entrega.rpy:2	familia_instalada_e_encontrada	lista
 audio_favores_percursos	comportamento	game/tests/audio_favores.rpy:40	primeira_etapa_real	lista
 audio_local	comportamento	game/tests/audio_local.rpy:17	ambiente_e_redraw, todo_plano_tem_som_de_sala, legado_nao_reenfileira_durante_fade	lista
@@ -15,7 +15,7 @@ avatares_favores	comportamento	game/tests/avatares_favores.rpy:12	falas_reais, s
 calendario_base	precisa de save antigo	game/tests/compatibilidade_calendario.rpy:3	Produz slots na versão anterior	lista
 calendario_carregado	precisa de save antigo	game/tests/compatibilidade_calendario.rpy:31	Depende de slots da versão anterior	lista
 camadas_capturas	captura	game/tests/camadas_demo.rpy:173	Registro visual: variante	lista
-camera25d	comportamento	game/tests/camera25d.rpy:135	quadros, rollback, save_com_camera_ativa	lista
+camera25d	comportamento	game/tests/camera25d.rpy:139	quadros, rollback, save_com_camera_ativa	lista
 camera25d_capturas	captura	game/tests/camera25d_demo.rpy:139	Registro visual: variante	lista
 capa_menu_principal	captura	game/tests/favores_integracao.rpy:390	Registro visual: capa	lista
 capturas_cidade_aberta	captura	game/tests/cidade_aberta.rpy:74	Registro visual: recepcoes, facilitadora_oficina	lista
@@ -90,7 +90,7 @@ evo_abertura	comportamento	game/tests/evo_abertura.rpy:82	primeira_partida, segu
 evo_avisos	comportamento	game/tests/evo_telas.rpy:1133	esperam_o_artefato_e_a_pausa	lista
 evo_bastao	comportamento	game/tests/evo_bastao.rpy:9	salvar_carregar_voltar, dois_avisos_na_ordem_por_rota	lista
 evo_caixa	comportamento	game/tests/evo_caixa.rpy:176	o_padrao_e_a_caixa_de_antes, a_letra_nao_sai_do_lugar, a_fala_mais_longa_fica_acima_da_barra	lista
-evo_cenas	comportamento	game/tests/evo_cenas.rpy:50	mexe_so_o_marcado, o_poente_mexe_como_a_tarde, a_camera_nao_apaga_o_movimento	lista
+evo_cenas	comportamento	game/tests/evo_cenas.rpy:47	mexe_so_o_marcado, o_poente_mexe_como_a_tarde, a_camera_nao_apaga_o_movimento	lista
 evo_d4	comportamento	game/tests/evo_d4.rpy:37	onze_menus_e_entrada, salvar_cancelar_e_carregar, voltar_a_fala	lista
 evo_defeitos	comportamento	game/tests/evo_defeitos.rpy:41	d1_sem_entrega_nao_conta_zero_casos, d1_com_entrega_continua_dizendo_o_total, d2_painel_e_desfecho_contam_as_mesmas_decisoes	lista
 evo_defeitos_capturas	captura	game/tests/evo_defeitos.rpy:135	Registro visual: painel, energia	lista
@@ -98,7 +98,7 @@ evo_emotes	comportamento	game/tests/evo_emotes.rpy:57	catalogo_e_falas, retratos
 evo_emotes_encaixe	comportamento	game/tests/evo_emotes.rpy:224	todas_as_poses_com_medida_propria	lista
 evo_fachadas	comportamento	game/tests/evo_lugares.rpy:169	entra_mexe_e_mostra_a_arte	lista
 evo_fases	comportamento	game/tests/evo_fases.rpy:11	salvar_carregar_voltar, matriz_plantao, doze_momentos	lista
-evo_gestos	comportamento	game/tests/evo_gestos.rpy:33	na_pausa_ninguem_pisca, a_palmeira_passa_uma_vez, a_festa_perde_luz_e_volta	lista
+evo_gestos	comportamento	game/tests/evo_gestos.rpy:42	na_pausa_ninguem_pisca, a_palmeira_passa_uma_vez, a_festa_perde_luz_e_volta	lista
 evo_interiores	comportamento	game/tests/evo_lugares.rpy:242	mexe_so_o_marcado	lista
 evo_jogos_capturas_frescobol	captura	game/tests/evo_jogos.rpy:773	Registro visual: capturas	lista
 evo_jogos_capturas_louca	captura	game/tests/evo_jogos.rpy:915	Registro visual: capturas	lista
@@ -112,7 +112,7 @@ evo_lugar_titulo_capturas	captura	game/tests/evo_lugar_titulo.rpy:247	Registro v
 evo_lugares	comportamento	game/tests/evo_lugares.rpy:61	anda_e_para, mostra_a_arte_inteira, sem_vazio_em_cada_formato	lista
 evo_lugares_sequencia	captura	game/tests/evo_lugares.rpy:214	Registro visual: sequencia	lista
 evo_luz	comportamento	game/tests/evo_luz.rpy:37	acompanha_o_plano, saida_conserva_luz_do_terraco, sem_movimento	lista
-evo_mar_fps	medição	game/tests/evo_mar.rpy:329	janela	lista
+evo_mar_fps	medição	game/tests/evo_mar.rpy:328	janela	lista
 evo_mercado	comportamento	game/tests/evo_mercado.rpy:97	preferencias, liga_no_meio, primeira_visita_inteira	lista
 evo_mercado_sequencia	captura	game/tests/evo_mercado.rpy:409	Registro visual: sequencia	lista
 evo_monitores	comportamento	game/tests/evo_monitores.rpy:58	planos_proximos, tudo_tem_quadro, nada_adianta_a_historia	lista
@@ -123,8 +123,8 @@ evo_publicacao	comportamento	game/tests/evo_publicacao.rpy:36	envio_para_as_loja
 evo_revisao	comportamento	game/tests/evo_revisao.rpy:164	monitores_saude, monitores_compasso, monitores_startup	lista
 evo_robo	comportamento	game/tests/evo_robo.rpy:373	regras, teclado_sair_e_voltar, com_a_mochila	lista
 evo_sabado_capturas	captura	game/tests/evo_sabado.rpy:183	Registro visual: j03	lista
-evo_sombra	comportamento	game/tests/evo_luz.rpy:188	cinco_pisos	lista
-evo_sombra_fluxo	comportamento	game/tests/evo_luz.rpy:137	acompanha_a_pose, sem_movimento_e_sem_projecao	lista
+evo_sombra	comportamento	game/tests/evo_luz.rpy:352	cinco_pisos	lista
+evo_sombra_fluxo	comportamento	game/tests/evo_luz.rpy:301	acompanha_a_pose, sem_movimento_e_sem_projecao	lista
 evo_startup_capturas	comportamento	game/tests/evo_startup.rpy:618	j09, j05, j05_casos	lista
 evo_tempo_livre_capturas	captura	game/tests/evo_tempo_livre.rpy:111	Registro visual: escolha	lista
 evo_tempo_livre_corporativo	comportamento	game/tests/evo_tempo_livre_corporativo.rpy:23	quantas_cenas, responde	lista
@@ -149,29 +149,29 @@ g2_base	precisa de save antigo	game/tests/compatibilidade_g2.rpy:54	Produz slots
 g2_carregado	precisa de save antigo	game/tests/compatibilidade_g2.rpy:85	Depende de slots da versão anterior	lista
 gestos_copa_mostra	comportamento	game/tests/gestos_copa_mostra.rpy:9	mostra_mesa_igual_a_projecao, copa_leitura_nao_grava	lista
 gestos_figurinos	comportamento	game/tests/gestos_figurinos.rpy:202	retornos_no_encontro_real, lorena_original_quatro_estados, malu_retorno_com_banco	lista
-gestos_figurinos_campanha_favores	comportamento	game/tests/gestos_figurinos.rpy:782	favores_pelo_mapa	lista
-gestos_figurinos_campanha_joice	comportamento	game/tests/gestos_figurinos.rpy:806	favores_com_joice_pelo_mapa	lista
-gestos_figurinos_conversas	comportamento	game/tests/gestos_figurinos.rpy:687	conversa_opcional_da_semana, reuniao_de_gerenciamento_segunda_opcao	lista
+gestos_figurinos_campanha_favores	comportamento	game/tests/gestos_figurinos.rpy:783	favores_pelo_mapa	lista
+gestos_figurinos_campanha_joice	comportamento	game/tests/gestos_figurinos.rpy:807	favores_com_joice_pelo_mapa	lista
+gestos_figurinos_conversas	comportamento	game/tests/gestos_figurinos.rpy:688	conversa_opcional_da_semana, reuniao_de_gerenciamento_segunda_opcao	lista
 gestos_figurinos_diag	medição	game/tests/gestos_figurinos.rpy:371	camadas_na_captura	lista
 gestos_figurinos_favores	comportamento	game/tests/gestos_figurinos.rpy:314	expressoes_chegam_a_tela	lista
-gestos_figurinos_joice	comportamento	game/tests/gestos_figurinos.rpy:611	oito_encontros_nas_tres_rotas, looks_novos_com_arte_real_sem_alias, gates_e_cgs_preservados	lista
-gestos_figurinos_npcs	comportamento	game/tests/gestos_figurinos.rpy:553	primeiro_encontro_roupa_original, encontro_posterior_roupa_de_retorno	lista
+gestos_figurinos_joice	comportamento	game/tests/gestos_figurinos.rpy:612	oito_encontros_nas_tres_rotas, looks_novos_com_arte_real_sem_alias, gates_e_cgs_preservados	lista
+gestos_figurinos_npcs	comportamento	game/tests/gestos_figurinos.rpy:554	primeiro_encontro_roupa_original, encontro_posterior_roupa_de_retorno	lista
 gestos_figurinos_retornos	comportamento	game/tests/gestos_figurinos.rpy:504	encontro_real	lista
 gestos_portfolio_jantar	comportamento	game/tests/gestos_portfolio_jantar.rpy:20	vitrine_so_aplica_ao_confirmar, vitrine_voltar_nao_grava, mesa_ensaio_e_confirmacao	lista
 gestos_portfolio_jantar_capturas	captura	game/tests/gestos_portfolio_jantar.rpy:157	Registro visual: vitrine, mesa	lista
-global	obsoleta	game/tests/global.rpy:33	Como alvo separado, sem casos próprios. Os hooks globais rodam em cgs_final, mapa_presenca e nas demais suítes.	lista
+global	obsoleta	game/tests/global.rpy:37	Como alvo separado, sem casos próprios. Os hooks globais rodam em cgs_final, mapa_presenca e nas demais suítes.	lista
 harmonizacao	comportamento	game/tests/harmonizacao.rpy:15	trio_duas_roupas, retratos_nos_contatos	lista
 hud_modal_controlado	comportamento	game/tests/hud_modal.rpy:119	sem_modal_a_coluna_aparece, varios_avisos_esperam_a_modal_e_voltam_na_mesma_ordem, modal_durante_aviso_nao_consome_o_tempo	lista
 hud_modal_partida_real	comportamento	game/tests/hud_modal.rpy:53	avisos_esperam_curriculo_portal_convite_e_guia	lista
 hud_modal_voos_medicao	medição	game/tests/hud_modal_voos.rpy:34	dez_avisos_com_imagem	lista
 informacoes_cenarios	comportamento	game/tests/informacoes_cenarios.rpy:30	servicos_legiveis, fechado_nao_anuncia_servico, laboratorio_e_farol	lista
-inspecao	comportamento	game/tests/inspecao.rpy:35	notebook, escrita, planejamento	lista
+inspecao	comportamento	game/tests/inspecao.rpy:37	notebook, escrita, planejamento	lista
 inspecao_arte	comportamento	game/tests/arte_objetos.rpy:11	dialogo_e_mesa, objetos, mapa_por_horario	lista
 inspecao_camera	captura	game/tests/reacoes_visuais.rpy:608	Registro visual: fixture_antigo, quatro_capturas	lista
 inspecao_continuidade	comportamento	game/tests/inspecao_continuidade.rpy:8	elenco_duas_roupas_tres_estados, seis_encontros_reais, calendario_planejamento_e_mudanca	lista
 inspecao_emotes	captura	game/tests/reacoes_visuais.rpy:526	Registro visual: aviso_da_hud_a_esquerda, reacao_documento	lista
 inspecao_expressoes_figurinos	comportamento	game/tests/figurinos_expressoes.rpy:64	variacao_em_fundo_claro_e_escuro, oito_estados_originais	lista
-inspecao_figurinos	comportamento	game/tests/figurinos.rpy:333	roupa_composta_no_contexto	lista
+inspecao_figurinos	comportamento	game/tests/figurinos.rpy:337	roupa_composta_no_contexto	lista
 inspecao_integracao	comportamento	game/tests/inspecao_integracao.rpy:10	objetos_do_quarto, documentos_das_rotas, objeto_garrafa	lista
 inspecao_joice	comportamento	game/tests/inspecao_joice.rpy:7	cinco_figurinos_em_cena, caderno_visual, folhas_da_faculdade	lista
 inspecao_reacoes_visuais	comportamento	game/tests/reacoes_visuais.rpy:73	documento_e_reacao	lista
@@ -231,7 +231,7 @@ quarto_progresso	comportamento	game/tests/quarto_progresso.rpy:12	abertura_colet
 r28_personagens_capturas	comportamento	game/tests/r28_personagens_capturas.rpy:28	poses, retrato_chat, retratos_contatos	lista
 reacoes_visuais	comportamento	game/tests/reacoes_visuais.rpy:37	folha_aparece_e_sai_sem_mudar_estado	lista
 rede_capturas	captura	game/tests/rede.rpy:554	Registro visual: medir, salas	lista
-rede_centro	comportamento	game/tests/rede.rpy:774	tela_livre_em_cada_sala, tela_livre_com_camada_nova, fechamento_inteiro_nas_duas_letras	lista
+rede_centro	comportamento	game/tests/rede.rpy:774	tela_livre_em_cada_sala, tela_livre_com_camada_nova, fechamento_inteiro_nas_duas_letras, seta_entre_contas	lista
 retornos_pessoas	comportamento	game/tests/retornos_pessoas.rpy:10	retorno_exige_apresentacao, retorno_exige_passagem_de_tempo, retorno_opcional_nao_bloqueia_rota	lista
 retornos_versao_anterior	precisa de save antigo	game/tests/retornos_continuidade.rpy:374	Depende de slots da versão anterior	lista
 revisao_apoio_novo_processo	comportamento	game/tests/revisao_aprendizagem.rpy:397	carrega_slot_e_isola_partida	lista
@@ -249,7 +249,7 @@ terraco_diurno	comportamento	game/tests/terraco_diurno.rpy:7	luz_por_horario, fe
 teste_animado	comportamento	game/tests/teste_animado.rpy:10	inteiro_ate_a_decisao, sozinho_ate_o_fim_e_espera, parado_quadro_a_quadro	lista
 traducao_abertura	comportamento	game/tests/traducao_abertura.rpy:21	arquivo_de_scene_1_nao_tem_blocos_orfaos, caminho_novo_em_ingles_usa_o_id_da_fala_da_vaga_saude, fallback_antigo_em_ingles_mantem_o_id_da_fala_do_corporativo	lista
 transferencia_reserva	comportamento	game/tests/transferencia_reserva.rpy:25	amostra_tem_reserva_original_e_pedido_sem_reserva, versao_da_equipe_so_perde_a_reserva_quando_ela_existe, versao_corrigida_preserva_as_duas_situacoes	lista
-transicoes_r24_inspecao	comportamento	game/tests/fachadas_transporte.rpy:493	fallback_e_cartao, artes_reais_com_hud	lista
+transicoes_r24_inspecao	comportamento	game/tests/fachadas_transporte.rpy:494	fallback_e_cartao, artes_reais_com_hud	lista
 tutorial_preferencias	comportamento	game/tests/tutorial_guiado.rpy:135	menu_inicial_mostra_o_botao_desativado, partida_em_curso_reabre_o_guia_sem_efeitos	lista
 ultima_imagem	comportamento	game/tests/ultima_imagem.rpy:18	hora_do_fundo, cartao, desenhos	lista
 universidade	comportamento	game/tests/universidade.rpy:69	aula_usa_60_minutos_uma_vez, criterio_compara_dados_e_sobrevive_save, capacidade_mostra_sobrecarga_sem_mudar_prazo	lista

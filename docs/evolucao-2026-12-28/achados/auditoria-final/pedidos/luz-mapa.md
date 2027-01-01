@@ -1,0 +1,11 @@
+d7556a1ad entrou na evo/junta em f3a4a9f35 (a seta sobre as fichas foi um bom achado). Apago as suas duas copias. Mais um pedido, no mesmo espirito.
+
+Partida da Saude com escolhas sorteadas (aleatorio:11) acusou 23 vezes "pessoa sem luz": em im_saude_s5_ajudar_developer_security o Mateus conversa na praca, com fundo empresa_exterior_manha. game/tests/luz.tsv dizia "quadro de trajeto ou fachada, sem gente da historia" e LUZ_PLANOS / SOMBRA_PLANOS nao tem o lugar. A suposicao era falsa: a praca recebe gente nas semanas 1, 2, 5, 6 e outras (game/data/intermissoes_saude.rpy).
+
+1. Junte a ponta da evo/junta.
+2. Ache TODOS os casos da mesma classe antes de corrigir: percorra por teste todo lugar do mapa (ROUTES[*]["mapa"]["pois"], intermissoes por semana, cidade aberta, favores, encontros) com cada pessoa que pode estar ali, nas luzes que o relogio permite (dia, 17h30-19h, noite), e liste onde evo_sem_luz() ou evo_sombra_coberta() acusa. Confira tambem scene_6_entrevista (fachada_instituto_*) e a visita publica do Instituto (cidade_aberta.rpy). Confronte com todas as linhas "ninguem em cena" de luz.tsv.
+3. Corrija so o que aparecer: luz em luz_planos.rpy, piso em sombra_planos.rpy e a linha de luz.tsv, seguindo os lugares parecidos (ar livre de dia: favor_praca_manha; rua a noite: favor_praca_noite). Olhe a arte para saber de que lado vem a luz: na praca do predio a copa e a claridade estao a esquerda e as sombras das palmeiras caem no asfalto; confira antes de escolher. A sombra precisa ser mais escura que a calcada clara e cair no chao. Nao mude arte, posicao nem texto.
+4. Confira tambem se no fim da tarde e a noite a praca troca para empresa_exterior_tarde/noite. Se a pessoa aparecer a noite com fundo de manha, isso e defeito: corrija com o mecanismo que os outros lugares usam.
+5. Deixe o teste do item 2 no jogo, para reprovar a proxima pessoa sem luz em qualquer lugar do mapa. Que rode em ate dois minutos, ou aceite RW_PARTE.
+6. Foto antes e depois de cada lugar corrigido, olhadas uma a uma. Rode evo_luz, evo_luz_lugares, conferir_fundos, as suites que tocar, lint, e o piloto saude aleatorio:11 ate zerar os 23 avisos.
+Nao toque em intermissao.rpy, mapa_screen.rpy, movimento_ambientes.rpy nem fachadas_transporte.rpy: a frente das janelas esta neles (quadros de viagem). Se precisar de um deles, me avise. Mande merge_ready com o SHA.
