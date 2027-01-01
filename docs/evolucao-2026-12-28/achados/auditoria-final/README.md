@@ -72,3 +72,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h04 | Interiores, lote 3 (44 fundos): nenhum defeito novo; nove grupos de lugares aprovados, oito fundos pela mesma regra | com `evo/acabamento` |
 | 01/01, 0h08 | Interiores, lote 4 (60 fundos): o vento entorta prédios e moldura na casa da Joice; vapor da vitrine na padaria. Lista completa dos quatro lotes em [interiores-lotes.md](pedidos/interiores-lotes.md) | com `evo/acabamento` |
 | 01/01, 0h08 | Papo conferido item a item: 74 de 101 resolvidos, 27 pedem um acerto pequeno (quem joga sai sem responder a pergunta) | com `evo/perguntas`, com texto pronto em [conferencia.md](rev-perguntas/conferencia.md) |
+| 01/01, 0h20 | **Interiores, lote A (12 fundos) aprovado** com a regra única ([imagem](provas/interiores-lote-a.jpg)). Céu varia de 7 a 18 níveis, folhas de 17 a 96 no pico, sem borda reta | segue o lote B, 24 por vez |
+| 01/01, 0h20 | Lote 26 da versão conjunta `c2a77492`: 13 de 15 suítes certas até aqui (três rotas, Papo, câmera, monitores, robô, sábados) | faltam `evo_mensagens` e `revisao_percursos` |
+| 01/01, 0h20 | Ladeira `5805d015` e pendências `0259c5aa` entregues | em revisão pelo Astra |
