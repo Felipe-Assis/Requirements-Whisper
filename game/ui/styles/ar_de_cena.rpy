@@ -684,7 +684,7 @@ init 1 python:
                 float k = w.x / 120.0;
                 if (k > -0.05 && k < 1.0) {
                     float abre = 0.9 + 5.5 * max(k, 0.0), cai = (1.0 - max(k, 0.0)) * smoothstep(-0.05, 0.02, k);
-                    float risco = exp(-pow((abs(w.y) - abre * 0.75) / (0.55 + k), 2.0)) + 0.8 * exp(-pow(w.y / (0.6 + 1.2 * k), 2.0)) * (1.0 - k);
+                    float beira = (abs(w.y) - abre * 0.75) / (0.55 + k), meio = w.y / (0.6 + 1.2 * k), risco = exp(-beira * beira) + 0.8 * exp(-meio * meio) * (1.0 - k);
                     c.rgb += u_ar_sol * risco * cai * cai * (0.35 + 0.65 * ar_ruido(vec2(p.x * 0.35 + u_rw_tempo * 1.2, p.y * 0.9))) * 0.75;
                 }
             }
