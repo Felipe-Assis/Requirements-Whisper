@@ -834,3 +834,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Todas essas musicas sao geradas por IA, entao n precisa se preocupar com licença e n precisa trocar
 
 **Fixado.** As dez músicas ficam. As etiquetas dos arquivos citam a Artlist com artista e álbum, então a coordenação avisou e pediu a confirmação dele antes de publicar. Os créditos seguem com os nomes dos artistas.
+
+### As perguntas de quem joga no Papo (31/12, 21h25)
+
+> Ja revisou as falas, peguei uma estranha aqui nas mensagens "da pra bater papo mesmo sem desenho novo?" me soa meio estranho e nao natural
+
+**Fixado.** A revisão anterior cuidou de quem responde. As frases de quem joga ficaram com cara de questionário ("Você prefere manhã ou noite?") e as 43 aberturas repetem um molde ("posso falar com você fora de…?"). Todas as frases de quem joga no Papo são relidas em voz alta e refeitas, com a resposta acertada junto quando precisar. Nenhuma conversa encurta.
