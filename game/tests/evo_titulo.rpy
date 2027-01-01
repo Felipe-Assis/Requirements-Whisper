@@ -283,7 +283,7 @@ testsuite evo_titulo:
         assert eval rw_ti_sobrepostas() == []
         assert eval rw_ti_fora() == []
         assert eval ("nav_finais" in rw_ti_opcoes()) == finais
-        assert eval len(rw_ti_opcoes()) == (4 if renpy.variant("touch") else 6) + finais
+        assert eval len(rw_ti_opcoes()) == (4 if renpy.variant("touch") else 5 if renpy.variant("web") else 6) + finais
         # No navegador do celular o botão ≡ da página ocupa 44 px da borda esquerda: 127 unidades numa tela de 667 x 375.
         assert eval min(x for x, _y, _w, _h in rw_ti_opcoes().values()) >= (118 if renpy.variant("touch") else 0)
         assert eval min(h for _x, _y, _w, h in rw_ti_opcoes().values()) >= (112 if renpy.variant("touch") else 60)
@@ -340,7 +340,7 @@ testsuite evo_titulo:
         $ rw_ti_mostrar_finais(True)
         $ renpy.display.focus.clear_focus()
         pause 1.0
-        assert eval quem in rw_ti_opcoes() or renpy.variant("touch") and quem in ("nav_ajuda", "nav_sair")
+        assert eval quem in rw_ti_opcoes() or renpy.variant("touch") and quem in ("nav_ajuda", "nav_sair") or renpy.variant("web") and quem == "nav_sair"
         if eval quem in rw_ti_opcoes():
             $ rw_ti_a = rw_ti_foto()
             $ renpy.set_focus("main_menu", quem)
