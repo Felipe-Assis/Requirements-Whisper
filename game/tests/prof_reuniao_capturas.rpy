@@ -47,7 +47,7 @@ testsuite prof_reuniao_capturas:
         pause 1.8
         $ ev_foto("6-rosangela-relogio")
         advance until screen "choice"
-        click "Pergunto o que ele precisa conseguir fazer"
+        click "Pergunto o que ele precisa fazer"
         pause until screen "say"
         advance until screen "choice"
         click "Pergunto o que cada um quer evitar"
