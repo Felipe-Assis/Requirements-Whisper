@@ -43,7 +43,8 @@ def blocos_narrativos(text):
             if ident != "strings"]
 
 
-MARCACAO = re.compile(r"\[[^\]]+\]|\{/?[^{}]+\}")
+# Em Ren’Py, [[ abre um colchete literal. O texto a seguir é traduzível.
+MARCACAO = re.compile(r"\[\[|\[[^\]]+\]|\{/?[^{}]+\}")
 
 
 def pares_do_bloco(block):
@@ -206,8 +207,11 @@ class LocalizacaoTests(unittest.TestCase):
                 self.assertEqual(item["bytes"], len(data))
                 self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest())
 
+    def test_colchete_literal_nao_esconde_interpolacoes(self):
+        self.assertEqual(["{b}", "[[", "[nome]", "{/b}"], MARCACAO.findall("{b}[[prazo de [nome]]{/b}"))
+
     def test_interpolacoes_e_tags_das_strings_preservadas(self):
-        tokens = re.compile(r"\[[^\]]+\]|\{/?[^{}]+\}")
+        tokens = MARCACAO
         for path in ENGLISH.rglob("*.rpy"):
             for old, new in re.findall(r"^    old (.+)\n    new (.+)", path.read_text(encoding="utf-8-sig"), re.M):
                 with self.subTest(path=path.name, old=old):

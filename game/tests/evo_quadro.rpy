@@ -27,7 +27,7 @@ testsuite evo_quadro:
             advance until screen "choice"
             click "Ainda dá, mas é bom"
             advance until screen "choice"
-            click "Começar pelo que pesa mais"
+            click "Começar pelo que mais ajuda"
         else:
             run Jump("co_15_gestao")
         advance until screen "planejamento_quadro"

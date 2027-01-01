@@ -168,7 +168,7 @@ screen interior_explorar(sala, em_cena=False):
             if interior_objeto_visivel(sala, objeto):
                 $ posicao = interior_exploracao_pos(sala, objeto)
                 if objeto == "caneta" and caneta_emprestada_para:
-                    textbutton (_("Caneta emprestada para {nome}").format(nome=im_nome(caneta_emprestada_para))):
+                    textbutton (__("Caneta emprestada para {nome}").format(nome=im_nome(caneta_emprestada_para))):
                         pos posicao
                         style "nb_botao"
                         text_size (26 if texto_maior_ativo() else 22)
@@ -455,7 +455,7 @@ screen cena_olhar(cena):
                 hover_foreground cena_olhar_cantos(bw, bh, True)
                 hovered SetScreenVariable("foco", obj)
                 unhovered SetScreenVariable("foco", None)
-                alt (_("Olhar: {nome}").format(nome=cena_olhar_nome(cena, obj)))
+                alt (__("Olhar: {nome}").format(nome=cena_olhar_nome(cena, obj)))
                 action [Function(ui_manter_tela, cena_olhar_examinar, cena, obj), SetScreenVariable("aberto", obj), SetScreenVariable("foco", None)]
                 null width bw height bh
             if foco == obj:

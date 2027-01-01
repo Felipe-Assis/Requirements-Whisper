@@ -68,7 +68,7 @@ label st_07_social:
             st_mobile "Nem me passou pela cabeça testar com zero! Até hoje tem gente que usa meus apps de um jeito que eu nunca testei."
             st_qualidade "Já eu, a primeira coisa que testei na vida foi uma pilha de redação. Eu era professora de Português antes daqui."
 
-        "[NOME_ST_QUALIDADE], dar aula te ajudou aqui também?":
+        "[NOME_ST_QUALIDADE], o que você fazia antes daqui?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade sentada at st_lugar("direita")
             st_qualidade "Eu dava aula de Português em Campina Grande e corrigia umas oitenta redações por semana."

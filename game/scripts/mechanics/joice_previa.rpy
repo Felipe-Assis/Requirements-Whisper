@@ -53,7 +53,7 @@ screen joice_previa_farol(dados, tam):
                         padding (18, 14)
                         xfill True
                         text (_("Descrição registrada · texto omitido nesta cópia") if chamado["tem_solucao"] else _("Ainda sem descrição de solução.")) style "compasso_texto" size tam
-                    text (_("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else _("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "compasso_meta" size (tam - 2)
+                    text (__("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else __("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "compasso_meta" size (tam - 2)
 
 screen joice_previa_projeto(previa=None):
     modal True
@@ -76,7 +76,7 @@ screen joice_previa_projeto(previa=None):
             text _("Mostrar a interface") style "nb_titulo"
             if valida:
                 $ origem = _("Rascunho da bancada") if recorte["origem"] == "bancada" else _("Cópia demonstrada")
-                text (_("{produto} · {origem} · revisão {revisao}").format(produto=__(route_data(recorte["rota"])["produto"]), origem=origem, revisao=recorte["revisao"])) style "nb_texto" size tam id "joice_previa_origem"
+                text (__("{produto} · {origem} · revisão {revisao}").format(produto=__(route_data(recorte["rota"])["produto"]), origem=__(origem), revisao=recorte["revisao"])) style "nb_texto" size tam id "joice_previa_origem"
                 hbox:
                     spacing 26
                     viewport:
@@ -134,7 +134,7 @@ screen joice_previa_projeto(previa=None):
                 null height 620
             hbox:
                 spacing 22
-                textbutton _("Mostrar a {nome}").format(nome=NOME_JOICE):
+                textbutton __("Mostrar a {nome}").format(nome=NOME_JOICE):
                     id "joice_previa_mostrar"
                     style "painel_principal"
                     text_size tam

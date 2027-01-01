@@ -28,7 +28,7 @@ label scene_8_cafe_informal:
 
     menu (tipo="conversa", coluna=(1052, 760)):
         "Sobre o que você quer conversar?"
-        "Nos outros projetos de vocês também era essa correria?":
+        "Vocês já pegaram muito projeto? Como foi que entraram nessa?":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe serious at cafe_lugar
             developer_coding "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro." id scene_8_cafe_informal_449cebc9
@@ -78,7 +78,7 @@ label scene_8_cafe_informal:
             $ add_friendship_point("developer_test", 1)
             show developer_test cafe confident at cafe_lugar
             developer_test "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou."
-        "Um pouco de cada, dependendo do dia, né?":
+        "Faço os dois. Reviso o meu e ainda peço outra opinião":
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar

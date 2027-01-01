@@ -1,4 +1,4 @@
-# A edição inglesa segue parcial; estes casos validam continuidade técnica.
+# Continuidade técnica e cobertura da edição inglesa.
 label rw_localizacao_falas:
     show developer_coding positive at left_zoom
     developer_coding "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
@@ -85,6 +85,24 @@ testsuite localizacao:
             renpy._rw_localizacao_orfaos = sorted(renpy._rw_localizacao_ingles.difference(renpy.game.script.translator.default_translates))
         assert eval renpy._rw_localizacao_ingles
         assert eval not renpy._rw_localizacao_orfaos
+
+    testcase perguntas_de_retomada_em_ingles:
+        run Language("english")
+        python hide:
+            # Cada contato retoma o mesmo fato com uma pergunta própria.
+            titulos = {f["id"]: f["titulo"] for fatos in CHAT_FATOS.values() for f in fatos}
+            conferidos = set()
+            for cid, assuntos in CHAT_ROTEIROS.items():
+                for assunto in assuntos:
+                    if "fato" in assunto:
+                        tema = titulos[assunto["fato"]]
+                        assert __(tema) != tema, tema
+                        pergunta = _CHAT_RETORNOS_FATOS[assunto["fato"]][cid][0]
+                        assert assunto["pergunta"] == pergunta, (cid, assunto["id"])
+                        assert __(pergunta) != pergunta, (cid, pergunta)
+                        conferidos.add((assunto["fato"], cid))
+            assert {fato for fato, cid in conferidos} == set(titulos)
+            assert conferidos == {(fato, cid) for fato, contatos in _CHAT_RETORNOS_FATOS.items() for cid in contatos}
 
     testcase exportar_inventario:
         python hide:
