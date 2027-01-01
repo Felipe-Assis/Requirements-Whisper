@@ -1,12 +1,12 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **142 foram encerradas (87,65%)** e **20 continuam abertas (12,35%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **143 foram encerradas (88,27%)** e **19 continuam abertas (11,73%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 132 | 81,48% |
+| Feito | 133 | 82,10% |
 | Superado | 10 | 6,17% |
-| Parcial | 13 | 8,02% |
+| Parcial | 12 | 7,41% |
 | Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
@@ -149,7 +149,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l346"></a>346 | Curtidas e sua tradução | Feito | 525b8703 e 2ffbd4d61. B 253,99,222,115,276,24,70 registra as sete suítes. |
 | <a id="l347"></a>347 | Feche a saída | Feito | 08179616 e B 93,168 confirmam rede e rede_centro. AF 159,165 inclui a correção do placar e a repetição. |
 | <a id="l348"></a>348 | Nuvens na areia | Feito | 7ba52143 e b63135ac levam o movimento à areia e às visitas. AF 146 e B 163,320. |
-| <a id="l350"></a>350 | Fim da história, quarto e guia | Parcial | B 165,54,155,211,296,200 e Inglês 14. outras_vagas:74,134 grava a vaga. Ainda há final_joice.png e referência em tools/guia/mundo.json:7024. Pequeno, decidir o destino da arte para evitar uma prévia incorreta. |
+| <a id="l350"></a>350 | Fim da história, quarto e guia | Feito | B 165,54,155,211,296,200 e Inglês 14. finais_cg_joice escolhe encontro_praca pela roupa. Os 6 casos do banco e o álbum passaram. Removi a entrada antiga de CGS e mundo.json, preservando o PNG original. A captura suites/final_joice_2.png da curadoria é da cena atual. |
 | <a id="l351"></a>351 | Fusão da Lorena | Feito | c328bc4e6 preservou Lorena na troca. 3e/relatorio.md:156 registra test_fusoes aprovado. |
 | <a id="l352"></a>352 | Saúde, gente da cidade e Nina | Feito | fb79f2129, 09710362c e fcdf65dac. B 49,161,170,79,187,215,148,141,45,75,277,126,196,246,62,265,43,128,283 e AF 191,193. |
 | <a id="l355"></a>355 | Correções do epílogo e outra vaga | Feito | ff887c6c e 2a641d1bf. outras_vagas:74,134 grava a opção lida por epilogo_vivo:280. B 54,165,200,296. |
@@ -190,7 +190,7 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 1. **Celular físico e versão leve** (106, 157, 160, 180, 219). Percorrer menus, mapa e joguinhos, fotografar e retomar uma partida grande. Medir resposta ao toque, movimento e espaço usado.
 2. **Voz e retomada no navegador** (107, 160). Conferir a primeira fala, a repetição e a carga do save depois de interromper o download.
 3. **Leitura de botões selecionados** (190). Seguir do portal às escolhas dos aplicativos com leitura em português e identificar onde ainda se ouve “selected”.
-4. **Guia visual** (12, 34, 252, 304, 350). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
+4. **Guia visual** (12, 34, 252, 304). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
 5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
 6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
 10. **Catálogo** (178). Rever a prova do catálogo completo.
