@@ -31,7 +31,7 @@ testsuite fundo_seco_copa:
 
     testcase mesa_seca_periodo_rota_e_exposicao:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter hora = [11, 16, 19]
+        parameter hora = [11, 16, 18, 19]
         parameter maior = [False, True]
         parameter varal = ["aberto", "rodizio", "historia"]
         $ chosen_job = rota
@@ -52,9 +52,9 @@ testsuite fundo_seco_copa:
         run Function(hud_avisos_limpar)
         pause .2
         # O fundo segue só o relógio; o Varal concluído não troca nem molha a mesa.
-        assert eval renpy.showing("bg copa_aterro_" + ("noite" if hora == 19 else "dia"))
+        assert eval renpy.showing("bg copa_aterro_" + {18: "poente", 19: "noite"}.get(hora, "dia"))
         assert eval not renpy.showing("bg favor_aterro_abrigo") and not renpy.showing("bg favor_aterro_abrigo_exposicao") and not renpy.showing("bg favor_aterro_abrigo_noite")
-        assert eval im_poi_bg("copa_mesa", im_semana_atual) == "copa_aterro_" + ("noite" if hora == 19 else "dia")
+        assert eval im_poi_bg("copa_mesa", im_semana_atual) == "copa_aterro_" + {18: "poente", 19: "noite"}.get(hora, "dia")
         # Áudio: ambiente seco do Aterro, nunca o abrigo com chuva.
         assert eval rw_audio_resolve("bg " + im_poi_bg("copa_mesa", im_semana_atual), rota, "favor_historia_copa_aterro")[1] == RW_AUDIO_ASSETS["ambience"]["orla_noite" if hora == 19 else "orla_parque"]
         screenshot rw_insp.cap("copa_seca_%s_h%d_%s" % (rota, hora, varal), maior)

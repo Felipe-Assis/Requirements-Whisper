@@ -120,6 +120,7 @@ testsuite mapa_vivo:
         parameter troca = [("favor_ladeira_largo", (17, 20), (17, 40), "favor_ladeira_largo_dourada"), ("favor_ladeira_largo", (18, 50), (19, 10), "favor_ladeira_largo_noite"), ("praia_areia", (11, 50), (12, 10), "praia_areia_tarde"),
             ("praca", (17, 29), (17, 30), "empresa_exterior_poente"), ("praca", (18, 59), (19, 0), "empresa_exterior_noite"),
             ("cidade_instituto", (17, 29), (17, 30), "fachada_instituto_poente"), ("favor_orla", (17, 29), (17, 30), "favor_orla_poente"),
+            ("copa_mesa", (17, 29), (17, 30), "copa_aterro_poente"),
             ("praia_areia", (17, 29), (17, 30), "praia_areia_poente")]
         $ chosen_job = "saude"
         $ mapa_vivo_troca = None

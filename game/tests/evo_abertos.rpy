@@ -450,7 +450,7 @@ testsuite evo_abertos:
             ("startup_terraco_dia", "ceu folha agua"), ("startup_terraco_poente", "ceu folha agua"), ("gente_campo_mar", "ceu folha agua"),
             ("favor_jardim_joice", "ceu folha chao"), ("favor_praca_feira", "ceu folha chao"), ("favor_praca_feira_ocupada", "ceu folha chao"),
             ("favor_jardim_joice_noite", "ceu folha"), ("favor_jardim_joice_chuva", "ceu folha"), ("favor_praca_feira_noite", "ceu folha"),
-            ("favor_praca_feira_ocupada_noite", "ceu folha"), ("copa_aterro_dia", "folha"), ("copa_aterro_noite", "folha"),
+            ("favor_praca_feira_ocupada_noite", "ceu folha"), ("copa_aterro_dia", "folha"), ("copa_aterro_poente", "folha"), ("copa_aterro_noite", "folha"),
             ("favor_aterro_abrigo", "folha"), ("favor_aterro_abrigo_exposicao", "folha"), ("favor_aterro_abrigo_noite", "folha")]
         $ rw_aberto_cena = caso[0]
         $ rw_aberto_medidas, rw_aberto_fotos = {}, []
