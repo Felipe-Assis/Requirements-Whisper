@@ -355,7 +355,7 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
                     viewport:
                         style_prefix "doc"
                         mousewheel True
-                        draggable True
+                        draggable "touch"
                         scrollbars "vertical"
                         vbox:
                             spacing 20
@@ -656,7 +656,7 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
                                 style_prefix "doc"
                                 mousewheel True
                                 pagekeys True
-                                draggable True
+                                draggable "touch"
                                 scrollbars "vertical"
                                 vbox:
                                     spacing 8

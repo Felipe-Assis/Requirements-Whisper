@@ -288,8 +288,33 @@ init python:
                 raise AssertionError("A lista deixou passar o fim do arrasto")
             assert (lista.xadjustment.value, lista.yadjustment.value) == (250, 400)
             assert lista.drag_position is None
+            for rx, ry, x, y in ((0, 1000, 430, 500), (1000, 0, 400, 530),
+                                 (0, 0, 430, 530), (0, 1000, 400, 486)):
+                lista.xadjustment.range, lista.yadjustment.range = rx, ry
+                lista.drag_position = (400, 500)
+                # Um desvio no eixo fixo ou tremor curto deve chegar ao botão.
+                fim = pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, mod=0, pos=(x, y))
+                lista.event(fim, x, y, 0.1)
+                assert lista.drag_position is None
         return True
+
+screen rw_lista_so_toque():
+    viewport:
+        id "lista_toque"
+        draggable "touch"
+        ysize 200
+        null height 600
 
 testsuite rolagem_gesto_curto:
     testcase gesto_sem_movimento_intermediario:
         assert eval rw_teste_rolagem_toque()
+
+    testcase lista_so_no_toque:
+        parameter toque = [False, True]
+        $ rw_variantes_antes = config.variants
+        $ rw_rol_variantes(toque)
+        run Show("rw_lista_so_toque")
+        pause until screen "rw_lista_so_toque"
+        assert eval bool(renpy.get_widget("rw_lista_so_toque", "lista_toque").draggable) == toque
+        run Hide("rw_lista_so_toque")
+        $ config.variants = rw_variantes_antes
