@@ -622,15 +622,17 @@ testsuite evo_ladeira:
 
     testcase capturas:
         parameter maior = [False, True]
-        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
+        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Quem foi que chamou?"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
         $ chosen_job = "startup"
         $ persistent.texto_maior = maior
         $ im_iniciar(5)
-        $ set_time(16, 0)
+        $ im_local = {"sala": "favor_pontes_sala", "mural": "favor_pontes_entrada"}.get(nome, "favor_ladeira_largo")
+        $ set_time(19 if im_local == "favor_ladeira_largo" else 16, 0)
         run Function(renpy.show, "bg favor_pontes_entrada" if nome == "mural" else "bg favor_pontes_sala_plantao")
         $ rw_ld.ligar(para=trecho)
         run Jump(onde)
         pause until eval not rw_ld.estado.ativo timeout 60
         pause 0.8
+        pause until not screen "autosave_feedback"
         if eval rw_robo.PASTA:
             screenshot rw_robo.foto("cena_" + nome + ("_maior" if maior else ""))
