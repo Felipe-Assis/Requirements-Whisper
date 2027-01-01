@@ -170,6 +170,9 @@ def vidro_do_compasso():
 if __name__ == "__main__":
     # A praça não é cortada no jogo: entra inteira, presa embaixo.
     sol_no_chao("praca_tarde", "favores/bg/praca_tarde.png", [(590, 585), (850, 585), (1125, 692), (1536, 706), (1536, 1024), (0, 1024), (0, 842), (235, 798), (310, 742), (440, 708), (550, 640)], linhas=(0, 1024), lugar=True)
+    # No Aterro, a sombra da amendoeira no calçamento.
+    for hora, nome in (("dia", "aterro"), ("tarde", "aterro_tarde")):
+        sol_no_chao(nome, "bg/aterro_parque_%s.png" % hora, [(770, 596), (900, 612), (1040, 655), (1536, 840), (1536, 1024), (295, 1024), (325, 930), (440, 830), (600, 745), (735, 660)], linhas=(0, 1024), lugar=True)
     # No auditório a caixa de fala cobre o piso: a mesma luz anda também na parede da janela.
     sol_no_chao("auditorio_sol", "bg/demo_day_auditorio.png", [(715, 645), (1000, 645), (1080, 864), (660, 864)], [(236, 20), (384, 20), (384, 250), (340, 280), (335, 490), (236, 440)])
     vidro_do_compasso()

@@ -94,38 +94,25 @@ init -1 python:
         gl_FragColor=vec4(mix(base,c,smoothstep(735.,765.,p.x)),1.);
     """)
 
-    # No Aterro a mureta esconde a areia. À noite, no encontro, há só uma
-    # faixa de baía entre Joice e a mão. A água não atravessa o poste.
+    # À noite, no encontro, há só uma faixa de baía entre Joice e a mão.
     renpy.register_shader("rw.baia", variables="""
         uniform sampler2D tex0;
         uniform float u_mar_t;
-        uniform vec4 u_mar_baia;
         attribute vec2 a_tex_coord;
         varying vec2 v_tex_coord;
     """, vertex_200="""
         v_tex_coord = a_tex_coord;
     """, fragment_300="""
-        bool aterro = u_mar_baia.x > 0.;
-        vec2 tam = aterro ? vec2(1536.,1024.) : vec2(1672.,941.);
+        vec2 tam = vec2(1672.,941.);
         vec2 p = v_tex_coord*tam;
         vec3 c = texture2D(tex0,v_tex_coord).rgb;
-        float t = u_mar_t, z = p.y-u_mar_baia.y;
-        float fim = aterro ? 516.+(p.x-710.)*u_mar_baia.z : 301.;
-        if (z>0. && p.y<fim && p.x>u_mar_baia.w && (!aterro || abs(p.x-u_mar_baia.x)>10.)){
+        float t = u_mar_t, z = p.y-253.;
+        float fim = 301.;
+        if (z>0. && p.y<fim && p.x>742.){
             float f = smoothstep(0.,8.,min(z,fim-p.y));
             float a = sin(z*.48+t*1.8+sin(p.x*.051+t))*sin(z*1.9-p.x*.02+t);
             vec3 mar = texture2D(tex0,(p+vec2(a,1.5*a)*f)/tam).rgb;
             c = mix(c,mar*(1.+a*.15),f);
-            if (aterro) {
-                vec2 b = p-vec2(1550.-mod(t*24.+300.,920.),u_mar_baia.y+18.+sin(t*2.)*.65);
-                float x = abs(b.x);
-                if (b.x>12. && b.x<95. && abs(b.y-(b.x-12.)*.034+a)<1.2)
-                    c = mix(c,vec3(.86,.92,1.),.38*(1.-b.x/95.));
-                if (x<22.+b.y && b.y>=-3. && b.y<1.) c=vec3(.16,.23,.28);
-                if (x<17. && b.y>=-8. && b.y<-3.)
-                    c = b.y<-7. || b.y>-5. || mod(b.x,4.)<1. ? vec3(.84,.82,.71) : vec3(.2,.31,.38);
-                if (abs(b.x+7.)<5. && b.y>=-11. && b.y<-8.) c=vec3(.74,.78,.78);
-            }
         }
         gl_FragColor=vec4(c,1.);
     """)
@@ -142,8 +129,7 @@ init -1 python:
         def __init__(self, luz, arquivo):
             super().__init__()
             self.luz = luz
-            self.aterro = luz.startswith("aterro_parque_")
-            self.original = bg_cobrir(arquivo) if self.aterro else cg_cobrir(arquivo)
+            self.original = cg_cobrir(arquivo)
             self.programa = "rw.mar" if luz in MAR_LUZ else "rw.baia"
             self.modelo = None
             self.tempo = 0.
@@ -167,7 +153,7 @@ init -1 python:
             areia = self.luz in ("manha", "tarde", "noite")
             programas = (self.programa, "rw.ceu_areia") if areia else (self.programa,)
             renpy.display.draw.shader_cache.get(programas)
-            m = Model(size=(1536, 1024) if self.aterro else (1920, 1080))
+            m = Model(size=(1920, 1080))
             m.shader(self.programa).texture(self.arquivo)
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
@@ -178,8 +164,6 @@ init -1 python:
                     m.uniform("u_rw_noite", float(self.luz == "noite"))
                     m.uniform("u_rw_nuvem", (1., .96, .91) if self.luz == "tarde" else (1., 1., 1.))
                     m.uniform("u_mar_tarde", float(self.luz == "tarde"))
-            else:
-                m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
             self.modelo = m
 
         def render(self, width, height, st, at):
@@ -211,17 +195,14 @@ init -1 python:
             self.modelo.uniform("u_mar_t", self.tempo)
             if "rw.ceu_areia" in self.modelo.shaders:
                 rw_nuvens_posicao(self.modelo, RW_AMBIENTES["orla"], self.tempo * .42)
-            if self.aterro:
-                return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)
             return self.modelo.render(1920, 1080, 0, 0)
 
     def mar_vivo(luz="manha"):
         return MarVivo(luz, "images/evolucao/cidade/praia_areia_%s.png" % luz)
 
     def mar_aterro():
-        nome = cenario_cafe_luz("aterro_parque_dia")
-        # Substitui o fundo no mesmo tag. A luz da 1A não é composta por cima.
-        renpy.show(("bg", nome), what=MarVivo(nome, "images/bg/%s.png" % nome))
+        # O fundo com nome já é o lugar inteiro (RW_AMBIENTES_FUNDOS): água, barca, bondinho, céu e folhas.
+        renpy.show(("bg", cenario_cafe_luz("aterro_parque_dia")))
 
     def mar_encontro(cid):
         if cid.startswith("encontro_orla") and cg_ativa == cid:

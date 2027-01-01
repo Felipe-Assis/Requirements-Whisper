@@ -21,7 +21,7 @@ L, A = 1536, 1024
 # "ceu": contorno folgado do céu, sem parede clara dentro. Cada planta: contorno folgado, "pe" (de onde ela
 # balança), "peso" na ponta, "fase", e "junto" quando está perto da câmera e anda mais que o lugar.
 # "flor" aceita também rosa e "sombra", folha azulada; "matiz" e "matiz_fim" separam a folha de parede amarela ou verde; "so_azul" deixa de fora o que é branco
-# sem ser nuvem; "mar" é a água que brilha; "panos" são retângulos de roupa no varal, que balança por baixo.
+# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
 LUGARES = {
     "cafe": {
         "dia": "cafe_esquina_exterior_dia", "noite": "cafe_esquina_exterior_noite",
@@ -162,6 +162,9 @@ LUGARES = {
         "dia": "aterro_parque_dia", "noite": "aterro_parque_noite",
         "ceu": [(92, 0), (1536, 0), (1536, 384), (1382, 369), (1198, 315), (1075, 415), (983, 461), (614, 461), (384, 384), (384, 138), (92, 138)],
         "mar": [(507, 473), (1536, 484), (1536, 645), (922, 530), (507, 488)],
+        "morro": [(556, 462), (580, 457), (609, 462), (630, 459), (646, 463), (672, 456), (700, 450), (714, 446), (735, 450), (752, 451), (770, 455), (790, 453), (805, 450), (819, 444), (836, 442), (854, 446), (875, 451), (889, 454), (915, 459), (938, 456), (959, 458), (987, 465), (1008, 470), (1008, 640), (556, 640)],
+        "perto": [[[(0, 340), (95, 340), (78, 420), (70, 500), (78, 600), (110, 690), (170, 740), (290, 778), (180, 808), (120, 790), (0, 800)]],
+            [[(882, 246), (956, 246), (956, 272), (927, 276), (927, 518), (930, 520), (936, 608), (904, 608), (911, 520), (913, 518), (913, 276), (882, 272)]]],
         "tronco": [[(0, 0), (22, 0), (55, 60), (110, 20), (135, 0), (225, 0), (160, 45), (110, 110), (92, 165), (160, 145), (225, 105), (242, 90), (240, 30), (255, 45), (262, 55), (290, 25), (262, 85), (310, 72), (330, 20), (345, 0), (378, 0), (352, 45), (420, 30), (450, 12), (545, 28), (560, 38), (600, 25), (640, 0), (665, 0), (600, 45), (595, 58), (700, 52), (700, 66), (590, 62), (520, 95), (440, 130), (330, 142), (270, 150), (200, 205), (130, 270), (95, 340), (78, 420), (90, 560), (0, 560), (0, 250), (20, 220), (0, 180)],
             [(452, 272), (480, 272), (474, 330), (470, 430), (453, 430)]],
         "plantas": [
@@ -197,6 +200,133 @@ LUGARES = {
         ],
     },
 }
+# O campo do campeonato, no Aterro, em quatro enquadramentos. O bondinho pintado sai da arte para andar no cabo.
+_copa = {"pe": (60, 200), "peso": .40, "fase": .1}
+LUGARES.update({
+    "campo_chegada": {
+        "dia": "../evolucao/gente/campo_chegada.webp", "noite": None,
+        "ceu": [(60, 0), (1536, 0), (1536, 420), (1440, 330), (1210, 270), (1110, 390), (1000, 415), (560, 415), (500, 300), (60, 300)],
+        "tapa": [[(1237, 286), (1300, 307), (1356, 325), (1356, 334), (1324, 332), (1314, 339), (1290, 339), (1288, 316), (1238, 296)]],
+        "mar": [(540, 432), (1536, 432), (1536, 498), (540, 484)],
+        "tronco": [[(0, 60), (70, 130), (60, 0), (110, 0), (100, 130), (170, 130), (260, 130), (420, 90), (560, 60), (700, 30), (860, 0), (900, 0), (760, 42), (600, 86), (450, 118), (330, 158), (170, 166), (110, 235), (70, 330), (60, 600), (0, 600)]],
+        "plantas": [
+            {**_copa, "contorno": [(60, 0), (1440, 0), (1440, 75), (1140, 140), (930, 200), (640, 245), (360, 240), (150, 180), (60, 220)]},
+            {"contorno": [(70, 190), (220, 230), (290, 330), (285, 430), (70, 420)], "pe": (200, 480), "peso": .22, "fase": .4, "flor": True},
+            {"contorno": [(290, 250), (480, 240), (630, 290), (625, 390), (480, 400), (290, 390)], "pe": (458, 490), "peso": .26, "fase": .7},
+            {"contorno": [(620, 260), (900, 245), (905, 400), (620, 410)], "pe": (742, 490), "peso": .24, "fase": .25},
+            {"contorno": [(850, 180), (1025, 180), (1025, 330), (900, 320), (850, 290)], "pe": (932, 270), "peso": .45, "fase": .55},
+            {"contorno": [(940, 335), (1038, 335), (1038, 420), (940, 420)], "pe": (988, 385), "peso": .34, "fase": .8},
+            {"contorno": [(1445, 215), (1536, 215), (1536, 400), (1445, 385)], "pe": (1536, 480), "peso": .30, "fase": .15},
+        ],
+    },
+    "campo_beira": {
+        "dia": "../evolucao/gente/campo_beira.webp", "noite": None,
+        "ceu": [(200, 0), (1536, 0), (1536, 420), (1420, 340), (1180, 285), (1080, 420), (960, 430), (560, 430), (540, 260), (200, 200)],
+        "tapa": [[(1196, 300), (1300, 326), (1370, 343), (1370, 351), (1306, 342), (1312, 356), (1330, 364), (1300, 357), (1286, 357), (1284, 342), (1206, 312)]],
+        "mar": [(600, 455), (1536, 460), (1536, 496), (600, 490)],
+        "tronco": [[(60, 0), (330, 0), (330, 60), (470, 55), (700, 20), (760, 0), (800, 0), (640, 60), (440, 98), (300, 120), (220, 190), (150, 300), (120, 450), (120, 700), (0, 700), (0, 200)]],
+        "plantas": [
+            {**_copa, "pe": (200, 120), "contorno": [(280, 0), (1390, 0), (1390, 95), (1150, 130), (920, 200), (560, 270), (300, 190)]},
+            {"contorno": [(165, 190), (400, 200), (420, 330), (420, 400), (130, 440), (130, 330)], "pe": (120, 480), "peso": .26, "fase": .35, "flor": True},
+            {"contorno": [(380, 265), (610, 265), (605, 390), (430, 400)], "pe": (512, 490), "peso": .24, "fase": .7},
+            {"contorno": [(605, 320), (780, 318), (790, 420), (605, 420)], "pe": (705, 490), "peso": .24, "fase": .2},
+            {"contorno": [(765, 315), (855, 315), (855, 410), (765, 410)], "pe": (812, 365), "peso": .34, "fase": .5},
+            {"contorno": [(800, 200), (975, 200), (975, 350), (860, 330), (800, 310)], "pe": (890, 285), "peso": .45, "fase": .85},
+            {"contorno": [(900, 362), (990, 362), (990, 430), (900, 430)], "pe": (946, 400), "peso": .32, "fase": .1},
+        ],
+    },
+    "campo_gol": {
+        "dia": "../evolucao/gente/campo_gol.webp", "noite": None,
+        "ceu": [(0, 0), (1536, 0), (1536, 250), (1400, 215), (1170, 150), (1050, 275), (800, 290), (560, 305), (330, 350), (0, 360)],
+        "tapa": [[(1207, 176), (1320, 211), (1392, 230), (1388, 236), (1330, 222), (1332, 236), (1352, 243), (1332, 244), (1326, 241), (1308, 241), (1306, 218), (1212, 188)]],
+        "mar": [(0, 394), (1536, 394), (1536, 520), (0, 500)],
+        "plantas": [
+            {"contorno": [(0, 50), (190, 55), (350, 190), (345, 260), (150, 290), (0, 280)], "pe": (146, 430), "peso": .30, "fase": .1},
+            {"contorno": [(0, 265), (140, 280), (140, 400), (0, 400)], "pe": (52, 480), "peso": .22, "fase": .45, "flor": True},
+            {"contorno": [(150, 300), (310, 310), (310, 410), (150, 410)], "pe": (212, 470), "peso": .24, "fase": .7},
+            {"contorno": [(305, 10), (565, 10), (565, 225), (460, 200), (305, 190)], "pe": (432, 130), "peso": .45, "fase": .3},
+            {"contorno": [(440, 215), (590, 215), (590, 300), (480, 315), (440, 315)], "pe": (510, 275), "peso": .36, "fase": .8},
+        ],
+    },
+    "campo_mar": {
+        "dia": "../evolucao/gente/campo_mar.webp", "noite": None, "rosada": True,
+        "ceu": [(0, 0), (1536, 0), (1536, 400), (1400, 345), (1160, 290), (1060, 440), (900, 465), (0, 470)],
+        "tapa": [[(1187, 302), (1292, 337), (1372, 361), (1370, 369), (1305, 348), (1302, 366), (1332, 380), (1296, 369), (1280, 369), (1278, 345), (1192, 314)]],
+        "mar": [(260, 502), (1536, 502), (1536, 712), (0, 712), (0, 524), (260, 524)], "dourado": True,
+        "tronco": [[(0, 110), (100, 0), (200, 0), (110, 78), (300, 90), (520, 140), (600, 175), (590, 185), (420, 140), (250, 110), (90, 120), (0, 140)]],
+        "plantas": [
+            {"contorno": [(0, 0), (740, 0), (740, 130), (610, 240), (330, 300), (0, 310)], "pe": (30, 90), "peso": .42, "fase": .1, "flor": True},
+            {"contorno": [(780, 0), (870, 0), (870, 40), (780, 40)], "pe": (825, -30), "peso": .30, "fase": .5},
+        ],
+    },
+    # O jardim de Joice, também nublado, na semana de chuva. As folhas de lá de fora ficam atrás do muro.
+    "jardim": {
+        "dia": "../favores/bg/jardim_joice", "noite": "../favores/bg/jardim_joice_noite",
+        "ceu": [(1209, 0), (1536, 0), (1536, 200), (1400, 225), (1290, 250), (1209, 250)],
+        "tronco": [[(0, 0), (30, 90), (70, 0), (330, 0), (230, 90), (300, 95), (440, 20), (470, 0), (500, 0), (440, 50), (300, 120), (150, 165), (70, 220), (40, 420), (30, 760), (0, 760)]],
+        "plantas": [
+            {"contorno": [(60, 0), (820, 0), (880, 20), (875, 110), (825, 180), (720, 215), (640, 200), (530, 200), (500, 180), (404, 180), (340, 190), (230, 140), (130, 60)], "pe": (150, 60), "peso": .40, "fase": .1, "matiz": 22},
+            {"contorno": [(1335, 0), (1536, 0), (1536, 215), (1335, 125)], "pe": (1560, 30), "peso": .45, "fase": .45},
+            {"contorno": [(740, 400), (765, 362), (878, 362), (880, 400), (927, 410), (927, 454), (947, 470), (945, 510), (890, 560), (715, 550), (702, 470), (720, 448), (738, 444)], "pe": (825, 565), "peso": .22, "fase": .7},
+            {"contorno": [(880, 530), (1055, 530), (1055, 645), (880, 645)], "pe": (965, 650), "peso": .12, "fase": .3, "flor": True},
+            {"contorno": [(1025, 472), (1265, 480), (1265, 620), (1025, 590)], "pe": (1110, 620), "peso": .14, "fase": .55},
+            {"contorno": [(0, 660), (190, 660), (190, 880), (0, 895)], "pe": (80, 890), "peso": .18, "fase": .85, "flor": True},
+            {"contorno": [(1450, 610), (1536, 610), (1536, 790), (1450, 790)], "pe": (1536, 800), "peso": .18, "fase": .2},
+        ],
+    },
+    "feira": {
+        "dia": "../favores/bg/praca_feira", "noite": "../favores/bg/praca_feira_noite",
+        "ceu": [(440, 0), (1536, 0), (1536, 240), (1330, 250), (1040, 270), (1000, 330), (680, 335), (600, 290), (440, 200)],
+        "tronco": [[(0, 400), (60, 280), (30, 200), (80, 245), (130, 190), (250, 100), (330, 60), (400, 0), (430, 0), (400, 50), (520, 36), (520, 52), (390, 92), (270, 160), (180, 215), (110, 330), (60, 490), (0, 490)],
+            [(1018, 150), (1050, 150), (1054, 510), (1016, 510)], [(1108, 95), (1146, 95), (1160, 585), (1095, 585)], [(1268, 0), (1324, 0), (1350, 605), (1258, 605)],
+            [(930, 215), (954, 215), (958, 495), (930, 495)], [(884, 262), (904, 262), (906, 495), (884, 495)], [(1030, 262), (1290, 225), (1290, 350), (1030, 350)]],
+        "plantas": [
+            {"contorno": [(0, 0), (830, 0), (775, 70), (690, 200), (510, 150), (380, 110), (270, 200), (200, 190), (60, 210), (0, 330)], "pe": (90, 280), "peso": .40, "fase": .1, "flor": True, "matiz": 15},
+            {"contorno": [(280, 130), (450, 130), (640, 250), (630, 340), (450, 345), (300, 250)], "pe": (476, 460), "peso": .22, "fase": .7, "matiz": 15},
+            {"contorno": [(765, 90), (900, 90), (1000, 200), (1000, 330), (765, 350)], "pe": (890, 260), "peso": .35, "fase": .3, "matiz": 15},
+            {"contorno": [(840, 0), (1060, 0), (1040, 130), (1120, 260), (1000, 260), (890, 180), (840, 80)], "pe": (1035, 140), "peso": .40, "fase": .55, "matiz": 15},
+            {"contorno": [(1060, 0), (1230, 0), (1230, 215), (1120, 120), (1050, 130)], "pe": (1128, 80), "peso": .40, "fase": .8, "matiz": 15},
+            {"contorno": [(1160, 0), (1500, 0), (1500, 130), (1236, 80)], "pe": (1298, -20), "peso": .45, "fase": .2, "matiz": 15},
+            {"contorno": [(1330, 150), (1536, 145), (1536, 390), (1330, 385)], "pe": (1515, 520), "peso": .30, "fase": .45, "flor": True},
+        ],
+    },
+    "terraco": {
+        "dia": "../evolucao/interiores/startup_terraco_dia", "noite": None,
+        "ceu": [(400, 0), (1536, 0), (1536, 380), (1400, 320), (1115, 262), (1010, 410), (900, 425), (780, 385), (520, 430), (400, 470), (340, 200)],
+        # Os dois varais de lâmpadas: entre eles, só o azul é céu.
+        "tronco": [[(256, 110), (700, 130), (1100, 60), (1536, -60), (1536, 40), (1100, 110), (700, 170), (430, 180), (256, 175)],
+            [(290, 185), (560, 230), (900, 225), (1250, 165), (1536, 85), (1536, 160), (1250, 215), (900, 275), (560, 285), (290, 250)], [(1500, 85), (1536, 85), (1536, 540), (1500, 540)]],
+        "tapa": [[(1140, 283), (1210, 312), (1312, 343), (1318, 349), (1294, 357), (1210, 331), (1146, 295)]],
+        "mar": [(395, 497), (1505, 500), (1500, 540), (1405, 598), (640, 598), (640, 540), (395, 540)],
+        "plantas": [
+            {"contorno": [(0, 0), (190, 0), (260, 80), (240, 190), (60, 320), (0, 310)], "pe": (60, -20), "peso": .25, "fase": .1, "flor": True},
+            {"contorno": [(300, 0), (600, 0), (560, 50), (440, 110), (380, 60)], "pe": (440, -30), "peso": .40, "fase": .4},
+            {"contorno": [(335, 130), (400, 210), (530, 250), (530, 370), (490, 450), (330, 480)], "pe": (360, 470), "peso": .30, "fase": .7},
+            {"contorno": [(0, 340), (175, 370), (175, 500), (140, 560), (0, 615)], "pe": (40, 620), "peso": .28, "fase": .2},
+            {"contorno": [(272, 480), (395, 480), (395, 598), (272, 598)], "pe": (335, 605), "peso": .24, "fase": .5},
+            {"contorno": [(718, 440), (865, 440), (865, 585), (718, 585)], "pe": (790, 590), "peso": .28, "fase": .85},
+            {"contorno": [(0, 710), (175, 720), (175, 900), (60, 945), (0, 920)], "pe": (40, 930), "peso": .16, "fase": .3},
+            {"contorno": [(1295, 580), (1410, 580), (1410, 690), (1295, 690)], "pe": (1350, 695), "peso": .20, "fase": .6},
+            {"contorno": [(1425, 530), (1536, 530), (1536, 670), (1425, 660)], "pe": (1490, 675), "peso": .22, "fase": .15, "flor": True},
+        ],
+    },
+    "copa": {
+        "dia": "../favores/bg/copa_aterro_dia", "noite": "../favores/bg/copa_aterro_noite",
+        "ceu": [(0, 125), (176, 220), (176, 380), (250, 250), (400, 285), (1150, 280), (1200, 290), (1285, 240), (1285, 440), (1362, 230), (1536, 130), (1536, 430), (1000, 440), (830, 440), (640, 400), (256, 400), (0, 400)],
+        "tronco": [[(176, 180), (256, 180), (256, 700), (176, 700)], [(355, 285), (403, 285), (403, 450), (355, 450)], [(1150, 285), (1200, 285), (1200, 450), (1150, 450)], [(1284, 180), (1362, 180), (1362, 710), (1284, 710)]],
+        "plantas": [
+            {"contorno": [(0, 150), (175, 215), (175, 385), (70, 385), (0, 350)], "pe": (55, 300), "peso": .40, "fase": .1},
+            {"contorno": [(318, 285), (355, 285), (355, 375), (318, 375)], "pe": (450, 340), "peso": .35, "fase": .6},
+            {"contorno": [(403, 284), (515, 284), (510, 400), (403, 400)], "pe": (450, 345), "peso": .38, "fase": .6},
+            {"contorno": [(497, 284), (630, 284), (630, 420), (497, 415)], "pe": (540, 350), "peso": .38, "fase": .3},
+            {"contorno": [(555, 405), (692, 405), (692, 500), (555, 500)], "pe": (622, 545), "peso": .22, "fase": .8, "flor": True},
+            {"contorno": [(630, 322), (820, 322), (820, 480), (690, 480), (630, 430)], "pe": (722, 545), "peso": .24, "fase": .45},
+            {"contorno": [(890, 378), (1000, 378), (1000, 465), (890, 465)], "pe": (942, 420), "peso": .36, "fase": .15},
+            {"contorno": [(1362, 160), (1536, 160), (1536, 370), (1362, 370)], "pe": (1437, 275), "peso": .40, "fase": .7},
+        ],
+    },
+})
+LUGARES["terraco_poente"] = {**LUGARES["terraco"], "dia": "../evolucao/interiores/startup_terraco_poente.webp", "rosada": True}
 # À tarde é o mesmo prédio, com as folhas noutra posição e as nuvens rosadas do casarão.
 LUGARES["casarao_tarde"] = {**LUGARES["casarao"], "dia": "casarao_exterior_tarde", "noite": None, "rosada": True}
 for _nome in ("praca", "orla", "aterro"):
@@ -206,7 +336,7 @@ LUGARES["instituto_tarde"] = {**LUGARES["instituto"], "dia": "fachada_instituto_
 
 
 def le(nome):
-    return cv2.imread(str(RAIZ / "game/images/bg" / (nome + ".png")))
+    return cv2.imread(str(RAIZ / "game/images/bg" / (nome if "." in nome.rsplit("/", 1)[-1] else nome + ".png")))
 
 
 def area(pontos):
@@ -336,9 +466,13 @@ def lugar(nome):
     dia = le(regra["dia"])
     zero = np.zeros((A, L), np.uint8)
     m_ceu = ceu(dia, regra["ceu"], regra.get("so_azul", ()), regra.get("rosada"), regra.get("nuvens", ()))
+    if "morro" in regra:
+        m_ceu[area(regra["morro"]) > 0] = 0
     tronco = np.maximum.reduce([area(t) for t in regra.get("tronco", ())] or [zero])
     # Tronco claro ao sol passa por nuvem: ali só o azul é céu.
     m_ceu[(tronco > 0) & (dia[..., 0].astype(int) < dia[..., 2].astype(int) + 24)] = 0
+    for pontos in regra.get("tapa", ()):
+        m_ceu[area(pontos) > 0] = 255
     verde = folhagem(dia, {"contorno": [(0, 0), (L, 0), (L, A), (0, A)], "flor": True}, m_ceu, zero)
     mascaras = [folhagem(dia, p, m_ceu, tronco) for p in regra["plantas"]]
     longe, junto = zero.copy(), zero.copy()
@@ -375,8 +509,21 @@ def lugar(nome):
     p8 = np.round(suave(pequeno(peso) * 255, pequeno(toda) > 100)).astype(np.uint8)
     f8 = np.round(np.clip(pequeno(cv2.GaussianBlur(fase, (0, 0), 10)), 0, .92) * 255).astype(np.uint8)
     grava(nome + "_vento", p8, f8, pequeno(cv2.dilate(toda, np.ones((5, 5), np.uint8))))
+    arvore, poste = zero, zero
+    if "perto" in regra:
+        arvore = np.maximum.reduce([area(regra["plantas"][0]["contorno"]), area(regra["tronco"][0])] + [area(c) for c in regra["perto"][0]])
+        arvore[m_ceu > 0] = 0
+        poste = np.maximum.reduce([area(c) for c in regra["perto"][1]])
+        poste[m_ceu > 0] = 0
     for hora, arte in (("_dia", dia), ("_noite", le(regra["noite"]))) if regra.get("noite") else (("", dia),):
-        b, g, r = cv2.split(sem_planta(arte, toda))
+        fundo = sem_planta(arte, toda)
+        if "perto" in regra:
+            # Atrás da folha fica como estava; o tronco e o poste ganham o que há atrás deles.
+            so = cv2.dilate(cv2.max(arvore, poste), np.ones((9, 9), np.uint8))
+            novo = sem_planta(arte, cv2.max(toda, so))
+            folha = macia(cv2.dilate(toda, np.ones((5, 5), np.uint8)), 1)[..., None] / 255
+            fundo = np.where(cv2.max(so, toda)[..., None] > 0, fundo * folha + novo * (1 - folha), fundo).astype(np.uint8)
+        b, g, r = cv2.split(fundo)
         grava("%s_tras%s" % (nome, hora), r, g, b, 82)
         b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
         grava("%s_ceu%s" % (nome, hora), r, g, b)
@@ -384,7 +531,9 @@ def lugar(nome):
     vidro, toldo = do_cafe() if nome == "cafe" else (zero, zero)
     if "mar" in regra:
         h, s, v = cv2.split(cv2.cvtColor(dia, cv2.COLOR_BGR2HSV))
-        vidro = np.where((h > 82) & (h < 120) & (s > 50) & (area(regra["mar"]) > 0), 255, 0).astype(np.uint8)
+        vidro = np.where((h > 82) & (h < 120) & (s > 50) & (v > 105) | bool(regra.get("dourado")), 255, 0).astype(np.uint8) & area(regra["mar"])
+        # Reflexo claro e deitado também é água. Poste e tronco, em pé, continuam de fora.
+        vidro = cv2.morphologyEx(vidro, cv2.MORPH_CLOSE, np.ones((9, 1), np.uint8))
     # O toldo ondula: a fase corre ao longo dele, uma volta só.
     onda = np.round(np.tile(np.linspace(.04, .90, L), (A, 1)) * 255).astype(np.uint8)
     balanco = toldo * .16
@@ -394,7 +543,7 @@ def lugar(nome):
         onda[y0 - 12:y1 + 12, x0 - 12:x1 + 12] = 247
     grava(nome + "_longe", meio(balanco.astype(np.uint8)), meio(onda), np.full((A // 2, L // 2), 255, np.uint8))
     if not nome.endswith("_tarde"):
-        grava(nome + "_luzes", meio(vidro), meio(zero), meio(zero), 90)
+        grava(nome + "_luzes", meio(vidro), meio(macia(arvore)), meio(macia(poste)), None if "perto" in regra else 90)
 
 
 if __name__ == "__main__":

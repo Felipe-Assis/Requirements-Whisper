@@ -365,5 +365,6 @@ label im_corporativo_s6_descansar_aterro:
     if energia_cansaco():
         "{i}Você senta na grama, encosta numa árvore e deixa o vento da baía fazer o trabalho.{/i}"
     else:
+        $ rw_bondinho_sobe()
         "{i}Você anda pelo calçadão até a mureta. O Pão de Açúcar está nítido hoje, e o bondinho sobe devagar.{/i}"
     return

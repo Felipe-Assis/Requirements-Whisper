@@ -56,7 +56,7 @@ init python:
                 partes["folha"].append(p)
             elif g > 200 and r < 10:
                 partes["ceu"].append(p)
-            elif RW_AMBIENTES[vivo.lugar].get("luz") == "mar" and cor(luzes, x, y)[0] > 200:
+            elif "agua" in RW_AMBIENTES[vivo.lugar] and cor(luzes, x, y)[0] > 200:
                 partes["agua"].append(p)
             elif not vivo.noite and cor(longe, x, y)[2] not in (150, 255):
                 partes["chao"].append(p)
@@ -74,6 +74,38 @@ init python:
         if nome:
             store.rw_aberto_medidas[nome] = rw_aberto_mexeu(rw_aberto_partes(), *store.rw_aberto_fotos)
             store.rw_aberto_fotos = []
+
+    def rw_aberto_aterro(hora):
+        """A barca e as duas cabines estão onde o relógio manda, e saem de lá depois. À noite, com luz."""
+        plano = RwAmbiente("aterro", hora == "noite", "images/bg/aterro_parque_%s.png" % hora, quadro="inteiro")
+        dados = RW_AMBIENTES["aterro"]
+        def cor(quadro, x, y):
+            w, h = quadro.get_size()
+            return quadro.get_at((int(x * w / 1536.0), int(y * h / 1024.0)))[:3]
+        def cabines(t):
+            s = rw_bondinho(t)
+            # O meio de uma janela: escura de dia, acesa à noite.
+            return [(a[0] + (a[2] - a[0]) * f + 1.5, a[1] + (a[3] - a[1]) * f + dados["bonde"][1] * 4 * f * (1 - f) + 4.4)
+                for a, f in zip(dados["cabo"], (1 - s, s))]
+        def barca(t):
+            x, y, segue = dados["barca"]
+            # O casco claro, abaixo das janelas.
+            return x - (t * 24 + 300) % segue, y + math.sin(t * 2) * .65 - 4
+        instantes = (10.0, 20.0)
+        quadros = []
+        for t in instantes:
+            # Sem lugar anterior, o plano não emenda no relógio de ninguém: o instante é este mesmo.
+            plano.lido = RW_RELOGIO.lugar = None
+            quadros.append(renpy.render_to_surface(plano, width=1920, height=1280, st=t, at=t))
+        assert plano.ligado and not plano.falhou
+        for onde in (cabines, barca):
+            for i, t in enumerate(instantes):
+                pontos = onde(t)
+                for p in pontos if isinstance(pontos, list) else [pontos]:
+                    aqui, depois = [cor(q, *p) for q in (quadros[i], quadros[1 - i])]
+                    assert sum(abs(a - b) for a, b in zip(aqui, depois)) > 40, (onde.__name__, t, p, aqui, depois)
+        # Uma cabine sobe enquanto a outra desce, e param nas estações.
+        assert rw_bondinho(8.0) < rw_bondinho(20.0) < rw_bondinho(33.0) == rw_bondinho(41.0) == 1.0
 
 testsuite evo_abertos:
     setup:
@@ -147,7 +179,7 @@ testsuite evo_abertos:
         $ rw_aberto_foto()
         pause 0.9
         $ rw_aberto_foto("camera")
-        assert eval ("chao" in rw_aberto_medidas["clique"]) == ((lugar, hora) == ("praca_campus", 17))
+        assert eval ("chao" in rw_aberto_medidas["clique"]) == ((lugar, hora) == ("praca_campus", 17) or (lugar == "aterro" and hora != 20))
         $ print("ABERTO", lugar, hora, rw_aberto_medidas)
         run FileDelete("evo_abertos", confirm=False)
         assert eval all(partes.get("folha", 99) > 20 and partes.get("ceu", 99) > 5 and partes.get("chao", 99) > 20 for partes in rw_aberto_medidas.values())
@@ -173,3 +205,10 @@ testsuite evo_abertos:
         $ rw_aberto_a = rw_vivo_pontos()
         pause 0.4
         assert eval rw_vivo_pontos() == rw_aberto_a
+
+    testcase aterro_com_barca_e_bondinho:
+        parameter hora = ["dia", "tarde", "noite"]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ RW_RELOGIO.bonde = 0.0
+        $ rw_aberto_aterro(hora)

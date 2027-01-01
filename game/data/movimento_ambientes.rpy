@@ -120,16 +120,24 @@ define RW_AMBIENTES = {
     # Desce da copa até o calçadão.
     "orla": {
         "cam": (560, 290, 1020), "fim": (768, 500, 1500), "chega": 3.4,
-        "perto": (.85, -40, 28, 500), "alto": (.50, 20, 14, 100), "sombra": -200, "luz": "mar",
+        "perto": (.85, -40, 28, 500), "alto": (.50, 20, 14, 100), "sombra": -200, "luz": "mar", "agua": 476.0,
         "solta": [("folha", (40, 60, 700, 220), (700, 980), 12, (8, 12))],
         "aves": (60, 200),
     },
     # Abre no Pão de Açúcar e recua para a sombra da árvore.
     "aterro": {
         "cam": (1130, 400, 800), "fim": (768, 480, 1500), "chega": 3.6,
-        "perto": (.85, -30, 28, 200), "alto": (.50, 40, 14, 800), "sombra": -350, "luz": "mar",
+        "perto": (.85, -30, 28, 200), "alto": (.50, 40, 14, 800), "sombra": -350, "luz": "baia",
+        "nuvem_tarde": (0.98, 0.90, 0.845),
         "solta": [("folha", (100, 60, 1200, 220), (720, 980), 14, (8, 12))],
         "aves": (80, 220),
+        "luzinhas": ((919, 274, 30), (676, 396, 15)),
+        # O horizonte da baía; por onde a barca passa (de onde, em que altura, a cada quantos pixels).
+        "agua": 487.0, "barca": (1580.0, 505.0, 1400),
+        # As duas vias do bondinho, do alto do Pão de Açúcar ao Morro da Urca, medidas no cabo da própria arte. Tamanho e flecha.
+        "cabo": ((1186.0, 327.0, 1345.0, 395.0), (1190.0, 335.0, 1345.0, 400.0)), "bonde": (1.0, .8),
+        # A árvore fica 700 atrás do plano da tela (o resto, 1200); horizonte, pé da árvore e quanto o poste anda com ela.
+        "recuo": (700.0, 487.0, 800.0, .38),
     },
     # Dobra a curva da ladeira e encontra a porta aberta.
     "pontes": {
@@ -146,7 +154,6 @@ define RW_AMBIENTES = {
 define RW_AMBIENTES_SEM = {
     "academia": ("luzes",),
     "aceleradora": ("longe", "luzes"),
-    "aterro": ("longe",),
     "bandejao": ("longe", "luzes"),
     "casarao": ("longe", "luzes"),
     "galeria": ("longe", "luzes"),

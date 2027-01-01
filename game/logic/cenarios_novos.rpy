@@ -160,7 +160,8 @@ init python:
         if lugar in ("praca_campus", "orla"):
             return "images/favores/bg/%s_%s.png" % (lugar.split("_")[0], time_period())
         if lugar == "aterro":
-            return "images/bg/aterro_parque_%s.png" % ("dia" if time_period() == "manha" else time_period())
+            # A mesma luz da chegada até a saída: a arte da tarde é de sol baixo.
+            return "images/bg/%s.png" % cenario_cafe_luz("aterro_parque_dia")
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
         # A arte da tarde do casarão é de pôr do sol.
