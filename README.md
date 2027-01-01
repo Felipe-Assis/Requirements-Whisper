@@ -6,7 +6,7 @@
 
 **[Abrir o atlas integral do jogo](docs/catalogo/integral.html)** — apresentação offline das três rotas, mapa, NPCs, roupas, artes e mecânicas, com fontes e capturas verificadas. [Como revisar e manter](docs/catalogo/INTEGRAL-LEIA-ME.md).
 
-Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Projeto de Jogos (UFRJ).
+Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Game Design (UFRJ).
 Você passa oito semanas em um estágio de software no Rio de Janeiro, da primeira entrevista à entrega.
 Suas escolhas mudam as amizades, o projeto e o final. Os textos estão em português brasileiro e inglês.
 As vozes opcionais são em português brasileiro.
