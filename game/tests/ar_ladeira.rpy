@@ -127,6 +127,26 @@ init python:
                 feitos[-1][2] = quadro / 10.0
         return feitos
 
+    def ar_prova_espera(de=None):
+        """O primeiro sorteio em B depois de pedir 20 s de sossego: antes do primeiro quadro, ou ainda no lugar "de"."""
+        AR_ACASO.limpa()
+        if de:
+            AR_ACASO.passa(de, {"a": 5.0}, 1.0)
+        ar_sossega(20)
+        if de:
+            AR_ACASO.passa(de, {"a": 5.0}, 1.1)
+        return next(q / 10.0 for q in range(12, 2000) if AR_ACASO.passa("B", {"a": 5.0}, q / 10.0)[0])
+
+    def ar_prova_pedido(de=None):
+        """O que toca no primeiro quadro de B com um pedido feito antes dele, ou ainda no lugar "de", que não o tem."""
+        AR_ACASO.limpa()
+        if de:
+            AR_ACASO.passa(de, {"b": 5.0}, 1.0)
+        ar_dispara("a")
+        if de:
+            AR_ACASO.passa(de, {"b": 5.0}, 1.1)
+        return AR_ACASO.passa("B", {"a": 5.0}, 1.2)[0]
+
     def ar_pecas(d=None):
         """As peças de ar que estão no fundo de agora."""
         fila, achadas = [d or renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")], []
@@ -170,6 +190,16 @@ testsuite ar_ladeira:
         assert eval all(a[0] != b[0] for a, b in zip(feitos, feitos[1:]))
         assert eval {f[0] for f in feitos} == {"a", "b", "c"}
         assert eval len({round(b[1] - a[2]) for a, b in zip(feitos, feitos[1:])}) > 12
+    testcase sossego:
+        # Sorteio curto ou longo, a espera pedida vale; na troca de lugar também.
+        assert eval all(ar_prova_espera() >= 21.1 for n in range(20))
+        assert eval all(ar_prova_espera("A") >= 21.0 for n in range(20))
+    testcase pedido:
+        assert eval ar_prova_pedido() == "a"
+        assert eval ar_prova_pedido("A") is None
+        $ ar_dispara("a")
+        $ AR_ACASO.limpa()
+        assert eval AR_ACASO.passa("B", {"a": 5.0}, 1.0)[0] is None
     testcase acontecimento:
         parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
         if not screen "main_menu":

@@ -126,21 +126,33 @@ init 1 python:
 
     class ArAcaso(python_object):
         """O sorteio. Não entra no save nem na volta: carregar recomeça a espera, e voltar não repete nada."""
+        lugar = None
+
         def __init__(self):
-            self.sorteio, self.pedido = _RwSorteio(), None
+            self.sorteio = _RwSorteio()
             self.limpa()
 
         def limpa(self, lugar=None, tempo=0.0):
+            # O pedido vale para o lugar em que foi feito, ou para o primeiro que aparecer depois de recomeçar.
+            if lugar is None or self.lugar is not None:
+                self.pedido = None
+            if lugar is None:
+                self.sossego = self.calado = 0.0
             self.lugar, self.nome, self.ultimo = lugar, None, None
             self.inicio, self.fim, self.proximo = tempo, tempo, tempo + self.sorteio.uniform(4, 10)
 
         def passa(self, lugar, eventos, tempo):
             # Lugar novo ou relógio que voltou atrás: espera de novo.
             if lugar != self.lugar or tempo < self.inicio:
+                if tempo < self.inicio:
+                    self.calado = 0.0
                 self.limpa(lugar, tempo)
+            # O sossego conta do primeiro quadro depois do pedido e segue valendo se o lugar trocar.
+            if self.sossego:
+                self.calado, self.sossego = max(self.calado, tempo + self.sossego), 0.0
             if self.nome and tempo >= self.fim:
                 self.nome = None
-            if self.pedido in eventos or not self.nome and tempo >= self.proximo and not renpy.get_screen("choice"):
+            if self.pedido in eventos or not self.nome and tempo >= max(self.proximo, self.calado) and not renpy.get_screen("choice"):
                 nome = self.pedido if self.pedido in eventos else self.sorteio.choice([n for n in sorted(eventos) if n != self.ultimo] or sorted(eventos))
                 self.nome = self.ultimo = nome
                 self.pedido, self.inicio, self.fim = None, tempo, tempo + eventos[nome]
@@ -158,7 +170,7 @@ init 1 python:
         AR_ACASO.pedido = nome
 
     def ar_sossega(segundos=20.0):
-        AR_ACASO.proximo += segundos
+        AR_ACASO.sossego = max(AR_ACASO.sossego, segundos)
 
     def ar_recomeca():
         rw_movimento_iniciar()
