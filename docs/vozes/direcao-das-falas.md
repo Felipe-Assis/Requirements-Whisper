@@ -1,6 +1,6 @@
 # A direção nova das falas
 
-Em 31/12 o dono ouviu a entrevista da Bia gravada em lote e achou a expressão pior que a das amostras aprovadas. As falas dos lotes abaixo foram dirigidas de novo, lendo a cena de cada uma. Nada foi gravado. O lote do robô ficou como estava, porque a coordenação dirige a Yasmin e o Samuel.
+Em 31/12 o dono ouviu a entrevista da Bia gravada em lote e achou a expressão pior que a das amostras aprovadas. As falas dos lotes abaixo foram dirigidas de novo, lendo a cena de cada uma. Nada tinha sido gravado naquele momento. O lote do robô ficou como estava, porque a coordenação dirige a Yasmin e o Samuel.
 
 ## Antes e depois
 
@@ -23,6 +23,8 @@ Trecho é o pedaço da fala que leva uma emoção. "Sem emoção" é o que ia co
 | `papo` | 3 | 3 | 3 (100%) | 6 | 0 (0%) |
 | `papo-vo-espera` | 13 | 22 | 14 (64%) | 40 | 0 (0%) |
 | **Total** | 527 | 771 | 492 (64%) | 1076 | 1 (0,1%) |
+
+A tabela é do dia da direção, antes da gravação. Depois dela, `entrevista-doutoras-espera` entrou em `entrevista-doutoras` (55 falas) e `papo-vo-espera` entrou em `papo` (16 falas). O que foi gravado está em [quem fala](quem-fala.md).
 
 A tabela não conta os áudios da Joice, que entraram depois em `presenca-celular` e já nasceram com emoção em tudo.
 
