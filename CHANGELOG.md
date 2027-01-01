@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 19:28 -03 | Claude Code (coordenação) e frentes tela-titulo, gente-fundo, conferir-encaixes (itens pequenos), revisão rev-titulo | Claude Opus 5.6, GPT-6.3-Astra, revisão GPT-6.2-Sol | — | 43a8ae258 → da7aea2e8 (main); jogo testado e empacotado em e672ff9da | Versão 2.0.2 junta à main: tela de título viva, toques maiores no celular, folhas das janelas, festa da Saúde e mão da Joice na praça. Prova: 95 itens no computador, 20 no modo celular, três rotas por toque no navegador e a Saúde inteira em modo seguro.
 2027-01-01 16:45 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | a02e34aee | itch.io: 2.0.1 no ar em web (compilação 3027907, 16:40), Windows (3028028), Linux (3028093) e macOS (3028113). Página com banner, fundos, capa e capturas novas, enviados pelo dono.
 2027-01-01 16:45 -03 | Claude Code (coordenação) e frentes celular-pe, web-retoma, abertura-201, capa-itch, revisão rev-201 | Claude Opus 5.6, GPT-6.3-Astra, revisão GPT-6.2-Sol | — | b3d53eedb → 4e6faa79f (main) | Versão 2.0.1 junta à main: smartphone do jogo em pé, rolagem com o dedo em qualquer ponto, download que continua de onde parou, vagas com o mesmo destaque, notebook na mesa e cartão da Joice sem cobrir respostas.
 2027-01-01 16:10 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 61dbed4f9 | GitHub: main enviada, 930 commits.
