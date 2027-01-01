@@ -165,6 +165,9 @@ init 2 python:
     RW_MOVIMENTO_SEGUE.add("ladeira_camera")
     for _ladeira_luz in ("", "_dourada", "_noite"):
         CENARIO_PLANOS["ladeira_b2" + _ladeira_luz] = {"piso": (415, 1460), "pos": {}}
+        # Quem está no largo pelo mapa. "bg favor_ladeira_largo" fica parado, para a miniatura e a foto.
+        renpy.image("vivo favor_ladeira_largo" + _ladeira_luz,
+            ladeira_quadro(noite=_ladeira_luz == "_noite", dourada=_ladeira_luz == "_dourada", animar=True))
 
 init 21 python:
     for _ladeira_nome in LADEIRA_PLANOS:
