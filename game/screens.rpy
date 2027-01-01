@@ -613,30 +613,13 @@ style quick_button_text:
 ## Main and Game Menu Screens
 ################################################################################
 
-## Navigation screen ###########################################################
-##
-## This screen is included in the main and game menus, and provides navigation
-## to other menus, and to start the game.
-
-screen navigation():
-
-    vbox:
-        style_prefix "navigation"
-
-        xpos gui.navigation_xpos
-        yalign 0.5
-
-        spacing gui.navigation_spacing
-
-        use navegacao_itens
-
-
-## Os mesmos itens servem à coluna acima e à faixa de baixo dos painéis (menus.rpy).
+## Os mesmos itens servem à tela de título e à faixa de baixo dos painéis (menus.rpy).
+## Pelo id, a tela de título sabe que objeto da mesa acender (ui/styles/titulo_vivo.rpy).
 screen navegacao_itens():
 
     if main_menu:
 
-        textbutton _("Começar") action Start()
+        textbutton _("Começar") action titulo_acao("nav_comecar", Start()) hovered titulo_avisa unhovered titulo_avisa id "nav_comecar"
 
     else:
 
@@ -644,14 +627,14 @@ screen navegacao_itens():
 
         textbutton _("Salvar") action ShowMenu("save")
 
-    textbutton _("Carregar") action ShowMenu("load")
+    textbutton _("Carregar") action titulo_acao("nav_carregar", ShowMenu("load")) hovered titulo_avisa unhovered titulo_avisa id "nav_carregar"
 
-    textbutton _("Preferências") action ShowMenu("preferences")
+    textbutton _("Preferências") action titulo_acao("nav_preferencias", ShowMenu("preferences")) hovered titulo_avisa unhovered titulo_avisa id "nav_preferencias"
 
     ## Só depois do primeiro final, para não anunciar nada a quem está começando.
     if main_menu and finais_album_total()[0]:
 
-        textbutton _("Finais vistos") action Show("finais_album")
+        textbutton _("Finais vistos") action titulo_acao("nav_finais", Show("finais_album")) hovered titulo_avisa unhovered titulo_avisa id "nav_finais"
 
     if _in_replay:
 
@@ -661,29 +644,18 @@ screen navegacao_itens():
 
         textbutton _("Menu principal") action MainMenu()
 
-    textbutton _("Sobre") action ShowMenu("about")
+    textbutton _("Sobre") action titulo_acao("nav_sobre", ShowMenu("about")) hovered titulo_avisa unhovered titulo_avisa id "nav_sobre"
 
     if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
         ## Help isn't necessary or relevant to mobile devices.
-        textbutton _("Ajuda") action ShowMenu("help")
+        textbutton _("Ajuda") action titulo_acao("nav_ajuda", ShowMenu("help")) hovered titulo_avisa unhovered titulo_avisa id "nav_ajuda"
 
     if renpy.variant("pc"):
 
         ## The quit button is banned on iOS and unnecessary on Android and
         ## Web.
-        textbutton _("Sair") action Quit(confirm=not main_menu)
-
-
-style navigation_button is gui_button
-style navigation_button_text is gui_button_text
-
-style navigation_button:
-    size_group "navigation"
-    properties gui.button_properties("navigation_button")
-
-style navigation_button_text:
-    properties gui.text_properties("navigation_button")
+        textbutton _("Sair") action titulo_acao("nav_sair", Quit(confirm=not main_menu)) hovered titulo_avisa unhovered titulo_avisa id "nav_sair"
 
 
 ## Main Menu screen ############################################################
@@ -697,70 +669,102 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background:
-        xalign 0.5
-        yalign 0.5
-        fit "cover"
+    $ maior = texto_maior_ativo()
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    on ("show", "replace") action SetField(titulo_vida, "toque", None)
+    if titulo_vida.toque:
+        timer TITULO_TOQUE action Function(titulo_abre)
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+    add titulo_varanda
+    add TITULO_VEU xysize (config.screen_width, config.screen_height)
 
     if gui.show_name:
 
-        frame:
-            xalign 1.0
-            yalign 1.0
-            xoffset -30
-            yoffset -30
-            padding (24, 16)
-            background Solid("#0f1a22ed")
+        fixed:
+            pos (48, 50)
+            fit_first True
+            alt "[config.name]"
+            id "titulo_nome"
+            add titulo_letreiro
 
-            vbox:
-                xmaximum 1020
-                xalign 1.0
+        text _("Oito semanas para se virar no Rio"):
+            style "titulo_apoio"
+            id "titulo_apoio"
+            size (33 if maior else 29)
 
-                text "[config.name!t]":
-                    style "main_menu_title"
-                    size 56
-                    color "#f2efe6"
+    fixed:
+        ypos 292
+        ysize 760
+        vbox:
+            style_prefix ("titulo_maior" if maior else "titulo")
+            id "titulo_opcoes"
+            # No navegador, a borda esquerda é do botão ≡ da página (tools/web_retoma.py).
+            xpos titulo_margem()
+            yalign 0.42
+            use navegacao_itens
 
-                text "[config.version]":
-                    style "main_menu_version"
-                    color "#b9c6cd"
+    text "[config.version]":
+        style "titulo_versao"
+        id "titulo_versao"
+        size (30 if maior else 24)
 
 
-style main_menu_frame is empty
-style main_menu_vbox is vbox
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
+style titulo_apoio is text:
+    font LETREIRO_FONTE
+    italic True
+    color "#fbf0d6"
+    outlines [(2, "#04191f99", 0, 1)]
+    pos (57, 228)
 
-style main_menu_frame:
-    xsize 420
-    yfill True
+style titulo_versao is gui_text:
+    color "#efe6cf"
+    outlines [(2, "#04191f99", 0, 1)]
+    align (1.0, 1.0)
+    offset (-28, -18)
 
-    background "gui/overlay/main_menu.png"
+## O foco é a cor e uma pincelada como a do letreiro, embaixo da palavra.
+style titulo_button is button:
+    padding (10, 8, 10, 8)
+    yminimum 60
+    hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-3)
 
-style main_menu_vbox:
-    xalign 1.0
-    xoffset -30
-    xmaximum 1200
-    yalign 1.0
-    yoffset -30
+style titulo_button:
+    variant "touch"
+    yminimum 112
+    hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-22)
+    selected_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-22)
 
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
+style titulo_button_text is text:
+    font gui.interface_text_font
+    color "#f6edd8"
+    hover_color "#ffdc82"
+    selected_color "#ffdc82"
+    outlines [(2, "#04191fb0", 0, 1)]
+    size 36
+    yalign 0.5
 
-style main_menu_title:
-    properties gui.text_properties("title")
+style titulo_button_text:
+    variant "touch"
+    size 45
 
-style main_menu_version:
-    properties gui.text_properties("version")
+style titulo_maior_button is titulo_button
+style titulo_maior_button_text is titulo_button_text
+
+style titulo_maior_button:
+    yminimum 68
+
+style titulo_maior_button:
+    variant "touch"
+    yminimum 112
+    hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-18)
+    selected_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-18)
+
+style titulo_maior_button_text:
+    size 44
+
+style titulo_maior_button_text:
+    variant "touch"
+    size 52
 
 
 # Sobre e Ajuda dividem a moldura e a rolagem. O Histórico reserva espaço
@@ -1387,10 +1391,6 @@ style window:
 style nvl_window:
     variant "small"
     background "gui/phone/nvl.png"
-
-style main_menu_frame:
-    variant "small"
-    background "gui/phone/overlay/main_menu.png"
 
 style bar:
     variant "small"
