@@ -327,26 +327,26 @@ init 7 python:
             campus_corte("quadro")
             if len(ordem) == 3:
                 campus_mural_serie(ordem)
-            renpy.show(favor_joice_imagem("neutral"), at_list=[g1_pe(980, 0.70)])
+            config.show(favor_joice_imagem("neutral"), at_list=[g1_pe(980, 0.70)])
             cam25_foco(0.6, 0.2, z=1.12, t=2.8)
             return
         campus_corte("mesa")
-        renpy.show(campus_joice_mesa("neutral"), at_list=[campus_enquadramento()])
+        config.show(campus_joice_mesa("neutral"), at_list=[campus_enquadramento()])
         if destino == "privado" and ordem:
             g1_celular(CAMPUS_FOTO_QUADRO[ordem[0]])
 
     def foto_joice_lugar(estado):
         """Depois da foto: sentada no banco da orla, ou de pé junto à janela do café."""
         if favor_historia_valor("foto_joice", "local") == "cafe":
-            renpy.show("joice passeio_" + estado, at_list=[g1_pe(800, 0.72)])
+            config.show("joice passeio_" + estado, at_list=[g1_pe(800, 0.72)])
         else:
-            renpy.show("joice banco_thinking" if estado == "thinking" else "joice banco_neutral", at_list=[planos_pessoa(1130, 1060, 0.82)])
+            config.show("joice banco_thinking" if estado == "thinking" else "joice banco_neutral", at_list=[planos_pessoa(1130, 1060, 0.82)])
 
     def favor_pose(nome, pose, x, zoom, y=None):
         """favor_historia_pessoa com lugar próprio; y só para quem está sentado."""
         renpy.hide("favor_pessoa")
         renpy.hide("favor_banco")
-        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/%s/%s.png" % (nome, pose), "favor_pessoa", "favor_" + nome),
+        config.show("favor_pessoa", what=rosto_vivo("images/characters/%s/%s.png" % (nome, pose), "favor_pessoa", "favor_" + nome),
                    at_list=[g1_pe(x, zoom) if y is None else planos_pessoa(x, y, zoom)])
 
     def campus_quadro_prova(inteiro=True):

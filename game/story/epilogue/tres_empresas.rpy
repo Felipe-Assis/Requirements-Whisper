@@ -226,8 +226,8 @@ label empresas_caso:
         scene bg startup_sala_vidro_dia
         with fade
         "{i}No dia seguinte, vocês se encontram no casarão do GranaGo.{/i}"
-    $ renpy.show(emp_a + " neutral", at_list=[planos_pessoa(620, 1240, 0.70)])
-    $ renpy.show(emp_b + " neutral", at_list=[planos_pessoa(1320, 1240, 0.70)])
+    $ config.show(emp_a + " neutral", at_list=[planos_pessoa(620, 1240, 0.70)])
+    $ config.show(emp_b + " neutral", at_list=[planos_pessoa(1320, 1240, 0.70)])
     with dissolve
     $ emp_c = [emp_a, emp_b]
     while emp_c:
@@ -248,8 +248,8 @@ label empresas_regra_escrever:
     if empresas_quem is None or empresas_ja is None:
         $ empresas_quem, empresas_ja = "autorizacao", "contar"
     $ emp_a, emp_b = empresas_ordem()
-    $ renpy.show(emp_a + " thinking", at_list=[planos_pessoa(620, 1240, 0.70)])
-    $ renpy.show(emp_b + " thinking", at_list=[planos_pessoa(1320, 1240, 0.70)])
+    $ config.show(emp_a + " thinking", at_list=[planos_pessoa(620, 1240, 0.70)])
+    $ config.show(emp_b + " thinking", at_list=[planos_pessoa(1320, 1240, 0.70)])
     with dissolve
     $ emp_fala = finais_txt(EMPRESAS_CUSTO[emp_a][empresas_quem])
     $ renpy.say(getattr(store, emp_a), "[emp_fala]")
@@ -258,8 +258,8 @@ label empresas_regra_escrever:
 
     $ set_time(17, 40)
     scene bg startup_coworking_tarde
-    $ renpy.show(emp_a + " neutral", at_list=[planos_pessoa(420, 1240, 0.66)])
-    $ renpy.show(emp_b + " neutral", at_list=[planos_pessoa(1500, 1240, 0.66)])
+    $ config.show(emp_a + " neutral", at_list=[planos_pessoa(420, 1240, 0.66)])
+    $ config.show(emp_b + " neutral", at_list=[planos_pessoa(1500, 1240, 0.66)])
     show st_estudante thinking at planos_pessoa(960, 1240, 0.68)
     with fade
     if emp_voltar:

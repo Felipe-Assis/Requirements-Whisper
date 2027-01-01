@@ -227,7 +227,7 @@ label foto_joice_camera:
             $ foto_joice_lugar("positive")
         else:
             # renpy.show, como em foto_joice_lugar: o show do roteiro herdaria o zoom do banco.
-            $ renpy.show("joice passeio_positive", at_list=[g1_pe(930, 0.74)])
+            $ config.show("joice passeio_positive", at_list=[g1_pe(930, 0.74)])
         with dissolve
         joice "E o homem ainda pediu desculpa pro pão! Baixinho, mas pediu."
     else:

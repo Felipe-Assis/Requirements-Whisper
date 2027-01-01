@@ -60,11 +60,11 @@ init python:
 
     def g2_bento(expressao="neutral", x=1480, y=1072, z=0.60, zorder=0):
         """Bento num lugar do plano; sem lugar, atrás da mesa dos folhetos."""
-        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/bento/%s.png" % expressao, "favor_pessoa", "favor_bento"),
+        config.show("favor_pessoa", what=rosto_vivo("images/characters/bento/%s.png" % expressao, "favor_pessoa", "favor_bento"),
                    at_list=[planos_pessoa(x, y, z)], zorder=zorder)
 
     def g2_bento_pose(pose, transform, zorder=0, quem="favor_bento"):
-        renpy.show("favor_pessoa", what=rosto_vivo("images/planos_g2/pessoas/%s.webp" % pose, "favor_pessoa", quem),
+        config.show("favor_pessoa", what=rosto_vivo("images/planos_g2/pessoas/%s.webp" % pose, "favor_pessoa", quem),
                    at_list=[transform], zorder=zorder)
 
     def g2_some():
