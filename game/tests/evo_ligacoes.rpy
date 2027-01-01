@@ -615,6 +615,43 @@ testsuite evo_ligacoes:
         pause until "Fala de depois."
 
 
+    # Com o avanço automático ligado, a mochila segura a fala; a ligação anda sozinha e a volta cai na mesma fala.
+    testcase vo_com_avanco_automatico:
+        $ rw_lig_preparar("startup", 3)
+        $ rw_lig_na_mochila()
+        $ contato_vo, vo_ligacao, cel_dia = True, "perdida", (3, "domingo")
+        $ ligacao_anotar("vo_s3", "perdida")
+        run Jump("rw_lig_historia")
+        advance until "Fala do meio."
+        pause 0.6
+        $ _preferences.afm_time, _preferences.afm_enable = 12, True
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        pause 4.0
+        assert screen "celular_inicio"
+        assert eval renpy.context_nesting_level() > 0 and "Fala do meio." in _last_say_what
+        click id "celular_app_contatos"
+        pause until screen "app_contatos"
+        click id "contatos_aba_recentes"
+        pause 0.2
+        click id "ligacao_vo_s3"
+        pause 0.3
+        click id "ligacao_ligar"
+        # Daqui em diante, nenhum clique além das escolhas.
+        pause until screen "choice"
+        assert eval ligacao_em_curso == "vo_s3" and renpy.context_nesting_level() == 0
+        click "O meu é de anotar gasto"
+        pause until eval vo_parou == "sistema" and renpy.get_screen("choice")
+        click "tenho que ir"
+        pause until eval ligacao_em_curso is None and "Fala do meio." in _last_say_what
+        assert eval rw_lig_quantas("Fala do meio.") == 1
+        pause until screen "choice"
+        assert eval "Pergunta em cima do menu." in renpy.get_screen("say").scope["what"]
+        assert eval rw_lig_quantas("Fala do meio.") == 1 and vo_ligacao == "meio"
+
     # As duas falas da Ladeira: o print pedido na primeira começa nela. Voltar ou carregar outro jogo não o traz de volta.
     testcase print_na_ladeira:
         parameter saida = ["fechar", "voltar", "carregar", "carregar_do_menu"]
