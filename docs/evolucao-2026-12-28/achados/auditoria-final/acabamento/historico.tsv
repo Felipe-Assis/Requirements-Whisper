@@ -1,0 +1,360 @@
+﻿plano	camadas	fontes atuais	referência removida a conferir	fotos aprovadas
+animais_sala	images/planos_g2/animais_sala_meio.webp	data/planos_g2.rpy		
+animais_sala_noite	images/planos_g2/animais_sala_meio_noite.webp			
+atelie_livre		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+atelie_livre_camisas		data/sombra_planos.rpy		
+atelie_livre_camisas_noite		data/sombra_planos.rpy		
+atelie_livre_noite		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+atelie_mesa	images/favores/bg/planos/atelie_mesa_tampo.webp	data/cenarios_g1.rpy		
+atelie_mesa_camisas	images/favores/bg/planos/atelie_mesa_tampo.webp			
+atelie_mesa_camisas_noite	images/favores/bg/planos/atelie_mesa_tampo_noite.webp			
+atelie_mesa_noite	images/favores/bg/planos/atelie_mesa_tampo_noite.webp	data/cenarios_g1.rpy		
+aterro_parque_dia		data/movimento_ambientes.rpy		
+aterro_parque_noite		data/movimento_ambientes.rpy		
+aterro_parque_tarde		data/movimento_ambientes.rpy		
+bandejao_universitario_noite				
+bandejao_universitario_noite_ocupado				
+bandejao_universitario_tarde				
+bandejao_universitario_tarde_ocupado				
+biblioteca_dia				
+biblioteca_noite				
+cafe_casarao_dia		data/movimento_ambientes.rpy,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cafe_casarao_mesinha	images/planos/cafe_mesinha_meio.webp	data/movimento_ambientes.rpy,data/planos_startup.rpy		rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cafe_casarao_mesinha_noite	images/planos/cafe_mesinha_noite_meio.webp	data/movimento_ambientes.rpy,data/luz_planos.rpy,data/planos_startup.rpy		rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cafe_casarao_noite		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cafe_casarao_tarde		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cafe_esquina_chuva		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cafe_esquina_chuva_noite		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cafe_esquina_exterior_dia		data/movimento_ambientes.rpy,data/sombra_planos.rpy		
+cafe_esquina_manha		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cafe_esquina_noite		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cafe_esquina_tarde		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cafe_torre_mesa_noite	images/planos/cafe_torre_mesa_meio.webp			rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cafe_torre_terreo_dia		data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cafe_torre_terreo_noite		data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+camadas_fundo				
+campus_sala_dia	images/evolucao/campus/planos/sala_dia_frente.webp	ui/styles/cenario_frente.rpy,data/sombra_planos.rpy,data/cenarios_g1.rpy		
+campus_sala_estudo	images/evolucao/campus/planos/sala_dia_frente.webp	data/cenarios_g1.rpy		
+campus_sala_noite	images/evolucao/campus/planos/sala_noite_mesa.webp,images/evolucao/campus/planos/sala_noite_frente.webp	data/cenarios_g1.rpy		
+campus_sala_quadro		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+campus_sala_quadro_noite		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+casarao_reuniao_dia		data/sombra_planos.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+casarao_reuniao_mesa	images/planos/casarao_mesa_meio.webp	data/planos_startup.rpy		rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+casarao_reuniao_quadro	images/planos/casarao_quadro_meio.webp	data/planos_startup.rpy		rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+central_atendimento_baia	images/planos/central_baia_meio.webp	data/cenarios_corp.rpy		rodada-7-vivo7-central7-1.jpg,rodada-7-vivo7-central7-2.jpg,rodada-7-vivo7-central7-3.jpg
+central_atendimento_baia_poente	images/planos/central_baia_poente_meio.webp	data/cenarios_corp.rpy		rodada-7-vivo7-central7-1.jpg,rodada-7-vivo7-central7-2.jpg,rodada-7-vivo7-central7-3.jpg
+central_atendimento_manha		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-7-vivo7-central7-1.jpg,rodada-7-vivo7-central7-2.jpg,rodada-7-vivo7-central7-3.jpg
+central_atendimento_noite		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-7-vivo7-central7-1.jpg,rodada-7-vivo7-central7-2.jpg,rodada-7-vivo7-central7-3.jpg
+central_atendimento_tarde		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-7-vivo7-central7-1.jpg,rodada-7-vivo7-central7-2.jpg,rodada-7-vivo7-central7-3.jpg
+cidade_aceleradora_gente				
+cidade_bandejao_gente				
+cidade_calcada_centro_tarde				
+cidade_calcada_chuva				
+cidade_calcada_manha				
+cidade_calcada_noite				
+cidade_campus_chuva				
+cidade_campus_manha				
+cidade_campus_noite				
+cidade_casarao_chuva				rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cidade_casarao_escada_gente				rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cidade_casarao_manha_gente				rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cidade_casarao_noite_gente				rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cidade_casarao_tarde_gente				rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+cidade_instituto_chuva				
+cidade_instituto_corredor				
+cidade_instituto_manha_gente				
+cidade_instituto_tarde_gente				
+cidade_metro_entrada_chuva				
+cidade_metro_entrada_manha				
+cidade_metro_plataforma_cheia				
+cidade_metro_vagao_cheio				
+cidade_metro_vagao_noite				
+cidade_onibus_em_pe_manha				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_onibus_janela_chuva		data/movimento_ambientes.rpy		rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_onibus_janela_tarde		data/movimento_ambientes.rpy		rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_onibus_ponto_chuva				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_onibus_ponto_manha				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_onibus_ponto_noite				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+cidade_predio_chuva				
+cidade_predio_corredor				
+cidade_predio_manha_gente				
+cidade_predio_noite_gente				
+cidade_predio_tarde_gente				
+cidade_republica_chuva				rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+cidade_republica_manha_gente				rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+cidade_republica_noite_gente				rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+cidade_republica_tarde_gente				rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+cidade_torre_chuva				rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cidade_torre_elevador				rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cidade_torre_manha_gente				rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cidade_torre_noite_gente				rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cidade_torre_tarde_gente				rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cidade_transito_ponte_manha				
+cidade_transito_ponte_noite				
+compasso_escritorio_aberto		data/sombra_planos.rpy,data/escritorios_profundidade.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_chegada	images/planos/compasso_chegada_meio.webp,images/planos/compasso_chegada_frente.webp	data/escritorios_profundidade.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_festa		data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_festa_bolo	images/planos/compasso_festa_bolo_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_janela_manha	images/planos/compasso_janela_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_janela_noite	images/planos/compasso_janela_noite_meio.webp	data/luz_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_janela_poente	images/planos/compasso_janela_poente_meio.webp	data/movimento_ambientes.rpy,data/luz_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_janela_tarde	images/planos/compasso_janela_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_manha		data/telas_vivas.json,data/sombra_planos.rpy,data/cenarios_corp.rpy,data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_manha_ocupado		data/telas_vivas.json,data/sombra_planos.rpy,data/escritorios_profundidade.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_noite		data/telas_vivas.json,data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_noite_ocupado		data/telas_vivas.json,data/sombra_planos.rpy,data/luz_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_poente		data/telas_vivas.json		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_poente_ocupado		data/telas_vivas.json		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_quadro_manha		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_quadro_tarde		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_tarde		data/telas_vivas.json,data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_tarde_ocupado		data/telas_vivas.json,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-7-vivo7-compasso7-1.jpg
+compasso_escritorio_telas_manha	images/planos/compasso_telas_manha_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-6-vivo6-telas-1.jpg
+compasso_escritorio_telas_noite	images/planos/compasso_telas_noite_meio.webp	data/luz_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-6-vivo6-telas-1.jpg
+compasso_escritorio_telas_poente	images/planos/compasso_telas_poente_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-6-vivo6-telas-1.jpg
+compasso_escritorio_telas_tarde	images/planos/compasso_telas_manha_meio.webp	data/cenarios_corp.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg,rodada-6-vivo6-telas-1.jpg
+copa_aterro_dia		data/sombra_planos.rpy,data/planos_g2.rpy		
+copa_aterro_noite		data/sombra_planos.rpy,data/planos_g2.rpy		
+copa_casarao_almoco	images/planos/copa_almoco_meio.webp	data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+copa_casarao_mesa	images/planos/copa_mesa_meio.webp	data/planos_startup.rpy		rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+copa_casarao_tarde			ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-casarao-1.jpg,rodada-4-vivo-casarao-2.jpg,rodada-4-vivo-casarao-3.jpg
+copa_mesa	images/planos_g2/copa_mesa_meio.webp	data/planos_g2.rpy		
+copa_mesa_noite	images/planos_g2/copa_mesa_meio_noite.webp			
+copa_torre_maquina	images/planos/copa_maquina_meio.webp	data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+copa_torre_tarde		data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+cozinha_noite		data/sombra_planos.rpy,data/luz_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+cozinha_noite_mesa		data/sombra_planos.rpy,data/luz_planos.rpy		
+cozinha_risoto_noite	images/planos/cozinha_risoto_meio_noite.webp	data/luz_planos.rpy		
+creditos				
+demo_day_auditorio	images/planos/demoday_auditorio_meio.webp	data/movimento_ambientes.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+demo_day_coxia		data/sombra_planos.rpy,data/planos_startup.rpy		
+empresa_cafe_manha		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+empresa_cafe_noite		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+empresa_cafe_tarde		data/movimento_ambientes.rpy,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+empresa_cafe_tarde_balcao	images/frente/empresa_cafe_balcao.webp			
+empresa_exterior_manha		data/movimento_ambientes.rpy		
+empresa_exterior_noite		data/movimento_ambientes.rpy		
+escritorio_chegada_perto		ui/styles/cenario_frente.rpy,data/sombra_planos.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_festa_bolo	images/frente/escritorio_festa_bolo.webp			rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_festa		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_manha		data/telas_vivas.json,data/sombra_planos.rpy,data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_manha_ocupado		data/movimento_ambientes.rpy,data/telas_vivas.json,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_noite		data/telas_vivas.json,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_noite_ocupado		data/telas_vivas.json,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_poente_ocupado		data/telas_vivas.json		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_tarde		ui/styles/camera25d.rpy,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@396582df	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_tarde_ocupado		data/movimento_ambientes.rpy,data/telas_vivas.json,data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_interior_vazio		data/sombra_planos.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_manha_bancada	images/frente/escritorio_manha_bancada.webp			rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_manha_quadro		data/sombra_planos.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_medica		data/sombra_planos.rpy,data/cidade_viva.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_medica_mesa	images/frente/escritorio_medica_mesa.webp			rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_noite_bancada	images/frente/escritorio_noite_bancada.webp	data/luz_planos.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_tarde_bancada	images/frente/escritorio_tarde_bancada.webp			rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+escritorio_tarde_quadro		data/sombra_planos.rpy		rodada-4-vivo-escritorio-1.jpg,rodada-4-vivo-escritorio-2.jpg,rodada-4-vivo-escritorio-3.jpg
+fachada_instituto_manha		data/movimento_ambientes.rpy		
+fachada_instituto_noite		data/movimento_ambientes.rpy		
+fachada_instituto_tarde		data/movimento_ambientes.rpy		
+favor_academia_estudio		data/sombra_planos.rpy		
+favor_academia_estudio_noite		data/sombra_planos.rpy		
+favor_academia_recepcao_manha		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_academia_recepcao_noite		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_academia_recepcao_tarde		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_aterro_abrigo		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_aterro_abrigo_exposicao		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_aterro_abrigo_noite		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_cine_cabine_g3		data/evolucao25d_g3.rpy		
+favor_cine_foyer		data/sombra_planos.rpy,data/planos_g2.rpy,data/evolucao25d_g3.rpy		
+favor_cine_foyer_noite		data/sombra_planos.rpy		
+favor_cine_plateia_g3		data/evolucao25d_g3.rpy		
+favor_cine_sala_acesa		data/evolucao25d_g3.rpy		
+favor_cine_sala_acesa_noite				
+favor_cine_sala_acesa_publico				
+favor_cine_sala_escura				
+favor_cine_sala_escura_noite				
+favor_cine_sala_escura_publico				
+favor_cine_sala_projecao				
+favor_cine_sala_projecao_publico				
+favor_cozinha_mesa_g3	images/planos/g3/cozinha_mesa_meio.webp	data/evolucao25d_g3.rpy		
+favor_cozinha_mesa_g3_noite	images/planos/g3/cozinha_mesa_meio_noite.webp			
+favor_galeria_artistas_g3		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_galeria_artistas_g3_noite		data/sombra_planos.rpy		
+favor_galeria_balcao		data/evolucao25d_g3.rpy		
+favor_galeria_balcao_g3	images/planos/g3/galeria_balcao_meio.webp	data/evolucao25d_g3.rpy		
+favor_galeria_balcao_g3_noite	images/planos/g3/galeria_balcao_meio_noite.webp			
+favor_galeria_balcao_noite				
+favor_galeria_bancada		data/evolucao25d_g3.rpy		
+favor_galeria_bancada_noite				
+favor_galeria_corredor		data/sombra_planos.rpy,data/planos_g2.rpy,data/evolucao25d_g3.rpy		
+favor_galeria_corredor_noite		data/sombra_planos.rpy		
+favor_galeria_oficina_g3		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_galeria_oficina_g3_noite		data/sombra_planos.rpy		
+favor_jardim_joice		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+favor_jardim_joice_chuva		data/sombra_planos.rpy		
+favor_jardim_joice_noite		data/sombra_planos.rpy		
+favor_ladeira_largo		data/sombra_planos.rpy		
+favor_ladeira_largo_dourada		data/sombra_planos.rpy		
+favor_ladeira_largo_noite		data/sombra_planos.rpy		
+favor_mercado_atelie		data/sombra_planos.rpy,data/cenarios_g1.rpy		rodada-5-vivo5-mercado-1.jpg,rodada-5-vivo5-mercado-2.jpg,rodada-5-vivo5-mercado-3.jpg,rodada-6-vivo6-mercado-1.jpg
+favor_mercado_atelie_noite		data/sombra_planos.rpy,data/cenarios_g1.rpy		rodada-5-vivo5-mercado-1.jpg,rodada-5-vivo5-mercado-2.jpg,rodada-5-vivo5-mercado-3.jpg,rodada-6-vivo6-mercado-1.jpg
+favor_mercado_salao		data/sombra_planos.rpy,data/cenarios_g1.rpy		rodada-5-vivo5-mercado-1.jpg,rodada-5-vivo5-mercado-2.jpg,rodada-5-vivo5-mercado-3.jpg,rodada-6-vivo6-mercado-1.jpg
+favor_mercado_salao_noite		data/sombra_planos.rpy		rodada-5-vivo5-mercado-1.jpg,rodada-5-vivo5-mercado-2.jpg,rodada-5-vivo5-mercado-3.jpg,rodada-6-vivo6-mercado-1.jpg
+favor_orla_manha		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_orla_noite		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_orla_tarde		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_pontes_entrada		data/sombra_planos.rpy,data/planos_g2.rpy,data/planos_ladeira.rpy,data/planos_ladeira_rente.rpy		
+favor_pontes_entrada_noite		data/sombra_planos.rpy		
+favor_pontes_fazer_g3	images/planos/g3/pontes_fazer_frente.webp	data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_pontes_fazer_g3_noite	images/planos/g3/pontes_fazer_frente_noite.webp	data/sombra_planos.rpy		
+favor_pontes_sala_fazer		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		
+favor_pontes_sala_fazer_noite		data/sombra_planos.rpy		
+favor_pontes_sala_janela		data/sombra_planos.rpy		
+favor_pontes_sala_janela_noite		data/sombra_planos.rpy		
+favor_pontes_sala_plantao		data/planos_g2.rpy		
+favor_pontes_sala_plantao_noite				
+favor_praca_feira		data/sombra_planos.rpy		
+favor_praca_feira_noite		data/sombra_planos.rpy		
+favor_praca_feira_ocupada		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_praca_feira_ocupada_noite		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_praca_manha		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_praca_noite		data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_praca_tarde		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/planos_g2.rpy		
+favor_republica_cozinha		data/sombra_planos.rpy,data/evolucao25d_g3.rpy		rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+favor_republica_cozinha_noite		data/sombra_planos.rpy		rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+favor_republica_porta		data/sombra_planos.rpy		rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+favor_republica_porta_noite		data/sombra_planos.rpy		rodada-4-vivo-republica-1.jpg,rodada-4-vivo-republica-2.jpg,rodada-4-vivo-republica-3.jpg
+feira_mesa	images/planos_g2/feira_mesa_meio.webp	data/planos_g2.rpy		
+feira_mesa_noite	images/planos_g2/feira_mesa_meio_noite.webp	data/planos_g2.rpy		
+gente_campo_beira				
+gente_campo_chegada				
+gente_campo_gol				
+gente_campo_mar				
+gente_metro				
+gente_onibus				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+gente_padaria_balcao				
+gente_padaria_mesa				
+gente_padaria_noite				
+gente_padaria_salao_dia				
+gente_padaria_salao_noite				
+gente_padaria_tarde				
+joice_casa_chuva		data/sombra_planos.rpy		
+joice_casa_chuva_noite		data/sombra_planos.rpy,data/luz_planos.rpy		
+joice_casa_dia		data/sombra_planos.rpy		
+joice_casa_noite		data/sombra_planos.rpy		
+joice_casa_tarde		data/sombra_planos.rpy		
+joice_casa_vela		data/sombra_planos.rpy		
+joice_chao_dia				
+joice_chao_noite				
+joice_chao_tarde				
+joice_escrivaninha				
+joice_escrivaninha_noite				
+joice_escrivaninha_tarde				
+joice_sofa_apagao				
+joice_sofa_chuva				
+joice_sofa_chuva_noite		data/luz_planos.rpy		
+joice_sofa_vela				
+joice_tapete_dia				
+joice_tapete_noite				
+joice_tapete_tarde				
+laboratorio_dia		data/sombra_planos.rpy		
+laboratorio_dia_ativo		data/sombra_planos.rpy		
+laboratorio_monitor				
+laboratorio_noite		data/sombra_planos.rpy		
+laboratorio_noite_ativo		data/sombra_planos.rpy		
+laboratorio_visita_dia		data/sombra_planos.rpy		
+laboratorio_visita_noite		data/sombra_planos.rpy		
+ladeira_b2		data/planos_ladeira.rpy		
+ladeira_b2_dourada		data/planos_ladeira.rpy		
+ladeira_b2_noite		data/planos_ladeira.rpy		
+ladeira_balcao		data/sombra_planos.rpy,data/planos_ladeira.rpy		
+ladeira_balcao_dourada		data/sombra_planos.rpy		
+ladeira_balcao_noite		data/sombra_planos.rpy		
+ladeira_escada		data/sombra_planos.rpy,data/planos_ladeira.rpy		
+ladeira_escada_dourada		data/sombra_planos.rpy		
+ladeira_janela		data/planos_ladeira.rpy		
+ladeira_janela_dourada				
+ladeira_janela_noite				
+ladeira_laje		data/sombra_planos.rpy		
+ladeira_laje_dourada		data/sombra_planos.rpy		
+ladeira_rente		data/planos_ladeira_rente.rpy		
+ladeira_rente_dourada				
+mostra_auditorio		data/sombra_planos.rpy,data/cenarios_g1.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+mostra_palco	images/bg/planos/mostra_palco_frente.webp	data/sombra_planos.rpy,data/cenarios_g1.rpy		
+onibus_dia				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+onibus_noite				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+onibus_tarde				rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+pontes_calcada		data/sombra_planos.rpy		
+pontes_calcada_noite		data/sombra_planos.rpy		
+pontes_rua		data/sombra_planos.rpy,data/planos_g2.rpy		
+pontes_rua_noite		data/sombra_planos.rpy		
+ponto_noite		data/sombra_planos.rpy,data/cenarios_g1.rpy		
+ponto_noite_onibus		data/sombra_planos.rpy		rodada-4-vivo-onibus-1.jpg,rodada-4-vivo-onibus-2.jpg,rodada-4-vivo-onibus-3.jpg
+praia_areia_manha				
+praia_areia_noite				
+praia_areia_tarde				
+quarto_manha		data/movimento_ambientes.rpy	ui/styles/cenario_frente.rpy@6e67e7a1	rodada-4-vivo-quarto-1.jpg,rodada-4-vivo-quarto-2.jpg,rodada-4-vivo-quarto-3.jpg
+quarto_manha_cabeceira	images/frente/quarto_manha_cabeceira.webp			rodada-4-vivo-quarto-1.jpg,rodada-4-vivo-quarto-2.jpg,rodada-4-vivo-quarto-3.jpg
+quarto_noite		data/movimento_ambientes.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-4-vivo-quarto-1.jpg,rodada-4-vivo-quarto-2.jpg,rodada-4-vivo-quarto-3.jpg
+quarto_noite_mesa	images/frente/quarto_noite_mesa.webp			rodada-4-vivo-quarto-1.jpg,rodada-4-vivo-quarto-2.jpg,rodada-4-vivo-quarto-3.jpg
+refeitorio_almoco_sonia	images/planos/refeitorio_mesa_meio.webp			
+refeitorio_noite		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+refeitorio_noite_ocupado		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+refeitorio_tarde		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+refeitorio_tarde_ocupado		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	
+refeitorio_tarde_perto	images/frente/refeitorio_planta.webp			
+refeitorio_torre_mesa	images/planos/refeitorio_mesa_meio.webp	data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+refeitorio_torre_mesa_meio	images/planos/refeitorio_mesa_meio_meio.webp	data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+refeitorio_torre_noite		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+refeitorio_torre_noite_ocupado		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+refeitorio_torre_tarde		data/sombra_planos.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+refeitorio_torre_tarde_ocupado		data/sombra_planos.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+sala_arquivo_mesa	images/planos/arquivo_mesa_meio.webp	data/cenarios_corp.rpy		
+sala_arquivo_tarde		data/sombra_planos.rpy,data/cenarios_corp.rpy		
+sala_reunioes_manha			ui/styles/cenario_frente.rpy@a2b8234b	
+sala_reunioes_mesa_manha	images/frente/sala_reunioes_mesa_manha.webp			
+sala_reunioes_mesa_noite	images/frente/sala_reunioes_mesa_noite.webp			
+sala_reunioes_mesa_tarde	images/frente/sala_reunioes_mesa_tarde.webp			
+sala_reunioes_noite			ui/styles/cenario_frente.rpy@a2b8234b	
+sala_reunioes_tarde			ui/styles/cenario_frente.rpy@a2b8234b	
+sala_reunioes_tarde_equipe				
+sala_servidores		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-servidores-1.jpg,rodada-4-vivo-servidores-2.jpg,rodada-4-vivo-servidores-3.jpg
+sala_servidores_neide	images/planos/servidores_neide_meio.webp	data/luz_planos.rpy,data/cenarios_corp.rpy		rodada-4-vivo-servidores-1.jpg,rodada-4-vivo-servidores-2.jpg,rodada-4-vivo-servidores-3.jpg
+saude_atendimento_dia		data/sombra_planos.rpy		rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+saude_atendimento_noite		data/sombra_planos.rpy		rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+saude_consultorio_mesa_noite	images/frente/saude_consultorio_mesa_noite.webp			rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+saude_consultorio_noite				rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+saude_recepcao_dia		data/sombra_planos.rpy		rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+saude_recepcao_noite		data/sombra_planos.rpy		rodada-5-vivo5-saude-1.jpg,rodada-5-vivo5-saude-2.jpg,rodada-5-vivo5-saude-3.jpg,rodada-6-vivo6-saude-1.jpg
+startup_coworking_aberto		data/sombra_planos.rpy,data/escritorios_profundidade.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_chegada	images/planos/startup_chegada_meio.webp,images/planos/startup_chegada_frente.webp	data/escritorios_profundidade.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_janela	images/planos/startup_janela_meio.webp	data/movimento_ambientes.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_janela_noite	images/planos/startup_janela_noite_meio.webp	data/movimento_ambientes.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_janela_tarde	images/planos/startup_janela_tarde_meio.webp	data/movimento_ambientes.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_manha		data/telas_vivas.json,data/sombra_planos.rpy,data/escritorios_profundidade.rpy,data/planos_startup.rpy,data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_mesa_noite	images/planos/startup_mesa_noite_meio.webp,images/planos/startup_mesa_noite_frente.webp	data/luz_planos.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_mesa_tarde	images/planos/startup_mesa_tarde_meio.webp,images/planos/startup_mesa_tarde_frente.webp	data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_noite		data/telas_vivas.json,data/sombra_planos.rpy,data/luz_planos.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_parede		data/sombra_planos.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_parede_tarde		data/sombra_planos.rpy,data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_coworking_tarde		data/telas_vivas.json,data/sombra_planos.rpy,data/planos_startup.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_mesa_visita_noite	images/planos/startup_mesa_visita_meio_noite.webp,images/planos/startup_mesa_noite_frente.webp	data/luz_planos.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_sala_vidro_dia	images/planos/sala_vidro_dia_meio.webp	data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_sala_vidro_noite	images/planos/sala_vidro_noite_meio.webp	data/planos_startup.rpy		rodada-7-vivo7-startup7-1.jpg,rodada-7-vivo7-startup7-2.jpg,rodada-7-vivo7-startup7-3.jpg,rodada-8-vivo7-startup7-1.jpg
+startup_terraco_apagado		data/sombra_planos.rpy		rodada-4-vivo-terraco-1.jpg,rodada-4-vivo-terraco-2.jpg,rodada-4-vivo-terraco-3.jpg,rodada-7-vivo7-startup7-1.jpg
+startup_terraco_dia		data/sombra_planos.rpy,data/planos_startup.rpy		rodada-4-vivo-terraco-1.jpg,rodada-4-vivo-terraco-2.jpg,rodada-4-vivo-terraco-3.jpg,rodada-7-vivo7-startup7-1.jpg
+startup_terraco_mureta		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/planos_startup.rpy		rodada-4-vivo-terraco-1.jpg,rodada-4-vivo-terraco-2.jpg,rodada-4-vivo-terraco-3.jpg,rodada-7-vivo7-startup7-1.jpg
+startup_terraco_noite		data/movimento_ambientes.rpy,data/sombra_planos.rpy,data/luz_planos.rpy,data/planos_startup.rpy		rodada-4-vivo-terraco-1.jpg,rodada-4-vivo-terraco-2.jpg,rodada-4-vivo-terraco-3.jpg,rodada-7-vivo7-startup7-1.jpg
+startup_terraco_poente		data/sombra_planos.rpy		rodada-4-vivo-terraco-1.jpg,rodada-4-vivo-terraco-2.jpg,rodada-4-vivo-terraco-3.jpg,rodada-7-vivo7-startup7-1.jpg
+tela_conquistas				
+torre_cab_dia		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+torre_cab_noite		data/sombra_planos.rpy,data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+torre_reuniao_dia		data/sombra_planos.rpy,ui/styles/planos_reuniao.rpy,data/cenarios_corp.rpy	ui/styles/cenario_frente.rpy@a2b8234b	rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+torre_reuniao_ilha	images/planos/torre_ilha_meio.webp	data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+torre_reuniao_mesa	images/frente/torre_reuniao_mesa.webp	ui/styles/planos_reuniao.rpy,data/cenarios_corp.rpy		rodada-5-vivo5-torre-1.jpg,rodada-5-vivo5-torre-2.jpg,rodada-5-vivo5-torre-3.jpg,rodada-6-vivo6-torre-1.jpg
+transito_botafogo_manha			ui/styles/cenario_frente.rpy@6ef1fba3	
+transito_manha		data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@6ef1fba3	
+transito_manha_ponto	images/frente/transito_manha_ponto.webp			
+transito_noite	images/frente/transito_noite.webp	data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@6e67e7a1	
+transito_tarde		data/cidade_viva.rpy	ui/styles/cenario_frente.rpy@6ef1fba3	
+varal_corda		data/sombra_planos.rpy,data/planos_g2.rpy		
+varal_corda_noite		data/sombra_planos.rpy		

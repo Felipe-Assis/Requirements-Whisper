@@ -1,0 +1,21 @@
+Pedido novo do dono, que muda o alcance: "Essas diretrizes precisam ser consistentes e ter nas outras cenas também, caso contrário não passa no teste de consistência e uma fica mais detalhada do que a outra. Pequenos movimentos, alguma fumaça, iluminação, céu, vento, transição, mar, reflexo, etc."
+
+O acabamento vale para TODAS as cenas do jogo, não só para as mais vistas. "Plano breve ou secundário" deixa de ser motivo para ficar parado.
+
+O piso: o que a arte mostra, se mexe.
+- céu: nuvem anda (de noite, cidade pisca ou luz respira)
+- folha, pano, rede, toldo, cortina, bandeira: vento, da mesma direção e com a mesma rajada no quadro
+- sol ou lâmpada: a luz varia de leve, com a sombra junto
+- café, panela, comida quente, escapamento, chaminé: vapor ou fumaça
+- mar, chuva, poça, vidro, piso polido: água ou reflexo
+- tela e equipamento: brilho e LED
+- cada lugar com pelo menos um acontecimento raro
+- entrada e saída pelas peças da regra de cena
+
+Nada é inventado: o que não está na arte não entra na conta. Se um fundo não tem nada disso, a luz varia e pronto, com o motivo escrito. Todos os planos do mesmo lugar ficam no mesmo nível, e a intensidade medida fica numa faixa comum, para nenhuma cena parecer mais rica que a vizinha.
+
+Como garantir:
+1. Uma tabela por fundo (o que a arte mostra, o que se mexe, acontecimento, motivo do que falta), no repositório, lida pelo teste.
+2. Um teste Python que reprova fundo usado na história sem linha na tabela, elemento mostrado sem efeito e plano abaixo do irmão.
+3. Um teste no jogo que mede o movimento de cada fundo com "Movimento na tela" ligado e reprova o que fica fora da faixa. Mostre o fundo pelo caminho de `rw_cena_viva`, de evo_cenas: um teste que faz renpy.show direto fotografa o quarto.
+Prefira peça comum parametrizada a efeito feito à mão: são centenas de fundos. Ordem pelo tempo de tela, mas até o fim da lista. Entregue em lotes, um commit por lote, sem encerrar antes do último. O desempenho continua na regra: a versão do navegador não pode engasgar.

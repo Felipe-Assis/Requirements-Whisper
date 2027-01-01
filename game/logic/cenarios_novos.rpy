@@ -40,7 +40,15 @@ init python:
     def cenario_cobrir(arquivo):
         if not arquivo or not renpy.loadable(arquivo):
             raise Exception("Cenário ainda não entregue: %s" % arquivo)
-        return Transform(arquivo, xysize=(1920, 1080), fit="cover")
+        return Transform(rw_vivo(arquivo), xysize=(1920, 1080), fit="cover")
+
+    def cenario_mostrar(fundo, montar=None):
+        """Troca a cena sem perder os atributos de bg lidos pelo piso, pela câmera e pelo mapa."""
+        imagem = montar(fundo) if montar else None
+        if fundo.startswith("images/"):
+            fundo = "bg " + fundo.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        renpy.scene()
+        renpy.show(fundo, what=imagem)
 
     def clinica_enquadramento(padrao):
         return clinica_profissional if store.cenario_local_ativo in ("saude_recepcao", "saude_atendimento") else padrao
@@ -120,8 +128,7 @@ init python:
         arquivo = cenario_arquivo(local)
         if not renpy.loadable(arquivo):
             raise Exception("Cenário ainda não entregue: " + arquivo)
-        renpy.scene()
-        renpy.show("bg", what=cenario_cobrir(arquivo))
+        cenario_mostrar(arquivo)
         store.cenario_local_ativo = local
         cenario_servico_mostrar()
 

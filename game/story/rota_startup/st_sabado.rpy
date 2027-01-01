@@ -120,7 +120,7 @@ label st_sabado_visita(alvo):
     $ set_time(15, 0)
     $ favor_iniciar(alvo["favor"])
     $ localidades_conteudo_limpar()
-    scene expression "bg " + favor_sala_bg(_st_info["poi"], 4) as bg
+    $ cenario_mostrar("bg " + favor_sala_bg(_st_info["poi"], 4))
     with fade
     call expression alvo["label"] pass (etapa=alvo["arg"]) from _st_sabado_favor
     $ _st_foi = _return
@@ -214,7 +214,7 @@ label st_sabado_domingo:
     if "danilo" in st_sabado_faltou():
         $ time_at_least(14, 0)
         $ cam25_corta()
-        scene expression "bg " + favor_sala_bg("favor_aterro", 4) as bg
+        $ cenario_mostrar("bg " + favor_sala_bg("favor_aterro", 4))
         show copa_danilo a_papel at planos_pessoa(1310, 1105, 0.62)
         with fade
         "{i}À tarde, a chuva empurra você para o abrigo do Aterro. Um rapaz de prancheta acena. É o Danilo, o do papel.{/i}"

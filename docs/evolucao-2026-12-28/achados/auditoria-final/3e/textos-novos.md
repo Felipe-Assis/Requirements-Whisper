@@ -1,0 +1,614 @@
+## game/data/ligacoes.rpy
+- 6 min
+- É a Vó. Ela quase nunca liga.
+- A farmácia cobrou o remédio duas vezes, e ela queria saber se era o seu sistema.
+- A tela do posto apagou, e ela queria saber se foi a moça.
+- O telefone dela estava mudo, e o aviso dizia “resolvido”.
+- Número desconhecido
+- Padaria ({nome})
+- 1 min
+- Número desconhecido. É daqui do bairro.
+- Ele estava na padaria, sem chave e sem celular.
+- Era o {nome}, com o telefone da padaria.
+- Lorena está ligando do andar de cima.
+- Ela pediu gelo. A música estava mais alta do que ela.
+- Ela queria gelo no terraço.
+- Davi está ligando. É sábado.
+- Ele testou o gasto no túnel, e a ligação caiu na melhor parte.
+- O gasto apareceu uma vez só.
+- O gasto apareceu uma vez só. O total demorou.
+- Ele estava testando um negócio no ônibus.
+- 2 min
+- Vinícius está ligando. Num domingo.
+- Ele achou que estava falando com a mãe.
+- Era para a mãe dele.
+- Heitor está ligando.
+- Alguém esqueceu um guarda-chuva preto na festa.
+- Ele procurava o dono de um guarda-chuva.
+- César está ligando.
+- Ele ensaiou um paciente de sessenta anos.
+- Era trote. Um trote de trabalho.
+- Ambulatório
+- No viva-voz da cozinha
+- Joice perguntou do arroz. Sônia saiu do balcão e veio.
+- A voz vem de longe
+- Jorge está ligando.
+- Ligou sem querer. O telefone estava no bolso.
+- Edson está ligando. O toque ecoa no saguão.
+- Ele queria saber se a mudança do Compasso passou.
+- Ingrid está ligando. A luz já está apagada.
+- Ela ligou para saber quem ainda estava de pé.
+- Era para ninguém atender mesmo.
+- Davi está ligando. É domingo.
+- Vinícius está ligando. Antes das oito.
+- Ele diz que não ligou. Então foi a Neide.
+
+## game/data/recados_semanais.rpy
+- apaguei um almoço e o outro ficou. O total bateu com a planilha 😂
+- então a planilha perdeu o emprego?
+- calma! Ela só ganhou um estagiário kkk
+- que bom. Agora almoça uma vez só
+- aí já é pedir demais 😂
+
+## game/logic/ligacoes.rpy
+- semana {n}
+- A ligação ainda está aberta.
+- Tocou, e você não atendeu.
+
+## game/scripts/mechanics/chat_screen.rpy
+- Ligar de volta
+
+## game/scripts/mechanics/contacts_screen.rpy
+- semana {n}
+- Ligar de volta
+
+## game/scripts/mechanics/ligacoes_telas.rpy
+- chamando
+- Agora não
+- Atender
+- A ligação caiu
+- Ligando para {nome}
+- Em ligação com {nome}
+- Chamando…
+- Viva-voz desligado
+
+## game/scripts/mechanics/outras_vagas_telas.rpy
+- Almoço · semana passada
+- Almoço · semana passada, igual
+- Café · ontem
+- Ônibus · hoje
+- Nome
+- Pessoa Gama (fictícia)
+- Nascimento
+- Nome da mãe
+- Mãe da Pessoa Gama (fictícia)
+- E se a ficha ficar pela metade?
+- Se a médica sair antes de terminar a ficha do paciente, quando voltar precisa encontrar tudo o que já tinha digitado.
+- Reabrir não apaga o que foi tentado
+- No Compasso, quando alguém reabre o chamado, ainda dá para ler a solução anterior. Assim a equipe sabe o que já tentou.
+- Opa. Ele perguntou. Antes não perguntava.
+- Cancelou e ficou tudo no lugar. Gostei.
+- Agora são {valor}. Dá para voltar atrás?
+- Voltou! Igual a Ctrl+Z da planilha.
+- Entrou uma vez só. Milagre.
+- Tá vendo? Dois almoços. Eu almocei uma vez só.
+- Celular do {nome}
+- Demonstração
+- Os gastos são de exemplo. Exclua um almoço, cancele, desfaça ou lance outro gasto, e confira o total.
+- Devolver o celular
+- O {nome} queria apagar um dos almoços, mas tinha medo de apagar o errado. Agora ele pode conferir antes de confirmar e desfazer se precisar.
+- Notebook
+- Fechar
+- Dá para desfazer a exclusão?
+- Semana 7, na cozinha de casa
+- O que você viu
+- No seu projeto
+- Guardar esta linha
+- Deixar para lá
+- Página pública do ByeByeFumo
+- Voltar à cozinha
+- Sistema para acompanhar quem quer parar de fumar, feito com o Instituto de Saúde Respiratória.
+- Demonstração: esta ficha é inventada
+- Ficha em andamento, {n} de 3 campos preenchidos
+- Abrir de novo
+- Tocar para preencher
+- Fechar no meio
+- Você fechou sem salvar.
+- A ficha voltou como estava.
+- O que você vê aqui
+- A ficha guarda o que já foi preenchido. Se alguém sai no meio, volta para o mesmo ponto.
+- O que não aparece
+- Nome, consulta ou número de paciente. O sistema de verdade só abre para a equipe de saúde.
+- Notícias da cidade
+- Grupo Vértice troca aos poucos um sistema de 2008
+- A central de atendimento interno do Grupo Vértice prepara um módulo novo para acompanhar chamados de funcionários.
+- Ele se chama Compasso e vai funcionar ao lado do sistema antigo, que continua ligado. A ideia é que quem abre um chamado saiba o que foi feito.
+- É de uso dos funcionários. Quem é de fora não tem acesso.
+- Dá para experimentar?
+- A torre do Grupo Vértice, no Centro
+- O {nome} tinha dois almoços iguais na lista, e o total contava os dois. Na demonstração, dá para escolher um gasto e excluir.
+- Na página do ByeByeFumo, a ficha guarda o que já foi preenchido. Quem sai no meio volta para o mesmo ponto.
+- O Compasso vai funcionar ao lado do sistema antigo, que continua ligado. Quem abre um chamado vai saber o que foi feito.
+- O que a pessoa fez não pode sumir
+- No GranaGo, quem apaga um gasto precisa ver qual é, confirmar e poder desfazer. O total tem que acompanhar.
+- Agora sim, um almoço só. Foi o que eu comi!
+- Ô, um deles era de verdade! Agora parece que eu não almocei.
+- Conversa com {nome}, em casa
+- Guardado na semana 7
+- Os dois são da semana passada. A demonstração não repete mais, mas não apaga sozinha o que já entrou.
+- Guardar é escolha sua. Fica em Documentos, aqui no notebook, e em Notas, no celular.
+
+## game/scripts/mechanics/print_riscado.rpy
+- O biscoito entrou duas vezes. Risquei onde eu vi.
+- O total
+- Quanto você esperava ver?
+- Os dois biscoitos
+- O botão de lançar
+- Ele não mostrou que salvou, né?
+- Lembra disso aqui? Na cópia de teste ele já entra uma vez só.
+- A conexão caiu e a ficha voltou em branco. Risquei onde eu vi.
+- O aviso de baixo
+- Quando esse aviso aparece, ainda dá tempo de salvar ou a ficha já sumiu?
+- Os campos vazios
+- Quanto a médica já tinha escrito ali?
+- O botão Salvar
+- Ninguém chegou a tocar em Salvar, né? E não apareceu aviso nenhum de que a pessoa ia perder o que já tinha preenchido.
+- Lembra disso aqui? Na cópia nova a ficha volta de onde parou.
+- O 48213 aparece como resolvido, mas não dá pra saber o que fizeram. Risquei onde eu vi.
+- A situação
+- Resolvido por quem, e com base em quê?
+- A solução em branco
+- Esse campo aceita três espaços. Sempre aceitou.
+- O atendente
+- Ninguém assinou? Aí não dá nem pra perguntar.
+- Lembra disso aqui? No Compasso, sem a solução ele não fecha.
+- Total do mês
+- Lançar gasto
+- ByeByeFumo, cópia de teste
+- Cadastro de pacientes
+- Salvar
+- A ficha voltou como estava.
+- A conexão caiu. A ficha está em branco.
+- Compasso, cópia de teste
+- SGC, Sistema de Gestão de Chamados
+- Chamado 48213
+- Situação
+- Resolvido
+- Atendente
+- Solução
+- Escreva o que foi feito para poder resolver.
+- Tirar print
+- Print para a equipe
+- Fechar
+- Captura do aplicativo. Os botões ao lado também marcam.
+- Risque onde está o problema, com o mouse ou o dedo. Ou escolha aqui:
+- Você marcou: {area}
+- Mandar no grupo
+- Apagar o risco
+- Agora não
+- O print foi para o grupo.
+- Voltar
+- Os dois de sete reais, um embaixo do outro. Você tocou duas vezes em Salvar?
+- e mais {n}
+
+## game/story/act1_descoberta/scene_1_quarto.rpy
+- E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta.
+
+## game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy
+- {i}Perto da porta, um guarda-chuva preto pendurado. Na etiqueta há uma lista de nomes. Ao lado do seu está escrito: ‘não atendeu’.{/i}
+- {i}Perto da porta, um guarda-chuva preto pendurado, com uma etiqueta: ‘Dono localizado na quinta ligação.’{/i}
+
+## game/story/encontros_semana7.rpy
+- O número está no verso da receita.
+- Ligar e deixar no viva-voz
+- Mandar uma foto da panela
+- {i}Você ainda está na escada do casarão, de mochila nas costas, quando [NOME_ST_CEO] chama lá de cima.{/i}
+- {i}Você já está com a mochila nas costas quando [NOME_ST_CEO] aparece do lado da mesa.{/i}
+- Ainda bem que eu te peguei! Dá um pulo aqui no fundo? Tô brigando pra fazer o texto caber em 80 caracteres.
+- {i}Ele vai na frente, já resmungando o texto. Você larga a mochila e vai atrás.{/i}
+- Tranquilo! Amanhã eu tento cortar mais umas letras desse texto. Descansa.
+
+## game/story/ligacoes.rpy
+- {i}Domingo, sete da noite. Você está de fone, com o notebook no colo. O celular acende.{/i}
+- Ele espera. Dá para ouvir alguém pedindo pão francês.
+- \"Prova que é você. Que primo seu dirige?\"
+- (telefone) Nenhum! O Léo nem dirige! Tá, essa foi boa. Agora desce, que eu tô na padaria sem chave e sem celular.
+- Ir até a janela
+- {i}Do outro lado da rua, [NOME_NPC_ROOMMATE] está encostado no balcão da padaria, com um telefone de fio no ouvido. Ele levanta o saco de pão.{/i}
+- (telefone) Tá me vendo? Sou eu, o do pão. Saí sem a chave e sem o celular, os dois.
+- \"Já tô descendo.\"
+- (telefone) Já? Você nem perguntou nada! E se fosse golpe? Não, desce, desce, que o pão tá esfriando.
+- (telefone) E anda, que o moço quer o telefone dele de volta.
+- {i}Você desce, abre o portão, e os dois sobem com o pão ainda quente.{/i}
+- Toquei o interfone umas cinco vezes, você tava de fone, né? Aí eu liguei pra mim mesmo, pra ver se você ouvia.
+- {i}Em cima da mesa, o celular dele mostra oito chamadas perdidas, todas da padaria.{/i}
+- O seu número eu só sei de cor por causa do pix do mercado.
+- {i}O número chama mais duas vezes e desiste. Vinte minutos depois, batem na porta.{/i}
+- Era eu! Saí sem chave e sem celular. Fiquei vinte minutos acenando pra essa janela, e quem acenou de volta foi a vizinha.
+- Foi ela que abriu o portão. O pão esfriou, mas eu guardei o seu.
+- {i}Aqui embaixo o casarão já está vazio, e a música vem do terraço. O celular toca antes da escada.{/i}
+- (telefone) Traz gelo!
+- A música está mais alta do que ela.
+- \"O quê?\"
+- (telefone) Gelo! Ge-lo! O da cozinha!
+- \"Quanto gelo?\"
+- (telefone) Não tô ouvindo nada! Se você ouviu, traz!
+- \"Já tô subindo.\"
+- (telefone) Subindo com o quê?
+- {i}Ela desliga. No congelador tem duas fôrmas cheias e um saco de pão de queijo com o nome do [NOME_ST_MOBILE].{/i}
+- {i}Sábado, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}
+- (mensagem) era nada não, tava testando um negócio no ônibus. dorme aí
+- (telefone) Fala! Te acordei? Pô, te acordei. É rápido, eu tô no ônibus com o beta aberto.
+- Dá para ouvir o motor e uma campainha de parada.
+- \"São sete da manhã, [NOME_ST_MOBILE].\"
+- (telefone) Sete e vinte! É que depois enche, e em pé eu não consigo nem digitar.
+- \"Tá. O que você tá testando?\"
+- (telefone) O túnel! Vou lançar a passagem lá dentro, sem sinal nenhum.
+- (telefone) Quatro e trinta, ida. Lancei. Agora é só sair do túnel e ver se ele aparece uma vez ou duas.
+- (telefone) Ó, tá clareando ali na frente. Voltou o sinal. Apareceu u...
+- {i}A ligação cai.{/i}
+- Um ou dois?
+- Ligar de volta
+- Virar para o lado e dormir
+- {i}Você acorda às nove e meia. Tem uma mensagem.{/i}
+- (mensagem) UM!! apareceu um só. e vc dormiu né kkk
+- (telefone) Um! Apareceu um só! Quatro e trinta, uma vez, bonitinho.
+- Ele está tão feliz que o ônibus inteiro deve estar sabendo.
+- \"E o total, mudou?\"
+- (telefone) O total... tá igual. Deve ser o sinal ainda. Pera, fechei e abri. Foi, agora foi!
+- \"Boa! Agora posso dormir?\"
+- (telefone) Pode, pode. Foi mal, viu? Segunda eu te pago um café.
+- {i}Domingo, oito e meia da noite.{/i}
+- {i}Na conversa aparece \"Áudio apagado\". Depois, outra linha.{/i}
+- (mensagem) Ignora, era pra minha mãe
+- (telefone) Oi, mãe, sou eu. Escuta, na quinta não precisa levar nada, tá? Vai ter comida lá.
+- Ele nem respirou para você falar.
+- \"[NOME_ST_CEO], você ligou errado.\"
+- Deixar ele falar
+- (telefone) Não é piquenique, mãe, é uma apresentação. Eu guardei lugar na frente pra você, no corredor.
+- (telefone) E se for filmar, vira o celular de lado. De lado, mãe. Na formatura eu fiquei parecendo uma porta.
+- (telefone) Mãe? Você tá quieta. Você nunca fica quieta.
+- Agora ele parou.
+- \"Não é a sua mãe.\"
+- (telefone) Ai, não. Quanto você ouviu?
+- \"De lado. Anotado.\"
+- (telefone) Ai, não. Você ouviu tudo, né?
+- Ele espera a resposta com medo.
+- \"Desde a comida.\"
+- (telefone) Tudo, então. Ela vai levar do mesmo jeito, eu só falo pra depois poder dizer que falei.
+- \"Quase nada.\"
+- (telefone) Mentira, mas obrigado.
+- \"Ela vai gostar do lugar na frente.\"
+- (telefone) Vai. Na formatura ela pegou dois ônibus e chegou antes de mim.
+- (telefone) Ficou um guarda-chuva aqui. Preto, cabo torto. É seu?
+- Ele espera.
+- \"Não é meu.\"
+- (telefone) Certo. Vou ligar para o próximo.
+- \"Boa noite, [NOME_DEVELOPER_PROJECT].\"
+- (telefone) Boa noite. É seu?
+- {i}Você diz que não.{/i}
+- (telefone) Certo.
+- \"Você tá ligando pra todo mundo?\"
+- (telefone) Em ordem alfabética. Já foram três.
+- {i}Ele desliga. A ligação durou catorze segundos.{/i}
+- {i}Domingo à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}
+- (mensagem) Era trote
+- (mensagem) Um trote de trabalho
+- (telefone) Boa noite. Eu sou um paciente. Tenho sessenta anos.
+- Ele fez uma voz grossa. Mais ou menos.
+- \"[NOME_DEVELOPER_TEST], tá aparecendo o seu nome.\"
+- (telefone) Não tá. ... Tá? Droga. Tá, finge que não tá, que eu preciso ensaiar.
+- \"Pois não. Desde quando o senhor fuma?\"
+- (telefone) Ótima pergunta. Desde... os quinze! Quinze. Anota isso.
+- \"Sessenta anos e já tá ligando a essa hora?\"
+- (telefone) O paciente não é bravo, tá? É só confuso. Me pergunta desde quando eu fumo.
+- Ele está esperando a próxima pergunta.
+- \"E quantos por dia?\"
+- (telefone) Vinte. Não, dez. E se ele falar vinte e depois mudar pra dez? Ah, essa eu vou usar.
+- \"E o senhor já tentou parar?\"
+- (telefone) Três vezes. Duas foram na segunda-feira. Olha, tô ficando bom nisso.
+- (telefone) Valeu, viu? E não conta pro [NOME_DEVELOPER_CODING] que eu tô ensaiando.
+- (no viva-voz) Ambulatório, boa noite. Nome completo, por favor.
+- [NOME_SAUDE_NPC_RECEPCAO]? É a [NOME_JOICE], do arroz.
+- (no viva-voz) Ih, atendi no automático. O que foi que aconteceu com o arroz?
+- A colher tá em pé.
+- As duas esperam você falar alguma coisa.
+- \"Em pé sozinha, [NOME_SAUDE_NPC_RECEPCAO].\"
+- (no viva-voz) Sozinha? Faz assim: desliga o fogo e não encosta mais.
+- \"Dá pra salvar?\"
+- (no viva-voz) Se a colher cair, dá. Desliga esse fogo.
+- (no viva-voz) Eu tô saindo do balcão agora. Passo aí.
+- {i}Ninguém diz alô. Tem um zumbido de ar-condicionado e uma cadeira de rodinha indo e voltando.{/i}
+- (telefone, de longe) Contei para eles, Neide. Março.
+- Ele não sabe que ligou.
+- Desligar
+- {i}Você desliga devagar, como se fizesse barulho.{/i}
+- \"[NOME_CO_LEGADO]?\"
+- Continuar ouvindo
+- (telefone, de longe) Ficou todo mundo quieto. Depois teve bolo.
+- (telefone, de longe) A senhora fica com quem, hein? O [NOME_CO_DEV] tem mão boa. Aperta tudo, mas tem mão boa.
+- {i}Um bipe. Depois outro.{/i}
+- (telefone, de longe) Não apita para mim, que eu ainda não fui.
+- A cadeira parou.
+- {i}Barulho de pano. A voz fica perto de repente.{/i}
+- (telefone) Quem está aí? ... É você. Eu não liguei, o telefone estava no bolso.
+- O telefone diz que eu te liguei na sexta. Eu não liguei. Então foi a Neide.
+- O telefone diz que eu te liguei na sexta, por um minuto. Desculpe o minuto.
+- Ele olha para a tela do celular, desconfiado.
+- \"Foi a Neide que ligou.\"
+- Ela faz isso.
+- \"Ouvi um pedaço. Não contei para ninguém.\"
+- Então não conte ao [NOME_CO_DEV] que ele tem mão boa. Estraga.
+- Obrigado. A Neide também é discreta.
+- {i}Dez para o meio-dia. Vocês três descem para almoçar. No saguão ninguém fala, todo mundo olha para o próprio crachá.{/i}
+- Era o [NOME_CO_SOLICITANTE]? Ele vai ligar para a central em três, dois...
+- A Neusa já sabe o que dizer. Vamos almoçar.
+- (telefone) Fala! Tá me ouvindo? Eu tô na estrada! Passou? A mudança do Compasso, passou?
+- {i}Você afasta o telefone da orelha. A recepcionista levanta a cabeça.{/i}
+- O saguão inteiro está esperando a resposta.
+- \"Passou.\"
+- (telefone) O quê? Cortou! Passou ou não passou?
+- Passou, [NOME_CO_SOLICITANTE].
+- (telefone) Quem falou?
+- \"O aviso sai às duas.\"
+- (telefone) Às duas eu tô sem sinal! Fala agora, que eu não conto pra ninguém!
+- Passou, [NOME_CO_SOLICITANTE]. E você acabou de contar para o prédio.
+- \"Te ligo já.\"
+- {i}Você desliga. O saguão volta a olhar para os crachás.{/i}
+- Isso tava no viva-voz?
+- Não.
+- {i}Na calçada, você liga de volta.{/i}
+- (telefone) Agora sim, parei o carro. E aí, passou?
+- Dá para ouvir o pisca-alerta.
+- \"Passou. O aviso sai às duas.\"
+- (telefone) Aí sim! Então às duas eu finjo que não sabia. Valeu, viu?
+- \"Passou. Sem nenhuma pergunta.\"
+- (telefone) Nenhuma? Eu fazia umas três. Mas tá bom, valeu!
+- \"Passou. Fizeram duas perguntas.\"
+- (telefone) Só duas? Eu fazia umas três. Mas tá bom, valeu!
+- {i}Quinta, dez e quarenta da noite. Amanhã é a noite da implantação.{/i}
+- {i}O telefone para. Não chega mensagem nenhuma.{/i}
+- (telefone) Você atendeu.
+- Ela parece decepcionada.
+- \"Aconteceu alguma coisa?\"
+- (telefone) Aconteceu. São vinte para as onze e você está com o telefone na mão.
+- \"Você também tá acordada.\"
+- (telefone) Eu estou trabalhando. Falta só você na lista, depois eu durmo.
+- \"Eu tava quase dormindo.\"
+- (telefone) Quase não entra no checklist.
+- {i}Segunda, sete da manhã. Você está de fone, separando as coisas da semana. O celular acende.{/i}
+- (telefone) Oi, sou eu! Tô ligando da padaria. Troquei... Não, pô, não troquei de número! Ih, comecei mal, né?
+- {i}Domingo, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}
+- {i}Segunda, sete e meia da manhã.{/i}
+- (telefone) Errado como, mãe? Pera aí, deixa eu ver pra quem eu... Ai, meu Deus. Eu te chamei de mãe, né?
+- (telefone) Peraí, que eu vou conferir o nome dessa vez. Agora sim, é ela! Bom dia, viu? Desculpa te ligar tão cedo!
+- (telefone) Peraí, que eu vou conferir o nome dessa vez. Agora sim, é ela! Boa noite, viu? Desculpa te ligar no domingo!
+- {i}Segunda à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}
+- {i}Você ainda está escolhendo pra quem mandar mensagem quando o celular toca.{/i}
+- (telefone) Bom, já que a gente tá aqui, boa noite. A Neide também tá mandando um boa-noite.
+- Meu telefone diz que eu falei com você na sexta à noite. Engraçado. Eu lembro de ter puxado a cadeira pra conversar com a Neide.
+- (telefone) Faz o seguinte. Deixa o telefone lá na cozinha e vai dormir. Boa noite.
+
+## game/story/outras_vagas.rpy
+- Ele empurra o celular pela mesa, sem soltar.
+- \"Deixa eu ver esse almoço repetido.\"
+- \"E a planilha, você abandonou?\"
+- O café dele esfria do lado da pia.
+- \"Então me empresta o celular.\"
+- \"Fica com a planilha, [NOME_NPC_ROOMMATE].\"
+- Fico. Se der errado, pelo menos o erro é meu. Mas aperta aí, vai. Você mexe com isso o dia inteiro.
+- O celular chega mais perto.
+- \"Tá bom, me empresta.\"
+- \"Hoje não. Termina o seu café.\"
+- Agora não
+- Justo. O app fica aqui, e o almoço duplicado também.
+- {i}Já no quarto, você abre o notebook para fechar a semana.{/i}
+- Lembra das outras vagas que saíram no mesmo dia da sua? Fui atrás pra ver no que deram.
+- O notebook dele está aberto do lado do escorredor.
+- \"E o ByeByeFumo?\"
+- \"E o do Grupo Vértice?\"
+- Esse é de uso interno. A gente não entra. Só achei uma notícia.
+- Ele já está com a página aberta.
+- \"Me mostra a notícia.\"
+- \"Então abre o ByeByeFumo.\"
+- De boa. Vou é lavar essa caneca.
+- Ele deixa o notebook virado para você.
+- \"Mostra a do Grupo Vértice também.\"
+- \"Abre o ByeByeFumo também.\"
+- \"Boa noite, [NOME_NPC_ROOMMATE].\"
+- Boa noite. E apaga a luz do corredor!
+- Lembra daquele GranaGo que eu baixei? Semana passada ele contou meu almoço duas vezes, pô. Olha o que já dá pra fazer nessa demonstração.
+- Abandonar? A planilha continua mandando. Me mandaram esse link hoje e eu só quero ver se o GranaGo aprendeu a fazer a conta.
+- Se eu fosse a médica, a primeira coisa que eu ia perguntar era se podia fechar isso aí pra ir almoçar.
+- Esse sistema é de 2008, pô. Imagina a quantidade de gente que usa isso todo dia.
+
+## game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy
+- Liguei para você ontem e ninguém atendeu. Ótimo.
+- Você atendeu ontem. O [NOME_CO_DEV] atendeu no primeiro toque, então você não ficou em último.
+
+## game/story/rota_startup/evolucao_vinicius.rpy
+- {i}Na primeira fila, no corredor, uma senhora filma tudo com um pote de bolo no colo.{/i}
+- Olha lá o bolo no colo dela! Eu liguei de novo, falei que ia ter comida. Adiantou muito, né?
+- Olha o bolo no colo dela! E o celular em pé! Eu liguei de novo, expliquei as duas coisas direitinho. Tá vendo como ela me escuta?
+
+## game/story/rota_startup/st_14_comemoracao.rpy
+- Oxe, liguei e ninguém atendeu. Agora é guaraná quente pra todo mundo.
+- Primeiro, obrigada. Segundo, você ouviu ou adivinhou?
+- {i}Você desce correndo, pega as duas fôrmas e volta a tempo de salvar o guaraná.{/i}
+- {i}Você puxa o balde de gelo que trouxe da cozinha.{/i}
+
+## game/story/rota_startup/st_17_testes_seguranca.rpy
+- (mensagem) pô, eu vi isso no sábado. vc até perguntou. eu botei a culpa no túnel
+- Ele viu? Primeiro eu brigo com o túnel, segundo eu brigo com ele.
+- {i}Você manda uma mensagem pro [NOME_ST_MOBILE] contando o que aconteceu com o total.{/i}
+- A Lorena achou um erro: o gasto entra na lista, mas o total só muda depois de fechar e abrir o app
+- (mensagem) pô, eu vi isso no domingo. vc até perguntou. eu botei a culpa no túnel
+- {i}Você vira a tela pra [NOME_ST_QUALIDADE] ler.{/i}
+
+## game/story/vo.rpy
+- Vó
+- Sua avó. Escreve pouco e manda áudio.
+- Guarda um mamão pra mim
+- Guardo um. Vem logo, que o passarinho já achou.
+- Tá certo, vó. É computador
+- Viu? Eu falei.
+- E os mamões?
+- Os que ficaram tão verdes ainda. Mês que vem, se o passarinho deixar.
+- Que bom, vó!
+- Já dá, vó. E se riscar o errado, dá pra voltar
+- Vou falar pra ela. Agora ela risca até o aluguel.
+- Quarenta e dois reais! Boa, vó
+- Boa nada, era meu.
+- Pagam, vó. Tem bolsa todo mês
+- Viu? Eu falei pra ela.
+- Pagam! Já anotei até o café
+- Então anota o mamão também, que esse é de graça.
+- O que deu na farmácia?
+- Cobraram o remédio duas vezes. Levei as notinhas e devolveram.
+- Por enquanto é só aqui no Instituto, vó
+- Vou falar pra ela. Até lá eu levo o papel.
+- Guarda bem esse papel, hein?
+- Tá na gaveta, junto das contas.
+- Fala pra ela ir anotando
+- Já tá anotando. Deu duas folhas.
+- A senhora me arrumou serviço, foi?
+- Arrumei. O posto abre às sete.
+- E dessa vez a tela não apagou?
+- Apagou nada. E se apagasse, eu tinha o papel.
+- O que deu no posto?
+- A tela apagou e eu contei tudo de novo. Agora levo num papel.
+- Fala pra ela guardar o número do primeiro chamado
+- Já falei. Tá na geladeira dela, com ímã.
+- Telefone não é comigo, vó
+- Eu sei. Mas ela já se animou.
+- E ele achou?
+- O dia inteiro mesmo
+- Coitado desse povo.
+- O que deu no telefone?
+- Ficou mudo e eles diziam que tava resolvido. Liguei até voltar.
+- Mandar só um coração
+- Oi, é a vó. Tô aqui no quintal. Sabe o mamoeiro que o vento quebrou? Soltou folha. Uma só. Não, duas, tem outra aqui atrás. Bom, vou entrar que tá ventando. Um beijo.
+- {i}Domingo de manhã. O celular vibra em cima da cama.{/i}
+- Chamada perdida
+- {i}O celular para. A chamada perdida fica na lista, e dá para ligar de volta.{/i}
+- {i}Você procura um canto mais quieto.{/i}
+- (telefone) Alô? Ah, é você! Que bom. Deixa eu te perguntar uma coisa.
+- (telefone) Alô? Oi, sou eu. Deixa eu te perguntar uma coisa, você que entende disso.
+- (telefone) Alô? Onde é que a gente tava? Ah, a farmácia.
+- (telefone) A farmácia me cobrou o remédio duas vezes. Eu voltei lá e o moço falou que foi o sistema. É nesse que você mexe?
+- Ela espera, com o rádio ligado lá no fundo.
+- \"Não, vó. O meu é de anotar gasto. Mas ele também anotava o almoço duas vezes.\"
+- (telefone) Ah, igual ao homem da venda! Eu virava as costas e ele anotava o pão outra vez. Só que era caderneta, eu pegava o lápis e riscava. Nesse dá pra riscar?
+- Ela quer mesmo saber.
+- \"Ainda não. É isso que a gente tá fazendo.\"
+- (telefone) Então faz ele perguntar antes, que uma vez eu risquei o pão certo e fiquei devendo.
+- \"Vai dar. O difícil é a conta bater depois.\"
+- (telefone) É, isso é. Eu riscava e esquecia de tirar da soma, aí no fim do mês ninguém se entendia.
+- \"Vó, tenho que ir.\"
+- (telefone) E quando a pessoa explica mal? Porque eu explico mal.
+- Dá para ouvir ela puxando uma cadeira.
+- \"Aí eu peço pra contar do começo. Conta a senhora.\"
+- (telefone) Do começo? Eu passei o cartão, a maquininha ficou rodando, rodando, e ele falou pra passar de novo. Eu passei. Ah... foi aí, né?
+- \"Todo mundo explica mal. Eu vou perguntando.\"
+- (telefone) Pois o moço não perguntou nada. Falou que foi o sistema e chamou o próximo.
+- \"É coisa de computador, vó. Depois eu te explico.\"
+- (telefone) Mas é difícil ou é chato?
+- Ela não está brincando.
+- \"É chato de contar por telefone.\"
+- (telefone) Então você me conta quando vier. E traz o computador, que eu quero ver.
+- \"Tá bom. É um app de gasto que anotava o almoço duas vezes.\"
+- (telefone) Ué, igual à farmácia! E você ia me deixar sem saber?
+- (telefone) Então amanhã eu volto lá com as duas notinhas.
+- (telefone) Alô? Oi, sou eu. Deixa eu te perguntar uma coisa.
+- (telefone) Alô? Onde é que a gente tava? Ah, o posto.
+- (telefone) Eu fui no posto, a moça escreveu tudo que eu contei, e a tela apagou. Aí eu contei de novo, desde a operação de 82. Será que ela apertou alguma coisa?
+- \"Acho que não foi ela, vó. No consultório daqui acontece igual.\"
+- (telefone) Ah, então não é só lá. E esse que vocês tão fazendo guarda? Se parar no meio?
+- (telefone) Então fala pra eles porem no posto também, que eu já não lembro nem de metade daquela operação.
+- \"A médica pediu isso. Ainda falta fazer.\"
+- (telefone) Então capricha, viu? Porque eu não conto aquilo uma terceira vez.
+- \"Eu pergunto pra médica o que atrapalha e escrevo pro pessoal fazer.\"
+- (telefone) E ela conta? Médico não conta nada pra gente.
+- \"Eu pergunto da última consulta. O que a moça fez depois que apagou?\"
+- (telefone) Ligou de novo e perguntou meu nome. Meu nome ela sabe, eu tô lá toda terça! Então... ela também não tava vendo mais nada, né?
+- \"Conta. Ela perdeu uma consulta inteira e contou tudo.\"
+- (telefone) Coitada. Igual à moça do posto, então.
+- \"Tá bom. É pra médica não perder o que escreveu na consulta.\"
+- (telefone) Ué, igual ao posto! E você ia me deixar sem saber?
+- (telefone) Então na terça eu levo tudo escrito num papel.
+- (telefone) Alô? Oi, sou eu, do celular.
+- (telefone) Alô? Onde é que a gente tava? Ah, o telefone.
+- (telefone) O telefone de casa tá mudo desde quinta, e me mandaram uma mensagem que já tá resolvido. Eu tiro do gancho e não faz nada! É aí que você trabalha?
+- \"Não é aqui, vó. Mas aqui também tem chamado que aparece resolvido e não diz o que fizeram.\"
+- (telefone) Ah, então é assim mesmo? Porque eu liguei de novo e me deram outro número. Já tô no terceiro.
+- \"Hoje é assim. A gente quer que dê pra reabrir o mesmo.\"
+- (telefone) Com tudo que eu já falei lá dentro? Porque eu falei bastante.
+- \"É. Quem atende depois nem sabe do primeiro.\"
+- (telefone) Pois é! Eu já contei do poste três vezes.
+- \"Eu pergunto pra quem abriu o chamado e pra quem atendeu, e escrevo o que tem que mudar.\"
+- (telefone) Pros dois? E não dá briga?
+- \"Às vezes. O que a senhora falou quando ligou?\"
+- (telefone) Que tava mudo desde quinta, por causa do poste. Ele falou \"vamos verificar\". E... é, ele não perguntou mais nada.
+- \"Dá. Por isso eu pergunto separado.\"
+- (telefone) Faz bem. Eu fazia assim com os meninos quando quebravam alguma coisa.
+- \"Tá bom. É pra pessoa saber o que fizeram no chamado dela.\"
+- (telefone) Ué, é isso que eu tô perguntando! E você ia me deixar sem saber?
+- (telefone) Então eu vou ligar pra lá com o primeiro número na mão.
+- (telefone) Olha, vou desligar que tem passarinho no mamoeiro. Tchau, meu bem. Um beijo.
+- (telefone) Vai, vai. Outra hora a gente termina.
+- Devolveram! Quarenta e dois reais. Contei pra vizinha que você faz um que anota gasto. Ela quer saber se já dá pra riscar.
+- Devolveram! E colhi o primeiro mamão. Tá um doce. A vizinha perguntou o que você faz aí e eu falei “computador”.
+- Era só por causa da farmácia, já resolvi. Colhi o primeiro mamão. Tá um doce.
+- Levei tudo num papel e a moça até tirou cópia. Falei que o seu é pra ninguém ter que contar a operação duas vezes. Ela perguntou se chega lá no posto.
+- Levei tudo num papel. Falei pra moça que você pergunta pra médica o que atrapalha. Ela disse que a lista dela é grande e que é pra você ir lá.
+- Levei tudo num papel e a moça até tirou cópia. E colhi o primeiro mamão. Tá um doce.
+- Era só por causa do posto, já resolvi. Colhi o primeiro mamão. Tá um doce.
+- Voltou! Liguei com o número do primeiro chamado e o rapaz leu tudo. Contei pra vizinha que você cuida disso aí. Ela também tem um telefone mudo.
+- Voltou! Liguei e perguntei o que eles tinham feito. O rapaz ficou procurando. Falei que você pergunta isso o dia inteiro.
+- Voltou! E colhi o primeiro mamão. Tá um doce. A vizinha perguntou o que você faz aí e eu falei “computador”.
+- Era só por causa do telefone, já voltou. Colhi o primeiro mamão. Tá um doce.
+- {i}O celular vibra. É um áudio da Vó.{/i}
+- Achou! Era no poste aqui da rua. Eu já tava desconfiada.
+- {i}Segunda de manhã, antes de você sair. O celular vibra em cima da cama.{/i}
+- {i}Ela tinha perguntado se é nesse sistema que você mexe.{/i}
+- \"Eu nem mexo nesse, vó. Eu ouço quem usa o aplicativo, pergunto onde deu problema e anoto tudo pro pessoal que vai consertar.\"
+- {i}Ela tinha perguntado se no seu dá para riscar.{/i}
+- {i}Ela tinha perguntado o que você faz quando alguém explica mal.{/i}
+- {i}Ela tinha perguntado se é difícil ou se é chato.{/i}
+- {i}Ela tinha perguntado se foi a moça que apertou alguma coisa.{/i}
+- {i}Ela tinha perguntado se o de vocês guarda o que ficou no meio.{/i}
+- \"A ideia é guardar o que a médica já escreveu e mostrar pra ela o que falta.\"
+- {i}Ela tinha perguntado se a médica conta mesmo.{/i}
+- {i}Ela tinha perguntado se é aí que você trabalha.{/i}
+- {i}Ela tinha perguntado se é assim mesmo, com um número novo a cada ligação.{/i}
+- {i}Ela tinha perguntado se perguntar para os dois não dá briga.{/i}
+- Devolveram! Dessa vez eu contei tudo pro moço, desde a hora que passei o cartão. Ele achou na hora! Aí a vizinha perguntou se te pagam. Eu falei que pagam. Pagam, né?
+
+## game/logic/namoro.rpy
+- O sábado já começou.
+
+## game/scripts/mechanics/epilogo_vivo.rpy
+- Você e o {nome} viram uma ficha de exemplo na página do ByeByeFumo.
+
+## game/story/rota_startup/st_07_social.rpy
+- {i}[NOME_ST_TECHLEAD] alcança você antes da escada, com um bloquinho na mão.{/i}
+- Um minuto só. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel, e eu fiquei curioso com uma coisa.
+- Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor.
+- {i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}
+- {i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}
+- Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta.
+
+## game/story/rota_startup/st_13_arquitetura.rpy
+- Agora, o bug. Lembra do horário que você me passou na sua segunda semana?
+
+# Releitura do Astra
+
+## game/scripts/mechanics/contacts_screen.rpy e chat_screen.rpy
+- Hoje não é um bom dia para ligar. Dá para falar com ela depois.
+
+## game/story/encontros_semana7.rpy
+- {i}Ele volta pro fundo do coworking, já ensaiando em voz alta. Você larga a mochila e vai atrás.{/i}
+- É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!
+
+## game/logic/namoro.rpy
+- O domingo já começou.
