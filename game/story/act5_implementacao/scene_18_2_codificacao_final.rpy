@@ -138,13 +138,17 @@ label scene_18_2_codificacao_final:
 
     if entrega_pr == "demo":
         show developer_test positive at sa_lugar(right_zoom)
+        with dissolve
         developer_test "Volta um passo? Quero anotar como você chegou nisso." id scene_18_2_codificacao_final_b1a74adf
         hide developer_test
+        with dissolve
         $ inventario.append("badge_demo_colaborativa")
     elif entrega_pr == "pr":
         show developer_coding mesa positive at sa_lugar(left_zoom)
+        with dissolve
         developer_coding "Li no PR por que você fez assim. Nem precisei te procurar pra tirar a dúvida." id scene_18_2_codificacao_final_6a9fa60c
         hide developer_coding
+        with dissolve
         $ inventario.append("badge_pr_transparente")
 
     # Recompensa de quem descansou
