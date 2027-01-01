@@ -481,7 +481,7 @@ label joice_semana_7:
     $ joice_aproxima()
     joice "Hoje eu queria sair sem os desenhos, e fiquei com medo de não ter assunto. Engraçado, né? A gente começa a achar que é só aquilo que tá fazendo."
     menu (tipo="conversa"):
-        "Perguntar uma coisa que não tenha relação com trabalho":
+        "Se você tivesse a tarde livre, ia pra onde?":
             $ joice_escolha = "passear"
             show expression joice_sprite("neutral") as joice at joice_enquadramento()
             joice "Um lugar pra passar uma tarde? Uma feira de coisa antiga! Nem é pra comprar. Eu ia querer descobrir quem resolveu desenhar cada coisa daquele jeito."
@@ -491,11 +491,11 @@ label joice_semana_7:
                     joice "Eu vou junto. Levo a canga, e você escolhe onde tem sombra."
                 "Em casa, sem ninguém me chamar":
                     joice "Também vale. Nesse dia eu nem mando mensagem, mando no dia seguinte."
-        "Dizer que você gosta da companhia mesmo sem novidades":
+        "Eu gosto de ficar aqui, nem que seja só olhando as folhas":
             $ joice_escolha = "pausa"
             show expression joice_sprite("positive") as joice at joice_enquadramento()
             joice "Eu também gosto. Até olhar folha fica melhor com você aqui."
-        "Falar do estágio e perguntar se ela quer mudar de assunto":
+        "Posso te contar uma do estágio? Se você cansar, me corta":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_passeio_projeto
             joice "Gostei de ouvir. Agora vamos deixar o projeto lá e escolher por onde a gente volta?"

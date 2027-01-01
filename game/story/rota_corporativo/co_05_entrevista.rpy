@@ -194,17 +194,17 @@ label co_05_entrevista:
     menu (tipo="conversa"):
         "Como você se despede?"
 
-        "Agradeço à [NOME_CO_SUPERVISORA] pelo dado e peço para observar a central de novo.":
+        "Valeu pelo dado, [NOME_CO_SUPERVISORA]! Posso voltar na central?":
             $ add_friendship_point("co_supervisora", 1)
             show co_supervisora mesa_neutral at torre_mesa_centro
             co_supervisora "Pode vir! Senta do lado da Neusa de novo, que ela gostou de você. Só não marca nada às nove."
 
-        "Peço ao [NOME_CO_SOLICITANTE] que teste o protótipo com a equipe de campo.":
+        "[NOME_CO_SOLICITANTE], você testa o protótipo com o pessoal de campo?":
             $ add_friendship_point("co_solicitante", 1)
             show co_solicitante mesa_neutral at torre_mesa_direita
             co_solicitante "Opa, manda que eu testo! O Wellington vai ser o primeiro."
 
-        "Agradeço aos dois juntos e encerro.":
+        "Valeu pela conversa, vocês dois. Ajudou muito!":
             co_supervisora "Obrigada por ouvirem a gente."
             co_solicitante "Valeu, pessoal!"
 

@@ -244,14 +244,14 @@ label scene_12_especificacao_requisitos:
 
     menu (tipo="conversa"):
         "Como você reage ao processo de inspeção?"
-        "Agradece e valoriza o olhar crítico do time.":
+        "Ainda bem que vocês viram isso antes.":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Que bom! Eu prefiro ser chata agora do que todo mundo ter dor de cabeça depois." id scene_12_especificacao_requisitos_43cfb098
-        "Fica com receio de nunca acertar tudo.":
+        "Tô com medo de nunca acertar tudo isso.":
             show developer_quality enthusiastic at sa_lugar(right_zoom)
             developer_quality "Todo mundo já esqueceu um detalhe, eu também. Por isso a gente revisa em grupo!" id scene_12_especificacao_requisitos_985b42db
-        "Acha cansativo, mas entende o valor.":
+        "É chato, mas eu entendi pra que serve.":
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!" id scene_12_especificacao_requisitos_21a4c94c
 

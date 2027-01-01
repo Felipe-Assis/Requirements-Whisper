@@ -406,8 +406,8 @@ testsuite jogos_conversas:
         assert eval [m["autor"] for m in rw_jgc_m].count("user") == 1 and not any("(mensagem)" in m["texto"] for m in rw_jgc_m)
         assert eval len(set(m["texto"] for m in rw_jgc_m)) == rw_jgc_n and rw_jgc_intocado() == rw_jgc["antes"]
         assert eval all((rw_jgc_cid, m["id"]) in rw_conversas_lidas for m in rw_jgc_m if m["autor"] != "user")
-        # O relógio ainda é o da cena anterior: nem a mensagem nem a resposta mostram hora, e a próxima volta a mostrar.
-        assert eval all(m["hora"] is None for m in rw_jgc_m) and (game_hour, game_minute) == (18, 0)
+        # Só Seu Ivo e Joana escrevem sem hora. A de Davi vale para a mensagem e a resposta, e depois volta a de antes.
+        assert eval {m["hora"] for m in rw_jgc_m} == {"21:00" if rw_jgc_id == "davi" else None} and (game_hour, game_minute) == (18, 0)
         $ conversa_entregar(rw_jgc_cid, "depois_da_virada", rw_jgc_cid, "Oi.")
         assert eval conversa_mensagens(rw_jgc_cid)[-1]["hora"] == "18:00"
 
@@ -420,7 +420,7 @@ testsuite jogos_conversas:
         run Jump("rw_jgc_cena")
         advance until screen "choice"
         assert eval renpy.showing("saude_npc_ivo") and (renpy.get_widget("choice", "choice_opcao_2") is not None) == (caso[0] == 0)
-        click "É um bom nome"
+        click "Bom nome, Seu Ivo"
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval any(caso[1] in l for l in rw_jgc["lido"])
 
@@ -442,7 +442,7 @@ testsuite jogos_conversas:
         if eval rw_jgc_oid == "baixar":
             pause .5
             screenshot rw_insp.cap("joice_papo")
-        assert eval renpy.get_widget("chat_with_backend", "chat_hora") is None
+        assert eval renpy.get_widget("chat_with_backend", "chat_hora") is not None and (game_hour, game_minute) == (21, 0)
         assert eval {o["id"] for o in chat_roteiro_opcoes("joice")} == {"hoje_nao", "bora" if rw_jgc_oid == "bora" else "baixar"}
         click id ("chat_escolha_" + rw_jgc_oid)
         pause until eval not chat_roteiro_pendente("joice")
@@ -473,7 +473,7 @@ testsuite jogos_conversas:
         click id "recado_depois"
         advance until "Fim da conversa."
         assert eval conversa_nao_lidas("joice") == 2 and "frescobol" not in jogos_tem
-        assert eval all(m["hora"] is None for m in conversa_mensagens("joice"))
+        assert eval {m["hora"] for m in conversa_mensagens("joice")} == {"21:00"}
         $ im_semana_atual = agenda_semana_atual = 8
         $ disponivel_joice = True
         $ jogos_convite_adiado(8)

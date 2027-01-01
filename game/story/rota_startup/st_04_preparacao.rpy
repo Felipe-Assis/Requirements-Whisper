@@ -112,11 +112,11 @@ label st_04_preparacao:
     menu (tipo="conversa"):
         "Na copa, o que você faz?"
 
-        "Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista.":
+        "Aceita um café antes da entrevista, [NOME_ST_MENTORA]?":
             $ add_friendship_point("st_mentora", 1)
             st_mentora "Ah, obrigada! Sem açúcar, por favor. Eu trabalhei em atendimento de banco, lá a gente aprende a tomar café de qualquer jeito."
 
-        "Pergunto à [NOME_ST_QUALIDADE] qual avaliação mais a marcou.":
+        "[NOME_ST_QUALIDADE], qual avaliação mais mexeu com você?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade thinking at planos_posicao(right_zoom)
             st_qualidade "A de uma estudante que desinstalou porque achou que tinha perdido dinheiro. E ela não tinha perdido nada, foi o app que mostrou o gasto duas vezes."

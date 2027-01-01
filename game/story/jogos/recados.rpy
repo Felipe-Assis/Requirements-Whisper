@@ -14,13 +14,13 @@ label jogos_fim_de_semana(semana, manha=None):
     $ jogos_recado = jogos_recado_da_semana(semana, manha)
     if not jogos_recado:
         return
-    # O dia e a hora valem só aqui. No Papo, a mensagem fica sem hora.
+    # O dia e a hora valem só aqui. Seu Ivo e Joana escrevem cedo, sem a história dizer a hora: no Papo, ficam sem ela.
     if jogos_recado in ("jogos_recado_ivo", "jogos_recado_joana"):
         $ cena_dia(cozinha_manha_seguinte() if semana == 7 else "sabado")
         $ cena_hora(8, 30)
+        $ papo_sem_hora = True
     $ jogos_relogio = show_clock
     $ show_clock = False
-    $ papo_sem_hora = True
     $ cam25_corta()
     call expression jogos_recado from _jogos_recado_cena
     scene black
@@ -76,8 +76,8 @@ label jogos_recado_ivo:
         "O senhor não gosta de pombo?":
             $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("O senhor não gosta de pombo?"))
             saude_npc_ivo "(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga."
-        "É um bom nome. A árvore merece.":
-            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece."))
+        "Bom nome, Seu Ivo. A árvore merece mesmo":
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("Bom nome, Seu Ivo. A árvore merece mesmo"))
             if jogos_passou_do_ivo():
                 saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece na lista."
             else:

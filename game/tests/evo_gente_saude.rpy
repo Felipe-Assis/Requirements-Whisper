@@ -44,8 +44,8 @@ testsuite evo_gente_saude:
         click id "planejamento_conferir"
         pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         click id "planejamento_concluir"
-        advance until "Criar um documento de riscos"
-        click "Criar um documento de riscos"
+        advance until "Vamos anotar os riscos"
+        click "Vamos anotar os riscos"
         advance until eval "Cada um anota o risco" in (_last_say_what or "")
         assert eval flag_risco == "documento" and _last_say_who == "developer_project"
         assert eval renpy.showing("developer_project") and not disponivel_developer_project

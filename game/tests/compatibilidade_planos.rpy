@@ -170,7 +170,7 @@ testsuite planos_carregado:
         pause until screen "choice"
         pause 1.0
         $ rw_planos_foto("cafe-0-carregado")
-        click "Pergunto sobre experiências"
+        click "Nos outros projetos"
         pause 1.0
         $ rw_planos_foto("cafe-1-escolha")
 

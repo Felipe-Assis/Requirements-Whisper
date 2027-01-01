@@ -205,15 +205,15 @@ label co_11_inspecao:
 
     menu (tipo="conversa"):
         "Como você reage à inspeção?"
-        "Agradeço o olhar crítico. Achei coisa que eu não veria por conta própria.":
+        "Ainda bem que vocês olharam. Eu não ia achar isso nunca.":
             $ add_friendship_point("co_qualidade", 1)
             co_qualidade "Pois é, cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar."
-        "Sinto insegurança com tanto detalhe. Será que um dia acerto tudo?":
+        "Nossa, quanto detalhe! Será que um dia eu acerto tudo?":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora serious at corp_pos(700, 0.60)
             $ corp_foco("co_mentora", 1.16, t=2.0, desfoque=4.0)
             co_mentora "Nem eu acerto tudo, por isso a gente inspeciona junto. Em 2009 eu escrevi \"o sistema deve ser ágil\", e ninguém me demitiu."
-        "Acho cansativo, mas entendo o motivo.":
+        "Cansa, viu? Mas eu entendi por que vocês fazem isso.":
             co_qualidade "É cansativo mesmo. Só que agora a gente conversa e corrige o texto aqui na mesa. Se já estivesse no código, eu ia ter que abrir uma RFC."
 
     $ co_conceder("co_conq_inspetor")

@@ -46,7 +46,7 @@ label co_07_cafe:
             co_legado "E teste era ligar para a central e perguntar se a tela tinha aberto. Se a Neusa dissesse que sim, estava aprovado."
             $ cam25_sai()
 
-        "[NOME_CO_DEV], por que você escolheu trabalhar com legado?":
+        "[NOME_CO_DEV], você já entrou querendo mexer no SGC?":
             $ add_friendship_point("co_dev", 1)
             show co_dev thinking at corp_pos(560, 0.76)
             $ corp_foco("co_dev", 1.18, t=2.0, desfoque=4.0)
@@ -55,7 +55,7 @@ label co_07_cafe:
             co_dev "Depois eu fui ficando, porque descobri que gosto de mistério. Cada rotina estranha daqui parece episódio de série policial."
             $ cam25_sai()
 
-        "Qual o código mais estranho que vocês já viram aqui?":
+        "Já acharam algum código muito estranho nesse SGC?":
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at corp_pos(1160, 0.60)
             $ corp_foco("co_legado", 1.12)
@@ -87,13 +87,13 @@ label co_07_cafe:
     menu (tipo="conversa"):
         "Na discussão sobre reescrever, você..."
 
-        "[NOME_CO_DEV], o que você trocaria primeiro, se pudesse?":
+        "[NOME_CO_DEV], o que você já passava pro Compasso amanhã?":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(560, 0.76)
             co_dev "A consulta do chamado, fácil. Olha quanta gente precisa consultar e não consegue descobrir quase nada pelo SGC."
             co_dev "Se ela funcionar fora do SGC, despenca aquele monte de \"e meu chamado?\" que a [NOME_CO_SUPERVISORA] recebe. Bora!"
 
-        "[NOME_CO_LEGADO], o que você nunca deixaria mudar sem teste?":
+        "[NOME_CO_LEGADO], e no que ninguém mexe sem testar antes?":
             $ add_friendship_point("co_legado", 1)
             show co_legado serious at corp_pos(1160, 0.60)
             co_legado "O fechamento de chamado e a rotina das 72 h. Os dois mexem em número que vai para a diretoria."

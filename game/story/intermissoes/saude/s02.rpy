@@ -100,7 +100,7 @@ label im_saude_s2_observar_ambulatorio:
     "{i}Ela escreve 'cadastrar depois' embaixo do nome e prende o papel com um clipe na borda do monitor.{/i}"
     "{i}Você conta: já são três papéis assim, presos em volta da tela. Um deles está amarelado.{/i}"
     menu (tipo="conversa"):
-        "Perguntar à Sônia o que acontece com esses papéis":
+        "[NOME_SAUDE_NPC_RECEPCAO], o que acontece com esses papéis depois?":
             show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
             saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa."
         "Só observar e anotar":
@@ -141,9 +141,9 @@ label im_saude_s2_conversar_doutora_1:
     doutora_1 "O número errado já tinha ido para o relatório da diretoria. E para um resumo de pesquisa, enviado a um congresso!"
     doutora_1 "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha."
     menu (tipo="conversa"):
-        "Perguntar se ela descobriu quem mudou o dado":
+        "E a senhora descobriu quem mudou?":
             doutora_1 "Nunca descobri. E, sinceramente, isso é o que menos me importa."
-        "Perguntar o que teria ajudado naquele dia":
+        "O que teria ajudado naquele dia?":
             doutora_1 "Uma linha. Uma só: 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos."
     doutora_1 "Eu não vou atrás de quem errou. Eu preciso saber o que mudou, quando e de onde veio."
     doutora_1 "Gente erra, troca um dígito, acontece. Agora, o sistema esconder o erro de quem precisa corrigir, isso não pode!"

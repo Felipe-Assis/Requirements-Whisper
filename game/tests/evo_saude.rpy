@@ -258,7 +258,7 @@ testsuite evo_saude:
         $ im_semana_atual = 3
         run Jump("im_saude_s3_ajudar_developer_management")
         advance until screen "choice"
-        click "Arriscar: uma semana"
+        click "Uma semana?"
         advance until eval rw_evo_sa.falou("E o UC5?")
         assert eval rw_evo_sa.falou("você ficou no balcão") == foi
         run Jump("im_saude_mentoria_2")

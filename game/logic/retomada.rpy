@@ -60,9 +60,13 @@ init python:
                 proximo = __("Voltar ao tempo livre.")
         else:
             proximo = __("Conferir as vagas de estágio.")
-        return {"rota": rota, "semana": semana, "semana_concluida": concluida,
-                "proxima_semana": proxima, "assunto": assunto, "feito": feito,
-                "pendencia": pendencia, "proximo": proximo}
+        c = {"rota": rota, "semana": semana, "semana_concluida": concluida,
+             "proxima_semana": proxima, "assunto": assunto, "feito": feito,
+             "pendencia": pendencia, "proximo": proximo}
+        # Vai pronta no save: ao carregar, o motor volta um passo, e a pilha e os registros ainda não são os da fala salva.
+        historia = retomada_historia(c)
+        c["historia"] = list(historia) if historia else None
+        return c
 
     # As frases de "Onde eu parei" na Saúde, pela semana que começa: o que aconteceu, o que ficou no meio, o que vem.
     # Startup e Corporativo leem as duas primeiras no fecho da semana anterior do caderno (CADERNO_SEMANAS).
@@ -75,7 +79,7 @@ init python:
          _("Falta testar se o sistema recusa 11 na escala de Fagerström."), _("Conversar sobre a arquitetura do sistema.")),
         (_("A equipe escolheu a arquitetura e fez a festa do [NOME_DEVELOPER_SECURITY]."), _("A equipe combinou como tratar a integração com o Adeus Cigarro. Falta fechar o cronograma."), _("Planejar a primeira entrega.")),
         (_("Vocês fecharam o plano da primeira entrega."), _("A primeira entrega inclui salvar o histórico automaticamente e calcular a escala HAD."), _("Começar a programação com a equipe.")),
-        (_("O cadastro de pacientes já tem código."), _("Falta conferir o que acontece com a ficha se a rede cair."), _("Testar o sistema e revisar a segurança.")),
+        (_("O cadastro de pacientes já tem código."), _("Falta testar com a médica o que acontece com a ficha se a rede cair."), _("Testar o sistema e revisar a segurança.")),
         (_("A [NOME_DOUTORA_2] testou a ficha com a rede caindo. Só o fim da última resposta não voltou."),
          _("O sistema ainda não está no ar."), _("Publicar e mostrar ao Instituto.")),
     )
@@ -92,8 +96,8 @@ init python:
     RETOMADA_CENAS = {
         "saude": {1: "_scene_1_quarto", 3: "_scene_10_criacao_casos_uso", 4: "_scene_14_discussao_arquitetura",
                   6: "_scene_17b_resumos_ia", 7: "_scene_19_testes_seguranca", 8: "_scene_20_deploy_final"},
-        "startup": {2: "_st_04_preparacao", 3: "_st_09_historias", 5: "_st_15_gestao"},
-        "corporativo": {2: "_co_04_preparacao", 3: "_co_09_historias", 5: "_co_15_gestao"},
+        "startup": {2: "_st_04_preparacao", 3: "_st_09_historias"},
+        "corporativo": {3: "_co_09_historias"},
     }
 
     def retomada_historia(c):
@@ -117,6 +121,16 @@ init python:
             return None
         licao = caderno_licao(semana - 1)
         return licao["aconteceu"], licao["aberto"], RETOMADA_VEM[rota][semana]
+
+
+    def retomada_fala(c):
+        rota, semana = c["rota"], c["proxima_semana"] or c["semana"]
+        if semana not in AGENDA_FALAS_SEMANA[rota]:
+            return ""
+        # A fala gravada da 6 do Corporativo manda mexer no legado, e a mudança da semana é na camada.
+        if not c.get("historia") or (rota, semana) == ("corporativo", 6):
+            return __(AGENDA_FALAS_VOLTA[rota])
+        return agenda_fala_abertura(semana, rota)
 
     def retomada_salvar_json(dados):
         dados["rw_retomada"] = retomada_contexto()

@@ -44,9 +44,15 @@ init python:
             3: _("Vamos transformar o que ouvimos em histórias e critérios. Reabertura de chamado vai render conversa."),
             4: _("Nesta semana vamos abrir o desenho do sistema antigo com a equipe. Tem muita coisa ligada a ele."),
             5: _("Semana de planejamento. Toda mudança passa pelo comitê, então dependência e risco precisam estar no papel."),
-            6: _("Vamos mexer no código do legado. Devagar e sem perder histórico."),
+            6: _("Nesta semana vamos mexer na camada entre o Compasso e o SGC. Devagar e sem perder histórico."),
             7: _("Nesta semana vamos testar os perfis e as permissões e fazer os testes de regressão. Vamos com calma, que é fácil deixar passar alguma coisa no sistema antigo."),
             8: _("Chegou a janela de implantação. Plano de volta pronto, e o resto a gente faz com calma.")},
+    }
+    # Com a semana andando, quem orienta só dá as boas-vindas: a fala da agenda convida a começar o que já pode estar feito.
+    AGENDA_FALAS_VOLTA = {
+        "saude": _("Que bom te ver de novo! Se precisar lembrar de alguma coisa, suas anotações estão no notebook."),
+        "startup": _("Oi! Que bom que você voltou. Se esqueceu de algum detalhe, dá uma olhada no seu notebook."),
+        "corporativo": _("Que bom ver você de novo. Antes de continuar, dê uma olhada nas suas anotações."),
     }
     # (semana de abertura, decisão, fala se acertou sozinha, fala após revisão guiada)
     AGENDA_FALAS_FATO = {

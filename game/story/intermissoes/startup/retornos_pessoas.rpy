@@ -16,7 +16,7 @@ label im_startup_retorno_italo:
     menu (tipo="conversa"):
         "Anotar a diferença entre lembrar e entender na primeira vez":
             st_npc_italo "Então não põe que todo mundo entende só porque eu consegui agora. Eu já tinha treinado."
-        "Pedir que ele explique a tarefa com as próprias palavras":
+        "E se você me contar essa tarefa do seu jeito?":
             show st_npc_italo retorno_neutral
             st_npc_italo "Eu comprei o almoço, aí eu quero guardar quanto foi e ver quanto já saiu esse mês. Só que sem adivinhar o nome de cada botão."
     show st_npc_italo retorno_neutral

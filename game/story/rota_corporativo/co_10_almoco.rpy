@@ -68,7 +68,7 @@ label co_10_almoco:
                 $ corp_foco("co_legado", 1.20, t=2.6, desfoque=4.0)
                 co_legado "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria."
                 $ cam25_sai()
-            "O que é um post-mortem sem culpados?":
+            "O que é esse tal de post-mortem?":
                 co_qualidade "É a reunião que a gente faz depois de um incidente. Conta o que aconteceu, hora a hora, e procura o que falhou no processo, em vez de procurar um culpado."
                 co_qualidade "Se a pessoa tem medo de ser punida, ela esconde o erro, e a gente nunca fica sabendo o que consertar."
 
@@ -85,14 +85,14 @@ label co_10_almoco:
         $ cam25_sai()
         menu (tipo="conversa"):
             "Que assunto você puxa?"
-            "[NOME_CO_MENTORA], como você saiu da central para a TI?":
+            "[NOME_CO_MENTORA], como foi que te chamaram pra TI?":
                 $ add_friendship_point("co_mentora", 1)
                 co_mentora "Em 2004 eu atendia telefone ao lado da [NOME_CO_SUPERVISORA]. A gente dividia baia, fone e reclamação."
                 $ corp_foco("co_mentora", 1.16, t=2.2)
                 co_mentora "Eu anotava num caderno tudo que o sistema da época fazia de errado. Quando o SGC chegou, a TI precisou de alguém que conhecesse as filas."
                 co_mentora "Eu era a chata que sempre perguntava \"e o atendente, como faz?\". Em 2009 isso virou profissão."
                 $ cam25_sai()
-            "[NOME_CO_DEV], o que você estuda fora do trabalho?":
+            "[NOME_CO_DEV], tá estudando o quê pra entender esse pico aí?":
                 $ add_friendship_point("co_dev", 1)
                 show co_dev mesa_thinking at corp_mesa(1180, 200, 0.37)
                 $ corp_foco("co_dev", 1.14)

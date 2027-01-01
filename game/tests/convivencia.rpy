@@ -198,7 +198,7 @@ testsuite convivencia:
         run Jump("rw_cv_fluxo")
         advance until screen "choice"
         screenshot rw_insp.cap("convivencia_nina", maior)
-        click "Você também gosta de costurar para si?"
+        click "E pra você, gosta de costurar também?"
         pause until not screen "choice"
         advance until screen "choice"
         click "Trocar contato com Nina"
@@ -214,7 +214,7 @@ testsuite convivencia:
     testcase recusar_telefone_nao_desfaz_conversa:
         run Jump("rw_cv_fluxo")
         advance until screen "choice"
-        click "Eu escolheria um salgado e guardaria o retalho"
+        click "Eu ia de salgado. Deixa o retalho pra depois"
         pause until not screen "choice"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -226,7 +226,7 @@ testsuite convivencia:
     testcase save_load_preserva_encontro_e_contato:
         run Jump("rw_cv_fluxo")
         advance until screen "choice"
-        click "Você também gosta de costurar para si?"
+        click "E pra você, gosta de costurar também?"
         pause until not screen "choice"
         advance until screen "choice"
         click "Trocar contato com Nina"
@@ -330,7 +330,7 @@ testsuite convivencia:
         $ rw_cv_passado_sergio("vitrine")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você consegue passear sem avaliar tudo?"
+        click "Duvido que você consiga olhar sem pôr preço"
         advance until "A luminária verde já foi. Deixei a história lá e escrevi ‘Já entregue’ do lado."
         assert eval not convivencia_assuntos
         advance until screen "choice"
@@ -401,7 +401,7 @@ testsuite convivencia:
         $ rw_cv_passado_danilo("ordem_completos")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Qual é o seu critério?"
+        click "O que vai desempatar esses dois bolos?"
         advance until "Lembra do time que ficou na fila? Mostrei pra eles a hora que cada pedido ficou completo. Agora dá licença, que é a minha vez de pedir bolo."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -414,7 +414,7 @@ testsuite convivencia:
         $ rw_cv_passado_danilo("janela_sorteio")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Podemos pedir dois pedaços e dividir"
+        click "Pede os dois e a gente divide, que tal?"
         advance until "Mostrei o registro do sorteio pro quinto time. Eles ainda queriam a vaga, claro. Mas bolo eu acho que tem pra geral!"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -426,7 +426,7 @@ testsuite convivencia:
         $ rw_cv_recusado("copa_aterro", "copa_danilo", "favor_cafe_esquina", 7, "danilo_cafe")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Qual é o seu critério?"
+        click "O que vai desempatar esses dois bolos?"
         advance until "Agora na moral: é bom demais sair pra trocar ideia sem ter que conferir tabela antes."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -439,7 +439,7 @@ testsuite convivencia:
         $ rw_cv_passado_danilo("ordem_completos", 1, False, 5)
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Qual é o seu critério?"
+        click "O que vai desempatar esses dois bolos?"
         advance until "Agora na moral: é bom demais sair pra trocar ideia sem ter que conferir tabela antes."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -472,7 +472,7 @@ testsuite convivencia:
         assert eval convivencia_tem_novidade("nina_cafe")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você também gosta de costurar para si?"
+        click "E pra você, gosta de costurar também?"
         advance until "Aliás, eu combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -487,7 +487,7 @@ testsuite convivencia:
         assert eval not convivencia_tem_novidade("nina_cine")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você prefere sair discutindo o final?"
+        click "Você gosta de ficar na porta discutindo o final também?"
         advance until "Ainda vou conferir o horário antes de comprar. Vontade de ir eu já tenho, só falta o ingresso."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -499,7 +499,7 @@ testsuite convivencia:
         $ rw_cv_passado_nina("relato")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Eu escolheria um salgado e guardaria o retalho"
+        click "Eu ia de salgado. Deixa o retalho pra depois"
         advance until "Aliás, gostei de só contar onde a roupa puxava, sem ter que levantar o braço de novo. Hoje ele só vai até a vitrine."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -511,7 +511,7 @@ testsuite convivencia:
         $ rw_cv_passado_nina("repetir")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você também gosta de costurar para si?"
+        click "E pra você, gosta de costurar também?"
         advance until "Aliás, eu combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine."
         assert eval not convivencia_assuntos
         advance until screen "choice"
@@ -562,7 +562,7 @@ testsuite convivencia:
         $ rw_cv_passado_cineclube("roda")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você consegue assistir a um filme sem trabalhar?"
+        click "No cinema dos outros você consegue desligar um pouco?"
         advance until "A roda teve, sim. Mas a cópia do longa da Rita ainda não chegou. Como é que eu vou marcar como visto um filme que ninguém viu?"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -577,7 +577,7 @@ testsuite convivencia:
         assert eval not convivencia_tem_novidade("celina_praca")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Hoje o som está vindo das árvores"
+        click "Hoje o som tá vindo das árvores"
         advance until "Vou ficar mais um pouco aqui. Hoje eu posso me atrasar, ninguém tá me esperando na cabine."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -589,7 +589,7 @@ testsuite convivencia:
         $ rw_cv_passado_cineclube("comentada", trecho=True)
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Hoje o som está vindo das árvores"
+        click "Hoje o som tá vindo das árvores"
         advance until "Na sessão comentada, dava pra ver bem o intervalo: de um lado o filme da Rita, do outro o trecho autorizado, depois dos créditos. Eu gosto assim, sem misturar as coisas."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -625,7 +625,7 @@ testsuite convivencia:
         $ rw_cv_passado_antonio(semana=7, visita="conversa")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Uma música calma para desacelerar"
+        click "Põe uma bem calma no fim, pra ir relaxando"
         advance until "Lembrei de quando você veio conhecer o grupo"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -640,7 +640,7 @@ testsuite convivencia:
         $ rw_cv_favor = favor_estado("animais")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Qual é a melhor parte deste caminho?"
+        click "Qual pedaço do Aterro você mais gosta?"
         advance until "Hoje eu deixei a guia em casa"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -654,7 +654,7 @@ testsuite convivencia:
         $ rw_cv_passado_bento("banco")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Qual é a melhor parte deste caminho?"
+        click "Qual pedaço do Aterro você mais gosta?"
         advance until "Foi maneiro aquele dia no banco, só trocando ideia. Nem anotei como passeio, e ninguém ficou devendo nada pro Pingo."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
@@ -667,7 +667,7 @@ testsuite convivencia:
         $ rw_cv_passado_bento("curto")
         run Jump("rw_cv_encontro")
         advance until screen "choice"
-        click "Você também precisa passear sem organizar passeio?"
+        click "Tava precisando sair sem ter hora pra voltar, né?"
         pause until not screen "choice"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"

@@ -317,13 +317,10 @@ define RW_AMBIENTES_FUNDOS = dict(
 
 init -1 python:
     def rw_vapor_casarao(cor):
-        """As cinco saídas de vapor do balcão; a cor vem da luz da hora."""
+        """Só a leiteira e a xícara servida têm líquido quente."""
         return [("vapor", onde, (), {"boca": boca, "vapor": vapor, "cor": cor}) for onde, boca, vapor in (
-            ((923, 242, 440, 128), (1143.8, 366.7, 47.9, 99.0), (0.10, 9.1, 0.30)),
-            ((1059, 311, 115, 119), (1116.7, 426.0, 12.5, 91.7), (0.26, 5.3, 0.52)),
-            ((1093, 311, 115, 119), (1151.0, 426.0, 12.5, 91.7), (0.26, 6.7, 0.52)),
-            ((1138, 250, 162, 203), (1219.8, 445.8, 17.7, 156.3), (0.40, 4.0, 0.97)),
-            ((1206, 328, 105, 142), (1259.4, 465.6, 11.5, 109.4), (0.76, 7.9, 0.00)),
+            ((1160, 347, 120, 103), (1219.8, 445.8, 11.0, 78.0), (0.23, 4.0, 0.09)),
+            ((1206, 356, 105, 114), (1259.4, 465.6, 9.5, 87.0), (0.31, 7.9, 0.00)),
         )]
 
 # INTERIORES. Medidas em pixels de 1600x900, as dos esboços das rodadas 5 e 6.
@@ -337,8 +334,8 @@ define RW_VIVOS = {
     ],
     "images/planos/cafe_mesinha_meio.webp": [
         ("sol", (0, 400, 1600, 500), ("images/planos/cafe_mesinha_meio.webp", "images/movimento/mov_mesinha_sol.webp"), {"corte": (0.0, 1.0)}),
-        ("vapor", (229, 192, 459, 370), (), {"boca": (459.0, 549.0, 50.0, 285.0), "vapor": (0.92, 1.0, 0.00), "cor": (1.0, 0.965, 0.89)}),
-        ("vapor", (891, 180, 459, 390), (), {"boca": (1121.0, 555.0, 50.0, 300.0), "vapor": (0.80, 2.6, 0.00), "cor": (1.0, 0.965, 0.89)}),
+        ("vapor", (229, 192, 459, 370), (), {"boca": (459.0, 549.0, 50.0, 285.0), "vapor": (0.61, 1.0, 0.00), "cor": (1.0, 0.965, 0.89)}),
+        ("vapor", (891, 180, 459, 390), (), {"boca": (1121.0, 555.0, 50.0, 300.0), "vapor": (0.53, 2.6, 0.00), "cor": (1.0, 0.965, 0.89)}),
     ],
     "images/planos/cafe_mesinha_noite_meio.webp": [
         ("vapor", (229, 192, 459, 370), (), {"boca": (459.0, 549.0, 50.0, 285.0), "vapor": (0.62, 1.0, 0.00), "cor": (1.0, 0.87, 0.68)}),

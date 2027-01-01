@@ -14,8 +14,8 @@ init python:
         "st_s3": ("startup", 3, (12, 0), "startup_coworking_parede", ("Um alfinete", "Um risco de giz"), "st_mobile"),
         "st_s4": ("startup", 4, (11, 5), "startup_coworking_parede", ("É de um dos três", "Divide o centímetro"), "st_techlead"),
         "st_s5": ("startup", 5, (15, 40), "startup_coworking_tarde", ("Perguntar qual dos", "Comemorar as"), None),
-        "co_s2": ("corporativo", 2, (16, 0), "sala_arquivo_mesa", ("Descobrir antes", "Testar numa manga"), "co_legado"),
-        "co_s3": ("corporativo", 3, (15, 0), "compasso_escritorio_telas_tarde", ("Fala para ela", "É só uma festa"), "co_dev"),
+        "co_s2": ("corporativo", 2, (16, 0), "sala_arquivo_mesa", ("pergunta primeiro", "Testa numa manga"), "co_legado"),
+        "co_s3": ("corporativo", 3, (15, 0), "compasso_escritorio_telas_tarde", ("fala pra ela", "É só uma festa"), "co_dev"),
         "co_s4": ("corporativo", 4, (16, 50), "compasso_escritorio_telas_poente", ("Mandar uma foto", "Perguntar se a faixa"), None),
         "co_s5": ("corporativo", 5, (15, 0), "compasso_escritorio_tarde_ocupado", ("Sempre que desse", "Só se a cliente"), "co_legado"),
     }
