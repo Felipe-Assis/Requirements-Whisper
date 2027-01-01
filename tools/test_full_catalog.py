@@ -70,7 +70,7 @@ class CurrentCheckoutTests(unittest.TestCase):
         sprites = {a["id"] for a in self.data["assets"] if a["category"] == "sprite"}
         scope = set(catalog.media_paths(catalog.tracked_files(ROOT))) | set(self.data["meta"]["checkout"]["uncommittedMedia"])
         expected = {p for p in scope if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p or "/favores/personagens/" in p
-                    or "/planos_g2/pessoas/" in p}
+                    or "/planos_g2/pessoas/" in p or ("/evolucao/gente/" in p and p.endswith(".png"))}
         self.assertEqual(expected, sprites)
         outfits = {a["id"] for a in self.data["assets"] if a["variantType"] == "figurino"}
         expected_outfits = {p for p in scope if catalog.is_additional_outfit(p)}
@@ -123,8 +123,8 @@ class CurrentCheckoutTests(unittest.TestCase):
                 declared = "game/" + people[ident]["arquivo"]
                 folder = declared.rsplit("/", 1)[0] + "/"
                 self.assertIn(declared, character["assetIds"])
-                # As poses dos planos externos ficam juntas, fora da pasta de cada pessoa.
-                folders = (folder, "game/images/planos_g2/pessoas/")
+                # As poses dos planos externos e dos passeios ficam juntas, fora da pasta de cada pessoa.
+                folders = (folder, "game/images/planos_g2/pessoas/", "game/images/evolucao/gente/")
                 self.assertTrue(all(a.startswith(folders) for a in character["assetIds"]), ident)
                 self.assertTrue(all(assets[a]["category"] == "sprite" for a in character["assetIds"]), ident)
                 self.assertEqual("sprite produzido", character["spriteDecision"])

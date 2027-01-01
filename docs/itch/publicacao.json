@@ -1,6 +1,6 @@
 {
   "url": "https://felipe-assis.itch.io/requirement-whisper",
-  "verificado_em_utc": "2027-01-01T17:54:10.719421+00:00",
+  "verificado_em_utc": "2027-01-01T19:45:12.506022+00:00",
   "verificacoes": {
     "http_200": true,
     "titulo_correto": true,
@@ -14,21 +14,27 @@
   "canais": {
     "web": {
       "upload": 20555053,
-      "build": 3025318
+      "build": 3027907
     },
     "windows": {
       "upload": 20554972,
-      "build": 3025002
+      "build": 3028028
     },
     "linux": {
       "upload": 20556388,
-      "build": 3025362
+      "build": 3028093
     },
     "osx": {
       "upload": 20556536,
-      "build": 3025676
+      "build": 3028113
     }
   },
-  "versao": "2.0.0",
-  "commit_runtime": "9f1038586"
+  "versao": "2.0.1",
+  "commit_runtime": "a02e34aee",
+  "processados": {
+    "web": true,
+    "windows": true,
+    "linux": true,
+    "osx": true
+  }
 }

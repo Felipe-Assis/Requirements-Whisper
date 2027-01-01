@@ -30,10 +30,62 @@ init 2 python:
             assert 0 < peso(4,7) < peso(4,6) < peso(4,4), fundo
         return True
 
+    def rw_confere_caixilhos():
+        """Com vento, a folha não pode trazer a cor do caixilho para dentro do vidro. Pontos em 1600 x 900."""
+        for fundo in ("casarao_reuniao_dia", "startup_coworking_tarde", "transicao_elevador"):
+            arte = bg_cobrir("images/bg/%s.png" % fundo, largura=renpy.image_size("images/bg/%s.png" % fundo)[0],
+                altura=renpy.image_size("images/bg/%s.png" % fundo)[1])
+            arquivo = "images/movimento/vivo_janela_%s.webp" % VIDA_LUGARES[fundo]["máscara"]
+            mascara = renpy.load_surface(arquivo)
+            mw, mh = mascara.get_size()
+            def folha(x, y):
+                return mascara.get_at((min(mw - 1, int((x + .5) * mw / 1600)), min(mh - 1, int((y + .5) * mh / 900))))[0]
+            # Folha plena com caixilho ou parede a até sete pontos: é onde a cor errada entrava.
+            pontos = [(x, y) for x in range(8, 1592, 2) for y in range(0, 900, 4)
+                if folha(x, y) > 240 and min(folha(x - 7, y), folha(x + 7, y)) < 6]
+            for efeito in ("plano", "copa"):
+                if efeito == "plano":
+                    plano = RwPlano(fundo, arte)
+                    plano.poe(renpy.Render(1920, 1080), 1.2, 0.)
+                    m = plano.modelos
+                    m.uniform("u_ar_acaso", (-9., 0.))
+                    campo, com, sem = "u_pl_dia", (0., 1., 0., 0.), (0., 0., 0., 0.)
+                else:
+                    m = Model(size=(1920, 1080)).shader("rw.vivo_copa").texture(arte).texture(Image(arquivo))
+                    m.uniform("u_rw_onde", (0., 0., 1600., 900.))
+                    m.uniform("u_rw_corte", (0., 1.))
+                    campo, com, sem = "u_rw_pano", (.0023, 0.), (0., 0.)
+                def quadro(t, vento, onde):
+                    m.uniform("u_rw_tempo", t)
+                    m.uniform(campo, vento)
+                    renpy.display.render.invalidate(m)
+                    rw_caixilho_conta[0] += 1
+                    tela = renpy.render_to_surface(m, st=rw_caixilho_conta[0], resize=True)
+                    w, h = tela.get_size()
+                    return [[tela.get_at((int((x + .5) * w / 1600), int((y + .5) * h / 900))) for x, y in p] for p in onde]
+                # As cores de folha e de vidro em volta de cada ponto. A cor de fora delas veio do caixilho.
+                perto = quadro(0., sem, [[(x + a, y + b) for a in range(-8, 9, 2) for b in range(-4, 5, 2)
+                    if 0 <= x + a < 1600 and 0 <= y + b < 900 and folha(x + a, y + b) > 240] for x, y in pontos])
+                pior = 0
+                # A rajada mais forte passa dentro destes segundos.
+                for t in range(40):
+                    solto = quadro(t * .6, com, [[p] for p in pontos])
+                    pior = max(pior, sum(q[3] > 200 and min(max(abs(a - b) for a, b in zip(p[:3], q[:3])) for p in cores) > 45
+                        for cores, (q,) in zip(perto, solto)))
+                print("CAIXILHO", fundo, efeito, pior, "de", len(pontos))
+                rw_caixilho_lista.append((fundo, efeito, pior, len(pontos)))
+        return all(n and pior <= n * .02 for _f, _e, pior, n in rw_caixilho_lista)
+
+    rw_caixilho_lista = []
+    rw_caixilho_conta = [0]
+
 testsuite bainhas:
     testcase rajada:
         pause until screen "main_menu"
         assert eval rw_confere_bainhas()
+    testcase caixilhos:
+        pause until screen "main_menu"
+        assert eval rw_confere_caixilhos()
 
 label rw_plano_visita:
     window hide

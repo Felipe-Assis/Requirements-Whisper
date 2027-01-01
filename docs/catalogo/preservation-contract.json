@@ -33,6 +33,7 @@
     "game/scripts/mechanics/inventory_screen.rpy",
     "game/scripts/mechanics/mapa_screen.rpy",
     "game/scripts/mechanics/notebook_screen.rpy",
+    "game/scripts/mechanics/notebook_paginas.rpy",
     "game/scripts/mechanics/portal_vagas.rpy",
     "game/story/act1_descoberta/scene_1_quarto.rpy",
     "game/story/intermissoes/saude/mentoria_encontros.rpy",
@@ -650,12 +651,20 @@
     {
       "id": "notebook.screen",
       "path": "game/scripts/mechanics/notebook_screen.rpy",
-      "description": "Notebook precisa consultar os registros da rota e sua contagem.",
+      "description": "A capa do notebook mostra a contagem de registros da rota escolhida.",
       "patterns": [
-        "dados = registros_rota\\(\\)",
-        "descobertos, total = registros_contagem\\(\\)"
+        "^    \\$ descobertos, total = registros_contagem\\(\\) if projeto_escolhido else \\(0, 0\\)\\s*$"
       ],
       "scope": "screen notebook_registros():"
+    },
+    {
+      "id": "notebook.records",
+      "path": "game/scripts/mechanics/notebook_paginas.rpy",
+      "description": "A página do notebook lista os registros da rota.",
+      "patterns": [
+        "^    \\$ dados = registros_rota\\(\\) if projeto else \\[\\]\\s*$"
+      ],
+      "scope": "screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):"
     },
     {
       "id": "notebook.storage",
@@ -733,7 +742,7 @@
         "^screen contatos_lista\\(altura, conversar=None\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contact_tile\\(cid, conversar\\)\\s*$",
         "^screen contacts_screen\\(\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contatos_lista\\(\\d+\\)\\s*$",
         "^    def cel_conversar\\(cid\\):\\n        return Return\\(\\(\"conversa\", cid\\)\\)\\s*$",
-        "^screen app_contatos\\(aparelho=\"celular\"\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contatos_lista\\(\\d+, cel_conversar\\)\\s*$"
+        "^screen app_contatos\\(aparelho=\"celular\"\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contatos_lista\\(\\d+(?: - abas)?, cel_conversar\\)\\s*$"
       ]
     },
     {
@@ -751,9 +760,9 @@
       "id": "phone.chat",
       "path": "game/scripts/mechanics/celular_home.rpy",
       "scope": "label chat_no_aparelho(cid):",
-      "description": "A conversa do aparelho abre o contato, mostra o chat, fecha e retorna.",
+      "description": "A conversa do aparelho abre o contato, mostra o chat, fecha e retorna. Depois de fechar, só a ligação de volta ou a partida pedida pela conversa.",
       "patterns": [
-        "^    \\$ chat_abrir\\(cid\\)\\n    call screen chat_with_backend\\(.+\\)\\n    \\$ chat_fechar\\(\\)\\n    return\\s*$"
+        "^    \\$ chat_abrir\\(cid\\)\\n    call screen chat_with_backend\\(.+\\)\\n(?:    \\$ chat_audio_parar\\(\\)\\n)?    \\$ chat_fechar\\(\\)\\n(?:    if isinstance\\(_return, tuple\\) and _return\\[0\\] == \"ligar\":\\n        if not historia_pedir\\(\"ligacao_de_volta\", _return\\[1\\]\\):\\n            call ligacao_de_volta\\(_return\\[1\\]\\) from chat_ligar\\n    else:\\n        call jogos_papo_partida\\(cid\\) from _chat_no_aparelho_partida\\n)?    return\\s*$"
       ]
     }
   ],
@@ -937,9 +946,9 @@
   "reviewed_source_changes": {
     "game/data/backgrounds.rpy": {
       "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
-      "reviewed_sha256": "a1cae1fc8662911f49743b135571063851db27281e5e61834a467b5f8f4e3501",
-      "justification": "Fachadas por horário, ponto de ônibus e planos do trânsito, quarto e escritório da Saúde. Os nomes anteriores continuam disponíveis.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "82c09fd9557017df6fc9fca9594eca95058aef11ad388b4aaae43ab3020111cf",
+      "justification": "Artes de poente nos lugares abertos, arquivo com a luz da hora e alerta na sala de servidores. Os nomes anteriores continuam declarados.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "5689a114e85478a2583cfc1fcad1bb5f58a4003543921a151bdb25b792384b09",
@@ -969,6 +978,12 @@
               "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
             }
           ]
+        },
+        {
+          "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+          "reviewed_sha256": "a1cae1fc8662911f49743b135571063851db27281e5e61834a467b5f8f4e3501",
+          "justification": "Fachadas por horário, ponto de ônibus e planos do trânsito, quarto e escritório da Saúde. Os nomes anteriores continuam disponíveis.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },
@@ -1076,9 +1091,9 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "f76281930f5a9c4ec49e44684c2006ebc2dca1b9df2cfcd10092c286e8c8676c",
-      "justification": "Luz e trajetos seguem o relógio. A equipe volta após o bloco, e o laboratório já pago pode ser retomado sem nova cobrança.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "5e879ef2b1274335dca978775f09e3528bf11b36b0035964860d3e506b048b3c",
+      "justification": "Convivência, robô da Ladeira, pausa com joguinhos e luz de fim de tarde na viagem. Ações e cobranças anteriores mantidas.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "ec2a59300bd753f6fc9ed160c9a534bf956b146d4902db2c2fbc7a27773ec49b",
@@ -1126,6 +1141,12 @@
           "reviewed_sha256": "90df4296d7186b8a865ae22af3ee8f6841e96782ed6b161d625057b5682541ab",
           "justification": "Leitura do mapa sem gravar no save. A migração de registros antigos ocorre no carregamento ou na escrita. O bloco noturno usa o compromisso vigente quando a conversa é adiada. Custos, recompensas e identificadores permanecem iguais.",
           "review_document": "docs/validacao/revisao-2026-12-12.md"
+        },
+        {
+          "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
+          "reviewed_sha256": "f76281930f5a9c4ec49e44684c2006ebc2dca1b9df2cfcd10092c286e8c8676c",
+          "justification": "Luz e trajetos seguem o relógio. A equipe volta após o bloco, e o laboratório já pago pode ser retomado sem nova cobrança.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },
@@ -1162,9 +1183,9 @@
     },
     "game/data/character_names.rpy": {
       "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
-      "reviewed_sha256": "5c86c4ed4946efad2d9aa7b4a4ed15888e87b41d2cc01955ffd6d006dc3642f7",
-      "justification": "Nome Rafa centralizado em NOME_NPC_ROOMMATE; nenhuma definição existente foi renomeada. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
-      "review_document": "docs/validacao/nomes-ficcionais.md",
+      "reviewed_sha256": "f344317ad26ae24eea8b2552fadb118c07c51d7fcdeced2c994003c376253692",
+      "justification": "O nome do Rafa virou estado salvo para aceitar o apelido escolhido na cozinha. O texto inicial é o mesmo.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "d454214596ce89ef0f470a506240964913acaf646b05148c1aaecc7ed30efc69",
@@ -1180,14 +1201,20 @@
           "reviewed_sha256": "ca46845565ac7773ce53814b45e0482e36d2785c46f0d179d03e5093804f60eb",
           "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
+          "reviewed_sha256": "5c86c4ed4946efad2d9aa7b4a4ed15888e87b41d2cc01955ffd6d006dc3642f7",
+          "justification": "Nome Rafa centralizado em NOME_NPC_ROOMMATE; nenhuma definição existente foi renomeada. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+          "review_document": "docs/validacao/nomes-ficcionais.md"
         }
       ]
     },
     "game/data/characters.rpy": {
       "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
-      "reviewed_sha256": "0511d037137b7394990f32940ec53b5a970468e6a63cdc53a26cd4a2deb96f5d",
-      "justification": "Rafa acordado, recepção da Emily, poses de favores e novas expressões de alegria. Os três grupos anteriores estão em previous_alias_reviews.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "5f58eaf73fcb2761012f0ede8f73f447fd9043fec87880e7c3c3f74acdf2e981",
+      "justification": "Rafa lê o nome salvo e Claire entra só com voz. Imagens e atributos sem mudança.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "8a8f272963a47c2a41643ef690fef572dee183ad9259922820d4a858c92da957",
@@ -1204,6 +1231,12 @@
           "reviewed_sha256": "c70b0acf8880f9fd9ee395b2d03edaedc06447c8bc72b9017724edb166752880",
           "justification": "O nome visível de npc_roommate passa de Colega de República para NOME_NPC_ROOMMATE (Rafa). ID, cor, imagem e atributos permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
           "review_document": "docs/validacao/nomes-ficcionais.md"
+        },
+        {
+          "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
+          "reviewed_sha256": "0511d037137b7394990f32940ec53b5a970468e6a63cdc53a26cd4a2deb96f5d",
+          "justification": "Rafa acordado, recepção da Emily, poses de favores e novas expressões de alegria. Os três grupos anteriores estão em previous_alias_reviews.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },
@@ -1238,9 +1271,9 @@
     },
     "game/story/intermissoes/startup/mentoria.rpy": {
       "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
-      "reviewed_sha256": "5afed50551cad097b387279b0dd946476de4268e77a5b4d64dd4e631b2b92aef",
-      "justification": "Posições nos planos da Startup, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "5404b808e2ad88d4ad1e169b1f599c2d243d504390244ad88d8bfa892e1a1cff",
+      "justification": "Uma escolha de resposta por encontro e falas mais naturais. Nenhum encontro saiu.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
@@ -1285,14 +1318,20 @@
               "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
             }
           ]
+        },
+        {
+          "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
+          "reviewed_sha256": "5afed50551cad097b387279b0dd946476de4268e77a5b4d64dd4e631b2b92aef",
+          "justification": "Posições nos planos da Startup, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },
     "game/story/intermissoes/saude/mentoria_encontros.rpy": {
       "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
-      "reviewed_sha256": "fcb819142792724da001a6d5babac0002bbb2a0fe26f24ffcf44d9c373d6d4f3",
-      "justification": "Posições nos planos da Saúde, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "32a951764cd36738080fa1ae40566e4e14e916bac72681a876f97aff2ed9c152",
+      "justification": "Falas mais naturais e reconhecimento do Seu Ivo por quem passou no balcão. Nenhum encontro saiu.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
@@ -1320,14 +1359,20 @@
           "reviewed_sha256": "914e7965e6fd087948f61ada80695b323dc4808482e3f47c833795deff4f007e",
           "justification": "Oferta presencial revisada; Sônia sai pela lateral e permanece visível ao lado das opções.",
           "review_document": "docs/validacao/evolucao-jogabilidade/sonia-enquadramento-review.md"
+        },
+        {
+          "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
+          "reviewed_sha256": "fcb819142792724da001a6d5babac0002bbb2a0fe26f24ffcf44d9c373d6d4f3",
+          "justification": "Posições nos planos da Saúde, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },
     "game/data/friends_data.rpy": {
       "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
-      "reviewed_sha256": "2f00c5b70accc46232a574a3cf3aeb06a35b9c93259a9faef9389bbb4ebb3f46",
-      "justification": "Revisão de 13 respostas offline sem trocar IDs, nomes, retratos ou ordem dos contatos.",
-      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "reviewed_sha256": "bd3235ecd27d19e85e715a65f906838e6dc8e6908d9746a99664169b4d7ae48b",
+      "justification": "Sete respostas offline reescritas. Mesmos IDs, nomes, ordem e retratos.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "1c36924634f2f6a7bf021bae82d2d837a47251132758c3f867a662eea891c17c",
@@ -1354,6 +1399,12 @@
           "reviewed_sha256": "06ae2644c6a77159e68e4ef98e1c8afcbc0da3992c637657972a0a66b2ed9c04",
           "justification": "A revisão anterior confere no checkout CRLF de 32933daa. O diff até 0cae6d9e atualiza comentários e retira assistant_id e a inicialização correspondente após a remoção do chat remoto. IDs de contato, ordem, nomes, retratos e textos foram preservados.",
           "review_document": "docs/itch-release.md"
+        },
+        {
+          "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
+          "reviewed_sha256": "2f00c5b70accc46232a574a3cf3aeb06a35b9c93259a9faef9389bbb4ebb3f46",
+          "justification": "Revisão de 13 respostas offline sem trocar IDs, nomes, retratos ou ordem dos contatos.",
+          "review_document": "docs/catalogo/revisao-2026-12-31.md"
         }
       ]
     },

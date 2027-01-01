@@ -125,3 +125,52 @@ No SHA entregue, `ec7d0b827`: janelas completo (246), `conferir_fundos` (2), `ma
 ## Limpeza
 
 Apagados: as cópias `projeto` e `depois`, as capturas brutas, os saves de teste e as cópias intermediárias de `guarda`. Ficam `relatorio.md`, `provas/`, `ferramentas/`, `logs/` e as listas em texto. O worktree `evo-janelas` fica para a coordenação remover.
+
+# Viagens vivas e luz das 18h
+
+Dispatch ctx_d54caa59c8f6, modelo claude-opus-5-6, esforço high. Entregue em `e2e89e22a`, com a evo/junta `38ff13f4e` dentro.
+
+## O que mudou
+
+- Os 39 quadros que a viagem usava estavam parados, sem nenhum ponto mudando fora da câmera. Agora são 43, e todos se mexem. Tabela em `provas/viagens/tabela.md`, um antes e depois por quadro na mesma pasta.
+- Dentro do ônibus e do metrô, a rua ou as luzes correm e as alças balançam. Na rua e no campus, mexem-se folha, nuvem, água e, à noite, janela e reflexo. Na escada e nos saguões, folha e luz.
+- O correr da paisagem é uma entrada nova, `corre`, na tabela de efeitos que já existia. `im_transicao` entrou na lista de telas que seguem o movimento.
+- Os seis quadros pedidos ganharam a versão dourada com `tools/cenarios/poente.py`. Os dois do saguão da torre (`transicao_elevador` e `torre_elevador`) tinham o mesmo problema e também ganharam. Folha única: `provas/viagens/seis_as_18h.webp`.
+- As fachadas com gente (prédio, república, aceleradora e bandejão) ganharam vida, de dia e às 18h. Como são planos da cidade, isso vale também nas cenas da história que as usam.
+- `onibus_dia_azul`, `metro_dia_plataforma` e `casarao_escada_gente` saem do sorteio entre 17h30 e 19h. `transicao_calcada` fica, porque o céu dela já é dourado.
+- Depois das 19h a arte dourada não volta para a de dia, regra que `tools/test_passagens.py` cobra.
+
+## Prova
+
+| O quê | Resultado |
+| --- | --- |
+| Teste novo `viagens`, primeira versão, no código de antes | 39 quadros reprovados |
+| Teste novo `viagens`, agora | 67 passaram |
+| cidade_viva, fachadas_transporte, cenarios_novos, intermissoes, conferir_fundos | 36, 144, 15, 47 e 2 passaram |
+| fachadas_progresso, evo_alerta, cenarios_transicoes, luz_ambientes, evo_movimento, evo_fachadas | 106, 11, 12, 17, 4 e 29 passaram |
+| lint | sem avisos |
+| tools/test_*.py | 83 passaram; os seis de sempre param em FileNotFoundError |
+| tools/audio | 49 passaram |
+
+Antes da última junção, com o mesmo código de viagem: janelas (223), vidros (20), evo_abertos (78), evo_lugares (27), evo_cenas (19), evo_interiores (8), cenarios_ambientes (27), vida_acaso (15), mapa_vivo (48) e vida_retorno (255).
+
+Custo: o quadro de viagem mais caro leva 0,82 ms, contra 1,23 ms da fachada mais pesada na mesma rodada. Das fachadas com gente, a mais cara leva 1,64 ms contra 2,20 ms, em outra rodada com a máquina mais ocupada.
+
+## O que não passou
+
+- `vida_lugares`: 252 passaram e três falharam, todos em `favor_cine_sala_escura`. Nas três cópias que falharam, "texto maior" ficou ligado nos saves de teste; nas que passaram na mesma comparação, estava desligado. A caixa maior cobre parte da área medida. Não repeti o teste trocando só essa opção, então é a explicação mais provável, não provada. A base sem o meu código também falhou uma vez, porque a medida fica no limite. Está com evo/quietos.
+- `cidade_viva_cenas`: 17 passaram e uma estourou o tempo (`finais`, startup, credenciamento). Falha igual na cópia de antes.
+
+## Limites
+
+- No antes e depois de `campus_manha` e `transicao_campus`, a foto de antes é das 9h; a arte usada às 18h era a mesma.
+- `casarao_escada_gente` numa cena da história às 18h continua com luz de dia.
+- Sem texto novo e sem nome novo de fundo.
+
+## Commits
+
+525f1d945 vida nos quadros; 046fbe957 luz das 18h e fachadas; 749612513 depois das 19h; e2e89e22a junção.
+
+## Limpeza da segunda etapa
+
+Junto na evo/junta em `d3f368fa6`. Apagados, todos meus: as cópias `projeto`, `depois`, `depois2`, `depois3`, `depois4`, `limpo`, `merge`, `um`, `base` e `base2`, as capturas brutas, os saves de teste e as folhas PNG de conferência. Ficam `relatorio.md`, `provas/`, `ferramentas/`, `logs/` e as listas em texto. O worktree `evo-janelas` fica para a coordenação remover.
