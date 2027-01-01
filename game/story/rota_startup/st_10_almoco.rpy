@@ -94,11 +94,11 @@ label st_10_almoco:
             $ cam25_sai(1.0)
             menu (tipo="conversa"):
                 "O que você pergunta?"
-                "O que você aprendeu no atendimento do banco?":
+                "E o que você sacou depois de ouvir tanta reclamação?":
                     $ add_friendship_point("st_mentora", 1)
                     st_mentora "Que ninguém liga pra reclamar de botão. A pessoa liga porque ficou com medo."
                     st_mentora "Por isso eu sempre pergunto: o que essa pessoa tava tentando fazer quando ficou com medo?"
-                "Como é um teste de usabilidade na prática?":
+                "E na hora de testar, você mostra onde a pessoa tem que tocar?":
                     $ add_friendship_point("st_qualidade", 1)
                     show st_qualidade sentada at st_lugar("direita")
                     st_qualidade "Eu peço pra pessoa fazer uma coisa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Aí fico quietinha, só olhando, e vou anotando onde ela trava."

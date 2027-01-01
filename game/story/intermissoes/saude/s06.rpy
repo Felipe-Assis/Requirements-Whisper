@@ -62,10 +62,10 @@ label im_saude_s6_observar_ambulatorio:
     doutora_2 "Qualquer coisa que uma pessoa entenda!"
     doutora_2 "Se salvou ou não salvou. Se eu perdi alguma coisa, o que foi. E o que é que eu faço agora. Só isso."
     menu (tipo="conversa"):
-        "Perguntar se esse erro aparece sempre":
+        "Esse erro aparece sempre?":
             doutora_2 "Esse número eu já sei de cor. Aparece pra tudo: rede, senha, impressora."
             doutora_2 "Se é o mesmo erro pra tudo, eu continuo sem saber o que aconteceu."
-        "Perguntar o que ela fazia nas outras vezes":
+        "O que a senhora fazia das outras vezes?":
             doutora_2 "Na dúvida, eu anoto no papel e digito de novo à noite. O papel é o meu botão de desfazer."
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota no caderno, sem nome: mensagem de erro também é requisito. Ela precisa dizer o que aconteceu, se algo se perdeu e o que fazer agora, com palavras de gente.{/i}"
@@ -95,10 +95,10 @@ label im_saude_ajudar_developer_security:
     developer_security "O verde só diz que a cópia foi gravada. Se ela abre, eu não sei."
     developer_security "Se ninguém nunca restaurou, a gente só tá torcendo pra esse arquivo estar certo."
     menu (tipo="conversa"):
-        "Sugerir testar uma restauração agora":
+        "Bora testar uma restauração agora?":
             developer_security "Restaurar o banco inteiro leva horas, e a homologação tá ocupada com os testes de hoje."
             developer_security "Hoje não dá. Mas eu não vou fingir que não ouvi."
-        "Perguntar o que poderia faltar numa cópia":
+        "O que pode faltar numa cópia dessas?":
             developer_security "Tudo que ninguém lembrou de incluir. O backup copia o que mandaram copiar, e pode não ser o que a gente precisa."
     "{i}Ele anota no caderno de capa preta: 'Testar restauração do backup. Depois do deploy.'{/i}"
     developer_security "Pronto, escrevi. Assim não fica só na minha cabeça."

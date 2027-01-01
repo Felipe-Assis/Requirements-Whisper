@@ -59,7 +59,7 @@ label st_07_social:
     menu (tipo="conversa"):
         "Sobre o que você puxa conversa?"
 
-        "Como foi seu primeiro app, [NOME_ST_MOBILE]?":
+        "[NOME_ST_MOBILE], lembra do primeiro app que você fez?":
             $ add_friendship_point("st_mobile", 1)
             show st_mobile sentado at st_lugar("esquerda")
             st_mobile "Pô, eu tinha 17 anos. Era uma calculadora de nota: você botava as provas e ela dizia quanto faltava pra passar."
@@ -68,7 +68,7 @@ label st_07_social:
             st_mobile "Nem me passou pela cabeça testar com zero! Até hoje tem gente que usa meus apps de um jeito que eu nunca testei."
             st_qualidade "Já eu, a primeira coisa que testei na vida foi uma pilha de redação. Eu era professora de Português antes daqui."
 
-        "Como foi sair da sala de aula para a tecnologia, [NOME_ST_QUALIDADE]?":
+        "[NOME_ST_QUALIDADE], dar aula te ajudou aqui também?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade sentada at st_lugar("direita")
             st_qualidade "Eu dava aula de Português em Campina Grande e corrigia umas oitenta redações por semana."

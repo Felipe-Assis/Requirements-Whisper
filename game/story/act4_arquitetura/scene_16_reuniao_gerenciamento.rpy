@@ -42,17 +42,17 @@ label scene_16_reuniao_gerenciamento:
     developer_management "Mas antes eu quero ouvir vocês. Como é que o projeto tá indo até aqui?" id scene_16_reuniao_gerenciamento_7552a2f4
     menu (tipo="trabalho"):
         "Como você avalia o progresso do time?"
-        "Acho que estamos no ritmo certo, entregando com qualidade.":
+        "Pra mim tá indo bem, e sem correr demais.":
             show developer_requirements positive at sa_lugar(right_zoom)
             developer_requirements "Bom ouvir isso! Mas se aparecer um obstáculo, anota, mesmo que seja pequeno. Isso cresce rápido." id scene_16_reuniao_gerenciamento_29e6d711
             show developer_management thinking at sa_lugar(left_zoom)
             developer_management "Ótimo. A gente segue nas prioridades do sprint." id scene_16_reuniao_gerenciamento_149d5d7c
-        "Acredito que estamos ficando um pouco para trás no cronograma.":
+        "Acho que a gente tá ficando pra trás.":
             show developer_requirements serious at sa_lugar(right_zoom)
             developer_requirements "Que bom que você falou. Vamos olhar o que tá pendente e onde tá travando, antes que o problema cresça." id scene_16_reuniao_gerenciamento_83d9e061
             show developer_management serious at sa_lugar(left_zoom)
             developer_management "Me passem o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data." id scene_16_reuniao_gerenciamento_a7d97863
-        "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar.":
+        "Tô sentindo que a gente refaz muita coisa.":
             show developer_requirements thinking at sa_lugar(right_zoom)
             developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
             show developer_management serious at sa_lugar(left_zoom)
@@ -63,19 +63,19 @@ label scene_16_reuniao_gerenciamento:
     developer_management "E o prazo? Alguém acha que o cronograma tá ficando apertado?" id scene_16_reuniao_gerenciamento_3269e592
     menu (tipo="trabalho"):
         "Como você responde sobre o prazo?"
-        "Sim, algumas tarefas estão demorando mais do que o previsto.":
+        "Tá, sim. Tem tarefa demorando demais.":
             show developer_coding thinking at sa_lugar(right_zoom2)
             with dissolve
             developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data." id scene_16_reuniao_gerenciamento_e03ba09c
             show developer_management thinking at sa_lugar(left_zoom)
             developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
-        "Ainda está sob controle, mas precisamos de atenção redobrada.":
+        "Ainda dá, mas é bom ficar de olho.":
             show developer_ai positive at sa_lugar(left_zoom_2)
             with dissolve
             developer_ai "Se quiserem, eu faço um aviso automático pra mostrar o que já andou e o que ainda tá pendente." id scene_16_reuniao_gerenciamento_db5de1d2
             show developer_management base_positive at sa_lugar(left_zoom)
             developer_management "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência." id scene_16_reuniao_gerenciamento_1e7ea4e5
-        "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time.":
+        "Tem prazo folgado, dava pra apertar.":
             show developer_test enthusiastic at sa_lugar(right_zoom2)
             with dissolve
             developer_test "Gosto assim! Têm mais cenário de teste pra mim? Eu topo." id scene_16_reuniao_gerenciamento_f13fa2e8
@@ -101,21 +101,21 @@ label scene_16_reuniao_gerenciamento:
 
     menu (tipo="trabalho"):
         "Como você sugere organizar o trabalho da equipe?"
-        "Priorizar tarefas de maior impacto, mesmo que sejam mais complexas.":
+        "Começar pelo que pesa mais, mesmo sendo difícil.":
             $ flag_prioridade = "impacto"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)
             with dissolve
             developer_management "Faz sentido. A gente entrega o que mais importa e já mostra resultado." id scene_16_reuniao_gerenciamento_f0064e3c
             developer_requirements "Só que esses requisitos têm que ficar bem refinados, senão a gente vai fazer duas vezes!" id scene_16_reuniao_gerenciamento_7271463c
-        "Atacar primeiro as tarefas mais rápidas para mostrar progresso.":
+        "Fazer as rápidas primeiro, pra já mostrar serviço.":
             $ flag_prioridade = "entregaveis_rapidos"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa serious at sa_lugar(left_zoom)
             with dissolve
             developer_management "Entregar rápido anima o time. Mas não dá pra perder de vista o que é mais crítico." id scene_16_reuniao_gerenciamento_8c10f9c4
             developer_requirements "Cuidado pra tarefa grande não ficar toda pro final, hein?" id scene_16_reuniao_gerenciamento_07cb1939
-        "Dividir o time em duplas para que todos avancem juntos, equilibrando desafios.":
+        "Juntar todo mundo em dupla, pra um ajudar o outro.":
             $ flag_prioridade = "colaborativo"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa positive at sa_lugar(left_zoom)
@@ -161,7 +161,7 @@ label scene_16_reuniao_gerenciamento:
     with corte_de_plano
     menu (tipo="trabalho"):
         "Como lidar com riscos e imprevistos?"
-        "Planejar reuniões rápidas diárias para monitorar e ajustar o plano.":
+        "A gente podia se falar todo dia, rapidinho.":
             $ flag_risco = "daily"
             show developer_management serious at sa_lugar(left_zoom)
             with None
@@ -169,7 +169,7 @@ label scene_16_reuniao_gerenciamento:
             with dissolve
             developer_management "Ótimo. Se a gente se falar todo dia, dá pra descobrir mais cedo quando alguma coisa não tá indo bem." id scene_16_reuniao_gerenciamento_4386b88c
             developer_requirements "Surgiu dúvida, a gente já resolve na hora!" id scene_16_reuniao_gerenciamento_5deaa2ba
-        "Criar um documento de riscos e revisá-lo semanalmente.":
+        "Vamos anotar os riscos e olhar toda semana.":
             $ flag_risco = "documento"
             $ disponivel_developer_project = False
             show developer_management thinking at sa_lugar(left_zoom)
@@ -180,7 +180,7 @@ label scene_16_reuniao_gerenciamento:
             developer_project "Cada um anota o risco da própria tarefa. A minha, por exemplo, é a cópia dos dados. Se ela falhar, o que a gente perde?" id scene_16_reuniao_gerenciamento_60b255ed
             hide developer_project
             $ disponivel_developer_project = True
-        "Confiar no time para resolver problemas conforme eles aparecem.":
+        "Eu confio no time. Apareceu, a gente resolve.":
             $ flag_risco = "ad_hoc"
             show developer_management thinking at sa_lugar(left_zoom)
             with None

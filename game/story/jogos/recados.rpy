@@ -76,8 +76,8 @@ label jogos_recado_ivo:
         "O senhor não gosta de pombo?":
             $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("O senhor não gosta de pombo?"))
             saude_npc_ivo "(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga."
-        "É um bom nome. A árvore merece.":
-            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece."))
+        "Bom nome, Seu Ivo. A árvore merece mesmo":
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("Bom nome, Seu Ivo. A árvore merece mesmo"))
             if jogos_passou_do_ivo():
                 saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece na lista."
             else:

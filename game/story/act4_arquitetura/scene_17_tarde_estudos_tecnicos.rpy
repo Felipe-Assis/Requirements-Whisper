@@ -104,7 +104,7 @@ label scene_17_tarde_estudos_tecnicos:
 
     menu (tipo="conversa"):
         "Quer se aprofundar em alguma coisa?"
-        "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
+        "Vou perguntar pra [NOME_DEVELOPER_QUALITY] por onde começar em qualidade.":
             show developer_quality positive at sa_lugar(right_zoom)
             with dissolve
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
@@ -112,7 +112,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ add_friendship_point("developer_quality", 1)
             $ inventario.append("checklist_qualidade")
             hide developer_quality
-        "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
+        "Vou pedir pro [NOME_DEVELOPER_AI] me mostrar um pouco de machine learning.":
             show developer_ai positive at sa_lugar(right_zoom)
             with dissolve
             developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico." id scene_17_tarde_estudos_tecnicos_af359fe0
@@ -120,7 +120,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ add_friendship_point("developer_ai", 1)
             $ inventario.append("notebook_ml_exemplo")
             hide developer_ai
-        "Vou pesquisar por conta própria por enquanto.":
+        "Por enquanto eu vou pesquisar por aqui mesmo.":
             "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303
 
     scene bg escritorio_tarde_bancada

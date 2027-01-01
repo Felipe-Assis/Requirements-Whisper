@@ -190,10 +190,10 @@ label st_11_inspecao:
     $ cam25_sai()
     menu (tipo="conversa"):
         "O que você diz à Lorena antes de ir?"
-        "Agradeço à Lorena pelo checklist.":
+        "Esse checklist salvou a gente, [NOME_ST_QUALIDADE].":
             $ add_friendship_point("st_qualidade", 1)
             st_qualidade "Que bom que ajudou! Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\"."
-        "Comento que é cansativo, mas útil.":
+        "Que canseira! Mas valeu a pena.":
             show st_qualidade serious at st_lugar("meio")
             st_qualidade "Cansa, mas consertar em produção cansa muito mais. Pergunta pro Otávio daquela sexta-feira de 2009."
 

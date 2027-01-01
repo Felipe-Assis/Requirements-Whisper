@@ -420,7 +420,7 @@ testsuite jogos_conversas:
         run Jump("rw_jgc_cena")
         advance until screen "choice"
         assert eval renpy.showing("saude_npc_ivo") and (renpy.get_widget("choice", "choice_opcao_2") is not None) == (caso[0] == 0)
-        click "É um bom nome"
+        click "Bom nome, Seu Ivo"
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval any(caso[1] in l for l in rw_jgc["lido"])
 
