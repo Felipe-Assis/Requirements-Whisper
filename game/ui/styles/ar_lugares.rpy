@@ -48,6 +48,8 @@ init 2 python:
             self.chuva_rua = nome == "transito_noite"
             self.valores = {}
             self.vaos = rw_vaos(dados) if "vaos" in dados else {}
+            x, y, r, b = dados.get("vista", (0, 0, 0, 0))
+            self.vaos["onde"] = (10.*x, 10.*y, 10.*(r-x), 10.*(b-y))
             for campo, chave in (("pano", "tecido"), ("água", "mar"), ("luz", "foco")):
                 padrao = (80, 42, 76, 54) if campo == "luz" else (0, 0, 0, 0)
                 self.valores[chave] = tuple(10. * x for x in dados.get(campo, padrao))
@@ -61,8 +63,13 @@ init 2 python:
             for i in range(3):
                 ponto = pontos[i] if i < len(pontos) else (-20, -20, 1, 1)
                 self.valores["predio%d" % i] = tuple(map(float, ponto))
-            self.valores["dia"] = tuple(map(float, ("nuvens" in efeitos, "vento" in efeitos,
-                "sombra" in efeitos, dados.get("noite", False))))
+            # Na troca automática, a janela de dia já é um RwVivo com
+            # nuvem, folhas e projeção. Não passe outra nuvem por cima.
+            if self.automatico and nome in _rw_janelas:
+                self.valores["dia"] = (0., 0., 0., 0.)
+            else:
+                self.valores["dia"] = tuple(map(float, ("nuvens" in efeitos, "vento" in efeitos,
+                    "sombra" in efeitos, dados.get("noite", False))))
             self.valores["vidro"] = tuple(map(float, ("gotas" in efeitos, "reflexo" in efeitos,
                 "monitor" in efeitos, "brilho" in efeitos)))
 
@@ -84,7 +91,7 @@ init 2 python:
             if self.modelos is None:
                 self.modelos = Model(size=(rv.width, rv.height)).shader("rw.plano")
                 self.modelos.texture(self.parado).texture(Image(self.figuras()[0]))
-                for chave in ("vao0", "vao1", "bases"):
+                for chave in ("vao0", "vao1", "bases", "onde"):
                     self.modelos.uniform("u_rw_" + chave, self.vaos.get(chave, (0., 0., 0., 0.)))
                 for chave, valor in self.valores.items():
                     self.modelos.uniform("u_pl_" + chave, valor)
@@ -141,17 +148,19 @@ init 2 python:
         float t = u_rw_tempo, noite = u_pl_dia.w, pico = u_ar_acaso.y;
         float v = rw_vidros(p, u_rw_vao0, u_rw_vao1, u_rw_bases);
         if (v > 0.) {
-            float ceu = u_pl_dia.x * smoothstep(.69, .89, c.b) * smoothstep(.07, .20, c.b - c.r);
             vec2 vento = ar_balanca(p, vec2(.18, .36 + .28 * sin(p.x * .017 + p.y * .032)));
             vec3 f = texture2D(tex0, clamp(n - vento / tam, 0., 1.)).rgb;
             // A amostra de destino também deve ser folha. Assim o caixilho
             // e a parede não acompanham o galho quando muda o vento.
             float copa = u_pl_dia.y * pl_folha(c) * pl_folha(f) * rw_vidros(p - vento, u_rw_vao0, u_rw_vao1, u_rw_bases);
             c += v * copa * clamp(f - c, -.16, .16);
+        }
+        vec2 d = min(p - u_rw_onde.xy, u_rw_onde.xy + u_rw_onde.zw - p);
+        float ceu = smoothstep(-48., 0., min(d.x, d.y));
+        if (ceu > 0. && u_rw_onde.z > 0.) {
             float nuvem = texture2D(tex1, vec2(fract(p.x / 1630. - t * .0095492966), n.y * 1.25), -12.).r;
-            c = mix(c, vec3(.99, .97, .94), v * ceu * .44 * nuvem);
-            float vidro = smoothstep(.03, .18, c.b - c.r);
-            c += vec3(.025, .029, .034) * u_pl_vidro.w * vidro * v * smoothstep(.86, 1., sin(n.x * 9. - t * .36));
+            float brilho = smoothstep(.86, 1., sin(n.x * 9. - t * .36));
+            c += ceu * rw_ceu(c, u_pl_dia.x * nuvem, u_pl_vidro.w * brilho);
         }
         if (noite > .5) {
             float k = pl_janela(c, p, u_pl_predio0, t + 4. * u_pl_raro.x);
@@ -183,9 +192,8 @@ init 2 python:
         float fase = sin(t * .63 + q.x * .8 + q.y * .57);
         vec3 cor = mix(vec3(1., .87, .64), vec3(.46, .71, 1.), u_pl_vidro.z);
         c += cor * foco * (.032 * fase + .074 * pico) * (.35 + .65 * c.g);
-        float luz = smoothstep(.82, .97, c.r) * smoothstep(.03, .16, c.r - c.b);
         float sombra = smoothstep(-.4, .85, sin(p.x * .004 + p.y * .002 - t * .43));
-        c *= 1. - u_pl_dia.z * luz * .12 * sombra;
+        c *= 1. - u_pl_dia.z * .05 * sombra;
         float chao = smoothstep(.48, .86, n.y) * u_pl_vidro.y;
         c += chao * cor * (.024 + .024 * sin(p.x * .011 + p.y * .009 - t * .72) + .05 * u_pl_raro.y) * smoothstep(.05, .64, c.r);
         if (u_pl_quente.x > 0.) {

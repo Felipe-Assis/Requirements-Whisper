@@ -154,6 +154,15 @@ init python:
         float rw_vidros(vec2 p, vec4 a, vec4 b, vec4 bases) {
             return max(rw_vao(p, a, bases.xy), rw_vao(p, b, bases.zw));
         }
+        // O caixilho é a fronteira do céu. Os polígonos internos só
+        // limitam as folhas, que precisam buscar outra amostra da arte.
+        vec3 rw_ceu(vec3 c, float nuvem, float brilho) {
+            float azul = max(0., c.b - c.r - .055);
+            float dia = min(azul, max(0., c.b - .68));
+            vec3 luz = vec3(1., .84, .62) * min(.043, .16 * dia) * nuvem
+                 + vec3(.7, .8, 1.) * min(.018, .075 * azul) * brilho;
+            return min(luz, .3 * (1. - c));
+        }
         float rw_vento1(float x, float t) {
             float a = t * 0.62 - x * 0.0021;
             return clamp(.46 + .36 * sin(a) + .24 * sin(t * 1.43 - x * .0048 + 1.), .05, 2.);
@@ -239,7 +248,6 @@ init python:
             vec3 c = texture2D(tex0, uv).rgb;
             float t = u_rw_tempo, g = rw_vento1(p.x, t);
             vec2 m = smoothstep(vec2(0.), vec2(.05), min(v_tex_coord, 1. - v_tex_coord));
-            float ceu = smoothstep(.76, .93, c.b) * smoothstep(.09, .21, c.b - c.r);
             vec2 nuvem = texture2D(tex1, vec2(fract((p.x - t * 31.) / 1420.), v_tex_coord.y), -12.).rg;
             float folha = smoothstep(.025, .14, c.g - c.b) * smoothstep(-.12, .045, c.g - c.r);
             vec2 d = vec2(4. * g + (2. + 4. * g) * sin(t * 1.35 + p.y * .012 + p.x * .009),
@@ -249,21 +257,18 @@ init python:
             folha = rw_vidros(p - d, u_rw_vao0, u_rw_vao1, u_rw_bases) * max(folha * smoothstep(.01, .08, f.g - f.b),
                 flor * smoothstep(.04, .18, f.b - f.g));
             f *= 1. + .19 * g * sin(p.x * .05 + p.y * .03 - t * 2.3);
-            vec3 cor = mix(f, mix(vec3(.82, .88, .98), vec3(1.), nuvem.g), step(.01, ceu));
-            float a = rw_vidros(p, u_rw_vao0, u_rw_vao1, u_rw_bases) * m.x * m.y * max(folha, ceu * smoothstep(.04, .82, nuvem.r));
-            gl_FragColor = vec4(cor, 1.) * a;""",
-        # Apenas a luz da projeção se desloca. A textura do piso fica no lugar.
+            float a = rw_vidros(p, u_rw_vao0, u_rw_vao1, u_rw_bases) * m.x * m.y * folha;
+            vec2 borda = min(v_tex_coord * u_rw_onde.zw + 9. * step(u_rw_onde.xy, vec2(0.)),
+                (1. - v_tex_coord) * u_rw_onde.zw + 9. * step(vec2(1600.,900.), u_rw_onde.xy + u_rw_onde.zw));
+            float ceu = clamp(min(borda.x, borda.y) / 9., 0., 1.);
+            gl_FragColor = vec4(f * a + ceu * rw_ceu(c, nuvem.r, 0.), a);""",
+        # A nuvem escurece a parede e o sol pintado juntos.
         "projecao": """
-            vec2 n = p / vec2(1600., 900.);
-            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
-            float t = u_rw_tempo - .23, g = rw_vento1(u_rw_pano.x, t);
-            vec2 o = vec2(8. * sin(t * 1.35 + p.x * .006) + 3., 4. * sin(t * 1.1 + p.x * .009));
-            vec3 f = texture2D(tex0, rw_na_arte(n - g * o / vec2(1600., 900.), u_rw_corte)).rgb;
+            float t = u_rw_tempo - .23;
             float nuvem = smoothstep(-.35, .8, sin(p.x * .003 - t * .45 + p.y * .001));
-            float luz = .46 * smoothstep(.25, .95, c.r);
-            float k = clamp((f.g - c.g) * .12, -.02, .02) - .073 * nuvem;
-            vec2 m = smoothstep(vec2(0.), vec2(.16), min(v_tex_coord, 1. - v_tex_coord));
-            gl_FragColor = vec4(c * (1. + k), 1.) * (m.x * m.y * luz);""",
+            vec2 borda = min(v_tex_coord, 1. - v_tex_coord) * u_rw_onde.zw;
+            vec2 m = smoothstep(vec2(0.), vec2(100.), borda);
+            gl_FragColor = vec4(0., 0., 0., .05 * nuvem * m.x * m.y);""",
         "tecido": """
             vec2 n = v_tex_coord;
             vec2 margem = smoothstep(vec2(0.), vec2(.16), min(n, 1. - n));
