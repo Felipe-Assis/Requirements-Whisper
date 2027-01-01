@@ -926,3 +926,9 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > sim, tem meu ok. outra coisa, quais sao aos 4 frentes? E nada pode ser feito em paralelo?
 
 **Autorizado pelo dono.** As 11 faixas vão na publicação. Nada mais depende dele para publicar quando os testes passarem. Abertas mais duas frentes em paralelo: preparação da versão 2.0.0 e página para escutar vozes e sons.
+
+## Sons e vozes aprovados, 01/01/2027
+
+> Eu acho que vou aprovar logo os sons, pois esta demorando muito ja. se precisar, eu mando refazer alguma parte do audio depois
+
+**Aprovado.** As vozes publicadas (838 falas), a Claire e os sons novos entram como estão. A lista de falas para ele escutar deixa de ser etapa antes da publicação, e a frente `evo/escuta` foi encerrada. Se ele pedir, refaz-se só o trecho apontado: por isso as matrizes, as receitas de `docs/vozes/` e os modelos locais ficam guardados.
