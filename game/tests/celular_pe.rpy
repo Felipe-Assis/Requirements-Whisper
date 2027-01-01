@@ -137,7 +137,7 @@ testsuite celular_pe:
         assert eval (rw_pe_fora() == ([] if tela != "celular_inicio" else ["Guardar o celular", "botão Guardar o celular"]))
         assert eval ((celular_pe_estado()["guardar"] is not None) == (tela == "celular_inicio"))
 
-    # A lista acima não pode ficar atrás de CELULAR_PE_TELAS.
+    # O motor lê os parâmetros antes dos defines: as listas ficam escritas, e esta conta avisa se faltar tela.
     testcase lista_completa:
         assert eval (len(CELULAR_PE_TELAS) == 20 and all(renpy.has_screen(t) for t in CELULAR_PE_TELAS))
 
@@ -199,7 +199,7 @@ testsuite celular_pe:
 
     testcase ja_sabe_na_primeira_interacao:
         # O aviso à página sai antes de a tela receber os parâmetros, como numa ligação que chega.
-        parameter tela = list(CELULAR_PE_TELAS)
+        parameter tela = ["celular_inicio", "contacts_screen", "chat_with_backend", "ligacao_tocando", "app_agenda", "app_contas", "app_contatos", "app_copa", "app_fotos", "app_joice", "app_mapa", "app_notas", "app_papo", "app_portal", "app_tocador", "app_vagas", "app_wiki", "bastao_conversa", "curta_mandar", "curta_conversa"]
         parameter jeito = ["show", "call"]
         $ rw_pe_vistos = []
         $ rw_pe_args, rw_pe_kwargs = rw_pe_pedido(tela)
@@ -231,7 +231,7 @@ testsuite celular_pe:
         assert eval next(c for nome, c in rw_pe_vistos if nome in (caso[0], "rw_pe_usa")) is None
 
     testcase dentro_de_outra_tela_fica_inteira:
-        parameter tela = [t for t in CELULAR_PE_TELAS if t != "celular_inicio"]
+        parameter tela = ["contacts_screen", "chat_with_backend", "ligacao_tocando", "app_agenda", "app_contas", "app_contatos", "app_copa", "app_fotos", "app_joice", "app_mapa", "app_notas", "app_papo", "app_portal", "app_tocador", "app_vagas", "app_wiki", "bastao_conversa", "curta_mandar", "curta_conversa"]
         $ rw_pe_vistos = []
         $ rw_pe_args, rw_pe_kwargs = rw_pe_pedido(tela)
         $ config.interact_callbacks.append(rw_pe_olhar)
