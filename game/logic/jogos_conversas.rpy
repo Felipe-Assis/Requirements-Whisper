@@ -66,24 +66,30 @@ init python:
             return False
         return jogos_rafa_novidade() is not None
 
-    def jogos_recado_da_semana(semana):
+    def jogos_recado_da_semana(semana, manha=None):
         """O label da mensagem de jogo que chega em casa no fim desta semana, ou None. É no máximo uma,
-        contando o convite que alguém já tenha mandado."""
+        contando o convite que alguém já tenha mandado. manha: True só as de cedo, False só as da noite."""
         # Na virada, tudo o que tinha lugar reservado nesta semana já veio ou não vem mais.
         chegaram = recados_da_semana()
         if recados_tem_jogo() or len(chegaram) >= RECADOS_POR_SEMANA:
             return None
+        # De manhã, o que tem lugar reservado para mais tarde ainda não veio.
+        if manha and not recados_cabe():
+            return None
         escreveram = [cid for cid, _entrega in chegaram]
         # A revelação de Seu Ivo ou de Joana só cabe até a 7. Joice pode esperar a 8, e por isso vem por último.
         # Quem encontrou os dois antes de o jogo do pombo existir recebe o assunto pelo celular.
-        for cid, passeio, marca in (("saude_npc_ivo", "ivo_praca", "ivo"), ("st_npc_joana", "joana_cafe", "joana")):
+        for cid, passeio, marca in () if manha is False else (("saude_npc_ivo", "ivo_praca", "ivo"), ("st_npc_joana", "joana_cafe", "joana")):
             if (5 <= semana <= 7 and store.convivencia_memoria.get(passeio, 9) < 5 and not jogos_ja_falou(marca)
                     and getattr(store, "contato_" + cid, False) and cid not in escreveram):
                 return "jogos_recado_" + marca
+        if manha:
+            return None
         if 5 <= semana <= 7 and current_route() == "startup" and not jogos_ja_falou("davi") and "st_mobile" not in escreveram:
             return "jogos_papo_davi"
-        # Joice pode começar duas conversas na mesma semana (rodada 10).
-        if semana == 7 and joice_conhece() and not jogos_ja_falou("joice_frescobol"):
+        # Joice pode começar duas conversas na mesma semana (rodada 10). O convite é da noite seguinte ao apoio:
+        # quando o apoio cai no domingo, já seria segunda, e ele espera a 8.
+        if semana == 7 and joice_conhece() and not jogos_ja_falou("joice_frescobol") and not namoro_comecou_no_domingo():
             return "jogos_joice_frescobol"
         return None
 

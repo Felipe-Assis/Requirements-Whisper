@@ -5,15 +5,19 @@
 image saude_npc_ivo portrait = "images/characters/saude_npc_ivo/portrait.png"
 image st_npc_joana portrait = "images/characters/st_npc_joana/portrait.png"
 
-label jogos_fim_de_semana(semana):
-    if semana == 6:
+# manha: True só as que chegam cedo, que vêm antes do resto do dia; False só as da noite; None, a que houver.
+label jogos_fim_de_semana(semana, manha=None):
+    if semana == 6 and not manha:
         # Virada para a semana 7: o Léo joga de novo, conte Rafa ou não.
         $ jogos_fixar_revanche()
     $ renpy.dynamic("jogos_recado", "jogos_relogio", "papo_sem_hora")
-    $ jogos_recado = jogos_recado_da_semana(semana)
+    $ jogos_recado = jogos_recado_da_semana(semana, manha)
     if not jogos_recado:
         return
-    # A hora do jogo ainda é a do fim da cena anterior.
+    # O dia e a hora valem só aqui. No Papo, a mensagem fica sem hora.
+    if jogos_recado in ("jogos_recado_ivo", "jogos_recado_joana"):
+        $ cena_dia(cozinha_manha_seguinte() if semana == 7 else "sabado")
+        $ cena_hora(8, 30)
     $ jogos_relogio = show_clock
     $ show_clock = False
     $ papo_sem_hora = True
@@ -26,6 +30,7 @@ label jogos_fim_de_semana(semana):
 
 label jogos_papo_davi:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(21, 0))
     $ jogos_conversas.add("davi")
     scene bg quarto_noite
     with fade

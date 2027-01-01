@@ -16,6 +16,7 @@ transform rede_lugar(x, topo, z):
 image npc_roommate preocupado = "images/characters/npc_roommate/preocupado.png"
 
 label rede_convite_semana7:
+    $ cena_dia("domingo")
     $ rede_convite = "depois"
     $ time_at_least(21, 20)
     scene bg quarto_noite
@@ -49,7 +50,6 @@ label rede_convite_semana7:
             npc_roommate "Beleza. Na volta eu conto."
             $ cam25_sai(0)
             hide npc_roommate
-            with dissolve
             scene black
             with fade
             $ set_time(23, 50)
@@ -74,10 +74,7 @@ label rede_abertura:
     $ favor_historia_pessoa("helena", "thinking", rede_lugar(690, 196, 0.76))
     show npc_roommate preocupado at rede_lugar(1190, 190, 0.76)
     with fade
-    if current_route() == "corporativo":
-        "{i}Laboratório didático, quinta, dez da noite.{/i}"
-    else:
-        "{i}Laboratório didático, sexta, dez da noite.{/i}"
+    "{i}Laboratório didático, domingo à noite.{/i}"
     $ cam25_foco(0.62, 0.32, 1.10, t=2.0)
     npc_roommate "Cheguei com reforço! Sabe aquele cartaz da matrícula, o do código? Então... eu digitei a minha senha."
     $ cam25_foco(0.36, 0.32, 1.12, t=2.0)

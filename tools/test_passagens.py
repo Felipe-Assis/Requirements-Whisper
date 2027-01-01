@@ -12,16 +12,12 @@ PROPRIAS = {
     "vn_reacao_suave": "reação do rosto, mais curta que uma entrada",
     "surge_g1": "a Joice chega; se já estava em cena, troca de pose de uma vez",
 }
-# Cenas que outra frente está mudando agora. A lista some quando elas entrarem na junta.
-ESPERA = {"22_um_convite", "momentos_curtos", "joice_tintas", "rede"}
 WITH = re.compile(r"(?:^\s*|\s)with ([^#:]+?)\s*$")
 FALA = re.compile(r'(\w+ )*"')
 
 
 def cenas():
     for arquivo in sorted((JOGO / "story").rglob("*.rpy")):
-        if arquivo.stem in ESPERA:
-            continue
         yield arquivo.relative_to(JOGO).as_posix(), arquivo.read_text(encoding="utf-8-sig").splitlines()
 
 
