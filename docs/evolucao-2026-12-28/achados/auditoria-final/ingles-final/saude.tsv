@@ -1,0 +1,939 @@
+1	data/recados_semanais.rpy:313	{i}O celular vibra em cima da mesa. É mensagem de [recado_nome].{/i}
+2	logic/retornos_pessoas.rpy:86	Conversar com [NOME_SAUDE_NPC_IVO] antes de sair
+3	logic/retornos_pessoas.rpy:88	Encerrar a observação por aqui
+4	logic/retornos_pessoas.rpy:92	Ouvir como [NOME_SAUDE_NPC_CELIA] reencontra os controles
+5	logic/retornos_pessoas.rpy:94	Deixar a conversa para outra ocasião
+6	logic/retornos_pessoas.rpy:98	Rever as tarefas com [NOME_ST_NPC_ITALO]
+7	logic/universidade.rpy:296	{n} de 90 minutos. {consequencia}
+8	logic/universidade.rpy:383	\n\nComo participei: {modo}\nIdeia que escolhi: {ideia}
+9	logic/universidade.rpy:400	\nRevisão observada: {n}.
+10	logic/universidade.rpy:405	\nCaso executado: {caso}. Resultado observado: {resultado}.
+11	logic/universidade.rpy:411	\nItens escolhidos: {n}. Cobertura conferida: {cobertura} de {total} itens necessários.
+12	logic/universidade.rpy:437	Combinar com a equipe quando retomar “[uni_item]”.
+13	logic/universidade.rpy:440	Seguir com o plano atual.
+14	scripts/mechanics/agenda_semanal.rpy:135	Confirmar a semana
+15	scripts/mechanics/agenda_semanal.rpy:139	Combinar depois
+16	scripts/mechanics/agenda_semanal.rpy:235	{i}Você chega à sala de estudo com noventa minutos livres. Alguém deixou um bloquinho de post-its ao lado de um livro aberto. Você ainda decide se fica.{/i}
+17	scripts/mechanics/agenda_semanal.rpy:249	{i}A tira amarela fica para fora do livro. Seja qual for a escolha da noite, você sabe por onde recomeçar.{/i}
+18	scripts/mechanics/agenda_semanal.rpy:253	{i}Você não participou do compromisso reservado. A falta fica no calendário. Na próxima conversa, dá para organizar outra ocasião.{/i}
+19	scripts/mechanics/agenda_semanal.rpy:254	{i}A noite no campus termina, e você volta para casa.{/i}
+20	scripts/mechanics/agenda_semanal.rpy:328	{n} min disponíveis · fim às {hora}
+21	scripts/mechanics/agenda_semanal.rpy:384	{i}Você fecha o caderno, bebe água e descansa por uma hora.{/i}
+22	scripts/mechanics/cinema_projecao.rpy:30	Assistir a [cinema_titulo]
+23	scripts/mechanics/cinema_projecao.rpy:32	Deixar esta sessão para outro momento
+24	scripts/mechanics/cinema_projecao.rpy:154	Assistir a Maré de Estrelas
+25	scripts/mechanics/cinema_projecao.rpy:156	Ver com Celina como a cópia cabe na tela
+26	scripts/mechanics/cinema_projecao.rpy:159	Continuar só com a visita à cabine
+27	scripts/mechanics/cinema_projecao.rpy:193	{i}A tela escurece. A cópia recebida termina aqui.{/i}
+28	scripts/mechanics/cinema_projecao.rpy:393	Combinado. Maré de Estrelas e as sessões alternativas ficam assim.
+29	scripts/mechanics/cinema_projecao.rpy:394	A da Rita continua inteira. Foi desse jeito que ela montou e autorizou.
+30	scripts/mechanics/co_ensaio_monitor.rpy:209	{i}No segundo monitor, o registro do ensaio de quarta fica aberto ao lado do roteiro.{/i}
+31	scripts/mechanics/interiores_exploracao.rpy:129	Pode encher sua garrafinha. Só deixa os desenhos deste lado da mesa, longe da água.
+32	scripts/mechanics/intermissao_fluxo.rpy:430	Lembrar: [pl_titulo!t]
+33	scripts/mechanics/intermissao_fluxo.rpy:433	Seguir sem lembrar
+34	scripts/mechanics/intermissao_fluxo.rpy:444	{i}Agora você tem um tempo livre. No mapa dá para ver quem está em cada lugar e o que dá para fazer por lá. Confira quantos minutos leva cada atividade, porque não dá tempo de fazer tudo.{/i}
+35	scripts/mechanics/intermissao_fluxo.rpy:445	{i}Você gasta energia quando ajuda alguém, observa ou estuda. Se precisar recuperar energia, pode descansar. Dá para aprender o que o estágio exige mesmo sem fazer nenhuma dessas atividades.{/i}
+36	scripts/mechanics/intermissao_fluxo.rpy:447	{i}A semana pesou. Hoje o tempo livre é mais curto.{/i}
+37	scripts/mechanics/kanban_granago.rpy:508	{i}No ensaio, tocar no almoço repetido não abre nada: o app mostra uma medalha, e o almoço continua duas vezes no total.{/i}
+38	scripts/mechanics/kanban_granago.rpy:510	{i}No ensaio, o almoço repetido some no primeiro toque em Excluir, sem pergunta e sem volta.{/i}
+39	scripts/mechanics/kanban_granago.rpy:512	{i}No ensaio, o app pergunta antes de excluir. A linha sai, mas o total continua em R$ 100,00.{/i}
+40	scripts/mechanics/learning_activities.rpy:193	Você retoma o rascunho guardado no notebook. Edite os campos e use o botão para seguir.
+41	scripts/mechanics/learning_activities.rpy:195	Escreva com suas palavras. Pode ser breve. Depois é você quem vai revisar o rascunho.
+42	scripts/mechanics/learning_activities.rpy:215	Rascunho guardado como confirmado por você. O jogo não avalia o significado do texto: o próximo passo seria revisar com a equipe e com quem fez o pedido.
+43	scripts/mechanics/learning_activities.rpy:217	Rascunho guardado como pendente. Faltou preencher um campo ou conferir algum dos quatro pontos.
+44	scripts/mechanics/leitura.rpy:25	{i}O botão \"Ver uma orientação\" continua ali do lado. Ele mostra um caminho e o motivo, e quem escolhe é você.{/i}
+45	scripts/mechanics/mundo_rotina.rpy:5	Ficar na mesa da sala de estudo
+46	scripts/mechanics/mundo_rotina.rpy:7	Ir à bancada do laboratório · dentro dos mesmos 60 min
+47	scripts/mechanics/mundo_rotina.rpy:11	Voltar à bancada do lembrete que sumiu · dentro dos mesmos 60 min
+48	scripts/mechanics/mundo_rotina.rpy:21	Estudar na sala de sempre · 45 min
+49	scripts/mechanics/mundo_rotina.rpy:23	Usar a biblioteca · os mesmos 45 min
+50	scripts/mechanics/mundo_rotina.rpy:32	{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}
+51	scripts/mechanics/mundo_rotina.rpy:34	{i}[campus_nome] passa pela mesa do grupo, larga a mochila na cadeira ao lado e senta com você.{/i}
+52	scripts/mechanics/mundo_rotina.rpy:44	{i}Você abre o caderno na sua anotação e o passa para [campus_nome].{/i}
+53	scripts/mechanics/mundo_rotina.rpy:51	{i}Vocês leem o que ficou na folha: [campus_observacao!q]{/i}
+54	scripts/mechanics/mundo_rotina.rpy:53	{i}Vocês conferem na folha a primeira aplicação registrada.{/i}
+55	scripts/mechanics/mundo_rotina.rpy:56	{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}
+56	scripts/mechanics/mundo_rotina.rpy:62	Ler na mesma mesa · nos mesmos 45 min
+57	scripts/mechanics/mundo_rotina.rpy:63	{i}Vocês passam o encontro lendo. De vez em quando, um aponta uma passagem para o outro.{/i}
+58	scripts/mechanics/mundo_rotina.rpy:65	Pôr a conversa em dia · nos mesmos 45 min
+59	scripts/mechanics/mundo_rotina.rpy:66	{i}Os cadernos ficam de lado. Vocês comparam a semana de cada um e descobrem que os dois almoçaram em pé pelo menos uma vez.{/i}
+60	scripts/mechanics/mundo_rotina.rpy:81	{i}Vocês combinam se encontrar na biblioteca no bloco de tempo livre da próxima semana. A visita continua opcional e aparece no mapa com o tempo que vai usar.{/i}
+61	scripts/mechanics/mundo_rotina.rpy:82	Encerrar por hoje, sem marcar outro encontro
+62	scripts/mechanics/music_player.rpy:6	{i}Depois do favor, oferecem um pequeno tocador que estava guardado. Você pode ficar com ele para escolher as músicas encontradas pelo caminho.{/i}
+63	scripts/mechanics/music_player.rpy:8	Receber o tocador
+64	scripts/mechanics/music_player.rpy:10	{i}O tocador ficou na mochila. Abra o aparelho e escolha uma música do caminho. Ele não muda o volume das preferências.{/i}
+65	scripts/mechanics/music_player.rpy:11	Deixar para pegar depois
+66	scripts/mechanics/music_player.rpy:12	{i}O tocador fica guardado até você querer. É só abrir Tocador no celular.{/i}
+67	scripts/mechanics/objetos_uso.rpy:65	{i}[objeto_nome] procura uma caneta para fazer uma anotação.{/i}
+68	scripts/mechanics/objetos_uso.rpy:67	Emprestar a caneta
+69	scripts/mechanics/objetos_uso.rpy:69	{i}Você tira a caneta azul da mochila e entrega a [objeto_nome].{/i}
+70	scripts/mechanics/objetos_uso.rpy:71	Continuar com a minha caneta
+71	scripts/mechanics/objetos_uso.rpy:72	{i}[objeto_nome] encontra outra caneta entre as coisas e a conversa segue.{/i}
+72	scripts/mechanics/objetos_uso.rpy:79	{i}[objeto_nome] termina de escrever e estende a caneta de volta.{/i}
+73	scripts/mechanics/objetos_uso.rpy:81	{i}Você guarda a caneta na mochila.{/i}
+74	scripts/mechanics/oficina_farol.rpy:280	Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. Depois rode a RN-07 e confira o Histórico do chamado 48215. São 72 horas sem resposta. O fuso do Norte fica fora desta RFC.
+75	scripts/mechanics/oficina_farol.rpy:292	Os quatro casos dessa versão passaram. Só mudou o chamado que a gente escolheu e, quando a RN-07 rodou, apareceu o texto com “sistema” como autor. Vou mandar esse ensaio em anexo pra Ingrid.
+76	scripts/mechanics/oficina_farol.rpy:294	Guardei os resultados. Falta rodar o fechamento antigo pra comparar. Vou anotar isso e os outros casos que faltam no anexo. Agora vamos pro PR.
+77	scripts/mechanics/oficina_farol.rpy:296	Guardei os testes que você rodou. Vou pôr no anexo o que falta testar nessa versão. Agora vamos pro PR.
+78	scripts/mechanics/oficina_farol.rpy:304	Agora tente por fora da tela. O Edson consegue abrir o chamado de outra pessoa? E o atendente, consegue entrar em outro setor ou ver a trilha? Quero ver se recusa e se registra quem tentou.
+79	scripts/mechanics/oficina_farol.rpy:312	Aqui na bancada o sistema barrou as três tentativas e registrou cada uma. Para a regressão da RFC, ainda precisamos seguir o roteiro que foi preparado para ela.
+80	scripts/mechanics/oficina_farol.rpy:314	Ainda tem uma permissão que a gente não conferiu ou que deixou passar quem não devia. Anotei isso no anexo. Vamos continuar a revisão da RFC.
+81	scripts/mechanics/oficina_farol.rpy:322	Na amostra do Wellington eu consigo conferir o que aparece de cada lado. Vou escrever o motivo da reabertura, como fiz no celular.
+82	scripts/mechanics/oficina_farol.rpy:329	Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar.
+83	scripts/mechanics/oficina_farol.rpy:330	Era disso que eu precisava, saber como foi quando você tentou usar. A gente anotou o que aconteceu, mas ainda precisa conferir com você se a VPN foi corrigida.
+84	scripts/mechanics/oficina_farol.rpy:332	Dessa vez nenhum chamado foi reaberto. O que o [NOME_CO_SOLICITANTE] contou fica no roteiro, e no anexo a gente vê o que falta testar.
+85	scripts/mechanics/oficina_limite.rpy:283	Eu mexi na regra em três cópias. Descobre se cada uma fecha cedo, tarde ou na hora certa?
+86	scripts/mechanics/oficina_limite.rpy:285	Manda. Vou achar com poucos testes.
+87	scripts/mechanics/oficina_limite.rpy:287	Depois. Tenho a revisão para terminar.
+88	scripts/mechanics/oficina_limite.rpy:299	Próxima cópia.
+89	scripts/mechanics/oficina_limite.rpy:301	Vou guardar isso no notebook.
+90	scripts/mechanics/oficina_limite.rpy:303	Parar por aqui.
+91	scripts/mechanics/oficina_saude.rpy:31	No fluxo alternativo que discutimos, o CPF pode ficar pendente. Nome, data de nascimento e nome da mãe continuam obrigatórios. Vamos conferir isso na cópia.
+92	scripts/mechanics/oficina_saude.rpy:33	Ainda falta confirmar com a clínica se o CPF pode ficar em branco. Anota a dúvida. A gente não vai inventar regra só pro teste ficar verde.
+93	scripts/mechanics/oficina_saude.rpy:35	E isso saiu da sua tarde no balcão. Aqui você confere se uma ficha sem CPF entra.
+94	scripts/mechanics/oficina_saude.rpy:37	Lá no balcão você viu outra coisa, lembra? A gente precisava guardar o que já tinha sido digitado. Esse é o rascunho. Aqui vamos conferir o que acontece depois que a pessoa toca em Salvar.
+95	scripts/mechanics/oficina_saude.rpy:39	Lembra do que você viu no balcão? A gente precisa mostrar quem ficou com o cadastro por terminar. Se a ficha não entrar aqui, vão ter que anotar o nome no papel de novo.
+96	scripts/mechanics/oficina_saude.rpy:41	Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia.
+97	scripts/mechanics/oficina_saude.rpy:53	Conferi o registro. A ficha nova entrou uma vez só, e as recusas não mexeram nas antigas. Mas isso foi na bancada. Os testes do módulo ainda tão na lista.
+98	scripts/mechanics/oficina_saude.rpy:55	O sistema recusou a ficha, mas ela ficou na cópia. Anotei onde foi gravada. Vamos rever a ordem dos passos.
+99	scripts/mechanics/oficina_saude.rpy:57	Anotei o que ficou pendente no ensaio. Dá pra continuar revisando o módulo, mas a bancada ainda não passou.
+100	scripts/mechanics/oficina_saude.rpy:66	{i}Você liga para a equipe clínica e esclarece a dúvida do cadastro provisório antes de ordenar o ensaio.{/i}
+101	scripts/mechanics/oficina_saude.rpy:67	Sim, o paciente pode chegar sem CPF. Para abrir a ficha provisória, estes três dados são obrigatórios: nome, data de nascimento e nome da mãe. O CPF fica pendente até a próxima visita.
+102	scripts/mechanics/oficina_saude.rpy:68	Anotei a confirmação da equipe clínica no fluxo alternativo. Falta de documento não pode ser tratada como documento duplicado.
+103	scripts/mechanics/oficina_saude.rpy:71	Primeiro a gente confere os dados, depois vê se já existe uma ficha e só aí grava. Rodei os cinco casos nessa ordem. Viu o rastro na bancada? Em Revisar entrega, você ainda precisa incluir essa revisão na demonstração.
+104	scripts/mechanics/rastreabilidade.rpy:295	Lembrar: o critério sem teste do quadro de rastreabilidade
+105	scripts/mechanics/reacoes_visuais.rpy:39	{i}[NOME_DEVELOPER_REQUIREMENTS] gira o notebook para você. [NOME_DEVELOPER_QUALITY] acompanha a frase e confirma com a cabeça.{/i}
+106	scripts/mechanics/reacoes_visuais.rpy:42	{i}Aqui dá para ver o que entra no cálculo e qual resultado tem que sair. Já dá para montar um teste.{/i}
+107	scripts/mechanics/reacoes_visuais.rpy:55	{i}[NOME_ST_QUALIDADE] acompanha as linhas do documento com o dedo. [NOME_ST_MENTORA] relê a última e confirma com a cabeça.{/i}
+108	scripts/mechanics/reacoes_visuais.rpy:56	{i}E se a pessoa cancelar? Também preciso escrever que, nesse caso, a lista de gastos e o total continuam como estavam.{/i}
+109	scripts/mechanics/reacoes_visuais.rpy:68	{i}[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.{/i}
+110	scripts/mechanics/reacoes_visuais.rpy:71	{i}Agora eu sei de quem é a decisão. Não preciso inventar a regra quando ela chegar ao código.{/i}
+111	scripts/mechanics/transferencia_reserva.rpy:10	Ah, antes que eu vá embora! Sexta tem o segundo teste com o pessoal do primeiro ano. Você viu que na agenda da sala de teste agora tem um botão de \"Desistir da troca\"?
+112	scripts/mechanics/transferencia_reserva.rpy:11	Ninguém testou ainda. São uns vinte minutos, e ninguém é obrigado. Quer olhar comigo?
+113	scripts/mechanics/transferencia_reserva.rpy:14	Olhar a agenda da sala com [NOME_ST_QUALIDADE].
+114	scripts/mechanics/transferencia_reserva.rpy:16	Deixar com [NOME_ST_QUALIDADE].
+115	scripts/mechanics/transferencia_reserva.rpy:17	Beleza. Eu mesma confiro a agenda da sala antes de sexta.
+116	scripts/mechanics/transferencia_reserva.rpy:24	Imagina a sala reservada na quinta, às 18h30. Alguém pede para trocar para as 19h e, no meio do caminho, desiste.
+117	scripts/mechanics/transferencia_reserva.rpy:25	Antes de rodar, aposta: o que sobra? E se não houvesse reserva nenhuma antes do pedido, o que sobraria?
+118	scripts/mechanics/transferencia_reserva.rpy:40	Sem problema. Eu mesma confiro a agenda da sala antes de sexta.
+119	scripts/mechanics/transferencia_reserva.rpy:42	Rodou, mas ainda falta provar a versão corrigida nas duas situações. Deixo como pendente. Não vou dizer ao [NOME_ST_MOBILE] que a troca está testada.
+120	scripts/mechanics/transferencia_reserva.rpy:45	Olha só: com a reserva das 18h30, a versão da equipe mostrava Cancelado e perdia o horário. Sem reserva, passava lisa.
+121	scripts/mechanics/transferencia_reserva.rpy:46	Se a gente só tivesse testado sem reserva, ia achar que estava tudo certo.
+122	scripts/mechanics/transferencia_reserva.rpy:48	Na versão corrigida, as 18h30 ficam e, sem reserva, continua sem. Só não vimos o defeito acontecer. Da próxima, roda a antiga antes: ele só aparece com reserva.
+123	scripts/mechanics/transferencia_reserva.rpy:50	E você apostou certo de primeira.
+124	scripts/mechanics/transferencia_reserva.rpy:52	Você tinha apostado que ia acontecer outra coisa, né? Por isso eu gosto de perguntar antes. Aí fica mais fácil perceber quando dá errado.
+125	scripts/mechanics/transferencia_reserva.rpy:54	Lembra da folha da aula? O que o Cancelar do gasto e o Desistir da troca têm em comum?
+126	scripts/mechanics/transferencia_reserva.rpy:56	Os dois têm que deixar tudo como estava antes do pedido.
+127	scripts/mechanics/transferencia_reserva.rpy:58	Isso! Se a sala já tava reservada, continua reservada. Se não tinha reserva, continua sem nenhuma.
+128	scripts/mechanics/transferencia_reserva.rpy:59	Os dois sempre apagam o item. Só muda o botão.
+129	scripts/mechanics/transferencia_reserva.rpy:61	Se fosse isso, o almoço e a sala teriam sumido. A gente conferiu o contrário.
+130	scripts/mechanics/transferencia_reserva.rpy:62	Se já tinha reserva, ela tem que continuar lá. Se não tinha, continua sem reserva.
+131	scripts/mechanics/transferencia_reserva.rpy:63	Nos dois, o aviso na tela basta. Não preciso olhar a lista.
+132	scripts/mechanics/transferencia_reserva.rpy:65	O aviso dizia “Cancelado”. E a lista? E a agenda da sala? É lá que dá pra ver se ficou tudo como antes.
+133	scripts/mechanics/transferencia_reserva.rpy:68	Quando você for testar um Cancelar em outro lugar, faz assim também. Depois que a pergunta fechar, olha a lista e confere se ficou tudo como estava antes. Só pelo aviso não dá pra saber.
+134	scripts/mechanics/universidade.rpy:114	{i}[NOME_DEVELOPER_QUALITY] conduz a atividade como convidada da aula aberta. A experiência dela com qualidade ajuda a propor os exemplos de hoje.{/i}
+135	scripts/mechanics/universidade.rpy:119	[uni_convite] Os exemplos são fictícios: dá para testar uma ideia sem expor o projeto do estágio.
+136	scripts/mechanics/universidade.rpy:121	{i}Na mesa, cada folha deixa você mexer, comparar e guardar o que viu. Uma delas cabe na hora de hoje.{/i}
+137	scripts/mechanics/universidade.rpy:123	Você já passou por todas as folhas. Hoje dá para rever o que guardou e escolher o que levar ao estágio.
+138	scripts/mechanics/universidade.rpy:125	{i}Todas as folhas já estão no seu caderno. Rever não cria uma nota nova; preparar uma ideia deixa o apoio pronto para a próxima operação.{/i}
+139	scripts/mechanics/universidade.rpy:128	{i}Você guarda uma ideia da aula. Ela ainda precisa encontrar uma situação real: a folha não alterou o projeto do estágio.{/i}
+140	scripts/mechanics/universidade.rpy:130	{i}Você fecha o caderno. O encontro usou o tempo da aula e conta como presença; as notas continuam como estavam.{/i}
+141	scripts/mechanics/universidade.rpy:132	{i}Você deixa a folha para depois, sem guardar nota. O encontro já usou o tempo da aula e conta como presença; a folha continua nova para outra noite.{/i}
+142	story/act1_descoberta/scene_1_quarto.rpy:29	Você liga o notebook e abre o currículo. Antes das vagas, ele precisa de uma atualização.
+143	story/act1_descoberta/scene_1_quarto.rpy:62	Três vagas de estágio entraram no portal hoje.
+144	story/act1_descoberta/scene_1_quarto.rpy:70	{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}
+145	story/act1_descoberta/scene_1_quarto.rpy:72	{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}
+146	story/act1_descoberta/scene_1_quarto.rpy:79	Você clica em Enviar. Pouco depois, uma resposta chega à sua caixa de entrada.
+147	story/act1_descoberta/scene_1_quarto.rpy:87	Você pode rever esse guia de uso nas Preferências, quando quiser.
+148	story/act1_descoberta/scene_1_quarto.rpy:122	E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta.
+149	story/act1_descoberta/scene_1_quarto.rpy:147	O calor já chegou. Os turistas, ainda não.
+150	story/act1_descoberta/scene_1_quarto.rpy:157	A padaria já entregou o pão da rua. Aqui dentro, o despertador é o seu.
+151	story/act1_descoberta/scene_1_quarto.rpy:173	Você pediu pra eu te acordar, hein! Só saio daqui quando ouvir os dois pés no chão.
+152	story/act1_descoberta/scene_1_quarto.rpy:177	Um.
+153	story/act1_descoberta/scene_1_quarto.rpy:181	Um de novo.
+154	story/act1_descoberta/scene_1_quarto.rpy:188	Aí! Tem café.
+155	story/act1_descoberta/scene_1_quarto.rpy:220	Funciona. Só que, em casa, ninguém usa.
+156	story/act1_descoberta/scene_1_quarto.rpy:227	Usei o restinho do pó. Bota café na lista aí?
+157	story/act1_descoberta/scene_1_quarto.rpy:231	Do lado fica a planilha dele, com as contas da casa. Em março, ele pôs um ponto de interrogação, a lápis.
+158	story/act1_descoberta/scene_1_quarto.rpy:235	(mensagem de voz) E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta.
+159	story/act1_descoberta/scene_1_quarto.rpy:238	{i}Não tem. Eu vi a gaveta no Natal.{/i}
+160	story/act1_descoberta/scene_1_quarto.rpy:246	{i}Hoje entram três vagas no portal. Oito semanas, com bolsa. Se eu pegar uma, dá pra pagar março?{/i}
+161	story/act1_descoberta/scene_1_quarto.rpy:247	{i}E se me perguntarem o que eu já fiz? Uma escala de louça que virou suporte de lista de compras.{/i}
+162	story/act1_descoberta/scene_1_quarto.rpy:253	O bloco de notas e a caneta azul vão junto, para o que aparecer.
+163	story/act1_descoberta/scene_1_quarto.rpy:284	Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima.
+164	story/act1_descoberta/scene_1_quarto.rpy:286	O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular.
+165	story/act1_descoberta/scene_1_quarto.rpy:287	Você aprenderia a fazer tudo isso enquanto ajuda quem atende os pacientes do Instituto.
+166	story/act1_descoberta/scene_1_quarto.rpy:291	Numa startup, o que você está fazendo hoje pode mudar de uma hora para outra.
+167	story/act1_descoberta/scene_1_quarto.rpy:292	Com pouca gente na equipe e tanta ideia para testar, será que dá para aprender e crescer mais rápido?
+168	story/act1_descoberta/scene_1_quarto.rpy:296	É uma empresa tradicional. Você pensa nos benefícios, na estabilidade e em como seria trabalhar lá.
+169	story/act1_descoberta/scene_1_quarto.rpy:297	Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes.
+170	story/act1_descoberta/scene_2_escritorio.rpy:65	Olá! Se tiver dúvida de prazo ou não achar algum documento, pode falar comigo. Ah, e eu passo chamando todo mundo pra daily, viu? Ninguém escapa!
+171	story/act1_descoberta/scene_2_escritorio.rpy:145	{i}Você aponta o post-it no chão para [NOME_DEVELOPER_REQUIREMENTS], que o devolve ao quadro: é o aviso da reunião de abertura, ainda hoje.{/i}
+172	story/act1_descoberta/scene_2_escritorio.rpy:149	{i}Muita gente se apresentou em pouco tempo. Você guardou quatro nomes e torce para lembrar dos outros.{/i}
+173	story/act1_descoberta/scene_2_escritorio.rpy:150	{i}O começo da tarde passa entre senhas, pastas do drive e um quadro do Trello com mais colunas do que você esperava. Você arrasta a barra até o canto direito da tela. Tem mais duas.{/i}
+174	story/act1_descoberta/scene_2_telefone.rpy:6	Recepção do Instituto
+175	story/act1_descoberta/scene_2_telefone.rpy:15	É da recepção do Instituto. Atende no viva-voz pra mim? [NOME_DEVELOPER_PROJECT], abre aquela foto do cadastro.
+176	story/act1_descoberta/scene_2_telefone.rpy:17	Alô, é do pessoal que vai fazer o sistema? Perdi tudo de novo!
+177	story/act1_descoberta/scene_2_telefone.rpy:19	O que você pergunta?
+178	story/act1_descoberta/scene_2_telefone.rpy:21	O que você estava fazendo na hora?
+179	story/act1_descoberta/scene_2_telefone.rpy:22	Cadastrando um paciente. Aí chegou uma senhora no balcão, eu levantei pra atender. Voltei, cadê?
+180	story/act1_descoberta/scene_2_telefone.rpy:23	O que apareceu na tela?
+181	story/act1_descoberta/scene_2_telefone.rpy:24	Que a minha sessão expirou. Entrei de novo, e a ficha tava em branco. Eu só levantei pra atender uma senhora!
+182	story/act1_descoberta/scene_2_telefone.rpy:25	Já tinha acontecido antes?
+183	story/act1_descoberta/scene_2_telefone.rpy:26	Hoje é a segunda vez! Eu levanto pra atender alguém, volto, e a ficha tá em branco.
+184	story/act1_descoberta/scene_2_telefone.rpy:27	Olha a foto. Me mostra onde sumiu.
+185	story/act1_descoberta/scene_2_telefone.rpy:30	Onde o cadastro sumiu? Toque na foto da tela.
+186	story/act1_descoberta/scene_2_telefone.rpy:34	{i}Você aponta na foto e pergunta a ela se foi ali.{/i}
+187	story/act1_descoberta/scene_2_telefone.rpy:36	Isso, aí mesmo. Nome, nascimento, nome da mãe. Eu já tinha digitado tudo.
+188	story/act1_descoberta/scene_2_telefone.rpy:37	E o Salvar, você chegou a apertar?
+189	story/act1_descoberta/scene_2_telefone.rpy:38	Não deu tempo.
+190	story/act1_descoberta/scene_2_telefone.rpy:40	No Salvar? Nele eu nem cheguei. Sumiu antes, com tudo digitado.
+191	story/act1_descoberta/scene_2_telefone.rpy:41	Então foi antes do Salvar. Chegou a aparecer um número de ficha?
+192	story/act1_descoberta/scene_2_telefone.rpy:42	Nem deu pra ver direito.
+193	story/act1_descoberta/scene_2_telefone.rpy:44	É, esse aviso! Ele aparece, e o que eu digitei some.
+194	story/act1_descoberta/scene_2_telefone.rpy:45	E antes do aviso, deu pra salvar?
+195	story/act1_descoberta/scene_2_telefone.rpy:47	Bom, vou digitar tudo de novo, que tem gente esperando. Tchau, tchau!
+196	story/act1_descoberta/scene_2_telefone.rpy:50	Coitada. Guarda essa ligação, que eu vou falar dela na reunião.
+197	story/act1_descoberta/scene_3_reuniao_inicial.rpy:15	{i}Ninguém sabe direito onde sentar. A cadeira mais perto da porta é a última a ser ocupada e sobra para você.{/i}
+198	story/act1_descoberta/scene_3_reuniao_inicial.rpy:25	Já! Eu fico de olho em que parte do projeto a gente tá, pra ver se dá tempo de testar uma ideia nova sem atrasar o resto.
+199	story/act1_descoberta/scene_3_reuniao_inicial.rpy:55	É assim que a gente organiza o trabalho aqui. Daí a gente volta a ouvir quem usa.
+200	story/act1_descoberta/scene_3_reuniao_inicial.rpy:63	Pega a ligação de hoje. A recepcionista perdeu o cadastro inteiro. Em que hora alguém podia ter evitado isso?
+201	story/act1_descoberta/scene_3_reuniao_inicial.rpy:65	Na conversa com quem usa, antes de fazer
+202	story/act1_descoberta/scene_3_reuniao_inicial.rpy:66	Também acho. Quem passa uma tarde do lado dela vê que ela levanta o tempo todo pra atender.
+203	story/act1_descoberta/scene_3_reuniao_inicial.rpy:67	Na especificação, escrevendo o que acontece se a pessoa parar no meio
+204	story/act1_descoberta/scene_3_reuniao_inicial.rpy:68	Se isso tá escrito, eu tenho o que conferir. Se não tá, eu testo o quê?
+205	story/act1_descoberta/scene_3_reuniao_inicial.rpy:69	Nos testes, largando uma ficha pela metade
+206	story/act1_descoberta/scene_3_reuniao_inicial.rpy:70	Eu ia pegar, sim. Só que aí o sistema já tava pronto, e alguém ia ter que refazer.
+207	story/act1_descoberta/scene_3_reuniao_inicial.rpy:71	Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer.
+208	story/act1_descoberta/scene_3_reuniao_inicial.rpy:80	Precisa passar por todas essas fases mesmo?
+209	story/act1_descoberta/scene_3_reuniao_inicial.rpy:88	Já deu muito problema por pularem uma etapa?
+210	story/act1_descoberta/scene_3_reuniao_inicial.rpy:96	Vocês trabalham com sprint ou é tudo de uma vez?
+211	story/act1_descoberta/scene_3_reuniao_inicial.rpy:106	Posso dar um toque? Se a gente descobrir depois que desenhou o banco errado, vai ter que mexer no código também. Vamos modelar tudo no {i}DBDiagram{/i} antes de programar.
+212	story/act1_descoberta/scene_3_reuniao_inicial.rpy:150	Pondo a mão na massa. Mas vou pedir ajuda, hein
+213	story/act1_descoberta/scene_3_reuniao_inicial.rpy:157	Eu gosto de olhar primeiro e ir anotando tudo
+214	story/act1_descoberta/scene_3_reuniao_inicial.rpy:160	Tanto faz. Onde precisarem de mim, eu vou!
+215	story/act1_descoberta/scene_3_reuniao_inicial.rpy:172	{i}Todo mundo levanta a mão antes de ela terminar a pergunta. Você levanta a sua também, por reflexo.{/i}
+216	story/act1_descoberta/scene_3_reuniao_inicial.rpy:173	{i}Alguém traz a garrafa térmica, e as xícaras circulam pela mesa. A reunião continua com o café servido.{/i}
+217	story/act1_descoberta/scene_3_reuniao_inicial.rpy:189	E sai mesmo. A gente gasta tempo e dinheiro pra corrigir e ainda pode perder a confiança das pessoas. Por isso, no ByeByeFumo, a criptografia e o controle de acesso já entram na arquitetura.
+218	story/act1_descoberta/scene_4_retorno_casa.rpy:7	{i}O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.{/i}
+219	story/act1_descoberta/scene_4_retorno_casa.rpy:56	(mensagem pelo app) Oi, [player_name]! Parabéns pelo seu primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma olhada no questionário clínico que tá no drive da equipe?
+220	story/act1_descoberta/scene_4_retorno_casa.rpy:58	{i}Você relê o “Se precisar, me chama”. Hoje você precisou umas seis vezes e ninguém reclamou.{/i}
+221	story/act1_descoberta/scene_4_retorno_casa.rpy:69	{i}Você toma um banho rápido. A fome chega antes de a toalha secar.{/i}
+222	story/act1_descoberta/scene_4_retorno_casa.rpy:84	{i}Vocês conversam mais um pouco, e logo você volta para o quarto.{/i}
+223	story/act1_descoberta/scene_4_retorno_casa.rpy:90	{i}Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:{/i}
+224	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:31	{i}O trânsito parece mais lento que o normal. Você aproveita para dar mais uma olhada nas suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}
+225	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:55	Ah, então já chegou com as perguntas na ponta da língua!
+226	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:61	Deseja pegar um café para você e para [NOME_DEVELOPER_REQUIREMENTS]?
+227	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:66	Poxa, valeu! Ainda bem que você veio tomar um café comigo. Eu tava precisando disso hoje.
+228	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:79	Hoje você vem comigo entrevistar a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2]. As duas são médicas do Instituto e usam o sistema todo dia.
+229	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:80	Pede pra elas contarem como é um dia de atendimento. Onde o sistema ajuda? Em que hora atrapalha?
+230	story/act2_levantamento/scene_5_preparacao_entrevista.rpy:89	{i}Vocês atravessam a praça do campus a caminho do Instituto. Até a metade da praça, você ensaia a primeira pergunta em silêncio. Daí até a porta, tenta dizer a mesma coisa sem olhar o roteiro.{/i}
+231	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:15	{i}No Instituto, uma secretária leva você e [NOME_DEVELOPER_REQUIREMENTS] até a sala das médicas: estantes cheias de pastas, duas mesas cobertas de papéis e uma janela que dá para o jardim.{/i}
+232	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:16	{i}Pouco depois chegam as médicas, as suas stakeholders, com uma pilha de fichas e aquele olhar de quem já viveu muitos plantões.{/i}
+233	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:34	{i}Você abre o notebook com o roteiro da entrevista e o formulário de história clínica. É sua chance de ouvir com atenção e entender o que elas precisam.{/i}
+234	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:38	{i}Enquanto as doutoras separam as fichas da pilha, [NOME_DEVELOPER_REQUIREMENTS] se inclina para perto de você.{/i}
+235	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:42	Falta descobrir
+236	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:42	Onde o sistema atrapalha.\nCom quem acontece.\nO que se perde.
+237	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:45	(baixinho) Olha essas três coisas que a gente precisa descobrir. O que você perguntaria primeiro?
+238	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:46	O que mais atrapalha vocês no sistema?
+239	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:50	Nossa, por onde eu começo? Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel.
+240	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:51	{i}Você anota \"trava e pede login\". Mas em que parte do atendimento? E o que ela perdeu?{/i}
+241	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:53	Que função nova ajudaria mais vocês no atendimento?
+242	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:57	Exportar o relatório em PDF. Eu uso nas reuniões com a diretoria.
+243	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:58	{i}Você anota o pedido, que já veio com a solução. O problema por trás dele ela não contou.{/i}
+244	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:60	Como foi o último atendimento que ele atrapalhou?
+245	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:60	Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.
+246	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:95	Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!
+247	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:111	Viu como valeu a pena perguntar daquele dia? Agora a gente sabe onde o sistema atrapalhou, quem tava atendendo e até o que se perdeu.
+248	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:113	Agora sim! Só de ouvir como foi aquele plantão, já dá pra anotar quem tava atendendo, onde o sistema atrapalhou e o que se perdeu.
+249	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:114	{i}Você anota: salvar automaticamente durante o preenchimento, mostrar os campos obrigatórios antes de salvar, registrar quem alterou cada dado e quando.{/i}
+250	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:116	{i}Você aproveita e pede que contem também como é um dia comum.{/i}
+251	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:124	{i}Enquanto vocês conversam, as doutoras trocam opiniões sobre o que é mais urgente no sistema.{/i}
+252	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:132	Eu começava pelos avisos, sem esquecer os relatórios.
+253	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:137	Eu concordo com a [NOME_DOUTORA_1]. Sem relatório não dá.
+254	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:141	Eu concordo com a [NOME_DOUTORA_2]. Aviso faz falta todo dia.
+255	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:149	{i}Você retoma o cadastro com a [NOME_DOUTORA_2].{/i}
+256	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:155	\"Um cadastro mais prático.\"
+257	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:157	O que você pergunta agora?
+258	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:159	O que mais toma tempo nesse cadastro?
+259	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:159	Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.
+260	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:161	Com menos campos na tela já resolveria?
+261	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:165	Qual você tiraria? O telefone eu uso quando alguém falta.
+262	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:166	{i}Você ainda não sabe quais campos ela usa em cada atendimento.{/i}
+263	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:168	Prático como? Mais moderno e bonito?
+264	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:172	Bonito é sempre bom, né? Mas não é a cor da tela que me atrasa.
+265	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:173	{i}No caderno agora tem três palavras: prático, moderno, bonito. Cada pessoa da equipe vai entender de um jeito.{/i}
+266	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:186	{i}Você consulta o questionário clínico para aproveitar o tempo que resta.{/i}
+267	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:188	O que mais você quer entender?
+268	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:190	E o histórico dos pacientes, como vocês mantêm em dia?
+269	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:193	E com álcool, cigarro e outras drogas, tem alguma coisa dando problema?
+270	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:199	{i}Você faz perguntas finais sobre escalas automáticas (HAD, AUDIT, Fagerström), integração com o app, backups e acompanhamento dos pacientes ao longo do tempo.{/i}
+271	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:214	{i}Ao final, as doutoras se levantam e pegam o celular.{/i}
+272	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:228	{i}[NOME_DEVELOPER_REQUIREMENTS] segue na frente, para outra reunião. Vocês combinam de se encontrar no escritório.{/i}
+273	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:229	{i}Na volta pelo campus, você para num banco da praça e relê as anotações. A entrevista rendeu mais do que o roteiro previa, e quase tudo de importante veio das histórias que elas contaram.{/i}
+274	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:231	{i}Você marca os pontos principais no notebook antes de chegar.{/i}
+275	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:259	{i}As duas se voltam para a pilha de fichas. [NOME_DEVELOPER_REQUIREMENTS] se inclina de novo e propõe um exemplo.{/i}
+276	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:261	Faz de conta que responderam assim
+277	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:261	\"Ah, esse sistema vive travando. Um tormento, viu?\"
+278	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:266	(baixinho) O que dá pra escrever no caderno só com isso?
+279	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:267	A hora da consulta em que ele trava.
+280	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:270	(baixinho) Tem aí em que hora aconteceu? Eu só ouvi que vive travando.
+281	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:272	O pedaço da ficha que se perde.
+282	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:275	(baixinho) Pode ser que se perca. Só que ninguém contou.
+283	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:277	Quanto o travamento incomoda.
+284	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:277	A resposta só diz que o sistema trava e incomoda. A hora, a pessoa e o campo perdido ninguém contou ainda, e é isso que a próxima pergunta precisa trazer.
+285	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:279	(baixinho) Pois é. Pergunta como foi da última vez que travou. Vamos ver se ela conta em que momento foi, com quem e o que se perdeu.
+286	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:280	{i}Você pergunta pelo último atendimento que o sistema atrapalhou.{/i}
+287	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:285	(baixinho) Procura no papel uma hora, uma pessoa ou um campo da ficha. Achou algum?
+288	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:292	{i}A [NOME_DOUTORA_1] mostra uma ficha à colega, e [NOME_DEVELOPER_REQUIREMENTS] aproveita.{/i}
+289	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:294	Dois jeitos de ler \"prático\"
+290	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:294	Quem desenha: tirou o telefone da ficha.\nQuem programa: pôs o endereço pelo CEP.
+291	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:299	(baixinho) Faz de conta que a equipe já saiu fazendo. Como a gente descobre se alguém acertou?
+292	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:300	Perguntando qual dos dois ela prefere.
+293	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:303	(baixinho) Aí ela escolhe entre dois palpites nossos. E se for uma terceira coisa?
+294	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:305	Vendo onde ela perde tempo na ficha.
+295	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:305	As duas mudanças são palpites da equipe. Ver onde a médica perde tempo na ficha mostra o que ela queria dizer com essa palavra.
+296	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:307	Juntando as duas mudanças na tela.
+297	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:310	(baixinho) E lá se vai o telefone, sem ninguém ter pedido.
+298	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:312	(baixinho) Então pergunta isso pra ela.
+299	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:313	{i}Você pergunta o que mais toma tempo no cadastro.{/i}
+300	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:318	(baixinho) Foi a gente que pensou nessas duas mudanças, lembra? Quem é que pode contar o que atrasa o cadastro?
+301	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:15	{i}De volta ao escritório, você encontra [NOME_DEVELOPER_REQUIREMENTS] revisando anotações na tela do computador.{/i}
+302	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:33	Foi ótimo você ter pedido um exemplo logo de cara. Quando ela falou em cadastro \"prático\", precisei te dar uma dica, mas olha quanta coisa já dá pra conferir.
+303	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:48	Se alguém disser que a tela tem que ser \"rápida\" ou \"fácil\", pergunta o que a pessoa precisa fazer nela. Dá pra começar por aí.
+304	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:49	Acho que fiz o possível, mas aceito críticas.
+305	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:50	Ninguém levanta tudo de primeira, pode ficar em paz. Na próxima conversa a gente confirma o que faltou.
+306	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:51	Só se for algo rápido, o dia foi longo...
+307	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:70	Item 1: \"Calcular a carga tabágica a partir dos cigarros por dia e dos anos de fumo.\"
+308	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:71	1 de 3 · Como você classifica esse item?
+309	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:73	Requisito não funcional.
+310	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:77	Requisito funcional.
+311	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:77	Calcular a carga tabágica descreve uma ação do sistema: receber os dados de consumo e produzir um resultado. Por isso é funcional e pode ser testado executando o cálculo.
+312	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:81	Desejo da médica.
+313	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:87	Reveja a classificação:
+314	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:89	É funcional: descreve uma ação do sistema, com entrada e resultado.
+315	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:98	Item 2
+316	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:98	Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.
+317	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:100	Item 2: \"Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.\"
+318	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:101	2 de 3 · Como você classifica esse item?
+319	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:103	Não funcional: diz em quanto tempo abre.
+320	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:103	O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.
+321	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:106	Certo! Dá pra medir o desempenho. A gente sabe quantas pessoas vão usar o sistema juntas e quanto tempo o prontuário pode levar pra abrir.
+322	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:107	Funcional: o sistema abre o prontuário.
+323	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:110	Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho.
+324	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:111	Desejo: a equipe prefere que abra depressa.
+325	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:123	Item 3, o comentário da [NOME_DOUTORA_2] na saída: \"Deixar a tela inicial verdinha, porque combina com saúde.\"
+326	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:124	3 de 3 · Como você classifica esse item?
+327	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:126	Requisito não funcional de aparência.
+328	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:134	Desejo, para confirmar depois.
+329	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:134	A preferência pela cor ainda não foi confirmada pelas médicas como necessidade do atendimento. Registrá-la como desejo evita transformar uma opinião em obrigação sem validação.
+330	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:142	É desejo: anoto e confirmo com as médicas antes de virar requisito.
+331	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:164	Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar.
+332	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:175	{i}Você salva o arquivo e se levanta para esticar as pernas. Ainda é meio da tarde, e o cheiro de café chega até a sua mesa.{/i}
+333	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:183	Item de outra lista
+334	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:183	Mostrar quantas pessoas esperam há mais de 30 minutos.
+335	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:188	Esse também tem número e tempo. É do mesmo tipo que o outro?
+336	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:189	Outro. Ele serve pra contar quem espera.
+337	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:189	Os trinta minutos são de quem espera. O item descreve o que o sistema mostra, e não em quanto tempo ele responde. Por isso é funcional.
+338	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:191	O mesmo. Trinta minutos é o limite dele.
+339	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:194	Limite de quê? Se a conta demorar um segundo ou dez, os trinta minutos continuam lá.
+340	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:196	Outro. Saber da fila é gosto da recepção.
+341	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:199	Gosto nada! Sem isso, alguém fica esquecido na sala de espera.
+342	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:201	O sistema conta quantas pessoas estão esperando e mostra o total. Isso é uma função, mesmo com os trinta minutos ali no pedido.
+343	story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:206	Esses trinta minutos são de quem? Do sistema ou de quem tá esperando?
+344	story/act2_levantamento/scene_8_cafe_informal.rpy:9	{i}No meio da tarde, depois da revisão dos requisitos, você percebe que parte da equipe está reunida na cafeteria do escritório.{/i}
+345	story/act2_levantamento/scene_8_cafe_informal.rpy:31	Nos outros projetos de vocês também era essa correria?
+346	story/act2_levantamento/scene_8_cafe_informal.rpy:37	Tem alguma ferramenta nova que vale a pena testar?
+347	story/act2_levantamento/scene_8_cafe_informal.rpy:43	E depois do expediente, como vocês desligam a cabeça?
+348	story/act2_levantamento/scene_8_cafe_informal.rpy:50	Como é que vocês fazem pra não esquecer metade das tarefas?
+349	story/act2_levantamento/scene_8_cafe_informal.rpy:56	Fiz uma escala de louça e ela virou apoio da lista de compras
+350	story/act2_levantamento/scene_8_cafe_informal.rpy:58	{i}Você conta da escala que fez para a república. Em casa, ninguém usa. A lista de compras está por cima dela na geladeira. Os dois riem.{/i}
+351	story/act2_levantamento/scene_8_cafe_informal.rpy:65	{i}Um caso puxa outro. Entre uma risada e outra, vocês vão contando como descobriram os bugs e o que fizeram para corrigir cada um.{/i}
+352	story/act2_levantamento/scene_8_cafe_informal.rpy:73	Eu gosto de trocar: eu olho o seu, você olha o meu
+353	story/act2_levantamento/scene_8_cafe_informal.rpy:77	Prefiro olhar o meu primeiro. Aprendo com os meus erros
+354	story/act2_levantamento/scene_8_cafe_informal.rpy:81	Um pouco de cada, dependendo do dia, né?
+355	story/act2_levantamento/scene_8_cafe_informal.rpy:90	{i}[NOME_DEVELOPER_AI] entra na copa para encher a garrafa e pega o fim da conversa.{/i}
+356	story/act2_levantamento/scene_8_cafe_informal.rpy:94	{i}[NOME_DEVELOPER_CODING] promete pensar. [NOME_DEVELOPER_AI] ri e volta para a sala.{/i}
+357	story/act2_levantamento/scene_8_cafe_informal.rpy:97	{i}Na hora de voltar para a sala, [NOME_DEVELOPER_CODING] já está na porta. [NOME_DEVELOPER_TEST] ainda tenta tirar da garrafa café suficiente para encher o fundo da xícara.{/i}
+358	story/act2_levantamento/scene_8_cafe_informal.rpy:106	{i}O café ajudou a acordar. Você volta à mesa com algumas ideias para testar e já sabe a quem pedir uma segunda opinião se alguma delas der errado.{/i}
+359	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:7	{i}Na volta, você relembrou o plantão da [NOME_DOUTORA_2] e anotou no celular uma pergunta que ficou faltando na entrevista.{/i}
+360	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:14	{i}O dia da entrevista chega ao fim. O ônibus vem tão cheio que você precisa tirar a mochila das costas para passar pela roleta.{/i}
+361	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:21	{i}Pela janela passam as luzes da avenida. Você tenta lembrar as palavras da [NOME_DOUTORA_2] quando contou que perdeu o histórico no plantão.{/i}
+362	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:22	{i}Quando finalmente sobra um lugar, você se senta e anota no celular uma pergunta que só agora veio à cabeça.{/i}
+363	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:37	{i}Você lê atentamente:{/i}
+364	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:43	{i}Você separa os dois relatos que tinha anotado na mesma linha. Num deles, o histórico sumiu quando o sistema travou. No outro, o dado mudou e ninguém sabia quem tinha feito a alteração.{/i}
+365	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:45	{i}No alto da página seguinte, você copia a pergunta que anotou na volta. “O que estava na tela quando travou?” E, logo embaixo, acrescenta outra. “Quando abriu de novo, o que ainda estava lá?”{/i}
+366	story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:67	{i}Você marca a página do plantão para achar fácil na segunda. Fecha o notebook e só então percebe que ainda está com a mochila em cima da cama.{/i}
+367	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:13	{i}Quinta-feira da semana 3. Depois do grupo de estudos de terça, você volta ao escritório. Hoje a equipe vai escrever os casos de uso e revisar a especificação.{/i}
+368	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:15	{i}Quinta-feira da semana 3. Você chega cedo ao escritório para escrever os primeiros casos de uso e revisar a especificação com a equipe.{/i}
+369	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:24	Antes, dá uma olhada nesse rascunho que eu fiz com as anotações da entrevista. Se eu deixar uma palavra vaga aqui, como é que a gente vai saber o que escrever no caso de uso?
+370	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:57	Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos.
+371	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:94	Você já viu um sistema travar por bobagem?
+372	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:97	E quando a tarefa é chata, como você anima o time?
+373	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:100	Sabe que a faculdade tá me ajudando aqui?
+374	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:103	Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel
+375	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:107	Então o nome dele ficou lá no papel, mas se a gente for procurar no sistema, não acha. Já vi um cadastro inteiro travar por causa de um caso assim.
+376	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:109	Num papel? E se a médica procurar o paciente no sistema, como é que ela acha? Já vi um cadastro inteiro travar porque ninguém previu o que fazer sem o CPF.
+377	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:111	{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}
+378	story/act3_especificacao/scene_10_criacao_casos_uso.rpy:134	{i}O rascunho já tem as observações da equipe. Agora falta aquela última leitura dos casos de uso que vocês combinaram pelo chat.{/i}
+379	story/act3_especificacao/scene_11_almoco_equipe.rpy:74	Eu queria entender esse negócio de microsserviço.
+380	story/act3_especificacao/scene_11_almoco_equipe.rpy:86	Olha, eu ainda tô aprendendo isso tudo.
+381	story/act3_especificacao/scene_11_almoco_equipe.rpy:126	Me ensina a automatizar teste um dia desses?
+382	story/act3_especificacao/scene_11_almoco_equipe.rpy:139	E essa IA já ajuda mesmo em hospital?
+383	story/act3_especificacao/scene_11_almoco_equipe.rpy:150	Só valida os dados antes. Se entrar coisa errada, como é que você vai confiar na previsão da IA?
+384	story/act3_especificacao/scene_11_almoco_equipe.rpy:152	Hoje eu só quero comer e ouvir vocês.
+385	story/act3_especificacao/scene_11_almoco_equipe.rpy:186	E como é que vocês não caem de novo no mesmo bug?
+386	story/act3_especificacao/scene_11_almoco_equipe.rpy:199	Qual ataque vocês mais veem por aí?
+387	story/act3_especificacao/scene_11_almoco_equipe.rpy:212	Deixa eu contar da minha escala de louça. Deu tudo errado.
+388	story/act3_especificacao/scene_11_almoco_equipe.rpy:215	Ah, mas esse você tem que contar! É bem diferente ouvir de quem tava lá. Você topa contar pro resto do time depois?
+389	story/act3_especificacao/scene_11_almoco_equipe.rpy:263	{i}O almoço termina com a [NOME_DEVELOPER_QUALITY] raspando o fundo do potinho de pudim. Do outro lado da mesa, alguém ainda tenta negociar uma colherada.{/i}
+390	story/act3_especificacao/scene_11_almoco_equipe.rpy:269	{i}Na sua mesa, você abre o rascunho da manhã e manda os casos de uso para a [NOME_DEVELOPER_QUALITY], como ela pediu antes do almoço.{/i}
+391	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:10	{i}Enquanto a [NOME_DEVELOPER_QUALITY] lê os casos de uso, você e [NOME_DEVELOPER_REQUIREMENTS] abrem a especificação. A primeira coisa que ela faz é puxar uma cadeira para perto da sua.{/i}
+392	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:35	{i}Vocês abrem juntos o documento de requisitos e começam a analisar linha por linha.{/i}
+393	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:47	{i}Você percebe que faltava detalhar quais campos são obrigatórios e como validar duplicidade de CPF, como a [NOME_DOUTORA_1] pediu na entrevista. Corrige no documento e sinaliza como melhoria.{/i}
+394	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:57	{i}[NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] voltam juntos do refeitório e puxam duas cadeiras para a bancada.{/i}
+395	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69	RF05A · 1 de 4
+396	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69	O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.
+397	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:72	Duas pessoas vão programar isso, cada uma no seu canto. Em que ponto a conta delas pode sair diferente?
+398	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:73	No nome da escala que aparece na tela.
+399	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:76	O nome tá escrito aí, HAD. Nisso as duas acertam.
+400	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:77	No paciente que para no meio da escala.
+401	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:77	Sem uma regra para perguntas não respondidas, duas implementações podem calcular a HAD de maneiras diferentes. Registre essa exceção e confirme a regra antes de definir o cálculo.
+402	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:82	No dia em que a escala é preenchida.
+403	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:85	O dia não entra na soma. O que entra são as respostas.
+404	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:92	Lembra do UC5? A gente combinou que dá pra salvar pela metade. E o escore, sai quando? O que aparece se faltar resposta? É essa a informação que falta.
+405	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:102	{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}
+406	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:107	RF06 · 2 de 4
+407	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:107	O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica.
+408	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:110	Peraí. E se o paciente usa uma substância que não tá no formulário? O que o texto manda fazer nesse caso?
+409	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:111	Ele pede um campo \"outra\".
+410	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:114	Gostei, bora usar! Agora me mostra onde tá escrito que vai ter esse campo, porque eu ainda não achei.
+411	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:115	Ele manda deixar de fora.
+412	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:118	Isso não tá escrito, não. E a história dele ia ficar pela metade.
+413	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119	Ele manda ver o formulário.
+414	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119	O texto manda usar o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.
+415	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:123	Isso! Eu ia pôr um campo \"outra\". E se quem for programar só deixar marcar o que tá na lista?
+416	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:145	Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?
+417	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:150	RF08A · 3 de 4
+418	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:150	0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada
+419	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:153	E se quem programou trocou \"até 2\" por \"antes de 2\"? Qual teste pega isso?
+420	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:154	Pontuação 2, esperando muito baixa.
+421	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:154	Cada faixa começa e termina num número. Um engano na conta aparece primeiro nesses números, e não no meio da faixa.
+422	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:158	Esse pega! É nas bordas que o cálculo costuma errar.
+423	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:159	Pontuação 1, esperando muito baixa.
+424	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:162	O 1 vem antes do 2 dos dois jeitos. O teste passa, e o engano continua lá.
+425	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:163	Pontuação 4, esperando baixa.
+426	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:166	O 4 continua em baixa. Ninguém mexeu nessa ponta.
+427	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:173	No critério de aceitação entram os valores de fronteira: 2 e 3, 4 e 5, 5 e 6, 7 e 8. E um valor inválido, como 11, que o sistema tem que recusar.
+428	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:175	Vou deixar a revisão anotada na ficha. Quando a gente for testar, eu confiro esses casos. Por enquanto só escrevemos o critério. Ninguém rodou o teste ainda.
+429	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:191	{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}
+430	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:195	Já chegaram no tempo de resposta? Posso ver com vocês?
+431	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:197	Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente.
+432	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:199	Deixa eu dar uma olhada! Se tiver algum requisito estranho ou fora do padrão, ainda dá tempo de tirar antes de dar trabalho pra equipe.
+433	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:201	DR01 · 4 de 4
+434	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:201	Cadastro e prontuário devem abrir em menos de 2 segundos em pelo menos 95% dos pedidos, com até 100 pessoas ao mesmo tempo.
+435	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:204	Faz de conta que pra mim deu 1,4 segundo. Pra [NOME_DEVELOPER_REQUIREMENTS], 2,6. O que esse texto deixou a gente escolher na hora de medir?
+436	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:205	Quanto tempo a tela pode levar.
+437	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:208	O limite tá escrito, né? 2 segundos, nas duas telas.
+438	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:209	O que cada pessoa faz no sistema.
+439	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:209	O tempo, a porcentagem e o máximo de pessoas estão escritos. Falta o que essas pessoas fazem durante a medição, e isso muda o resultado.
+440	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:213	Isso! Eu meço de um jeito, ela mede de outro, e não dá pra comparar.
+441	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:214	Qual o máximo de pessoas juntas.
+442	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:217	Esse número também tá no papel: até 100.
+443	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:224	E o que é \"carga normal\" eu pergunto no Instituto. Quero saber como é lá no horário de pico, pra gente medir do jeito que elas usam.
+444	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:231	{i}Vocês seguem aplicando o checklist nos próximos requisitos, encontrando e corrigindo detalhes ausentes ou ambíguos, e ajustando a linguagem técnica para a do usuário final.{/i}
+445	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:237	Olha esse aqui. ‘O sistema deve exibir gráficos 3D animados.’ Quem pediu isso?
+446	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:243	Das entrevistas não veio. Eu ia lembrar! Deixa eu ver em que versão isso entrou.
+447	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:247	Ainda bem que vocês viram isso antes.
+448	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:251	Tô com medo de nunca acertar tudo isso.
+449	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:254	É chato, mas eu entendi pra que serve.
+450	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:268	(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar para ver!
+451	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:285	Não precisa ficar perfeito. Depois a gente revisa junto e confirma com ela.
+452	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:288	Pedido da equipe clínica: quando um paciente faltar à consulta de retorno, a profissional que acompanha o caso quer ser avisada no mesmo dia, para tentar remarcar antes que ele abandone o tratamento.
+453	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:301	especificação até a noite
+454	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:310	{i}[NOME_DEVELOPER_TEST] vira a folha e desenha duas telas.{/i}
+455	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:313	Escala inventada, só para testar
+456	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:313	Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto
+457	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:318	Na tela A, o branco vale zero. Na B, só sai a soma com tudo respondido. O que aparece em cada uma?
+458	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:319	A tela A espera, a B mostra 3.
+459	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:322	Aí você trocou as telas. É a A que põe zero no branco, então a soma dela já saiu.
+460	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:324	A tela A mostra 3, a B também.
+461	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:327	Na A, sim, porque o branco virou zero. E a B, que ainda tá esperando uma resposta?
+462	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:329	A tela A mostra 3, a B espera.
+463	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:329	A regra do branco muda o resultado. A tela A soma 2, 0 e 1. A tela B espera todas as respostas e ainda não mostra nada.
+464	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:331	Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam.
+465	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:335	Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente.
+466	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:340	Faz uma tela de cada vez. Na A, põe zero no lugar do branco e soma.
+467	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:347	Bora testar com aquele relatório que eu queria montar?
+468	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:348	Duas fichas de teste
+469	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:348	Ficha 03. Substância: álcool\nFicha 08. Substância: outra, \"cerveja\"
+470	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:353	Faz de conta que a ficha já tem a lista e o campo \"outra\". No relatório de álcool só saiu a 03. Cadê a cerveja? O que a gente muda no requisito?
+471	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:354	Tirar o campo \"outra\" da ficha.
+472	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:357	Aí quem usa uma coisa fora da lista some de novo.
+473	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:359	Pôr exemplos ao lado de cada nome.
+474	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:359	A cerveja é álcool, mas quem preencheu não reconheceu o nome da lista. Exemplos ao lado do nome ajudam a achar o lugar certo, e o campo aberto continua para o resto.
+475	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:361	Trocar a lista por um campo aberto.
+476	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:364	Eu ia escrever de um jeito, você de outro, e a conta nunca ia fechar.
+477	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:366	E se do lado de álcool a gente escrever cerveja, vinho, cachaça? Aí quem preenche já sabe onde marcar.
+478	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:371	A cerveja tinha lugar na lista. Então por que quem preencheu não achou?
+479	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:378	RF08A · plano para 2, 3, 7 e 8
+480	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:383	O plano é testar esses quatro números. Se só um resultado sair errado, qual erro passa batido?
+481	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:384	O 5 aparecer como elevada.
+482	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:384	Confira quais pontuações estão no plano. Se só o 5 sair errado, nenhum desses quatro testes acusa.
+483	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:386	O 3 aparecer como muito baixa.
+484	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:389	O 3 tá na lista de testes. Esse ia acusar na hora.
+485	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:391	O 8 aparecer como elevada.
+486	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:394	O 8 tá no plano. Ia dar vermelho.
+487	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:396	E o 5? Ele fica sozinho nessa faixa. É o começo e o fim dela, e ficou de fora do plano. Vou pôr ele também.
+488	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:401	Risca da tabela os quatro números do plano. Quem sobrou?
+489	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:408	Resultado da medição
+490	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:408	Uma pessoa abriu o prontuário 100 vezes.\nAs 100 levaram 1 segundo.
+491	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:413	São 95%% em menos de 2 segundos, e eu quero conferir no limite, com cem pessoas juntas. Aqui deu 1 segundo toda vez. Dá pra aprovar?
+492	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:414	Aprovado: as 100 ficaram no prazo.
+493	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:417	As cem vezes, sim. Só que era uma pessoa, uma vez atrás da outra. No limite são cem pessoas juntas.
+494	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:419	Reprovado: passou dos 95% pedidos.
+495	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:422	Passar de 95%% é bom! Esse é o mínimo.
+496	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:424	Em aberto: havia uma pessoa usando.
+497	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:424	O requisito vale até 100 pessoas ao mesmo tempo. A medição teve uma pessoa só, então ainda não mostra o que acontece no limite.
+498	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:426	Pois é, uma pessoa só. E se entrarem cem de uma vez? Vamos combinar o que cada uma faz e qual ferramenta a gente usa pra medir.
+499	story/act3_especificacao/scene_12_especificacao_requisitos.rpy:431	Olha o 100 do papel e o 100 do requisito. São cem do quê?
+500	story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:57	{i}Além de servir para auditorias e apresentações, a documentação permite que a equipe consulte o que foi decidido, prepare os testes e altere o sistema com segurança.{/i}
+501	story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:63	(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente começa a falar de arquitetura.
+502	story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:68	{i}Antes de guardar o celular, você relê a linha dos dois segundos que vocês discutiram na inspeção. Falta perguntar a quem vai programar o que entendeu dela.{/i}
+503	story/act4_arquitetura/equipe_saude.rpy:5	{i}No intervalo, [NOME_DEVELOPER_PROJECT] abre um protótipo que montou pra testar essa ideia das versões e passa o mouse pra você. Na lista de pacientes, só tem um nome.{/i}
+504	story/act4_arquitetura/equipe_saude.rpy:6	Paciente Zero. Inventei agora. Olha a ficha dele.
+505	story/act4_arquitetura/equipe_saude.rpy:8	{i}Tem duas consultas. Na primeira, ele fumava dez cigarros por dia. Na segunda, três.{/i}
+506	story/act4_arquitetura/equipe_saude.rpy:10	Apaga.
+507	story/act4_arquitetura/equipe_saude.rpy:11	{i}Você clica na lixeira e confirma. A lista fica vazia.{/i}
+508	story/act4_arquitetura/equipe_saude.rpy:12	Agora me devolve o Zero.
+509	story/act4_arquitetura/equipe_saude.rpy:14	Cadastrar de novo. Eu lembro até quantos cigarros ele fumava.
+510	story/act4_arquitetura/equipe_saude.rpy:15	{i}Você digita “Paciente Zero”. O nome é o mesmo, mas o número da ficha mudou. Consultas: nenhuma.{/i}
+511	story/act4_arquitetura/equipe_saude.rpy:16	Esse é outro Zero. Cadê as datas? E quem atendeu?
+512	story/act4_arquitetura/equipe_saude.rpy:17	{i}Você cancela o cadastro e abre o histórico da ficha original.{/i}
+513	story/act4_arquitetura/equipe_saude.rpy:18	Procurar a ficha no histórico, com o filtro de ativos desligado.
+514	story/act4_arquitetura/equipe_saude.rpy:19	{i}Você desmarca “Só ativos”. Lá está o Zero, com o mesmo número de ficha e as duas consultas.{/i}
+515	story/act4_arquitetura/equipe_saude.rpy:20	Confere a última versão.
+516	story/act4_arquitetura/equipe_saude.rpy:21	{i}A última linha diz “Inativo” e tem o horário do seu clique. Você abre a versão anterior e escolhe “Restaurar”.{/i}
+517	story/act4_arquitetura/equipe_saude.rpy:24	{i}O Zero volta à lista. Dez cigarros na primeira consulta, três na segunda. No histórico, uma linha nova registra a restauração.{/i}
+518	story/act4_arquitetura/equipe_saude.rpy:25	E se amanhã eu precisar saber quem apagou, vai dar pra ver também.
+519	story/act4_arquitetura/equipe_saude.rpy:26	{i}Ele aponta pro seu nome na linha de cima.{/i}
+520	story/act4_arquitetura/equipe_saude.rpy:38	{i}O celular de [NOME_DEVELOPER_AI] vibra na mesa. Ele vira a tela pra baixo, sem olhar.{/i}
+521	story/act4_arquitetura/equipe_saude.rpy:39	Quarenta avisos. Só hoje. Adivinha quem teve a brilhante ideia de mandar um toda vez que os testes rodam?
+522	story/act4_arquitetura/equipe_saude.rpy:40	{i}Você vira a tela de volta. Entre dois “Tudo certo” de manhã, tem um “Testes interrompidos”. Ninguém abriu.{/i}
+523	story/act4_arquitetura/equipe_saude.rpy:42	Ih, esse eu perdi. O pessoal também. Bora dar um jeito nisso antes de entrar a bateria da semana que vem?
+524	story/act4_arquitetura/equipe_saude.rpy:44	Teste que passou fica no painel. Agora, se o sistema aceitou uma ficha que devia recusar, chama a gente na hora.
+525	story/act4_arquitetura/equipe_saude.rpy:45	E se a máquina de testes ficar sem responder? Ela tenta de novo sozinha, cinco minutos depois.
+526	story/act4_arquitetura/equipe_saude.rpy:47	Avisar na primeira queda. Dá tempo de procurar outra máquina.
+527	story/act4_arquitetura/equipe_saude.rpy:49	Fechou. Se voltar sozinha, a gente já vai ter largado o que tava fazendo. Mas dá pra adiantar a troca.
+528	story/act4_arquitetura/equipe_saude.rpy:50	Só avisar se a segunda tentativa também falhar.
+529	story/act4_arquitetura/equipe_saude.rpy:52	Boa. Se voltar sozinha, ninguém para. Se continuar fora, a gente perde cinco minutos.
+530	story/act4_arquitetura/equipe_saude.rpy:55	Pronto. Agora pode deixar o celular virado pra cima.
+531	story/act4_arquitetura/equipe_saude.rpy:63	{i}O celular vibra. “Máquina de testes sem resposta.” [NOME_DEVELOPER_AI] larga a xícara e abre a lista de máquinas livres.{/i}
+532	story/act4_arquitetura/equipe_saude.rpy:64	Tem uma sobrando. Segura meu café?
+533	story/act4_arquitetura/equipe_saude.rpy:66	{i}Quando ele acaba de reservar a outra máquina, a primeira volta sozinha. Os testes passam. O café esfriou.{/i}
+534	story/act4_arquitetura/equipe_saude.rpy:67	Deu pra soltar a reserva. Agora me arruma mais um pouquinho desse café aí.
+535	story/act4_arquitetura/equipe_saude.rpy:70	{i}O café já está pela metade, e nenhum celular vibrou. [NOME_DEVELOPER_AI] abre o painel e aponta duas linhas com cinco minutos de diferença.{/i}
+536	story/act4_arquitetura/equipe_saude.rpy:71	Olha aqui. A máquina de testes parou de responder bem na hora que eu servi o café. Na segunda tentativa, passou tudo.
+537	story/act4_arquitetura/equipe_saude.rpy:72	Eu ia largar a xícara e sair correndo atrás de outra máquina.
+538	story/act4_arquitetura/evolucao_joseph.rpy:15	{i}A sala esvazia. [NOME_DEVELOPER_CODING] continua na frente do quadro, com um e-mail aberto e nenhuma palavra escrita.{/i}
+539	story/act4_arquitetura/evolucao_joseph.rpy:20	{i}Você testa às 20h. Dia 10. Às 21h, dia 11.{/i}
+540	story/act4_arquitetura/evolucao_joseph.rpy:26	Como o relato começa?
+541	story/act4_arquitetura/evolucao_joseph.rpy:28	Com os passos, o que você esperava e o que apareceu
+542	story/act4_arquitetura/evolucao_joseph.rpy:31	Passo, esperado, obtido. Qualquer um repete sem precisar me perguntar. E sem precisar gostar de mim.
+543	story/act4_arquitetura/evolucao_joseph.rpy:32	‘A conversão de data está errada, favor corrigir’
+544	story/act4_arquitetura/evolucao_joseph.rpy:34	{i}Ele escreve, lê em voz alta e fica olhando para a frase.{/i}
+545	story/act4_arquitetura/evolucao_joseph.rpy:35	Isso é ‘refazer’ com mais letras.
+546	story/act4_arquitetura/evolucao_joseph.rpy:36	{i}Quem recebe não sabe qual data, qual hora nem o que deveria aparecer. Vocês trocam a frase por três partes: passos, esperado e obtido.{/i}
+547	story/act4_arquitetura/evolucao_joseph.rpy:37	Já com a correção pronta, sem explicar o problema
+548	story/act4_arquitetura/evolucao_joseph.rpy:40	{i}Você pergunta se ela funciona em Manaus, uma hora atrás do Rio. Ele abre a boca e fecha.{/i}
+549	story/act4_arquitetura/evolucao_joseph.rpy:41	É... Eu ia mandar as quatro linhas e ele nem ia saber que eu só pensei no horário daqui.
+550	story/act4_arquitetura/evolucao_joseph.rpy:42	{i}A correção pode ir junto, mas depois. Primeiro entram os passos, o esperado e o obtido.{/i}
+551	story/act4_arquitetura/evolucao_joseph.rpy:46	{i}No quadro: marcar retorno, dia 10, 21h30. Esperado: dia 10. Obtido: dia 11. Só acontece a partir das 21h.{/i}
+552	story/act4_arquitetura/evolucao_joseph.rpy:48	Falta a parte que não cabe no modelo.
+553	story/act4_arquitetura/evolucao_joseph.rpy:50	Fala pra ele o que você gostou na biblioteca
+554	story/act4_arquitetura/evolucao_joseph.rpy:54	Assina só com o seu nome, sem cargo
+555	story/act4_arquitetura/evolucao_joseph.rpy:73	{i}[NOME_DEVELOPER_CODING] abre espaço entre as caixas de pizza e põe na bancada uma panela enrolada num pano de prato.{/i}
+556	story/act4_arquitetura/evolucao_joseph.rpy:80	(mensagem) me contaram que o sistema foi ao ar! E que tem risoto tb. Adivinha qual das duas notícias me interessa mais kkk
+557	story/act4_arquitetura/evolucao_joseph.rpy:82	(mensagem) pergunta pro seu colega se na receita dele tá escrito que o caldo é quente, pq a da [NOME_SAUDE_NPC_RECEPCAO] agora diz
+558	story/act4_arquitetura/evolucao_joseph.rpy:84	(mensagem) guarda um pote pra mim! E parabéns, de verdade. Vc passou oito semanas falando desse povo como quem fala de gente da família
+559	story/act4_arquitetura/evolucao_joseph.rpy:90	(mensagem) oba! Devolvo lavado, prometo 😅
+560	story/act4_arquitetura/evolucao_joseph.rpy:94	(mensagem) falou! E eu gostei de ouvir
+561	story/act4_arquitetura/evolucao_joseph.rpy:103	No fim ele escreveu: ‘Obrigado por explicar.’ Quatro anos depois. Eu li três vezes. Na quarta, fui picar cebola.
+562	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:29	O que me preocupa é a gente abrir esse código daqui a um ano e não conseguir mexer sem derrubar tudo. Se tá na moda, pra mim tanto faz. Tem que ficar de pé e dar pra entender.
+563	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:40	{i}A conversa esquenta. No quadro, caixas e setas ligam cadastro, prontuário, escalas e relatórios, enquanto os argumentos se multiplicam.{/i}
+564	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:65	Com o monolito eu tenho menos dependências pra resolver no começo. Fica mais fácil implantar e debugar também.
+565	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:106	{i}Você faz um esboço no notebook e projeta para o grupo: os módulos, o banco e por onde passam os dados do paciente. O diagrama vira o centro da discussão.{/i}
+566	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:113	Já anotou os critérios de aceitação da arquitetura? A gente precisa conseguir integrar sem dificuldade, cobrir com testes, monitorar e fazer o rollback automático.
+567	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:130	{i}Duas da tarde. No quadro, uma caixa já mudou de lugar quatro vezes e tem uma seta que ninguém assume. O café acabou.{/i}
+568	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:166	{i}No meio da tarde, chega uma chamada de vídeo do Instituto. [NOME_DEVELOPER_PROJECT] passa a chamada para o telão da sala.{/i}
+569	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:170	Boa tarde, pessoal. Vou ser rápida, que tenho ambulatório daqui a pouco.
+570	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:178	{i}Os olhares se voltam para você. Como o pedido vai ser conduzido?{/i}
+571	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:182	Como você conduz o pedido da [NOME_DOUTORA_1]?
+572	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:184	Aceitar a integração e manter o prazo, sem falar da capacidade da equipe.
+573	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:190	{i}Prometer tudo sem olhar a capacidade só empurra o problema para a véspera da entrega. Vale pensar de novo.{/i}
+574	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:191	Recusar, porque a integração não estava na especificação.
+575	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:196	{i}A médica ainda vai passar horas copiando os números. O que vocês poderiam combinar com ela?{/i}
+576	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:197	Entregar primeiro o autosave e as escalas. Investigar a integração na próxima rodada.
+577	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:197	Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.
+578	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:199	Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação.
+579	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:202	Acordo proposto: a primeira entrega mantém o autosave do histórico e o cálculo das escalas. Na rodada seguinte, a equipe e a [NOME_DOUTORA_1] investigam a integração com o Adeus Cigarro antes de estimar uma data.
+580	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:203	[NOME_DOUTORA_1] e [NOME_DEVELOPER_CODING] conferem o registro.
+581	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:205	Confirmar o acordo com os dois.
+582	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:207	Rever o acordo antes de confirmar.
+583	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:209	Investigar a integração agora e renegociar a data da primeira entrega.
+584	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:209	Investigar a integração agora esclarece o acesso à API, as autorizações e o esforço necessário. O custo é adiar a primeira entrega, preservando autosave e escalas; a nova data será renegociada depois da investigação, que não garante que a integração seja viável.
+585	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:214	Acordo proposto: a equipe investiga agora a integração com o Adeus Cigarro. A [NOME_DOUTORA_1] aceita adiar a primeira entrega; a nova data só será combinada depois da investigação, sem cortar o autosave nem as escalas.
+586	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:229	{i}A chamada termina, e o telão volta a mostrar o quadro da reunião.{/i}
+587	story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:244	{i}Você fecha o notebook, mas deixa o caderno aberto na página do diagrama. Ao lado daquela seta, você escreveu “perguntar de novo amanhã”.{/i}
+588	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:9	{i}Depois do almoço de sexta, o escritório começa a encher de novo.{/i}
+589	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:11	{i}Ele está na sala de servidores e só volta no fim da tarde.{/i}
+590	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:24	Deixa o bolo comigo, eu vou na padaria.
+591	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:30	Ah, que bom! Eu já tava achando que a gente ia cantar parabéns sem bolo. O pessoal vai adorar!
+592	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:36	{i}Você vai à padaria da esquina e volta com o bolo numa caixa sem nome.{/i}
+593	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:41	Bora fazer uma vaquinha? Eu compro os salgadinhos.
+594	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:45	Gostei! Manda a chave do Pix no grupo que todo mundo já pode ajudar.
+595	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:52	{i}O dinheiro cai em poucos minutos. Você volta da rua com duas sacolas.{/i}
+596	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:56	E se todo mundo assinar um cartão pra ele?
+597	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:73	Essa música é boa! Agora, como é que eu vou dançar e comer brigadeiro ao mesmo tempo?
+598	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:86	Nossa, faz tempo que eu não vejo essas fotos! Pode pôr, vai dar pra rir bastante.
+599	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:91	Vai ficar demais! Olha só, no fim todo mundo achou um jeito de ajudar.
+600	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:117	{i}Uma cadeira raspa no chão. De cada canto da sala salta alguém de braços abertos.{/i}
+601	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:127	Feliz aniversário! Vem cá, deixa eu te dar um abraço! Muita felicidade, viu?
+602	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:128	Parabéns! Hoje eu não quero ouvir falar de bug. Quem é que me passa um brigadeiro aí?
+603	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:142	E eu não vi nada antes da hora. Nada mesmo.
+604	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:147	{i}Você lembra da mensagem que ele escondeu no almoço: \"Parabéns, filho. Vem jantar?\". Agora o \"dia comum\" faz sentido.{/i}
+605	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:151	Parabéns! Você me ajudou muito aqui.
+606	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:157	Alguém tem que testar esse bolo. Pode ser eu.
+607	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:164	Parabéns! Invadiram a sua festa e nem ficou no log.
+608	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:172	{i}A conversa continua entre copos vazios e farelos na mesa. Alguém pede mais uma foto antes de guardar tudo.{/i}
+609	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:179	{i}Na porta, [NOME_DEVELOPER_SECURITY] já abraçou você duas vezes. Na terceira, vocês dois caem na risada.{/i}
+610	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:186	Achei a hora do susto! Olhem só a mão no peito.
+611	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:187	Pode guardar. Só não vale usar no meu crachá.
+612	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:192	{i}Você abre o notebook e anota a cara de surpresa de [NOME_DEVELOPER_SECURITY]. Foi a parte do dia que mais deu vontade de guardar.{/i}
+613	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:198	{i}Fecha o notebook ainda lembrando das risadas.{/i}
+614	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:221	Me ajuda a esconder todo mundo? Depois a gente olha da porta e do bebedouro pra ver se ele vai enxergar alguém.
+615	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:223	Esconder a equipe com [NOME_DEVELOPER_QUALITY].
+616	story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:227	Deixar cada um achar o seu canto.
+617	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:13	{i}Pouco depois das nove, o sol bate bem no meio do quadro branco. Você inclina a cabeça para ler a primeira linha. Do outro lado da mesa, mais duas cabeças se inclinam.{/i}
+618	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:16	{i}Perto da porta, um guarda-chuva preto pendurado. Na etiqueta há uma lista de nomes. Ao lado do seu está escrito: ‘não atendeu’.{/i}
+619	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:18	{i}Perto da porta, um guarda-chuva preto pendurado, com uma etiqueta: ‘Dono localizado na quinta ligação.’{/i}
+620	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:26	Bom dia, gente. Vamos rever o cronograma e os riscos do projeto? Eu sei que vocês querem voltar pro código, mas decidir o que vem primeiro é tão importante quanto programar.
+621	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:33	{i}No projetor, aparece o cronograma do projeto: oito semanas, da elicitação à implantação. Algumas tarefas críticas estão destacadas em vermelho; outras, de menor prioridade, ficaram para o fim.{/i}
+622	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:45	Pra mim tá indo bem, e sem correr demais.
+623	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:50	Acho que a gente tá ficando pra trás.
+624	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:55	Tô sentindo que a gente refaz muita coisa.
+625	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:66	Tá, sim. Tem tarefa demorando demais.
+626	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:72	Ainda dá, mas é bom ficar de olho.
+627	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:75	Se quiserem, eu faço um aviso automático pra mostrar o que já andou e o que ainda tá pendente.
+628	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:78	Tem prazo folgado, dava pra apertar.
+629	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:104	Começar pelo que pesa mais, mesmo sendo difícil.
+630	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:111	Fazer as rápidas primeiro, pra já mostrar serviço.
+631	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:118	Juntar todo mundo em dupla, pra um ajudar o outro.
+632	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:137	Autosave do histórico de saúde
+633	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:137	Cálculo automático da escala HAD, com aviso de resposta incompleta
+634	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:137	Gráficos 3D animados no painel
+635	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:137	Integração com o app Adeus Cigarro
+636	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:142	Isso! Uma vaga pro autosave do histórico, outra pro cálculo da HAD. Se faltar resposta, o sistema avisa.
+637	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:143	E o resto não some: fica no backlog, com o motivo anotado.
+638	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:146	Uma das duas ficou de fora. O que a gente diz pra [NOME_DOUTORA_2] quando ela perguntar por que o extra passou na frente?
+639	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:153	{i}Vocês refazem o plano juntos: as duas vagas ficam com o autosave e o cálculo da HAD. O resto volta para o backlog.{/i}
+640	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:164	A gente podia se falar todo dia, rapidinho.
+641	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:170	Ótimo. Se a gente se falar todo dia, dá pra descobrir mais cedo quando alguma coisa não tá indo bem.
+642	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:172	Vamos anotar os riscos e olhar toda semana.
+643	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:183	Eu confio no time. Apareceu, a gente resolve.
+644	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:215	Põe tudo lá no wiki, gente! Quem chegar depois precisa entender como a gente decidiu esses prazos. Pra mim, documentação de gestão também conta na qualidade.
+645	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:24	{i}No fim do material há duas perguntas. Você abre o caderno para anotar as respostas.{/i}
+646	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:30	Um critério de aceitação precisa permitir comparar o resultado observado com o esperado. Ser objetivo e mensurável evita aprovar o requisito apenas por gosto ou impressão.
+647	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:32	Acertou! Dá para testar. Na Fagerström, 11 tem que ser recusado, e isso não depende de gosto.
+648	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:34	Não foi dessa vez. Bonito para quem? Com esse critério, ninguém sabe se o 11 passa.
+649	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:36	Essa não. Se a ficha aceitar 11 na Fagerström, o teste precisa acusar o erro. Só preencher mais uma linha do documento não ajuda.
+650	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:40	No code review, outra pessoa examina a alteração para encontrar defeitos e melhorar o entendimento. Isso complementa os testes e não se resume a comentários ou medição de desempenho.
+651	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:42	Acertou! Quem escreveu a validação pode ter esquecido a ficha sem CPF. Outra pessoa, lendo o código, pode dar pela falta desse caso.
+652	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:44	Essa não. Um comentário pode explicar o que a função faz. Na revisão, outra pessoa lê o que mudou e pode perguntar o que acontece se o CPF ficar em branco.
+653	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:46	Não foi dessa vez. Cronometrar a busca mede o desempenho. Na revisão, um colega lê o código da busca.
+654	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:56	No TDD, um teste explicita primeiro o comportamento esperado. Em seguida se escreve o código que o faz passar; testar apenas no fim não orienta a implementação da mesma forma.
+655	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:58	Acertou! Primeiro vem o teste. Por exemplo, você tenta cadastrar a mesma ficha duas vezes. Só depois escreve o código que impede a duplicação.
+656	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:60	Você inverteu a ordem. Primeiro escreve o teste que recusa a ficha duplicada. Aí faz o código passar nele.
+657	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:62	Essa não. O relatório conta o que deu errado. No TDD, o teste vem antes do código que vai fazê-lo passar.
+658	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:66	Manutenibilidade trata do esforço para compreender, corrigir e evoluir o software. Eficiência mede uso de recursos; portabilidade trata da mudança de ambiente.
+659	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:68	Acertou! Se amanhã a regra de cadastro mudar, quanto trabalho vai dar para achar o trecho e corrigir?
+660	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:70	Essa não. A busca pode ser rápida e ainda dar um trabalhão para corrigir. A resposta é manutenibilidade.
+661	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:72	Essa não. Portabilidade é poder levar o sistema para outro ambiente. A facilidade de fazer uma correção é manutenibilidade.
+662	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:75	{i}Na margem, quase não sobra espaço para escrever “manutenibilidade” por inteiro.{/i}
+663	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:82	{i}Você guarda as duas questões extras para outro dia e confere as respostas que marcou até aqui.{/i}
+664	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:93	{i}Você vira a folha de lado. Entre a última resposta e a borda ainda cabe uma conta.{/i}
+665	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:94	{i}No fim da página, você soma os acertos a lápis. [total_acertos] de [total_perguntas].{/i}
+666	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:97	{i}Você fecha o notebook com a página de anotações cheia.{/i}
+667	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:101	{i}Você circula o que errou e deixa espaço ao lado para escrever um exemplo do projeto.{/i}
+668	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:103	{i}Você volta à primeira questão que errou. Na margem da página, anota o que quer perguntar à equipe.{/i}
+669	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:107	Vou perguntar pra [NOME_DEVELOPER_QUALITY] por onde começar em qualidade.
+670	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:115	Vou pedir pro [NOME_DEVELOPER_AI] me mostrar um pouco de machine learning.
+671	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:123	Por enquanto eu vou pesquisar por aqui mesmo.
+672	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:132	Aliás, já que você tá aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado no requisito de onde veio e no teste que cobre.
+673	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:137	C3 sem teste... Bem visto! Hoje mesmo eu escrevo um que tenta abrir o histórico com o perfil da recepção. Amanhã já entra na pipeline.
+674	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:139	Quadro conferido. Semana que vem essa bateria roda inteira na pipeline.
+675	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:145	{i}Você salva as anotações como “estudos_final”. Já existe um “estudos_final”. Você acrescenta um 2 e fecha o notebook.{/i}
+676	story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:164	(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂
+677	story/act5_implementacao/bilhete_da_mesa.rpy:8	Chegou alguém sem CPF? Pergunte na recepção antes de mexer no cadastro. Ninguém inventa número.
+678	story/act5_implementacao/bilhete_da_mesa.rpy:8	Apareceu um cadastro sem CPF, e quem ficou na sua mesa atravessou a praça e foi perguntar na recepção.
+679	story/act5_implementacao/bilhete_da_mesa.rpy:8	Travou num cadastro sem CPF e quase pôs um número qualquer. Aí foi na recepção perguntar. Demorou, mas deu certo.
+680	story/act5_implementacao/bilhete_da_mesa.rpy:8	Caiu a rede? O rascunho volta. Confira a última resposta, que ela pode vir cortada.
+681	story/act5_implementacao/bilhete_da_mesa.rpy:8	A rede caiu num teste. Foi direto na última resposta, e era ela mesma que tinha vindo cortada.
+682	story/act5_implementacao/bilhete_da_mesa.rpy:8	Viu uma resposta cortada e passou a manhã atrás de defeito. A [NOME_DOUTORA_2] explicou: é só perguntar de novo.
+683	story/act5_implementacao/bilhete_da_mesa.rpy:8	Mexeu no cadastro? Teste com mais de mil fichas. Com dez, tudo passa.
+684	story/act5_implementacao/bilhete_da_mesa.rpy:8	Mudou o cadastro e rodou com mil e uma fichas antes de subir. O [NOME_DEVELOPER_TEST] ficou todo bobo.
+685	story/act5_implementacao/bilhete_da_mesa.rpy:8	Mudou o cadastro e testou com dez fichas. O [NOME_DEVELOPER_TEST] perguntou das outras mil. Rodou tudo de novo.
+686	story/act5_implementacao/bilhete_da_mesa.rpy:8	Vai atualizar o sistema? Ligue antes para a [NOME_DOUTORA_1] e pergunte do plantão.
+687	story/act5_implementacao/bilhete_da_mesa.rpy:8	Ligou pra [NOME_DOUTORA_1] antes de atualizar. Era dia de plantão, e deixaram pro dia seguinte.
+688	story/act5_implementacao/bilhete_da_mesa.rpy:8	Marcou a atualização sem perguntar do plantão. A [NOME_DOUTORA_1] ligou, e mudaram o dia a tempo.
+689	story/act5_implementacao/bilhete_da_mesa.rpy:41	quem chega sem CPF
+690	story/act5_implementacao/bilhete_da_mesa.rpy:41	a resposta que volta cortada
+691	story/act5_implementacao/bilhete_da_mesa.rpy:41	o teste com mais de mil fichas
+692	story/act5_implementacao/bilhete_da_mesa.rpy:41	os dias de plantão
+693	story/act5_implementacao/bilhete_da_mesa.rpy:61	{i}Vocês atravessam a praça para buscar o que ficou. Na sua mesa sobraram o monitor e um bloco de papel.{/i}
+694	story/act5_implementacao/bilhete_da_mesa.rpy:63	Segunda chega gente pra essa mesa. O que você queria que tivessem te contado no primeiro dia?
+695	story/act5_implementacao/bilhete_da_mesa.rpy:64	Escreve dois avisos. No terceiro a pessoa já tá olhando pro celular.
+696	story/act5_implementacao/bilhete_da_mesa.rpy:71	{i}Você cola o papel no monitor. [NOME_DEVELOPER_REQUIREMENTS] ajeita uma ponta que soltou.{/i}
+697	story/act5_implementacao/bilhete_da_mesa.rpy:73	Assim, ó. Do jeito que você falou, sem resumir.
+698	story/act5_implementacao/evolucao_saude.rpy:14	Só as duas fichas de antes: a recusa não deixa nada.
+699	story/act5_implementacao/evolucao_saude.rpy:16	As duas de antes mais a ficha em branco, porque ela chegou a ser gravada.
+700	story/act5_implementacao/evolucao_saude.rpy:18	Depende só do aviso que aparecer na tela.
+701	story/act5_implementacao/evolucao_saude.rpy:30	Na cópia da ficha B, o cadastro foi de [_sa_antes] para [_sa_depois] fichas.
+702	story/act5_implementacao/evolucao_saude.rpy:45	Dessa vez a conferência vem antes da gravação, então a ficha B nem chegou a entrar.
+703	story/act5_implementacao/evolucao_saude.rpy:50	O que fazemos com a ficha que ficou?
+704	story/act5_implementacao/evolucao_saude.rpy:52	Voltar à bancada e trocar a ordem.
+705	story/act5_implementacao/evolucao_saude.rpy:59	Deixar anotado como pendência.
+706	story/act5_implementacao/evolucao_saude.rpy:74	Quer ver a ordem fazendo diferença? Montei as duas, uma do lado da outra. A mesma ficha entra nas duas.
+707	story/act5_implementacao/evolucao_saude.rpy:78	Quer tentar também? Troca a ordem na bancada, tenta salvar sem nome e conta as fichas. Aí você decide qual das duas sequências quer levar.
+708	story/act5_implementacao/evolucao_saude.rpy:79	Fazer na bancada.
+709	story/act5_implementacao/evolucao_saude.rpy:82	Já deu pra ver. Vamos em frente.
+710	story/act5_implementacao/evolucao_saude.rpy:85	Isso aí vai pro repositório como teste. Se alguém trocar a ordem, eu quero saber no mesmo dia.
+711	story/act5_implementacao/scene_17b_resumos_ia.rpy:19	{i}Semana 6, segunda-feira, duas e dez da tarde. O escritório voltou do almoço, e a tela da reunião já está ligada.{/i}
+712	story/act5_implementacao/scene_17b_resumos_ia.rpy:33	(chamada) A anotação. Ela toda.
+713	story/act5_implementacao/scene_17b_resumos_ia.rpy:37	{i}Joseph para de digitar.{/i}
+714	story/act5_implementacao/scene_17b_resumos_ia.rpy:38	Com o nome das pessoas?
+715	story/act5_implementacao/scene_17b_resumos_ia.rpy:45	(chamada) E hoje eu faço como? Vou passar a noite inteira escrevendo os resumos de novo?
+716	story/act5_implementacao/scene_17b_resumos_ia.rpy:46	Por enquanto, usa a sua anotação, que tá certa. A gente vai escrever uma regra pra isso e ver como testar.
+717	story/act5_implementacao/scene_17b_resumos_ia.rpy:50	A Dra. Nathalia espera a sua resposta.
+718	story/act5_implementacao/scene_17b_resumos_ia.rpy:52	Já. Só fui pensar nisso depois
+719	story/act5_implementacao/scene_17b_resumos_ia.rpy:53	(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?
+720	story/act5_implementacao/scene_17b_resumos_ia.rpy:54	Ainda não, mas podia ter sido eu
+721	story/act5_implementacao/scene_17b_resumos_ia.rpy:57	Bora testar com uma ficha inventada? Assim a gente vê onde dá errado sem expor ninguém.
+722	story/act5_implementacao/scene_17b_resumos_ia.rpy:96	{i}Você fecha o dia com o pedido anotado e vai para casa.{/i}
+723	story/act5_implementacao/scene_17b_resumos_ia.rpy:113	{i}Vocês levam a ficha para um ambiente de teste do Instituto, onde só a equipe do cuidado entra. Lá ela pode ficar inteira.{/i}
+724	story/act5_implementacao/scene_17b_resumos_ia.rpy:133	A última linha é igual dos dois lados.
+725	story/act5_implementacao/scene_17b_resumos_ia.rpy:134	Pois é. Em qualquer uma, alguém tem que conferir.
+726	story/act5_implementacao/scene_17b_resumos_ia.rpy:143	{i}A Dra. Nathalia continua na chamada.{/i}
+727	story/act5_implementacao/scene_17b_resumos_ia.rpy:148	Já saíram do Instituto
+728	story/act5_implementacao/scene_17b_resumos_ia.rpy:148	14 anotações, com idade, bairro, trabalho e dia do grupo.
+729	story/act5_implementacao/scene_17b_resumos_ia.rpy:151	E aí, qual é a primeira coisa que ela faz hoje?
+730	story/act5_implementacao/scene_17b_resumos_ia.rpy:152	Continuar, sem o nome dos pacientes.
+731	story/act5_implementacao/scene_17b_resumos_ia.rpy:160	Contar para a encarregada de dados.
+732	story/act5_implementacao/scene_17b_resumos_ia.rpy:160	Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.
+733	story/act5_implementacao/scene_17b_resumos_ia.rpy:163	Trocar por um modelo do Instituto.
+734	story/act5_implementacao/scene_17b_resumos_ia.rpy:182	E o grupo das cinco, enquanto isso?
+735	story/act5_implementacao/scene_17b_resumos_ia.rpy:183	(chamada) Enquanto isso eu faço à mão, né? Não colo mais nada em chat nenhum até alguém me dizer onde pode.
+736	story/act5_implementacao/scene_17b_resumos_ia.rpy:197	O pedido
+737	story/act5_implementacao/scene_17b_resumos_ia.rpy:197	O sistema sugere um resumo.
+738	story/act5_implementacao/scene_17b_resumos_ia.rpy:200	Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?
+739	story/act5_implementacao/scene_17b_resumos_ia.rpy:201	Cada resumo avisa que pode ter erros.
+740	story/act5_implementacao/scene_17b_resumos_ia.rpy:204	Cada resumo acerta 95% do que diz.
+741	story/act5_implementacao/scene_17b_resumos_ia.rpy:208	Cada frase mostra de onde ela saiu.
+742	story/act5_implementacao/scene_17b_resumos_ia.rpy:208	A médica precisa conferir o resumo na anotação. Com o trecho ao lado, ela vê de onde veio cada frase. Uma frase sem origem aparece marcada, e isso pode ser testado.
+743	story/act5_implementacao/scene_17b_resumos_ia.rpy:219	Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo.
+744	story/act5_implementacao/scene_17b_resumos_ia.rpy:220	(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho.
+745	story/act5_implementacao/scene_17b_resumos_ia.rpy:227	Anotei junto. No prontuário vai aparecer quando a IA ajudou e quem assinou.
+746	story/act5_implementacao/scene_17b_resumos_ia.rpy:244	Faz de conta que ela trocou de ferramenta e apagou a conversa. Como a gente sabe se as catorze sumiram de lá também?
+747	story/act5_implementacao/scene_17b_resumos_ia.rpy:245	Pela ferramenta nova que ela usa.
+748	story/act5_implementacao/scene_17b_resumos_ia.rpy:248	A troca muda pra onde vai o próximo texto. E o que já foi?
+749	story/act5_implementacao/scene_17b_resumos_ia.rpy:250	Pela confirmação de quem guardou.
+750	story/act5_implementacao/scene_17b_resumos_ia.rpy:250	Trocar de ferramenta e limpar a tela não confirmam o que aconteceu com as cópias enviadas. Só quem guardou pode confirmar, e a encarregada de dados precisa saber do envio.
+751	story/act5_implementacao/scene_17b_resumos_ia.rpy:252	Pela conversa, que sumiu da tela.
+752	story/act5_implementacao/scene_17b_resumos_ia.rpy:255	Ela viu a conversa sumir da tela. E o que ficou guardado do outro lado, ela viu?
+753	story/act5_implementacao/scene_17b_resumos_ia.rpy:257	Por isso a encarregada de dados tem que saber hoje. Quem decide o próximo passo é ela.
+754	story/act5_implementacao/scene_17b_resumos_ia.rpy:262	Pensa nas catorze que já foram, e deixa as próximas pra depois.
+755	story/act5_implementacao/scene_17b_resumos_ia.rpy:269	Ficha de teste
+756	story/act5_implementacao/scene_17b_resumos_ia.rpy:269	Resumo: \"Vem ao grupo de quarta. Mora sozinho.\"\nAnotação: \"Vem ao grupo de quarta.\"
+757	story/act5_implementacao/scene_17b_resumos_ia.rpy:274	Qual frase a tela marca como sem origem?
+758	story/act5_implementacao/scene_17b_resumos_ia.rpy:275	A frase de que ele mora sozinho.
+759	story/act5_implementacao/scene_17b_resumos_ia.rpy:275	A tela procura cada frase na anotação. A do grupo está escrita lá. A de morar sozinho não está, então fica marcada.
+760	story/act5_implementacao/scene_17b_resumos_ia.rpy:277	A frase do grupo de quarta-feira.
+761	story/act5_implementacao/scene_17b_resumos_ia.rpy:280	Essa tá na anotação, igualzinha.
+762	story/act5_implementacao/scene_17b_resumos_ia.rpy:282	Nenhuma, porque as duas conferem.
+763	story/act5_implementacao/scene_17b_resumos_ia.rpy:285	Procura \"sozinho\" na anotação. Cadê?
+764	story/act5_implementacao/scene_17b_resumos_ia.rpy:287	Essa a IA pôs por conta dela. E a tela mostrou na hora.
+765	story/act5_implementacao/scene_17b_resumos_ia.rpy:292	Passa o dedo na anotação, uma frase de cada vez.
+766	story/act5_implementacao/scene_17b_resumos_ia.rpy:310	Antes de escolher
+767	story/act5_implementacao/scene_17b_resumos_ia.rpy:311	Pergunta {a} de {b}
+768	story/act5_implementacao/scene_17b_resumos_ia.rpy:324	Próxima pergunta
+769	story/act5_implementacao/scene_17b_resumos_ia.rpy:324	Voltar para a conversa
+770	story/act5_implementacao/scene_17b_resumos_ia.rpy:331	Pergunta anterior
+771	story/act5_implementacao/scene_17b_resumos_ia.rpy:337	Já vi o bastante
+772	story/act5_implementacao/scene_18_2_codificacao_final.rpy:11	{i}Depois de uma boa noite de sono, você chega cedo ao escritório com uma meta: finalizar o módulo de cadastro de pacientes com o máximo de qualidade.{/i}
+773	story/act5_implementacao/scene_18_2_codificacao_final.rpy:18	Vai com calma agora. Revisa um pedaço de cada vez. Às vezes é um detalhe que faz o cadastro parar de funcionar.
+774	story/act5_implementacao/scene_18_2_codificacao_final.rpy:21	Quer revisar junto? Eu tô por aqui. Vai que eu acho um bug que você não viu!
+775	story/act5_implementacao/scene_18_2_codificacao_final.rpy:28	{i}Você abre o PR (Pull Request) no sistema de versionamento para a revisão final.{/i}
+776	story/act5_implementacao/scene_18_2_codificacao_final.rpy:122	{i}Após a entrega para revisão, você acessa a listagem do módulo. A bancada conserva a sequência e os testes ensaiados; suas pendências seguem no notebook.{/i}
+777	story/act5_implementacao/scene_18_2_codificacao_final.rpy:134	Os bugs encontrados ontem foram corrigidos na revisão. Você ganhou o selo 'Código sem Bugs' no inventário.
+778	story/act5_implementacao/scene_18_2_codificacao_final.rpy:137	Você fez uma revisão essencial. Ainda ficaram pontos abertos no diff.
+779	story/act5_implementacao/scene_18_2_codificacao_final.rpy:142	Volta um passo? Quero anotar como você chegou nisso.
+780	story/act5_implementacao/scene_18_2_codificacao_final.rpy:149	Li no PR por que você fez assim. Nem precisei te procurar pra tirar a dúvida.
+781	story/act5_implementacao/scene_18_2_codificacao_final.rpy:155	{i}Você solta os ombros e tira as mãos do teclado por um instante.{/i}
+782	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:23	Vamos direto ao ponto. Eu preciso conseguir ler esse código depois, e ele tem que rodar bem e ser seguro. Se travar, me chama. Só não me vem com gambiarra nem com copia e cola!
+783	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:32	{i}Nome, documento, data de nascimento, nome da mãe. No papel eram quatro linhas. Na tela, cada uma quer saber o que acontece se ficar em branco.{/i}
+784	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:62	Excelente! Dá até pra mostrar esse código pro resto da equipe como exemplo. Só fica de olho na hora, que o prazo já tá apertado.
+785	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:135	{i}Você abre a lista de pacientes. No notebook ficam os resultados do ensaio de cadastro e o que ainda falta conferir.{/i}
+786	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:153	{i}Já é noite quando você deixa o escritório, com o corpo cansado e o notebook na mochila. Ainda falta terminar parte do módulo...{/i}
+787	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:163	{i}Em casa, você abre o notebook na escrivaninha e segue sem pausa, entre um café e outro.{/i}
+788	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:165	{i}Passa das três da manhã quando o último teste fica verde. Você fecha o notebook, mas a cabeça não desliga.{/i}
+789	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:167	virou a noite
+790	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:170	{i}Você prioriza o descanso e decide acordar cedo para revisar com calma no escritório.{/i}
+791	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:214	{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas você mal consegue ficar de olho aberto. [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}
+792	story/act5_implementacao/scene_18_codificacao_implementacao.rpy:215	{i}Você relembra os trechos que escreveu de madrugada. Na pressa de terminar e com tanto sono, nem percebeu os erros que passaram.{/i}
+793	story/act5_implementacao/scene_19_ficha_volta.rpy:14	{i}No consultório da ala antiga, o [NOME_DEVELOPER_TEST] abre a versão de teste no notebook e puxa o cabo de rede até a parede.{/i}
+794	story/act5_implementacao/scene_19_ficha_volta.rpy:15	A encarregada e eu já falamos com os catorze. Teve um que só queria saber se o computador achou que ele ia conseguir parar.
+795	story/act5_implementacao/scene_19_ficha_volta.rpy:16	Doutora, hoje eu tenho sessenta anos e fumo desde os quinze.
+796	story/act5_implementacao/scene_19_ficha_volta.rpy:18	Sessenta, com essa barba? Tá. Senta aí.
+797	story/act5_implementacao/scene_19_ficha_volta.rpy:21	Você já viu ficha sumir aqui dentro, né? Então nem explico.
+798	story/act5_implementacao/scene_19_ficha_volta.rpy:23	Você só me ouviu reclamar, não viu acontecer. Eu digitando, o paciente falando, e a ficha em branco. Foi assim.
+799	story/act5_implementacao/scene_19_ficha_volta.rpy:24	Fica perto do cabo, então. E não me avisa quando for tirar. Naquele dia ninguém me avisou.
+800	story/act5_implementacao/scene_19_ficha_volta.rpy:28	Uns vinte por dia. Já foi mais.
+801	story/act5_implementacao/scene_19_ficha_volta.rpy:32	Parei duas vezes. Na segunda eu fiquei três meses.
+802	story/act5_implementacao/scene_19_ficha_volta.rpy:33	Tirar o cabo da rede
+803	story/act5_implementacao/scene_19_ficha_volta.rpy:33	Esperar mais uma resposta
+804	story/act5_implementacao/scene_19_ficha_volta.rpy:38	Voltei numa festa. Um amigo ofereceu.
+805	story/act5_implementacao/scene_19_ficha_volta.rpy:44	A pior hora é depois do café da manhã.
+806	story/act5_implementacao/scene_19_ficha_volta.rpy:50	Ih. Parou.
+807	story/act5_implementacao/scene_19_ficha_volta.rpy:51	Agora a pior parte. Fecha tudo e abre de novo.
+808	story/act5_implementacao/scene_19_ficha_volta.rpy:52	Eu não. Fecha você.
+809	story/act5_implementacao/scene_19_ficha_volta.rpy:53	Pôr o cabo e abrir de novo
+810	story/act5_implementacao/scene_19_ficha_volta.rpy:56	{i}O sistema leva uns segundos para abrir.{/i}
+811	story/act5_implementacao/scene_19_ficha_volta.rpy:62	{i}Ela passa o dedo pela tela, linha por linha.{/i}
+812	story/act5_implementacao/scene_19_ficha_volta.rpy:64	Tá aqui. Só faltou o fim dessa última.
+813	story/act5_implementacao/scene_19_ficha_volta.rpy:66	A maior durou quanto?
+814	story/act5_implementacao/scene_19_ficha_volta.rpy:67	Três meses, doutora.
+815	story/act5_implementacao/scene_19_ficha_volta.rpy:69	Numa festa, um am... um amigo?
+816	story/act5_implementacao/scene_19_ficha_volta.rpy:70	Um amigo. Ofereceu.
+817	story/act5_implementacao/scene_19_ficha_volta.rpy:72	Depois do ca... do quê?
+818	story/act5_implementacao/scene_19_ficha_volta.rpy:73	Do café da manhã, doutora.
+819	story/act5_implementacao/scene_19_ficha_volta.rpy:78	Uma pergunta só. Da outra vez eu refiz a consulta, e umas três eu pus de cabeça.
+820	story/act5_implementacao/scene_19_ficha_volta.rpy:80	Uma pergunta só. Da outra vez foi a consulta inteira.
+821	story/act5_implementacao/scene_19_ficha_volta.rpy:81	{i}O café dela já esfriou. Ela toma assim mesmo.{/i}
+822	story/act5_implementacao/scene_19_ficha_volta.rpy:85	Anotei aqui: “voltou”. Voltou tudo?
+823	story/act5_implementacao/scene_19_ficha_volta.rpy:86	Quase. O fim da última frase não voltou.
+824	story/act5_implementacao/scene_19_ficha_volta.rpy:87	Essa eu perguntei de novo. Foi rápido.
+825	story/act5_implementacao/scene_19_ficha_volta.rpy:88	Boa. Vai assim pro registro, com o horário.
+826	story/act5_implementacao/scene_19_ficha_volta.rpy:89	Voltou tudo.
+827	story/act5_implementacao/scene_19_ficha_volta.rpy:90	Tudo, não. O fim da última eu tive que perguntar.
+828	story/act5_implementacao/scene_19_ficha_volta.rpy:91	Então escrevo “quase”, com o horário.
+829	story/act5_implementacao/scene_19_ficha_volta.rpy:92	E se a rede ficar fora a tarde toda?
+830	story/act5_implementacao/scene_19_ficha_volta.rpy:93	Aí não salva nada novo. A tela avisa, e quem atende escreve no papel.
+831	story/act5_implementacao/scene_19_ficha_volta.rpy:94	Papel eu tenho. O que eu não tinha era o aviso.
+832	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Teste do rascunho com a rede caindo
+833	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Semana 7, consultório da Dra. Nathalia. Paciente de teste.
+834	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Guarda
+835	story/act5_implementacao/scene_19_ficha_volta.rpy:96	O que foi digitado até o horário do “Salvo às”. A última resposta pode voltar cortada.
+836	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Não guarda
+837	story/act5_implementacao/scene_19_ficha_volta.rpy:96	O que foi digitado depois desse horário.
+838	story/act5_implementacao/scene_19_ficha_volta.rpy:96	O que o paciente falou e ninguém digitou.
+839	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Nada novo enquanto a rede estiver fora.
+840	story/act5_implementacao/scene_19_ficha_volta.rpy:96	Rascunho não conta como consulta terminada. Falta ela concluir.
+841	story/act5_implementacao/scene_19_ficha_volta.rpy:100	[NOME_DEVELOPER_PROJECT] ia perguntar o que ficou salvo. Agora tá escrito.
+842	story/act5_implementacao/scene_19_ficha_volta.rpy:101	Posso ficar com essa hoje?
+843	story/act5_implementacao/scene_19_ficha_volta.rpy:102	Hoje não, doutora. Semana que vem.
+844	story/act5_implementacao/scene_19_ficha_volta.rpy:104	Semana que vem. Tá. Vou cobrar.
+845	story/act5_implementacao/scene_19_testes_seguranca.rpy:13	{i}Nove e dez da manhã. Na mesa de testes, [NOME_DEVELOPER_QUALITY] já abriu o checklist. Ao lado dela, [NOME_DEVELOPER_SECURITY] confere quem pode entrar no sistema.{/i}
+846	story/act5_implementacao/scene_19_testes_seguranca.rpy:22	O [NOME_DEVELOPER_TEST] já chegou hoje de manhã contando do jogo no Aterro. Pelo tempo que ele levou pra descrever os dois toques, achei que tinha feito gol!
+847	story/act5_implementacao/scene_19_testes_seguranca.rpy:24	{i}Você conta à [NOME_DEVELOPER_QUALITY] que virou robô no Centro e recebeu uma ordem de uma palavra só. ANDA.{/i}
+848	story/act5_implementacao/scene_19_testes_seguranca.rpy:25	Até onde? Olha, se eu der esse teste pra duas pessoas, uma para na porta e a outra vai até a rua!
+849	story/act5_implementacao/scene_19_testes_seguranca.rpy:32	Lembra dos quatro pares e da recusa do 11 que a gente anotou na inspeção? A ficha diz o que a gente tem que testar. Só que estar escrito ali ainda não quer dizer que passou, né?
+850	story/act5_implementacao/scene_19_testes_seguranca.rpy:34	Vamos devagar no checklist hoje. Com esse sono todo, é fácil pular um teste sem perceber.
+851	story/act5_implementacao/scene_19_testes_seguranca.rpy:55	Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois.
+852	story/act5_implementacao/scene_19_testes_seguranca.rpy:58	Os três campos voltaram. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela. A gente confirma com ela como mostrar o que falta.
+853	story/act5_implementacao/scene_19_testes_seguranca.rpy:60	Os campos voltaram, mas ainda falta resposta. Vamos levar como rascunho. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela.
+854	story/act5_implementacao/scene_19_testes_seguranca.rpy:62	Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela.
+855	story/act5_implementacao/scene_19_testes_seguranca.rpy:122	{i}O relatório mostra 82%% de cobertura. O que falta está nas telas de relatório.{/i}
+856	story/act5_implementacao/scene_19_testes_seguranca.rpy:123	Passou de 80%%. Agora abre a parte dos relatórios comigo, que eu quero ver o que ficou sem teste.
+857	story/act5_implementacao/scene_19_testes_seguranca.rpy:131	{i}O login bloqueia depois de cinco tentativas, e o link de recuperação expira em uma hora.{/i}
+858	story/act5_implementacao/scene_19_testes_seguranca.rpy:148	{i}A cópia abre no ambiente de teste com todas as fichas.{/i}
+859	story/act5_implementacao/scene_19_testes_seguranca.rpy:167	Os relatórios de pesquisa da [NOME_DOUTORA_1] exportam dados de pacientes. O que o time faz?
+860	story/act5_implementacao/scene_19_testes_seguranca.rpy:169	Anonimiza antes de exportar: tira nome, CPF e contato e confere se ainda dá pra identificar alguém pelos outros dados.
+861	story/act5_implementacao/scene_19_testes_seguranca.rpy:169	O relatório de pesquisa precisa dos indicadores, não da identificação dos pacientes. Retirar nome, CPF e contato reduz a exposição; uma senha sozinha mantém esses dados no arquivo.
+862	story/act5_implementacao/scene_19_testes_seguranca.rpy:172	Coloca senha no arquivo exportado.
+863	story/act5_implementacao/scene_19_testes_seguranca.rpy:178	Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?
+864	story/act5_implementacao/scene_19_testes_seguranca.rpy:180	Pelo log de auditoria: usuário, data, campo e valor anterior.
+865	story/act5_implementacao/scene_19_testes_seguranca.rpy:180	O log relaciona a alteração ao usuário, momento, campo e valor anterior. Comparar backups pode mostrar a diferença, mas não demonstra por si quem realizou a mudança.
+866	story/act5_implementacao/scene_19_testes_seguranca.rpy:182	Exato. Em prontuário, rastreabilidade tem que ser requisito. A gente precisa saber quem mudou o dado e quando.
+867	story/act5_implementacao/scene_19_testes_seguranca.rpy:183	Restaurando o backup da véspera e comparando.
+868	story/act5_implementacao/scene_19_testes_seguranca.rpy:186	Perguntando no grupo da equipe médica.
+869	story/act5_implementacao/scene_19_testes_seguranca.rpy:189	E se houver um vazamento de dados amanhã?
+870	story/act5_implementacao/scene_19_testes_seguranca.rpy:191	Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto, os pacientes afetados e, se o risco for relevante, a ANPD.
+871	story/act5_implementacao/scene_19_testes_seguranca.rpy:191	Um plano de resposta define como conter o vazamento, avaliar seu impacto e comunicar os afetados. Isso permite agir com responsabilidades claras em vez de improvisar ou ocultar o incidente.
+872	story/act5_implementacao/scene_19_testes_seguranca.rpy:194	Corrigir a falha logo e avisar só se alguém perguntar.
+873	story/act5_implementacao/scene_19_testes_seguranca.rpy:196	Ainda não temos plano, mas a gente resolve na hora.
+874	story/act5_implementacao/scene_19_testes_seguranca.rpy:198	Pelo menos você falou. Vou anotar aqui que ainda falta preparar o plano. Antes do deploy isso tem que estar pronto.
+875	story/act5_implementacao/scene_19_testes_seguranca.rpy:225	Mantenham o checklist atualizado, por favor. O que a gente conseguir resolver agora já diminui o risco na hora de publicar.
+876	story/act5_implementacao/scene_19_testes_seguranca.rpy:274	{i}Você encontra boas práticas nos fóruns. Para chegar à correção mais rápido, ainda vale conferir com a equipe como elas se aplicam ao código de vocês.{/i}
+877	story/act5_implementacao/scene_19_testes_seguranca.rpy:275	Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica
+878	story/act5_implementacao/scene_19_testes_seguranca.rpy:284	{i}Vocês escrevem juntos para a [NOME_DOUTORA_2], sem culpar ninguém: cada pessoa da recepção vai ter login próprio, com agenda e cadastro.{/i}
+879	story/act5_implementacao/scene_19_testes_seguranca.rpy:290	{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}
+880	story/act5_implementacao/scene_19_testes_seguranca.rpy:292	dia inteiro caçando bugs
+881	story/act5_implementacao/scene_19_testes_seguranca.rpy:306	{i}Você desbloqueou a conquista: 'Caça a Bugs e Vulnerabilidades'!{/i}
+882	story/act5_implementacao/scene_19_testes_seguranca.rpy:310	{i}Time em nível 'Excelente': conquista 'Privacidade Levada a Sério' adicionada ao inventário!{/i}
+883	story/act5_implementacao/scene_20_deploy_final.rpy:51	{i}Você move os arquivos para o wiki antes de seguir.{/i}
+884	story/act5_implementacao/scene_20_deploy_final.rpy:77	{i}A equipe corrige a causa e roda a suíte outra vez. Agora passa.{/i}
+885	story/act5_implementacao/scene_20_deploy_final.rpy:92	Faz agora. Se a atualização der errado, essa cópia pode salvar o projeto e até o nosso emprego. Anota sempre o hash do backup.
+886	story/act5_implementacao/scene_20_deploy_final.rpy:95	{i}O backup leva quinze minutos. Só depois a checagem continua.{/i}
+887	story/act5_implementacao/scene_20_deploy_final.rpy:96	Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes
+888	story/act5_implementacao/scene_20_deploy_final.rpy:101	{i}Em vinte minutos, [NOME_DEVELOPER_PROJECT] e [NOME_DEVELOPER_SECURITY] restauram a cópia em homologação. O banco volta inteiro, mas a pasta dos exames digitalizados não estava no backup.{/i}
+889	story/act5_implementacao/scene_20_deploy_final.rpy:104	Se o servidor caísse amanhã, os exames anexados sumiam. Incluí a pasta e agendei um teste de restauração por mês.
+890	story/act5_implementacao/scene_20_deploy_final.rpy:123	Eu quero! A gente sempre toma um café antes do deploy. Só deixa eu pegar o checklist aqui!
+891	story/act5_implementacao/scene_20_deploy_final.rpy:134	{i}No café, alguém lembra dos gráficos 3D animados. “Quem foi que pediu mesmo?” Um olha para o outro por cima da xícara. Até hoje ninguém confessou.{/i}
+892	story/act5_implementacao/scene_20_deploy_final.rpy:178	{i}Você ganhou o selo 'Visão DevOps' no inventário.{/i}
+893	story/act5_implementacao/scene_20_deploy_final.rpy:186	{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}
+894	story/act5_implementacao/scene_20_deploy_final.rpy:203	{i}Tudo pronto... mas um bug crítico aparece no teste final: o sistema trava quando cadastra mais de 1000 pacientes.{/i}
+895	story/act5_implementacao/scene_20_deploy_final.rpy:209	Igual à reunião rápida: um número só. Qual foi a última contagem que passou?
+896	story/act5_implementacao/scene_20_deploy_final.rpy:210	{i}Mil pacientes passam. Com mil e um, trava.{/i}
+897	story/act5_implementacao/scene_20_deploy_final.rpy:211	Então é nessa virada. Ninguém mexe em outra coisa.
+898	story/act5_implementacao/scene_20_deploy_final.rpy:215	Abri o documento de riscos. Deixa eu procurar o limite de pacientes...
+899	story/act5_implementacao/scene_20_deploy_final.rpy:216	{i}Ela desce a lista até o fim. O número não está lá.{/i}
+900	story/act5_implementacao/scene_20_deploy_final.rpy:217	Não tem. Então a gente descobre agora e escreve. Quanto passa?
+901	story/act5_implementacao/scene_20_deploy_final.rpy:218	Mil passa. Mil e um trava.
+902	story/act5_implementacao/scene_20_deploy_final.rpy:224	Gente, um de cada vez. O que a gente já viu acontecer?
+903	story/act5_implementacao/scene_20_deploy_final.rpy:226	Certo, isso a gente sabe. E o que ainda falta descobrir?
+904	story/act5_implementacao/scene_20_deploy_final.rpy:227	Por quê.
+905	story/act5_implementacao/scene_20_deploy_final.rpy:258	{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}
+906	story/act5_implementacao/scene_20_deploy_final.rpy:260	Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia
+907	story/act5_implementacao/scene_20_deploy_final.rpy:268	{i}A correção leva vinte minutos. O servidor de testes deixa de reiniciar de madrugada e ganha um alerta de memória.{/i}
+908	story/act5_implementacao/scene_20_deploy_final.rpy:276	{i}O painel fica verde. Por uns dois segundos ninguém fala nada, todo mundo esperando ele mudar de ideia. O ByeByeFumo está no ar. O painel continua verde.{/i}
+909	story/act5_implementacao/scene_20_deploy_final.rpy:295	A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?
+910	story/act5_implementacao/scene_20_deploy_final.rpy:297	Passou até com mil e um! Que orgulho de trabalhar com vocês!
+911	story/act5_implementacao/scene_20_deploy_final.rpy:308	{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}
+912	story/act5_implementacao/scene_20_deploy_final.rpy:310	{i}Você ganhou o selo 'Trabalho em Equipe' no inventário.{/i}
+913	story/act5_implementacao/scene_20_deploy_final.rpy:312	{i}Você ganhou o selo 'Resiliência' no inventário.{/i}
+914	story/act5_implementacao/scene_20_deploy_final.rpy:318	dia de deploy
+915	story/act5_implementacao/scene_21_avaliacao_final.rpy:12	{i}No último dia, dá para ouvir o clique do mouse lá do fundo do escritório. Na parede, o primeiro slide da apresentação aparece, some e aparece de novo.{/i}
+916	story/act5_implementacao/scene_21_avaliacao_final.rpy:26	Lembra dos cinco casos? Sua sequência tá no caderno. Vou mostrar quais fichas entraram na cópia e por que as recusadas ficaram de fora.
+917	story/act5_implementacao/scene_21_avaliacao_final.rpy:28	Separei o que ficou pendente na sua bancada. Na apresentação, a gente mostra o que já conferiu e o que ainda precisa testar de novo.
+918	story/act5_implementacao/scene_21_avaliacao_final.rpy:42	{i}Depois do almoço fora do campus, a equipe pega o ônibus de volta ao Instituto. A cada freada, alguém segura a mochila do colega. [NOME_DEVELOPER_REQUIREMENTS] aproveita o sinal fechado para ensaiar a primeira pergunta.{/i}
+919	story/act5_implementacao/scene_21_avaliacao_final.rpy:48	{i}Você desce do ônibus ainda pensando no que as médicas vão pedir para ver primeiro. Na entrada do Instituto, a equipe se junta de novo e segue pelo corredor.{/i}
+920	story/act5_implementacao/scene_21_avaliacao_final.rpy:52	{i}No corredor, uma avó interrompe a história que contava ao neto e deseja boa sorte ao grupo.{/i}
+921	story/act5_implementacao/scene_21_avaliacao_final.rpy:60	Chegamos! A [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] já estão ali. Se elas perguntarem pelo cadastro, o que a gente consegue mostrar hoje?
+922	story/act5_implementacao/scene_21_avaliacao_final.rpy:66	{i}Você abre o notebook na página da entrega, com as anotações ao lado. Na tela da sala, as duas médicas acompanham a apresentação do sistema.{/i}
+923	story/act5_implementacao/scene_21_avaliacao_final.rpy:96	[NOME_DEVELOPER_TEST], dessa vez eu não devolvo! Eu falei que ia cobrar.
+924	story/act5_implementacao/scene_21_avaliacao_final.rpy:97	Essa é sua, doutora.
+925	story/act5_implementacao/scene_21_avaliacao_final.rpy:111	E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.
+926	story/act5_implementacao/scene_21_avaliacao_final.rpy:116	Na próxima atualização, me avisem com antecedência. Eu preciso me organizar para o plantão.
+927	story/act5_implementacao/scene_21_avaliacao_final.rpy:127	Obrigada por ouvirem a gente contar como é o plantão. Mesmo quando ainda fica alguma dúvida, é bom poder conversar sem pressa.
+928	story/act5_implementacao/scene_21_avaliacao_final.rpy:142	O que tá no relatório foi você que rodou e conferiu.
+929	story/act5_implementacao/scene_21_avaliacao_final.rpy:144	Uma parte você conferiu com a equipe, e tá escrito assim no relatório.
+930	story/act5_implementacao/scene_21_avaliacao_final.rpy:146	Ainda não tem caso aprovado pra mostrar, e tá escrito assim no relatório.
+931	story/act5_implementacao/scene_21_avaliacao_final.rpy:160	Já deixei o próximo passo anotado. [_sa_prox]
+932	story/act5_implementacao/scene_21_avaliacao_final.rpy:206	{i}Na saída, a equipe para na recepção do Instituto.{/i}
+933	story/act5_implementacao/scene_21_avaliacao_final.rpy:208	{i}A recepcionista que ligou para vocês na primeira tarde levanta para atender uma senhora, volta e olha a tela.{/i}
+934	story/act5_implementacao/scene_21_avaliacao_final.rpy:209	Ó, levantei, voltei e a ficha tá aqui!
+935	story/act5_implementacao/scene_21_avaliacao_final.rpy:212	Deixo o celular no balcão, disparando sozinho. Vinte e quatro vezes. Programar timer eu sei.
+936	story/act5_implementacao/scene_21_avaliacao_final.rpy:215	Escolher a foto da equipe
+937	story/act5_implementacao/scene_21_avaliacao_final.rpy:220	{i}[NOME_DEVELOPER_CODING] apoia o celular, aperta o botão e corre. Ninguém ali tinha visto [NOME_DEVELOPER_CODING] correr.{/i}
+938	story/act5_implementacao/scene_21_avaliacao_final.rpy:224	Deixar que [NOME_DEVELOPER_REQUIREMENTS] escolha
+939	story/act5_implementacao/scene_21_avaliacao_final.rpy:225	{i}[NOME_DEVELOPER_CODING] aperta o botão e corre. O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}
