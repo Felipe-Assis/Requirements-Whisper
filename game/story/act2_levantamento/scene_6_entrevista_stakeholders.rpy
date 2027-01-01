@@ -50,7 +50,7 @@ label scene_6_entrevista_stakeholders:
             doutora_2 "Nossa, por onde eu começo? Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel."
             "{i}Você anota \"trava e pede login\". Mas em que parte do atendimento? E o que ela perdeu?{/i}"
             $ cam25_sai(0)
-        "Que função nova ajudaria mais no atendimento de vocês?":
+        "Que função nova ajudaria mais vocês no atendimento?":
             $ decisao("saude_d6_abertura", False)
             call sa_volta_entrevista from _sa_volta_funcao
             $ cam25_foco(0.49, 0.38, 1.18)
