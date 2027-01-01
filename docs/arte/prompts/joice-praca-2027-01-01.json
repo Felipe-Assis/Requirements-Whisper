@@ -1,0 +1,41 @@
+[
+  {
+    "id": "encontro_praca__polegar",
+    "prompt": "Make a precise anatomical repair to this exact square crop of a visual novel CG. Preserve the exact same framing, scale, outlines, page angle, three-eyed drawing, heart, and every other detail. Remove the entire hand hanging down from the TOP of the book and restore the page edge, curls and orange blouse behind it. The top edge must be completely clear, no hands or fingers near the top of the page. Instead she holds the book from the BOTTOM RIGHT CORNER: the existing warm tan forearm coming from the lower right now connects naturally to a small hand at the bottom right corner of the book. Only a SINGLE thumb with the same long, glossy burgundy-red oval nail is visible on the FRONT of the right page, pointing diagonally up and left, pressing against the blank bottom right margin well below and to the right of the sketch, very close to the lower right corner. All four other fingers are completely hidden behind the cover. The unbroken outer wrist edge must continue into the original forearm leading out of frame to the right, in front of the belt. No new arms. Keep the book position and size absolutely unchanged. Match the original delicate black outline, warm soft cel shading and fine paper texture. Square image, same composition, do not zoom.",
+    "refs": [
+      "original.png"
+    ],
+    "origem": "Codex imagegen em 2027-01-01, recorte de game/images/cgs/encontro_praca.png em d5f56a9a0",
+    "recorte_xywh": [
+      770,
+      490,
+      420,
+      420
+    ],
+    "composicao": "Usar a borda da página e o polegar deste mesmo remendo nas seis versões. Alinhar pela capa, preservar o desenho e o coração, ajustar a transição para o punho na manga jeans."
+  },
+  {
+    "id": "encontro_praca__roupas",
+    "prompt": "Repair this EXACT two column by three row 6-panel contact sheet. Precisely preserve the panel borders and framing of each of the six equal-sized crops. In EACH panel, completely erase the hand with red nails, including every finger. Show the now unobstructed clean edge of the notebook, and continue the background fabric and hair naturally in the small gaps where the hand had been. No hands or fingers anywhere. Keep all garment lines continuous, preserve exactly all colors, the subtle cloth texture, the soft dark curling hair, thin outlines, the page position, paper texture and tiny top of the hearts. Upper left is her orange dress, upper right light blue and white striped shirt over black top, middle left is dark gray denim jacket over brown top, middle right black dress, lower left is pink draped dress, lower right red dress. No changes except erasing hands. Edge to edge sheet of contiguous panels. No gutters.",
+    "refs": [
+      "roupas.png"
+    ],
+    "origem": "Codex imagegen em 2027-01-01, prancha montada a partir de d5f56a9a0",
+    "arquivos_em_ordem": [
+      "game/images/cgs/encontro_praca.png",
+      "game/images/cgs/encontro_praca_azul.png",
+      "game/images/cgs/encontro_praca_marrom.png",
+      "game/images/cgs/encontro_praca_preto.png",
+      "game/images/cgs/encontro_praca_rosa.png",
+      "game/images/cgs/encontro_praca_vermelho.png"
+    ],
+    "recorte_xywh": [
+      840,
+      490,
+      260,
+      148
+    ],
+    "prancha": "Ampliar cada recorte em 2× e montar em duas colunas por três linhas, sem intervalo.",
+    "composicao": "Aproveitar apenas o tecido e o cabelo atrás dos dedos retirados. Nas prévias cenas e minis de favor-convite_joice-6.webp, transferir a área visível acima do diálogo a partir da versão amarela."
+  }
+]

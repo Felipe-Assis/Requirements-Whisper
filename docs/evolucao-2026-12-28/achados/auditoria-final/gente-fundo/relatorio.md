@@ -1,6 +1,6 @@
 # Pessoas nos fundos e nas ilustrações · 1º de janeiro de 2027
 
-**Pelo menos 1.233 aparições em 454 arquivos. Duas pessoas corrigidas**, ambas na festa da Saúde. A triagem cobriu 2.391 imagens das três rotas, cidade, casa da Joice, favores, planos e evolução. Cada pessoa conta uma vez por arquivo, mesmo quando aparece em vários recortes. Horários e figurinos diferentes contam separadamente. Em multidões, contei só figuras distinguíveis. Mãos isoladas, ícones e esboços ficaram fora da soma.
+**Pelo menos 1.233 aparições em 454 arquivos. Três pessoas corrigidas**, duas na festa da Saúde e a Joice na praça. A triagem cobriu 2.391 imagens das três rotas, cidade, casa da Joice, favores, planos e evolução. Cada pessoa conta uma vez por arquivo, mesmo quando aparece em vários recortes. Horários e figurinos diferentes contam separadamente. Em multidões, contei só figuras distinguíveis. Mãos isoladas, ícones e esboços ficaram fora da soma.
 
 ## Festa da Saúde
 
@@ -8,9 +8,14 @@ Em `escritorio_interior_festa.png`, o rapaz de polo verde agora vira a cadeira, 
 
 O [registro da edição](../../../../arte/prompts/festa-saude-2027-01-01.json) acompanha a arte em `50755997d`. Passaram 95 testes de arte e catálogo e as duas execuções da cena 15 no Ren’Py 8.5.3, às 15h20 do jogo, com luz e movimento.
 
+## Joice na praça
+
+Após autorização, reposicionei o polegar esquerdo no canto inferior direito do caderno nas seis versões de `cgs/encontro_praca*.png` e retirei os dedos da borda superior. O rosto de três olhos no papel é intencional, conforme o [epílogo](../../../../../game/story/epilogue/desfecho.rpy#L181). O [registro da edição](../../../../arte/prompts/joice-praca-2027-01-01.json) descreve o remendo comum e os ajustes de roupa.
+
+Atualizei a captura do convite e a miniatura no guia. O álbum usa as mesmas ilustrações e a máscara de movimento da praça cobre só a vegetação. **Zero pixels alterados fora da máscara** em cada um dos oito arquivos. A subpasta de provas `joice/` contém os seis comparativos, as máscaras, `medidas.tsv` e as capturas dos finais de amizade e namoro. Passaram os 15 testes de arte e os sete casos do Ren’Py. A verificação geral do guia apontou os mesmos 123 erros antes e depois da edição.
+
 ## Observações sem alteração
 
-- **Joice, para decisão do responsável.** Nas seis versões de `cgs/encontro_praca*.png`, o antebraço esquerdo passa por baixo do caderno e os dedos seguram a borda de cima, sem ligação aparente (`detalhes05.jpg`). Preservei a personagem e avisei a coordenação. O rosto de três olhos no papel é intencional, conforme o [epílogo](../../../../../game/story/epilogue/desfecho.rpy#L181).
 - **Só com ampliação.** Na birosca à noite, os olhos da atendente ficam alaranjados e os dedos se confundem com o lápis. No dominó, há halos nas bordas e a mão do homem à esquerda se mistura às peças. No ponto de ônibus à noite, a mão junto ao relógio parece curta pelo ângulo. Os passageiros na ponte têm perfis pouco definidos (`detalhes05–06`, `detalhes13`, `lupa01`).
 - **Horários.** Na central do Farol, a operadora de coque passa do centro para a direita quando a equipe diminui à noite. No trânsito, o boné do motorista varia. Não há indicação suficiente de erro de continuidade (`detalhes10–12`).
 
