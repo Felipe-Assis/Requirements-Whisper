@@ -1,9 +1,14 @@
 label scene_9_retorno_casa_sem2:
     # Tempo livre da semana 2 (fim da tarde do dia da entrevista).
     call im_intermissao(2) from _im_saude_s2
+    $ renpy.dynamic(chegou_de_dia=time_period() != "noite")
     $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(2):
+        if chegou_de_dia:
+            # O relógio passou das 19h depois da chegada: a fachada anoitece junto.
+            $ cidade_mostrar("fachada", "republica")
+            with fade
         "{i}Na volta, você relembrou o plantão da [NOME_DOUTORA_2] e anotou no celular uma pergunta que ficou faltando na entrevista.{/i}"
     else:
         $ time_at_least(21, 0)

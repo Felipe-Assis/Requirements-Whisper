@@ -131,6 +131,8 @@ init 998 python in rw_g3:
             E["erros"].append("%s %d: câmera ligada na CG" % (E["nome"], E["n"]))
         if renpy.get_screen("favor_folha") and store.cam_ativo:
             E["erros"].append("%s %d: câmera ligada na folha" % (E["nome"], E["n"]))
+        if E["nome"] == "epilogo" and not store.rw_g3_fim and renpy.get_attributes("bg") != store.rw_g3_bg and store.show_clock:
+            E["erros"].append("epilogo %d: relógio de agora sobre a lembrança" % E["n"])
         if not renpy.showing("bg"):
             E["erros"].append("%s %d: sem fundo" % (E["nome"], E["n"]))
         for tag, fundo, lugares in (("favor_pessoa", "favor_galeria_balcao", ("SERGIO_BALCAO", "SERGIO_VOLTA", "SERGIO_DEPOSITO")),

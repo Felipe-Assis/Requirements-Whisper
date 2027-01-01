@@ -1,9 +1,14 @@
 label scene_4_retorno_casa:
     # Tempo livre da semana 1 (16h-18h), antes da volta para casa.
     call im_intermissao(1) from _im_saude_s1
+    $ renpy.dynamic(chegou_de_dia=time_period() != "noite")
     $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(1):
+        if chegou_de_dia:
+            # O relógio passou das 19h depois da chegada: a fachada anoitece junto.
+            $ cidade_mostrar("fachada", "republica")
+            with fade
         "{i}O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.{/i}"
     else:
         # Transição: ônibus/cidade à noite
