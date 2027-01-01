@@ -1,0 +1,136 @@
+"""Faz o carregador web retomar o game.zip quando a conexão cai.
+
+O renpy-pre.js do SDK 8.5.3 desiste na primeira falha de rede, e o arquivo tem mais de 170 MB.
+Uso avulso: python tools/web_retoma.py <pacote-web.zip> <pacote-novo.zip>
+"""
+import hashlib
+from pathlib import Path
+import sys
+import zipfile
+
+INICIO = '    async function loadGameZip() {\n'
+FIM = '    function runLoadGameZip() {\n'
+CARREGADOR = '''    async function loadGameZip() {
+        const TENTATIVAS = 8;
+        const PARADO = 30000;
+        let falhas = 0;
+        let f;
+
+        // Uma conexão pode parar sem avisar: sem dados por 30 s, conta como queda.
+        function comPrazo(promessa) {
+            let relogio;
+            const prazo = new Promise((_, recusa) => {
+                relogio = setTimeout(() => recusa(new Error("sem resposta")), PARADO);
+            });
+            return Promise.race([promessa, prazo]).finally(() => clearTimeout(relogio));
+        }
+
+        try {
+            f = FS.open('/game.zip', 'w');
+
+            while (!gameZipSize || gameZipDownloaded < gameZipSize) {
+                const controle = new AbortController();
+                try {
+                    const pedido = { signal: controle.signal };
+                    if (gameZipDownloaded) pedido.headers = { Range: 'bytes=' + gameZipDownloaded + '-' };
+
+                    const response = await comPrazo(fetch(window.gameZipURL, pedido));
+                    if (!response.ok) throw new Error(response.status + " " + response.statusText);
+
+                    // Sem 206, o servidor mandou o arquivo desde o começo.
+                    if (response.status !== 206) {
+                        gameZipDownloaded = 0;
+                        gameZipSize = parseInt(response.headers.get('Content-Length'), 10) || 0;
+                    }
+
+                    const reader = response.body.getReader();
+                    while (true) {
+                        const { done, value } = await comPrazo(reader.read());
+                        if (done) break;
+                        FS.write(f, value, 0, value.length, gameZipDownloaded);
+                        gameZipDownloaded += value.length;
+                        falhas = 0;
+                        updateDownloadProgress();
+                    }
+
+                    if (gameZipDownloaded < gameZipSize) throw new Error("download incompleto");
+                    break;
+                } catch (e) {
+                    controle.abort();
+                    falhas += 1;
+                    console.warn("game.zip, queda " + falhas + " em " + gameZipDownloaded + " bytes: " + e.message);
+                    if (falhas >= TENTATIVAS) throw e;
+                    if (falhas == 1) printMessage("A conexão caiu. O download continua de onde parou...");
+                    await new Promise(r => setTimeout(r, Math.min(1000 * 2 ** (falhas - 1), 15000)));
+                }
+            }
+
+            FS.close(f);
+
+        } catch (e) {
+            reportError("O download do jogo não terminou. Confira a internet e recarregue a página", e);
+        }
+    }
+
+'''
+
+
+def troca_carregador(texto):
+    texto = texto.replace('\r\n', '\n')
+    if texto.count(INICIO) != 1 or texto.count(FIM) != 1:
+        raise RuntimeError('O renpy-pre.js mudou: confira o carregador do game.zip antes de publicar.')
+    antes, resto = texto.split(INICIO)
+    return antes + CARREGADOR + FIM + resto.split(FIM)[1]
+
+
+def posiciona_menu_toque(html):
+    # A mochila fica no canto superior esquerdo quando o jogo ocupa a largura toda.
+    if html.count('</style>') != 1 or 'id="ContextButton"' not in html:
+        raise RuntimeError('O index.html mudou: confira o menu do Ren’Py.')
+    return html.replace('</style>', '''
+    @media (pointer: coarse) {
+      #ContextContainer {
+        top: 50%;
+        left: env(safe-area-inset-left, 0px);
+        transform: translateY(-50%);
+      }
+      #ContextContainer br { display: none; }
+      #ContextButton {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: #111c;
+        color: white;
+        border-radius: 0 8px 8px 0;
+      }
+      #ContextMenu {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        max-height: 100vh;
+        overflow-y: auto;
+      }
+    }
+  </style>''')
+
+
+def corrige_pacote(origem, destino):
+    with zipfile.ZipFile(origem) as entrada, zipfile.ZipFile(destino, 'w', zipfile.ZIP_DEFLATED) as saida:
+        for item in entrada.infolist():
+            dados = entrada.read(item)
+            if item.filename == 'renpy-pre.js':
+                dados = troca_carregador(dados.decode('utf-8')).encode('utf-8')
+            elif item.filename == 'index.html':
+                dados = posiciona_menu_toque(dados.decode('utf-8')).encode('utf-8')
+            saida.writestr(item, dados)
+
+
+if __name__ == '__main__':
+    novo = Path(sys.argv[2])
+    corrige_pacote(sys.argv[1], novo)
+    sha = hashlib.sha256(novo.read_bytes()).hexdigest()
+    novo.with_name(novo.name + '.sha256').write_text(sha + '  ' + novo.name + '\n')
+    print(novo, novo.stat().st_size, sha)

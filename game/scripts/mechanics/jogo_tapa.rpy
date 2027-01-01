@@ -105,6 +105,7 @@ screen jc_tapa_bilhete(e):
             viewport:
                 id "jc_bilhete_lista"
                 mousewheel True
+                draggable True
                 scrollbars ("vertical" if len(e["passos"]) > 6 else None)
                 yinitial 1.0
                 xysize (625, 370)
