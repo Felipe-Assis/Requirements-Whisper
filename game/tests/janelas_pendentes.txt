@@ -22,13 +22,10 @@ escritorio_interior_tarde_ocupado
 favor_academia_estudio_noite
 favor_aterro_abrigo_noite
 favor_cine_foyer_noite
-favor_cozinha_mesa_g3
-favor_cozinha_mesa_g3_noite
 favor_galeria_artistas_g3_noite
 favor_galeria_balcao
 favor_galeria_balcao_noite
 favor_mercado_atelie_noite
-favor_republica_cozinha
 favor_republica_porta
 favor_republica_porta_noite
 joice_casa_tarde
@@ -51,13 +48,6 @@ saude_atendimento_noite
 saude_consultorio_mesa_noite
 saude_consultorio_noite
 saude_recepcao_noite
-startup_coworking_aberto
-startup_coworking_manha
-startup_coworking_mesa_tarde
-startup_coworking_noite
-startup_coworking_parede_tarde
-startup_coworking_tarde
-startup_sala_vidro_noite
 torre_cab_dia
 torre_cab_noite
 torre_reuniao_mesa
