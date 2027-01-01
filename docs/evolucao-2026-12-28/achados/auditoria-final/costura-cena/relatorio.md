@@ -30,6 +30,10 @@ para quem joga.
 | 20 | lacuna | Fachadas sem som próprio: o som do lugar anterior continuava tocando na rua | Cada fachada toca o som da rua | `audio_local.rpy` |
 | 21 | inconsistência | O escritório da Saúde não tinha sol baixo; o das outras duas rotas tinha | Ganhou a versão dele | `bg/escritorio_interior_poente_ocupado.webp` |
 | 22 | inconsistência | Cortes próprios na conta da sopa, na foto da Joice e nos encontros da semana 7; quatro trilhas repetidas nos encontros; ligações trocando de lugar por fusão curta | Peças comuns, trilha pelo diretor de áudio, `fade` ao trocar de lugar | `18_conta_sopa`, `09_foto_joice`, `encontros_semana7`, `ligacoes`, `vo` |
+| 23 | erro | No túnel da semana 8, às 14h20, a janela do ônibus ficava laranja ao entrar e seguia laranja ao sair (achado da revisão) | Luz de dia dentro e fora; `evo_lancamento` confere a saída | `st_tunel.rpy` |
+| 24 | erro | Das 9h às 15h30 com um simples corte de ângulo, na codificação da Saúde | `passa_o_tempo` | `scene_18_codificacao_implementacao.rpy:106` |
+| 25 | erro | Quem ficava na central, no Compasso, no escritório da Saúde ou na rua depois das 19h via o dia claro voltar | Fica na luz de fim de tarde; `test_passagens` acusa | `telas_vivas.rpy`, `cidade_viva.rpy` |
+| 26 | qualidade | Nuvens rosadas nas ruas e na janela do ônibus vistas de dia | Nuvem branca, mesmo desenho | `tools/cenarios/poente.py` e três artes |
 
 ## 2. Conserta depois da junção das outras frentes
 
@@ -38,6 +42,7 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 | Tipo | O quê | Onde |
 |---|---|---|
 | inconsistência | Cortes com nome antigo (`corte_g1`, `g1_escurece`, `cidade_corte`). Já apontam para as peças comuns, então na tela está certo; falta trocar o nome | 22_um_convite, joice_tintas, intermissao_fluxo:230 |
+| erro | Terraço em pôr do sol às 19h50 para quem chegou antes das 19h: o nome do fundo só é escolhido na chegada. Fica com a `evo/abertos`, que já mexe em `im_mostrar_local` | intermissao.rpy:1046 |
 | inconsistência | Painel de tempo livre sobre a cena em umas semanas e no preto em outras | intermissao_fluxo:52, 112 |
 
 ## 3. Exceções que ficam
