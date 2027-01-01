@@ -179,3 +179,11 @@ translate english strings:
     # game/scripts/mechanics/st_fluxo_duplicado.rpy:201
     old "Levar para o Davi"
     new "Take it to Davi"
+
+    # game/scripts/mechanics/st_fluxo_duplicado.rpy:121
+    old "19:40:12  POST /gastos  Lanche  R$ 7,00"
+    new "19:40:12  POST /gastos  Snack  R$ 7.00"
+
+    # game/scripts/mechanics/st_fluxo_duplicado.rpy:122
+    old "19:40:31  POST /gastos  Lanche  R$ 7,00"
+    new "19:40:31  POST /gastos  Snack  R$ 7.00"

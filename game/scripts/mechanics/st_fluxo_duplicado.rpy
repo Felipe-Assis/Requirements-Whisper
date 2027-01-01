@@ -118,8 +118,8 @@ screen st_fluxo_notebook(fase="rastro"):
                     if fase == "rastro":
                         text _("Registro daquele minuto") style "st_app_titulo" size tam
                         if st_viu_duplicado:
-                            text "19:40:12  POST /gastos  Lanche  R$ 7,00" style "miudo_meta" size (tam - 4)
-                            text "19:40:31  POST /gastos  Lanche  R$ 7,00" style "miudo_meta" size (tam - 4)
+                            text _("19:40:12  POST /gastos  Lanche  R$ 7,00") style "miudo_meta" size (tam - 4)
+                            text _("19:40:31  POST /gastos  Lanche  R$ 7,00") style "miudo_meta" size (tam - 4)
                         else:
                             text _("09:58:04  POST /gastos  Café de teste do Davi  R$ 5,00") style "miudo_meta" size (tam - 4)
                             text _("09:58:19  POST /gastos  Café de teste do Davi  R$ 5,00") style "miudo_meta" size (tam - 4)
