@@ -1015,3 +1015,9 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > Ok, pode seguir com as correcoes para o modo ceular e atualizar remoto
 
 **Autorizado em 01/01/2027.** Seguir com as correções do celular, publicar a 2.0.1 no itch.io e enviar o repositório ao GitHub.
+
+## 01/01/2027, 16h32: imagens do tema da página do itch.io
+
+> "Gere mais esses 3 elementos: Banner, Background, Embed BG para o itch.io, decida o que é mais adequado"
+
+**Em produção.** Banner, fundo da página e fundo do quadro do jogo, mais as cores do tema. A escolha das artes é da coordenação.
