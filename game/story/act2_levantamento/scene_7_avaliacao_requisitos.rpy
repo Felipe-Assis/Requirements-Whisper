@@ -109,7 +109,7 @@ label scene_7_avaliacao_requisitos:
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
-        "Desejo: a equipe prefere abrir depressa.":
+        "Desejo: a equipe prefere que abra depressa.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."

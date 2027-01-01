@@ -132,8 +132,10 @@ class WebPackageTest(unittest.TestCase):
             (project / 'game/data/voz_cena.json').write_text(json.dumps(lines), encoding='utf-8')
             for line in lines.values():
                 (project / 'game' / line['arquivo']).write_bytes(b'ogg')
+            # O Papo cita o arquivo no roteiro, fora do voz_cena.json.
+            (project / 'game/audio/voz/ana/papo_ana_s2.ogg').write_bytes(b'ogg')
             build.keep_web_voices(project)
-            self.assertEqual({p.stem for p in (project / 'game/audio/voz').rglob('*.ogg')}, {'cena', 'fora-do-higgs', 'vo'})
+            self.assertEqual({p.stem for p in (project / 'game/audio/voz').rglob('*.ogg')}, {'cena', 'fora-do-higgs', 'vo', 'papo_ana_s2'})
 
     def test_mask_pixels_are_not_reencoded(self):
         with tempfile.TemporaryDirectory() as directory:

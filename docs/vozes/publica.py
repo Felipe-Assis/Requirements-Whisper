@@ -1,6 +1,6 @@
 """publica.py <pasta das gravações> [--grava]: leva as gravações para game/audio/voz, em OGG.
 
-Confere cada fala do jogo (game/data/voz_cena.json) com o recibo dela. Só entra a que está pronta ou para ouvir,
+Confere cada fala do jogo (game/data/voz_cena.json) e cada áudio do Papo com o recibo. Só entra a que está pronta ou para ouvir,
 foi gravada com a direção que está no lote e com a matriz que está no elenco. Sem --grava, só mostra a conta. Um OGG mais novo que a gravação fica como está.
 """
 
@@ -10,6 +10,9 @@ from pathlib import Path
 import sys
 
 import soundfile as sf
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools import voz_cena  # noqa: E402
 
 PASTA = Path(__file__).resolve().parent
 JOGO = PASTA.parents[1] / "game"
@@ -38,6 +41,8 @@ def main():
     origem, grava = Path(sys.argv[1]), "--grava" in sys.argv
     falas = {f["id"]: f for p in (PASTA / "lotes").glob("*.json") for f in le(p)}
     elenco, vozes = le(PASTA / "elenco.json")["vozes"], le(JOGO / "data/voz_cena.json")
+    # Os áudios do Papo têm o caminho no roteiro, e não no voz_cena.json.
+    vozes.update({i: {"quem": f.locutor, "arquivo": f"audio/voz/{f.locutor}/{i}.ogg"} for i, (_, f) in voz_cena.papo().items()})
     conta, problemas, segundos = Counter(), [], 0
     for ident, voz in vozes.items():
         s = situacao(ident, voz, falas, elenco, origem)
