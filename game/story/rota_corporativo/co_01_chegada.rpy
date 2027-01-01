@@ -18,7 +18,7 @@ label co_01_chegada:
     "{i}O termo cita a LGPD, a Lei Geral de Proteção de Dados: nada de levar para fora informação de funcionários ou de chamados. Você lê até o fim e assina.{/i}"
 
     $ advance_minutes(5)
-    scene expression cenario_cobrir(cenario_transicao("elevador", 530, 540))
+    $ cenario_mostrar(cenario_transicao("elevador", 530, 540), cenario_cobrir)
     with fade
     show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve

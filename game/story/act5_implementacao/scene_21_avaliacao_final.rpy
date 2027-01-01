@@ -180,7 +180,7 @@ label scene_21_avaliacao_final:
     with fade
     "{i}No ônibus, a cidade passa pela janela. Você lembra do primeiro dia, quando ainda não sabia o nome de ninguém.{/i}"
 
-    scene expression interior_exploracao_fundo("quarto") as bg
+    $ cenario_mostrar(interior_exploracao_fundo("quarto"))
     with fade
     "{i}De volta ao quarto, você fecha o notebook. Amanhã não tem daily.{/i}" id scene_21_avaliacao_final_7f178c2b
     call vo_recado_s8 from _s21_vo

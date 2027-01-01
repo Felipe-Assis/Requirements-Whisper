@@ -23,11 +23,8 @@ class CronologiaQuartoTests(unittest.TestCase):
             line = line.strip()
             if line.startswith(("$ set_time(", "$ time_at_least(", "$ advance_minutes(")):
                 exec(line[2:], self.ns)
-            elif line.startswith("scene "):
-                image = line[6:]
-                if image.startswith("expression "):
-                    self.assertTrue(image.endswith(" as bg"))
-                    image = eval(image[11:-6], self.ns)
+            elif line.startswith(("scene ", "$ cenario_mostrar(")):
+                image = line[6:] if line.startswith("scene ") else eval(line[len("$ cenario_mostrar("):-1], self.ns)
                 vistos.append((image, self.store.game_hour, self.store.game_minute))
         return vistos
 
