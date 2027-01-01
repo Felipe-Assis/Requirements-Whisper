@@ -148,6 +148,12 @@ init 7 python:
             return __("O domingo já começou.")
         return None
 
+    def encontro_dia_reservado():
+        """(semana, dia) do encontro marcado ou do que virou namoro: nesse, Joice ainda fala com você ao telefone."""
+        ultimo = store.encontros_feitos[-1] if store.encontros_feitos else None
+        encontro = store.encontro_marcado or (ultimo if ultimo and ultimo["fim"] == "namoro" else None)
+        return (encontro["semana"], encontro["hora"].split("_")[0]) if encontro else None
+
     def encontro_horas(programa, semana=None):
         """[(id, motivo ou None)] dos horários do programa."""
         return [(h, encontro_hora_motivo(h, semana)) for h in ENCONTRO_PROGRAMAS[programa]["horas"]]
