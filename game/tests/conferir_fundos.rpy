@@ -1,5 +1,5 @@
-# Copie este arquivo para game/tests da cópia isolada. Rode test conferir_fundos.
-# O init monta planos e apelidos de áudio que não aparecem nos JSON.
+# Acusa fundo que entrou no jogo sem imagem, vida, som, luz ou horário. Roda depois do init porque
+# é ali que nascem os planos e os apelidos de áudio, que não aparecem nos JSON.
 init python:
     def fundos_faltantes(registros, exigidos, excecoes):
         faltas = []
