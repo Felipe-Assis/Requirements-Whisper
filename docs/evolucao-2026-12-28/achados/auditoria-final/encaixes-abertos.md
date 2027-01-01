@@ -1,12 +1,12 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **143 foram encerradas (88,27%)** e **19 continuam abertas (11,73%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **144 foram encerradas (88,89%)** e **18 continuam abertas (11,11%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 133 | 82,10% |
+| Feito | 134 | 82,72% |
 | Superado | 10 | 6,17% |
-| Parcial | 12 | 7,41% |
+| Parcial | 11 | 6,79% |
 | Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
@@ -92,7 +92,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l186"></a>186 | Wiki, Copa e aplicativos pessoais | Feito | 586beec7 e EVO/provas/2e/relatorio.md:47–54. co_04_preparacao:160 e 16_campeonato:117 liberam wiki e Copa. B 100,246. |
 | <a id="l188"></a>188 | Inglês do roteiro e mural | Feito | 44f9b3b6 corrigiu quadro e mural. b93e5bed2 e Inglês 14 cobrem o roteiro extraído após a junção. |
 | <a id="l189"></a>189 | Notebook, prazos e foto | Feito | 7b833df77, df58ae8bc e 97248804 corrigem próximos passos, foto e citação. B 20,24,70,240. |
-| <a id="l190"></a>190 | Leitura em voz da seleção | Parcial | notebook_screen:301,397,416 e notebook_paginas:272,322,456 traduzem a seleção. portal_vagas:547 ainda usa selected sem selected_alt. Médio, testar e localizar a leitura de botões fora do notebook. |
+| <a id="l190"></a>190 | Leitura em voz da seleção | Feito | A tradução em screens.rpy cobre a palavra que Button._tts_all acrescenta automaticamente. portal_vagas::leitura_da_selecao confirmou “selecionado” em português e “selected” em inglês, sem sufixo no outro botão. Dois casos e quatro verificações no texto da leitura em voz. |
 | <a id="l191"></a>191 | Pastas acidentais | Superado | pendencias/inventario.md:66 registra a ausência das duas pastas, confirmada localmente. Nada a apagar. |
 | <a id="l192"></a>192 | Horário no catálogo | Feito | As duas ocorrências de cada arquivo, data.js e map-manifest.json, indicam 0h às 4h, como intermissoes_corporativo:102. |
 | <a id="l203"></a>203 | Rosto de quem fala na pausa | Superado | rostos_vivos:107–108 conserva movimento só de quem fala. voz_cena:74–77 e tests/voz_cena:240–251 usam a pausa durante a fala. |
@@ -189,10 +189,9 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 
 1. **Celular físico e versão leve** (106, 157, 160, 180, 219). Percorrer menus, mapa e joguinhos, fotografar e retomar uma partida grande. Medir resposta ao toque, movimento e espaço usado.
 2. **Voz e retomada no navegador** (107, 160). Conferir a primeira fala, a repetição e a carga do save depois de interromper o download.
-3. **Leitura de botões selecionados** (190). Seguir do portal às escolhas dos aplicativos com leitura em português e identificar onde ainda se ouve “selected”.
-4. **Guia visual** (12, 34, 252, 304). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
-5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
-6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
-10. **Catálogo** (178). Rever a prova do catálogo completo.
-11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
-12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
+3. **Guia visual** (12, 34, 252, 304). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
+4. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
+5. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
+6. **Catálogo** (178). Rever a prova do catálogo completo.
+7. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
+8. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.

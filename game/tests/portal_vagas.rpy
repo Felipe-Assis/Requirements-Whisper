@@ -101,6 +101,21 @@ testsuite portal_vagas:
         # A tela devolve a rota; a cena é quem cobra o tempo.
         assert eval (store.game_hour, store.game_minute) == rw_portal_antes[1:3]
 
+    testcase leitura_da_selecao:
+        parameter (idioma, estado) = [(None, "selecionado"), ("english", "selected")]
+        $ renpy.change_language(idioma)
+        run Jump("rw_portal_teste")
+        pause until screen "portal_vagas"
+        click id "portal_detalhes_corporativo"
+        click id "portal_candidatar"
+        click id "portal_motivo_usar"
+        pause 0.1
+        $ rw_portal_lido = renpy.get_widget("portal_confirmacao", "portal_motivo_usar", base=True)._tts_all(False)
+        $ rw_portal_outro = renpy.get_widget("portal_confirmacao", "portal_motivo_casa", base=True)._tts_all(False)
+        $ renpy.change_language(None)
+        assert eval rw_portal_lido.endswith(" " + estado)
+        assert eval rw_portal_outro and not rw_portal_outro.endswith((" selected", " selecionado"))
+
     testcase esc_volta_um_nivel_sem_candidatar:
         run Jump("rw_portal_teste")
         pause until screen "portal_vagas"
