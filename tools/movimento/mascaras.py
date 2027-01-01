@@ -345,6 +345,7 @@ LUGARES["abrigo"] = {**LUGARES["copa"], "dia": "../favores/bg/aterro_abrigo", "n
 for _nome in ("praca", "orla", "aterro"):
     LUGARES[_nome + "_tarde"] = {**LUGARES[_nome], "dia": LUGARES[_nome]["dia"].rsplit("_", 1)[0] + "_tarde", "noite": None, "rosada": True}
 LUGARES["orla_tarde"]["nuvens"] = [[(610, 355), (700, 355), (700, 385), (610, 385)]]
+LUGARES["aterro_tarde"]["miolo"] = [(140, 300), (200, 268), (250, 275), (318, 318), (326, 350), (305, 390), (240, 412), (205, 420), (140, 400)]
 LUGARES["instituto_tarde"] = {**LUGARES["instituto"], "dia": "fachada_instituto_tarde", "noite": None, "rosada": True}
 
 
@@ -555,8 +556,21 @@ def lugar(nome):
             # Na emenda com o galho, a fresta que o vento abre na folha mostra a cor do galho, com a câmera parada também.
             galho, folhas = area(regra["tronco"][0]), cv2.dilate(toda, np.ones((5, 5), np.uint8))
             emenda = folhas & (cv2.dilate(galho, np.ones((7, 7), np.uint8)) | (cv2.dilate(galho, np.ones((15, 15), np.uint8)) & cv2.erode(arvore, np.ones((29, 29), np.uint8))))
-            dentro = macia(cv2.dilate(arvore, np.ones((11, 11), np.uint8)) & ~emenda, 1.5)[..., None] / 255
-            fundo = (fundo * (1 - dentro) + placa(regra["sem_frente"] + luz, arte, arvore) * dentro).astype(np.uint8)
+            tira = cv2.dilate(arvore, np.ones((11, 11), np.uint8)) & ~emenda
+            dentro = macia(tira, 1.5)[..., None] / 255
+            atras = placa(regra["sem_frente"] + luz, arte, arvore)
+            for y in range(590, 665):
+                # Na grama, a sombra pintada continua a do lado e só depois vira a da placa: sem isto, a emenda é um risco reto.
+                fim = np.nonzero(tira[y, :400])[0].max() + 1
+                x = np.arange(max(fim - 70, 0), fim)
+                vai = (np.clip((x - fim + 70) / 60, 0, 1) * min((y - 590) / 12, (665 - y) / 12, 1))[:, None]
+                atras[y, x] = atras[y, x] * (1 - vai) + arte[y, 2 * fim + 2 - x] * vai
+            fundo = (fundo * (1 - dentro) + atras * dentro).astype(np.uint8)
+        if "miolo" in regra:
+            # Um ponto claro entre os galhos se espalhava no miolo da copa: ali vai a cor da própria folha, na sombra.
+            onde, copa = macia(area(regra["miolo"]), 5)[..., None] / 255, (toda > 0).astype(np.float32)[..., None]
+            borra = lambda i: cv2.GaussianBlur(i, (0, 0), 7).reshape(A, L, -1)
+            fundo = (fundo * (1 - onde) + .8 * borra(arte * copa) / (borra(copa) + 1e-3) * onde).astype(np.uint8)
         b, g, r = cv2.split(fundo)
         grava("%s_tras%s" % (nome, hora), r, g, b, 82)
         b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
