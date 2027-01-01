@@ -114,7 +114,7 @@ label gente_caminho_tomas(desl):
 
 
 label gente_caminho_nair(desl):
-    scene black
+    scene
     $ gente_calcada(desl)
     show gente_nair caminho as favor_nair at planos_pessoa(1650, 1060, 0.55)
     with fade
@@ -131,7 +131,7 @@ label gente_caminho_nair(desl):
 
 
 label gente_caminho_dora(desl):
-    scene black
+    scene
     $ gente_calcada(desl)
     show favor_dora alternativo_explicando at planos_pessoa(1650, 1060, 0.55)
     with fade
@@ -148,7 +148,7 @@ label gente_caminho_dora(desl):
 
 
 label gente_caminho_iara(desl):
-    scene black
+    scene
     $ gente_calcada(desl, chuva=True)
     show gente_iara caminho as favor_iara at planos_pessoa(1650, 1060, 0.60)
     with fade
