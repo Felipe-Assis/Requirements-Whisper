@@ -2,7 +2,7 @@
 
 Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-As capturas do menu e das atividades acompanham a versão **2.0.2**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
+As capturas do menu e das atividades acompanham a versão **2.0.3**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
 ## Por onde entrar
 

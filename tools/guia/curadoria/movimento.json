@@ -360,11 +360,11 @@
           }
         },
         {
-          "titulo": "A tarde no largo.",
-          "texto": "O vento passa nas folhas, no varal e na pipa, e o largo segue a vida dele.",
+          "titulo": "O largo às 19h.",
+          "texto": "As folhas balançam sobre o largo. Ao lado da birosca, a partida de dominó continua.",
           "onde": "No favor O robô sou eu",
           "cena": "favor-robo",
-          "alt": "O largo da Rua da Ladeira à tarde, com as casas subindo o morro",
+          "alt": "O largo da Rua da Ladeira à noite, com as casas subindo o morro",
           "gravar": {
             "rota": "saude",
             "cena": "guia_largo",
@@ -374,7 +374,8 @@
             "segundos": 8,
             "capa": 3,
             "estado": {
-              "game_hour": 15
+              "game_hour": 19,
+              "game_minute": 0
             }
           }
         },

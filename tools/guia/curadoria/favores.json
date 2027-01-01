@@ -1257,7 +1257,7 @@
       "id": "favor-robo",
       "texto": [
         "O computador do Centro Pontes está ocupado com a prestação de contas, e Yasmin resolve fazer o jogo no chão da sala. Ela escreve as ordens numa tira de papel, e você faz exatamente o que está escrito.",
-        "Da próxima vez, o robô sobe a ladeira. No largo, Samuel risca o chão, a avó de Yasmin olha da janela azul, e Pingo se deita no meio do jogo. Na pausa, dá para subir à laje e ver a cidade.",
+        "Da próxima vez, o robô sobe a ladeira. Você pode chegar até as 19h. No largo, Samuel risca o chão, a avó de Yasmin olha da janela azul, e Pingo se deita no meio do jogo. Na pausa, dá para subir à laje e ver a cidade.",
         "Semanas depois, um bilhete no mural mostra que gente de outra rua também está brincando."
       ],
       "quadros": [
@@ -1266,8 +1266,12 @@
           "legenda": "Yasmin explica o jogo que escreveu para o chão da sala."
         },
         {
+          "quadro": "suites/favor_robo_vista.png",
+          "legenda": "Às 19h, as luzes das casas já estão acesas."
+        },
+        {
           "quadro": "suites/favor_robo_largo.png",
-          "legenda": "No largo, Samuel quer ver dois passos."
+          "legenda": "Na escada, Samuel quer ver dois passos."
         },
         {
           "quadro": "suites/favor_robo_janela.png",

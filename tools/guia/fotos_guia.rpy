@@ -63,7 +63,9 @@ testsuite guia_celular:
 label guia_foto_largo:
     $ favor_cena_limpar()
     $ cam25_corta()
-    $ renpy.show("bg favor_ladeira_largo", what=ladeira_quadro(animar=True))
+    $ _luz = ladeira_luz()
+    $ _vista = ladeira_fundo("favor_ladeira_largo", _luz, giz="metade" if _luz == "_noite" else None)
+    $ renpy.show("bg favor_ladeira_largo" + _luz, what=_vista)
     window hide
     $ renpy.pause(60, hard=True)
     return
@@ -126,12 +128,13 @@ testsuite guia_fotos:
         run Hide("confirm")
 
     testcase largo:
-        $ set_time(15, 0)
+        parameter (hora, nome) = [(15, "ladeira_largo"), (19, "favor_robo_vista")]
+        $ set_time(hora, 0)
         run Hide("quarto_ambiente")
         run Jump("guia_foto_largo")
-        pause until eval renpy.showing("bg favor_ladeira_largo")
+        pause until eval renpy.showing("bg favor_ladeira_largo" + ladeira_luz())
         pause 1.0
-        screenshot rw_insp.cap("ladeira_largo")
+        screenshot rw_insp.cap(nome)
 
     testcase idioma:
         $ rw_lig_preparar("corporativo", 6)

@@ -25,7 +25,7 @@ SUITES = {
     "guia_titulo": "titulo titulo_foco titulo_album",
     "guia_celular": "celular_pe celular_texto",
     "celular_pe::preferencia": "prefs_celular=pe_preferencias",
-    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo idioma_ingles equipe_tira equipe_junta equipe_escolhida equipe_mural",
+    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo favor_robo_vista idioma_ingles equipe_tira equipe_junta equipe_escolhida equipe_mural",
     "temas_restantes": "cartaz_2_inicio cartaz_3_montado cartaz_5_cozinha celular_2_vinicius celular_3_davi_ve_tudo celular_5_pronto "
                        "fio_3_tapada fio_6_ligado fio_8_resumo momento_1_mangas momento_2_rafa momento_3_pudim_b momento_5_aviso",
     "temas_ataque": "porta_1_ordem=porta_2_inicio",

@@ -149,7 +149,8 @@ screen guia_pronto():
     null
 
 label guia_largo:
-    call guia_chegar("favor_ladeira_largo", ladeira_quadro(animar=True))
+    $ _luz = ladeira_luz()
+    call guia_chegar("favor_ladeira_largo" + _luz, ladeira_fundo("favor_ladeira_largo", _luz, giz="metade"))
     show screen guia_pronto
     $ renpy.pause(60, hard=True)
     return
