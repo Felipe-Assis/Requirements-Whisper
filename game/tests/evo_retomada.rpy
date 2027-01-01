@@ -97,9 +97,11 @@ testsuite evo_retomada:
         run Function(retomada_fechar)
         $ persistent.rw_retomada_ativa = rw_antes_ativa
 
-    # A semana 6 destas rotas não tem registro: depois da tarefa, nada pode mandar começar de novo.
-    testcase semana_seis_nao_repete_a_tarefa:
-        parameter caso = [("startup", "_pp_startup_s5", "st_16b_duas_noites", "_st_16_codificacao"), ("corporativo", "_pp_corporativo_s5", "co_16b_incidente", "_co_16_codificacao")]
+    # Estas cenas cumprem a tarefa da semana antes de qualquer registro: depois dela, nada pode mandar começar de novo.
+    testcase tarefa_feita_na_cena_nao_se_repete:
+        parameter caso = [("startup", "_pp_startup_s5", "st_16b_duas_noites", "_st_16_codificacao", 6), ("corporativo", "_pp_corporativo_s5", "co_16b_incidente", "_co_16_codificacao", 6),
+                          ("startup", "_pp_startup_s4", "st_bia_volta", "_st_15_gestao", 5), ("corporativo", "_pp_corporativo_s4", "co_anexo_comite", "_co_15_gestao", 5),
+                          ("corporativo", "_pp_corporativo_s1", "_tempo_co_04_a", "_co_04_preparacao", 2)]
         run Start()
         pause until screen "say"
         $ chosen_job = caso[0]
@@ -107,15 +109,51 @@ testsuite evo_retomada:
         pause until eval caso[3] in renpy.game.contexts[0].get_return_stack()
         pause until screen "say"
         run Jump(caso[2])
-        pause 0.3
-        pause until screen "say"
+        pause 0.5
         assert eval caso[3] in renpy.game.contexts[0].get_return_stack()
-        assert eval retomada_contexto()["semana"] == 6 and retomada_historia(retomada_contexto()) is None
+        assert eval retomada_contexto()["semana"] == caso[4] and retomada_historia(retomada_contexto()) is None
+
+    # A fala da semana é um convite. Com a semana andando, ela mandaria começar o que a equipe já fez.
+    testcase convite_da_semana_so_no_comeco:
+        parameter caso = [("saude", 4, "saude_reg_arquitetura"), ("startup", 3, "st_reg_criterio"), ("corporativo", 3, "co_reg_criterio")]
+        run Start()
+        pause until screen "say"
+        $ chosen_job = caso[0]
+        $ rw_antes_ativa, persistent.rw_retomada_ativa = persistent.rw_retomada_ativa, True
+        run Jump("_pp_%s_s%d" % (caso[0], caso[1] - 1))
+        pause until eval RETOMADA_CENAS[caso[0]][caso[1]] in renpy.game.contexts[0].get_return_stack()
+        pause until screen "say"
+        run FileSave("rw-evo-manual", slot=True, confirm=False)
+        assert eval retomada_montar("rw-evo-manual", time.time() + 73 * 3600)["fala"] == agenda_fala_abertura(caso[1])
+        $ registrar(caso[2])
+        run FileSave("rw-evo-manual", slot=True, confirm=False)
+        # Ao carregar, o motor volta para antes do registro e só então refaz a fala.
+        run FileLoad("rw-evo-manual", slot=True, confirm=False)
+        pause until eval retomada_volta.dados is not None
+        $ rw_r, retomada_volta.dados = retomada_volta.dados, None
+        assert eval "notebook" in rw_r["linhas"][0] and rw_r["linhas"][1:] == ("", "Retomar o trabalho com a equipe.")
+        $ rw_r = retomada_montar("rw-evo-manual", time.time() + 73 * 3600)
+        assert eval rw_r["quem"] == AGENDA_MENTORES[caso[0]] and rw_r["fala"] == RETOMADA_VOLTA[caso[0]]
+        run Call("evo_retomada_fim", caso[1] - 1)
+        pause until "Fim da semana."
+        run FileSave("rw-evo-manual", slot=True, confirm=False)
+        assert eval retomada_montar("rw-evo-manual", time.time() + 73 * 3600)["fala"] == agenda_fala_abertura(caso[1])
+        $ persistent.rw_retomada_ativa = rw_antes_ativa
+
+    # Na 6 do Corporativo a mudança é na camada, e a fala gravada manda mexer no código do legado.
+    testcase legado_fica_quieto:
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "corporativo"
+        run Call("evo_retomada_fim", 5)
+        pause until "Fim da semana."
+        run FileSave("rw-evo-manual", slot=True, confirm=False)
+        assert eval "legado" not in retomada_montar("rw-evo-manual", time.time() + 73 * 3600)["fala"]
 
     # O save é o de verdade, feito no fim da semana: as três linhas saem da partida que ele abre.
     testcase onde_parei_no_fim_da_semana:
         parameter caso = [("saude", 1, "Você terminou a primeira semana", "O roteiro da entrevista ainda está em branco.", "Ouvir as duas doutoras."),
-                          ("saude", 6, "O cadastro de pacientes já tem código.", "o que acontece com a ficha se a rede cair.", "Testar o sistema e revisar a segurança."),
+                          ("saude", 6, "O cadastro de pacientes já tem código.", "Falta testar com a médica o que acontece com a ficha se a rede cair.", "Testar o sistema e revisar a segurança."),
                           ("saude", 7, "testou a ficha com a rede caindo.", "O sistema ainda não está no ar.", "Publicar e mostrar ao Instituto."),
                           ("startup", 2, "o app contou duas", "Bia ainda confere no caderno", "Escrever com a equipe o que o app tem que fazer."),
                           ("corporativo", 5, "a RFC está escrita.", "Quem decide é o CAB", "ajustar a validação na camada entre o Compasso e o SGC."),

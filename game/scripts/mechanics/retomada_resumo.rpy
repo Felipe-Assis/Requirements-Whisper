@@ -50,7 +50,7 @@ init 13 python:
     def retomada_linhas(r):
         """Por último, Ficou no meio e Vem agora. O que falta combinar na agenda ou rever passa na frente da frase da semana."""
         c = r["contexto"]
-        aconteceu, meio, vem = retomada_historia(c) or ("", "", "")
+        aconteceu, meio, vem = c.get("historia") or ("", "", "")
         if c["pendencia"]:
             # Marco gravado antes desta versão trazia o trabalho da semana no lugar da conversa com a mentoria.
             meio, vem = c["pendencia"], __("Conferir a agenda com a mentoria.") if c["proxima_semana"] else r["proximo"]
@@ -70,10 +70,9 @@ init 13 python:
         # Na primeira semana não há fala: a pessoa pode ainda não conhecer quem orienta. No epílogo, a da oitava
         # semana anunciaria a implantação que já passou.
         if c and c["rota"] and c["semana_concluida"] != 8 and retomada_ausente(salvo_em, _retomada_time.time() if agora is None else agora):
-            semana = c["proxima_semana"] or c["semana"]
-            if semana in AGENDA_FALAS_SEMANA[c["rota"]]:
+            r["fala"] = retomada_fala(c)
+            if r["fala"]:
                 r["quem"] = AGENDA_MENTORES[c["rota"]]
-                r["fala"] = agenda_fala_abertura(semana, c["rota"])
                 r["voz_id"] = "semana_" + _retomada_hash.md5(r["fala"].encode("utf-8")).hexdigest()[:8]
                 r["voz_pendente"] = 10
         return r
