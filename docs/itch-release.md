@@ -171,7 +171,15 @@ O reenvio pode criar novos números de build. Restaurar a descrição e as opç�
 
 ## Arte de divulgação
 
-Capa: [capa-1.8.0.png](itch/capa-1.8.0.png). Criada com a ferramenta integrada `imagegen`, usando `game/gui/main_menu_cidade_2026.png` como referência, sem substituir os assets do jogo.
+Capa da 2.0: [capa-2.0.png](itch/capa-2.0.png), 630x500, com o mestre ao lado. Só a Joice, com o Rio ao fundo, e o subtítulo “Oito semanas para se virar no Rio”, escolhidos pelo dono em 01/01/2027. Prompt, referências e letreiro em [capa-itch-2.0.json](arte/capa-itch-2.0.json). A versão larga, sem texto, é [capa-joice-2027.png](arte/capa-joice-2027.png).
+
+Galeria da 2.0: 12 capturas em `X:/Releases/Requirements-Whisper/pagina-itch/`, todas abaixo de 3 MB. Para usar cinco: rua e escolhas, escolha do estágio, tintas da Joice, mapa e notebook com aplicativos. A da escolha do estágio mostra os cartazes da 2.0.1.
+
+Na página, marcar **Mobile friendly** sem fixar a orientação, e **No payments** por causa da licença do Higgs.
+
+Estudos da tela de título, à espera do voto: [depois da Startup](arte/titulo-estudo-startup.webp) e [depois das três rotas](arte/titulo-estudo-tres-rotas.webp).
+
+Capa anterior: [capa-1.8.0.png](itch/capa-1.8.0.png). Criada com a ferramenta integrada `imagegen`, usando `game/gui/main_menu_cidade_2026.png` como referência, sem substituir os assets do jogo.
 
 Direção do prompt: capa de visual novel educativa no estilo ilustrado atual; duas personagens colaborando à mesa com o Rio ao fundo, luz dourada e sombras verde-petróleo; título legível “The Requirements Whisperer” e subtítulo “Escolhas, amizades e software”; composição horizontal próxima de 630:500, legível em miniatura, sem realismo fotográfico ou botões de interface.
 
