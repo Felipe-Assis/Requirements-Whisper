@@ -18,13 +18,17 @@ init python:
         "janela_dia": ("ladeira_janela", "", {"aceno": True}, None, None, None),
         "janela_dourada": ("ladeira_janela", "_dourada", {"aceno": True}, None, None, None),
         "balcao_dia": ("ladeira_balcao", "", {}, None, None, None),
+        "janela_noite": ("ladeira_janela", "_noite", {}, None, None, None),
+        "balcao_dourada": ("ladeira_balcao", "_dourada", {}, None, None, None),
         "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
         "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
         "rente_dourada": ("ladeira_rente", "_dourada", {"pingo": True}, None, None, None),
     }
 
     # O acontecimento que cada filme mostra.
-    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho"}
+    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
+                "laje_dia": "aves", "laje_dourada": "rajada", "laje_perto": "aves", "janela_dia": "rajada", "janela_dourada": "rajada", "balcao_dia": "petalas",
+                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada"}
 
     class ArGravador(object):
         """Cada foto adianta o jogo 1/15 de segundo: o filme não depende da velocidade da máquina."""
@@ -69,8 +73,10 @@ init python:
     renpy._ar_gravador = ArGravador()
     config.periodic_callbacks.append(renpy._ar_gravador)
 
-    def ar_prova_monta(nome):
+    def ar_prova_monta(nome, vazio=False):
         plano, luz, k, parte, chega, gente = AR_PROVAS[nome]
+        if vazio:
+            chega = gente = None
         favor_cena_limpar()
         cam25_corta()
         renpy.scene()
@@ -96,7 +102,7 @@ label ar_prova_filma:
                 if "ar_dispara" in globals():
                     ar_recomeca()
                     ar_dispara(AR_FILMA.get(nome))
-                renpy._ar_gravador.inicia(nome)
+                renpy._ar_gravador.inicia(nome, int(_ar_os.environ.get("RW_AR_QUADROS", 75)))
                 renpy.pause(600)
                 renpy._ar_gravador.termina()
     if "chegada" in _ar_os.environ.get("RW_AR_CENAS", "chegada"):
@@ -121,6 +127,26 @@ init python:
                 feitos[-1][2] = quadro / 10.0
         return feitos
 
+    def ar_prova_espera(de=None):
+        """O primeiro sorteio em B depois de pedir 20 s de sossego: antes do primeiro quadro, ou ainda no lugar "de"."""
+        AR_ACASO.limpa()
+        if de:
+            AR_ACASO.passa(de, {"a": 5.0}, 1.0)
+        ar_sossega(20)
+        if de:
+            AR_ACASO.passa(de, {"a": 5.0}, 1.1)
+        return next(q / 10.0 for q in range(12, 2000) if AR_ACASO.passa("B", {"a": 5.0}, q / 10.0)[0])
+
+    def ar_prova_pedido(de=None):
+        """O que toca no primeiro quadro de B com um pedido feito antes dele, ou ainda no lugar "de", que não o tem."""
+        AR_ACASO.limpa()
+        if de:
+            AR_ACASO.passa(de, {"b": 5.0}, 1.0)
+        ar_dispara("a")
+        if de:
+            AR_ACASO.passa(de, {"b": 5.0}, 1.1)
+        return AR_ACASO.passa("B", {"a": 5.0}, 1.2)[0]
+
     def ar_pecas(d=None):
         """As peças de ar que estão no fundo de agora."""
         fila, achadas = [d or renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")], []
@@ -132,9 +158,22 @@ init python:
             fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
         return achadas
 
+    def ar_prova_hora(peca):
+        """O instante do último quadro desenhado pela peça."""
+        return peca.modelo.uniforms["u_rw_tempo"] if peca.modelo is not None else 0.0
+
+screen ar_prova_tapa():
+    frame:
+        text "Tela de prova"
+
 label ar_prova_cena(nome):
+    # Carregar volta para uma fala a que se chegou jogando, e não pelo salto do teste.
+    "Antes da cena."
     $ ar_prova_monta(nome)
     "Cena montada."
+    $ cam25_corta()
+    scene black
+    "Outra cena."
     return
 
 testsuite ar_ladeira:
@@ -151,26 +190,112 @@ testsuite ar_ladeira:
         assert eval all(a[0] != b[0] for a, b in zip(feitos, feitos[1:]))
         assert eval {f[0] for f in feitos} == {"a", "b", "c"}
         assert eval len({round(b[1] - a[2]) for a, b in zip(feitos, feitos[1:])}) > 12
+    testcase sossego:
+        # Sorteio curto ou longo, a espera pedida vale; na troca de lugar também.
+        assert eval all(ar_prova_espera() >= 21.1 for n in range(20))
+        assert eval all(ar_prova_espera("A") >= 21.0 for n in range(20))
+    testcase pedido:
+        assert eval ar_prova_pedido() == "a"
+        assert eval ar_prova_pedido("A") is None
+        $ ar_dispara("a")
+        $ AR_ACASO.limpa()
+        assert eval AR_ACASO.passa("B", {"a": 5.0}, 1.0)[0] is None
     testcase acontecimento:
+        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Jump("ar_prova_largo")
+        run Call("ar_prova_cena", lugar)
+        pause until "Antes da cena."
+        advance
         pause until "Cena montada."
         pause 0.5
         $ pecas = ar_pecas()
-        assert eval len(pecas) >= 10
+        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1}[lugar[:2]]
         assert eval not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
         $ ar_dispara("rajada")
         pause 0.4
         assert eval AR_ACASO.nome == "rajada"
+        # Uma tela aberta segura todas as peças; fechada, todas voltam a andar, e nada repete.
+        run Show("ar_prova_tapa")
+        pause 1.0
+        $ quando = [ar_prova_hora(p) for p in pecas]
+        pause 0.5
+        assert eval [ar_prova_hora(p) for p in pecas] == quando
+        run Hide("ar_prova_tapa")
+        pause 0.8
+        assert eval all(ar_prova_hora(p) > q for p, q in zip(pecas, quando) if p.modelo is not None)
+        # Carregar e voltar: o lugar volta vivo, sem acontecimento no meio nem repetido.
+        $ ar_dispara("rajada")
+        pause 0.4
+        $ renpy.save("ar-prova")
+        run FileLoad("ar-prova", slot=True, confirm=False)
+        pause until "Cena montada."
+        pause 0.5
+        $ pecas = ar_pecas()
+        assert eval len(pecas) > 0 and not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
+        assert eval AR_ACASO.nome is None and AR_ACASO.pedido is None
+        advance
+        pause until "Outra cena."
+        pause 0.4
+        # Fora da cena, nenhuma peça desenha.
+        $ quando = [ar_prova_hora(p) for p in pecas]
+        pause 0.5
+        assert eval [ar_prova_hora(p) for p in pecas] == quando
+        run Rollback()
+        pause until "Cena montada."
+        pause 0.5
+        $ pecas = ar_pecas()
+        assert eval len(pecas) > 0 and not any(p.falhou for p in pecas) and AR_ACASO.nome is None
         # Com o movimento desligado nada é sorteado.
         $ persistent.vida_movimento = False
         assert eval ar_acontece("ladeira_largo_0", LADEIRA_ACASOS) == (None, 0.0)
         $ persistent.vida_movimento = True
 
-label ar_prova_largo:
-    call ar_prova_cena("largo_dia") from _ar_prova_largo
+# O custo de cada lugar: o intervalo médio entre quadros, sem esperar o monitor e sem os 10% mais lentos. As
+# fachadas mais pesadas e a ladeira, sem gente e com a câmera parada, se revezam em cinco voltas curtas, porque a máquina
+# pode estar ocupada com outra coisa.
+define AR_FACHADAS = ["images/bg/casarao_exterior_noite.png", "images/bg/mercado_exterior_dia.png", "images/favores/bg/praca_manha.png",
+    "images/bg/cineclube_exterior_dia.png", "images/bg/bandejao_exterior_dia.png", "images/favores/bg/pontes_exterior.png"]
+
+label ar_custo:
+    window hide
+    $ quick_menu = show_clock = inventory_enabled = False
+    $ renpy.set_physical_size((1920, 1080))
+    pause 1.0
+    python hide:
+        tempos = {}
+        for volta in range(5):
+            for nome in AR_FACHADAS + [n for n in AR_PROVAS if n != "pipa"]:
+                if nome in AR_PROVAS:
+                    ar_prova_monta(nome, vazio=True)
+                else:
+                    cam25_corta()
+                    renpy.scene()
+                    renpy.show("bg", what=rw_ambiente(nome))
+                renpy.maximum_framerate(2.0)
+                renpy.pause(0.7)
+                t = renpy.display.interface.frame_times[-60:]
+                tempos.setdefault(nome, []).extend(1000.0 * (b - a) for a, b in zip(t, t[1:]))
+        for nome, t in tempos.items():
+            t = sorted(t)[:len(t) * 9 // 10]
+            renpy.display.log.write("AR CUSTO %s %.2f ms", nome.split("/")[-1], sum(t) / len(t))
+    "Fim da medida."
     return
+
+testsuite ar_ladeira_custo:
+    enabled False
+    testcase custo:
+        $ _test.timeout = 300
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        run Start()
+        pause until screen "say"
+        run Jump("ar_custo")
+        pause until "Fim da medida." timeout 290
+        $ _test.timeout = 5
 
 testsuite ar_ladeira_capturas:
     enabled False

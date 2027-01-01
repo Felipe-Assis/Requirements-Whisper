@@ -4,8 +4,8 @@
 # Lugar de cada recorte na mesa, enquanto espera.
 define CART_MESA = {"flor": (670, 6), "panela": (846, 6), "colher": (1070, 0), "caracol": (670, 196), "joice": (890, 196), "guto": (890, 268)}
 
-image mj_faixa_joice = Fixed(Solid("#fff8e6"), Text(_("Recortes: Joice"), font="DejaVuSans.ttf", size=28, color="#a5405e", bold=True, align=(0.5, 0.5)), xysize=(250, 62))
-image mj_faixa_guto = Fixed(Solid("#fff8e6"), Text(_("Letras: Guto"), font="DejaVuSans.ttf", size=28, color="#1d5c8a", bold=True, align=(0.5, 0.5)), xysize=(250, 62))
+image mj_faixa_joice = Fixed(Solid("#fff8e6"), Text(_("Recortes: Joice"), font=gui.interface_text_font, size=28, color="#a5405e", bold=True, align=(0.5, 0.5)), xysize=(250, 62))
+image mj_faixa_guto = Fixed(Solid("#fff8e6"), Text(_("Letras: Guto"), font=gui.interface_text_font, size=28, color="#1d5c8a", bold=True, align=(0.5, 0.5)), xysize=(250, 62))
 
 init python:
     def cart_papel(cor):
@@ -13,8 +13,8 @@ init python:
         x, y, l, _a = CART_TEXTO["titulo"]
         dx, dy, dl, _da = CART_TEXTO["dia"]
         return Fixed(Solid(next(c[2] for c in CART_TINTAS if c[0] == cor)),
-                     Text(__("Sopa da República"), font="DejaVuSans.ttf", size=54, bold=True, color="#7a2f1d", xanchor=0.5, pos=(x + l // 2, y)),
-                     Text(__("Quinta, 19h, na cozinha"), font="DejaVuSans.ttf", size=34, color="#3c2a17", xanchor=0.5, pos=(dx + dl // 2, dy + 8)),
+                     Text(__("Sopa da República"), font=gui.interface_text_font, size=54, bold=True, color="#7a2f1d", xanchor=0.5, pos=(x + l // 2, y)),
+                     Text(__("Quinta, 19h, na cozinha"), font=gui.interface_text_font, size=34, color="#3c2a17", xanchor=0.5, pos=(dx + dl // 2, dy + 8)),
                      xysize=(CART_L, CART_A))
 
     def cart_recorte(k, giro=0, tam=1.0, **lugar):

@@ -265,7 +265,8 @@ label co_16_codificacao:
     with dissolve
     $ cam25_sai()
 
-    # Quinta-feira: o incidente da senha (episódio acrescentado).
+    # Quinta-feira: o incidente da senha (episódio acrescentado). O dia fica depois da chamada.
+    $ cena_dia("quinta")
     call co_16b_incidente from _co_16b_incidente
 
     # Tempo livre da semana 6 (gancho B): sexta à tarde, antes do cartão.
@@ -276,8 +277,10 @@ label co_16_codificacao:
     if "corporativo" not in joice_projetos:
         "{i}No fim do dia, você desce até o metrô e vai para casa.{/i}"
 
-    call fecha_semana() from _fecha_co_16_codificacao
-    "Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado."
+    call fecha_semana("co_6") from _fecha_co_16_codificacao
+    "{i}Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     return
 
