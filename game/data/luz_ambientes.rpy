@@ -188,8 +188,8 @@ init 890 python:
     for _nome, _arte in (("favor_cine_sala_escura favor_cine_sala_escura_noite", "cine_sala_escura"),
             ("favor_cine_sala_escura_publico", "cine_sala_escura_publico")):
         rw_luz_local(_nome, "favores/bg/%s.png" % _arte,
-            rw_claridade((1100, 380, 500, 440), (.20, .10, .048)),
-            rw_claridade((1330, 330, 260, 420), (.10, .052, .024)))
+            rw_claridade((1040, 270, 560, 560), (.205, .103, .049)),
+            rw_claridade((1290, 270, 310, 440), (.10, .052, .024)))
     # No contraplano se vê a luz do projetor no visor da cabine.
     rw_luz_local("favor_cine_plateia_g3", "planos/g3/cine_plateia_fundo.webp",
         rw_claridade((790, 60, 440, 270), (.19, .15, .085)),
