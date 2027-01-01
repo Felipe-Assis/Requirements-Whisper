@@ -150,6 +150,11 @@ def objetos():
                     yield movel, asset + luz, base("images/planos_g2/feira/%s%s.webp" % (asset, luz), None, asset == "feira_caderno_receitas", x, y, w, h)
             elif movel in TAMPOS:
                 yield ponto(movel, asset, OBJ % asset, x, y, w, h)
+    noite = ler("scripts/mechanics/quarto_objetos.rpy")
+    caneca = "images/evolucao/quarto/caneca_noite.webp"
+    x, y, w, h = map(int, re.search(
+        rf'add "{re.escape(caneca)}" pos \((\d+), (\d+)\) xysize \((\d+), (\d+)\)', noite).groups())
+    yield "quarto_criado", "caneca_noite", base(caneca, None, False, x + w / 2, y + h, w, h)
     quarto = ler("data/favores_mundo.rpy")
     lugares = re.search(r'"mesa": (\[\(.*\)\]),', quarto)[1]
     tamanhos = ast.literal_eval(re.search(r"FAVORES_QUARTO_TAM = (\{.*?\})", quarto, re.S)[1])

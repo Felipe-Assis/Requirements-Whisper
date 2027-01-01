@@ -199,19 +199,13 @@ screen quarto_objetos(alvo):
 
 # ---------------- no fim do dia ----------------
 
-transform quarto_coisa_noite:
-    matrixcolor TintMatrix("#ffd9ae") * BrightnessMatrix(-0.10)
-
 # Na camada dos objetos do quarto: a câmera os leva junto com o fundo. Essa camada fica abaixo da que
 # avança a fala, por isso o toque mora em outra tela, por cima.
 screen quarto_fim_do_dia():
     layer "quarto"
     if quarto_fim_do_dia_visivel():
-        add Transform("images/evolucao/portfolio/caneca.webp", crop=(120, 110, 570, 520), xysize=(66, 60)) at quarto_coisa_noite:
-            pos (341, 621)
-        add Transform(Fixed(Solid("#efdf9d"), Solid("#5b5130", xysize=(44, 3), pos=(9, 16)), Solid("#5b5130", xysize=(38, 3), pos=(9, 28)),
-                            Solid("#5b5130", xysize=(24, 3), pos=(9, 40)), xysize=(62, 62)), rotate=-4, rotate_pad=False,
-                      matrixcolor=TintMatrix("#c3c4ea")) pos (1491, 385)
+        add "images/evolucao/quarto/caneca_noite.webp" pos (341, 612) xysize (54, 51)
+        add "images/evolucao/quarto/bilhete_noite.webp" pos (1489, 383) xysize (70, 69) matrixcolor TintMatrix("#c3c4ea")
 
 screen quarto_fim_do_dia_toque():
     zorder -1
