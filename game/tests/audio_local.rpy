@@ -539,6 +539,10 @@ testsuite audio_reacoes:
         assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
 
     testcase n3_load_nao_ressuscita_aviso_desfeito:
+        # Uma coleta completa entre amostras pode durar mais que os dois sons juntos.
+        python hide:
+            import gc
+            gc.collect()
         # Mesmo caso atravessando load: salva antes do menu, a conquista toca,
         # carrega com ela tocando e segue pelo outro caminho.
         $ rw_n3_preparar("n3_load")
