@@ -311,15 +311,22 @@ label ar_custo:
     python hide:
         tempos = {}
         for volta in range(5):
-            for nome in AR_FACHADAS + [n for n in AR_PROVAS if n != "pipa"]:
+            for nome in AR_FACHADAS + [n for n in AR_PROVAS if n != "pipa"] + ["painel do largo"]:
                 if nome in AR_PROVAS:
                     ar_prova_monta(nome, vazio=True)
+                elif nome == "painel do largo":
+                    # A visita pelo mapa: o painel mostra o largo por cima do próprio largo.
+                    cam25_corta()
+                    store.im_local = "favor_ladeira_largo"
+                    im_mostrar_local({"poi": store.im_local})
+                    renpy.show_screen("im_interior", semana=3)
                 else:
                     cam25_corta()
                     renpy.scene()
                     renpy.show("bg", what=rw_ambiente(nome))
                 renpy.maximum_framerate(2.0)
-                renpy.pause(0.7)
+                renpy.pause(0.7, modal=False)
+                renpy.hide_screen("im_interior")
                 t = renpy.display.interface.frame_times[-60:]
                 tempos.setdefault(nome, []).extend(1000.0 * (b - a) for a, b in zip(t, t[1:]))
         for nome, t in tempos.items():

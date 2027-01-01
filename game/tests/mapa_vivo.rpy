@@ -71,6 +71,22 @@ label mapa_vivo_mede(hora):
     "Mapa medido."
     return
 
+# O mesmo caminho de intermissao_fluxo.rpy: a luz passa com a dissolvência, e é ela que redesenha a tela.
+label mapa_vivo_troca_luz(poi, antes, depois, bg):
+    window hide
+    python:
+        im_semana_atual = 3
+        set_time(*antes)
+        im_mostrar_local({"poi": poi})
+        renpy.pause(0.3)
+        mapa_vivo_antes = im_luz_do_local({"poi": poi})
+        set_time(*depois)
+        mapa_vivo_trocou = im_luz_do_local({"poi": poi})
+    with dissolve
+    $ mapa_vivo_troca = (mapa_vivo_antes, mapa_vivo_trocou and renpy.showing("bg " + bg), mapa_mexe())
+    "Luz trocada."
+    return
+
 testsuite mapa_vivo:
     setup:
         $ _test.timeout = 900
@@ -102,15 +118,8 @@ testsuite mapa_vivo:
     # A hora passa com a pessoa no lugar: o largo e a praia trocam de luz e continuam vivos.
     testcase troca_de_luz:
         parameter troca = [("favor_ladeira_largo", (17, 20), (17, 40), "favor_ladeira_largo_dourada"), ("favor_ladeira_largo", (18, 50), (19, 10), "favor_ladeira_largo_noite"), ("praia_areia", (11, 50), (12, 10), "praia_areia_tarde")]
-        $ im_semana_atual = 3
-        $ set_time(*troca[1])
-        $ im_mostrar_local({"poi": troca[0]})
-        pause 0.3
-        assert eval not im_luz_do_local({"poi": troca[0]})
-        $ set_time(*troca[2])
-        $ mapa_vivo_trocou = im_luz_do_local({"poi": troca[0]})
-        assert eval mapa_vivo_trocou and renpy.showing("bg " + troca[3])
-        pause 0.4
-        $ mapa_vivo_antes = rw_vivo_pontos()
-        pause 0.8
-        assert eval rw_mede_plano(troca[3], mapa_vivo_antes, "troca")
+        $ mapa_vivo_troca = None
+        run Call("mapa_vivo_troca_luz", *troca)
+        pause until "Luz trocada." timeout 60
+        $ print("TROCA", troca[3], mapa_vivo_troca)
+        assert eval mapa_vivo_troca[:2] == (False, True) and mapa_vivo_troca[2] >= 10
