@@ -247,6 +247,11 @@ init python:
             fala = __("Entrou {valor}. O total agora é {total}.")
         contas_muda(("favor_guto", fala.format(valor=texto, total=total, n=i + 2, ate=f["ate"])), v=f["v"])
 
+    def contas_ver_teclado():
+        if renpy.variant("touch"):
+            # A altura nova só existe no próximo desenho. 1.0 usa o fim depois da troca.
+            renpy.get_widget("app_contas", "contas_rolagem").set_yoffset(1.0)
+
     def contas_tecla(texto, k):
         """O teclado de lançar valor. Cabem 14 letras na célula."""
         if k == "apaga":
@@ -457,7 +462,7 @@ screen contas_celular(aba, cel, texto, escreve, diz):
                                 else:
                                     text contas_explica(f, cel) id "contas_explica" style "app_t" size app_tam(22) color "#1d2a30" substitute False
                                 if aba == "copia" and int(cel[1:]) < 7:
-                                    use app_botao(__("Lançar valor em {cel}").format(cel=cel), [SetScreenVariable("escreve", True), SetScreenVariable("diz", None)], "contas_abrir_teclado", fundo="#1d6b3a", letra="#ffffff", h=56, t=23)
+                                    use app_botao(__("Lançar valor em {cel}").format(cel=cel), [SetScreenVariable("escreve", True), SetScreenVariable("diz", None), Function(contas_ver_teclado)], "contas_abrir_teclado", fundo="#1d6b3a", letra="#ffffff", h=56, t=23)
                                 elif aba == "copia":
                                     text _("Toque numa conta para lançar um valor. A fórmula só muda no notebook.") style "app_t" size app_tam(22) color "#46524c"
                                 else:
