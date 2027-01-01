@@ -165,7 +165,7 @@ label co_14_comemoracao:
     call screen contacts_screen
 
     call fecha_semana("co_4") from _fecha_co_14_comemoracao
-    "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
+    "{i}Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum.{/i}"
     hide ultima_imagem
     with dissolve
 

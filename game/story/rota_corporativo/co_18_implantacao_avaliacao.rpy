@@ -405,7 +405,7 @@ label co_18_implantacao_avaliacao:
     call vo_recado_s8 from _co18_vo
 
     call fecha_semana() from _fecha_co_18_implantacao_avaliacao
-    "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
+    "{i}Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela.{/i}"
 
     return
 

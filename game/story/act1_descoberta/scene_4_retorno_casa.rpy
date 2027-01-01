@@ -96,7 +96,7 @@ label scene_4_retorno_casa:
     $ advance_minutes(10)
 
     call fecha_semana("sa_1") from _fecha_scene_4_retorno_casa
-    "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco." id scene_4_retorno_casa_6320f3ac
+    "{i}Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco.{/i}" id scene_4_retorno_casa_6320f3ac
     hide ultima_imagem
     with dissolve
 

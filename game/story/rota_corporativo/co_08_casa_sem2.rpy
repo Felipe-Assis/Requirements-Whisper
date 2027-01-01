@@ -130,7 +130,7 @@ label co_08_casa_sem2:
     $ set_time(22, 0)
 
     call fecha_semana("co_2") from _fecha_co_08_casa_sem2
-    "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
+    "{i}Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como.{/i}"
     hide ultima_imagem
     with dissolve
 

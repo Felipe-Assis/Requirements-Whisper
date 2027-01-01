@@ -51,6 +51,6 @@ translate english scene_13_retorno_casa_sem3_282b41cd:
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:48
 translate english scene_13_retorno_casa_sem3_5c1b70b4:
 
-    # "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar."
-    "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar."
+    # "{i}Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar.{/i}"
+    "{i}Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar.{/i}"
 

@@ -62,7 +62,89 @@ ARTES = {
 }
 
 
+# Nos planos próximos o corte já está feito (1920 x 1080). A mesma bancada em outra hora
+# reaproveita as medidas. Cada posto usa a programação do monitor correspondente na sala.
+PLANOS = {
+    "escritorio_interior_tarde": "bg/planos/escritorio_chegada_fundo",
+    **{"escritorio_%s_bancada" % h: "bg/profundidade/escritorio_%s_bancada" % h for h in ("manha", "tarde")},
+    "compasso_escritorio_telas_tarde": "planos/compasso_chegada_fundo",
+    **{"compasso_escritorio_telas_" + h: "planos/compasso_telas_%s_fundo" % h for h in ("poente", "noite")},
+    **{"central_atendimento_baia_" + h: "planos/central_baia" + sufixo + "_fundo"
+       for h, sufixo in (("tarde", ""), ("poente", "_poente"))},
+    "central_baia_tarde_meio": "planos/central_baia_meio",
+    "central_baia_poente_meio": "planos/central_baia_poente_meio",
+}
+
+
+def plano(arte):
+    arquivo = PLANOS[arte] + ".webp"
+    frente = {}
+    if arte == "escritorio_interior_tarde":
+        base, horizonte = "saude7", 411
+        telas = [
+            ("m8", [(621, 444), (644, 445), (642, 472), (618, 470)], 487),
+            ("m7", [(711, 451), (740, 452), (737, 485), (706, 482)], 496),
+            ("m6", [(772, 452), (807, 453), (803, 493), (768, 489)], 509),
+            ("m5", [(873, 454), (915, 456), (911, 499), (868, 496)], 519),
+            ("m4", [(996, 457), (1045, 459), (1040, 512), (991, 508)], 530),
+            ("m3", [(1157, 462), (1221, 464), (1215, 524), (1153, 519)], 544),
+            ("m1", [(1348, 467), (1423, 469), (1417, 536), (1342, 531)], 557),
+            ("m0", [(1588, 477), (1688, 480), (1681, 562), (1581, 556)], 581)]
+        frente["m1"] = [(1330, 519), (1353, 523), (1365, 545), (1330, 545)]
+        frente["m0"] = [(1560, 548), (1593, 553), (1612, 576), (1560, 576)]
+        mesas = [[(600, 480), (1800, 592), (1800, 637), (600, 489)]]
+    elif arte.endswith("_bancada"):
+        base, horizonte = "saude7", 423
+        telas = [
+            ("m5", [(-31, 477), (78, 480), (96, 574), (17, 590)], 608),
+            ("m0", [(121, 479), (200, 481), (212, 550), (136, 564)], 584),
+            ("m7", [(279, 486), (335, 488), (343, 536), (287, 541)], 556),
+            ("m3", [(384, 490), (437, 491), (437, 531), (389, 533)], 544)]
+        frente["m0"] = [(196, 559), (207, 551), (228, 547), (228, 576), (196, 576)]
+        if "noite" in arte:
+            telas[2:] = [("m4", [(279, 489), (336, 490), (345, 541), (287, 546)], 558),
+                         ("m3", [(386, 492), (439, 493), (446, 533), (393, 535)], 546)]
+            frente["m4"] = [(303, 541), (318, 536), (339, 538), (350, 546), (350, 560), (303, 560)]
+            frente["m3"] = [(370, 529), (400, 527), (410, 542), (370, 542)]
+        else:
+            telas.append(("m6", [(449, 493), (539, 494), (536, 535), (449, 535)], 545))
+            frente["m7"] = [(340, 498), (323, 506), (312, 538), (300, 546), (360, 546), (360, 498)]
+            frente["m3"] = [(370, 487), (381, 500), (395, 505), (401, 511), (410, 540), (370, 540)]
+            frente["m6"] = [(440, 480), (490, 480), (484, 495), (486, 500), (498, 505), (513, 540), (440, 540)]
+        mesas = [[(0, 609), (180, 579), (165, 604), (0, 647)], [(263, 562), (291, 555), (276, 583), (251, 589)]]
+    elif arte.startswith("compasso"):
+        base, horizonte = "compasso7", 406
+        telas = [("a", ret(1157, 442, 1262, 498), 508),
+                 ("b", ret(1539, 452, 1644, 510), 522),
+                 ("g", ret(1655, 449, 1771, 509), 522)]
+        frente["a"] = [(1195, 504), (1200, 484), (1209, 478), (1240, 475), (1270, 477), (1270, 510)]
+        if "noite" in arte:
+            frente["b"] = [(1626, 514), (1630, 488), (1636, 479), (1649, 475), (1650, 520)]
+            frente["g"] = [(1648, 476), (1690, 472), (1721, 475), (1731, 481), (1731, 520), (1648, 520)]
+        else:
+            frente["b"] = [(1567, 520), (1567, 506), (1587, 501), (1596, 477), (1615, 463), (1636, 455), (1636, 440), (1650, 440), (1650, 520)]
+            frente["g"] = [(1648, 438), (1675, 438), (1677, 451), (1704, 465), (1708, 472), (1724, 476), (1731, 486), (1728, 520), (1648, 520)]
+        mesas = [ret(1150, 505, 1195, 514), ret(1284, 506, 1368, 516), ret(1446, 520, 1577, 530), ret(1732, 518, 1840, 529)]
+    elif arte.endswith("_meio"):
+        base, horizonte = "central7", 356
+        telas = [("p1", [(1432, 444), (1641, 458), (1594, 732), (1395, 662)], 810),
+                 ("p2", [(1672, 466), (1706, 460), (1648, 825), (1616, 753)], 826)]
+        mesas = [[(675, 842), (1190, 702), (1430, 706), (1510, 735), (1510, 811), (1600, 814), (1630, 890), (1740, 940), (1740, 1080), (820, 1080)]]
+    else:
+        base, horizonte = "central7", 356
+        telas = [("tv", ret(727, 225, 992, 345), 550)]
+        mesas = []
+    s = dict(dia=arquivo, noite=arquivo, crop=(0, 0, 1920, 1080), cam=(960, horizonte, 1450, 1.55),
+             mesa=.76, frente=frente, raio={}, tampos=mesas,
+             telas=[(nome, q, None, (0, y), -30 if nome.startswith("p") else 0, 0) for nome, q, y in telas])
+    if telas[0][0] == "tv":
+        s.update(profundidade={"tv": 7.8}, planos=[("y", 1.34, ret(744, 396, 966, 414), (0, 1, 0))])
+    return base, s, []
+
+
 def cena(arte):
+    if arte in PLANOS:
+        return plano(arte)
     base, col, trocas, sem, gente = ARTES[arte]
     fonte = runpy.run_path(os.path.join(FONTE, "cenas.py"))["S"]
     s = copy.deepcopy(fonte[base])
@@ -203,7 +285,7 @@ if __name__ == "__main__":
     tmp = os.path.abspath(sys.argv[1])
     os.makedirs(SAIDA, exist_ok=True)
     with ProcessPoolExecutor(4) as fila:
-        feito = dict(fila.map(faz, [(a, tmp) for a in sys.argv[2:] or ARTES]))
+        feito = dict(fila.map(faz, [(a, tmp) for a in sys.argv[2:] or [*ARTES, *PLANOS]]))
     alvo = os.path.join(tmp, "telas.json")
     antes = json.load(open(alvo, encoding="utf8")) if os.path.exists(alvo) else {}
     json.dump(junta_iguais(dict(antes, **feito)), open(alvo, "w", encoding="utf8"))
