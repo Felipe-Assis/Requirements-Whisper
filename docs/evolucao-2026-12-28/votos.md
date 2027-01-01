@@ -1041,3 +1041,9 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > "Assim q terminar o q for possivel publicar a revisao"
 
 **Autorizado.** A 2.0.2 leva a tela de título, a festa da Saúde corrigida, o modo celular, as janelas e os itens pequenos da conferência. A varredura das pessoas nos fundos e a comparação de cada cena com a melhor versão não seguram a publicação: o que acharem vai para a 2.0.3.
+
+## 01/01/2027, 20h20 · canecas
+
+> E eu acho q tinha um problema com a xicara no quarto do jogador e em uma composicao com o Jorge e a Valeria quando o Jorge parecia segurar a xicara com os braços cruzados e apenas 1 dedo
+
+**status:** confirmado nos dois lugares. `co_legado/serious.png` prende a caneca com um dedo; a caneca do quarto à noite é um ícone chapado, sem sombra. Em conserto na frente `canecas`, com varredura de mãos e objetos em todas as poses. A 2.0.3 espera por isso.
