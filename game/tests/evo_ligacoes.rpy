@@ -94,6 +94,83 @@ init python:
 
     config.label_callbacks.append(rw_lig_no_label)
 
+    # ---------------- todas as chamadas ----------------
+
+    RW_LIG_CHAMADAS = ("chamada_recebida_entrada", "chamada_feita_entrada", "ligacao_toca", "ligacao_ligar")
+    # Quem fala por um telefone que não é o de quem joga: o viva-voz da sala, o aparelho de um colega, a videochamada.
+    RW_LIG_DE_OUTROS = ("co_16b_incidente", "co_caso_janela", "co_18_implantacao_avaliacao", "scene_17b_")
+
+    def rw_lig_tocou(label, _abnormal):
+        """Cada toque, com o dia, contando as chamadas que não vão para Recentes."""
+        if label in RW_LIG_CHAMADAS and renpy._rw_lig_toques is not None:
+            de = renpy.get_return_stack()[-1]
+            renpy._rw_lig_toques.append((ligacao_hoje(), str(de), label.startswith("ligacao_") or ligacao_hoje() in [chamada_dia(c) for c in CHAMADAS]))
+
+    config.label_callbacks.append(rw_lig_tocou)
+
+    def rw_lig_de(de):
+        """Quem ligou, pelo ponto de volta: a mesma pessoa tocando de novo não é outra ligação."""
+        return "vo" if de.startswith("_lig_vo") else de.replace("_volta", "_toca")
+
+    def rw_lig_dois_no_dia():
+        """Os dias com duas pessoas ao telefone, e os dias em que o botão da Vó ainda deixava somar mais uma."""
+        faltas, dias = [], {}
+        for dia, de, previsto in renpy._rw_lig_toques:
+            if dia[1]:
+                dias.setdefault(dia, set()).add(rw_lig_de(de))
+            if not previsto:
+                faltas.append(("fora da tabela", dia, de))
+        faltas += [("dois no dia", d, sorted(q)) for d, q in dias.items() if len(q) > 1]
+        livres = {(s, d) for s, d, livre in renpy._rw_lig_livres if livre}
+        faltas += [("a Vó cabia", d, sorted(q)) for d, q in dias.items() if d in livres and q != {"vo"}]
+        faltas += [("dia sem nome", d) for d in livres if d[1] is None]
+        return faltas
+
+    def rw_lig_cenas():
+        """(as cenas em que o telefone de quem joga toca, as cenas em que alguém fala por um telefone)."""
+        import re
+        tocam, falam, atual = set(), set(), {}
+        for no in renpy.game.script.all_stmts:
+            if "/tests/" in no.filename or "/tl/" in no.filename or not "/story/" in no.filename:
+                continue
+            if isinstance(no, renpy.ast.Label) and isinstance(no.name, str) and not no.name.startswith("_") and "." not in no.name:
+                atual[no.filename] = no.name
+            elif isinstance(no, renpy.ast.Call) and no.label in RW_LIG_CHAMADAS:
+                tocam.add(atual[no.filename])
+            elif isinstance(no, renpy.ast.Say) and re.match(r"\((telefone|no telefone|no viva-voz|chamada)\)", no.what or ""):
+                falam.add(atual[no.filename])
+        return tocam, falam
+
+    def rw_lig_na_tela(trecho):
+        """O que está escrito na caixa de fala. _last_say_what não guarda o que saiu por renpy.say."""
+        tela = renpy.get_screen("say")
+        return bool(tela) and trecho in (tela.scope.get("what") or "")
+
+    def rw_lig_blocos_com_fala():
+        """Blocos python com mais de uma instrução que falam ou esperam resposta: repetir um deles repetiria a fala."""
+        import re, ast
+        return [(no.filename, no.linenumber) for no in renpy.game.script.all_stmts
+                if isinstance(no, renpy.ast.Python) and no.filename.startswith("game/") and "/tests/" not in no.filename
+                and not isinstance(no, renpy.ast.EarlyPython)
+                and re.search(r"^\s*(\S+ = )?renpy\.(say|call_screen|pause|input|display_menu)\(", no.code.source, re.M)
+                and not re.search(r"^\s*(def|class) ", no.code.source, re.M) and len(ast.parse(no.code.source.strip()).body) > 1]
+
+    def rw_lig_piloto_ate_o_ponto(label, _abnormal):
+        if label == "encontro_ponto" and renpy._rw_lig_ate_o_ponto:
+            renpy._rw_lig_ate_o_ponto = False
+            autopiloto.desligar()
+
+    config.label_callbacks.append(rw_lig_piloto_ate_o_ponto)
+
+    def rw_lig_encontro_na_4(label, _abnormal):
+        """No percurso: ao começar a semana 4, o encontro já está marcado."""
+        if renpy._rw_lig_marca and label in ("scene_14_discussao_arquitetura", "st_13_arquitetura", "co_13_arquitetura"):
+            hora, renpy._rw_lig_marca = renpy._rw_lig_marca, None
+            store.joice_conhecida, store.amizade_joice = True, 10
+            store.encontro_marcado = {"programa": "cinema" if hora == "sabado_noite" else "praca", "hora": hora, "objeto": "nada", "semana": 4}
+
+    config.label_callbacks.append(rw_lig_encontro_na_4)
+
     def rw_lig_no_livro(trecho):
         """Se dá para achar a fala no Histórico, de onde ela iria para o livro ou tocaria de novo."""
         return any(trecho in (h.what or "") for h in store._history_list)
@@ -172,6 +249,9 @@ init 999 python:
     renpy._rw_lig_ditas = None
     renpy._rw_lig_livres = []
     renpy._rw_lig_passos = None
+    renpy._rw_lig_toques = None
+    renpy._rw_lig_marca = None
+    renpy._rw_lig_ate_o_ponto = False
 
 testsuite evo_ligacoes:
     before testcase:
@@ -190,7 +270,8 @@ testsuite evo_ligacoes:
 
     after testcase:
         $ autopiloto.desligar()
-        $ renpy._rw_lig_passos = None
+        $ renpy._rw_lig_passos = renpy._rw_lig_toques = None
+        $ _preferences.afm_enable = False
         $ persistent.texto_maior = False
         $ rw_lig_menus(None)
 
@@ -339,6 +420,7 @@ testsuite evo_ligacoes:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ rw_lig_preparar("startup", 3)
+        $ cel_dia = (3, "domingo")
         run Call("rw_lig_cena", "ligacao_vo_s3")
         advance until screen "ligacao_tocando"
         click id "ligacao_nao"
@@ -376,6 +458,7 @@ testsuite evo_ligacoes:
     testcase vo_no_meio:
         parameter rota = ["startup", "saude", "corporativo"]
         $ rw_lig_preparar(rota, 3)
+        $ cel_dia = (3, "domingo")
         $ rw_lig_menus(["tenho que ir"])
         run Call("rw_lig_cena", "ligacao_vo_s3")
         advance until screen "ligacao_tocando"
@@ -420,6 +503,7 @@ testsuite evo_ligacoes:
     testcase uma_ligacao_de_cada_vez:
         $ rw_lig_preparar("startup", 4)
         $ ligacoes, vo_ligacao, contato_vo = {"vo_s3": "perdida"}, "perdida", True
+        $ cel_dia = (4, "quinta")
         assert eval vo_pode_ligar()
         $ rw_lig_menus("primeira")
         run Call("rw_lig_cena", "ligacao_lorena_s4")
@@ -530,6 +614,136 @@ testsuite evo_ligacoes:
         click "Seguir"
         pause until "Fala de depois."
 
+
+    # Toda cena em que o telefone de quem joga toca está em LIGACOES ou em CHAMADAS.
+    testcase toda_chamada_tem_dia:
+        $ rw_lig_tocam, rw_lig_falam = rw_lig_cenas()
+        $ rw_lig_tabela = {c["label"] for c in CHAMADAS.values()}
+        $ print("rw_lig_tocam %r\nrw_lig_falam %r" % (sorted(rw_lig_tocam), sorted(rw_lig_falam)))
+        $ rw_lig_suas = tuple("ligacao_" + l for l in LIGACOES) + ("ligacao_de_volta", "vo_conversa")
+        assert eval {l for l in rw_lig_tocam if not l.startswith(rw_lig_suas)} == rw_lig_tabela
+        assert eval {l for l in rw_lig_falam - rw_lig_tabela if not l.startswith(rw_lig_suas + RW_LIG_DE_OUTROS)} == set()
+
+    # O dia de cada chamada fora de LIGACOES é dela antes de tocar: o botão da Vó já não liga.
+    testcase dia_reservado_antes_de_tocar:
+        parameter dado = [("startup", "joice_st_s3", 3), ("saude", "joice_sa_s5", 5), ("startup", "tomas_copa", 5), ("saude", "tomas_copa", 5),
+                          ("corporativo", "tomas_copa", 5), ("startup", "joice_encontro", 4), ("saude", "joice_encontro", 4), ("corporativo", "joice_encontro", 4)]
+        $ rw_lig_preparar(dado[0], dado[2])
+        $ contato_vo, vo_ligacao, joice_conhecida, joice_celular, gente_copa = True, "perdida", dado[1] != "tomas_copa", {}, {}
+        $ rw_lig_na, gente_na_copa = gente_na_copa, rw_lig_joice_aceita
+        $ rw_lig_feito = {"programa": "cinema", "hora": "sabado_noite", "objeto": "nada", "semana": 4, "fim": "namoro", "lembrancas": []}
+        # Encontro no domingo da 4: na 5 a Vó ainda espera. Depois do sim, encontro_marcado já é None.
+        $ encontros_feitos = [rw_lig_feito if dado[1] == "joice_encontro" else dict(rw_lig_feito, hora="domingo_manha")]
+        $ namoro_estado = "namoro"
+        $ rw_lig_data = chamada_dia(dado[1])
+        assert eval rw_lig_data and rw_lig_data[0] == dado[2] and ligacoes_dias == []
+        $ cel_dia = rw_lig_data
+        assert eval ligacao_hoje() == rw_lig_data and vo_espera() and not vo_pode_ligar()
+        # Num dia que a história não diz, também não: pode ser esse mesmo.
+        $ cel_dia = (dado[2], None)
+        assert eval vo_espera() and not vo_pode_ligar()
+        # Num dia sem dono, dá.
+        $ cel_dia = (dado[2], "terca")
+        assert eval vo_pode_ligar()
+        $ gente_na_copa = rw_lig_na
+
+    # Depois do sim, no ponto: o celular está na mão, mas a noite é de Joice, que ainda vai ligar.
+    testcase vo_no_ponto_de_onibus:
+        parameter rota = ["startup", "saude"]
+        $ rw_lig_preparar(rota, 4)
+        $ rw_lig_na_mochila()
+        $ rw_lig_aceita, encontro_joice_aceita = encontro_joice_aceita, rw_lig_joice_aceita
+        $ joice_conhecida, joice_projetos, amizade_joice = True, {}, 10
+        $ contato_vo, vo_ligacao, agenda_semana_atual, cel_dia = True, "perdida", 3, (3, "domingo")
+        $ ligacao_anotar("vo_s3", "perdida")
+        $ agenda_semana_atual, cel_dia = 4, (4, "sabado")
+        $ encontro_marcado = {"programa": "cinema", "hora": "sabado_noite", "objeto": "nada", "semana": 4}
+        $ renpy.show_screen("inventory_button")
+        $ renpy._rw_lig_toques, renpy._rw_lig_livres = [], []
+        $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você."], mapa="pular")
+        $ renpy._rw_lig_ate_o_ponto = True
+        run Call("rw_lig_cena", "encontro_joice")
+        pause until "O ponto está vazio" timeout 120
+        assert eval namoro_estado == "namoro"
+        $ encontro_joice_aceita = rw_lig_aceita
+        assert eval encontro_marcado is None and ligacao_hoje() == (4, "sabado")
+        pause 0.6
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        click id "celular_app_contatos"
+        pause until screen "app_contatos"
+        click id "contatos_aba_recentes"
+        pause 0.2
+        click id "ligacao_vo_s3"
+        pause 0.3
+        assert id "ligacao_outro_dia"
+        assert not id "ligacao_ligar"
+        screenshot rw_insp.cap("vo_no_ponto_" + rota, False)
+        keysym "K_ESCAPE"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until eval renpy.context_nesting_level() == 0
+        pause 0.3
+        pause until "O ponto está vazio"
+        $ rw_lig_menus("primeira")
+        advance until "Depois da cena." timeout 90
+        assert eval len(renpy._rw_lig_toques) == 1 and renpy._rw_lig_toques[0][0] == (4, "sabado")
+        assert eval rw_lig_dois_no_dia() == []
+        $ cel_dia = (4, "domingo")
+        assert eval vo_pode_ligar()
+
+    # Sexta da semana 5, às 9h08: a impressora do ateliê ainda vai tocar à tarde.
+    testcase vo_na_manha_da_impressora:
+        parameter conhece = [True, False]
+        $ rw_lig_preparar("saude", 5)
+        $ rw_lig_na_mochila()
+        $ joice_conhecida, joice_celular = conhece, {}
+        $ contato_vo, vo_ligacao, agenda_semana_atual, cel_dia = True, "perdida", 3, (3, "domingo")
+        $ ligacao_anotar("vo_s3", "perdida")
+        $ agenda_semana_atual = 5
+        $ encontros_feitos = [{"programa": "praca", "hora": "domingo_manha", "objeto": "nada", "semana": 4, "fim": "calma", "lembrancas": []}]
+        $ renpy.show_screen("inventory_button")
+        $ renpy._rw_lig_toques, renpy._rw_lig_livres = [], []
+        run Call("rw_lig_cena", "scene_16_reuniao_gerenciamento")
+        advance until "O novo dia começa"
+        assert eval ligacao_hoje() == (5, "sexta") and (game_hour, game_minute) == (9, 8)
+        pause 0.6
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        click id "celular_app_contatos"
+        pause until screen "app_contatos"
+        click id "contatos_aba_recentes"
+        pause 0.2
+        click id "ligacao_vo_s3"
+        pause 0.3
+        if eval conhece:
+            assert id "ligacao_outro_dia"
+            assert not id "ligacao_ligar"
+            screenshot rw_insp.cap("vo_na_impressora", False)
+        else:
+            # Sem Joice, ninguém mais liga nessa sexta.
+            assert id "ligacao_ligar"
+        keysym "K_ESCAPE"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until eval renpy.context_nesting_level() == 0
+        pause 0.3
+        pause until "O novo dia começa"
+        # O quadro da reunião fica com o piloto.
+        $ renpy._rw_lig_ditas = []
+        $ autopiloto.ligar("saude", "primeira")
+        pause until eval any("A reunião termina" in d for d in renpy._rw_lig_ditas) timeout 120
+        $ autopiloto.desligar()
+        $ renpy._rw_lig_ditas = None
+        assert eval [t[0] for t in renpy._rw_lig_toques] == ([(5, "sexta")] if conhece else [])
+        assert eval rw_lig_dois_no_dia() == []
+
     # Um dia, uma ligação, nos dois sentidos: quem liga na sexta e o encontro marcado reservam o dia antes de tocar.
     testcase dia_de_cada_um:
         parameter dado = [("startup", "lorena_s4"), ("saude", "heitor_s4"), ("corporativo", "jorge_s4")]
@@ -632,12 +846,12 @@ testsuite evo_ligacoes:
         click id "ligacao_nao"
         advance until "Depois da cena."
         assert eval (rw_lig_linha("vo_s3")["semana"], rw_lig_linha("vo_s3")["hora"]) == (3, "10:05")
-        $ agenda_semana_atual, cel_dia = 4, None
+        $ agenda_semana_atual, cel_dia = 4, (4, "quinta")
         $ game_hour, game_minute = 18, 20
         $ rw_lig_menus("primeira")
         run Call("rw_lig_volta")
         advance until "Voltou."
-        assert eval (rw_lig_linha("vo_s3")["semana"], rw_lig_linha("vo_s3")["hora"], rw_lig_linha("vo_s3")["dia"]) == (4, "18:20", None)
+        assert eval (rw_lig_linha("vo_s3")["semana"], rw_lig_linha("vo_s3")["hora"], rw_lig_linha("vo_s3")["dia"]) == (4, "18:20", "quinta")
         assert eval rw_lig_linha("vo_s3")["tipo"] == "feita" and len(rw_ligacoes) == 1
 
     # Encontro com Joice no dia da ligação: a ligação cede o dia, o encontro fica e o relógio não volta.
@@ -1125,14 +1339,14 @@ testsuite evo_ligacoes_percurso:
 
     after testcase:
         $ autopiloto.desligar()
-        $ renpy._rw_lig_ditas = None
+        $ renpy._rw_lig_ditas = renpy._rw_lig_toques = renpy._rw_lig_marca = None
         $ _preferences.text_cps, _preferences.transitions, persistent.im_pular = renpy._rw_lig_prefs
 
     testcase percurso:
         parameter rota = ["startup", "saude", "corporativo"]
         parameter atende = [True, False]
         $ autopiloto.ligar(rota, "primeira" if atende else "ultima", forcar=["E o total, mudou?"] if atende else [], mapa="pular", joice=atende)
-        $ renpy._rw_lig_ditas, renpy._rw_lig_livres = [], []
+        $ renpy._rw_lig_ditas, renpy._rw_lig_livres, renpy._rw_lig_toques = [], [], []
         run Start()
         pause until eval autopiloto.terminou() timeout 900
         assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
@@ -1141,3 +1355,22 @@ testsuite evo_ligacoes_percurso:
         $ renpy.log("rw_lig_livres %s %r" % (rota, list(dict.fromkeys(renpy._rw_lig_livres))))
         assert eval atende or any(s == 4 and livre for s, _d, livre in renpy._rw_lig_livres)
         assert eval not any(livre for s, d, livre in renpy._rw_lig_livres if (s, d) == (4, "sexta"))
+        $ print("rw_lig_toques %s %s %r" % (rota, atende, renpy._rw_lig_toques))
+        assert eval rw_lig_dois_no_dia() == []
+
+    # A partida inteira de quem recusou a Vó e começou a namorar na semana 4: todas as chamadas, as de Joice também.
+    testcase percurso_com_joice:
+        parameter rota = ["startup", "saude", "corporativo"]
+        parameter hora = ["sabado_noite", "domingo_manha"]
+        $ rw_lig_aceita, encontro_joice_aceita = encontro_joice_aceita, rw_lig_joice_aceita
+        $ autopiloto.ligar(rota, "ultima", forcar=["Quero namorar você."], mapa="pular", joice=True)
+        $ renpy._rw_lig_ditas, renpy._rw_lig_livres, renpy._rw_lig_toques, renpy._rw_lig_marca = [], [], [], hora
+        run Start()
+        pause until eval autopiloto.terminou() timeout 900
+        $ encontro_joice_aceita = rw_lig_aceita
+        $ print("rw_lig_joice %s %s toques %r livres %r" % (rota, hora, renpy._rw_lig_toques, list(dict.fromkeys(renpy._rw_lig_livres))))
+        assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
+        assert eval namoro_estado == "namoro" and any(d == (4, hora.split("_")[0]) for d, _q, _p in renpy._rw_lig_toques)
+        assert eval rw_lig_dois_no_dia() == []
+        # A conversa da Vó não se perde: sobra dia livre na semana 4.
+        assert eval any(s == 4 and livre for s, _d, livre in renpy._rw_lig_livres)

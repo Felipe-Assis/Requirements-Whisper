@@ -45,3 +45,19 @@ init 6 python:
             texto=_("Ingrid está ligando. A luz já está apagada."),
             resumo={"": _("Ela ligou para saber quem ainda estava de pé."), "perdida": _("Era para ninguém atender mesmo.")}),
     }
+
+    # O telefone de quem joga também toca fora de LIGACOES, sem passar por Recentes. Toda cena que chama
+    # chamada_recebida_entrada ou chamada_feita_entrada entra aqui (o caso toda_chamada_tem_dia acusa a que faltar).
+    # label: a cena. rota: None vale para as três. dia: (semana, dia), ou uma função que devolve isso, ou None
+    # enquanto a chamada não está prevista nesta partida. O dia fica reservado assim que a função o diz.
+    CHAMADAS = {
+        "sa_recepcao": dict(label="saude_telefone", rota="saude", dia=(1, "primeiro_dia")),
+        "joice_st_s3": dict(label="joice_cel_st_s3", rota="startup", dia=lambda: (3, "segunda") if joice_conhecida else None),
+        "joice_sa_s5": dict(label="joice_cel_sa_s5", rota="saude", dia=lambda: (5, "sexta") if joice_conhecida else None),
+        "tomas_copa": dict(label="gente_copa_pedido", rota=None, dia=lambda: gente_copa_dia()),
+        # Do convite até o sim, é o encontro; depois do sim, é a ligação de quando vocês chegam em casa.
+        "joice_encontro": dict(label="encontro_ligacao", rota=None, dia=lambda: encontro_dia_reservado()),
+        "bia_plantao": dict(label="st_plantao_quarta", rota="startup", dia=(8, "quarta")),
+        # A história não diz o dia da entrega na Saúde.
+        "michelle_entrega": dict(label="scene_20_deploy_final", rota="saude", dia=(8, None)),
+    }
