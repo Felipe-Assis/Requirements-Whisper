@@ -932,3 +932,18 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > Eu acho que vou aprovar logo os sons, pois esta demorando muito ja. se precisar, eu mando refazer alguma parte do audio depois
 
 **Aprovado.** As vozes publicadas (838 falas), a Claire e os sons novos entram como estão. A lista de falas para ele escutar deixa de ser etapa antes da publicação, e a frente `evo/escuta` foi encerrada. Se ele pedir, refaz-se só o trecho apontado: por isso as matrizes, as receitas de `docs/vozes/` e os modelos locais ficam guardados.
+
+## Ideia: aparelhos em pé para quem joga no celular, 01/01/2027
+
+> Um detalhe para quem for jogador pelo celular, o jogo é jogador na horizontal né. mas nas cenas em q o smartphone aparece dentro do jogo, a repplica do smartphone pode ficar pequena, nao? Poderia ter uma opcao de girar automaticamente nos casos em q estiver no celular (tela pequena) e as partes em q abre notebook e smartphone cobrir a tela inteira na vertical? Nao precisa fazer agora, é apenas uma pergunta
+
+**Anotada para depois da 2.0.0. Não implementar sem ele mandar.** Medido no pacote web 2.0.0, com um celular simulado de 844 x 390: o aparelho usa 96% da altura e 34% da largura do jogo. Com o celular em pé, o jogo inteiro encolhe e vira uma faixa no meio; se só o aparelho ocupasse a tela, ele ficaria cerca de 1,7 vez maior que deitado. O navegador não gira a tela sozinho em todo celular (o iPhone não deixa), então a pessoa teria de virar o aparelho. O notebook é largo e continua melhor deitado.
+
+> Ok, estou preocupado com a acessibilidade, principalmente no celular q tem tela menor e como o jogo se traduz para esse meio. Poderia ter a opcao de virar a tela quando tivesse as interacoes com o celular (opcional talvez, podendo o automatico ser habilitado nas configs). E outra coisa, como funciona o scroll dentro do jogo? Serve o gesto que nem em um aparelho para arrastar pra baixo em uma tela tipo a de contatos? Ou teria q ser exatamente na scrollbar?
+
+**Pedido para a 2.0.1 (celular), 01/01/2027.** Medido no pacote web 2.0.0 com celular simulado de 844 x 390:
+
+- Arrastar a lista de contatos com o dedo rola, sem precisar da barra (0 para 446 em um arrasto).
+- Dois arrastos da lista de contatos falharam: um logo depois de abrir (0 para 0) e um muito rápido, de cerca de 0,1 s (446 para 446). Os outros seis rolaram. Causa ainda não conhecida.
+- 138 áreas que rolam aceitam o dedo. Seis só têm barra ou roda do mouse: `jogo_tapa.rpy` (bilhete), `kanban_granago.rpy` (duas), `learning_activities.rpy` (duas), `rastreabilidade.rpy`.
+- Falta: smartphone do jogo em pé, com opção nas Preferências; aviso de virar o celular; conferir tamanho de letra e de botão em tela pequena. Falta também testar em aparelho real.
