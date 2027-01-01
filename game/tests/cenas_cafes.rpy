@@ -132,7 +132,7 @@ testsuite cenas_cafes:
         advance until "E eu tô de olho na sobremesa"
         pause 0.6
         $ me_foto("refeitorio-5")
-        advance until "Hora de voltar"
+        advance until "abre o rascunho da manhã"
         assert eval frente_cenario() != "refeitorio_tarde_perto" and not cam_ativo
 
     testcase deploy_na_pausa:
