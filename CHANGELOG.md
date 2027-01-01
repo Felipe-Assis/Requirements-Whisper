@@ -1,5 +1,8 @@
 # Operações
 
+2027-01-01 16:45 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | a02e34aee | itch.io: 2.0.1 no ar em web (compilação 3027907, 16:40), Windows (3028028), Linux (3028093) e macOS (3028113). Página com banner, fundos, capa e capturas novas, enviados pelo dono.
+2027-01-01 16:45 -03 | Claude Code (coordenação) e frentes celular-pe, web-retoma, abertura-201, capa-itch, revisão rev-201 | Claude Opus 5.6, GPT-6.3-Astra, revisão GPT-6.2-Sol | — | b3d53eedb → 4e6faa79f (main) | Versão 2.0.1 junta à main: smartphone do jogo em pé, rolagem com o dedo em qualquer ponto, download que continua de onde parou, vagas com o mesmo destaque, notebook na mesa e cartão da Joice sem cobrir respostas.
+2027-01-01 16:10 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 61dbed4f9 | GitHub: main enviada, 930 commits.
 2027-01-01 14:53 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 9f1038586 | itch.io: macOS 2.0.0 (compilação 3025676) no ar. Os três downloads da página são 2.0.0.
 2027-01-01 14:51 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 9f1038586 | itch.io: Windows 2.0.0 (compilação 3025002) e Linux 2.0.0 (3025362) no ar; macOS 2.0.0 (3025676) enviado, em processamento no itch.io.
 2027-01-01 14:18 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 05dfd20eb, 9f1038586 | itch.io, canal web: 2.0.0 (compilação 3024764, 13:51) e 2.0.0-1 (compilação 3025318), que retoma o download quando a conexão cai. Windows, Linux e macOS 2.0.0 em envio desde 14:00.
