@@ -1,0 +1,187 @@
+# A ladeira em movimento. As capturas e a medida são optativas: RW_INSPECAO_DIR recebe os quadros, e
+# RW_AR_CENAS escolhe os lugares (separados por vírgula).
+#   $ vez.sh python renpy.py <cópia> test ar_ladeira_capturas --savedir <pasta>
+init python:
+    import os as _ar_os
+
+    AR_PROVAS = {
+        # nome: (plano, luz, argumentos do plano, câmera de partida, câmera de chegada, gente)
+        "largo_dia": ("favor_ladeira_largo", "", {}, None, None, None),
+        "largo_dourada": ("favor_ladeira_largo", "_dourada", {}, None, None, None),
+        "largo_noite": ("favor_ladeira_largo", "_noite", {}, None, None, None),
+        "pipa": ("favor_ladeira_largo", "", {}, (0.66, 0.2, 2.4), None, None),
+        "escada_dia": ("ladeira_escada", "", {"giz": "inteiro"}, None, None, "dupla"),
+        "escada_dourada": ("ladeira_escada", "_dourada", {"giz": "inteiro"}, None, None, "dupla"),
+        "laje_dia": ("ladeira_laje", "", {"dupla": False, "curva": True}, (0.40, 0.45, 1.20), (0.51, 0.49, 1.09, 5.0), "costas"),
+        "laje_dourada": ("ladeira_laje", "_dourada", {"dupla": False, "curva": True}, (0.40, 0.45, 1.20), (0.51, 0.49, 1.09, 5.0), "costas"),
+        "laje_perto": ("ladeira_laje", "", {"dupla": False, "curva": True}, (0.51, 0.49, 1.09), (0.70, 0.34, 1.20, 2.0), "costas"),
+        "janela_dia": ("ladeira_janela", "", {"aceno": True}, None, None, None),
+        "janela_dourada": ("ladeira_janela", "_dourada", {"aceno": True}, None, None, None),
+        "balcao_dia": ("ladeira_balcao", "", {}, None, None, None),
+        "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
+        "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
+        "rente_dourada": ("ladeira_rente", "_dourada", {"pingo": True}, None, None, None),
+    }
+
+    # O acontecimento que cada filme mostra.
+    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho"}
+
+    class ArGravador(object):
+        """Cada foto adianta o jogo 1/15 de segundo: o filme não depende da velocidade da máquina."""
+        passo = 1 / 15.0
+        fotos = None
+
+        def inicia(self, nome, quadros=75):
+            nucleo = renpy.display.core
+            self.nome, self.quadros, self.fotos = nome, quadros, []
+            self.agora, self.original = nucleo.get_time(), nucleo.get_time
+            nucleo.get_time = lambda: self.agora
+
+        def termina(self):
+            if self.fotos is None:
+                return
+            renpy.display.core.get_time = self.original
+            pasta = _ar_os.path.join(_ar_os.environ["RW_INSPECAO_DIR"], self.nome)
+            _ar_os.makedirs(pasta, exist_ok=True)
+            for n, foto in enumerate(self.fotos):
+                with open(_ar_os.path.join(pasta, "%03d.png" % n), "wb") as f:
+                    f.write(foto)
+            self.fotos = None
+
+        def __call__(self):
+            if self.fotos is None or len(self.fotos) >= self.quadros:
+                return
+            tela = renpy.display.interface
+            if tela.frame_time != self.agora:
+                tela.force_redraw = True
+                return
+            # A foto em tamanho real sai no meio do filme.
+            inteira = len(self.fotos) == self.quadros // 2 and _ar_os.environ.get("RW_INSPECAO_DIR")
+            if inteira:
+                with open(_ar_os.path.join(inteira, self.nome + ".png"), "wb") as f:
+                    f.write(renpy.screenshot_to_bytes(None))
+            self.fotos.append(renpy.screenshot_to_bytes((960, 540)))
+            self.agora += self.passo
+            if len(self.fotos) == self.quadros and self.nome != "chegada":
+                renpy.end_interaction(True)
+            tela.force_redraw = True
+
+    renpy._ar_gravador = ArGravador()
+    config.periodic_callbacks.append(renpy._ar_gravador)
+
+    def ar_prova_monta(nome):
+        plano, luz, k, parte, chega, gente = AR_PROVAS[nome]
+        favor_cena_limpar()
+        cam25_corta()
+        renpy.scene()
+        renpy.show("bg " + plano + luz, what=ladeira_fundo(plano, luz, **dict(k)))
+        if parte:
+            ladeira_foco(*parte, t=0)
+        if gente == "costas":
+            renpy.show("samuel costas", at_list=[ROBO_SAMUEL_LAJE])
+            renpy.show("yasmin costas", at_list=[ROBO_YASMIN_LAJE])
+        elif gente == "dupla":
+            renpy.show("yasmin neutral", at_list=[ROBO_YASMIN_LADO])
+            renpy.show("samuel neutral", at_list=[ROBO_SAMUEL])
+        if chega:
+            ladeira_foco(*chega[:3], t=chega[3])
+
+label ar_prova_filma:
+    window hide
+    $ quick_menu = show_clock = inventory_enabled = False
+    python hide:
+        for nome in (_ar_os.environ.get("RW_AR_CENAS") or ",".join(AR_PROVAS)).split(","):
+            if nome in AR_PROVAS:
+                ar_prova_monta(nome)
+                if "ar_dispara" in globals():
+                    ar_recomeca()
+                    ar_dispara(AR_FILMA.get(nome))
+                renpy._ar_gravador.inicia(nome)
+                renpy.pause(600)
+                renpy._ar_gravador.termina()
+    if "chegada" in _ar_os.environ.get("RW_AR_CENAS", "chegada"):
+        $ ladeira_chegou = False
+        $ renpy.scene()
+        $ renpy.show("bg black")
+        $ renpy._ar_gravador.inicia("chegada", 90)
+        call ladeira_chegada from _ar_prova_chegada
+        $ renpy._ar_gravador.termina()
+    "Fim do filme."
+    return
+
+init python:
+    def ar_prova_sorteio():
+        """Uma hora de relógio, a 10 quadros por segundo: [(nome, começo, fim)]."""
+        acaso, dura, feitos = ArAcaso(), {"a": 5.0, "b": 2.0, "c": 8.0}, []
+        for quadro in range(36000):
+            nome, s = acaso.passa("lugar", dura, quadro / 10.0)
+            if nome and (not feitos or feitos[-1][0] != nome or quadro / 10.0 - s > feitos[-1][1] + 1):
+                feitos.append([nome, quadro / 10.0 - s, 0])
+            if nome:
+                feitos[-1][2] = quadro / 10.0
+        return feitos
+
+    def ar_pecas(d=None):
+        """As peças de ar que estão no fundo de agora."""
+        fila, achadas = [d or renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")], []
+        while fila:
+            d = fila.pop()
+            d = getattr(d, "_target", lambda: d)()
+            if isinstance(d, RwCamada):
+                achadas.append(d)
+            fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
+        return achadas
+
+label ar_prova_cena(nome):
+    $ ar_prova_monta(nome)
+    "Cena montada."
+    return
+
+testsuite ar_ladeira:
+    before testcase:
+        $ _test.timeout = 20
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ _preferences.text_cps = 0
+    testcase sorteio:
+        $ feitos = ar_prova_sorteio()
+        # O primeiro entre 4 e 10 s; depois, de 15 a 60 s entre o fim de um e o começo do outro; nunca o mesmo duas vezes.
+        assert eval 4 <= feitos[0][1] <= 10.1
+        assert eval all(14.8 <= b[1] - a[2] <= 60.3 for a, b in zip(feitos, feitos[1:]))
+        assert eval all(a[0] != b[0] for a, b in zip(feitos, feitos[1:]))
+        assert eval {f[0] for f in feitos} == {"a", "b", "c"}
+        assert eval len({round(b[1] - a[2]) for a, b in zip(feitos, feitos[1:])}) > 12
+    testcase acontecimento:
+        run Start()
+        pause until screen "say"
+        run Jump("ar_prova_largo")
+        pause until "Cena montada."
+        pause 0.5
+        $ pecas = ar_pecas()
+        assert eval len(pecas) >= 10
+        assert eval not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
+        $ ar_dispara("rajada")
+        pause 0.4
+        assert eval AR_ACASO.nome == "rajada"
+        # Com o movimento desligado nada é sorteado.
+        $ persistent.vida_movimento = False
+        assert eval ar_acontece("ladeira_largo_0", LADEIRA_ACASOS) == (None, 0.0)
+        $ persistent.vida_movimento = True
+
+label ar_prova_largo:
+    call ar_prova_cena("largo_dia") from _ar_prova_largo
+    return
+
+testsuite ar_ladeira_capturas:
+    enabled False
+    testcase filme:
+        $ _test.timeout = 400
+        $ persistent.vida_movimento = not _ar_os.environ.get("RW_AR_PARADO")
+        $ _preferences.transitions = 2
+        $ _preferences.text_cps = 0
+        run Start()
+        pause until screen "say"
+        $ set_time(16, 0)
+        run Jump("ar_prova_filma")
+        pause until "Fim do filme." timeout 390
+        $ _test.timeout = 5
