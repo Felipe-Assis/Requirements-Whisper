@@ -48,7 +48,7 @@ init python:
                            _("Salve sem o CPF e veja quando o aviso aparece."),
                            _("Deixe a conexão cair no meio da ficha.")])
         if desde == 1:
-            # A equipe só fica sabendo de como o antigo falha na entrevista da semana 2.
+            # Na semana 1 a equipe só ouviu a recepção pelo telefone. O sistema antigo se abre quando as médicas mostram, na 2.
             return [antigo, pagina] if contato_doutora_2 else [pagina]
         decisao = _("Pelo que você viu na recepção, a ficha entra sem CPF.") if fase["provisorio"] else None
         if desde == 3:

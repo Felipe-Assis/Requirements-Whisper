@@ -37,7 +37,7 @@ screen joice_caderno():
         xsize 1540 ysize 970
         vbox:
             spacing 18
-            use painel_cabecalho(_("Caderno de Joice"), Return(), "joice_caderno_fechar", _("Voltar à conversa (Esc)"), foco=True)
+            use painel_cabecalho(_("Caderno da Joice"), Return(), "joice_caderno_fechar", _("Voltar à conversa (Esc)"), foco=True)
             viewport:
                 style_prefix "nb"
                 ysize (696 if tem_pagina else 800)

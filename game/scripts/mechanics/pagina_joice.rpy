@@ -458,7 +458,7 @@ screen pagina_painel():
             background Solid("#1f3a4d")
             padding (28, 14)
             xysize (1360, 86)
-            text (__("Lojinha de Joice") + " · " + __(painel_dia_nome(e))) size (tam + 3) color "#ffffff" bold True yalign 0.5
+            text (__("Lojinha da Joice") + " · " + __(painel_dia_nome(e))) size (tam + 3) color "#ffffff" bold True yalign 0.5
             textbutton (__("Fechar o dia") if not e["caixa"] else __("Fechar o dia (faltam {n})").format(n=len(e["caixa"]))):
                 id "painel_fechar"
                 style "nb_botao"

@@ -237,6 +237,9 @@ testsuite evo_lancamento:
         assert eval st_bastao_marcas == ("pico", "tunel") and rw_bastao_ler() == ()
         $ renpy.unlink_save("rw_j14")
         click id "st_bastao_colar"
+        pause until screen "say"
+        # A cena da Startup pergunta só se colou. Nas outras rotas a tela devolve os avisos.
+        assert eval _return is True
         advance until "fim do papel"
         assert eval rw_bastao_ler() == ("pico", "tunel")
 

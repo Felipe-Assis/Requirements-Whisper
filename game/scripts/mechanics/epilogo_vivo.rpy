@@ -495,6 +495,10 @@ screen epilogo_painel(tipo):
                 hbox:
                     spacing 20
                     box_wrap True
+                    textbutton _("Abrir a Mesa"):
+                        style "nb_botao"
+                        id "epi_mesa"
+                        action [SetDict(rw_notebook_lugar, "aba", "mesa"), Show("notebook_registros")]
                     textbutton _("Abrir a demonstração completa"):
                         style "nb_botao"
                         id "epi_demonstracao"

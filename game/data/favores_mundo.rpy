@@ -223,7 +223,7 @@ init 5 python:
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
-        ("concurso_joice", "relato"): {"titulo": _("Receber o relato de Joice"), "semana_min": 8, "semana_max": 8,
+        ("concurso_joice", "relato"): {"titulo": _("Receber o relato da Joice"), "semana_min": 8, "semana_max": 8,
                                       "lugar": "predio_projeto", "minutos": 15, "energia": 0},
     }
     # Sessões independentes: a missão e a visita da cabine continuam únicas.
