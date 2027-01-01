@@ -117,8 +117,9 @@ init python:
             partes.extend([(x, y), Solid(cor, xysize=(w, h))])
             if borda:
                 partes.extend([(x, y + h - 2), Solid(borda, xysize=(w, 2))])
+        fonte = gui.sgc_text_font if rota == "corporativo" and not depois else gui.aparelho_text_font
         def texto(x, y, t, tam=28, cor="#1c2733", negrito=False, larg=900):
-            partes.extend([(x, y), Text(__(t), size=tam, color=cor, bold=negrito, xmaximum=larg, substitute=False, font=gui.interface_text_font)])
+            partes.extend([(x, y), Text(__(t), size=tam, color=cor, bold=negrito, xmaximum=larg, substitute=False, font=fonte)])
         if rota == "startup":
             linhas = linhas or st_amostra_granago("duplicado")
             if depois:
@@ -288,7 +289,7 @@ screen print_riscado():
                 text _("Risque onde está o problema, com o mouse ou o dedo. Ou escolha aqui:") style "app_painel_texto" size tam xsize 500
                 for aid, nome, _r, _q, _t in areas:
                     textbutton nome:
-                        style "painel_botao"
+                        style "app_nb_painel_botao"
                         xsize 500
                         text_size tam
                         id ("print_area_" + aid)
@@ -297,19 +298,19 @@ screen print_riscado():
                 if riscos:
                     text __("Você marcou: {area}").format(area=__(nome_area)) style "app_painel_texto" size tam xsize 500 id "print_marcou" substitute False
                     textbutton _("Mandar no grupo"):
-                        style "painel_principal"
+                        style "app_nb_painel_principal"
                         xsize 500
                         text_size tam
                         id "print_mandar"
                         action Function(ui_manter_tela, print_mandar)
                     textbutton _("Apagar o risco"):
-                        style "painel_botao"
+                        style "app_nb_painel_botao"
                         xsize 500
                         text_size tam
                         id "print_apagar"
                         action Function(ui_manter_tela, print_mudar, riscos=[], area=None)
                 textbutton _("Agora não"):
-                    style "painel_botao"
+                    style "app_nb_painel_botao"
                     xsize 500
                     text_size tam
                     id "print_nao"
@@ -325,7 +326,7 @@ screen print_riscado():
                         text im_nome(quem) style "app_painel_texto" size tam bold True substitute False
                         text "“%s”" % __(resposta) style "app_painel_texto" size tam xsize 400 id "print_resposta" substitute False
                 textbutton _("Voltar"):
-                    style "painel_principal"
+                    style "app_nb_painel_principal"
                     xsize 500
                     text_size tam
                     id "print_fechar"

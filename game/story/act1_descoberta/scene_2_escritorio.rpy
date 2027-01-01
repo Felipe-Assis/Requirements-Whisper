@@ -150,7 +150,7 @@ label scene_2_escritorio:
         call saude_telefone from _s2_saude_telefone
 
         "{i}Muita gente se apresentou em pouco tempo. Você guardou quatro nomes e torce para lembrar dos outros.{/i}" id scene_2_escritorio_abed9258
-        "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}" id scene_2_escritorio_44f0cf31
+        "{i}O começo da tarde passa entre senhas, pastas do drive e um quadro do Trello com mais colunas do que você esperava. Você arrasta a barra até o canto direito da tela. Tem mais duas.{/i}" id scene_2_escritorio_44f0cf31
         $ rw_app_apresentar("chegada_saude", "saude", 1)
         $ advance_minutes(30)
 

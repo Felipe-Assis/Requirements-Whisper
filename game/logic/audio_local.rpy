@@ -637,13 +637,16 @@ init 20 python:
         return path in (RW_AUDIO_ASSETS["ambience"][k] for k in
                         ("ladeira", "sala_robo", "padaria", "campo_sabado", "pia_louca"))
 
-    def rw_audio_telas(tags):
+    def rw_audio_telas(tags, foto_pelo_app=False):
         # A troca de página ou de fase não fecha e reabre o mesmo aparelho ou jogo.
         grupos = set()
+        # foto_capturar faz uma interação sem telas antes de desenhar o visor.
+        if foto_pelo_app:
+            grupos.add("celular")
         for tag in tags:
             if tag == "joguinhos":
                 grupos.add("celular" if hasattr(store, "cel_direto") else "atividade")
-            elif tag in ("celular_inicio", "contacts", "chat_with_backend", "app_notas"):
+            elif tag in ("celular_inicio", "contacts", "chat_with_backend", "app_notas", "app_fotos"):
                 # A câmera também abre Notas diretamente, fora de celular_abrir.
                 grupos.add("celular")
             elif tag.startswith("app_"):
@@ -759,7 +762,7 @@ init 20 python:
                 elif renpy.music.get_playing(channel="rw_atmosphere"):
                     renpy.music.stop(channel="rw_atmosphere", fadeout=.6)
             store.rw_audio_context = context
-        rw_audio_telas(renpy.get_showing_tags("screens", sort=True))
+        rw_audio_telas(renpy.get_showing_tags("screens", sort=True), getattr(renpy.context(), "foto_pelo_app", False))
         achievements = set(getattr(store, "hud_conquistas_vistas", None) or ())
         if store.rw_audio_achievements is not None and achievements - store.rw_audio_achievements:
             rw_audio_ui("achievement_unlocked", 3)

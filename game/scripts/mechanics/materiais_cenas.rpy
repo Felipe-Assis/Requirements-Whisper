@@ -60,7 +60,7 @@ init python:
             (0, 0), localidade_material_projetado(folha, ((890, 553), (1026, 516), (1154, 553), (1015, 592)), (1672, 941)))
 
     def campus_aula_material():
-        quadro = Text(_("Aula aberta\n\nComparar · experimentar · escolher\n\nMensagem ≠ estado\nExemplos fictícios"), size=42, color="#465454", xmaximum=720)
+        quadro = Text(_("Aula aberta\n\nComparar · experimentar · escolher\n\nMensagem ≠ estado\nExemplos fictícios"), font="DejaVuSans.ttf", size=42, color="#465454", xmaximum=720)
         if campus_na_mesa():
             return localidade_material_projetado(quadro, ((1300, 150), (1440, 113), (1440, 335), (1300, 335)), (1672, 941))
         partes = [(0, 0), localidade_material_projetado(quadro, ((1003, 64), (1428, 56), (1428, 263), (1003, 271)), (1672, 941))]

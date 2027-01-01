@@ -330,7 +330,7 @@ label favor_plaquinha_conferir:
     show joice campus_neutral at g1_pe(1130, 0.58)
     $ trio_tela()
     $ g2_cam25_animal(0.62, 0.48, 1.10, t=2.0)
-    joice "Só o verso dá pra regravar hoje mesmo. Ainda bem que eu trouxe duas pra prova! Vou pôr o código novo nessa aqui, com o furo do outro lado."
+    joice "Só o verso dá pra gravar hoje mesmo. Ainda bem que eu trouxe outra, já com a frente pronta! Vou pôr o código novo nessa, com o furo do outro lado."
     $ g2_cam25_animal(0.42, 0.44, 1.10, t=2.0)
     favor_bento "Ainda bem que o telefone da frente funciona. Se fosse só o código, hoje ele ia tá perdido de verdade."
     favor_bento "Falta testar com pouca luz, molhada e com outro telefone, que o meu já sabe o caminho. Bora com o seu?"

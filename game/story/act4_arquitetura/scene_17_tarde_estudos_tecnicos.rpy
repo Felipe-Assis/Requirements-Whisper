@@ -90,8 +90,8 @@ label scene_17_tarde_estudos_tecnicos:
     else:
         $ total_perguntas = 2
 
-    "{i}No fim da página, você soma os acertos a lápis.{/i}" id scene_17_tarde_estudos_tecnicos_64fe4a48
-    "Você respondeu corretamente [total_acertos] de [total_perguntas] perguntas."
+    "{i}Você vira a folha de lado. Entre a última resposta e a borda ainda cabe uma conta.{/i}" id scene_17_tarde_estudos_tecnicos_64fe4a48
+    "{i}No fim da página, você soma os acertos a lápis. [total_acertos] de [total_perguntas].{/i}" id scene_17_tarde_estudos_tecnicos_a40f2d18
 
     if total_acertos == total_perguntas:
         "{i}Você fecha o notebook com a página de anotações cheia.{/i}" id scene_17_tarde_estudos_tecnicos_fa8cf975
@@ -142,7 +142,7 @@ label scene_17_tarde_estudos_tecnicos:
 
     call sa_equipe_avisos from _s17_avisos
     $ inventario.append("anotacoes_tecnicas")
-    "Você salva suas anotações, fecha o notebook e sente que tem base para os desafios dos próximos dias."
+    "{i}Você salva as anotações como “estudos_final”. Já existe um “estudos_final”. Você acrescenta um 2 e fecha o notebook.{/i}"
     call im_intermissao(5) from _im_saude_s5
     $ time_at_least(19, 10)
     $ set_available('all')

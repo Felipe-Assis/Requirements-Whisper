@@ -423,7 +423,7 @@ define ST_BRINDES = {
 init python:
     def st_papel(frase):
         return Fixed(Solid("#f7f1df"), Transform(Solid("#d8c58acc"), xysize=(44, 14), pos=(53, 0)),
-            Text(frase, size=15, color="#2b2438", text_align=0.5, xmaximum=136, align=(0.5, 0.62), outlines=[]), xysize=(150, 96))
+            Text(frase, font="DejaVuSans.ttf", size=15, color="#2b2438", text_align=0.5, xmaximum=136, align=(0.5, 0.62), outlines=[]), xysize=(150, 96))
 
 image st_papel_brinde = ConditionSwitch("st_brinde == 'mil'", st_papel(ST_BRINDES["mil"]),
     "st_brinde == 'time'", st_papel(ST_BRINDES["time"]), "True", st_papel(ST_BRINDES["bug"]))

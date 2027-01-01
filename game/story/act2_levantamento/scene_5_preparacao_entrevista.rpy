@@ -86,7 +86,7 @@ label scene_5_preparacao_entrevista:
 
     $ cidade_mostrar("campus")
     with fade
-    "{i}Vocês atravessam juntos a praça do campus até o Instituto, onde as médicas atendem. O clima é de leve tensão, mas também de expectativa pelo que você pode aprender hoje.{/i}"
+    "{i}Vocês atravessam a praça do campus a caminho do Instituto. Até a metade da praça, você ensaia a primeira pergunta em silêncio. Daí até a porta, tenta dizer a mesma coisa sem olhar o roteiro.{/i}"
     hide developer_requirements
 
     # Transição/padding antes da próxima cena

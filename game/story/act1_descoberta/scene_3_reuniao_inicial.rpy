@@ -12,7 +12,7 @@ label scene_3_reuniao_inicial:
     # ao fundo, e os colegas sentam em duas distâncias.
     scene bg sala_reunioes_tarde_equipe
     with corte_de_plano
-    "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}" id scene_3_reuniao_inicial_66d4badd
+    "{i}Ninguém sabe direito onde sentar. A cadeira mais perto da porta é a última a ser ocupada e sobra para você.{/i}" id scene_3_reuniao_inicial_66d4badd
     $ advance_minutes(5)
 
     # 1º bloco: developer_requirements + developer_ai

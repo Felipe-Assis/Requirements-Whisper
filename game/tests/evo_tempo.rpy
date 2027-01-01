@@ -10,7 +10,7 @@ init python:
         "scene_3_reuniao_inicial": "primeiro_dia",  # Segue scene_2_escritorio, na mesma tarde.
         "scene_16_reuniao_gerenciamento": "sexta",  # O cartão que abre a semana 5 diz sexta.
         "scene_19_testes_seguranca": "testes",  # O cartão que abre a semana 7 diz só "Testes".
-        "scene_21_avaliacao_final": "ultimo_dia",  # "O último dia começa."
+        "scene_21_avaliacao_final": "ultimo_dia",  # "No último dia, dá para ouvir"
         "scene_epilogo_conquistas_final": None,
     }
     # Na conta da central, "Sábado, 8h15" é a hora do chamado lido, não a da cena.

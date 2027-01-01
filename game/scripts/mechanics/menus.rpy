@@ -55,7 +55,7 @@ screen painel_cabecalho(titulo, voltar, ident, rotulo=None, foco=False):
         ysize 72
         hbox:
             yalign 0.5
-            spacing 16
+            spacing 40
             text titulo style "nb_titulo" yalign 0.5
             transclude
         textbutton (rotulo or _("Voltar (Esc)")):

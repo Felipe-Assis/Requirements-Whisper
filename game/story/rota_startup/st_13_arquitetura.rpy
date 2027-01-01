@@ -28,7 +28,8 @@ label st_13_arquitetura:
     with dissolve
     st_mentora "Eu vim só pra ouvir. Quero entender a causa antes de prometer qualquer coisa pra Bia."
     if st_escrita_concluida:
-        st_mentora "Ah, e a sua pergunta do mês fechado eu já mandei pra Bia. Ela quer que mude o total do mês em que gastou, não o de agora."
+        "{i}Você mostra à [NOME_ST_MENTORA] a pergunta do mês fechado. Ela manda a pergunta para [NOME_ST_ESTUDANTE]. A resposta chega antes de o café esfriar.{/i}"
+        st_mentora "Olha aí! Ela quer que mude o total do mês em que gastou, não o de agora."
 
     hide st_mentora
     hide st_mobile
@@ -63,7 +64,6 @@ label st_13_arquitetura:
     else:
         "{i}Você lembra das anotações sobre o ônibus e o sinal que some no túnel.{/i}"
     # O túnel, mostrado: o mesmo café com o sinal firme e com a resposta perdida na volta.
-    st_techlead "Fui olhar o registro daquele minuto e tinha dois pedidos iguais, com poucos segundos de diferença. O mesmo valor, a mesma descrição, o mesmo celular."
     if not renpy.is_skipping():
         st_mobile "Olha. Vou lançar o mesmo café nos dois celulares e cortar a rede só na volta."
         call teste_animado("st_duplicado") from _st13_teste_animado
@@ -80,6 +80,7 @@ label st_13_arquitetura:
     if not _st13_bancada:
         "{i}Davi corta a rede na volta, igual no túnel: o banco recebe o café, a resposta se perde, o app reenvia e o banco recebe o café outra vez. O total salta de R$ 5 para R$ 10.{/i}"
     $ cam25_foco(0.40, 0.34, 1.12, t=2.2)
+    st_techlead "Fui olhar o registro daquele minuto e tinha dois pedidos iguais, com poucos segundos de diferença. O mesmo valor, a mesma descrição, o mesmo celular."
     st_techlead "É isso aqui. O app enviou, a resposta se perdeu no caminho, e ele não tem como saber se o servidor recebeu. Na dúvida, manda de novo."
     st_techlead "Só que o servidor acha que cada envio é um gasto novo. É como pedir uma pizza, a ligação cair e você ligar de novo: se a pizzaria não perguntar o número do pedido, chegam duas."
     $ cam25_foco(0.76, 0.34, 1.10, t=1.6)

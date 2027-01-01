@@ -282,22 +282,22 @@ screen st_plantao_alcance():
             pos (70, 50)
             xsize 1480
             spacing 30
-            text (__("A versão {v} chegou a 1 em cada 10 pessoas").format(v=st_plantao["versao"])) style "doc_titulo"
+            text (__("A versão {v} chegou a 1 em cada 10 pessoas").format(v=st_plantao["versao"])) style "doc_titulo" font gui.aparelho_text_font
             hbox:
                 spacing 10
                 for i in range(10):
                     add rw_placa("#5b3bc4" if i == 0 else "#d9d5e6") xysize (139, 64)
-            text _("Quem ainda não recebeu continua como estava, sem o botão Excluir.") style "doc_texto" size tam
+            text _("Quem ainda não recebeu continua como estava, sem o botão Excluir.") style "doc_texto" font gui.aparelho_text_font size tam
             frame:
                 background Fixed(Solid("#ffffff"), Solid("#c98a00", xsize=8))
                 padding (34, 24)
                 xfill True
                 vbox:
                     spacing 10
-                    text _("Bia · agora há pouco") style "doc_secao" size tam
-                    text (_("“Cancelei, e o almoço sumiu mesmo assim.”") if st_plantao["versao"] == "A" else _("“Tenho dois almoços iguais. Qual ele vai apagar?”")) style "doc_texto" size (tam + 2)
-            text _("Nenhum outro relato até agora.") style "doc_meta" size tam
-            textbutton _("Repetir o que a Bia fez") style "doc_botao" text_size tam id "st_alcance_repetir" default_focus True action Return(True)
+                    text _("Bia · agora há pouco") style "doc_secao" font gui.aparelho_text_font size tam
+                    text (_("“Cancelei, e o almoço sumiu mesmo assim.”") if st_plantao["versao"] == "A" else _("“Tenho dois almoços iguais. Qual ele vai apagar?”")) style "doc_texto" font gui.aparelho_text_font size (tam + 2)
+            text _("Nenhum outro relato até agora.") style "doc_meta" font gui.aparelho_text_font size tam
+            textbutton _("Repetir o que a Bia fez") style "doc_botao" text_font gui.aparelho_text_font text_size tam id "st_alcance_repetir" default_focus True action Return(True)
 
 screen st_plantao_repetir():
     modal True

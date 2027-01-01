@@ -256,7 +256,7 @@ screen app_co_chamado(vista, tam, chamado):
     $ escrito = "" if celular else app_co_escrito(chamado)
     $ aviso = app_co_aviso(onde)
     $ leitura = fase["vpn"]["leitura"]
-    use produto_destaque("corporativo", onde["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam)
+    use produto_destaque("corporativo", onde["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam, fonte=gui.aparelho_text_font)
     frame:
         style "app_co_cartao"
         vbox:
@@ -284,7 +284,7 @@ screen app_co_chamado(vista, tam, chamado):
             xfill True
             text aviso style "app_compasso_texto" size tam bold True
     if aberto and "resolver" in fase["acoes"] and not celular and not chamado["reaberto"]:
-        use app_co_resolver(vista, tam, "app_co_claro", "compasso_principal")
+        use app_co_resolver(vista, tam, "app_co_claro", "notebook_compasso_principal")
     hbox:
         spacing 12
         box_wrap True

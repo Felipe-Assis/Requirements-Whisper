@@ -33,7 +33,7 @@ testsuite sa_cadastro_demonstracao:
 
     testcase introducao_mostra_a_ficha_demo_e_os_controles:
         run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Terminou um pedaço, me chama"))
-        advance until "Você revisa o layout da tela de cadastro"
+        advance until "No papel eram quatro linhas"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "ficha"
         assert eval rw_sa_demo.tela().scope["candidato"]["id"] == "F-DEMO-03"
@@ -81,17 +81,25 @@ testsuite sa_cadastro_demonstracao:
         assert eval not rw_linhas["valido"]["executado"]
 
     testcase dia_seguinte_mostra_a_entrega:
-        $ entrega_pr = "demo"
+        parameter demo = [True, False]
         $ revisoes_realizadas = []
         $ rw_antes = rw_sa_demo.estado()
-        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
+        $ fala = "Assim a gente ainda aprende como" if demo else "Quando eu for revisar o código"
+        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", fala))
         advance until "Após a entrega para revisão"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "entrega"
         assert eval rw_sa_demo.sem_captura()
         assert eval rw_antes == rw_sa_demo.estado()
         advance until eval not rw_sa_demo.tela()
-        advance until "Volta um passo? Quero anotar como você chegou nisso."
+        if eval demo:
+            advance until "Volta um passo? Quero anotar como você chegou nisso."
+            assert eval renpy.showing("developer_test")
+        else:
+            advance until "Li no PR por que você fez assim."
+            assert eval renpy.showing("developer_coding")
+        advance until "Você solta os ombros"
+        assert eval not renpy.showing("developer_test") and not renpy.showing("developer_coding")
 
 
     testcase recepcao_so_confirma_a_entrega_consistente:
@@ -131,7 +139,7 @@ testsuite sa_cadastro_demonstracao_capturas:
             $ renpy.style.rebuild()
         $ sufixo = "_" + variante
         run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Terminou um pedaço, me chama"))
-        advance until "Você revisa o layout da tela de cadastro"
+        advance until "No papel eram quatro linhas"
         pause 0.5
         screenshot rw_sa_demo.captura("ficha" + sufixo)
         $ sa_cadastro_resultados = {}

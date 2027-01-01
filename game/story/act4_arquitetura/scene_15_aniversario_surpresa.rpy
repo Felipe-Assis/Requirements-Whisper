@@ -114,7 +114,7 @@ label scene_15_aniversario_surpresa:
         show developer_security serious at sa_lugar(center_zoom)
     developer_security "Pessoal? Por que tá tudo tão quieto aqui...?" id scene_15_aniversario_surpresa_750c29c5
     play sound "audio/effects/aplausos.ogg"
-    "{i}De repente, todos surgem juntos:{/i}"
+    "{i}Uma cadeira raspa no chão. De cada canto da sala salta alguém de braços abertos.{/i}" id scene_15_aniversario_surpresa_66a50a58
     $ cg_mostrar("s4")
 
     show developer_ai positive at sa_lugar(left_zoom_2)
@@ -176,7 +176,7 @@ label scene_15_aniversario_surpresa:
     $ time_at_least(19, 10)
     scene bg escritorio_noite_bancada
     with passa_o_tempo
-    "{i}No fim do dia, todos se despedem com abraços.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
+    "{i}Na porta, [NOME_DEVELOPER_SECURITY] já abraçou você duas vezes. Na terceira, vocês dois caem na risada.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
 
     # Em casa, a equipe volta a poder escrever.
     $ set_available('all')

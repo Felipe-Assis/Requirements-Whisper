@@ -115,7 +115,7 @@ testsuite evo_lugar_chegada:
         $ chosen_job = "saude"
         $ config.auto_choice_delay = 0.3
         run Jump("scene_5_preparacao_entrevista")
-        advance until "Vocês atravessam juntos" timeout 40
+        advance until "Vocês atravessam a praça" timeout 40
         assert eval not lugar_titulos.vistos
         advance until screen "lugar_titulo"
         assert eval lugar_titulos.vistos == ("instituto",) and rw_lc_gente() == []

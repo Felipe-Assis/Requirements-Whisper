@@ -772,7 +772,7 @@ testsuite evo_saude:
     # O ByeByeFumo entra nos aparelhos na primeira tarde, e só a página de apresentação.
     testcase aplicativo_na_chegada:
         assert eval "byebyefumo" not in rw_apps("celular", "saude", 1)
-        run Jump(rw_teste_fala_interna("scene_2_escritorio", "A tarde começa rápido"))
+        run Jump(rw_teste_fala_interna("scene_2_escritorio", "O começo da tarde passa"))
         advance until eval "chegada_saude" in rw_apps_eventos
         assert eval rw_apps("celular", "saude", 1)["byebyefumo"] == "pagina" and rw_apps("notebook", "saude", 1)["byebyefumo"] == "projeto"
 

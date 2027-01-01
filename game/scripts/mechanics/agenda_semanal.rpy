@@ -16,10 +16,12 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
         fixed:
             $ fechar = Return() if fechar_com_return else Hide("agenda_semanal")
             $ destino = voltar or (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook"))
-            use painel_cabecalho(_("Agenda · semana {n}").format(n=pagina), fechar, "agenda_fechar", destino):
-                # Limpar o histórico na troca não significa que a semana já esteja selecionada.
-                textbutton _("Anterior") style "painel_botao" text_size menu_tam() selected False sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
-                textbutton _("Próxima") style "painel_botao" text_size menu_tam() selected False sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
+            use painel_cabecalho(__("Agenda · semana {n}").format(n=pagina), fechar, "agenda_fechar", __("{destino} (Esc)").format(destino=__(destino))):
+                hbox:
+                    spacing 12
+                    # Limpar o histórico na troca não significa que a semana já esteja selecionada.
+                    textbutton _("Anterior") style "painel_botao" text_size menu_tam() selected False sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
+                    textbutton _("Próxima") style "painel_botao" text_size menu_tam() selected False sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
             text agenda_motivo_semana(pagina) style "nb_dica" size tamanho ypos 85 xmaximum 1600
             if not any(agenda_noite_disponivel(pagina, noite) for noite in AGENDA_NOITES):
                 text agenda_proxima_oportunidade(pagina) style "nb_dica" size (tamanho - 2) ypos 130 xmaximum 1600
@@ -30,10 +32,10 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
                     vbox:
                         xsize 780
                         text agenda_noite_nome(noite) style "nb_titulo" size 38
-                        text agenda_cabecalho_noite(pagina, noite, estado) style "nb_dica" size 25
+                        text agenda_cabecalho_noite(pagina, noite, estado) style "nb_dica" size tamanho
             viewport:
-                ypos 270
-                ysize 580
+                ypos 282
+                ysize 568
                 mousewheel True
                 draggable True
                 arrowkeys True
@@ -54,7 +56,7 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
                                     use agenda_noite_conteudo(pagina, noite, estado, AGENDA_PAPEL, tamanho, 28, 680)
                     if agenda_pendente(pagina):
                         text (__("Mudança a combinar. O acordo anterior continua valendo até você falar com {nome}.").format(nome=agenda_mentora_nome())) style "nb_texto" size tamanho xmaximum 1540
-                    textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "painel_botao" action ToggleScreenVariable("historico")
+                    textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "painel_botao" text_size menu_tam() action ToggleScreenVariable("historico")
                     if historico:
                         text _("Reservar não custa minutos nem energia e não marca presença. Mudar uma combinação exige nova conversa. Participar usa o custo da atividade; acordos antigos sem noite jogável são apenas consulta.") style "nb_texto" size tamanho xmaximum 1540
             text _("Reservar organiza a noite. Comparecer registra a atividade e cobra seu custo.") style "nb_dica" size tamanho ypos 876
@@ -188,10 +190,10 @@ screen agenda_virada(semana):
                 text abertura["proxima"] style "nb_dica" size (tam - 4) xmaximum 1220
             if abertura["decisao"]:
                 text _("Reservar não gasta tempo nem energia. Faltar a uma noite não impede você de terminar o estágio.") style "nb_dica" size (tam - 4) xmaximum 1220
-                textbutton _("Rever as noites") style "nb_botao" text_size tam id "agenda_virada_rever" action Return("rever")
+                textbutton _("Rever as noites") style "painel_botao" text_size tam id "agenda_virada_rever" action Return("rever")
             if abertura["pendente"]:
-                textbutton (__("Falar com {nome}").format(nome=agenda_mentora_nome())) style "nb_botao" text_size tam id "agenda_virada_mentora" action Return("mentora")
-            textbutton (__("Começar a semana {n}").format(n=semana)) style "nb_botao" text_size tam id "agenda_virada_comecar" action Return("comecar")
+                textbutton (__("Falar com {nome}").format(nome=agenda_mentora_nome())) style "painel_botao" text_size tam id "agenda_virada_mentora" action Return("mentora")
+            textbutton (__("Começar a semana {n}").format(n=semana)) style "painel_botao" text_size tam id "agenda_virada_comecar" action Return("comecar")
 
 label agenda_noite(semana, noite, mesmo_dia=False):
     if not agenda_noite_disponivel(semana, noite):
@@ -258,7 +260,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     return
 
 init python:
-    AGENDA_PAPEL = {"titulo": "nb_documento_titulo", "texto": "nb_documento_texto", "meta": "nb_documento_meta", "botao": "nb_botao"}
+    AGENDA_PAPEL = {"titulo": "nb_documento_titulo", "texto": "nb_documento_texto", "meta": "nb_documento_meta", "botao": "painel_botao"}
 
     def agenda_estado_tela(semana):
         return agenda_estado(semana, criar=False) or {"reservas": {}, "acordo": None, "realizadas": {},
@@ -316,13 +318,13 @@ screen im_noite_escolha(semana, noite):
             spacing 16
             hbox:
                 xfill True
-                text (_("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
+                text (__("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
                 # No toque não há Esc: o menu abre e volta a esta mesma escolha.
                 hbox:
                     xalign 1.0
                     spacing 12
-                    textbutton _("Olhar a sala") style "nb_botao" text_size (tam - 6) id "noite_olhar" action Return("olhar")
-                    textbutton _("Menu") style "nb_botao" text_size (tam - 6) id "noite_menu" action ShowMenu()
+                    textbutton _("Olhar a sala") style "painel_botao" text_size (tam - 6) id "noite_olhar" action Return("olhar")
+                    textbutton _("Menu") style "painel_botao" text_size (tam - 6) id "noite_menu" action ShowMenu()
             text (__ ("{n} min disponíveis · fim às {hora}").format(n=im_minutos, hora=im_hora_texto(im_fim))) style "nb_texto"
             if realizada:
                 text (__("Presença registrada: {atividade}. O restante da noite é livre.").format(atividade=agenda_resumo_escolha(realizada))) style "nb_dica" size (tam - 4) xmaximum 1220
@@ -339,8 +341,8 @@ screen im_noite_escolha(semana, noite):
                         spacing 16
                         text _("Encerrar a noite sem participar?") style "nb_secao" size tam
                         text (__("Se você voltar para casa agora, fica uma falta em “{atividade}”. Você não gasta tempo nem energia com essa atividade. O estágio segue, e dá para combinar outro dia com {nome}.").format(atividade=agenda_resumo_escolha(compromisso), nome=agenda_mentora_nome())) style "nb_texto" size tam xmaximum 1180
-                        textbutton _("Encerrar e voltar para casa") style "nb_botao" text_size tam id "noite_encerrar_confirmar" action Return("encerrar")
-                        textbutton _("Continuar no campus") style "nb_botao" text_size tam id "noite_continuar" action SetScreenVariable("confirmar_saida", False)
+                        textbutton _("Encerrar e voltar para casa") style "painel_botao" text_size tam id "noite_encerrar_confirmar" action Return("encerrar")
+                        textbutton _("Continuar no campus") style "painel_botao" text_size tam id "noite_continuar" action SetScreenVariable("confirmar_saida", False)
             elif confirmar_aula is not None:
                 frame:
                     style "nb_cartao"
@@ -351,9 +353,9 @@ screen im_noite_escolha(semana, noite):
                         text _("Revisitar a aula aberta?") style "nb_secao" size tam
                         text (__("Todas as folhas da aula já estão no seu caderno. Entrar usa {n} min e {e} de energia para rever o encontro, sem criar uma nota nova.").format(n=custo_min, e=custo_energia)) style "nb_texto" size tam xmaximum 1180
                         text _("Consultar as folhas e preparar uma ideia para o estágio não usa tempo nem energia.") style "nb_texto" size tam xmaximum 1180
-                        textbutton (__("Entrar na aula · {n} min").format(n=custo_min)) style "nb_botao" text_size tam id "noite_aula_confirmar" action Return(confirmar_aula)
-                        textbutton _("Consultar as folhas · sem custo") style "nb_botao" text_size tam id "noite_aula_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
-                        textbutton _("Voltar às opções da noite") style "nb_botao" text_size tam id "noite_aula_voltar" action SetScreenVariable("confirmar_aula", None)
+                        textbutton (__("Entrar na aula · {n} min").format(n=custo_min)) style "painel_botao" text_size tam id "noite_aula_confirmar" action Return(confirmar_aula)
+                        textbutton _("Consultar as folhas · sem custo") style "painel_botao" text_size tam id "noite_aula_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
+                        textbutton _("Voltar às opções da noite") style "painel_botao" text_size tam id "noite_aula_voltar" action SetScreenVariable("confirmar_aula", None)
             else:
                 viewport:
                     mousewheel True
@@ -366,7 +368,7 @@ screen im_noite_escolha(semana, noite):
                         spacing 12
                         for wid, opcao in agenda_noite_opcoes_tela(semana):
                             textbutton (agenda_rotulo_atividade(opcao) + "\n" + opcao["detalhe"] + ((" · " + opcao["motivo"]) if opcao["motivo"] else "") + agenda_noite_nota_aula(opcao)):
-                                style "nb_botao"
+                                style "painel_botao"
                                 text_size tam
                                 text_xmaximum 1150
                                 xfill True
@@ -374,8 +376,8 @@ screen im_noite_escolha(semana, noite):
                                 sensitive opcao["ok"]
                                 action (SetScreenVariable("confirmar_aula", opcao["valor"]) if opcao["acao"] == "aula" and agenda_todas_folhas_guardadas() else Return(opcao["valor"]))
                 if folhas:
-                    textbutton _("Consultar as folhas da aula · sem custo") style "nb_botao" text_size (tam - 4) id "noite_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
-                textbutton _("Encerrar a noite") style "nb_botao" text_size (tam - 4) id "noite_encerrar" action (SetScreenVariable("confirmar_saida", True) if falta else Return("encerrar"))
+                    textbutton _("Consultar as folhas da aula · sem custo") style "painel_botao" text_size (tam - 4) id "noite_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
+                textbutton _("Encerrar a noite") style "painel_botao" text_size (tam - 4) id "noite_encerrar" action (SetScreenVariable("confirmar_saida", True) if falta else Return("encerrar"))
                 text (_("Sair agora registra uma falta. Não custa minutos nem energia.") if falta else __("Você volta para casa; os {n} min que sobram não são usados.").format(n=im_minutos)) style "nb_dica" size (tam - 6) xmaximum 1220
 
 label campus_descansar:

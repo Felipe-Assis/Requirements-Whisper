@@ -1,12 +1,10 @@
 # O notebook continua dono dos estilos, foco e retorno das consultas.
-screen av_documento_conteudo(documento, tam, papel=False):
-    # papel=True é a folha aberta dentro do notebook, que tem letra própria.
-    $ fonte = gui.notebook_font if papel else gui.interface_text_font
+screen av_documento_conteudo(documento, tam, fonte=gui.notebook_font):
     $ titulo = __(documento["titulo"])
     $ titulo_curto = titulo.partition(" · ")[2] or titulo
     use produto_assinatura(documento["rota"], titulo_curto, tam, fonte)
-    text (__(documento["origem"]) + " · " + __(documento["estado"])) style ("nb_documento_meta" if papel else "nb_dica") font fonte size tam
-    text documento["corpo"] style ("nb_documento_texto" if papel else "nb_texto") font fonte size tam id "av_documento_corpo"
+    text (__(documento["origem"]) + " · " + __(documento["estado"])) style "nb_documento_meta" font fonte size tam
+    text documento["corpo"] style "nb_documento_texto" font fonte size tam id "av_documento_corpo"
     for titulo, conteudo in documento["linhas"]:
         frame:
             style "nb_documento"
@@ -16,7 +14,7 @@ screen av_documento_conteudo(documento, tam, papel=False):
                 spacing 8
                 text titulo style "nb_documento_titulo" font fonte size (tam + 2)
                 text conteudo style "nb_documento_texto" font fonte size tam
-    text documento["limite"] style ("nb_documento_meta" if papel else "nb_dica") font fonte size tam
+    text documento["limite"] style "nb_documento_meta" font fonte size tam
 
 screen av_documento_tela(documento):
     modal True
@@ -44,10 +42,12 @@ screen av_documento_tela(documento):
                 pagekeys True
                 scrollbars "vertical"
                 vscrollbar_keyboard_focus True
-                vbox:
-                    xsize 1640
-                    spacing 18
-                    use av_documento_conteudo(documento, tam)
+                frame:
+                    style "nb_documento"
+                    vbox:
+                        xfill True
+                        spacing 18
+                        use av_documento_conteudo(documento, tam, gui.interface_text_font)
             textbutton _("Continuar"):
                 style "painel_principal"
                 text_size tam
@@ -204,7 +204,8 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
     frame:
         style "nb_painel"
         xsize 1800
-        ysize 1000
+        if dados:
+            ysize 1000
         align (0.5, 0.5)
         padding (40, 28)
         vbox:
@@ -213,7 +214,7 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
                 key "game_menu" action fechar
                 text _("Artefato do projeto") style "nb_titulo"
             else:
-                use painel_cabecalho(_("Artefato do projeto"), fechar, "av_voltar", _("Voltar ao notebook"), foco=True)
+                use painel_cabecalho(_("Artefato do projeto"), fechar, "av_voltar", _("Voltar ao notebook (Esc)"), foco=True)
             text _("Estado atual da partida · consulta sem alterar o trabalho") style "nb_dica" size tam
             if dados and dados["rota"] == "corporativo":
                 hbox:
@@ -225,29 +226,30 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
                             id ("av_chamado_" + cid)
                             selected chamado_id == cid
                             action [SetScreenVariable("chamado_id", cid), Function(rolagem.change, 0)]
-            viewport:
-                style_prefix "nb"
-                id "av_rolagem"
-                ysize (590 if dados and dados["rota"] == "corporativo" else 660)
-                xfill True
-                yadjustment rolagem
-                mousewheel True
-                draggable True
-                arrowkeys True
-                pagekeys True
-                scrollbars "vertical"
-                vscrollbar_keyboard_focus True
-                vbox:
-                    xsize 1640
-                    spacing 22
-                    if not dados:
-                        text _("O instrumento ainda não está disponível nesta etapa da rota.") style "nb_texto" size tam id "av_indisponivel"
-                    elif dados["rota"] == "startup":
-                        use av_kanban(dados, tam)
-                    elif dados["rota"] == "saude":
-                        use av_cadastro(dados, tam)
-                    else:
-                        use av_farol(dados, tam, chamado_id)
+            if not dados:
+                text _("O instrumento ainda não está disponível nesta etapa da rota.") style "nb_texto" size tam id "av_indisponivel"
+            else:
+                viewport:
+                    style_prefix "nb"
+                    id "av_rolagem"
+                    ysize (590 if dados["rota"] == "corporativo" else 660)
+                    xfill True
+                    yadjustment rolagem
+                    mousewheel True
+                    draggable True
+                    arrowkeys True
+                    pagekeys True
+                    scrollbars "vertical"
+                    vscrollbar_keyboard_focus True
+                    vbox:
+                        xsize 1640
+                        spacing 22
+                        if dados["rota"] == "startup":
+                            use av_kanban(dados, tam)
+                        elif dados["rota"] == "saude":
+                            use av_cadastro(dados, tam)
+                        else:
+                            use av_farol(dados, tam, chamado_id)
             if em_cena:
                 textbutton _("Continuar"):
                     style "painel_principal"

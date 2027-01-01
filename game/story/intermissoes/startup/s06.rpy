@@ -167,7 +167,7 @@ label im_startup_s6_conversar_st_estudante:
     if mentoria_feitos() >= 1:
         st_estudante "Olha quem chegou! Você já conhece a Joana e a Rayane, né? Hoje a gente veio testar a versão nova antes de todo mundo."
     else:
-        st_estudante "Olha a turma da minha república aqui! A [NOME_ST_NPC_JOANA] saiu da Letras, a [NOME_ST_NPC_RAYANE] veio da Educação Física e a gente se juntou pra testar a versão nova."
+        st_estudante "Olha a turma da minha república aqui! A [NOME_ST_NPC_JOANA] é da Letras, a [NOME_ST_NPC_RAYANE] é da Educação Física, e hoje a gente se juntou pra testar a versão nova."
         $ npc_encontro_registrar("st_npc_joana")
         show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)
         st_npc_joana "E a gente já é tester oficial da GranaGo, viu? Só falta o crachá."

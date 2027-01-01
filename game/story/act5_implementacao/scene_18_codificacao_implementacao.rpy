@@ -29,7 +29,7 @@ label scene_18_codificacao_implementacao:
 
     # Ficha DEMO e controles de validação, sem a captura antiga.
     show screen sa_cadastro_demonstracao("ficha")
-    "{i}Você revisa o layout da tela de cadastro de paciente, planejando cada campo e interação conforme os requisitos levantados. Essa interface será seu desafio do dia!{/i}"
+    "{i}Nome, documento, data de nascimento, nome da mãe. No papel eram quatro linhas. Na tela, cada uma quer saber o que acontece se ficar em branco.{/i}" id scene_18_codificacao_implementacao_727b10ec
     hide screen sa_cadastro_demonstracao
     pause 0.8
 

@@ -55,7 +55,7 @@ label scene_4_retorno_casa:
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem pelo app) Oi, [player_name]! Parabéns pelo seu primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma olhada no questionário clínico que tá no drive da equipe?" id scene_4_retorno_casa_d61f65c7
     $ papo_guardar("developer_requirements", "chega:sa_s1_emily")
-    "{i}Você sorri. É um alívio sentir que a equipe te acolheu bem.{/i}"
+    "{i}Você relê o “Se precisar, me chama”. Hoje você precisou umas seis vezes e ninguém reclamou.{/i}"
     hide developer_requirements
     with dissolve
     $ add_friendship_point("developer_requirements", 1)
@@ -66,7 +66,7 @@ label scene_4_retorno_casa:
     call screen contacts_screen
 
     # Pequena transição de tempo
-    "{i}Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.{/i}" id scene_4_retorno_casa_815554b9
+    "{i}Você toma um banho rápido. A fome chega antes de a toalha secar.{/i}" id scene_4_retorno_casa_815554b9
     scene bg cozinha_noite
     with fade
     $ advance_minutes(20)

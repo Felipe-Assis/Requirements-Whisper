@@ -352,7 +352,7 @@ init 7 python:
     def campus_quadro_prova(inteiro=True):
         """'COM CONSULTA' no quadro: a palavra termina com a segunda caneta."""
         texto = _("COM CON{color=#b8322a}SULTA{/color}") if inteiro else _("COM CON")
-        letreiro = Text(texto, size=126, color="#26343c", italic=True, layout="nobreak")
+        letreiro = Text(texto, font="DejaVuSans.ttf", size=126, color="#26343c", italic=True, layout="nobreak")
         renpy.show("campus_quadro_texto", what=Fixed(
             localidade_material_projetado(Fixed(letreiro, xysize=(1100, 220)), ((318, 262), (776, 168), (776, 262), (318, 324)), (1920, 1080)),
             xysize=(config.screen_width, config.screen_height)))

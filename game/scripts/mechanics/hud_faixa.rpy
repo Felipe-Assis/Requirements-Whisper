@@ -22,7 +22,7 @@ define HUD_VISIVEIS = 3
 # No mapa os balões e o painel do lugar ocupam a arte inteira; o único espaço que o
 # mapa reserva é o rodapé (os balões param acima de IM_RODAPE). O aviso usa o canto
 # direito do rodapé, um por vez.
-define HUD_MAPA_SLOT = (1904, 936, 384)
+define HUD_MAPA_SLOT = (1904, 936, 456)
 define HUD_COLUNA_W = 440
 # Escala das durações dos avisos (1.0 no jogo; os testes usam valores maiores para capturar o voo).
 define HUD_TEMPO = 1.0

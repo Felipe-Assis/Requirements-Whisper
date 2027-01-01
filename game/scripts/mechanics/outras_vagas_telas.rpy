@@ -150,6 +150,7 @@ screen rafa_linha_notebook(viu):
                 spacing 18
                 textbutton _("Guardar esta linha"):
                     style "produto_principal"
+                    text_font gui.aparelho_text_font
                     background Solid(APP_CORES[current_route()]["cor"])
                     hover_background Solid("#10181c")
                     text_size tam
@@ -157,6 +158,7 @@ screen rafa_linha_notebook(viu):
                     action [Function(vaga_guardar, viu), Return()]
                 textbutton _("Deixar para lá"):
                     style "produto_principal"
+                    text_font gui.aparelho_text_font
                     background Solid("#5d6472")
                     hover_background Solid("#10181c")
                     text_size tam
@@ -187,6 +189,7 @@ screen outra_vaga_byebyefumo():
                         text __("Ficha em andamento, {n} de 3 campos preenchidos").format(n=len(campos)) style "vaga_texto" size tam id "vaga_andamento" substitute False
                         textbutton _("Abrir de novo"):
                             style "byebyefumo_principal"
+                            text_font gui.aparelho_text_font
                             text_size tam
                             id "vaga_abrir"
                             action vaga_toque(fechada=False, aviso="voltou")
@@ -203,6 +206,7 @@ screen outra_vaga_byebyefumo():
                                     text (valor if cid in campos else _("Tocar para preencher")) style "vaga_texto" size tam bold (cid in campos)
                         textbutton _("Fechar no meio"):
                             style "byebyefumo_principal"
+                            text_font gui.aparelho_text_font
                             text_size tam
                             id "vaga_fechar"
                             action vaga_toque(fechada=True, aviso="fechou")
@@ -240,6 +244,7 @@ screen outra_vaga_compasso():
                     else:
                         textbutton _("Dá para experimentar?"):
                             style "compasso_principal"
+                            text_font gui.aparelho_text_font
                             text_size tam
                             id "vaga_experimentar"
                             action vaga_toque(porque=True)

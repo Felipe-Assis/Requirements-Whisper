@@ -172,7 +172,7 @@ label im_corporativo_s6_observar_central:
     $ cam25_sai()
     menu (tipo="conversa"):
         "Será que é o mesmo motivo nas onze?":
-            co_supervisora "Desconfio que sim. Onze só hoje à tarde? Vou mandar os horários juntos, pra conferirem."
+            co_supervisora "Desconfio que sim. Quando vem essa enxurrada de ligações, é sempre sexta à tarde. Vou mandar os horários juntos, pra conferirem."
         "Quem descobre por que ela cai?":
             co_supervisora "Alguém com mais tempo do que eu."
     co_supervisora "Fazer voltar, a minha equipe faz até de olho fechado."

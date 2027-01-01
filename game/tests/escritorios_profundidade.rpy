@@ -47,7 +47,7 @@ testsuite escritorios_profundidade:
             renpy.unlink_save("rw_planos_aberto")
             renpy.unlink_save("rw_planos_proximo")
         advance until "Na tela da esquerda"
-        assert eval not renpy.showing("cenario_meio")
+        assert eval renpy.showing("cenario_meio")
         advance until "Agora vem a parte menos"
         assert eval renpy.showing("cenario_meio")
         advance until "E agora o desafio"
