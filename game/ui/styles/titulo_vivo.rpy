@@ -10,7 +10,7 @@
 define TITULO_OBJETOS = {
     "nav_comecar": dict(nome="mapa", onde=(362, 523, 589, 418), origem=(504, 868, 463), ganho=1.0, soma=(.10, .065, .01), tempo=1.25, papel=(.86, .80, .67), linha=1.),
     "nav_carregar": dict(nome="caderno", onde=(799, 507, 555, 332), origem=(911, 665, 447), ganho=1.02, soma=(.025, .01, -.02), tempo=1.15, papel=(.99, .90, .76), linha=.2),
-    "nav_preferencias": dict(nome="notebook", onde=(1232, 280, 377, 287), origem=(1290, 480, 340), ganho=1.05, soma=(.13, .12, .09), tempo=.55),
+    "nav_preferencias": dict(nome="notebook", onde=(1232, 280, 377, 287), origem=(1290, 480, 340), ganho=1.04, soma=(.09, .08, .05), tempo=.55),
     "nav_finais": dict(nome="esbocos", onde=(1261, 556, 411, 227), origem=(1310, 620, 381), ganho=1.03, soma=(.025, .01, -.02), tempo=.8),
     "nav_sobre": dict(nome="livros", onde=(755, 425, 373, 199), origem=(870, 540, 257), ganho=1.34, soma=(.12, .08, .01), tempo=.45),
     "nav_ajuda": dict(nome="celular", onde=(1352, 458, 195, 190), origem=(1420, 590, 151), ganho=1.0, soma=(.62, .54, .40), tempo=.4),
@@ -25,8 +25,8 @@ define TITULO_ESPERA = .2
 
 # Recorte na pintura (x, y), até onde vai para cada lado, segundos de uma ponta à outra.
 define TITULO_BARCOS = [
-    ("vela1", 1382, 164, -26, 22, 170), ("vela2", 1540, 161, -14, 20, 190), ("vela3", 1274, 212, -16, 7, 120),
-    ("vela4", 1120, 260, -5, 24, 130), ("barca", 1138, 278, -6, 76, 105), ("vela5", 1244, 305, -18, 14, 120)]
+    ("vela1", 1382, 164, -26, 22, 170), ("vela2", 1540, 164, -14, 20, 190), ("vela3", 1274, 212, -16, 7, 120),
+    ("vela4", 1120, 260, -5, 24, 130), ("barca", 1138, 278, -6, 76, 105), ("vela5", 1244, 307, -18, 14, 120)]
 
 init 3 python:
     class TituloVida(python_object):

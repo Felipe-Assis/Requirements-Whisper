@@ -70,8 +70,8 @@ MARCOS = {"mapa": [(592, 794.7, 11, .40), (621.8, 668.5, 11, .97), (700, 733, 11
           "caderno": [(911, 665, 12, .08)]}
 
 BARCOS = {  # recorte com a vela e o reflexo; no resto do recorte fica a água
-    "vela1": (1382, 164, 1403, 200), "vela2": (1540, 161, 1561, 188), "vela3": (1274, 212, 1294, 246),
-    "vela4": (1120, 260, 1140, 294), "vela5": (1244, 305, 1268, 334), "barca": (1138, 278, 1206, 316)}
+    "vela1": (1382, 164, 1403, 200), "vela2": (1540, 164, 1561, 188), "vela3": (1274, 212, 1294, 246),
+    "vela4": (1120, 260, 1140, 294), "vela5": (1244, 307, 1268, 334), "barca": (1138, 278, 1206, 316)}
 
 
 def poligono(pontos, suave=.9):
@@ -214,6 +214,10 @@ def ceu():
     return cv2.GaussianBlur(np.clip(d / 26, 0, 1) * faixa(sol_perto, 26, 80), (0, 0), 2)
 
 
+# Dentro dos recortes, mas de outra coisa: a copa da árvore em terra e o pé da ponte.
+SOBRAS = [(1138, 303, 1153, 316), (1132, 260, 1140, 270)]
+
+
 def barcos():
     x0, y0, x1, y1 = CAIXA_AGUA
     tira = np.zeros((H, W), np.uint8)
@@ -222,8 +226,24 @@ def barcos():
         corte = ARTE[b:d, a:c].astype(int)
         agua_perto = np.median(corte.reshape(-1, 3), axis=0) if d - b > 30 and c - a < 40 else np.array([62, 142, 190])
         fora = (np.abs(corte - agua_perto).max(axis=2) > 38).astype(np.uint8)
-        tira[b:d, a:c] = cv2.dilate(fora, np.ones((3, 3), np.uint8))
-    limpa = cv2.inpaint(ARTE[..., ::-1].copy(), tira * 255, 4, cv2.INPAINT_TELEA)[..., ::-1]
+        for cx in SOBRAS:
+            fora[caixa(*cx)[b:d, a:c]] = 0
+        tira[b:d, a:c] = np.maximum(tira[b:d, a:c], cv2.dilate(fora, np.ones((7, 7), np.uint8)))
+    for cx in SOBRAS:
+        tira[caixa(*cx)] = 0
+    # No lugar do barco: a cor da água em volta, com as ondinhas copiadas do trecho limpo mais perto.
+    arte = ARTE.astype(np.float32)
+    livre = ((np.abs(arte - np.array([62, 142, 190])).max(axis=2) < 48) & (tira == 0)).astype(np.float32)
+    peso = cv2.GaussianBlur(livre, (0, 0), 5) + 1e-5
+    fundo = cv2.GaussianBlur(arte * livre[..., None], (0, 0), 5) / peso[..., None]
+    onda = (arte - fundo) * livre[..., None]
+    limpa = arte.copy()
+    for a, b, c, d in BARCOS.values():
+        onde = tira[b:d, a:c] > 0
+        saltos = [(dx, dy) for dx in range(-90, 91, 6) for dy in range(-24, 25, 4) if abs(dx) + 2 * abs(dy) > 20 and c + dx <= W]
+        dx, dy = max(saltos, key=lambda v: livre[b + v[1]:d + v[1], a + v[0]:c + v[0]][onde].mean() - (abs(v[0]) + 2 * abs(v[1])) / 900)
+        limpa[b:d, a:c][onde] = (fundo[b:d, a:c] + onda[b + dy:d + dy, a + dx:c + dx])[onde]
+    limpa = np.clip(limpa, 0, 255)
     for nome, (a, b, c, d) in BARCOS.items():
         arte, fundo = ARTE[b:d, a:c].astype(np.float32), limpa[b:d, a:c].astype(np.float32)
         alfa = np.clip((np.abs(arte - fundo).max(axis=2) - 20) / 62, 0, 1)
@@ -232,6 +252,14 @@ def barcos():
         by, bx = np.mgrid[0:d - b, 0:c - a]
         beira = np.minimum.reduce([bx, c - a - 1 - bx, by, d - b - 1 - by]) / 2.
         alfa *= np.clip(beira, 0, 1)
+        for cx in SOBRAS:
+            alfa[caixa(*cx)[b:d, a:c]] = 0
+        # Do casco para cima só fica o que está preso ao barco; o reflexo embaixo é solto mesmo.
+        n, rot, est, meio = cv2.connectedComponentsWithStats((alfa > .08).astype(np.uint8))
+        barco = 1 + np.argmax(est[1:, 4])
+        for i in range(1, n):
+            if i != barco and meio[i][1] < meio[barco][1]:
+                alfa[rot == i] = 0
         Image.fromarray(np.dstack([arte, alfa * 255]).round().astype(np.uint8), "RGBA").resize(
             ((c - a) * 2, (d - b) * 2), Image.LANCZOS).save(SAIDA / (nome + ".webp"), lossless=True, method=6)
     macia = cv2.GaussianBlur(cv2.dilate(tira, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1)

@@ -135,7 +135,7 @@ init 5 python:
             self.espera = 2
             import renpy.pygame as pygame
             tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
-            pygame.image.save(pygame.transform.smoothscale(tela, (1280, 720)), os.path.join(self.pasta, "%03d.png" % self.quadro))
+            pygame.image.save(pygame.transform.smoothscale(tela, (1280, 720)), os.path.join(self.pasta, "%03d.jpg" % self.quadro))
             self.quadro += 1
             titulo_vida.preso = self.quadro / 20.
             if self.quadro in self.roteiro:
@@ -198,7 +198,7 @@ testsuite evo_titulo:
         assert eval rw_ti_fora() == []
         assert eval ("nav_finais" in rw_ti_opcoes()) == finais
         assert eval len(rw_ti_opcoes()) == (4 if renpy.variant("touch") else 6) + finais
-        # No navegador do celular o botão da página fica no meio da borda esquerda: 44 px, até 88 unidades num tablet.
+        # No navegador do celular o botão ≡ da página ocupa 44 px da borda esquerda: 127 unidades numa tela de 667 x 375.
         assert eval min(x for x, _y, _w, _h in rw_ti_opcoes().values()) >= (118 if renpy.variant("touch") else 0)
         assert eval min(h for _x, _y, _w, h in rw_ti_opcoes().values()) >= (112 if renpy.variant("touch") else 60)
 
@@ -243,7 +243,7 @@ testsuite evo_titulo:
             $ rw_ti_cap("foco_" + TITULO_OBJETOS[quem]["nome"])
             # O objeto da opção fica mais claro, e nenhum outro.
             $ rw_ti_l = rw_ti_clareou(rw_ti_a, rw_ti_foto())
-            $ print("RW_TI luz", quem, rw_ti_l)
+            $ print("RW_TI luz", quem, titulo_foco(), renpy.get_mouse_pos(), rw_ti_l)
             assert eval titulo_foco() == quem and list(titulo_varanda.luzes) == [quem]
             assert eval rw_ti_l[quem] > 2 and max(v for k, v in rw_ti_l.items() if k != quem) < 0
             $ renpy.display.focus.clear_focus()
@@ -290,6 +290,13 @@ testsuite evo_titulo:
         assert eval titulo_foco() == "nav_carregar"
         keysym "K_RETURN"
         pause until not screen "main_menu"
+        keysym "K_ESCAPE"
+        pause until screen "main_menu"
+
+    testcase um_clique_abre:
+        # Um clique ou um toque basta; a luz não pede um segundo.
+        click id "nav_sobre"
+        pause until screen "about"
         keysym "K_ESCAPE"
         pause until screen "main_menu"
 
@@ -343,8 +350,12 @@ testsuite evo_titulo_filme:
 
     testcase filme:
         $ renpy.display.focus.clear_focus()
+        $ rw_ti_mostrar_finais(True)
         $ titulo_vida.recomeca()
-        $ rw_ti_filme = RwTiFilme([(50, "nav_comecar"), (100, "nav_preferencias"), (120, "nav_sobre"), (140, "nav_sair"), (160, None)], 180)
+        $ rw_ti_filme = RwTiFilme([(28, "nav_comecar"), (58, "nav_carregar"), (84, "nav_preferencias"), (104, "nav_finais"), (124, "nav_sobre"), (142, "nav_ajuda"), (160, "nav_sair"), (178, None)], 200)
         run ShowMenu("main_menu")
-        pause until eval rw_ti_filme.quadro >= 180
+        pause until eval rw_ti_filme.quadro >= 200
         $ config.periodic_callbacks.remove(rw_ti_filme)
+        $ titulo_vida.preso = None
+        $ rw_ti_mostrar_finais(False)
+        $ _preferences.transitions = 0

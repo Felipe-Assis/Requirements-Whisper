@@ -727,6 +727,7 @@ style titulo_button is button:
 style titulo_button:
     variant "touch"
     yminimum 112
+    hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-22)
 
 style titulo_button_text is text:
     font gui.interface_text_font
@@ -749,6 +750,7 @@ style titulo_maior_button:
 style titulo_maior_button:
     variant "touch"
     yminimum 112
+    hover_foreground Transform("gui/titulo/pincelada.webp", xsize=1.0, ysize=9, yalign=1.0, yoffset=-18)
 
 style titulo_maior_button_text:
     size 44
