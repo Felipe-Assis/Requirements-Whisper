@@ -112,12 +112,12 @@ def progressive_rules(project, images):
 
 def keep_web_voices(project):
     # A versão do navegador leva só as cenas inteiras com voz. As outras ficam na de computador.
-    # O áudio da Vó entra porque o Papo mostra o botão Ouvir logo na primeira manhã.
+    # Os áudios do Papo entram: são poucos, e sem o arquivo a mensagem perde o botão Ouvir.
     lines = json.loads((project / 'game/data/voz_cena.json').read_text(encoding='utf-8')).items()
     keep = {line['arquivo'] for key, line in lines if line['grupo'] in ('cena', 'fora-do-higgs')
             or key == 'abertura_manha_ba2ccc03'}
     for path in (project / 'game/audio/voz').rglob('*.ogg'):
-        if path.relative_to(project / 'game').as_posix() not in keep:
+        if path.relative_to(project / 'game').as_posix() not in keep and not path.name.startswith('papo_'):
             path.unlink()
 
 
