@@ -40,8 +40,14 @@ init python:
 
     def robo_fundo(tira):
         """O chão do lugar, fora de foco e escurecido, em volta do material de escola."""
-        chao = "bg favor_pontes_sala_plantao" if tira == "sala" else Transform(
-            "images/planos_g2/ladeira/rente/cimento%s.webp" % ladeira_luz().replace("_noite", "_dourada"), crop=(0, 110, 1536, 864), xysize=(1920, 1080))
+        if tira == "sala":
+            chao = "bg favor_pontes_sala_plantao"
+        else:
+            luz = ladeira_luz()
+            cimento = "images/planos_g2/ladeira/rente/cimento%s.webp" % ("_dourada" if luz == "_dourada" else "")
+            chao = Transform(cimento, crop=(0, 110, 1536, 864), xysize=(1920, 1080))
+            if luz == "_noite":
+                chao = ladeira_anoitecer(chao)
         # O desfoque deixa a borda da tela transparente; o fundo liso fecha.
         return Fixed(Solid("#39423d"), Transform(chao, blur=22), Solid("#14201dA8"))
 

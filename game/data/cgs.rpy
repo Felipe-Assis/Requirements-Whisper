@@ -137,7 +137,6 @@ init -2 python:
         "final_equipe_startup": {"momento": "finais_desfecho"},
         "final_equipe_corporativo": {"momento": "finais_desfecho"},
         "final_despedida": {"momento": "finais_desfecho"},
-        "final_joice": {"momento": "finais_fim_de_tarde"},
         "final_turma": {"momento": "finais_fim_de_tarde"},
     })
 
@@ -305,5 +304,4 @@ image cg_final_equipe_saude = cg_cobrir(CGS["final_equipe_saude"]["arquivo"])
 image cg_final_equipe_startup = cg_cobrir(CGS["final_equipe_startup"]["arquivo"])
 image cg_final_equipe_corporativo = cg_cobrir(CGS["final_equipe_corporativo"]["arquivo"])
 image cg_final_despedida = cg_cobrir(CGS["final_despedida"]["arquivo"])
-image cg_final_joice = cg_cobrir(CGS["final_joice"]["arquivo"])
 image cg_final_turma = cg_cobrir(CGS["final_turma"]["arquivo"])

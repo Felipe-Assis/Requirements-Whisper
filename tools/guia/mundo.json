@@ -7017,12 +7017,6 @@
    "noite": false,
    "arquivo": "images/cgs/final_despedida.png"
   },
-  "final_joice": {
-   "momento": "finais_fim_de_tarde",
-   "ocultar": [],
-   "noite": false,
-   "arquivo": "images/cgs/final_joice.png"
-  },
   "final_turma": {
    "momento": "finais_fim_de_tarde",
    "ocultar": [],

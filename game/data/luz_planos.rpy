@@ -206,7 +206,7 @@ init 10 python hide:
         favor_praca_feira_ocupada_noite favor_jardim_joice_noite pontes_calcada_noite
     """)
     luzes((.93, .865, .84), 1, (31, 21, 6), .15, .24, .15, 1.0, """
-        favor_ladeira_largo_noite ladeira_balcao_noite
+        favor_ladeira_largo_noite ladeira_balcao_noite ladeira_escada_noite ladeira_laje_noite ladeira_rente_noite
     """)
     # Ônibus e metrô de lâmpada acesa.
     luzes((.95, .92, .89), 1, (20, 15, 8), .08, 0, .7, 1.8, """

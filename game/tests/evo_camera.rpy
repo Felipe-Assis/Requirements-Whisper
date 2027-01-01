@@ -173,6 +173,28 @@ testsuite evo_camera:
         assert not screen "foto_visor"
         assert not "Câmera  C"
 
+        run FileSave("mapa_camera", confirm=False)
+        run Rollback()
+        pause until not screen "im_mapa"
+        assert not screen "foto_visor"
+        run FileLoad("mapa_camera", confirm=False)
+        pause until screen "im_mapa"
+        $ renpy._foto_pula = _preferences.skip_unseen
+        $ _preferences.skip_unseen = True
+        run Skip()
+        pause 0.3
+        $ _preferences.skip_unseen = renpy._foto_pula
+        assert screen "im_mapa"
+        keysym "K_c"
+        pause 0.3
+        assert not screen "foto_visor"
+        assert not "Câmera  C"
+        run Rollback()
+        pause until not screen "im_mapa"
+        advance until screen "im_mapa"
+        assert not screen "foto_visor"
+        $ renpy.unlink_save("mapa_camera")
+
     testcase motivo_no_celular:
         $ config.variants = ["touch", "small"] + config.variants
         $ persistent.texto_maior = True

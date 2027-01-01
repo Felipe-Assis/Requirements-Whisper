@@ -185,7 +185,6 @@ label rw_ld_ate_o_largo:
     return
 
 label rw_ld_laje:
-    $ ladeira_missao = True
     call favor_robo_laje
     $ rw_ld_fim = True
     "Fim da laje de teste."
@@ -326,13 +325,13 @@ testsuite evo_ladeira:
         $ rw_ld.ligar()
         pause until eval rw_ld_fim timeout 60
         assert eval rw_ld.so_luz("_noite") and rw_ld.passeio_de_noite()
-        # A volta é de graça e dourada desde o primeiro fundo.
+        # A volta é de graça e mantém a luz da rua desde o primeiro fundo.
         $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
         run Call("rw_ld_etapa", 8, "retorno", "favor_ladeira_largo")
         $ rw_ld.ligar(("Eu espero",))
         pause until eval favor_estado("robo")["concluido"] and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
-        assert eval rw_ld.so_luz("_dourada") and ladeira_luz() == "_noite"
+        assert eval rw_ld.so_luz("_noite") and ladeira_luz() == "_noite"
 
     # Quem parou na sala e gastou o dia termina a sala de graça, e a Aline só convida para subir se ainda dá.
     testcase parou_na_sala_na_ultima_semana:
@@ -454,11 +453,8 @@ testsuite evo_ladeira:
         assert eval ladeira_luz() == "_dourada" and favor_sala_bg("favor_ladeira_largo", 5) == "favor_ladeira_largo_dourada"
         $ set_time(19, 20)
         assert eval ladeira_luz() == "_noite"
-        $ ladeira_missao = True
-        assert eval ladeira_luz() == "_dourada"
-        $ ladeira_missao = False
         $ set_time(19, 0)
-        assert eval ladeira_luz() == "_noite"
+        assert eval ladeira_luz() == "_noite" and favor_sala_bg("favor_ladeira_largo", 5) == "favor_ladeira_largo_noite"
 
     # Na primeira chegada o letreiro aparece e some antes da fala; na segunda, não aparece.
     testcase letreiro_uma_vez:

@@ -68,8 +68,6 @@ label scene_1_quarto:
         "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
     elif _return == "corporativo":
         "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-    else:
-        call scene_1_quarto_vaga_legado from _scene_1_vaga_legado
     $ advance_minutes(4)
 
     $ rw_audio_sfx("candidatura_enviada", 1.0)
@@ -272,27 +270,4 @@ label scene_1_quarto_curriculo_legado:
         "Outro":
             $ player_gender = "Outro"
     $ advance_minutes(2)
-    return
-
-
-# Menu original das três vagas. Só roda se o portal não devolver uma rota.
-label scene_1_quarto_vaga_legado:
-    menu:
-        "Para qual vaga deseja se candidatar?"
-        "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade":
-            $ chosen_job = "saude"
-            "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
-            "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
-            "Você aprenderia a fazer tudo isso enquanto ajuda quem atende os pacientes do Instituto."
-        "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
-            $ chosen_job = "startup"
-            "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
-            "Numa startup, o que você está fazendo hoje pode mudar de uma hora para outra."
-            "Com pouca gente na equipe e tanta ideia para testar, será que dá para aprender e crescer mais rápido?"
-        "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
-            $ chosen_job = "corporativo"
-            "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-            "É uma empresa tradicional. Você pensa nos benefícios, na estabilidade e em como seria trabalhar lá." id scene_1_quarto_824b7f29
-            "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
     return

@@ -1431,3 +1431,8 @@ style vslider:
 
 init -1 python:
     config.overlay_screens.append("top_right_clock")
+
+# O Ren'Py acrescenta esta palavra à leitura de botões selecionados sem texto alternativo próprio.
+translate None strings:
+    old "selected"
+    new "selecionado"

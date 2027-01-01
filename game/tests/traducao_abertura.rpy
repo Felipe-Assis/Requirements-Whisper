@@ -1,5 +1,4 @@
-# i18n da abertura: as traduções existentes de scene_1_quarto acompanham o
-# caminho novo (portal) e o fallback antigo (menu da vaga), sem blocos órfãos.
+# As traduções de scene_1_quarto acompanham a candidatura pelo portal.
 init python:
     def rw_tl_orfaos(prefixo="scene_1_quarto_", idioma="english"):
         # Blocos de tradução cujo id não existe mais em nenhuma fala do jogo.
@@ -12,11 +11,6 @@ init python:
 
     def rw_tl_tem_traducao(ident, idioma="english"):
         return (ident, idioma) in renpy.game.script.translator.language_translates
-
-label rw_tl_vaga_legada:
-    call scene_1_quarto_vaga_legado
-    "Fim do legado."
-    return
 
 testsuite traducao_abertura:
     before testcase:
@@ -60,17 +54,3 @@ testsuite traducao_abertura:
         click id "tutorial_pular"
         advance until "Tudo pronto."
         assert eval rw_tl_no_atual() == "scene_1_quarto_1cfa7337" and rw_tl_tem_traducao("scene_1_quarto_1cfa7337")
-
-    testcase fallback_antigo_em_ingles_mantem_o_id_da_fala_do_corporativo:
-        run Jump("rw_tl_vaga_legada")
-        advance until screen "choice"
-        click "3. Maintain legacy systems"
-        advance until "Você pensa nos benefícios"
-        assert eval rw_tl_no_atual() == "scene_1_quarto_824b7f29" and rw_tl_tem_traducao("scene_1_quarto_824b7f29")
-
-    testcase fallback_antigo_da_saude_nao_repete_o_id_do_caminho_novo:
-        run Jump("rw_tl_vaga_legada")
-        advance until screen "choice"
-        click "1. Help build"
-        advance until "Projeto: Desenvolvimento do ByeByeFumo"
-        assert eval rw_tl_no_atual() != "scene_1_quarto_391c4e45"
