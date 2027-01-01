@@ -111,7 +111,6 @@ label favor_historia_prova_cena(etapa="preparar"):
         "{i}Alguns dias depois, [NOME_FAVOR_HELENA] está com as folhas corrigidas na mão e separa a sua.{/i}"
         if biblioteca_nota:
             favor_helena "Naquela sua anotação da biblioteca você separou o que é fonte, o que é interpretação e o que é pergunta. Usa ela pra reler os meus comentários. A nota da prova continua saindo só do que você entregou."
-        $ g1_escurece("favor_prova")
         $ cg_mostrar("favor_prova")
         $ favor_pose("helena", "folhas_thinking", 1500, 0.5, 765)
         favor_helena "Aqui eu escrevi ‘faltou contexto no enunciado’. Isso é bronca em mim, não em você. O enunciado é meu."
@@ -125,7 +124,6 @@ label favor_historia_prova_cena(etapa="preparar"):
             favor_helena "Na segunda você propôs um caminho e disse o que ainda precisava confirmar. Gostei."
         else:
             favor_helena "Na segunda, a sua pergunta foi direto no que faltava."
-        $ g1_escurece()
         $ cg_retirar()
         # Plano inteiro: a folha revista entra à esquerda dela.
         $ cam25_sai(1.4)

@@ -61,7 +61,7 @@ label im_corporativo_mentoria_2:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] chega com uma pasta de plástico amarelada debaixo do braço e a abre em cima do teclado de ninguém.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] está numa escadinha, puxando uma caixa da prateleira mais alta.{/i}"
-    show co_legado neutral at corp_pos(900, 0.52)
+    show co_legado neutral at (corp_chega(900, 0.52) if im_semana_atual == 4 else corp_pos(900, 0.52))
     with dissolve
     $ corp_foco(0.46, 1.16)
     co_legado "Achei! Eu sabia que estava aqui. Isso aí tem história."

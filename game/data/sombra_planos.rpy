@@ -20,7 +20,7 @@ init 10 python hide:
         startup_coworking_parede startup_coworking_parede_tarde
     """)
     pisos((-305, 96), (50, 36, 36), .36, "startup_coworking_noite casarao_reuniao_dia demo_day_coxia")
-    pisos((-610, 168), (51, 45, 49), .60, "startup_terraco_dia")
+    pisos((-610, 168), (51, 45, 49), .60, "startup_terraco_dia startup_terraco_poente")
     pisos((360, 122), (24, 20, 38), .36, "startup_terraco_noite startup_terraco_mureta startup_terraco_apagado")
     pisos((-385, 116), (26, 26, 38), .36, """
         compasso_escritorio_aberto compasso_escritorio_manha compasso_escritorio_tarde

@@ -144,7 +144,7 @@ label im_saude_s5_ajudar_developer_security:
 
 # Observar no ambulatório: "A fila da tarde" (só cena, sem pista).
 label im_saude_s5_observar_ambulatorio:
-    "{i}Quatro da tarde no ambulatório. A sala de espera está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
+    "{i}A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
     "{i}Você se senta num canto, perto do balcão, de caderno aberto.{/i}"
     "{i}Colado no balcão, virado para dentro, há um cartão plastificado com quatro linhas escritas à mão: gestantes; recaída na última semana; primeira consulta; retorno.{/i}"
     "{i}Um senhor se levanta e vai até o balcão.{/i}"
@@ -173,6 +173,7 @@ label im_saude_s5_observar_ambulatorio:
     doutora_2 "Isso. Se o sistema ignorar o cartão, a Sônia imprime outra lista e ignora o sistema."
     "{i}Você lembra do plano da manhã: duas vagas na primeira entrega, e o critério veio antes da vontade de cada um. Aqui é igual, só que com gente esperando na cadeira.{/i}"
     hide doutora_2
+    with dissolve
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "E o cartão tem que continuar valendo quando eu saio, hein? Se forem botar na tela, lembrem disso."
     hide saude_npc_recepcao

@@ -113,7 +113,7 @@ init python:
         return planos_pessoa(*SOPA_LUGARES[bool(store.sopa_joice_aqui)][quem])
 
     def sopa_mesa(guto, lia=None, joice=None, rafa=False):
-        """Corta para a mesa. A transição é corte_g1: as mesmas pessoas mudam de pose."""
+        """Corta para a mesa. A transição é corte_de_plano: as mesmas pessoas mudam de pose."""
         trio_tela()
         g2_some()
         g3_plano("favor_cozinha_mesa_g3")
@@ -359,7 +359,7 @@ label favor_conta_sopa_procurar:
 
     # Corta para a mesa. A cadeira da esquerda fica vazia: é o lugar da planilha.
     $ sopa_mesa("mesa_thinking")
-    with corte_g1
+    with corte_de_plano
     $ trio_tela("planilha_sopa", "erro")
     $ cam25_foco(0.62, 0.34, z=1.06, t=2.6)
     favor_guto "Olha só: mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50."
@@ -451,7 +451,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Olha aí, eu faço igualzinho à minha avó. Copiei a conta errada dela também."
     $ cg_retirar(animar=False)
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.50, 0.32, z=1.14, t=2.4)
     if sopa_joice_aqui:
         "{i}[NOME_FAVOR_LIA] passa a folha para [NOME_JOICE] conferir a soma e deixa o lápis do seu lado.{/i}"
@@ -499,14 +499,14 @@ label favor_conta_sopa_chamar:
             $ favor_escolher("conta_sopa", "chamou", "voce_conta")
             favor_guto "Combinado. Se eu começar a falar de queijo, me cutuca."
     show favor_lia neutral at sopa_lugar("rafa")
-    with g2_entra
+    with dissolve
     $ cam25_foco(0.60, 0.32, z=1.08, t=2.0)
     favor_lia "Se for pra cozinhar, ninguém me avisou. Se for pra ouvir, tem pão no armário."
     "{i}[NOME_FAVOR_LIA] fecha o armário, põe o pão na mesa, pega a folha da conta e puxa a cadeira do seu lado.{/i}"
     hide favor_lia
-    with g2_entra
+    with dissolve
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     if chat_pessoa_conhecida("favor_lia"):
         # O que quem joga fez no jantar dela.
@@ -571,7 +571,7 @@ label favor_conta_sopa_chamar_joice:
     favor_lia "O do armário é de ontem. Deixa ela trazer."
     $ sopa_chega_joice("preparar")
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     "{i}Dez minutos depois, [NOME_JOICE] deixa um saco de pão na pia. [NOME_FAVOR_LIA] passa a folha da conta para ela e abre espaço na mesa.{/i}"
     if guto_conhece_joice():
@@ -627,7 +627,7 @@ label favor_conta_sopa_caminho:
             joice "Boa cozinha! Se sobrar sopa, eu passo na volta."
     $ cam25_sai(0)
     hide joice
-    with g2_entra
+    with dissolve
     $ sopa_fundo(" ".join(("bg",) + (fh_cena_antes["bg"] or ("favor_republica_cozinha",))))
     return
 
@@ -654,7 +654,7 @@ label favor_conta_sopa_conferir:
 
     # Rafa fica de pé, atrás das cadeiras, com cara de inocente.
     $ sopa_mesa("mesa_thinking", "mesa_conta_neutral", "mesa_conta_neutral", rafa=True)
-    with corte_g1
+    with corte_de_plano
     if sopa_joice_aqui:
         "{i}[NOME_JOICE] veio com você e põe o pão na mesa. [NOME_FAVOR_LIA] já está lá e entrega a ela a conta do papel.{/i}"
         if not guto_conhece_joice():

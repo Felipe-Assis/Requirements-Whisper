@@ -11,7 +11,7 @@ label evolucao_joseph_renan:
     $ cam25_sai(0)
     scene bg escritorio_tarde_quadro
     show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
-    with dissolve
+    with fade
     "{i}A sala esvazia. [NOME_DEVELOPER_CODING] continua na frente do quadro, com um e-mail aberto e nenhuma palavra escrita.{/i}"
     developer_coding "Você tem dez minutos? Eu preciso escrever uma coisa e tô enrolando. Já organizei até os cabos."
     $ joseph_quadro(1)

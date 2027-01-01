@@ -198,7 +198,6 @@ label st_rafa_quarta:
     $ renpy.dynamic("_st_versao")
     $ set_time(9, 30)
     $ set_available("st_mentora", "st_ceo", "st_estudante")
-    play music music_office_concentrated_1 fadein 1.0
     $ cam25_corta()
     scene bg startup_coworking_janela
     show st_mobile neutral at planos_posicao(right_zoom)
@@ -219,7 +218,7 @@ label st_rafa_quarta:
     $ _st_versao = _return
     if _st_versao == "B":
         $ st_resultado_rafa("conserto")
-        $ advance_minutes(70)
+        call tempo_passa(70) from _tempo_st_rafa
         st_mobile "Trocado! Agora ele só tira da lista depois que a pessoa confirma. Pus o seu relato no PR, com os passos e tudo."
     else:
         $ st_resultado_rafa("testou")
@@ -232,7 +231,6 @@ label st_rafa_quarta:
     # A conta fecha na cozinha, já com a cópia trocada.
     $ set_time(20, 10)
     $ set_available("all")
-    play music music_home_reflecting fadein 1.5
     scene bg cozinha_noite_mesa
     show npc_roommate retorno at sa_lugar(left_zoom)
     with fade

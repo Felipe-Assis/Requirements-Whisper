@@ -7,7 +7,6 @@ label st_17_testes_seguranca:
     $ set_available("st_mentora", "st_mobile", "st_ceo", "st_estudante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_2 fadein 1.0
     $ telas_etapa = "plano"
     scene bg startup_coworking_manha
     with fade
@@ -53,7 +52,7 @@ label st_17_testes_seguranca:
     hide st_techlead
     show st_qualidade sentada at st_lugar("ponta_sentada")
     show screen leitura_papel(_("Meta da lista"), _("Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço."))
-    with corte_com_gente
+    with corte_de_plano
     st_qualidade "A meta quer dizer o seguinte: de cada cem vezes que alguém abre a lista, só cinco podem passar de dois segundos. E isso num celular baratinho, no 4G."
     menu (tipo="trabalho", questao="st_d17_carga", coluna=LEITURA_OPCOES):
         "Como montar o teste de carga?"
@@ -82,7 +81,7 @@ label st_17_testes_seguranca:
     hide screen leitura_papel
     show st_techlead sentado at st_lugar("ponta_sentada")
     show st_qualidade sentada at st_lugar("lado")
-    with corte_com_gente
+    with corte_de_plano
 
     if st_d17_carga:
         $ advance_minutes(100)
@@ -150,6 +149,7 @@ label st_17_testes_seguranca:
     with dissolve
 
     show st_qualidade sentada at st_lugar("lado")
+    with dissolve
     st_qualidade "Ótima pergunta! E não adianta só responder, o app tem que fazer. O que acontece quando ela apaga a conta?"
 
     menu (tipo="trabalho", questao="st_d17_exclusao"):
@@ -210,7 +210,7 @@ label st_17_testes_seguranca:
     # O teste exploratório é na bancada da janela.
     scene bg startup_coworking_janela
     show st_qualidade sentada at st_lugar("digitando")
-    with dissolve
+    with passa_o_tempo
     $ time_at_least(14, 30)
 
     if not st_d17_carga:
@@ -262,7 +262,7 @@ label st_17_testes_seguranca:
         "Tento resolver por conta própria até tarde.":
             "{i}Você mergulha no código. Lorena vai embora às 18h, Otávio logo depois. A luz laranja some das janelas.{/i}"
             scene bg startup_coworking_noite
-            with dissolve
+            with passa_o_tempo
             $ set_time(20, 0)
             $ energia_gastar(2, _("ficou até tarde sozinho"))
             $ im_hora_extra_somar(60)
@@ -304,12 +304,11 @@ label st_17_testes_seguranca:
         show bg startup_coworking_janela_tarde
         # A bancada acompanha a luz da janela, sem tirar as pessoas de cena.
         hide cenario_meio
-        with dissolve
+        with passa_o_tempo
     call st_17_envio_atrasa from _st17_envio_atrasa
     call encontro_vinicius from _st17_encontro_vinicius
 
     stop music fadeout 1.0
-    play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
     with fade
     $ advance_minutes(30)
@@ -331,14 +330,10 @@ label st_17_testes_seguranca:
     call st_17_envio_quinta from _st17_envio_quinta
     $ st_enviar_revisao()
 
-    show ultima_imagem st_7
-    with dissolve
+    call fecha_semana("st_7") from _fecha_st_17_testes_seguranca
     "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas. Agora é esperar a aprovação.{/i}"
     hide ultima_imagem
     with dissolve
-
-    window hide
-    pause 1.0
 
     return
 
@@ -402,6 +397,7 @@ label st_caso_carga.outra_vez:
 label st_caso_token:
     $ leitura_enganos = []
     show st_techlead thinking at st_lugar("ponta")
+    with dissolve
     st_techlead "Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso."
 
 label st_caso_token.pergunta:

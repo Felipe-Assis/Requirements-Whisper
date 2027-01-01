@@ -42,7 +42,6 @@ init python:
 label almoco_sonia:
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("saude_npc_recepcao"), renpy.music.get_playing()
-    play music music_coffee_break_friendly fadein 1.0
     $ cam25_sai(0)
     $ set_time(12, 55)
     scene bg refeitorio_tarde_perto
@@ -54,7 +53,7 @@ label almoco_sonia:
     $ cam25_sai(0)
     scene bg refeitorio_almoco_sonia
     show saude_npc_recepcao neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     "{i}[NOME_DEVELOPER_REQUIREMENTS] mal pousa a bandeja e sai para atender uma ligação. Ficam você, [NOME_SAUDE_NPC_RECEPCAO] e o arroz.{/i}"
     show saude_npc_recepcao thinking
     saude_npc_recepcao "Esse arroz tá bom, mas é só arroz. No domingo eu faço risoto lá em casa, e ninguém deixa nem um grão na panela."
@@ -116,7 +115,6 @@ label encontro_sonia:
 
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("joice", "saude_npc_recepcao"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     # Ela ao fundo, junto do fogão; Sônia entra por perto da câmera.
     scene bg favor_republica_cozinha_noite
@@ -186,7 +184,7 @@ label encontro_sonia:
     scene bg cozinha_risoto_noite
     show joice casa_thinking at planos_pessoa(640, 1235, 0.78)
     show saude_npc_recepcao retorno_positive at planos_pessoa(1290, 1235, 0.78)
-    with corte_com_gente
+    with corte_de_plano
     saude_npc_recepcao "Agora sim! A colher caiu."
     show joice casa_positive
     joice "Hum... Tá. Agora eu entendi por que você quis passar isso adiante."
@@ -262,7 +260,6 @@ label encontro_vinicius:
 label encontro_vinicius_briga:
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("st_ceo"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     # Ele fala sozinho lá no fundo; a câmera só chega perto quando ele percebe você.
     $ time_at_least(19, 10)
@@ -285,7 +282,7 @@ label encontro_vinicius_briga:
     $ cam25_sai(0)
     scene bg startup_mesa_visita_noite
     show st_ceo mesa at st_lugar("sentada")
-    with corte_com_gente
+    with corte_de_plano
     st_ceo "E ainda passou do limite. São oitenta e nove caracteres pra não dizer nada."
     hide screen loja_frase
     "{i}Você olha a etiqueta da mochila. Ninguém escreveu ali ‘peça que potencializa a sua jornada’. Está escrito ‘algodão’.{/i}"
@@ -354,7 +351,6 @@ label encontro_kaua:
 
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("co_dev"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     $ time_at_least(19, 10)
     scene bg cafe_torre_terreo_noite

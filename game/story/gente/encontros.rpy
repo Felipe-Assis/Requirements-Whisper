@@ -181,7 +181,7 @@ label gente_joana_na_sala:
     $ cam25_sai(0)
     hide st_npc_joana
     scene bg favor_cine_sala_escura
-    with g3_passagem
+    with corte_de_plano
     "{i}A luz apaga para um trechinho de teste. Ela te empresta um lado do fone. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}"
     menu (tipo="conversa"):
         "Fechar os olhos e só ouvir":
@@ -192,7 +192,7 @@ label gente_joana_na_sala:
             st_npc_joana "Tinha um relógio parado? E não me falaram? Deixa comigo, tem uma caixinha de sugestões na porta."
     $ im_mostrar_local({"poi": "favor_cine_foyer"})
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at g2_passeio_lugar("joana_sessao")
-    with g3_passagem
+    with corte_de_plano
     $ g2_passeio_camera("joana_sessao", 0)
     st_npc_joana "Agora vou pegar meu lugar. Se ficar, me espera na saída?"
     return
@@ -299,6 +299,7 @@ label convivencia_ademar_quadro:
     if _return == "passou":
         return "passou"
     show favor_ademar alternativo_explicando
+    with dissolve
     favor_ademar "Levei a mais clara! Pendurei na altura do olho. Aí minha filha falou que era na altura do meu olho, não do dela."
     $ g2_passeio_camera("ademar_quadro", 1)
     menu (tipo="conversa"):
@@ -316,6 +317,7 @@ label convivencia_ademar_quadro:
 label gente_opiniao_ademar:
     "{i}Você mostra o cartaz do campeonato no celular. Ele estica o braço para enxergar melhor.{/i}"
     show favor_ademar alternativo_explicando
+    with dissolve
     favor_ademar "Tá bonito. Agora, onde é? ... Ah, aqui embaixo. Se eu tive que procurar, o ônibus já passou."
     menu (tipo="conversa"):
         "Vou pedir para subirem o endereço":
@@ -376,6 +378,7 @@ label convivencia_nara_janela_2:
     $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara") and convivencia_cabe(("favor_nara", "favor_iara"))
     if gn_iara:
         show favor_iara alternativo_neutral at g2_passeio_lugar_ao_lado("nara_janela_2", -320)
+        with dissolve
         "{i}[NOME_FAVOR_NARA] e [NOME_FAVOR_IARA] seguram a mesma folha, uma de cada lado. Pararam de puxar quando viram você.{/i}"
     else:
         "{i}[NOME_FAVOR_NARA] segura duas folhas, uma em cada mão, e olha de uma para a outra.{/i}"

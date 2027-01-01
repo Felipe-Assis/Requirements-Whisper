@@ -73,7 +73,7 @@ label st_letra_escreve:
     $ cam25_sai(0)
     scene bg startup_coworking_janela
     show st_mentora neutral at planos_posicao(left_zoom)
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     if st_plantao and st_plantao["decisao"] == "desligar":
         st_mentora "O botão continua desligado. Vamos aproveitar a cópia de teste pra ver se a ajuda explica como apagar um gasto?"
     else:
@@ -96,6 +96,7 @@ label st_letra_ponto:
         return
     $ renpy.dynamic("rw_audio_activity", "_st_pronto")
     show st_estudante base_positive at planos_posicao(left_zoom)
+    with dissolve
     st_estudante "Ah, e chegou a cópia com a sua ajuda! Eu vou fazer só o que tá escrito, hein? Nem uma vírgula a mais."
     $ rw_audio_activity = True
     window hide

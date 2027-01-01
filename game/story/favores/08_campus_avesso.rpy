@@ -92,7 +92,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         else:
             "{i}Vocês fotografam a sombra da palmeira e o reflexo do corredor. Conferem que não há pessoas identificáveis no vidro.{/i}"
             $ favor_escolher("campus_avesso", "quadros", ("janelas", "sombra", "reflexo"))
-        hide joice with Dissolve(0.3)
+        hide joice with dissolve
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.74)
         with corte_de_plano
         $ cam25_foco(0.52, 0.25, z=1.06, t=1.8)
@@ -106,7 +106,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "Pera, ainda falta o nosso segundo passeio. Não vou completar com foto que a gente não tirou."
             hide joice
             return False
-        $ g1_escurece("favor_campus_avesso")
         $ cg_mostrar("favor_campus_avesso")
         # Os três quadros feitos vão para a mesa, na ordem em que foram fotografados.
         show screen campus_mesa_quadros(fh_quadros)
@@ -118,7 +117,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         # A CG fica durante a montagem; só a ordem confirmada é gravada.
         call screen campus_mesa_montagem(fh_quadros)
         if _return is False:
-            $ g1_escurece()
             $ cg_retirar()
             hide joice
             return False
@@ -126,7 +124,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ fh_legenda = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in _return)
         # A pose troca antes de a CG sair, para a transição já chegar nela.
         show expression campus_joice_mesa("positive") as joice at campus_enquadramento()
-        $ g1_escurece()
         $ cg_retirar()
         $ renpy.dynamic("fh_abre", "fh_fecha")
         $ fh_abre, fh_fecha = CAMPUS_REACAO[_return[0]][0], CAMPUS_REACAO[_return[-1]][1]

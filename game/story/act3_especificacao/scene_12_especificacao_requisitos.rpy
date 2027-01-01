@@ -3,19 +3,19 @@ label scene_12_especificacao_requisitos:
     # Emily, César, Lucas e Daiana estão na mesa.
     $ set_available("developer_coding", "developer_management", "developer_project", "developer_security")
 
-    play music music_office_focused_2 fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
 
     $ advance_minutes(8)
     "{i}Enquanto a [NOME_DEVELOPER_QUALITY] lê os casos de uso, você e [NOME_DEVELOPER_REQUIREMENTS] abrem a especificação. A primeira coisa que ela faz é puxar uma cadeira para perto da sua.{/i}" id scene_12_especificacao_requisitos_10c63f56
 
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
 
     scene bg escritorio_tarde_quadro
     show developer_requirements thinking at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.1, 0.3, 1.16, t=3.0, desfoque=0.0)
     "{i}No quadro branco, [NOME_DEVELOPER_REQUIREMENTS] escreve os principais pontos do checklist de inspeção:{/i}"
     $ cam25_sai(0.4)
@@ -31,7 +31,7 @@ label scene_12_especificacao_requisitos:
 
     scene bg escritorio_tarde_bancada
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     "{i}Vocês abrem juntos o documento de requisitos e começam a analisar linha por linha.{/i}"
     developer_requirements "Vamos revisar uns exemplos reais? Em cada um, procura o problema que mais pesa."
 
@@ -59,7 +59,7 @@ label scene_12_especificacao_requisitos:
     # Nos quatro exemplos Emily fica à direita, ao lado da folha. Quando um colega pergunta, ela ouve
     # um pouco atrás.
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
 
     # EXEMPLO 1: informação ausente (resposta parcial)
     "\"RF05A: O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.\""
@@ -102,7 +102,7 @@ label scene_12_especificacao_requisitos:
     "{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_ai mesa positive at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
 
     show screen leitura_papel(_("RF06 · 2 de 4"), _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
     with dissolve
@@ -129,7 +129,7 @@ label scene_12_especificacao_requisitos:
 
     hide developer_ai
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Agora o requisito lista uns exemplos, como álcool, maconha e cocaína, e tem um campo \"outra\", com descrição."
 
     # EXEMPLO 3: valores de fronteira
@@ -145,7 +145,7 @@ label scene_12_especificacao_requisitos:
     developer_requirements "Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?" id scene_12_especificacao_requisitos_17bfdf2e
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
 
     show screen leitura_papel(_("RF08A · 3 de 4"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
@@ -175,7 +175,7 @@ label scene_12_especificacao_requisitos:
     developer_test "Vou deixar a revisão anotada na ficha. Quando a gente for testar, eu confiro esses casos. Por enquanto só escrevemos o critério. Ninguém rodou o teste ainda." id scene_12_especificacao_requisitos_396b071e
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
 
     # EXEMPLO 4: não funcional, como medir
     window hide
@@ -191,7 +191,7 @@ label scene_12_especificacao_requisitos:
     "{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_quality mesa positive at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
     developer_quality "Já chegaram no tempo de resposta? Posso ver com vocês?"
     show developer_requirements mesa enthusiastic
     developer_requirements "Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente." id scene_12_especificacao_requisitos_8f0d9c7d
@@ -225,7 +225,7 @@ label scene_12_especificacao_requisitos:
     hide developer_quality
     show developer_requirements mesa neutral at sa_lugar(left_zoom)
     show developer_quality thinking at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ advance_minutes(20)
 
     "{i}Vocês seguem aplicando o checklist nos próximos requisitos, encontrando e corrigindo detalhes ausentes ou ambíguos, e ajustando a linguagem técnica para a do usuário final.{/i}"
@@ -258,16 +258,17 @@ label scene_12_especificacao_requisitos:
     show developer_requirements mesa positive
     $ cam25_foco(0.35, 0.32, 1.16, t=4.0)
     developer_requirements "Ficou ótimo! Ainda bem que a gente parou pra ler tudo de novo." id scene_12_especificacao_requisitos_57d34577
-    $ cam25_sai()
-
     hide developer_requirements
     hide developer_quality
+    with dissolve
+    $ cam25_sai()
 
     call mensagem_recebida_entrada("developer_ai") from _feedback_scene_12_especificacao_requisitos_223
     show developer_ai portrait at retrato_remoto
     developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar para ver!" id scene_12_especificacao_requisitos_01edfd10
     $ papo_guardar("grupo_saude", "sa_s3_checklist", "developer_ai")
     hide developer_ai
+    with dissolve
     $ advance_minutes(10)
 
     # Pedido novo: escrita livre de requisito e critério, com autoavaliação.
@@ -277,6 +278,7 @@ label scene_12_especificacao_requisitos:
     $ papo_guardar("doutora_2", "chega:sa_s3_retorno")
     hide doutora_2
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Pedido novo, e chegou na hora certa! Quer escrever esse? Um requisito e um critério de aceitação, usando o checklist."
     if amb_resultados.get("saude_amb_historico", {}).get("concluido"):
         developer_requirements "É aquele alerta que a gente destrinchou na caça à ambiguidade. Agora ela contou o motivo, então escreve inteiro, com critério."
@@ -292,9 +294,8 @@ label scene_12_especificacao_requisitos:
         developer_requirements "Pode deixar pendente, sem problema. O rascunho tá guardado, e depois a gente fecha junto."
     hide developer_requirements
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     $ advance_minutes(18)
     $ time_at_least(19, 10)
     $ energia_gastar(1, _("especificação até a noite"))
@@ -310,7 +311,7 @@ label sa_caso_had:
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
     show screen leitura_papel(_("Escala inventada, só para testar"), _("Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto"))
-    with corte_com_gente
+    with corte_de_plano
 
 label sa_caso_had.pergunta:
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
@@ -330,7 +331,7 @@ label sa_caso_had.pergunta:
     developer_test "Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam."
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente."
     return
 

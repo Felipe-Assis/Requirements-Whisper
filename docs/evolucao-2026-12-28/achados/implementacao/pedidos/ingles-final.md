@@ -8,3 +8,4 @@ Entra depois da última junção de texto (3B, 3E, gente-historia, crianças, ge
 - **Textos novos:** cenas da Startup, Claire, miúdos (seis textos no `entrega.md`), curtir, robô (85 entradas de `adiados-j17.txt`) e troca de falante da gente da Saúde.
 - **Sem voz em inglês.** A tela em inglês toca sem voz.
 - **Prova:** `prova.py` sem bloco órfão, lint limpo, `localizacao` e os casos de idioma.
+- **Formatos que não traduzem:** 118 textos usam `_()` seguido de `.format()`. Trocar por `__()` no texto e nos valores traduzíveis. Lista em `entregas/costura/textos-sem-traducao.md`; os 18 da agenda, do mapa e da Copa já foram trocados e só precisam da entrada em inglês.

@@ -1,18 +1,17 @@
 label scene_8_cafe_informal:
     # No café estão Joseph, César e Lucas; o resto da equipe segue no chat.
     $ set_available("developer_management", "developer_project", "developer_quality", "developer_requirements", "developer_security")
-    play music music_coffee_break_energized fadein 1.0
     scene bg empresa_cafe_tarde
     with fade
 
     $ advance_minutes(12)
     $ time_at_least(14, 30)
     "{i}No meio da tarde, depois da revisão dos requisitos, você percebe que parte da equipe está reunida na cafeteria do escritório.{/i}"
-    with dissolve
     "{i}O aroma do café recém-passado se espalha pelo ambiente.{/i}"
 
     show developer_coding neutral at left_zoom
     show developer_test enthusiastic at right_zoom
+    with dissolve
 
     developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco." id scene_8_cafe_informal_229ea684
     developer_test "E aproveitar pra falar de bug e de meme, né?" id scene_8_cafe_informal_83f759d2
@@ -20,11 +19,10 @@ label scene_8_cafe_informal:
     # Aceitou o convite: o plano fecha no balcão.
     hide developer_coding
     hide developer_test
-    with dissolve
     scene bg empresa_cafe_tarde_balcao
     show developer_coding cafe neutral at cafe_lugar
     show developer_test cafe enthusiastic at cafe_lugar
-    with dissolve
+    with corte_de_plano
     $ cam25_foco(0.4, y=0.5, z=1.06, prof=500.0)
     "{i}Você se senta ao lado deles, pegando uma caneca de café. O papo começa leve e descontraído.{/i}"
 
@@ -64,7 +62,6 @@ label scene_8_cafe_informal:
             developer_coding "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!" id scene_8_cafe_informal_2a78faad
 
     $ advance_minutes(10)
-    with dissolve
     "{i}Um caso puxa outro. Entre uma risada e outra, vocês vão contando como descobriram os bugs e o que fizeram para corrigir cada um.{/i}" id scene_8_cafe_informal_b9f6cd68
 
     # Segunda rodada de diálogo - o grupo propõe perguntas ao jogador
@@ -88,7 +85,6 @@ label scene_8_cafe_informal:
             developer_coding "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero." id scene_8_cafe_informal_f73959c0
 
     $ advance_minutes(6)
-    with dissolve
 
     # Intervenção surpresa
     "{i}[NOME_DEVELOPER_AI] entra na copa para encher a garrafa e pega o fim da conversa.{/i}"
@@ -104,9 +100,8 @@ label scene_8_cafe_informal:
     hide developer_coding
 
     $ cam25_sai(0)
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     $ advance_minutes(7)
     "{i}O café ajudou a acordar. Você volta à mesa com algumas ideias para testar e já sabe a quem pedir uma segunda opinião se alguma delas der errado.{/i}"
 

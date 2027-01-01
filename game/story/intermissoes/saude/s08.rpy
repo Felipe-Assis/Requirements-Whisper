@@ -8,6 +8,7 @@
 
 label im_saude_abertura_8:
     show developer_management serious at sa_lugar(left_zoom)
+    with dissolve
     developer_management "A apresentação tá pronta. Até o almoço, cada um faz o que precisar."
     if energia_cansaco():
         developer_management "E quem estiver no limite: hoje não precisa provar nada."

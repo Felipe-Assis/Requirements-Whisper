@@ -5,6 +5,7 @@
 label gente_recado_receita_guto:
     "{i}Você mostra a cópia da receita da feira, com ‘conferir’ no lugar do tempo do forno.{/i}"
     show favor_guto alternativo_explicando
+    with dissolve
     favor_guto "Ih, essa minha avó também fazia! E lá em casa também ninguém escreveu o tempo do forno."
     favor_guto "Testei três vezes. No trinta ficou cru, no cinquenta virou tijolo. Põe quarenta."
     menu (tipo="conversa"):
@@ -22,6 +23,7 @@ label gente_recado_receita_guto:
 label gente_recado_receita_nair:
     "{i}Você conta que um amigo descobriu o tempo do forno. São quarenta minutos, e custou dois bolos.{/i}"
     show favor_nair alternativo_reacao
+    with dissolve
     favor_nair "Quarenta! E ele estragou dois só pra me contar? Traz esse menino aqui."
     menu (tipo="conversa"):
         "Ele disse que um virou tijolo":
@@ -48,6 +50,7 @@ label gente_recado_catalogo_duvida:
                     st_npc_joana "Eu também. Só que eu não pego ônibus por causa de um chute."
     else:
         show favor_dora alternativo_explicando
+        with dissolve
         if gente_viveu("catalogo", "retorno"):
             favor_dora "Vi que a luminária da Galeria já foi. Cabia numa estante? Se aparecer outra, eu não quero perder a viagem."
         else:
@@ -110,6 +113,7 @@ label gente_recado_zine_nara:
 
 label gente_recado_ficha:
     show developer_project thinking at gente_lugar()
+    with dissolve
     menu (tipo="conversa"):
         "Contar a ideia da ficha que lembra, sem dizer de quem é":
             "{i}Você conta que uma pessoa atendida lá não quer repetir a mesma perda a cada troca de balcão. Ele ouve até o fim.{/i}"

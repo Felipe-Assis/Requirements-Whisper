@@ -61,6 +61,7 @@ label evolucao_kaua_salao:
 
 label evolucao_kaua_saida:
     show co_dev neutral at planos_pessoa(770, 1620, 1.02)
+    with dissolve
     if co_kaua_agenda:
         co_dev "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
         co_dev "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."

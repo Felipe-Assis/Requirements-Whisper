@@ -23,6 +23,8 @@ screen mar_passagem(luz, texto, descricao, vestido=False):
         key "skip" action Return()
     timer (9.5 if vestido else 7.5) action Return()
 
+image bg praia_areia_janeiro = "images/mar/areia.webp"
+
 label mar_virada:
     if persistent.mar_janeiro_visto and renpy.is_skipping():
         return
@@ -35,7 +37,7 @@ label mar_virada:
             renpy.music.stop(channel=canal, fadeout=0.)
         renpy.music.play("audio/local/ambience/orla_parque.ogg", channel="rw_ambience", relative_volume=.55, fadeout=0.)
     $ cam25_corta()
-    scene expression "images/mar/areia.webp" as bg
+    scene bg praia_areia_janeiro
     window hide None
     call screen mar_passagem("manha", mar_janeiro(), _("Uma onda apaga a palavra janeiro da areia. Começa fevereiro."))
     $ persistent.mar_janeiro_visto = True

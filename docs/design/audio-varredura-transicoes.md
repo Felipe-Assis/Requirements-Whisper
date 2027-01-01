@@ -2,6 +2,8 @@
 
 Integração posterior: as seis deixas de fim de dia e duas chegadas foram conectadas em 1.8.0-trilhas. O novo sinal `day_end` tem 1,2 segundo; as chegadas reutilizam o aviso existente. Esta análise registra a decisão antes da implementação; as verificações efetivamente executadas estão na entrega de áudio.
 
+Em 31/12/2026 o som de fim de dia passou a sair de `fecha_semana`, nas 24 semanas das três rotas, e as seis deixas por fala foram retiradas. As linhas abaixo sobre `day_end` descrevem o estado anterior.
+
 Varredura estática em 11/11/2026. Escopo: busca nas cenas das três rotas e leitura dos retornos para casa, fechamentos de semana e fluxos centrais de relógio, energia, agenda e intermissão. Foram lidos os retornos das semanas 1–3 completos, festas da semana 4, primeira chegada de cada rota, finais das semanas 5–7 e suas ramificações de cansaço. Não houve escuta dos arquivos nem playthrough nesta frente; os nomes dos assets indicam intenção, não qualidade sonora comprovada.
 
 ## Critério e entrega

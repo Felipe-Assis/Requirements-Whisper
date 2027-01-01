@@ -8,9 +8,8 @@ label scene_5_preparacao_entrevista:
 #     $ disponivel_developer_quality = False
 #     $ disponivel_developer_security = False
 #     $ disponivel_developer_test = False
-    play music music_home_dreamy fadein 1.0
     scene bg quarto_manha
-    with dissolve
+    with fade
 
     $ set_time(10, 30)
 
@@ -22,7 +21,7 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(5)
 
     scene bg transito_manha
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     $ advance_minutes(20)
     "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}" id scene_5_preparacao_entrevista_fff45538
     # Do ponto: quem espera está perto e o ônibus vem crescendo do fundo da avenida.
@@ -39,13 +38,13 @@ label scene_5_preparacao_entrevista:
         pause 0.8
     $ advance_minutes(10)
 
-    play music music_office_relaxed fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with (dissolve if im_animacoes_ligadas() else None)
+    with fade
     $ advance_minutes(5)
 
     # Chegada ao escritório, developer_requirements já está lá
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?" id scene_5_preparacao_entrevista_ae4f2d96
     menu (tipo="conversa"):
         "Como você responde?"
@@ -76,7 +75,7 @@ label scene_5_preparacao_entrevista:
     # Orientação sobre a entrevista, reforço de amizade e contexto técnico
     scene bg escritorio_manha_bancada
     show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Hoje você vem comigo entrevistar a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2]. As duas são médicas do Instituto e usam o sistema todo dia."
     developer_requirements "Pede pra elas contarem como é um dia de atendimento. Onde o sistema ajuda? Em que hora atrapalha?"
     $ cam25_foco(0.40, 0.34, 1.16)
@@ -86,17 +85,13 @@ label scene_5_preparacao_entrevista:
     $ cam25_sai()
 
     $ cidade_mostrar("campus")
-    with cidade_corte()
+    with fade
     "{i}Vocês atravessam a praça do campus a caminho do Instituto. Até a metade da praça, você ensaia a primeira pergunta em silêncio. Daí até a porta, tenta dizer a mesma coisa sem olhar o roteiro.{/i}"
     hide developer_requirements
 
-    # Transição/padding antes da próxima cena
-    play music music_office_concentrated_2 fadein 0.8
-    scene black
-    with fade
     $ advance_minutes(15)
     $ cidade_mostrar("fachada", "instituto")
-    with cidade_corte()
+    with fade
     $ lugar_titulo_chegar("instituto")
     "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}" id scene_5_preparacao_entrevista_35608a35
 

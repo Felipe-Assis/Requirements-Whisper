@@ -214,12 +214,14 @@ label agenda_noite(semana, noite, mesmo_dia=False):
         $ agenda_fechar_noite(semana, noite)
         $ im_encerrar(semana)
         return
-    $ renpy.dynamic("agenda_dia", "agenda_musica", "agenda_sair", "agenda_marcado")
-    $ agenda_dia = agenda_noite_nome(noite)
+    $ renpy.dynamic("agenda_musica", "agenda_sair", "agenda_marcado")
     $ agenda_musica = renpy.music.get_playing()
-    $ renpy.say(None, __("{dia} · semana {n}\nNoite no campus").format(dia=agenda_dia, n=semana))
     if not mesmo_dia:
         $ set_time(*_im_hm(AGENDA_INICIO))
+        # O mesmo cartão que abre os outros dias; no mesmo dia, o trajeto já conta a mudança.
+        scene black
+        with fade
+        call im_indicador_dia(noite, semana, "campus_sala_noite", _("Campus")) from _agenda_cartao_campus
     else:
         $ agenda_desl = agenda_saida()
         if agenda_desl is not None:

@@ -54,7 +54,7 @@ label louca_segunda_startup:
 
 label louca_segunda_corporativo:
     $ jogos_conversas.add("segunda_co_dev")
-    show co_dev neutral at corp_pos(760, 0.58)
+    show co_dev neutral at corp_chega(760, 0.58)
     with dissolve
     "{i}[NOME_CO_DEV] chega com o Cabe Mais Um aberto no celular dele.{/i}"
     co_dev "Baixei só pra ver como era feito. Fui dormir uma da manhã."

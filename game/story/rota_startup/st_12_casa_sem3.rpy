@@ -7,9 +7,8 @@ label st_12_casa_sem3:
     if im_retorno_apresentado(3):
         $ time_at_least(19, 10)
         # A volta de sexta já foi mostrada ao encerrar o tempo livre.
-        play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Sexta à noite. Em casa, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.{/i}"
         "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
         $ advance_minutes(15)
@@ -17,9 +16,8 @@ label st_12_casa_sem3:
     else:
         $ set_time(20, 30)
 
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
         $ cam25_foco(0.30, 0.40, 1.08, t=8.0, desfoque=0.8)
@@ -29,9 +27,8 @@ label st_12_casa_sem3:
         "{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}"
         $ advance_minutes(40)
 
-        play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         $ advance_minutes(15)
 
         "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
@@ -91,15 +88,8 @@ label st_12_casa_sem3:
     call recado_chegando from _recado_st_s3
     call screen contacts_screen
 
-    play music music_home_dreamy fadein 1.0
-    scene black
-    show ultima_imagem st_3
-    with fade
     $ set_time(22, 30)
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana("st_3") from _fecha_st_12_casa_sem3
     "{i}Fim da Semana 3\n\nO [NOME_ST_TECHLEAD] foi procurar o seu lanche nos registros do servidor. Ainda não disse o que achou.{/i}"
     hide ultima_imagem
     with dissolve

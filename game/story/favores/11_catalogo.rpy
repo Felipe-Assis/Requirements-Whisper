@@ -97,7 +97,7 @@ label favor_historia_catalogo(etapa="preparar"):
         favor_sergio "Ih, fui eu que escrevi ‘pequeno’. Tô fazendo propaganda de novo, né?"
         $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_VOLTA)
         $ cg_retirar(animar=False)
-        with g3_passagem
+        with corte_de_plano
         menu (tipo="conversa"):
             "Usar Risco visível na tampa; ver foto":
                 $ favor_escolher("catalogo", "risco", "visivel")

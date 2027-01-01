@@ -1,0 +1,17 @@
+Pedido novo do dono: "Varal balançando ocasionalmente com o vento, etc. Seja criativo nesses pequenos ajustes que passam um cuidado e carinho com a composição das cenas, mantendo a essência, mas tornando mais detalhada e cuidada."
+
+A palavra é "ocasionalmente". Separe duas coisas:
+- **Respiro:** o que nunca para (nuvem, água, luz), lento e discreto.
+- **Acontecimento:** algo pequeno e raro, próprio daquele lugar, que só quem repara vê. De um a três por lugar, com intervalo irregular de 15 a 60 s, o primeiro entre 4 e 10 s depois de a cena abrir. Nunca dois juntos, nunca em ciclo que se perceba, nunca por cima de uma virada da história nem puxando o olho no meio de fala importante.
+
+Ideias para começar; troque por melhores quando o lugar pedir:
+- Ladeira: a rajada chega da esquerda e passa por copa, varal, toldo e pipa nessa ordem; uma camisa vira no pregador; pétala da buganvília cai na escada; o gato muda de muro; a pipa dá um mergulho e o Samuel puxa; à noite uma janela apaga e outra acende.
+- Laje: gaivota cruza longe; a barca apita e deixa esteira; a sombra de uma nuvem anda sobre a cidade; a rabiola presa dá um puxão.
+- Cozinha e república: a cortina enche e murcha; pingo na torneira; um papel da geladeira levanta; a luz da geladeira no chão.
+- Escritórios: um monitor entra em descanso; a persiana balança; uma folha de post-it descola um canto; passa um avião longe no vidro; a luz do corredor acende por sensor.
+- Servidores e central: um LED foge do ritmo e volta; a ventoinha acelera.
+- Campus e bandejão: folha entra pela janela; sombra de alguém passa no corredor; vapor quando abrem a tampa da comida.
+- Orla, praça e feira: uma onda chega mais longe; pombos levantam; a lona da barraca estufa; a bicicleta passa ao fundo.
+
+Regras: a coisa já tem de existir na arte ou ser natural dela (recortar e mexer, sem pessoa nova com rosto). Nada que mude fato da história, hora ou item. Som só se já houver um igual no jogo, bem baixo. Peça única para o sorteio do intervalo, desligada com "Movimento na tela" e parada quando a cena sai. Voltar e carregar não repetem nem acumulam acontecimento. No teste, um jeito de disparar cada um na hora, para filmar.
+Anote em `pequenos-cuidados.md` o que cada lugar ganhou, em uma linha.

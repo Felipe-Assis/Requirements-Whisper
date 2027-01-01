@@ -6,13 +6,13 @@ label st_01_chegada:
     call cenario_chegada("casarao", forcar=True) from _cn_st_chegada
     "{i}Segunda-feira, nove da manhã. Você desce do ônibus perto da estação de metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
     $ localidades_conteudo_limpar()
-    scene expression cenario_cobrir(cenario_transicao("escada", 540, 545))
+    $ cenario_mostrar(cenario_transicao("escada", 540, 545), cenario_cobrir)
     play sound "audio/effects/steps.ogg"
     $ advance_minutes(5)
 
     $ localidades_conteudo_limpar()
     scene bg startup_coworking_aberto
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     $ cg_mostrar("u1")
 
     "{i}A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.{/i}"
@@ -58,7 +58,6 @@ label st_01_chegada:
     # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
     hide st_mentora
-    with dissolve
 
     # Davi e os celulares de teste. A conversa se junta em volta da mesa: plano próximo.
     $ cam25_corta()
@@ -117,9 +116,11 @@ label st_01_chegada:
     with None
     show st_qualidade serious at planos_posicao(center_zoom)
     with dissolve
+    $ cam25_foco(0.5, z=1.12, t=2.2)
     st_qualidade "Agora vem a parte menos bonita. Separei duas avaliações do beta, de ontem mesmo."
     st_qualidade "A primeira, de uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
     st_qualidade "E a segunda, de duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"
+    $ cam25_sai()
     st_qualidade "E não foi só ontem. Toda semana essas duas reclamações voltam, com outras palavras."
     hide st_qualidade
     hide st_mobile

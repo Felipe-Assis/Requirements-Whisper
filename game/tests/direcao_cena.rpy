@@ -190,7 +190,7 @@ testsuite direcao_cena:
         click id "sa_bastao_mil"
         click id "sa_bastao_colar"
         advance until "No ônibus, a cidade passa"
-        assert eval renpy.showing("bg onibus_tarde")
+        assert eval renpy.showing("bg onibus_tarde" if sol_baixo() else "bg onibus_dia")
         assert eval not any(renpy.showing(t) for t in ("doutora_1", "developer_requirements", "developer_coding", "developer_test", "developer_management"))
         if eval rw_dc_capturar:
             screenshot rw_insp.cap("e_saude_2_onibus")

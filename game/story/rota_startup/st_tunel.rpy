@@ -12,10 +12,10 @@ init python:
 
 label st_tunel_volta:
     $ renpy.dynamic("rw_audio_activity")
-    scene bg onibus_tarde
+    scene bg onibus_dia
     show st_ceo neutral at planos_pessoa(*ST_TUNEL_LUGAR["st_ceo"])
     show st_qualidade neutral at planos_pessoa(*ST_TUNEL_LUGAR["st_qualidade"])
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi leva o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
     # No avanço rápido, a cena é contada em duas linhas.
     if renpy.is_skipping():
@@ -27,7 +27,7 @@ label st_tunel_volta:
     st_mobile "Pô. O túnel."
 
     $ st_tunel_luz(0.34)
-    with (Dissolve(0.5) if im_animacoes_ligadas() else None)
+    with dissolve
     call pausa_de_conversa("sala") from _st_tunel_pausa
     show st_qualidade neutral
     st_qualidade "Oxe. Ninguém vai lançar nada?"
@@ -45,7 +45,7 @@ label st_tunel_volta:
         "{i}Você vira o celular para baixo. Dá para ouvir o ônibus inteiro rangendo.{/i}"
 
     $ st_tunel_luz(1.0)
-    with (Dissolve(0.7) if im_animacoes_ligadas() else None)
+    with dissolve
     "{i}A tarde volta de uma vez pelas janelas. O celular vibra na sua mão.{/i}"
     $ st_tunel_passo("voltou")
     window hide
@@ -65,13 +65,20 @@ label st_tunel_volta:
     return
 
 
+# Lugar e luz numa transform só: em duas, cada troca herda o zoom da anterior e a pessoa encolhe.
+transform st_tunel_pessoa(x, y, z, luz):
+    subpixel True
+    xanchor 0.5 xpos x
+    yanchor 1.0 ypos y
+    zoom z
+    matrixcolor TintMatrix(Color(rgb=(luz, luz, luz)))
+
 init python:
     def st_tunel_luz(luz):
         """O túnel escurece o ônibus e quem está nele. O celular continua aceso."""
-        renpy.show(("bg", "onibus_tarde"), at_list=[demoday_luz(luz)])
-        # O lugar vai por fora: a transform de fora herda o estado da anterior, e o zoom contaria duas vezes.
+        renpy.show(("bg", "onibus_dia"), at_list=[demoday_luz(luz)])
         for pessoa in ("st_ceo", "st_qualidade"):
-            renpy.show((pessoa, "neutral"), at_list=[demoday_luz(luz), planos_pessoa(*ST_TUNEL_LUGAR[pessoa])])
+            renpy.show((pessoa, "neutral"), at_list=[st_tunel_pessoa(*ST_TUNEL_LUGAR[pessoa] + (luz,))])
 
 
 screen st_tunel_cafe():

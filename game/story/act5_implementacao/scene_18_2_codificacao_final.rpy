@@ -1,10 +1,9 @@
 label scene_18_2_codificacao_final:
-    play music music_office_concentrated_2 fadein 1.0
     $ cena_dia("quarta")
     $ set_time(7, 50)
     call cidade_passagem("fachada", "predio_projeto") from _cv_sa_manha_seguinte
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     $ set_time(8, 0)
     $ advance_minutes(11)
@@ -52,15 +51,19 @@ label scene_18_2_codificacao_final:
                 $ revisoes_realizadas.append("documentação")
                 $ revisoes_restantes.remove("documentação")
                 show developer_quality positive at sa_lugar(center_zoom)
+                with dissolve
                 developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar." id scene_18_2_codificacao_final_9c330d32
                 $ add_friendship_point("developer_quality", 1)
                 hide developer_quality
+                with dissolve
             "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes." if "automacao" not in revisoes_realizadas:
                 $ revisoes_realizadas.append("automacao")
                 show developer_ai positive at sa_lugar(center_zoom)
+                with dissolve
                 developer_ai "Se quiser, eu te passo um script que roda os cenários de teste sozinho!" id scene_18_2_codificacao_final_0bb5b41d
                 developer_ai "Mas ele só ajuda a achar o bug, tá? Corrigir o que já tá no diff ainda é com você."
                 hide developer_ai
+                with dissolve
                 $ add_friendship_point("developer_ai", 1)
         $ revisoes += 1
 
@@ -135,13 +138,17 @@ label scene_18_2_codificacao_final:
 
     if entrega_pr == "demo":
         show developer_test positive at sa_lugar(right_zoom)
+        with dissolve
         developer_test "Volta um passo? Quero anotar como você chegou nisso." id scene_18_2_codificacao_final_b1a74adf
         hide developer_test
+        with dissolve
         $ inventario.append("badge_demo_colaborativa")
     elif entrega_pr == "pr":
         show developer_coding mesa positive at sa_lugar(left_zoom)
+        with dissolve
         developer_coding "Li no PR por que você fez assim. Nem precisei te procurar pra tirar a dúvida." id scene_18_2_codificacao_final_6a9fa60c
         hide developer_coding
+        with dissolve
         $ inventario.append("badge_pr_transparente")
 
     # Recompensa de quem descansou
@@ -150,36 +157,36 @@ label scene_18_2_codificacao_final:
 
     # Feedback dos membros
     show developer_quality positive at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.76, 0.34, 1.14)
     developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso." id scene_18_2_codificacao_final_b2ab69bb
     hide developer_quality
     show developer_ai mesa positive at sa_lugar(left_zoom)
+    with dissolve
     $ cam25_foco(0.33, 0.34, 1.14)
     developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?" id scene_18_2_codificacao_final_c06b73d7
-    $ cam25_sai()
     hide developer_ai
+    with dissolve
+    $ cam25_sai()
 
     play sound "audio/effects/feedback_positive.ogg"
     $ time_at_least(15, 0)
     $ advance_minutes(17)
     scene bg escritorio_interior_tarde_ocupado
-    with fade
+    with passa_o_tempo
 
     "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer." id scene_18_2_codificacao_final_1b511769
 
     # Fechamento da semana
-    play music music_home_reflecting fadein 1.2
+    play music music_home_reflecting fadeout 1.0 fadein 1.2
     $ advance_minutes(12)
-    scene expression interior_exploracao_fundo("quarto") as bg
+    $ cenario_mostrar(interior_exploracao_fundo("quarto"))
     with fade
 
     $ set_available('all')
     "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}" id scene_18_2_codificacao_final_fa8893ef
 
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_scene_18_2_codificacao_final
     "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}" id scene_18_2_codificacao_final_eb34320e
 
     return
