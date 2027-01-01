@@ -1005,3 +1005,7 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > Essa tela antiga com a mesa sem ninguem pode ser mantida a principio. A antiga com o notebookk e cafe na mesa e escrito apenas "Requirements Whisper" eh uma bem antiga e pode mudar ou ser substituia. A outra com Emilly e Joice sera trocada por uma apenas com a Joice
 
 **Decidido, entra na 2.0.2.** `main_menu_conceitual_2026.png` fica na tela de título. `main_menu_cidade_2026.png` (hoje só na abertura do guia visual) dá lugar a uma versão larga da capa com a Joice. `main_menu.png`, sem uso em nenhuma tela, sai do jogo.
+
+> alguma tela do notebok com os apps? [...] Alguma tela de alguma interacao com a joice ou mini game com a joice? o das pinturas ou tinta? [...] E a da escolha dos estagios
+
+**Feito.** Mais quatro capturas na mesma pasta: escolha do estágio (2.0.1), tintas da Joice, conversa com a Joice e notebook na semana 6, com os aplicativos.
