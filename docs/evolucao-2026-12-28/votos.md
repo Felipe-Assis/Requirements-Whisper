@@ -847,3 +847,11 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > De os toques finais onde fizer sentido ser mais cinematico, assim como efeitos de iluminacao, sombra, filtros, transicoes, paralaxe, reflexoes, hd 2.5D, etc. mas nao necessariamente mudar a composicao das cenas q ja existem ou refazer do zero. é uma etapa de aperfeioçamento, em paralelo, se possivel
 
 **Fixado.** Etapa de acabamento em paralelo, sem refazer cena nem mudar composição. Na ladeira: pipa com vento de verdade, nuvens, mar ao fundo, copa, varal, luz e sombra. No resto do jogo: mapa de todos os lugares, com a cena mais fraca subindo ao nível da melhor. Frentes `evo/ar-ladeira` (Opus) e `evo/acabamento` (Astra), revisão cruzada, e uma página de antes e depois em movimento para o dono ver.
+
+### Auditoria independente do que foi aprovado (31/12, 21h55)
+
+> Lembre-se de fazer uma auditoria independente e verificar se todas as ideias foram de fato implementadas (embora possam ter sido melhoradas e evoluidas em outros ciclos). por exemplo, estava vendo um exemplo de jogatina do agente testando e notei q as luzes na sala do servidor nao estava piscando. muito cuidado para nao ter pertido ou regredido coisas q ja estavam decididas, aprovadas ou implementadas na hora de unificar os codigos, etc
+
+> Entao, deve revisar os changelogs, aprendizados, htmls aprovados, etc e procurar referencia se algo de repente sumiu. mas siga implementando e orquestrando. Parece q na outra cena nao tinha as luzes né, entao um problema de inconsistencia, justamente o q eu mandei ter atencao na revisao.
+
+**Fixado.** Dois auditores que não implementaram nada conferem, item por item, as páginas aprovadas, os votos, as decisões, o plano, o changelog e os aprendizados contra o jogo rodando. O que sumiu volta. Todos os planos do mesmo lugar têm os mesmos efeitos: as luzes da sala dos servidores estavam só no plano aberto, e a cena passa quase toda no da Neide. A auditoria se repete na versão final, antes de publicar.
