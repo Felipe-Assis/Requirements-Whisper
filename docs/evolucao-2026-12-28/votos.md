@@ -947,3 +947,29 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 - Dois arrastos da lista de contatos falharam: um logo depois de abrir (0 para 0) e um muito rápido, de cerca de 0,1 s (446 para 446). Os outros seis rolaram. Causa ainda não conhecida.
 - 138 áreas que rolam aceitam o dedo. Seis só têm barra ou roda do mouse: `jogo_tapa.rpy` (bilhete), `kanban_granago.rpy` (duas), `learning_activities.rpy` (duas), `rastreabilidade.rpy`.
 - Falta: smartphone do jogo em pé, com opção nas Preferências; aviso de virar o celular; conferir tamanho de letra e de botão em tela pequena. Falta também testar em aparelho real.
+
+> Ok, entao vamos seguir com essa evolucao para o smartphone em paralelo e publicar assim que possivel
+
+**Autorizado em 01/01/2027.** Frentes `evo/celular-pe` (Opus 5.6) e `evo/celular-toque` (Astra 6.3), para a 2.0.1. Provado antes de abrir: com o aparelho em pé, ampliar só o quadro do jogo na página mostra o smartphone na largura toda, nítido, com toque e rolagem certos.
+
+## Defeitos vistos jogando a 2.0.0 no navegador, 01/01/2027
+
+> e tive problema no itch.io [Could not download game.zip: Error in input stream]
+
+**No ar.** O carregador do Ren'Py desistia na primeira queda de conexão, e o `game.zip` passou de 96 para 177 MB. Agora o download continua de onde parou. Publicado como 2.0.0-1 (compilação 3025318). `tools/web_retoma.py`, commit `05dfd20eb`.
+
+> logo apos pegar o notebook e começar a procurar vaga, o notebook aberto some da mesa.
+
+**Feito na 2.0.1.** O notebook fica na mesa até a pessoa guardar as coisas, e acompanha a câmera.
+
+> o dialogo com joice fica por cima das opcoes
+
+**Feito na 2.0.1.** O cartão sai antes das respostas. Ele também foi para a direita, porque os avisos da mochila cobriam o nome dela. Os outros menus com tela por cima estão sendo conferidos na frente `evo/celular-toque`.
+
+> Acho que o GragaGo estar totalmente colorido e no meio chama toda a atenção pra ele, não? A escolha entre as 3 rotas deveria ser mais neutra. Nao digo tirar a cor do GranaGo, mas evoluir a coloração das demais. Mas talvez simplificar aqui o chamado do GranaGo apenas nessa tela faça sentido. voce deicde
+
+**Decidido pela coordenação e feito na 2.0.1.** Os três anúncios têm a mesma estrutura: papel branco, foto da fachada de manhã no mesmo tamanho e uma faixa na cor da empresa (azul, roxo e vinho). O selo da bolsa é igual nos três. Trocado: não volta atrás para o cartaz roxo inteiro.
+
+> [captura do guia de uso cobrindo o alto do celular]
+
+**Feito na 2.0.1.** O guia fica ao lado do celular e à direita da coluna do notebook. "Guardar o celular" desceu para não cobrir o relógio.
