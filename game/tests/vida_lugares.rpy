@@ -107,6 +107,10 @@ testsuite vida_lugares:
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
         $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, False)
+        # A luz pode estar no ponto de virada: espere mais antes de dizer que a cena parou.
+        if eval not rw_plano_mexeu:
+            pause 1.6
+            $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, False)
         assert eval rw_plano_mexeu
         run Jump("rw_cena_camera")
         pause until "Sem câmera."
@@ -117,6 +121,9 @@ testsuite vida_lugares:
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
         $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, True)
+        if eval not rw_plano_mexeu:
+            pause 1.6
+            $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, True)
         $ cam25_sai(t=0)
         assert eval rw_plano_mexeu
 
