@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:489",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:493",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:185",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:187",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -649,7 +649,7 @@
    "id": 69
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:261",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:267",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao",
@@ -732,7 +732,7 @@
    "id": 78
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:163",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:167",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "irritado",

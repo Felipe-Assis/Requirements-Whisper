@@ -154,15 +154,19 @@ label scene_17b_hoje:
             hide developer_ai
             show developer_coding thinking at sa_lugar(right_zoom, 1590)
             with dissolve
+            $ cam25_foco(0.83, 0.34, z=1.10, t=1.8)
             developer_coding "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade vai ser igual."
+            $ cam25_sai(0)
         "Contar para a encarregada de dados." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
             $ sa_ia_ok_hoje = True
             $ decisao("sa_ia_ok_hoje", True)
         "Trocar por um modelo do Instituto.":
             $ decisao("sa_ia_ok_hoje", False)
             show developer_ai mesa concentrated at sa_leitura_perto
+            $ cam25_foco(0.82, 0.34, z=1.08, t=1.8)
             developer_ai "Dá vontade, porque o texto não ia mais sair de lá. Mas quem cuida dessa máquina na semana que vem? E quem pode entrar nela?"
             developer_ai "E o adesivo ia continuar errado. Rodar aqui dentro não faz a resposta ficar certa."
+            $ cam25_sai(0)
 
     if not sa_ia_ok_hoje:
         call sa_caso_catorze from _sa_caso_catorze
