@@ -41,14 +41,33 @@ init python in rw_alerta:
                 quentes += r > 105 and r - b > 55 and g < .45 * r
         return frios, quentes
 
+    livre = 0.0
+
     def olha():
+        global livre
+        # Com a máquina cheia, a foto demora mais que os 50 ms entre duas chamadas e não sobra vez para desenhar.
+        # Cada foto deixa livre depois dela o mesmo tempo que gastou.
+        comeco = time.time()
+        if comeco < livre:
+            return
         t = tela()
         tudo = cor((0, 0, 1920, 1080), t, 40)
-        amostras.append((time.time(), vermelho(onde, t), tudo))
+        amostras.append((comeco, vermelho(onde, t), tudo))
+        livre = 2 * time.time() - comeco
+
+    def subidas():
+        """Instantes em que o vermelho sobe pela média: um por ciclo."""
+        v = [a[1] for a in amostras]
+        media = sum(v) / max(1, len(v))
+        return [amostras[i][0] - amostras[0][0] for i in range(1, len(v)) if v[i - 1] < media <= v[i]]
+
+    def mediu():
+        """Nove segundos e um ciclo inteiro. Com a máquina cheia, o ciclo é mais lento."""
+        return len(amostras) > 1 and amostras[-1][0] - amostras[0][0] >= 9 and max(a[1] for a in amostras) - min(a[1] for a in amostras) > 4 and len(subidas()) >= 2
 
     def comeca(caixa):
-        global onde
-        onde = caixa
+        global onde, livre
+        onde, livre = caixa, 0.0
         del amostras[:]
         # O motor chama a cada 50 ms.
         if olha not in renpy.config.periodic_callbacks:
@@ -59,9 +78,7 @@ init python in rw_alerta:
             renpy.config.periodic_callbacks.remove(olha)
         t = [a[0] - amostras[0][0] for a in amostras]
         v = [a[1] for a in amostras]
-        media = sum(v) / len(v)
-        # Subidas pela média: uma por ciclo.
-        sobe = [t[i] for i in range(1, len(v)) if v[i - 1] < media <= v[i]]
+        sobe = subidas()
         luz = [sum(c * p for c, p in zip(a[2], (.2126, .7152, .0722))) / 255 for a in amostras]
         passo = max(t[i] - t[i - 1] for i in range(1, len(t)))
         d = {"quadros": len(v), "segundos": round(t[-1], 2), "maior_intervalo_ms": round(passo * 1000),
@@ -92,7 +109,7 @@ testsuite evo_alerta:
     before testcase:
         python hide:
             import renpy.test.testsettings as ts
-            ts._test.timeout = 60
+            ts._test.timeout = 120
             persistent.texto_maior = False
             persistent.vida_movimento = True
             _preferences.transitions = 2
@@ -126,7 +143,7 @@ testsuite evo_alerta:
         pause until eval rw_alerta.espera_fase(1)
         screenshot rw_insp.cap("plano_%s_3_alto" % versao)
         $ rw_alerta.comeca(rw_alerta.PLANO)
-        pause 9.0
+        pause until eval rw_alerta.mediu() timeout 45
         $ rw_alerta_d = rw_alerta.termina("plano " + versao)
         # Um ciclo a cada 2 segundos ou mais devagar, sem degrau de uma captura para a outra.
         assert eval len(rw_alerta_d["ciclos_s"]) >= 1 and min(rw_alerta_d["ciclos_s"]) >= 2.0
@@ -211,7 +228,7 @@ testsuite evo_alerta:
         assert eval co_porta["dentro"] and "em alerta" in co_porta_lugar(co_porta, "chave")[3]
         if eval movimento:
             $ rw_alerta.comeca(rw_alerta.QUADRO)
-            pause 9.0
+            pause until eval rw_alerta.mediu() timeout 45
             $ rw_alerta_d = rw_alerta.termina("quadro")
             assert eval min(rw_alerta_d["ciclos_s"]) >= 2.0 and rw_alerta_d["vermelho_max"] - rw_alerta_d["vermelho_min"] > 4
         pause until eval rw_alerta.leds(rw_alerta.QUADRO)[1] > 20
