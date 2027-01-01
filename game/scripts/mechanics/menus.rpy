@@ -193,9 +193,9 @@ screen pref_pagina_texto():
     use pref_linha(_("Palavras pontilhadas"), _("Toque na palavra para ler o que ela quer dizer.")):
         use pref_par("pref_glossario", persistent.rw_glossario_ativo, SetField(persistent, "rw_glossario_ativo", True),
                      SetField(persistent, "rw_glossario_ativo", False), rotulo=_("Palavras pontilhadas"))
-    use pref_linha(_("Idioma"), _("As três rotas ainda não foram revisadas em inglês.")):
+    use pref_linha(_("Idioma"), _("As vozes são em português.")):
         textbutton _("Português") style "painel_botao" text_size tam action Language(None) id "pref_idioma_pt"
-        textbutton _("English (parcial)") style "painel_botao" text_size tam action Language("english") id "pref_idioma_en"
+        textbutton _("English") style "painel_botao" text_size tam action Language("english") id "pref_idioma_en"
 
 screen pref_pagina_som():
     $ tam = menu_tam()
