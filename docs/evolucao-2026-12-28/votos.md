@@ -892,3 +892,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Eu ainda nao testei mas acredito que as fotos tiradas deveriam ser geradas sem a caixa de dialogo, nao? Ou isso eh apenas durante os testes?
 
 **Como ficou.** A câmera do jogo já tira a foto sem caixa, escolhas, relógio, mochila e sinais (`foto_capturar`, em `game/logic/fotos.rpy`). A caixa aparece nas capturas dos testes, que fotografam a tela inteira. O teste compara a foto com e sem sinal, mas não a presença da caixa: acrescentar essa conferência antes de publicar.
+
+## Janelas de teste no Desktop 1, 01/01/2027
+
+> Ser aque nao da pra abrir as telas do jogo de teste aqui nessa view do windows em vez na outra onde estou jogando? [Image #11] Desktop 1. pq as jenals aparecendo toda hora me atrapalham
+
+**Feito.** Todo jogo de teste passa pelo `vez.sh`, que abre a janela no Desktop 1 sem tomar o foco (`achados/implementacao/ferramentas/lanca.py`).
