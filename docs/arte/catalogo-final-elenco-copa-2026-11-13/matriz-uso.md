@@ -1,5 +1,7 @@
 # Matriz de uso por localidade
 
+> Registro histórico de novembro de 2026. O arquivo game/images/momentos/blusa.webp foi retirado do jogo.
+
 Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos assets narrativos. Alcance estático e dinâmico discriminados, não playtest de campanha. Associação indireta por arquivo de cena não significa presença simultânea.
 
 | Arquivo | Tipo / lugares | Aliases | Alcance | Pendência |

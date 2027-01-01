@@ -1,13 +1,13 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **133 foram encerradas (82,10%)** e **29 continuam abertas (17,90%)**. Há itens repetidos e tarefas de conferência. As 29 caixas não equivalem a 29 defeitos do jogo.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **136 foram encerradas (83,95%)** e **26 continuam abertas (16,05%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 123 | 75,93% |
+| Feito | 126 | 77,78% |
 | Superado | 10 | 6,17% |
-| Parcial | 19 | 11,73% |
-| Falta | 4 | 2,47% |
+| Parcial | 18 | 11,11% |
+| Falta | 2 | 1,23% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
 | **Total** | **162** | **100%** |
@@ -42,7 +42,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l70"></a>70 | Público da exclusão | Feito | estado_startup:84 e st_18_lancamento:70,94–104,156 mantêm 10% até o plantão. B 132. |
 | <a id="l71"></a>71 | Aprovação do texto da loja | Feito | st_17_testes_seguranca:309 chama Vinícius antes da aprovação de quinta nas linhas 359–363. |
 | <a id="l73"></a>73 | Cartões do epílogo | Feito | 26223c061 enquadrou uma área sem letras em epilogo_vivo:662–666. B 54. |
-| <a id="l74"></a>74 | Planos antigos de arte | Parcial | startup.md:27 e corporativo.md:33 dão precedência ao jogo. Os JSON continuam sem aviso. Pequeno, sinalizar ambos para evitar refazer cabelo com a ficha antiga. Sem efeito direto na partida. |
+| <a id="l74"></a>74 | Planos antigos de arte | Feito | Os avisos no início de startup-assets.json e corporativo-assets.json remetem aos sprites atuais de Lorena e Edson. |
 | <a id="l75"></a>75 | Segunda conferência e limpeza | Parcial | AF 155,196 registra consistência e céu. EVO/provas/consistencia/main-7c12c93b conserva a primeira coleta. Falta confirmar a segunda série de pranchas e separar duplicatas. Médio, sem efeito direto no jogo. |
 | <a id="l78"></a>78 | Liberação dos aplicativos | Feito | apps_dispositivos:10–24. Exemplos opcionais em 16_campeonato:117, 18_conta_sopa:481 e 21_pagina_joice:114. B 100,305. |
 | <a id="l79"></a>79 | Identidade e texto das entregas | Feito | conversas:37–45 rejeita ID repetido ou citação inválida. AF 68,78 registra os 908 percursos e os 27 ajustes. B 24,222. |
@@ -54,7 +54,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l87"></a>87 | Dez marcos e saída | Feito | partidas:99–107,307 usa os slots diretamente. evo_d4:61 exige dez. B 78,177. |
 | <a id="l91"></a>91 | Idades, recorde e gírias | Feito | personagens.md:16, co_18_implantacao_avaliacao:418–426 e decisoes-na-ausencia.md:20–21. Ver Bento em 20_plaquinha:118 e Danilo em 19_camisas:114–132. |
 | <a id="l93"></a>93 | Revisão dos textos fora das cenas | Feito | EVO/fala-natural/papo.md:55–57 inventaria os seis arquivos. cidade.md:62–66 inclui os interiores. andamento.md:160 registra a revisão. |
-| <a id="l95"></a>95 | Blusa no catálogo antigo | Falta | matriz-uso.json:248073 e matriz-uso.md:1615 ainda apontam para blusa.webp, ausente em game/images/momentos. Pequeno, marcar a referência histórica para evitar busca inútil. Sem efeito no jogo. |
+| <a id="l95"></a>95 | Blusa no catálogo antigo | Feito | O aviso em matriz-uso.md e matriz-uso.json preserva o registro de novembro e identifica a retirada de blusa.webp. |
 | <a id="l96"></a>96 | Leitura ao voltar da pausa | Feito | decisoes-na-ausencia.md, seção de 29/12 em diante, e 65bc661ef deixam de repetir as regras. |
 | <a id="l100"></a>100 | Inglês dos joguinhos | Feito | tl/english/scripts/mechanics/joguinhos:88–89 traduz a tecla Q. Inglês 14 cobre as demais chaves. |
 | <a id="l101"></a>101 | Inglês das falas da 1C | Feito | b93e5bed2 e Inglês 7–14 conferem os 10.357 blocos ativos e separam os antigos. |
@@ -94,7 +94,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l189"></a>189 | Notebook, prazos e foto | Feito | 7b833df77, df58ae8bc e 97248804 corrigem próximos passos, foto e citação. B 20,24,70,240. |
 | <a id="l190"></a>190 | Leitura em voz da seleção | Parcial | notebook_screen:301,397,416 e notebook_paginas:272,322,456 traduzem a seleção. portal_vagas:547 ainda usa selected sem selected_alt. Médio, testar e localizar a leitura de botões fora do notebook. |
 | <a id="l191"></a>191 | Pastas acidentais | Superado | pendencias/inventario.md:66 registra a ausência das duas pastas, confirmada localmente. Nada a apagar. |
-| <a id="l192"></a>192 | Horário no catálogo | Falta | data.js:12017,12161 e map-manifest.json:6513,6657 dizem 23h30. intermissoes_corporativo:102 diz 0h às 4h. Pequeno, regenerar os dois arquivos de docs/catalogo para evitar orientação errada. |
+| <a id="l192"></a>192 | Horário no catálogo | Feito | As duas ocorrências de cada arquivo, data.js e map-manifest.json, indicam 0h às 4h, como intermissoes_corporativo:102. |
 | <a id="l203"></a>203 | Rosto de quem fala na pausa | Superado | rostos_vivos:107–108 conserva movimento só de quem fala. voz_cena:74–77 e tests/voz_cena:240–251 usam a pausa durante a fala. |
 | <a id="l205"></a>205 | Palavras guardadas no notebook | Feito | notebook_paginas:296 contém as palavras na aba de registros. B 70. |
 | <a id="l206"></a>206 | Toque e slots antigos | Feito | mensagens_recebidas:102 chama rw_audio_chamada. partidas:99–107 lê slots sem autosave_slot. B 177. |
@@ -196,6 +196,6 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
 8. **Distribuição das falas** (117). Incluir as cenas auxiliares obrigatórias e excluir favores e tempo livre. A margem de Tainá é pequena demais para decidir pela contagem parcial.
 9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
-10. **Catálogos e manutenção** (74, 95, 178, 192, 297). Corrigir primeiro a janela do servidor. Depois rever referências de arte, a proteção de retorno inválido e a prova do catálogo completo.
+10. **Catálogos e manutenção** (178, 297). Rever a proteção de retorno inválido e a prova do catálogo completo.
 11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
 12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
