@@ -12,6 +12,8 @@
     const estilo = document.createElement('style');
     estilo.textContent = `
         html.celular-pe, html.celular-pe body { background: #000; overflow: hidden; }
+        html.celular-pe #ContextContainer { top: 0; transform: none; }
+        html.celular-pe #ContextMenu { top: 0; transform: none; }
         html.celular-pe-ampliado #ContextContainer { display: none; }
         html.celular-pe #inputDiv { box-sizing: border-box; max-width: 100%; }
         #celularPe { position: fixed; display: none; gap: 10px; box-sizing: border-box; padding: 0 12px;
@@ -64,7 +66,7 @@
         if (!aberto) pedido = false;
         const amplia = emPe && aberto && (estado.modo == 'auto' || (estado.modo == 'pedir' && pedido));
         document.documentElement.classList.toggle('celular-pe', emPe);
-        // O menu da página cairia em cima da seta de voltar.
+        // O menu da página cairia em cima do aparelho.
         document.documentElement.classList.toggle('celular-pe-ampliado', amplia);
 
         let tamanho = '';

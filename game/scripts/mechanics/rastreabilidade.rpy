@@ -484,6 +484,7 @@ screen rast_quadro(qid, fase="quadro"):
                         xsize 1780
                         mousewheel True
                         pagekeys True
+                        draggable True
                         scrollbars "vertical"
                         text "\n".join(rast_atual["msgs"]) style "doc_secao" size tam_ui xmaximum 1730
                 hbox:
