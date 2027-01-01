@@ -9,8 +9,6 @@
 # decisão da co_18.
 
 label im_corporativo_abertura_8:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Esta semana foi de conferir e reconferir o roteiro.{/i}"
     "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
     "{i}Até as nove, o tempo é seu. A equipe se reúne às onze e meia. A janela abre à meia-noite.{/i}"

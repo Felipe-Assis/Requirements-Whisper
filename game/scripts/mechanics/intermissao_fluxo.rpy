@@ -50,6 +50,11 @@ label im_intermissao(semana):
         $ im_encerrar(semana)
         return
     $ im_tocar_musica()
+    # O painel abre e fecha sobre um lugar, nunca no preto: aqui, o de onde a pessoa sai.
+    $ cam25_sai(0)
+    $ im_mostrar_local({"poi": im_local})
+    $ localidades_conteudo_limpar()
+    with fade
     call screen im_abertura_cartao(semana)
     if _return == "pular":
         call tintas_da_sexta(semana, saindo=True) from _im_tintas_pulado_cartao
@@ -217,6 +222,10 @@ label im_ir_para_casa:
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
     $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
     $ im_local = ""
+    # A chegada só mostra a fachada na primeira vez em cada luz.
+    if ("republica", time_period()) in cenarios_fachadas_vistas:
+        $ cidade_mostrar("fachada", "republica")
+        with fade
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
     $ im_registro_bloco()["retorno_apresentado"] = True
@@ -232,11 +241,9 @@ label im_voltar_ao_trabalho(semana):
         $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
         # A narração da volta aparece sobre o prédio da equipe.
         $ cidade_mostrar("fachada", im_desl["para"])
-        with cidade_corte()
+        with fade
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
-    scene black
-    with fade
     $ im_local = ""
     return
 

@@ -183,6 +183,13 @@ label rw_teste_evo_tempo:
     "Depois de tempo."
     return
 
+label rw_teste_painel(semana):
+    scene black
+    "Tela escura."
+    call im_intermissao(semana) from rw_teste_painel_livre
+    "Depois do painel."
+    return
+
 testsuite evo_tempo:
     before testcase:
         if not screen "main_menu":
@@ -340,6 +347,25 @@ testsuite evo_tempo:
         $ rw_t_vistos, renpy._rw_t_linha = renpy._rw_t_linha, None
         assert eval tintas_convites == bool(caso[2]) and not rw_t_recuos(rw_t_vistos)
         assert eval (game_hour, game_minute) == (caso[2] or caso[0])
+
+    # A semana anterior pode terminar no preto; o painel abre e fecha sobre um lugar do mesmo jeito.
+    testcase painel_do_tempo_livre:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [1, 4, 7]
+        $ chosen_job, persistent.im_pular = rota, False
+        $ cenarios_fachadas_vistas = [("republica", p) for p in ("manha", "tarde", "noite")]
+        run Call("rw_teste_painel", semana)
+        advance until screen "im_abertura_cartao" timeout 20
+        assert eval renpy.showing("bg " + im_poi_bg(im_local, semana)) and not renpy.showing("black")
+        screenshot rw_insp.cap("painel_%s_%d" % (rota, semana), False)
+        click id "im_abrir_mapa"
+        advance until screen "im_mapa" timeout 60
+        $ im_local = {"saude": "praca", "startup": "cafe", "corporativo": "aterro"}[rota]
+        $ rw_t_antes = im_poi_bg(im_local, semana)
+        click id "im_encerrar"
+        advance until screen "im_resumo" timeout 60
+        assert eval not renpy.showing("black") and not renpy.showing("bg " + rw_t_antes)
+        screenshot rw_insp.cap("painel_fim_%s_%d" % (rota, semana), False)
 
     testcase dias_e_pancadas:
         python:
