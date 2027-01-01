@@ -154,6 +154,13 @@ init python:
         float rw_vidros(vec2 p, vec4 a, vec4 b, vec4 bases) {
             return max(rw_vao(p, a, bases.xy), rw_vao(p, b, bases.zw));
         }
+        // A dobra volta à posição pintada antes da borda. Em faixas
+        // estreitas, limite a amplitude para não dobrar a prega sobre si.
+        float rw_bainha(vec2 local, vec2 tam) {
+            vec2 d = min(local, tam - local) - vec2(1.);
+            vec2 peso = smoothstep(vec2(0.), .35 * tam, d);
+            return peso.x * peso.y * min(1., tam.x / 85.);
+        }
         // O caixilho é a fronteira do céu. Os polígonos internos só
         // limitam as folhas, que precisam buscar outra amostra da arte.
         vec3 rw_ceu(vec3 c, float nuvem, float brilho) {
@@ -271,11 +278,11 @@ init python:
             gl_FragColor = vec4(0., 0., 0., .05 * nuvem * m.x * m.y);""",
         "tecido": """
             vec2 n = v_tex_coord;
-            vec2 margem = smoothstep(vec2(0.), vec2(.16), min(n, 1. - n));
+            float margem = rw_bainha(n * u_rw_onde.zw, u_rw_onde.zw);
             float vento = rw_vento1(p.x, u_rw_tempo - .15) * (1. + .6 * u_rw_acento);
-            vec2 d = vec2(1.6, .35) * vento * n.y;
+            vec2 d = vec2(1.6, .35) * vento * n.y * margem;
             vec3 c = texture2D(tex0, rw_na_arte((p - d) / vec2(1600., 900.), u_rw_corte)).rgb;
-            gl_FragColor = vec4(c, 1.) * (margem.x * margem.y);""",
+            gl_FragColor = vec4(c, 1.) * margem;""",
         "cidade": """
             vec3 c = texture2D(tex0, rw_na_arte(p / vec2(1600., 900.), u_rw_corte)).rgb;
             float grupo = rw_grao(u_rw_onde.xy);

@@ -63,10 +63,10 @@ init 2 python:
             for i in range(3):
                 ponto = pontos[i] if i < len(pontos) else (-20, -20, 1, 1)
                 self.valores["predio%d" % i] = tuple(map(float, ponto))
-            # Na troca automática, a janela de dia já é um RwVivo com
-            # nuvem, folhas e projeção. Não passe outra nuvem por cima.
+            # A janela diurna já anima céu e folhas. Só a sombra na
+            # sala acompanha a hora aqui, junto da luz ambiente.
             if self.automatico and nome in _rw_janelas:
-                self.valores["dia"] = (0., 0., 0., 0.)
+                self.valores["dia"] = (0., 0., 1., 0.)
             else:
                 self.valores["dia"] = tuple(map(float, ("nuvens" in efeitos, "vento" in efeitos,
                     "sombra" in efeitos, dados.get("noite", False))))
@@ -174,11 +174,12 @@ init 2 python:
                 c += chuva * (texture2D(tex0, n - gota.xy).rgb - original.rgb + gota.z * vec3(.65, .77, 1.));
             }
         }
-        float pano = pl_dentro(p, u_pl_tecido, 15.);
-        if (pano > .0) {
+        vec2 tecido = u_pl_tecido.zw - u_pl_tecido.xy;
+        if (tecido.x > 0. && pl_dentro(p, u_pl_tecido, 1.) > 0.) {
+            float pano = rw_bainha(p - u_pl_tecido.xy, tecido);
             float solto = smoothstep(u_pl_tecido.y, u_pl_tecido.w, p.y);
-            vec2 o = ar_balanca(p, vec2(.13, 1.)) * solto;
-            c = mix(c, texture2D(tex0, n - o / tam).rgb, pano);
+            vec2 o = ar_balanca(p, vec2(.13, 1.)) * (solto * pano);
+            c = mix(c, texture2D(tex0, n - o / tam).rgb, smoothstep(0., .2, pano));
         }
         float mar = pl_dentro(p, u_pl_mar, 8.);
         if (mar > .0) {

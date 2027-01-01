@@ -23,7 +23,7 @@ init 890 python:
         if nome in _rw_janelas:
             vidro, piso = _rw_janelas[nome]
             lista.insert(0, ("vista", vidro, (arquivo, "images/movimento/mov_nuvens.webp"), dict(rw_vaos(VIDA_LUGARES[nome]), corte=corte)))
-            if piso:
+            if piso and not so_dia:
                 lista.insert(1, ("projecao", piso, (arquivo,), {"corte": corte, "pano": (vidro[0] + vidro[2] * .5, 0.)}))
         for x, y, rx, ry in VIDA_LUGARES[nome].get("pontos", ()):
             lista.append(("cidade", (x - rx, y - ry, 2 * rx, 2 * ry), (arquivo,), {"corte": corte}))

@@ -1,3 +1,40 @@
+# No pico da rajada, o deslocamento do primeiro e do último pixel
+# deve continuar nulo. A última parte da dobra amortece antes do limite.
+init 2 python:
+    renpy.register_shader("rw.teste_bainha", private_uniforms=True,
+        variables=RW_VIVO_VARIAVEIS, fragment_functions=RW_VIVO_FUNCOES,
+        vertex_200="""v_tex_coord = a_position.xy / u_model_size;""",
+        fragment_300="""
+            vec2 tam = u_rw_onde.zw;
+            vec2 pos = .5 + floor(v_tex_coord * 9.) / 8. * (tam - 1.);
+            float peso = rw_bainha(pos, tam);
+            gl_FragColor = vec4(vec3(peso), 1.);
+        """)
+
+    def rw_confere_bainhas():
+        for fundo, dados in VIDA_LUGARES.items():
+            if dados["grupo"] != "interiores" or "pano" not in dados:
+                continue
+            x, y, r, b = dados["pano"]
+            # Leia o centro de cada célula para não misturar vizinhos
+            # quando a janela e o jogo têm resoluções diferentes.
+            m = Model(size=(90, 90)).shader("rw.teste_bainha")
+            m.uniform("u_rw_onde", (0., 0., 10.*(r-x), 10.*(b-y)))
+            tela = renpy.render_to_surface(m, resize=False)
+            w, h = tela.get_size()
+            def peso(i, j):
+                return tela.get_at((int((i+.5)*w/9), int((j+.5)*h/9)))[0]
+            for i in range(9):
+                for par in ((i,0), (i,8), (0,i), (8,i)):
+                    assert peso(*par) == 0, (fundo, par)
+            assert 0 < peso(4,7) < peso(4,6) < peso(4,4), fundo
+        return True
+
+testsuite bainhas:
+    testcase rajada:
+        pause until screen "main_menu"
+        assert eval rw_confere_bainhas()
+
 label rw_plano_visita:
     window hide
     $ renpy.scene()
