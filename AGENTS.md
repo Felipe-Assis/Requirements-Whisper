@@ -4,7 +4,7 @@ Orientações para Codex neste repositório.
 
 ## O jogo
 
-The Requirements Whisperer é uma visual novel educativa criada na disciplina de Game Design da UFRJ. O jogador vive oito semanas de estágio e percorre o ciclo de desenvolvimento de software. Escolhas afetam amizades, aprendizagem, conquistas e finais. O original está em português brasileiro, com tradução completa para o inglês nas falas e nas telas. As vozes são só em português. A versão declarada em `game/options.rpy` é 1.8.2. Use o Ren’Py 8.5.3 com Python 3.12, em `C:\Program Files (x86)\renpy-8.5.3-sdk`. O SDK 8.3.7 é a referência histórica para rollback.
+The Requirements Whisperer é uma visual novel educativa criada na disciplina de Game Design da UFRJ. O jogador vive oito semanas de estágio e percorre o ciclo de desenvolvimento de software. Escolhas afetam amizades, aprendizagem, conquistas e finais. O original está em português brasileiro, com tradução completa para o inglês nas falas e nas telas. As vozes são só em português. A versão declarada em `game/options.rpy` é 2.0.0. Use o Ren’Py 8.5.3 com Python 3.12, em `C:\Program Files (x86)\renpy-8.5.3-sdk`. O SDK 8.3.7 é a referência histórica para rollback.
 
 As vagas definem três rotas. Saúde (`saude`) é o ByeByeFumo do Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG). Startup (`startup`) é o aplicativo de despesas GranaGo. Corporativo (`corporativo`) é o Projeto Compasso do Grupo Vértice, que usa o SGC legado como sistema de registro. Consulte o [guia](docs/README.md) e as [bíblias de Startup e Corporativo](docs/rotas/).
 
