@@ -1,6 +1,6 @@
 # O jogo atual
 
-The Requirements Whisperer é uma visual novel educacional em português brasileiro. O protagonista é universitário e começa no quarto, prepara a mochila e escolhe um estágio. A campanha acompanha oito semanas de trabalho, aprendizagem e convivência no Rio de Janeiro. A versão declarada no código é **1.8.2**.
+The Requirements Whisperer é uma visual novel educacional em português brasileiro. O protagonista é universitário e começa no quarto, prepara a mochila e escolhe um estágio. A campanha acompanha oito semanas de trabalho, aprendizagem e convivência no Rio de Janeiro. A versão declarada no código é **2.0.0**.
 
 ## As três histórias
 

@@ -4,7 +4,7 @@ O jogo completo e a entrega local ficam em:
 
 `C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper`
 
-Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A versão declarada em `game/options.rpy` é **1.8.1-epilogo**. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
+Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A versão declarada em `game/options.rpy` é **2.0.0**. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
 
 A apresentação está em **docs/catalogo/integral.html**; pode ser aberta diretamente no Firefox. O [guia do jogo](docs/guia/README.md) e os [roteiros](docs/roteiros/README.md) explicam história, escolhas, navegação, recursos e regras para criar variações. Resultados técnicos ficam no [relatório de validação](docs/validacao/revisao-2026-12-12.md), separados do guia expositivo.
 

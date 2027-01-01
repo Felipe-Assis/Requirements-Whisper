@@ -11,7 +11,7 @@ Você passa oito semanas em um estágio de software no Rio de Janeiro, da primei
 Suas escolhas mudam as amizades, o projeto e o final. Os textos estão em português brasileiro e inglês.
 As vozes opcionais são em português brasileiro.
 
-A versão declarada no código é **1.8.2**. Joice acompanha as três histórias.
+A versão declarada no código é **2.0.0**. Joice acompanha as três histórias.
 Entre um compromisso e outro, você pode conversar pelo Papo, explorar a cidade e fazer favores.
 No epílogo, dá para rever o estágio no quarto e tentar outra vaga.
 
@@ -55,9 +55,7 @@ O [guia de convivência](docs/roteiros/convivencia.md) apresenta os reencontros 
 - Para verificar os scripts, execute `& "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<projeto>" lint` e leia o relatório completo.
 - Para testar no motor, use uma cópia do projeto sem `game/saves` e `game/cache`. Rode `& "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<cópia>" test --savedir "<temporário>\saves"` e aponte `RENPY_PATH_TO_SAVES` para a pasta temporária antes de iniciar o SDK. No desktop, o motor também grava em `game/saves`.
 - Partidas automáticas das três rotas: `powershell -File game/tests/autopiloto.ps1`. O script informa a pasta de relatórios em `X:/dev-tmp/requirements-whisper`. Em outra máquina, use `-Saida` para escolher uma pasta. O script cria uma cópia temporária do jogo, isola os saves de cada partida e separa os relatórios por execução. Um erro, recurso ausente ou encerramento antes do epílogo faz a execução falhar.
-- Pacotes desktop: `python tools/build-itch.py --output X:/Releases/Requirements-Whisper/1.8.1-epilogo` (Windows, Linux, macOS e SHA256, em cópia isolada dos saves).
-- Versão web: `python tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.1-epilogo` (requer Pillow).
-- Publicação: [procedimento e checklist do itch.io](docs/itch-release.md). [Jogar no navegador](https://felipe-assis.itch.io/requirement-whisper).
+- [Gerar e conferir os pacotes da 2.0.0](docs/itch-release.md#repetir-a-publicação) para Windows, Linux, macOS e navegador. A edição web usa Pillow e soundfile 0.13 ou superior. [Jogar no navegador](https://felipe-assis.itch.io/requirement-whisper).
 
 - Testes das ferramentas e dos dados: `python -B -m unittest discover -s tools -p "test_*.py"`
 - Conferência dos roteiros e do guia: `python tools/build_story_docs.py --check`, `python tools/build_game_guide.py --check` e `python tools/check_game_guide.py`.
