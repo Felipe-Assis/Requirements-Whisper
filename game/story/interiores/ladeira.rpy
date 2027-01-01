@@ -29,6 +29,7 @@ label ladeira_chegada(giz=None):
         $ cam25_sai(1.6)
         return
     $ ladeira_chegou = True
+    $ ar_recomeca()
     window hide
     show screen ladeira_camera
     $ ladeira_corte("favor_ladeira_largo", (0.63, 0.37, 1.35), giz=giz)

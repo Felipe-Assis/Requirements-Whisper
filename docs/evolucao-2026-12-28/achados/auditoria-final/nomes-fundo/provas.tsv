@@ -1,0 +1,47 @@
+referência	verificação	resultado	detalhe
+05c695cf	saude / primeira	ok	1374 falas com fundo, 61 nomes, 0 sem nome, epílogo=True, final_cena=None, final_rota=None, ocorrências={}
+05c695cf	startup / primeira	ok	1474 falas com fundo, 58 nomes, 0 sem nome, epílogo=True, final_cena=None, final_rota=None, ocorrências={}
+05c695cf	corporativo / primeira	ok	1399 falas com fundo, 61 nomes, 0 sem nome, epílogo=True, final_cena=None, final_rota=None, ocorrências={}
+a57215fe	vermelho	0 passaram, 5 falharam	visita(local='saude_recepcao'), visita(local='saude_atendimento'), visita(local='laboratorio'), visita(local='biblioteca'), depois_da_festa
+bb1c2999	verde	6 passaram, 0 falharam	
+bb1c2999	depois	16 passaram, 0 falharam	
+bb1c2999	foco_antes	12 passaram, 0 falharam	
+antes de 05c695cf	foco_depois	12 passaram, 0 falharam	
+05c695cf	ajuste	3 passaram, 0 falharam	
+05c695cf	sabado	10 passaram, 0 falharam	
+05c695cf	camera25d	32 passaram, 0 falharam	
+6cc7cbc9	previa	6 passaram, 1 falhou	foto_da_equipe
+6cc7cbc9	piso_antes	4 passaram, 0 falharam	
+0c813ba0	teste_final	7 passaram, 0 falharam	
+0c813ba0	piso_depois	4 passaram, 0 falharam	
+0c813ba0	Ren’Py 8.5.3 lint	limpo	11.121 blocos de diálogo
+05c695cf	test_catalogo_extras_manifest	8	FileNotFoundError em docs/catalogo
+05c695cf	test_catalog_preservation	1	FileNotFoundError em docs/catalogo
+05c695cf	test_harmonizacao	3	FileNotFoundError em docs/arte, docs/catalogo
+05c695cf	test_interiores_integracao	9	FileNotFoundError em docs/arte, docs/catalogo
+05c695cf	test_localizacao	4	FileNotFoundError em docs/validacao
+05c695cf	test_revisao_rayane_italo	14	FileNotFoundError em docs/arte
+05c695cf	test_varal_serie	9	FileNotFoundError em docs/arte
+bb1c2999	arquivo	alterado	game/logic/cenarios_novos.rpy
+bb1c2999	arquivo	alterado	game/scripts/mechanics/informacoes_cenarios.rpy
+bb1c2999	arquivo	alterado	game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy
+bb1c2999	arquivo	alterado	game/story/act5_implementacao/scene_18_2_codificacao_final.rpy
+bb1c2999	arquivo	alterado	game/story/act5_implementacao/scene_21_avaliacao_final.rpy
+bb1c2999	arquivo	alterado	game/story/ligacoes.rpy
+bb1c2999	arquivo	alterado	game/story/mar.rpy
+bb1c2999	arquivo	alterado	game/story/momentos_curtos.rpy
+bb1c2999	arquivo	alterado	game/story/rota_corporativo/co_01_chegada.rpy
+bb1c2999	arquivo	alterado	game/story/rota_startup/st_01_chegada.rpy
+bb1c2999	arquivo	alterado	game/story/rota_startup/st_03_casa_sem1.rpy
+bb1c2999	arquivo	alterado	game/story/rota_startup/st_07_social.rpy
+bb1c2999	arquivo	alterado	game/story/rota_startup/st_sabado.rpy
+bb1c2999	arquivo	alterado	game/tests/nomes_fundo.rpy
+bb1c2999	arquivo	alterado	tools/test_cronologia_quarto.py
+05c695cf	arquivo	alterado	game/data/audio_voice_cues.json
+05c695cf	arquivo	alterado	game/data/emotes_cenas.json
+05c695cf	arquivo	alterado	game/story/act5_implementacao/scene_17b_resumos_ia.rpy
+05c695cf	arquivo	alterado	game/story/intermissoes/corporativo/s02.rpy
+05c695cf	arquivo	alterado	game/story/rota_corporativo/co_16b_incidente.rpy
+05c695cf	arquivo	alterado	game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy
+0c813ba0	arquivo	alterado	game/scripts/mechanics/informacoes_cenarios.rpy
+0c813ba0	arquivo	alterado	game/tests/nomes_fundo.rpy
