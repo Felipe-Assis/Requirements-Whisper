@@ -69,7 +69,7 @@ init 8 python:
 
         def janela(titulo, arquivo):
             return [(0, 0), Solid("#26343c", xysize=(w, h)),
-                    (34, 20), Text(titulo, size=40, color="#ffffff", layout="nobreak"),
+                    (34, 20), Text(titulo, font="DejaVuSans.ttf", size=40, color="#ffffff", layout="nobreak"),
                     (0, barra), Transform("images/favores/artefatos/%s.webp" % arquivo, xysize=(w, h - barra), fit="cover")]
 
         if estado == "ampliada":
@@ -79,20 +79,20 @@ init 8 python:
         elif estado == "pendrive":
             partes = janela(_("Pen drive · vestido antigo"), "versoes_antiga")
             partes += [(140, 250), Solid("#26343c", xysize=(1000, 420)), (146, 256), Solid("#fbf7ee", xysize=(988, 408)),
-                       (190, 290), Text(_("Substituir 14 arquivos?"), size=60, bold=True, color="#26343c"),
-                       (190, 390), Text(_("9 deles são mais novos nesta pasta do que no pen drive."), size=46, color="#26343c", xmaximum=900),
-                       (190, 550), Solid("#b8322a", xysize=(380, 82)), (222, 562), Text(_("Substituir"), size=44, color="#ffffff"),
-                       (610, 550), Solid("#d9d2c4", xysize=(380, 82)), (642, 562), Text(_("Cancelar"), size=44, color="#26343c")]
+                       (190, 290), Text(_("Substituir 14 arquivos?"), font="DejaVuSans.ttf", size=60, bold=True, color="#26343c"),
+                       (190, 390), Text(_("9 deles são mais novos nesta pasta do que no pen drive."), font="DejaVuSans.ttf", size=46, color="#26343c", xmaximum=900),
+                       (190, 550), Solid("#b8322a", xysize=(380, 82)), (222, 562), Text(_("Substituir"), font="DejaVuSans.ttf", size=44, color="#ffffff"),
+                       (610, 550), Solid("#d9d2c4", xysize=(380, 82)), (642, 562), Text(_("Cancelar"), font="DejaVuSans.ttf", size=44, color="#26343c")]
         elif estado in ("recados", "recado_escrito"):
             linhas = [(_("ontem"), _("Ombro solto: o braço levanta") if estado == "recado_escrito" else "…"),
                       (_("terça"), "…"), (_("há 3 semanas"), "…")]
             partes = [(0, 0), Solid("#fbf7ee", xysize=(w, h)), (0, 0), Solid("#26343c", xysize=(w, 120)),
-                      (40, 30), Text(_("Versões da coleção"), size=54, color="#ffffff")]
+                      (40, 30), Text(_("Versões da coleção"), font="DejaVuSans.ttf", size=54, color="#ffffff")]
             for i, (quando, recado) in enumerate(linhas):
                 y = 160 + i * 225
                 partes += [(40, y), Solid("#e6dcc8", xysize=(w - 80, 200)),
-                           (70, y + 22), Text(quando, size=46, color="#8a5a2b", bold=True),
-                           (70, y + 98), Text(recado, size=58, color="#26343c")]
+                           (70, y + 22), Text(quando, font="DejaVuSans.ttf", size=46, color="#8a5a2b", bold=True),
+                           (70, y + 98), Text(recado, font="DejaVuSans.ttf", size=58, color="#26343c")]
         else:
             partes = janela(_("final_agora_vai.png · 1080 × 764"), "versoes_reduzida")
         return Composite(tamanho, *partes)

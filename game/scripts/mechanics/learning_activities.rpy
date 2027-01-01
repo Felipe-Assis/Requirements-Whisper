@@ -252,20 +252,20 @@ label .escolher:
 screen aprendizagem_oficina_orientacao(rota, etapa="resolucao", em_cena=True):
     modal True
     zorder 190
-    add Solid("#070d13ed")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1450
-        padding (40, 32)
+        padding (40, 28)
         vbox:
-            spacing 24
-            text _("Orientação · solução possível") style "nb_titulo"
+            spacing 16
+            use painel_cabecalho(_("Orientação · solução possível"), Hide("aprendizagem_oficina_orientacao"), "oficina_orientacao_voltar", _("Voltar e experimentar (Esc)"), foco=True)
             text OFICINA_ORIENTACOES[rota] style "nb_texto" size (34 if texto_maior_ativo() else 28) xmaximum 1320
             text _("Seu ensaio continua como estava. Você pode voltar e experimentar ou aplicar o exemplo com apoio. A evidência produzida será de ensaio; publicar exige Revisar entrega.") style "nb_dica" size (32 if texto_maior_ativo() else 27) xmaximum 1320
-            textbutton _("Voltar e experimentar") style "nb_botao" id "oficina_orientacao_voltar" default_focus True action Hide("aprendizagem_oficina_orientacao")
             textbutton _("Aplicar exemplo e ensaiar com apoio"):
-                style "nb_botao"
+                style "painel_botao"
+                text_size menu_tam()
                 id "oficina_orientacao_aplicar"
                 if rota == "saude":
                     action [Hide("aprendizagem_oficina_orientacao"), (Return("resolver") if em_cena else Call("sa_cadastro_ajuda", reabrir=True, from_current=True))]
@@ -273,7 +273,6 @@ screen aprendizagem_oficina_orientacao(rota, etapa="resolucao", em_cena=True):
                     action [Function(ui_manter_tela, st_gastos_resolver), Hide("aprendizagem_oficina_orientacao")]
                 else:
                     action [Function(ui_manter_tela, co_farol_resolver, etapa), Hide("aprendizagem_oficina_orientacao")]
-    key "game_menu" action Hide("aprendizagem_oficina_orientacao")
 
 
 # -------------------------------
@@ -288,7 +287,7 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
     $ tam = 34 if texto_maior_ativo() else 28
     $ empresa = __(route_data()["empresa"])
     $ toque = teclado_virtual_ativo()
-    add Solid("#101f24d9")
+    add PAINEL_VEU
     frame:
         style "doc_painel"
         align (0.5, 0.5)
@@ -392,7 +391,7 @@ screen escrita_exemplo(eid, etapa):
     modal True
     zorder 150
     key "game_menu" action Hide("escrita_exemplo")
-    add Solid("#000000b0")
+    add PAINEL_VEU
     frame:
         style "doc_painel"
         align (0.5, 0.5)
@@ -421,7 +420,7 @@ screen escrita_revisao(pedido):
     $ empresa = __(route_data()["empresa"])
     $ marcadas = sum(1 for m in escrita_marcas if m)
     $ pode_confirmar = bool(escrita_atual["req"].strip() and escrita_atual["crit"].strip() and marcadas == 4)
-    add Solid("#101f24d9")
+    add PAINEL_VEU
     frame:
         style "doc_painel"
         align (0.5, 0.5)
@@ -515,18 +514,17 @@ screen escrita_evidencias_tela():
     default trecho = ""
     default retorno = ""
     $ tam = 34 if texto_maior_ativo() else 28
-    add Solid("#070d13ed")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1600
         ysize 950
-        padding (36, 28)
+        padding (40, 28)
         fixed:
-            text _("Checklist · critério e evidência") style "nb_titulo"
             viewport:
                 ypos 85
-                ysize 640
+                ysize 680
                 mousewheel True
                 draggable True
                 pagekeys True
@@ -537,7 +535,7 @@ screen escrita_evidencias_tela():
                     grid 2 2:
                         spacing 16
                         for i, pergunta in enumerate(ESCRITA_PERGUNTAS):
-                            textbutton __(pergunta) style "nb_botao" text_size tam xsize 710 text_xmaximum 650 id ("evidencia_criterio_%d" % i) selected criterio == i action [SetScreenVariable("criterio", i), SetScreenVariable("trecho", escrita_atual.get("evidencias", {}).get(i, "")), SetScreenVariable("retorno", "")]
+                            textbutton __(pergunta) style "painel_botao" text_size tam xsize 710 text_xmaximum 630 id ("evidencia_criterio_%d" % i) selected criterio == i action [SetScreenVariable("criterio", i), SetScreenVariable("trecho", escrita_atual.get("evidencias", {}).get(i, "")), SetScreenVariable("retorno", "")]
                     frame:
                         style "nb_documento"
                         xsize 1450
@@ -557,11 +555,11 @@ screen escrita_evidencias_tela():
                             text (trecho or _("Toque aqui para escrever o trecho.")) style "nb_documento_texto" size tam xmaximum 1360
                     else:
                         input value ScreenVariableInputValue("trecho") length 400 size tam xmaximum 1370
-                    textbutton _("Conferir associação") style "nb_botao" id "evidencia_conferir" action Function(ui_manter_tela, escrita_conferir_associacao, criterio, trecho)
-            add Solid("#46606c") xysize (1450, 2) ypos 725
-            text (retorno or _("Associe um trecho exato; localizar palavras não marca o checklist nem aprova seu significado.")) style "nb_texto" size tam xmaximum 1450 ypos 745 id "evidencia_resultado"
-            textbutton _("Voltar à revisão") style "nb_botao" ypos 835 id "evidencia_voltar" action Hide("escrita_evidencias_tela")
-    key "game_menu" action Hide("escrita_evidencias_tela")
+                    textbutton _("Conferir associação") style "painel_principal" text_size tam id "evidencia_conferir" action Function(ui_manter_tela, escrita_conferir_associacao, criterio, trecho)
+            add Solid("#46606c") xysize (1450, 2) ypos 765
+            text (retorno or _("Associe um trecho exato; localizar palavras não marca o checklist nem aprova seu significado.")) style "nb_texto" size tam xmaximum 1450 ypos 785 id "evidencia_resultado"
+            # O Esc do cabeçalho precisa receber a tecla antes do campo de texto.
+            use painel_cabecalho(_("Checklist · critério e evidência"), Hide("escrita_evidencias_tela"), "evidencia_voltar", _("Voltar à revisão (Esc)"))
 
 screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessarios=None):
     modal True
@@ -574,7 +572,7 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
     $ tam = 34 if texto_maior_ativo() else 28
     $ limite = min(capacidade, len(itens))
     $ empresa = __(route_data()["empresa"])
-    add Solid("#101f24d9")
+    add PAINEL_VEU
     if pid == "st_plano":
         use planejamento_kanban_granago(pid, itens, limite, conferido, necessarios, rolagem_candidatos, orientacao)
     else:

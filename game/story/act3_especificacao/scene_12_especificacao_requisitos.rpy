@@ -234,13 +234,13 @@ label scene_12_especificacao_requisitos:
 
     $ cam25_foco(0.76, 0.34, 1.16)
     developer_quality "Aliás, já ouviu falar das categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Toda vez que for revisar, tenta achar pelo menos uma!" id scene_12_especificacao_requisitos_6e6784da
-    "{i}Vocês debatem exemplos, e [NOME_DEVELOPER_QUALITY] destaca um erro clássico:{/i}"
+    developer_quality "Olha esse aqui. ‘O sistema deve exibir gráficos 3D animados.’ Quem pediu isso?" id scene_12_especificacao_requisitos_b83f4a1f
 
     window hide
     pause 0.3
     window show
 
-    "\"Requisito estranho: 'O sistema deve exibir gráficos 3D animados.' — Será mesmo necessário? Está alinhado ao contexto da clínica?\""
+    developer_requirements "Das entrevistas não veio. Eu ia lembrar! Deixa eu ver em que versão isso entrou." id scene_12_especificacao_requisitos_a67f9cf9
 
     menu (tipo="conversa"):
         "Como você reage ao processo de inspeção?"

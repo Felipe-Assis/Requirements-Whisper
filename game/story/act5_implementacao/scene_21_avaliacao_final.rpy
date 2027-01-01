@@ -10,7 +10,7 @@ label scene_21_avaliacao_final:
 
     $ set_time(8, 30)
     $ advance_minutes(12)
-    "{i}O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.{/i}"
+    "{i}No último dia, dá para ouvir o clique do mouse lá do fundo do escritório. Na parede, o primeiro slide da apresentação aparece, some e aparece de novo.{/i}" id scene_21_avaliacao_final_b9902d91
 
     show developer_management serious at sa_lugar(left_zoom)
     developer_management "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!" id scene_21_avaliacao_final_754c367b
@@ -91,6 +91,8 @@ label scene_21_avaliacao_final:
     if _sa_avaliacao["status"] == "consistente":
         doutora_1 "Na cópia que vocês mostraram, o cadastro completo entrou, e as recusas não mexeram nas outras fichas. E a ficha sem CPF está certa, eu mesma confirmo: nome, data de nascimento e nome da mãe bastam para abrir."
         doutora_2 "E ficou tudo registrado, os cinco casos. Isso ajuda a revisar essa parte, e os outros módulos têm os testes deles."
+        doutora_2 "[NOME_DEVELOPER_TEST], dessa vez eu não devolvo! Eu falei que ia cobrar."
+        developer_test "Essa é sua, doutora."
     elif _sa_avaliacao["status"] == "revisao":
         doutora_1 "Eu vi uma falha crítica nessa cópia. Enquanto ela estiver aí, a gente não aprova esse cadastro."
         doutora_2 "Corrijam isso separado e rodem os casos de novo. E no relatório deixem o que a gente viu hoje, tá?"
@@ -198,6 +200,9 @@ label scene_21_foto:
     with dissolve
     $ cam25_foco(0.44, 0.40, 1.10, t=1.6)
     "{i}Na saída, a equipe para na recepção do Instituto.{/i}"
+    if projeto_avaliar("saude")["status"] == "consistente":
+        "{i}A recepcionista que ligou para vocês na primeira tarde levanta para atender uma senhora, volta e olha a tela.{/i}"
+        saude_npc_recepcao "Ó, levantei, voltei e a ficha tá aqui!"
     developer_requirements "Espera! A equipe inteira na recepção, no mesmo horário? Isso nunca aconteceu. Foto!"
     $ cam25_foco(0.70, 0.40, 1.10, t=1.6)
     developer_coding "Deixo o celular no balcão, disparando sozinho. Vinte e quatro vezes. Programar timer eu sei."

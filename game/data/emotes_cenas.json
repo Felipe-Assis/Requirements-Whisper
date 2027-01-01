@@ -387,7 +387,7 @@
    "id": 41
   },
   {
-   "source": "game/story/rota_startup/st_04_preparacao.rpy:119",
+   "source": "game/story/rota_startup/st_04_preparacao.rpy:121",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "pensamento",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:302",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:305",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
@@ -723,7 +723,7 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:97",
+   "source": "game/story/intermissoes/startup/s03.rpy:103",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",

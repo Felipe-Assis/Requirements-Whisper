@@ -81,7 +81,10 @@ label im_startup_s2_conversar_st_techlead:
     st_techlead "Na cozinha é igual. \"O molho azedou\" não ajuda ninguém. Agora, se me dizem que azedou na quarta, depois que trocaram o fornecedor, eu já sei por onde começar."
     "{i}Ele volta para a tela. Depois de um tempo, fala sem se virar.{/i}"
 
-    st_techlead "Se já aconteceu um bug desses com você, guarda a hora, que eu vou querer saber."
+    if st_horario_ao_vivo:
+        st_techlead "O seu lanche, por exemplo. Anotei aqui no bloco, ó. Sete e quarenta da noite, na entrada do túnel."
+    else:
+        st_techlead "Se já aconteceu um bug desses com você, guarda a hora, que eu vou querer saber."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.0)
@@ -154,7 +157,7 @@ label im_startup_s2_estudar_sala_vidro:
     menu (tipo="vida"):
         "{i}Você copia o padrão para o caderno, com um exemplo de cada lado. Sobra um canto para a sua próxima pergunta.{/i}"
         "\"Como você confere o total?\"":
-            "{i}Verde. O caderno dela deve aparecer nessa resposta.{/i}"
+            "{i}Verde. Na margem você acrescenta uma segunda pergunta. “Pode me mostrar como fez da última vez?”{/i}"
         "\"O que você faz quando trava?\"":
             "{i}Verde. Ninguém responde isso com sim ou não.{/i}"
     $ cam25_sai(1.0)

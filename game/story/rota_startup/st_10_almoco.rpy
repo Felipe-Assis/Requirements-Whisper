@@ -154,6 +154,6 @@ label st_10_almoco:
     $ set_time(13, 30)
     "{i}Uma e meia. Os pratos voltam para as mochilas, e a equipe volta para a mesa longa do andar de cima.{/i}"
     if not st_pareou_confirmacao:
-        "{i}Dessa vez, [NOME_ST_MOBILE] leva o café. Você lê os critérios no cartão e ele mexe no protótipo até a confirmação aparecer na lista.{/i}"
+        "{i}[NOME_ST_MOBILE] leva o café para a mesa. Você lê os critérios no cartão e ele mexe no protótipo até a confirmação aparecer na lista.{/i}"
 
     return

@@ -628,6 +628,50 @@ init 20 python:
         return path in (RW_AUDIO_ASSETS["ambience"][k] for k in
                         ("ladeira", "sala_robo", "padaria", "campo_sabado", "pia_louca"))
 
+    def rw_audio_telas(tags, foto_pelo_app=False):
+        # A troca de página ou de fase não fecha e reabre o mesmo aparelho ou jogo.
+        grupos = set()
+        # foto_capturar faz uma interação sem telas antes de desenhar o visor.
+        if foto_pelo_app:
+            grupos.add("celular")
+        for tag in tags:
+            if tag == "joguinhos":
+                grupos.add("celular" if hasattr(store, "cel_direto") else "atividade")
+            elif tag in ("celular_inicio", "contacts", "chat_with_backend", "app_notas", "app_fotos"):
+                # A câmera também abre Notas diretamente, fora de celular_abrir.
+                grupos.add("celular")
+            elif tag.startswith("app_"):
+                grupos.add("celular" if hasattr(store, "cel_direto") else "notebook")
+            elif tag in ("agenda_semanal", "joice_caderno", "av_documento_tela", "artefatos_vivos_tela",
+                         "aprendizagem_oficina_orientacao", "escrita_evidencias_tela", "joice_previa_projeto"):
+                grupos.add("papel")
+            elif tag.startswith(("jl_", "jc_", "robo_")) or tag in (
+                    "mj_tela", "sa_oficina_cadastro_tela", "co_oficina_farol", "co_limite_tela",
+                    "st_gastos_tela", "st_interface_tela", "projeto_painel", "planejamento_quadro",
+                    "escrita_input", "escrita_revisao", "escrita_exemplo"):
+                grupos.add("atividade")
+            else:
+                grupos.add(tag)
+
+        sons = (("objeto_uso", "item_inspect", "ui_back"), ("papel", "document_open", "document_close"),
+                ("atividade", "ui_tab", "ui_back"), ("celular", "ui_tab", "ui_back"),
+                ("notebook", "notebook_open", "notebook_close"), ("inventory", "bag_open", "bag_close"),
+                ("im_mapa", "map_open", "map_close"))
+        anterior = store.rw_audio_screens
+        atual = tuple(nome for nome, _, _ in sons if nome in grupos)
+        if atual == anterior:
+            return
+        store.rw_audio_screens = atual
+        if anterior is None or not rw_audio_allowed():
+            return
+        # Um gesto, um som. Se uma tela substitui outra, prevalece a que entrou.
+        for nome, abrir, _ in sons:
+            if nome in atual and nome not in anterior:
+                return rw_audio_ui(abrir)
+        for nome, _, fechar in sons:
+            if nome in anterior and nome not in atual:
+                return rw_audio_ui(fechar)
+
     def rw_audio_tick():
         if not hasattr(store, "rw_audio_context"):
             return
@@ -709,13 +753,7 @@ init 20 python:
                 elif renpy.music.get_playing(channel="rw_atmosphere"):
                     renpy.music.stop(channel="rw_atmosphere", fadeout=.6)
             store.rw_audio_context = context
-        screens = tuple(name for name in ("inventory_screen", "notebook_registros", "im_mapa", "objeto_uso") if renpy.get_screen(name))
-        previous = store.rw_audio_screens
-        store.rw_audio_screens = screens
-        if previous is not None and rw_audio_allowed():
-            for screen, opening, closing in (("inventory_screen", "bag_open", "bag_close"), ("notebook_registros", "notebook_open", "notebook_close"), ("im_mapa", "map_open", "map_close"), ("objeto_uso", "item_inspect", "ui_back")):
-                if (screen in screens) != (screen in previous):
-                    rw_audio_ui(opening if screen in screens else closing)
+        rw_audio_telas(renpy.get_showing_tags("screens", sort=True), getattr(renpy.context(), "foto_pelo_app", False))
         achievements = set(getattr(store, "hud_conquistas_vistas", None) or ())
         if store.rw_audio_achievements is not None and achievements - store.rw_audio_achievements:
             rw_audio_ui("achievement_unlocked", 3)

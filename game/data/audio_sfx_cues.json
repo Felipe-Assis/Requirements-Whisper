@@ -83,7 +83,7 @@
   {
     "character": null,
     "actor": "jogador",
-    "text": "Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.",
+    "text": "Você fecha o notebook, mas deixa o caderno aberto na página do diagrama. Ao lado daquela seta, você escreveu “perguntar de novo amanhã”.",
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
@@ -96,15 +96,15 @@
     "sfx": "document_close",
     "volume": 0.28,
     "reason": "Bia fecha a apostila para explicar derivada.",
-    "source": "game/story/intermissoes/startup/s03.rpy:163"
+    "source": "game/story/intermissoes/startup/s03.rpy:169"
   },
   {
     "character": null,
     "actor": "atendente_cafe",
-    "text": "Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.",
+    "text": "No balcão, o atendente pousa uma xícara no pires. O barulho acorda você. Na vitrine, as canecas brancas continuam esperando.",
     "sfx": "cup_place",
     "volume": 0.3,
-    "reason": "O atendente deixa agora um copo de água ao lado, apenas no ramo de cansaço.",
+    "reason": "No ramo de cansaço, o toque da xícara no pires acorda quem joga.",
     "source": "game/story/intermissoes/corporativo/s03.rpy:199"
   },
   {
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:141"
+    "source": "game/story/favores/13_voluntariado.rpy:144"
   },
   {
     "character": null,

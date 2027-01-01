@@ -201,7 +201,7 @@ label scene_11_almoco_equipe:
                     show developer_ai positive at refeitorio_fundo behind developer_quality, developer_security
                     developer_ai "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar." id scene_11_almoco_equipe_9d4794ba
                     hide developer_ai
-                "Comento sobre bugs que já presenciei em outros projetos.":
+                "Conto o que deu errado na minha escala de louça.":
                     if get_friendship_point("developer_quality") >= 4:
                         show developer_quality positive at refeitorio_perto
                         developer_quality "Ah, mas esse você tem que contar! É bem diferente ouvir de quem tava lá. Você topa contar pro resto do time depois?" id scene_11_almoco_equipe_5d1cb5d4

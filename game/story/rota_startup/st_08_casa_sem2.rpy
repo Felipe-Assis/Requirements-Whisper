@@ -85,7 +85,7 @@ label st_08_casa_sem2:
     "{i}Você abre os slides da disciplina de Engenharia de Software. Na aula de elicitação, a lista de técnicas parecia simples: entrevista, questionário, observação, análise de documentos.{/i}"
     "{i}Na prática, elas se misturaram na mesma semana. As 37 avaliações apontaram onde cavar. A entrevista explicou por quê. E o caderno da [NOME_ST_ESTUDANTE] mostrou o que ela faz quando ninguém está olhando.{/i}"
     call momento_mudei_de_numero from _momento_numero_startup
-    "A foto do caderno da [NOME_ST_ESTUDANTE] ficou no Papo. Será que mais alguém confere os gastos assim?"
+    "A foto do caderno da [NOME_ST_ESTUDANTE] ficou no Papo. São duas na mesma república conferindo as contas do app no papel."
 
     call screen contacts_screen
 
@@ -94,7 +94,7 @@ label st_08_casa_sem2:
     window show
 
     $ advance_minutes(35)
-    "{i}Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. “Quando foi a última vez que isso aconteceu?”{/i}"
+    "{i}Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. “Posso ver onde você anota?”{/i}"
 
     scene black
     show ultima_imagem st_2

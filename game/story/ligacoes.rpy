@@ -330,6 +330,9 @@ label ligacao_cesar_s6_fim:
 
 # No meio do encontro com Joice (encontros_semana7.rpy): é ela quem se apresenta.
 label ligacao_sonia_s7:
+    $ time_at_least(19, 20)
+    # Mais tarde do que isso, Recentes mostra a hora em que vocês ligaram.
+    $ ligacao_mudar("sonia_s7", *ligacao_data("sonia_s7")[:2], hora=(game_hour, game_minute))
     call ligacao_ligar("sonia_s7", "devolvida") from _lig_sonia_liga
     saude_npc_recepcao "(no viva-voz) Ambulatório, boa noite. Nome completo, por favor." id lig_sonia_01
     joice "[NOME_SAUDE_NPC_RECEPCAO]? É a [NOME_JOICE], do arroz." id lig_sonia_joice_01

@@ -268,9 +268,10 @@ label co_18_implantacao_avaliacao:
     else:
         co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias! Minha equipe percebeu antes do relatório."
+    co_supervisora "Já a noite ficou sem treino. São doze pessoas, e a VPN caiu bem na hora. Quero quinze minutos com eles, no horário deles."
     $ corp_foco("co_solicitante", 1.14)
-    co_solicitante "Agora é a minha vez. Sábado à tarde o notebook do Wellington perdeu a VPN de novo."
-    co_solicitante "O chamado dizia Resolvido, com a solução escrita e tudo, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
+    co_solicitante "Agora é a minha vez. É o 48213 de novo! No sábado à tarde o notebook do Wellington perdeu a VPN."
+    co_solicitante "Dessa vez a solução tava escrita, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
 
     # Cartão nativo: o PNG antigo mostrava o 48213 Resolvido e com outra solicitante.
     $ cam25_corta()

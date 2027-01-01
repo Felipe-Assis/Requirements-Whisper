@@ -164,7 +164,7 @@ label im_corporativo_s7_descansar_cafe:
     "{i}Quinta à tarde, o café do térreo está quase vazio. Você pega um coado e senta na banqueta perto da porta giratória.{/i}"
     "{i}Lá fora, o Centro passa apressado.{/i}"
     if energia_cansaco():
-        "{i}Você fecha os olhos por um instante e quase escorrega da banqueta. O atendente deixa um copo d'água ao lado da xícara, sem perguntar nada.{/i}"
+        "{i}Você fecha os olhos por um instante e quase escorrega da banqueta. Você firma um pé no chão, o outro na barra de metal. Agora sim.{/i}"
     else:
         "{i}Você termina o café devagar e, pela primeira vez na semana, não pensa no sábado.{/i}"
     return
@@ -208,7 +208,7 @@ label im_corporativo_s7_descansar_refeitorio:
     "{i}Depois das duas, o refeitório esvazia.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara, e o chá esfria sem pressa.{/i}"
+        "{i}Você fecha os olhos por dez minutos. Quando abre, alguém já limpou a mesa em volta dos seus braços.{/i}"
     else:
         "{i}Você não abre o notebook. Um barco atravessa a baía devagar, e você acompanha até ele sumir atrás do morro.{/i}"
     return

@@ -117,8 +117,9 @@ init python:
             partes.extend([(x, y), Solid(cor, xysize=(w, h))])
             if borda:
                 partes.extend([(x, y + h - 2), Solid(borda, xysize=(w, 2))])
+        fonte = gui.sgc_text_font if rota == "corporativo" and not depois else gui.aparelho_text_font
         def texto(x, y, t, tam=28, cor="#1c2733", negrito=False, larg=900):
-            partes.extend([(x, y), Text(__(t), size=tam, color=cor, bold=negrito, xmaximum=larg, substitute=False, font=gui.interface_text_font)])
+            partes.extend([(x, y), Text(__(t), size=tam, color=cor, bold=negrito, xmaximum=larg, substitute=False, font=fonte)])
         if rota == "startup":
             linhas = linhas or st_amostra_granago("duplicado")
             if depois:
@@ -201,6 +202,17 @@ init python:
         """Congela o que está na tela: o que se lançar depois não muda o print."""
         store.print_rascunho = print_novo(rota, linhas)
 
+    def print_tirar(vista):
+        """True fecha o aplicativo: aberto pela mochila ou pelo notebook, o print continua na história."""
+        rota, celular = vista["rota"], vista["aparelho"] == "celular"
+        linhas = vista["uso"]["linhas"] if rota == "startup" else None
+        # O nome de quem abriu o aplicativo está no parâmetro de celular_abrir ou de notebook_app.
+        if historia_pedir("print_na_historia", vista["aparelho"], store.cel_app if celular else store.app, linhas):
+            return True
+        ui_manter_tela(print_abrir, rota, linhas)
+        renpy.show_screen("print_riscado")
+        renpy.restart_interaction()
+
     def print_mudar(**dados):
         store.print_rascunho = dict(store.print_rascunho, **dados)
 
@@ -229,6 +241,16 @@ init python:
             conversa_entregar("grupo_" + p["rota"], "print:volta", print_resposta(p["rota"], p["area"])[0],
                               __(PRINTS[p["rota"]]["volta"]), foto="print:depois")
 
+# O aplicativo abre de novo, agora na história, com o print por cima (print_botao). Fechado, a fala volta.
+label print_na_historia(aparelho, qual, linhas):
+    $ print_abrir(current_route(), linhas)
+    if aparelho == "celular":
+        call celular_abrir(qual) from _print_no_celular
+    else:
+        call notebook_app(qual, cel_app_screen(qual)) from _print_no_notebook
+    $ print_fechar()
+    return
+
 screen print_botao(vista, tam):
     if print_rascunho and print_rascunho["rota"] == vista["rota"]:
         # Carregou o jogo no meio do risco: o aplicativo volta, e o print volta por cima dele.
@@ -240,7 +262,7 @@ screen print_botao(vista, tam):
             text_size tam
             id "print_tirar"
             pos ((48, 976) if vista["aparelho"] == "celular" else (176, 976))
-            action [Function(ui_manter_tela, print_abrir, vista["rota"], vista["uso"]["linhas"] if vista["rota"] == "startup" else None), Show("print_riscado")]
+            action Function(print_tirar, vista)
 
 screen print_riscado():
     modal True
@@ -267,7 +289,7 @@ screen print_riscado():
                 text _("Risque onde está o problema, com o mouse ou o dedo. Ou escolha aqui:") style "app_painel_texto" size tam xsize 500
                 for aid, nome, _r, _q, _t in areas:
                     textbutton nome:
-                        style "painel_botao"
+                        style "app_nb_painel_botao"
                         xsize 500
                         text_size tam
                         id ("print_area_" + aid)
@@ -276,19 +298,19 @@ screen print_riscado():
                 if riscos:
                     text __("Você marcou: {area}").format(area=__(nome_area)) style "app_painel_texto" size tam xsize 500 id "print_marcou" substitute False
                     textbutton _("Mandar no grupo"):
-                        style "painel_principal"
+                        style "app_nb_painel_principal"
                         xsize 500
                         text_size tam
                         id "print_mandar"
                         action Function(ui_manter_tela, print_mandar)
                     textbutton _("Apagar o risco"):
-                        style "painel_botao"
+                        style "app_nb_painel_botao"
                         xsize 500
                         text_size tam
                         id "print_apagar"
                         action Function(ui_manter_tela, print_mudar, riscos=[], area=None)
                 textbutton _("Agora não"):
-                    style "painel_botao"
+                    style "app_nb_painel_botao"
                     xsize 500
                     text_size tam
                     id "print_nao"
@@ -304,7 +326,7 @@ screen print_riscado():
                         text im_nome(quem) style "app_painel_texto" size tam bold True substitute False
                         text "“%s”" % __(resposta) style "app_painel_texto" size tam xsize 400 id "print_resposta" substitute False
                 textbutton _("Voltar"):
-                    style "painel_principal"
+                    style "app_nb_painel_principal"
                     xsize 500
                     text_size tam
                     id "print_fechar"

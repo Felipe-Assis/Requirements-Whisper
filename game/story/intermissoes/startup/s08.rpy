@@ -124,7 +124,7 @@ label im_startup_s8_conversar_st_estudante:
     st_estudante "Mas agora há pouco uma caloura me perguntou: \"Esse app aí, o total dele mente?\""
     st_estudante "Dois meses atrás eu ia dizer que sim, por causa daquele almoço de R$ 20 que duplicou no ônibus."
     if st_plantao and st_plantao["decisao"] == "desligar":
-        st_estudante "Falei que o lanche do ônibus agora entra uma vez só. E avisei que por enquanto não dá pra apagar."
+        st_estudante "Falei que agora o almoço do ônibus entra uma vez só. E avisei que por enquanto não dá pra apagar."
     elif st_plantao and st_plantao["decisao"] == "esperar":
         st_estudante "Mostrei como eu confiro no caderno. Depois do susto de hoje, eu é que não vou mandar ninguém confiar de olho fechado!"
     elif st_plantao:

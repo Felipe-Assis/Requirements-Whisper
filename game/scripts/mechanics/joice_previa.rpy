@@ -64,13 +64,13 @@ screen joice_previa_projeto(previa=None):
     key "game_menu" action Return(False)
     key "K_n" action Return(False)
     key "K_s" action ShowMenu("save")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1760
         ysize 1000
         align (0.5, 0.5)
-        padding (32, 26)
+        padding (40, 28)
         vbox:
             spacing 16
             text _("Mostrar a interface") style "nb_titulo"
@@ -136,16 +136,16 @@ screen joice_previa_projeto(previa=None):
                 spacing 22
                 textbutton _("Mostrar a {nome}").format(nome=NOME_JOICE):
                     id "joice_previa_mostrar"
-                    style "nb_botao"
+                    style "painel_principal"
                     text_size tam
                     sensitive _joice_previa_pode_mostrar(recorte)
                     action [Function(ui_manter_tela, joice_previa_confirmar, recorte), Return(True)]
                 textbutton _("Voltar sem mostrar"):
                     id "joice_previa_voltar"
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     action Return(False)
                 textbutton _("Salvar jogo"):
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     action ShowMenu("save")

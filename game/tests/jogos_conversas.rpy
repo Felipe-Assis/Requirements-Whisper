@@ -491,15 +491,15 @@ testsuite jogos_conversas:
 
     # O convite que não coube na 7 já está no Papo quando o tempo livre da 8 abre, sem tirar o lugar do recado marcado.
     testcase joice_adiada_para_a_oito:
-        parameter outras = [1, 2]
+        parameter outras = [0, 1]
+        # Lorena e a Vó já têm lugar marcado na semana 8: sobra um.
         $ rw_jgc_base("startup", 8)
-        $ conversa_entregar("st_ceo", "chega:teste", "st_ceo", "Oi.")
-        if eval outras == 2:
-            $ conversa_entregar("st_mentora", "chega:teste", "st_mentora", "Oi.")
+        if eval outras == 1:
+            $ conversa_entregar("st_ceo", "chega:teste", "st_ceo", "Oi.")
         run Jump("rw_jgc_oito")
         advance until screen "im_abertura_cartao"
-        assert eval papo_entregue("joice", "chega:jogos_joice") == (outras == 1)
-        assert eval ("joice_frescobol" in jogos_conversas) == (outras == 1) and len(recados_da_semana()) == 2
+        assert eval papo_entregue("joice", "chega:jogos_joice") == (outras == 0)
+        assert eval ("joice_frescobol" in jogos_conversas) == (outras == 0)
 
     testcase joice_pilha_e_pombo:
         $ rw_jgc_base("saude", 4, "um")

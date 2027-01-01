@@ -27,7 +27,7 @@ define CREDITOS = (
     )),
     ("programas", _("Letras e programas"), (
         (_("Motor"), _("Feito com {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only]. O motor traz programas livres com várias licenças, entre elas a MIT e a LGPL. A lista e o código de cada um estão {a=https://www.renpy.org/l/license}nesta página{/a}, em inglês.")),
-        (_("Letras"), _("DejaVu Sans (licença Bitstream Vera), Quicksand, de Andrew Paglinawan, e Young Serif, de The Young Serif Project Authors (as duas com SIL Open Font License 1.1). A letra à mão foi desenhada para o jogo.")),
+        (_("Letras"), _("DejaVu Sans (licença Bitstream Vera). Atkinson Hyperlegible Next, RWTela (adaptação de Source Sans 3, da Adobe), Quicksand, de Andrew Paglinawan, e Young Serif, de The Young Serif Project Authors (SIL Open Font License 1.1). A letra à mão foi desenhada para o jogo.")),
         (_("Licenças"), _("Os textos completos vêm com o jogo para computador, nas pastas game/licencas e game/fonts.")),
     )),
 )

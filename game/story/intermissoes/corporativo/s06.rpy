@@ -167,12 +167,12 @@ label im_corporativo_s6_observar_central:
     "{i}Ele mostra o post-it colado no monitor: onze risquinhos.{/i}"
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_supervisora "Onze desde o almoço! O pessoal todo conseguiu se conectar de novo, mas até agora ninguém sabe por que a VPN caiu."
-    "{i}Você lembra da apostila de ITIL. Cada queda da VPN é um incidente. O trabalho da central é fazer o acesso voltar.{/i}"
+    "{i}Você anota um exemplo de incidente, como se diz em ITIL. A VPN cai. O trabalho da central é fazer o acesso voltar.{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_paulo
     $ cam25_sai()
     menu (tipo="conversa"):
         "Será que é o mesmo motivo nas onze?":
-            co_supervisora "Pra mim, é. Sempre sexta, sempre à tarde."
+            co_supervisora "Desconfio que sim. Quando vem essa enxurrada de ligações, é sempre sexta à tarde. Vou mandar os horários juntos, pra conferirem."
         "Quem descobre por que ela cai?":
             co_supervisora "Alguém com mais tempo do que eu."
     co_supervisora "Fazer voltar, a minha equipe faz até de olho fechado."
@@ -354,9 +354,9 @@ label im_corporativo_s6_descansar_cafe:
 label im_corporativo_s6_descansar_refeitorio:
     "{i}O refeitório tem só você e a máquina de chá. Pela janela, a baía e um navio parado no meio dela.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Você fecha os olhos por dez minutos. Ao abrir, procura o navio. Continua no mesmo lugar.{/i}"
     else:
-        "{i}Você não abre o notebook. Tenta adivinhar para onde o navio vai, e não chega a conclusão nenhuma.{/i}"
+        "{i}O notebook fica fechado. Você tenta adivinhar o destino do navio pelo rumo da proa. Daqui, tanto pode ser Niterói quanto o resto do mundo.{/i}"
     return
 
 label im_corporativo_s6_descansar_aterro:

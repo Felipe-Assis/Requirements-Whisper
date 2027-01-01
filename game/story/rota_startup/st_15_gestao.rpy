@@ -307,7 +307,7 @@ label .feedback_plano:
     "{i}Na disciplina, você estudou gerência de projeto montando cronogramas. Hoje foi preciso dizer não para as medalhas, explicar o motivo e escolher um número que mostre se a vida da Bia melhorou.{/i}"
     $ cam25_sai()
     call recado_chegando from _recado_st_s5
-    "{i}Antes de dormir, você pega o celular. Como será que o [NOME_ST_MOBILE] vai se virar com os dois cartões e a data de envio às lojas?{/i}"
+    "{i}Antes de dormir, você pega o celular. Na lista de contatos, você para no nome do [NOME_ST_MOBILE]. Ele ficou com os dois cartões e a data de envio às lojas.{/i}"
 
     call screen contacts_screen
 

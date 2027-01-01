@@ -109,7 +109,7 @@ label scene_20_deploy_final:
     hide developer_quality
     hide developer_test
 
-    "{i}No café, vocês lembram como resolveram alguns bugs, como aprenderam a se falar melhor e quais erros acabaram virando meme.{/i}" id scene_20_deploy_final_efa32944
+    "{i}No café, alguém lembra dos gráficos 3D animados. “Quem foi que pediu mesmo?” Um olha para o outro por cima da xícara. Até hoje ninguém confessou.{/i}" id scene_20_deploy_final_efa32944
 
     # Decisão de deploy
     $ telas_etapa = "decisao"
@@ -235,7 +235,7 @@ label scene_20_deploy_final:
 
     $ telas_etapa = "corrigido"
     $ rw_audio_direct("celebracao")
-    "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
+    "{i}O painel fica verde. Por uns dois segundos ninguém fala nada, todo mundo esperando ele mudar de ideia. O ByeByeFumo está no ar. O painel continua verde.{/i}" id scene_20_deploy_final_9fcc3b35
     $ rw_app_apresentar("publicacao_byebyefumo", "saude", 8)
 
     # Feedback coletivo — clima de vitória

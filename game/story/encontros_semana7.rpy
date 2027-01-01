@@ -232,7 +232,7 @@ label encontro_vinicius:
         st_ceo "Ainda bem que eu te peguei! Dá um pulo aqui no fundo? Tô brigando pra fazer o texto caber em 80 caracteres."
         menu (tipo="conversa"):
             "Voltar e ver a briga de perto":
-                "{i}Ele vai na frente, já resmungando o texto. Você larga a mochila e vai atrás.{/i}"
+                "{i}Ele volta pro fundo do coworking, já ensaiando em voz alta. Você larga a mochila e vai atrás.{/i}"
                 hide st_ceo
                 jump encontro_vinicius_briga
             "Dizer que hoje não dá":
@@ -275,7 +275,11 @@ label encontro_vinicius_briga:
     "{i}Da porta, você pergunta se isso é um xampu.{/i}"
     show st_ceo neutral at st_lugar("longe")
     $ cam25_foco(0.34, 0.40, 1.20, t=2.2)
-    st_ceo "Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
+    if st_loja_ao_vivo:
+        # Ele acabou de chamar você: não cumprimenta de novo.
+        st_ceo "É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
+    else:
+        st_ceo "Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
     "{i}Você trabalha no GranaGo há sete semanas. Só por esse texto, não saberia dizer o que ele faz.{/i}"
     st_ceo "Se você, que conhece o app, não entendeu, imagina quem nunca viu! Senta aí. Quer água? Só tem água."
     $ cam25_sai(0)

@@ -288,7 +288,7 @@ label co_17_testes_seguranca:
     with dissolve
 
     $ corp_foco("co_supervisora", 1.18, t=2.6, desfoque=4.0)
-    co_supervisora "Era disso que eu precisava! Na auditoria interna de 2021 eu passei uma semana montando planilha pra explicar quem fechou o quê."
+    co_supervisora "Era disso que eu precisava! Lembra da semana que eu passei montando planilha, na auditoria de 2021, pra explicar quem fechou o quê?"
     co_supervisora "Se eu tivesse essa tela, tinha economizado a semana inteira!"
     show co_supervisora neutral at corp_pos(960, 0.60)
     co_supervisora "A central aprova. Mas a minha equipe treina antes da janela, não depois."

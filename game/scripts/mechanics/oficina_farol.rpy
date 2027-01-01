@@ -64,7 +64,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
     default chamado_id = "48213"
     $ tam = 34 if texto_maior_ativo() else 28
     $ registros = co_farol_registros if etapa == "reabertura" else co_farol_amostra
-    add Solid("#000000cc")
+    add PAINEL_VEU
     key "game_menu" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
     key "K_n" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
     frame:

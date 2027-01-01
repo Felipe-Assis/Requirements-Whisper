@@ -203,9 +203,9 @@ init 6 python:
     CHAT_ROTEIROS["favor_aline"].append(_assunto)
 
     _assunto = _chat_assunto("robo_largo", _("o Pingo gostou de brincar de robô?"),
-        _("pô, adorou! o pessoal risca o chão inteiro e ele escolhe justo o meio pra deitar"),
-        _("eu chamo, ele levanta. aí eu saio do lugar e adivinha onde ele deita de novo 😂"),
-        _("vou levar ele pra dar uma volta. Falou!"), favor="robo", etapa="retorno")
+        _("Pô, adorou! O pessoal risca o chão inteiro e ele escolhe justo o meio pra deitar"),
+        _("Eu chamo, ele levanta. Aí eu saio do lugar e adivinha onde o Pingo deita de novo 🐾"),
+        _("Vou levar ele pra dar uma volta. Falou!"), favor="robo", etapa="retorno")
     _assunto["opcoes"][0]["texto"] = _("e como vcs tiram ele do caminho?")
     CHAT_ROTEIROS["favor_bento"].append(_assunto)
 

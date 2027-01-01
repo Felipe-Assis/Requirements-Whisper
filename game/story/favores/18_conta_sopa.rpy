@@ -100,7 +100,7 @@ init python:
 
     def sopa_segue_mouse(st, at, texto, tam):
         x, y = renpy.get_mouse_pos()
-        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
+        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, font="DejaVuSans.ttf", size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
         return Transform(etiqueta, pos=(x + 14, y + 10)), 0
 
     # Lugares à mesa: sem Joice e com ela. Todos ficam atrás do móvel, que esconde a cadeira e a borda da pose.
@@ -466,7 +466,7 @@ label favor_conta_sopa_procurar:
             favor_guto "Escreve comigo! Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa."
     $ trio_tela("planilha_sopa", "certa")
     $ cam25_foco(0.55, 0.34, z=1.06, t=2.0)
-    "{i}Você mostra onde a soma termina, e ele puxa a fórmula até pegar a coluna inteira. O total vira 480 e dá 60 para cada um, igual ao papel.{/i}"
+    "{i}Você mostra onde a soma termina. [NOME_FAVOR_GUTO] estende a seleção até a quarta linha, a do gás. O total vira 480 e dá 60 para cada um, igual ao papel.{/i}"
     $ sopa_mesa_pose("mesa_positive", "mesa_conta_positive", "mesa_conta_positive")
     favor_guto "Vou deixar uma linha vazia dentro da soma, pra próxima coisa que eu esquecer."
     if sopa_joice_aqui:
@@ -816,7 +816,7 @@ label favor_conta_sopa_regras:
                 $ cam25_foco(0.74, 0.24, z=1.08, t=1.8)
                 favor_lia "Li tudo. Aprendi o sinal de igual. Agora, quem paga, que é bom, nada."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
+            "{i}Vocês deixam a fórmula na planilha. Na primeira aba, escrevem que quem avisa até terça não paga. Se duas pessoas avisarem a tempo, as outras seis dividem os 480. Dá 80 para cada uma.{/i}"
         "‘Em caso de dúvida, falar com o Guto’":
             $ favor_escolher("conta_sopa", "regra", "perguntar")
             $ trio_tela("planilha_sopa", "perguntar")
@@ -824,7 +824,7 @@ label favor_conta_sopa_regras:
             $ cam25_foco(0.56, 0.26, z=1.08, t=1.8)
             favor_guto "Uma vez meu telefone tocou onze vezes enquanto eu fazia a janta! Eu atendi todas. Queimei o alho."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
+            "{i}No lugar do telefone, entra a regra. Quem avisa até terça não paga. Se os dois avisos chegarem até lá, ficam seis pessoas para dividir os 480, a 80 por pessoa.{/i}"
     show favor_lia alternativo_explicando at g1_pe(1640, 0.58)
     favor_lia "Se tá escrito, ninguém vem me perguntar. Gostei!"
     $ trio_tela()

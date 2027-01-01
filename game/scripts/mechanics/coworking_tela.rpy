@@ -132,9 +132,9 @@ init python:
         partes = [(0, 0), Solid("#151827", xysize=(largura, 900)),
                   (0, 120), Fixed(Transform(arquivo, xysize=(largura, 660), fit="contain", align=(0.5, 0.5)), xysize=(largura, 660))]
         if etapa == "lancamento":
-            partes += [(40, 25), Text(_("1.0 · quarta"), size=70, color="#ffffff")]
+            partes += [(40, 25), Text(_("1.0 · quarta"), font="DejaVuSans.ttf", size=70, color="#ffffff")]
         elif etapa == "demonstracao":
-            partes += [(40, 25), Text(_("Protótipo GranaGo"), size=60, color="#ffffff")]
+            partes += [(40, 25), Text(_("Protótipo GranaGo"), font="DejaVuSans.ttf", size=60, color="#ffffff")]
         return Composite((largura, 900), *partes)
 
     def _localidade_sem_shader(material, quad, tamanho):

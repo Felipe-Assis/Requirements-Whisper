@@ -291,7 +291,10 @@ screen ligacao_linha(ligacao, aberta=None):
             fixed:
                 xysize (76, 76)
                 yalign 0.5
-                if ligacao["cid"] in AMIGOS_DATA:
+                if lid and perdida and lid not in ligacoes_explicadas:
+                    # Quem ligou de um número desconhecido só ganha rosto depois de se apresentar.
+                    add ligacao_foto(lid, 76)
+                elif ligacao["cid"] in AMIGOS_DATA:
                     add contato_redondo(ligacao["cid"], 76)
                 else:
                     add rw_placa_redonda("#dfe5ec", 76)
@@ -321,6 +324,8 @@ screen ligacao_linha(ligacao, aberta=None):
                         style "cel_folha_principal"
                         id "ligacao_ligar"
                         action Return(("ligar", lid))
+                elif lid == "vo_s3" and vo_espera():
+                    text _("Hoje não é um bom dia para ligar. Dá para falar com ela depois.") style "cel_escuro" size (27 if maior else 22) id "ligacao_outro_dia"
 
 # ---------------- aplicativo Papo ----------------
 

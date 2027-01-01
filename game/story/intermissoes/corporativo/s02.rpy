@@ -182,7 +182,7 @@ label im_corporativo_s2_descansar_cafe:
     "{i}O café do térreo está mais calmo no fim da tarde. A máquina de expresso descansa, sem ninguém para dar tapa nela.{/i}"
     "{i}Você pega um café coado e senta perto da porta giratória. Lá fora, a luz do Centro fica laranja e as pessoas andam mais devagar: é sexta.{/i}"
     if energia_cansaco():
-        "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
+        "{i}A porta dá uma volta inteira enquanto você pisca. Pelo menos é o que parece. Na segunda volta, o atendente já pôs água ao lado do café.{/i}"
     else:
         "{i}Ninguém fala de SLA por meia hora. Você nem percebe quando o café acaba.{/i}"
     return
@@ -219,7 +219,7 @@ label im_corporativo_s2_descansar_refeitorio:
     "{i}O refeitório tem o cheiro do último lanche da tarde. Uma funcionária da limpeza empilha cadeiras no fundo, cantarolando baixinho.{/i}"
     "{i}Você senta perto da janela com um chá de máquina. A baía está cor de cobre.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Você deita a cabeça nos braços. Dez minutos depois, a funcionária já está em outra música.{/i}"
     else:
         "{i}Você não abre o notebook. Só acompanha os barcos voltando antes de escurecer.{/i}"
     return

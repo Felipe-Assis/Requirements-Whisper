@@ -197,7 +197,7 @@ init python in jogos:
     def titulo_louca(g):
         """O nome na capa. Os outros dois jogos já trazem o nome desenhado."""
         for i, t in enumerate(__("Cabe|Mais Um").split("|")):
-            d = renpy.text.text.Text(t, style="_text", size=98, font=FONTE, kerning=-4, color="#ff6b57", outlines=[(7, "#12343b", 0, 0)], substitute=False)
+            d = renpy.text.text.Text(t, style="_text", size=98, font=store.gui.interface_text_font, bold=True, kerning=-4, color="#ff6b57", outlines=[(7, "#12343b", 0, 0)], substitute=False)
             cr = renpy.render(d, W, 200, 0, 0)
             g.rv.blit(cr, (int((W - cr.width) / 2), 52 + i * 93))
 

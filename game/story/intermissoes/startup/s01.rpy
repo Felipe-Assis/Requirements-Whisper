@@ -65,7 +65,7 @@ label im_startup_descansar_terraco:
     "{i}A escada estreita termina no deck de madeira do terraço. Entre dois prédios, aparece um pedaço do Pão de Açúcar.{/i}"
     if im_semana_atual == 6:
         if game_hour < 19:
-            "{i}Às sete em ponto, o varal de lâmpadas acende sozinho, uma de cada vez.{/i}"
+            "{i}O varal de lâmpadas ainda está apagado. Uma das pontas balança com o vento.{/i}"
         else:
             "{i}O varal de lâmpadas já está aceso. Lá embaixo, Botafogo troca o barulho de trabalho pelo barulho de bar.{/i}"
     if energia_cansaco():
@@ -93,7 +93,7 @@ label im_startup_descansar_ponto:
     $ cam25_foco(0.28, 0.42, 1.08, t=9.0, desfoque=0.6)
     "{i}Você desce até o calçadão de ondas pretas e brancas e caminha até o ponto, sem fone. Só o barulho do mar e dos ônibus.{/i}"
     if energia_cansaco():
-        "{i}No ponto, você senta no banco e não levanta mais.{/i}"
+        "{i}No ponto, você senta no banco. Que vontade de ficar aqui até amanhã.{/i}"
         menu (tipo="vida"):
             "{i}Passa um ônibus. Passa outro. Passa o terceiro. Nenhum era o seu, e tudo bem.{/i}"
             "Esperar o quarto.":
@@ -161,8 +161,8 @@ label im_startup_s1_ajudar_st_mobile:
     "{i}Depois, o cabo no Tijolo. O build leva seis minutos inteiros. [NOME_ST_MOBILE] aproveita para buscar água.{/i}"
     show st_mobile thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mobile "Rodou? Agora vem o passeio. Lança um gasto de teste e toca em Salvar, que a gente vai atrás dele."
-    st_mobile "Você toca em Salvar, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."
+    st_mobile "Rodou? Agora vem o passeio. Lança um gasto de teste e confirma ali embaixo, que a gente vai atrás dele."
+    st_mobile "Na hora que você confirma, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."
     st_mobile "São cinco paradas, e todo gasto passa por todas. Quando o total sai errado, foi alguma delas que falhou."
     "{i}Você pergunta onde ficam os testes. Ele abre uma pasta. Dentro, três arquivos.{/i}"
     st_mobile "Pois é, três. Um testa se o app abre, o outro testa se o login aparece..."

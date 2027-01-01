@@ -141,7 +141,7 @@ label favor_versoes_joice_conferir:
             $ cam25_foco(0.53, 0.54, z=1.38, t=1.8, desfoque=6.0)
             joice "Esse assinou a lista de presença e foi embora."
             "{i}O número bate mesmo com um arquivo vazio, e não conta o que ficou fora da lista: a pasta dos moldes nunca foi copiada.{/i}"
-            "{i}Vocês fazem o teste que faltava: trazem um desenho para uma pasta vazia e abrem em tamanho real no seu notebook.{/i}"
+            "{i}No notebook de [NOME_JOICE], o desenho original abre inteiro. Vocês copiam de novo para o HD, trazem essa cópia para uma pasta vazia no seu notebook e abrem. Agora dá até para ver o traço do lápis.{/i}"
     show joice hd_neutral
     "{i}Ela inclui a pasta dos moldes, refaz a cópia e repete o teste. Desta vez, o molde abre.{/i}"
     show joice hd_positive

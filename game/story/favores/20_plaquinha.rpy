@@ -157,7 +157,7 @@ label favor_plaquinha_procurar:
     $ g2_bento("neutral", 1150, 1202, 0.70)
     $ rw_audio_direct("climax")
     $ trio_tela("placa_pingo", "verso", "direita")
-    favor_bento "E atrás vai um código que abre a página. Se o remédio mudar, eu mexo lá e não preciso gravar outra plaquinha."
+    favor_bento "E atrás vai um código que abre a página. Meu endereço e meu horário ficam de fora dela também, hein! Se o remédio mudar, eu mexo lá e pronto."
     "{i}Você resume: a frente é o que não pode falhar, e o verso é o que pode mudar.{/i}"
     $ g2_bento("positive", 1150, 1202, 0.70)
     favor_bento "Pô, tu devia trabalhar com isso!"
@@ -326,11 +326,11 @@ label favor_plaquinha_conferir:
             joice "Mas o remédio não ia mudar em maio?"
             favor_bento "Ia... Pô, durei oito segundos!"
             $ trio_tela("placa_pingo", "fixo", "direita")
-            "{i}A página existe justamente para poder mudar. O que precisa ficar parado é o endereço. Vocês gravam um endereço fixo, que leva à página atual.{/i}"
+            "{i}A página existe justamente para poder mudar. Vocês escolhem um endereço fixo para o código e conferem se ele leva à página atual, mesmo depois de outra troca de nome.{/i}"
     show joice campus_neutral at g1_pe(1130, 0.58)
     $ trio_tela()
     $ g2_cam25_animal(0.62, 0.48, 1.10, t=2.0)
-    joice "Só o verso dá pra regravar hoje mesmo. E eu passo o furo pro outro lado, que ela para de virar."
+    joice "Só o verso dá pra gravar hoje mesmo. Ainda bem que eu trouxe outra, já com a frente pronta! Vou pôr o código novo nessa, com o furo do outro lado."
     $ g2_cam25_animal(0.42, 0.44, 1.10, t=2.0)
     favor_bento "Ainda bem que o telefone da frente funciona. Se fosse só o código, hoje ele ia tá perdido de verdade."
     favor_bento "Falta testar com pouca luz, molhada e com outro telefone, que o meu já sabe o caminho. Bora com o seu?"
@@ -339,7 +339,7 @@ label favor_plaquinha_conferir:
     with g2_entra
     $ trio_tela("placa_pingo", "molhada", "direita")
     $ g2_cam25_animal(0.50, 0.58, 1.08, t=2.4)
-    "{i}Você molha a plaquinha com a garrafa, apaga a lanterna e usa o seu telefone. Na frente, os números continuam legíveis. Você liga.{/i}"
+    "{i}Na segunda plaquinha, a câmera do seu celular abre a página do Pingo. Você molha a plaquinha com a água da garrafa e apaga a lanterna. Na frente, os números continuam legíveis. Você liga.{/i}"
     # O celular de Bento toca a dez metros.
     $ trio_tela()
     $ g2_bento("telefone", *PLACA_LONGE)

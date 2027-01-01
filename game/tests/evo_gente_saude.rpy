@@ -106,7 +106,7 @@ testsuite evo_gente_saude:
         advance until eval ("O celular vibra" if cedo else "O café já está pela metade") in (_last_say_what or "")
         screenshot rw_insp.cap("j19_cafe", cedo)
         advance until eval ("O café esfriou" if cedo else "Na segunda tentativa, passou tudo") in (_last_say_what or "")
-        advance until eval "No café, vocês lembram" in (_last_say_what or "")
+        advance until eval "No café, alguém lembra" in (_last_say_what or "")
         run FileDelete("j19_avisos", confirm=False)
 
     testcase geladeira:

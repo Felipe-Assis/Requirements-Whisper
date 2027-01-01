@@ -54,14 +54,14 @@ init python:
         cartoes = ROBO_TIRAS["sala"]["cartoes"]
         for i, cid in enumerate(ROBO_TIRAS["sala"]["ordem"]):
             c = cartoes[cid]
-            linhas = [Text(__(c.get("conserto", c)["texto"]), size=t, bold=True, color=ROBO_TINTA)]
+            linhas = [Text(__(c.get("conserto", c)["texto"]), font="DejaVuSans.ttf", size=t, bold=True, color=ROBO_TINTA)]
             if cid == "vira":
-                linhas = [Text("{s}" + __(c["conserto"]["texto"]) + "{/s}", size=t - 6, color="#6a5f4a"),
-                          Text(__(largo["conserto"]["texto"]), size=t, bold=True, color=ROBO_TINTA)]
+                linhas = [Text("{s}" + __(c["conserto"]["texto"]) + "{/s}", font="DejaVuSans.ttf", size=t - 6, color="#6a5f4a"),
+                          Text(__(largo["conserto"]["texto"]), font="DejaVuSans.ttf", size=t, bold=True, color=ROBO_TINTA)]
             altura = 120 if cid == "vira" else 84
             topo = 108 + 92 * i + (36 if i > 2 else 0)
             pecas.append(Transform(Fixed(robo_cartolina(i, False), VBox(*linhas, xpos=34, yalign=0.5), xysize=(700, altura)), pos=(250, topo)))
-        bilhete = Fixed(robo_folha(), Text(__(robo_bilhete), size=t + 2, color=ROBO_TINTA, xmaximum=520, pos=(34, 46)), xysize=(588, 330))
+        bilhete = Fixed(robo_folha(), Text(__(robo_bilhete), font="DejaVuSans.ttf", size=t + 2, color=ROBO_TINTA, xmaximum=520, pos=(34, 46)), xysize=(588, 330))
         pecas += [Transform(bilhete, pos=(1070, 150)), Transform(robo_fita(3), pos=(1364, 150), anchor=(0.5, 0.5)),
                   Transform(robo_fita(), pos=(600, 108), anchor=(0.5, 0.5))]
         return Fixed(*pecas)
@@ -129,7 +129,14 @@ style robo_botao is jl_botao:
     background pal_caixa("#fbf7ea", ROBO_TINTA, 3)
     hover_background pal_caixa("#ffe2a0", ROBO_TINTA, 5)
     padding (16, 14)
+style robo_texto is text:
+    font "DejaVuSans.ttf"
+
+style robo_etiqueta_texto is jl_texto:
+    font "DejaVuSans.ttf"
+
 style robo_botao_text is jl_botao_text:
+    font "DejaVuSans.ttf"
     color ROBO_TINTA
     hover_color ROBO_TINTA
     bold True
@@ -179,7 +186,7 @@ screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
                 pos (robo_px(casa)[0] + (6 if canto % 2 else 88), robo_px(casa)[1] + (6 if canto > 1 else 88))
                 xysize (36, 36)
                 padding (0, 0)
-                text str(i + 1) size 22 bold True color ROBO_TINTA align (0.5, 0.5)
+                text str(i + 1) style "robo_texto" size 22 bold True color ROBO_TINTA align (0.5, 0.5)
         if d["coisa"] and r["coisa"] != "mao":
             if r["coisa"] == "chao":
                 add robo_peca(d["coisa"]["peca"], lado=84) pos (px[0] + 65, px[1] + 65)
@@ -207,7 +214,7 @@ screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
             for nome, x, y, giro in robo_giz(e, olha):
                 add Transform(robo_img(nome), rotate=giro or None, rotate_pad=False, transform_anchor=True, anchor=(0.5, 0.5)) pos (x, y)
             if not robo_previa(e, olha):
-                text "?" style "jl_texto" size 64 bold True color "#fffdf4" outlines [(4, ROBO_TINTA, 0, 0)] pos (px[0] + 65, px[1] - 6) anchor (0.5, 0.5)
+                text "?" style "robo_etiqueta_texto" size 64 bold True color "#fffdf4" outlines [(4, ROBO_TINTA, 0, 0)] pos (px[0] + 65, px[1] - 6) anchor (0.5, 0.5)
         fixed:
             pos px
             xysize (130, 130)
@@ -229,7 +236,7 @@ screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
                 style "jl_etiqueta"
                 pos (px[0] + 65, px[1] + (134 if px[1] < 100 else -4))
                 anchor (0.5, 0.0 if px[1] < 100 else 1.0)
-                text r["aviso"] style "jl_texto" size 28 bold True color "#ffe2a0"
+                text r["aviso"] style "robo_etiqueta_texto" size 28 bold True color "#ffe2a0"
 
 screen robo_tira(e, atual, t, largura):
     # Cartolina escrita à mão; o cartão da vez tem a borda grossa e a seta.
@@ -238,7 +245,7 @@ screen robo_tira(e, atual, t, largura):
     fixed:
         pos (16, 16)
         xysize (largura, 1048)
-        text robo_txt(_("A tira da {yasmin}")) style "jl_texto" size (t + 1) bold True color "#fffdf4"
+        text robo_txt(_("A tira da {yasmin}")) style "robo_etiqueta_texto" size (t + 1) bold True color "#fffdf4"
         viewport:
             id "robo_tira_vista"
             pos (0, t + 18)
@@ -274,8 +281,8 @@ screen robo_tira(e, atual, t, largura):
                                 xsize largura - 72
                                 spacing 4
                                 if riscado:
-                                    text "{s}" + riscado + "{/s}" size (t - 3) color "#6a5f4a" line_spacing -2
-                                text texto size (t + 2) bold True color ROBO_TINTA line_spacing -2
+                                    text "{s}" + riscado + "{/s}" style "robo_texto" size (t - 3) color "#6a5f4a" line_spacing -2
+                                text texto style "robo_texto" size (t + 2) bold True color ROBO_TINTA line_spacing -2
         vbox:
             yalign 1.0
             spacing 12
@@ -306,8 +313,8 @@ screen robo_lista(e, r, t, largura):
             background robo_folha()
             vbox:
                 spacing 10
-                text __(d["missao"]) size t color ROBO_TINTA id "jl_missao"
-                text _("PRA FUNCIONAR TEM QUE:") size (t - 2) bold True color ROBO_TINTA
+                text __(d["missao"]) style "robo_texto" size t color ROBO_TINTA id "jl_missao"
+                text _("PRA FUNCIONAR TEM QUE:") style "robo_texto" size (t - 2) bold True color ROBO_TINTA
                 for aid in e["lista"]:
                     $ ok = aid in r["ok"]
                     hbox:
@@ -317,8 +324,8 @@ screen robo_lista(e, r, t, largura):
                             padding (0, 0)
                             xysize (t + 8, t + 8)
                             if ok:
-                                text "✓" size (t + 2) color "#1c6b3f" bold True align (0.5, 0.5)
-                        text __(d["aceite"][aid][0]):
+                                text "✓" style "robo_texto" size (t + 2) color "#1c6b3f" bold True align (0.5, 0.5)
+                        text __(d["aceite"][aid][0]) style "robo_texto":
                             size t
                             color ROBO_TINTA
                             xmaximum largura - 66 - t
@@ -347,8 +354,8 @@ screen robo_fala(fala, t, x, y, largura, altura):
                 yalign 0.5
                 xsize largura - (30 if quem else 52) - (rosto + 18 if quem else 0)
                 if quem:
-                    text jl_nome_de(quem) size (t - 3) bold True color "#7a3b12"
-                text dito size t color ROBO_TINTA line_spacing -2 id "jl_fala" substitute False
+                    text jl_nome_de(quem) style "robo_texto" size (t - 3) bold True color "#7a3b12"
+                text dito style "robo_texto" size t color ROBO_TINTA line_spacing -2 id "jl_fala" substitute False
 
 screen robo_botao_acao(nome, acao, i, t, largura, principal=True, foco=True, voz=None, olha=None):
     textbutton nome:
@@ -446,10 +453,11 @@ screen robo_tela():
             pos (meio + larg // 2, alt_t + 10)
             anchor (0.5, 1.0)
             padding (14, 6)
-            text dica style "jl_texto" size (t - 2) xmaximum 860 text_align 0.5 id "robo_dica" alt ""
+            text dica style "robo_etiqueta_texto" size (t - 2) xmaximum 860 text_align 0.5 id "robo_dica" alt ""
     key "game_menu" action Return(("sai",))
 
 screen robo_fim(tira):
+    key "game_menu" action Return("continuar")
     modal True
     zorder 120
     $ titulo, linhas = ROBO_TIRAS[tira]["fim"]
@@ -464,9 +472,9 @@ screen robo_fim(tira):
             background robo_folha()
             vbox:
                 spacing 24
-                text __(titulo) size (t + 18) bold True color "#7a3b12" id "jl_fim_titulo"
+                text __(titulo) style "robo_texto" size (t + 18) bold True color "#7a3b12" id "jl_fim_titulo"
                 for linha in linhas:
-                    text robo_txt(linha) size (t + 4) color ROBO_TINTA line_spacing 4
+                    text robo_txt(linha) style "robo_texto" size (t + 4) color ROBO_TINTA line_spacing 4
                 null height 6
                 use robo_botao_acao(_("Voltar à história"), Return("continuar"), "jl_continuar", t, 460)
         add robo_fita() pos (550, 2) anchor (0.5, 0.5)
