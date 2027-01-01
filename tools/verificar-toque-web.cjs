@@ -129,6 +129,9 @@ async function verificar(browser, url, perfil, rota, pasta) {
       else await toque(1560, 795);
     }, 90);
     assert.deepEqual(await ler('result=[player_name,player_gender]'), ['João', 'Outro']);
+    // O último toque que avança a fala pode cair num cartaz, se o portal abrir nesse instante.
+    await pagina.waitForTimeout(600);
+    if (await ler("result=renpy.get_screen('portal_vagas').scope['vista']=='detalhe'")) await botao('portal_vagas', 'portal_detalhe_voltar');
     await botao('portal_vagas', 'portal_detalhes_' + rota);
     await botao('portal_vagas', 'portal_candidatar');
     await botao('portal_confirmacao', 'portal_motivo_usar');
