@@ -72,8 +72,12 @@ def main():
                 raise RuntimeError('Compiled entry point missing: ' + archive.name)
             if '-win.' in archive.name and not any(n.endswith('/TheRequirementsWhisperer.exe') for n in names):
                 raise RuntimeError('Windows executable missing.')
+            # hashlib.file_digest só existe do Python 3.11 em diante.
+            sha = hashlib.sha256()
             with archive.open('rb') as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    sha.update(block)
+            digest = sha.hexdigest()
             destination = args.output / archive.name
             shutil.copy2(archive, destination)
             destination.with_name(destination.name + '.sha256').write_text(digest + '  ' + destination.name + '\n', encoding='utf-8')
