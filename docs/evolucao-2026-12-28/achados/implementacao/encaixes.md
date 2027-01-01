@@ -71,7 +71,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **3A, página da loja:** `st_17:276` dá o texto como aprovado antes do encontro de quarta em que Vinícius ainda pede ajuda (`encontros_semana7.rpy:242,287`). A 1C já recebeu a mudança da fala; conferir a ordem. *[Feito](../auditoria-final/encaixes-abertos.md#l71) · st_17_testes_seguranca:309 chama Vinícius antes da aprovação de quinta nas linhas 359–363.*
 - [x] **3C, 3D e 3E, nome da entrega:** painel, epílogo e prévia da Joice mostram "SGC" onde a entrega é o Compasso. Usar "Compasso no SGC"; "SGC" sozinho só para o legado.
 - [x] **3D, abertura do epílogo:** os cartões cobrem o título impresso no fundo. Usar fundo sem letras. *[Feito](../auditoria-final/encaixes-abertos.md#l73) · 26223c061 enquadrou uma área sem letras em epilogo_vivo:662–666.*
-- [ ] **Planos de arte antigos:** marcar `docs/rotas/startup-assets.json` e `corporativo-assets.json` como históricos (cabelo de Lorena e Edson).
+- [x] **Planos de arte antigos:** marcar `docs/rotas/startup-assets.json` e `corporativo-assets.json` como históricos (cabelo de Lorena e Edson). *[Feito](../auditoria-final/encaixes-abertos.md#l74)*
 - [ ] **Fim da onda 1:** repetir `tools/consistencia/confere.py` e `pranchas.py` depois das junções, com outras escolhas. As provas da primeira volta ocupam 17,5 GB em X; apagar as imagens soltas quando a segunda estiver conferida e guardar as pranchas.
 - [x] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas. *Na main com a 2A, em `8bbf15a0`.*
 - [x] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo. *Na main com a 2A, em `8bbf15a0`.*
@@ -92,7 +92,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] `data/finais.rpy` e `epilogo_vivo.rpy` dizem "O primeiro dia no prédio do projeto"; usar o mesmo nome do mapa.
 - [x] Falas ainda não revistas: `logic/evolucao_saude.rpy`, `logic/joice_previa.rpy`, `logic/universidade.rpy`, `agenda_semanal.rpy`, `mundo_rotina.rpy`, `objetos_uso.rpy` e retornos dos interiores. *[Feito](../auditoria-final/encaixes-abertos.md#l93) · EVO/fala-natural/papo.md:55–57 e cidade.md:62–66.*
 - [x] Três falas sobre a energia (D5), recusadas pelo aplicador: conferir com o texto que a 0B deixou.
-- [ ] `docs/arte/catalogo-final-elenco-copa-2026-11-13` ainda cita `blusa.webp`.
+- [x] `docs/arte/catalogo-final-elenco-copa-2026-11-13` ainda cita `blusa.webp`. *[Feito](../auditoria-final/encaixes-abertos.md#l95)*
 - [x] Joguinhos: decidir se a voz relê a coluna de regras ao voltar da pausa. *[Feito](../auditoria-final/encaixes-abertos.md#l96) · decisoes-na-ausencia.md, seção de 29/12 em diante, e 65bc661ef deixam de repetir as regras.*
 
 ## Tradução, no fim de cada etapa
@@ -189,7 +189,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Notebook (2B), `615a25dc`,** revisado, com nove ajustes. Os graves: citava falas que a pessoa pode não ter ouvido, prazo da exclusão da conta e horário da janela do CAB; telas vistas pela coordenação. Junta depois da 1B, porque contém o `48823662`. Pedidos: "Para continuar" com o que falta de verdade e foto no Papo. *[Feito](../auditoria-final/encaixes-abertos.md#l189) · 7b833df77, df58ae8bc e 97248804 corrigem próximos passos, foto e citação.*
 - [ ] **Palavra "selected" em inglês** na leitura em voz dos botões escolhidos, no jogo inteiro. Da 1B.
 - [x] **Pastas criadas por engano:** `C:\x` e `C:\Users\Felipe\dev-null`, de um comando da 2B. Só apagar com a palavra do dono. *[Superado](../auditoria-final/encaixes-abertos.md#l191) · pendencias/inventario.md:66 registra a ausência das duas pastas, confirmada localmente.*
-- [ ] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1.
+- [x] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1. *[Feito](../auditoria-final/encaixes-abertos.md#l192)*
 - [x] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A. *Na main com a 2A, em `8bbf15a0`.*
 - [x] **Sombra dos bancos** (junção `4c5d7f8c`) com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [x] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.

@@ -1,4 +1,5 @@
 {
+  "aviso": "Plano histórico. Para o cabelo de Edson, siga os sprites atuais em game/images/characters.",
   "route": "corporativo",
   "style": "Sprites: PNG RGBA 1024x1536, corpo inteiro em pe, contorno fino escuro, cel shading chapado com 1 ou 2 tons de sombra, proporcao realista (cerca de 7 cabecas), paleta natural levemente dessaturada, fundo transparente com halo suave; expressao vem mais da pose. Retrato recortado da pose neutral. Fundos: PNG RGB 1536x1024, familia escritorio_interior (anime/cel, contorno de tinta, leve grao, sem texto legivel, figurantes de costas); manha azul-petroleo frio com luz amarelada, tarde laranja/magenta, noite azul-marinho.",
   "characters": [
