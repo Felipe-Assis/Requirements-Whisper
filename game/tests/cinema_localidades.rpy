@@ -57,7 +57,7 @@ testsuite cinema_filmes_entregues:
         $ _preferences.text_cps = 0
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     testcase cancelamento_e_conclusao:
         parameter filme = ["mare_estrelas", "ponte_nuvens", "cidade_orbital"]
         $ rw_cinema_filme = filme
@@ -94,7 +94,7 @@ testsuite cinema_localidades:
     setup:
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)

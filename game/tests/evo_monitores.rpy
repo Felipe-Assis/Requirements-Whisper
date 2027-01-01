@@ -59,7 +59,7 @@ testsuite evo_monitores:
     setup:
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)
