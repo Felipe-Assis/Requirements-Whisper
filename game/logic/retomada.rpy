@@ -122,12 +122,6 @@ init python:
         licao = caderno_licao(semana - 1)
         return licao["aconteceu"], licao["aberto"], RETOMADA_VEM[rota][semana]
 
-    # Com a semana andando, quem orienta só dá as boas-vindas: a fala da agenda convida a começar o que já pode estar feito.
-    RETOMADA_VOLTA = {
-        "saude": _("Que bom te ver de novo! Se precisar lembrar de alguma coisa, suas anotações estão no notebook."),
-        "startup": _("Oi! Que bom que você voltou. Se esqueceu de algum detalhe, dá uma olhada no seu notebook."),
-        "corporativo": _("Que bom ver você de novo. Antes de continuar, dê uma olhada nas suas anotações."),
-    }
 
     def retomada_fala(c):
         rota, semana = c["rota"], c["proxima_semana"] or c["semana"]
@@ -135,7 +129,7 @@ init python:
             return ""
         # A fala gravada da 6 do Corporativo manda mexer no legado, e a mudança da semana é na camada.
         if not c.get("historia") or (rota, semana) == ("corporativo", 6):
-            return __(RETOMADA_VOLTA[rota])
+            return __(AGENDA_FALAS_VOLTA[rota])
         return agenda_fala_abertura(semana, rota)
 
     def retomada_salvar_json(dados):

@@ -133,14 +133,14 @@ testsuite evo_retomada:
         $ rw_r, retomada_volta.dados = retomada_volta.dados, None
         assert eval "notebook" in rw_r["linhas"][0] and rw_r["linhas"][1:] == ("", "Retomar o trabalho com a equipe.")
         $ rw_r = retomada_montar("rw-evo-manual", time.time() + 73 * 3600)
-        assert eval rw_r["quem"] == AGENDA_MENTORES[caso[0]] and rw_r["fala"] == RETOMADA_VOLTA[caso[0]]
+        assert eval rw_r["quem"] == AGENDA_MENTORES[caso[0]] and rw_r["fala"] == AGENDA_FALAS_VOLTA[caso[0]]
         run Call("evo_retomada_fim", caso[1] - 1)
         pause until "Fim da semana."
         run FileSave("rw-evo-manual", slot=True, confirm=False)
         assert eval retomada_montar("rw-evo-manual", time.time() + 73 * 3600)["fala"] == agenda_fala_abertura(caso[1])
         $ persistent.rw_retomada_ativa = rw_antes_ativa
 
-    # Na 6 do Corporativo a mudança é na camada, e a fala gravada manda mexer no código do legado.
+    # Na 6 do Corporativo a mudança é na camada, e depois de 72 horas só valem as boas-vindas.
     testcase legado_fica_quieto:
         run Start()
         pause until screen "say"
