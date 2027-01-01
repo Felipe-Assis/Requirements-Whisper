@@ -377,3 +377,4 @@ cineclube_exterior_poente	Cineclube	poente	esquerda	esquerda	dourada	forte	sol b
 galeria_exterior_poente	Galeria	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 mercado_exterior_poente	Mercado	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 torre_vertice_exterior_poente	Torre Vértice	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+sala_servidores_alerta	Sala dos servidores	manhã, pela câmera	-	-	-	nenhuma	a sala vazia do incidente	-	nenhuma	ninguém em cena	0
