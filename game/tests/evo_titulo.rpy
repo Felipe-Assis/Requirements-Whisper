@@ -115,6 +115,28 @@ init 5 python:
             cache.get = get
         renpy.restart_interaction()
 
+    def rw_ti_so_mouse_do_teste(sim):
+        """Quem usa o computador passa o mouse pela janela, e o motor muda ou apaga o foco. Só vale o mouse do teste."""
+        import renpy.pygame as pygame
+        fila = pygame.event
+        if not hasattr(store, "rw_ti_fila"):
+            store.rw_ti_fila = (fila.poll, fila.wait, fila.get)
+        fila.poll, fila.wait, fila.get = store.rw_ti_fila
+        if not sim:
+            return
+        poll, wait, get = store.rw_ti_fila
+        def de_fora(ev):
+            return ev.type in (pygame.ACTIVEEVENT, pygame.MOUSEMOTION, pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP) and not getattr(ev, "test", False)
+        def so_teste(pega):
+            def proximo(*args, **kwargs):
+                ev = pega(*args, **kwargs)
+                while de_fora(ev):
+                    ev = pega(*args, **kwargs)
+                return ev
+            return proximo
+        fila.poll, fila.wait = so_teste(poll), so_teste(wait)
+        fila.get = lambda *args, **kwargs: [ev for ev in get(*args, **kwargs) if not de_fora(ev)]
+
     def rw_ti_margem(unidades):
         """O que a página responderia: quanto o botão ≡ cobre."""
         if not hasattr(store, "rw_ti_pagina"):
@@ -213,6 +235,7 @@ screen rw_ti_fundo():
 
 testsuite evo_titulo:
     before testcase:
+        $ rw_ti_so_mouse_do_teste(True)
         $ _preferences.transitions = 2
         $ persistent.vida_movimento = True
         $ persistent.texto_maior = False
@@ -225,6 +248,7 @@ testsuite evo_titulo:
         pause 0.6
 
     after testcase:
+        $ rw_ti_so_mouse_do_teste(False)
         $ rw_ti_recusa(False)
         $ rw_ti_margem(None)
         run Hide("rw_ti_fundo")
