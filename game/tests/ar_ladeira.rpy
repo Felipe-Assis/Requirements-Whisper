@@ -160,6 +160,15 @@ init python:
             fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
         return achadas
 
+    def ar_prova_janela(caixa):
+        """O número da janela que ocupa este pedaço do morro (pixels da arte), lido das máscaras da noite."""
+        numero, onde = (renpy.load_surface(Image(LADEIRA_AR + "morro_noite_%s.webp" % m)) for m in ("vento", "recorte"))
+        def azul(foto, x, y):
+            return foto.get_at((x * foto.get_width() // 1536, y * foto.get_height() // 1024))[2]
+        x0, y0, x1, y1 = caixa
+        votos = [round(azul(numero, x, y) / 10.0) * 10.0 for x in range(x0, x1) for y in range(y0, y1) if azul(onde, x, y) > 50]
+        return max(set(votos), key=votos.count)
+
     def ar_prova_brilho(janela, caixa):
         """O claro médio de um pedaço do largo (pixels da arte) com a rajada no auge e uma janela toda apagada."""
         store.ar_janela = lambda tempo: (janela, 1.0)
@@ -193,9 +202,10 @@ label ar_prova_janelas:
     $ ar_prova_monta("largo_noite", vazio=True)
     python:
         ar_prova_guarda = ar_janela
-        # Janela e onde ela está na arte do morro.
-        ar_prova_claros = {n: (ar_prova_brilho(0.0, c), ar_prova_brilho(n, c)) for n, c in (
-            (60.0, (626, 157, 650, 187)), (80.0, (748, 159, 780, 190)), (120.0, (838, 221, 869, 261)), (140.0, (449, 170, 467, 198)))}
+        # Quatro janelas da arte do morro. O número de cada uma muda quando a máscara é refeita.
+        ar_prova_claros = {ar_prova_janela(c): (ar_prova_brilho(0.0, c), ar_prova_brilho(ar_prova_janela(c), c)) for c in (
+            (626, 157, 650, 187), (748, 159, 780, 190), (838, 221, 869, 261), (449, 170, 467, 198))}
+        print("JANELAS", ar_prova_claros)
         ar_janela = ar_prova_guarda
         del AR_ACASO.passa
     "Janelas medidas."
@@ -231,6 +241,7 @@ testsuite ar_ladeira:
         pause until screen "say"
         run Jump("ar_prova_janelas")
         pause until "Janelas medidas." timeout 15
+        assert eval len(ar_prova_claros) == 4 and min(ar_prova_claros) >= 10
         assert eval all(aceso > 90 and apagado < .5 * aceso for aceso, apagado in ar_prova_claros.values())
     testcase acontecimento:
         parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
