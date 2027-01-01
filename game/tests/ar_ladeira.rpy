@@ -1,5 +1,5 @@
 # A ladeira em movimento. As capturas e a medida são optativas: RW_INSPECAO_DIR recebe os quadros, e
-# RW_AR_CENAS escolhe os lugares (separados por vírgula).
+# RW_AR_CENAS escolhe os lugares (separados por vírgula); RW_AR_ACONTECE=rajada filma todos com o vento no máximo.
 #   $ vez.sh python renpy.py <cópia> test ar_ladeira_capturas --savedir <pasta>
 init python:
     import os as _ar_os
@@ -101,7 +101,7 @@ label ar_prova_filma:
                 ar_prova_monta(nome)
                 if "ar_dispara" in globals():
                     ar_recomeca()
-                    ar_dispara(AR_FILMA.get(nome))
+                    ar_dispara(_ar_os.environ.get("RW_AR_ACONTECE") or AR_FILMA.get(nome))
                 renpy._ar_gravador.inicia(nome, int(_ar_os.environ.get("RW_AR_QUADROS", 75)))
                 renpy.pause(600)
                 renpy._ar_gravador.termina()

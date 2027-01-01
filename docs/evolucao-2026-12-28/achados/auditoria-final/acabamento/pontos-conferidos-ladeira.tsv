@@ -1,0 +1,66 @@
+fundo	efeito	x	y	de onde sai	visto	recorte 300x250
+favor_ladeira_largo	rajada	530	690	varal azul e branco	sim	ar-ladeira/ver/v_largo_dia.png linha 1 coluna 1
+favor_ladeira_largo	rajada	1120	600	varal da camisa	sim	ar-ladeira/ver/v_largo_dia.png linha 1 coluna 2
+favor_ladeira_largo	rajada	1400	540	varal do tijolo	sim	ar-ladeira/ver/v_largo_dia.png linha 1 coluna 3
+favor_ladeira_largo	rajada	1260	700	toldo, ponta esquerda	sim	ar-ladeira/ver/v_largo_dia.png linha 2 coluna 1
+favor_ladeira_largo	rajada	1490	660	toldo, ponta direita	sim	ar-ladeira/ver/v_largo_dia.png linha 2 coluna 2
+favor_ladeira_largo	rajada	1660	530	flores e poste	sim	ar-ladeira/ver/v_largo_dia.png linha 2 coluna 3
+favor_ladeira_largo	rajada	240	190	copa e telha	sim	ar-ladeira/ver/v_largo_dia.png linha 3 coluna 1
+favor_ladeira_largo	rajada	880	150	casas e copa do morro	sim	ar-ladeira/ver/v_largo_dia.png linha 3 coluna 2
+favor_ladeira_largo	rajada	1750	160	casas à direita	sim	ar-ladeira/ver/v_largo_dia.png linha 3 coluna 3
+favor_ladeira_largo_dourada	rajada	530	690	varal azul e branco	sim	ar-ladeira/ver/v_largo_dourada.png linha 1 coluna 1
+favor_ladeira_largo_dourada	rajada	1120	600	varal da camisa	sim	ar-ladeira/ver/v_largo_dourada.png linha 1 coluna 2
+favor_ladeira_largo_dourada	rajada	1400	540	varal do tijolo	sim	ar-ladeira/ver/v_largo_dourada.png linha 1 coluna 3
+favor_ladeira_largo_dourada	rajada	1260	700	toldo, ponta esquerda	sim	ar-ladeira/ver/v_largo_dourada.png linha 2 coluna 1
+favor_ladeira_largo_dourada	rajada	1490	660	toldo, ponta direita	sim	ar-ladeira/ver/v_largo_dourada.png linha 2 coluna 2
+favor_ladeira_largo_dourada	rajada	1660	530	flores e poste	sim	ar-ladeira/ver/v_largo_dourada.png linha 2 coluna 3
+favor_ladeira_largo_dourada	rajada	240	190	copa e telha	sim	ar-ladeira/ver/v_largo_dourada.png linha 3 coluna 1
+favor_ladeira_largo_dourada	rajada	880	150	casas e copa do morro	sim	ar-ladeira/ver/v_largo_dourada.png linha 3 coluna 2
+favor_ladeira_largo_dourada	rajada	1750	160	casas à direita	sim	ar-ladeira/ver/v_largo_dourada.png linha 3 coluna 3
+favor_ladeira_largo_noite	rajada	530	690	varal azul e branco	sim	ar-ladeira/ver/v_largo_noite.png linha 1 coluna 1
+favor_ladeira_largo_noite	rajada	1120	600	varal da camisa	sim	ar-ladeira/ver/v_largo_noite.png linha 1 coluna 2
+favor_ladeira_largo_noite	rajada	1400	540	varal do tijolo	sim	ar-ladeira/ver/v_largo_noite.png linha 1 coluna 3
+favor_ladeira_largo_noite	rajada	1260	700	toldo, ponta esquerda	sim	ar-ladeira/ver/v_largo_noite.png linha 2 coluna 1
+favor_ladeira_largo_noite	rajada	1490	660	toldo, ponta direita	sim	ar-ladeira/ver/v_largo_noite.png linha 2 coluna 2
+favor_ladeira_largo_noite	rajada	1660	530	flores e poste	sim	ar-ladeira/ver/v_largo_noite.png linha 2 coluna 3
+favor_ladeira_largo_noite	rajada	240	190	copa e telha	sim	ar-ladeira/ver/v_largo_noite.png linha 3 coluna 1
+favor_ladeira_largo_noite	rajada	880	150	casas e copa do morro	sim	ar-ladeira/ver/v_largo_noite.png linha 3 coluna 2
+favor_ladeira_largo_noite	rajada	1750	160	casas à direita	sim	ar-ladeira/ver/v_largo_noite.png linha 3 coluna 3
+ladeira_laje	rajada	1800	700	varal da curva	sim	ar-ladeira/ver/v_laje_dia.png linha 1 coluna 1
+ladeira_laje	rajada	1520	560	pipa presa e antena	sim	ar-ladeira/ver/v_laje_dia.png linha 1 coluna 2
+ladeira_laje	rajada	1680	476	prédio e copas	sim	ar-ladeira/ver/v_laje_dia.png linha 1 coluna 3
+ladeira_laje	rajada	110	420	copa da esquerda	sim	ar-ladeira/ver/v_laje_dia.png linha 2 coluna 1
+ladeira_laje	rajada	1125	525	copas do meio	sim	ar-ladeira/ver/v_laje_dia.png linha 2 coluna 2
+ladeira_laje	rajada	410	590	casas e copas	sim	ar-ladeira/ver/v_laje_dia.png linha 2 coluna 3
+ladeira_laje	rajada	80	720	flores da curva	sim	ar-ladeira/ver/v_laje_dia.png linha 3 coluna 1
+ladeira_laje_dourada	rajada	1800	700	varal da curva	sim	ar-ladeira/ver/v_laje_dourada.png linha 1 coluna 1
+ladeira_laje_dourada	rajada	1520	560	pipa presa e antena	sim	ar-ladeira/ver/v_laje_dourada.png linha 1 coluna 2
+ladeira_laje_dourada	rajada	1680	476	prédio e copas	sim	ar-ladeira/ver/v_laje_dourada.png linha 1 coluna 3
+ladeira_laje_dourada	rajada	110	420	copa da esquerda	sim	ar-ladeira/ver/v_laje_dourada.png linha 2 coluna 1
+ladeira_laje_dourada	rajada	1125	525	copas do meio	sim	ar-ladeira/ver/v_laje_dourada.png linha 2 coluna 2
+ladeira_laje_dourada	rajada	410	590	casas e copas	sim	ar-ladeira/ver/v_laje_dourada.png linha 2 coluna 3
+ladeira_laje_dourada	rajada	80	720	flores da curva	sim	ar-ladeira/ver/v_laje_dourada.png linha 3 coluna 1
+ladeira_janela	rajada	1560	470	varal da janela	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 1
+ladeira_janela	rajada	900	500	cortina direita	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 2
+ladeira_janela	rajada	560	500	cortina esquerda	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 3
+ladeira_janela_dourada	rajada	1560	470	varal da janela	sim	ar-ladeira/ver/v_janela_dourada.png linha 1 coluna 1
+ladeira_janela_dourada	rajada	900	500	cortina direita	sim	ar-ladeira/ver/v_janela_dourada.png linha 1 coluna 2
+ladeira_janela_dourada	rajada	560	500	cortina esquerda	sim	ar-ladeira/ver/v_janela_dourada.png linha 1 coluna 3
+ladeira_janela_noite	rajada	1560	470	varal da janela	sim	ar-ladeira/ver/v_janela_noite.png linha 1 coluna 1
+ladeira_janela_noite	rajada	900	500	cortina direita	sim	ar-ladeira/ver/v_janela_noite.png linha 1 coluna 2
+ladeira_janela_noite	rajada	560	500	cortina esquerda	sim	ar-ladeira/ver/v_janela_noite.png linha 1 coluna 3
+ladeira_balcao	rajada	200	125	camisa e toalha	sim	ar-ladeira/ver/v_balcao_dia.png linha 1 coluna 1
+ladeira_balcao	rajada	560	170	toldo, ponta esquerda	sim	ar-ladeira/ver/v_balcao_dia.png linha 1 coluna 2
+ladeira_balcao	rajada	903	164	toldo, viga e lâmpada	sim	ar-ladeira/ver/v_balcao_dia.png linha 1 coluna 3
+ladeira_balcao	rajada	1500	150	toldo, ponta direita	sim	ar-ladeira/ver/v_balcao_dia.png linha 2 coluna 1
+ladeira_balcao	rajada	1770	250	flores e grade	sim	ar-ladeira/ver/v_balcao_dia.png linha 2 coluna 2
+ladeira_balcao_dourada	rajada	200	125	camisa e toalha	sim	ar-ladeira/ver/v_balcao_dourada.png linha 1 coluna 1
+ladeira_balcao_dourada	rajada	560	170	toldo, ponta esquerda	sim	ar-ladeira/ver/v_balcao_dourada.png linha 1 coluna 2
+ladeira_balcao_dourada	rajada	903	164	toldo, viga e lâmpada	sim	ar-ladeira/ver/v_balcao_dourada.png linha 1 coluna 3
+ladeira_balcao_dourada	rajada	1500	150	toldo, ponta direita	sim	ar-ladeira/ver/v_balcao_dourada.png linha 2 coluna 1
+ladeira_balcao_dourada	rajada	1770	250	flores e grade	sim	ar-ladeira/ver/v_balcao_dourada.png linha 2 coluna 2
+ladeira_balcao_noite	rajada	200	125	camisa e toalha	sim	ar-ladeira/ver/v_balcao_noite.png linha 1 coluna 1
+ladeira_balcao_noite	rajada	560	170	toldo, ponta esquerda	sim	ar-ladeira/ver/v_balcao_noite.png linha 1 coluna 2
+ladeira_balcao_noite	rajada	903	164	toldo, viga e lâmpada	sim	ar-ladeira/ver/v_balcao_noite.png linha 1 coluna 3
+ladeira_balcao_noite	rajada	1500	150	toldo, ponta direita	sim	ar-ladeira/ver/v_balcao_noite.png linha 2 coluna 1
+ladeira_balcao_noite	rajada	1770	250	flores e grade	sim	ar-ladeira/ver/v_balcao_noite.png linha 2 coluna 2
