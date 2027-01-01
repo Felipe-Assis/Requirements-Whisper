@@ -278,3 +278,6 @@ testsuite celular_pe:
         pause 0.2
         assert eval (persistent.rw_celular_pe == "auto")
         $ celular_pe_tem = rw_pe_tem
+        # O motor de testes não consegue encerrar com um menu aberto: gira para sempre.
+        keysym "K_ESCAPE"
+        pause until not screen "preferences"
