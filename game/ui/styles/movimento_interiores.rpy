@@ -141,7 +141,7 @@ init python:
     RW_VIVO_FUNCOES = RW_VIVO_PRECISAO + """
         float rw_vento1(float x, float t) {
             float a = t * 0.62 - x * 0.0021;
-            return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(a * 2.3 + 1.0), 0.05, 2.0);
+            return clamp(.46 + .36 * sin(a) + .24 * sin(t * 1.43 - x * .0048 + 1.), .05, 2.);
         }
         float rw_grao(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float rw_mancha(vec2 p) {
@@ -205,10 +205,46 @@ init python:
             vec2 q = p / u_rw_densidade, cel = floor(q);
             vec2 g = vec2(rw_grao(cel), rw_grao(cel + 3.1));
             vec2 pos = .24 + .52 * g + vec2(.16, .09) * sin(vec2(.41, .53) * t + g * 6.28);
-            float raio = 1. + 1.45 * g.x;
+            float raio = 1.65 + 1.85 * g.x;
             float grao = 1. - smoothstep(.35 * raio, 1.3 * raio, length(fract(q) - pos) * u_rw_densidade);
-            float a = sol + faixa * grao * (.36 + .30 * sin(t * .74 + 9. * g.y));
+            float a = .70 * sol + faixa * grao * (.56 + .36 * sin(t * .74 + 9. * g.y));
             gl_FragColor = vec4(vec3(1., .91, .71) * a + vec3(.10, .14, .23) * sombra, a + sombra);""",
+        # O azul do céu e o verde da copa não incluem o caixilho. A amostra
+        # deslocada também precisa ser folha, para não puxar a esquadria junto.
+        "vista": """
+            vec2 uv = rw_na_arte(p / vec2(1600., 900.), u_rw_corte);
+            vec3 c = texture2D(tex0, uv).rgb;
+            float t = u_rw_tempo, g = rw_vento1(p.x, t);
+            vec2 m = smoothstep(vec2(0.), vec2(.05), min(v_tex_coord, 1. - v_tex_coord));
+            float ceu = smoothstep(.76, .93, c.b) * smoothstep(.09, .21, c.b - c.r);
+            vec2 nuvem = texture2D(tex1, vec2(fract((p.x - t * 31.) / 1420.), v_tex_coord.y), -12.).rg;
+            float folha = smoothstep(.025, .14, c.g - c.b) * smoothstep(-.12, .045, c.g - c.r);
+            vec2 d = vec2(4. * g + (2. + 4. * g) * sin(t * 1.35 + p.y * .012 + p.x * .009),
+                (1. + 2. * g) * sin(t * 1.75 + p.x * .016));
+            vec3 f = texture2D(tex0, rw_na_arte((p - d) / vec2(1600., 900.), u_rw_corte)).rgb;
+            folha *= smoothstep(.01, .08, f.g - f.b);
+            f *= 1. + .19 * g * sin(p.x * .05 + p.y * .03 - t * 2.3);
+            vec3 cor = mix(f, mix(vec3(.82, .88, .98), vec3(1.), nuvem.g), step(.01, ceu));
+            float a = m.x * m.y * max(folha, ceu * smoothstep(.04, .82, nuvem.r));
+            gl_FragColor = vec4(cor, 1.) * a;""",
+        # Apenas a luz da projeção se desloca. A textura do piso fica no lugar.
+        "projecao": """
+            vec2 n = p / vec2(1600., 900.);
+            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
+            float t = u_rw_tempo - .23, g = rw_vento1(u_rw_pano.x, t);
+            vec2 o = vec2(8. * sin(t * 1.35 + p.x * .006) + 3., 4. * sin(t * 1.1 + p.x * .009));
+            vec3 f = texture2D(tex0, rw_na_arte(n - g * o / vec2(1600., 900.), u_rw_corte)).rgb;
+            float nuvem = smoothstep(-.35, .8, sin(p.x * .003 - t * .45 + p.y * .001));
+            float luz = smoothstep(.31, .76, c.r);
+            float k = clamp((f.g - c.g) * .92, -.24, .24) - .22 * nuvem;
+            vec2 m = smoothstep(vec2(0.), vec2(.16), min(v_tex_coord, 1. - v_tex_coord));
+            gl_FragColor = vec4(c * (1. + k * vec3(1., .96, .83)), 1.) * (m.x * m.y * luz);""",
+        "cidade": """
+            vec3 c = texture2D(tex0, rw_na_arte(p / vec2(1600., 900.), u_rw_corte)).rgb;
+            float grupo = rw_grao(floor(p / vec2(16., 12.)));
+            float brilho = smoothstep(.12, .34, c.r) * smoothstep(.00, .13, c.r - c.b);
+            float luz = smoothstep(.78, .96, sin(u_rw_tempo * (.19 + .12 * grupo) + grupo * 31.));
+            gl_FragColor = vec4(c * (1. - .72 * luz), 1.) * brilho;""",
         # Reflexo difuso no vidro ou no piso. A mancha não ultrapassa o recorte.
         "claridade": """
             vec2 d = v_tex_coord * 2. - 1.;
@@ -270,12 +306,21 @@ init python:
         # As luzes acendem do rack mais perto para o do fundo e depois piscam cada uma no seu tempo.
         "servidores": """
             vec2 n = p / vec2(1600.0, 900.0);
+            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
             float m = texture2D(tex1, n).b, dela = step(0.148, n.x) * step(n.x, 0.212);
+            // No contraplano o computador antigo está no móvel da frente.
+            // Os LEDs verdes e azuis destacam-se do aço pela saturação.
+            if (u_rw_corte.y == 1.) {
+                dela = 0.;
+                float rack = step(p.y, 850. - p.x * .64) * step(106. + p.x * 1.18, p.y);
+                rack += step(446. + p.y * .055, p.x) * step(453. - p.x * .19, p.y);
+                float led = max(c.g - max(c.r, c.b), c.b - c.r - .26);
+                m = rack * smoothstep(.035, .15, led) * smoothstep(.25, .46, max(c.b, c.g));
+            }
             vec2 q = floor(n * vec2(120.0, 68.0));
             float r = rw_grao(q), on = mix(step(0.28, fract(r * 7.0 + u_rw_tempo * (0.18 + r * 0.5))), 0.5 + 0.5 * sin(u_rw_tempo * 1.25), dela);
             float longe = 1.0 - abs(n.x - 0.5) * 2.0;
             on *= smoothstep(0.0, 0.4, u_rw_desde - 0.4 - longe * 2.2 - 0.5 * step(0.5, n.x));
-            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
             c = mix(c * (0.25 + on * 1.15), vec3(1.0, 0.62, 0.14) * (0.35 + on * 0.9), dela);
             gl_FragColor = vec4(c, 1.0) * m;""",
         # Ônibus parado na chuva: quem anda é a água no vidro. O passageiro, o banco e o caixilho ficam de fora.
