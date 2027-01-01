@@ -7,7 +7,6 @@ label co_07_cafe:
     $ set_available("co_mentora", "co_qualidade", "co_supervisora", "co_solicitante")
     $ set_time(15, 30)
 
-    play music music_coffee_break_energized fadein 1.0
     scene bg copa_torre_tarde
     with fade
 
@@ -24,7 +23,7 @@ label co_07_cafe:
     scene bg copa_torre_maquina
     show co_legado neutral at corp_pos(1160, 0.60)
     show co_dev celular at corp_pos(560, 0.76)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_dev", 1.20, t=1.0)
     "{i}[NOME_CO_DEV] vira o celular. Na tela, um trecho de código antigo com um comentário em letras maiúsculas: \"NAO MEXER - JT 2010\".{/i}"
     co_dev "JT, de [NOME_CO_LEGADO] Takeda! Tô certo ou tô certo?"
@@ -47,7 +46,7 @@ label co_07_cafe:
             co_legado "E teste era ligar para a central e perguntar se a tela tinha aberto. Se a Neusa dissesse que sim, estava aprovado."
             $ cam25_sai()
 
-        "[NOME_CO_DEV], por que você escolheu trabalhar com legado?":
+        "[NOME_CO_DEV], você já entrou querendo mexer no SGC?":
             $ add_friendship_point("co_dev", 1)
             show co_dev thinking at corp_pos(560, 0.76)
             $ corp_foco("co_dev", 1.18, t=2.0, desfoque=4.0)
@@ -56,11 +55,12 @@ label co_07_cafe:
             co_dev "Depois eu fui ficando, porque descobri que gosto de mistério. Cada rotina estranha daqui parece episódio de série policial."
             $ cam25_sai()
 
-        "Qual o código mais estranho que vocês já viram aqui?":
+        "Já acharam algum código muito estranho nesse SGC?":
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at corp_pos(1160, 0.60)
             $ corp_foco("co_legado", 1.12)
-            co_legado "Ah, aí eu conto a história da Tia Neide inteira. Em 2009, o servidor do SGC caía todo dia, às três da tarde."
+            co_legado "Olha, eu costumo exigir um crachá definitivo para contar essa. Mas você pediu código estranho e eu não tenho outro melhor."
+            co_legado "É o da Tia Neide. Puxa uma cadeira. Em 2009, o servidor do SGC caía todo santo dia, às três da tarde em ponto."
             co_legado "Alguém escreveu um código que salvava tudo às 14h55, por precaução. Funcionou, mas ninguém sabia por que o servidor caía."
             co_legado "A gente levou três semanas para descobrir. A dona Neide, da limpeza, desligava o ar-condicionado da sala às três, para economizar luz."
             co_legado "Aí o servidor esquentava e desmaiava. A gente fez um cartaz, ela virou a nossa maior aliada, e o servidor ganhou o nome dela."
@@ -87,13 +87,13 @@ label co_07_cafe:
     menu (tipo="conversa"):
         "Na discussão sobre reescrever, você..."
 
-        "[NOME_CO_DEV], o que você trocaria primeiro, se pudesse?":
+        "[NOME_CO_DEV], o que você já passava pro Compasso amanhã?":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(560, 0.76)
-            co_dev "A consulta do chamado, fácil. É onde mais gente sofre e onde o SGC menos ajuda."
+            co_dev "A consulta do chamado, fácil. Olha quanta gente precisa consultar e não consegue descobrir quase nada pelo SGC."
             co_dev "Se ela funcionar fora do SGC, despenca aquele monte de \"e meu chamado?\" que a [NOME_CO_SUPERVISORA] recebe. Bora!"
 
-        "[NOME_CO_LEGADO], o que você nunca deixaria mudar sem teste?":
+        "[NOME_CO_LEGADO], e no que ninguém mexe sem testar antes?":
             $ add_friendship_point("co_legado", 1)
             show co_legado serious at corp_pos(1160, 0.60)
             co_legado "O fechamento de chamado e a rotina das 72 h. Os dois mexem em número que vai para a diretoria."
@@ -111,7 +111,7 @@ label co_07_cafe:
     show co_legado neutral at corp_pos(1000, 0.58)
     show co_dev neutral at corp_pos(620, 0.42)
     $ corp_foco(0.42, 1.14, t=0)
-    with corp_corte
+    with corte_de_plano
     $ cam25_sai(3.0)
     if jc_feitos.get("tapa"):
         "{i}O expresso sai de primeira, seguindo o bilhete. Os três voltam para as mesas.{/i}"
@@ -150,7 +150,7 @@ label co_07_tapa:
             scene bg copa_torre_maquina
             show co_legado neutral at corp_pos(1160, 0.60)
             show co_dev anota at corp_pos(560, 0.76)
-            with dissolve
+            with corte_de_plano
             $ corp_foco("co_dev", 1.14)
             co_dev "Pronto, colado! Agora ela tem documentação, coisa que muita rotina do SGC não tem."
             $ corp_foco("co_legado", 1.14)

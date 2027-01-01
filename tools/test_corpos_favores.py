@@ -38,7 +38,10 @@ class CorposTest(unittest.TestCase):
                     path = 'images/characters/favor_'+cid+'/'+gesture+'.png'
                     self.assertTrue((ROOT/'game'/path).is_file())
                     self.assertIn('image favor_'+cid+' '+gesture+' = "'+path+'"', definitions)
-                    self.assertRegex(source, r'(?m)^\s+show favor_'+cid+' '+gesture+r' at ')
+                    # A roupa de Nina fora do concurso sai de um lugar só (gente_nina, logic/gente_cidade.rpy).
+                    uso = (r'gente_nina\("'+gesture.split('_')[1]+'", ' if cid == 'nina' and gesture.startswith('alternativo_')
+                           else 'show favor_'+cid+' '+gesture+' at ')
+                    self.assertRegex(source, r'(?m)^\s+(\$ )?'+uso)
 
     def test_local_body_suppresses_portrait_but_remote_does_not(self):
         state = SimpleNamespace(cg_ativa=None)

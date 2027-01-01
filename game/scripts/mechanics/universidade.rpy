@@ -197,7 +197,7 @@ screen universidade_folha_criterio(a, tam):
                             background Solid("#dce8e1")
                             padding (18, 12)
                             xsize 330
-                            text (_("Lembrete {n}").format(n=n + 1)) style "nb_documento_texto" size tam
+                            text (__("Lembrete {n}").format(n=n + 1)) style "nb_documento_texto" size tam
         textbutton (_("Versão: cancela e preserva a lista") if not a["defeito"] else _("Versão: diz Cancelado, mas perde um item")):
             style "nb_botao"
             text_size 24
@@ -225,8 +225,8 @@ screen universidade_folha_capacidade(a, tam):
         text _("Preparar uma mesa para a mostra") style "nb_documento_titulo" size 30
         hbox:
             spacing 24
-            text (_("{n} / 90 min").format(n=minutos)) color ("#9b372e" if minutos > 90 else "#235949") size 34 bold True
-            text (_("{n} min além do combinado").format(n=minutos - 90) if minutos > 90 else _("{n} min livres").format(n=90 - minutos)) style "nb_documento_meta" size 24 yalign 0.5
+            text (__("{n} / 90 min").format(n=minutos)) color ("#9b372e" if minutos > 90 else "#235949") size 34 bold True
+            text (__("{n} min além do combinado").format(n=minutos - 90) if minutos > 90 else __("{n} min livres").format(n=90 - minutos)) style "nb_documento_meta" size 24 yalign 0.5
         fixed:
             xsize 960 ysize 112
             add Solid("#e3e6df") xpos 0 ypos 30 xsize 810 ysize 76
@@ -688,7 +688,7 @@ screen universidade_apoio(rota, origem="bancada"):
         xsize 1440 ysize 940
         vbox:
             spacing 20
-            text (_("Folhas da aula · consulta sem custo") if origem == "campus" else _("Ideias da aula · apoio opcional")) style "nb_titulo"
+            text (_("Folhas da aula · consulta sem custo") if origem == "campus" else _("Material de apoio · opcional")) style "nb_titulo"
             if origem == "campus":
                 hbox:
                     spacing 24

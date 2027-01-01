@@ -102,6 +102,11 @@ testsuite revisao_aprendizagem:
         run Jump("scene_14_discussao_arquitetura")
         advance until screen "choice"
         click id "choice_opcao_0"
+        pause until not screen "choice"
+        # A ficha apagada, no intervalo, também tem escolha.
+        advance until screen "choice"
+        click "Procurar a ficha no histórico, com o filtro de ativos desligado."
+        pause until not screen "choice"
         advance until screen "choice"
         assert eval renpy.get_screen("choice").scope["questao"] == "saude_negociacao_escopo"
         click id "choice_resolver"
@@ -236,9 +241,9 @@ testsuite revisao_aprendizagem:
         if eval caso[0]:
             click id "choice_resolver"
         if eval caso[1]:
-            click "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento."
+            click "Como foi o último atendimento que ele atrapalhou?"
         else:
-            click "Pergunto quais funções elas gostariam de ter no sistema novo."
+            click "Que função nova ajudaria mais vocês no atendimento?"
         if eval caso[1]:
             advance until "Ih, semana passada mesmo!"
             assert not screen "choice"
@@ -362,6 +367,9 @@ testsuite revisao_aprendizagem:
         pause until eval renpy.get_screen("escrita_evidencias_tela").scope["retorno"]
         screenshot rw_insp.cap("review_evidencia_resultado", maior)
         assert eval escrita_marcas == [False, False, False, False]
+        keysym "K_ESCAPE"
+        pause until not screen "escrita_evidencias_tela"
+        assert not screen "save"
 
 # Duas execuções distintas do SDK, com o mesmo savedir sintético, exercitam
 # restauração de slots anteriores e posteriores à orientação sem persistent.

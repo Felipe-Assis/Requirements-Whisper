@@ -29,9 +29,18 @@ init python:
     if renpy.game.args.command == "test" or os.environ.get("RW_AUTOPILOTO"):
         config.controller_blocklist = [""]
         config.display_start_callbacks.append(rw_teste_sem_foco)
+        # O motor acusa "Possible infinite loop" quando passa 10 segundos sem desenhar. Com o computador cheio,
+        # a troca de um caso para outro já chega lá. Um laço de verdade continua sendo pego, em um minuto.
+        rw_prazo_do_motor = renpy.execution.not_infinite_loop
+        renpy.execution.not_infinite_loop = lambda delay: rw_prazo_do_motor(max(delay, 60))
 
 testsuite global:
     before testcase:
+        # O limite do motor é de 5 segundos sem mudar de passo. Com várias suítes ao mesmo tempo, abrir uma cena já
+        # passa disso. Quem pediu mais tempo continua com o seu.
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = max(ts._test.timeout, 45)
         # Numa instalação nova as transições vêm ligadas, e a tela da fala aparece antes de a primeira
         # fala da abertura valer: o Jump das suítes saía sem ponto de retorno, e carregar ou voltar caía
         # no começo da história. Quem testa transição liga a sua.

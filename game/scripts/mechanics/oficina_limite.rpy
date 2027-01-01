@@ -86,7 +86,7 @@ screen co_limite_tela(chamada=False):
     $ largar = [Function(co_limite_encerrar), fechar] if chamada else Function(ui_manter_tela, co_limite_encerrar)
     $ copia = d["copia"] + 1 if d else 0
     $ altura = 780 if d else 700 if tam > 30 else 740
-    add Solid("#000000cc")
+    add PAINEL_VEU
     key "game_menu" action (largar if d else fechar)
     key "K_n" action (largar if d else fechar)
     frame:

@@ -19,7 +19,7 @@ define developer_project = Character(NOME_DEVELOPER_PROJECT, color=COR_DEVELOPER
 define developer_security = Character(NOME_DEVELOPER_SECURITY, color=COR_DEVELOPER_SECURITY, image="developer_security")
 
 
-define npc_roommate = Character(NOME_NPC_ROOMMATE, color="#8EC07C", image="npc_roommate")
+define npc_roommate = Character("NOME_NPC_ROOMMATE", dynamic=True, color="#8EC07C", image="npc_roommate")
 
 define doutora_1 = Character(NOME_DOUTORA_1, color="#B45F06", image="doutora_1")
 define doutora_2 = Character(NOME_DOUTORA_2, color="#4CAF50", image="doutora_2")
@@ -270,6 +270,8 @@ define saude_npc_celia = Character(NOME_SAUDE_NPC_CELIA, color="#C58DBF", image=
 define st_npc_joana = Character(NOME_ST_NPC_JOANA, color="#C9A0FF", image="st_npc_joana")
 define st_npc_rayane = Character(NOME_ST_NPC_RAYANE, color="#FFB870", image="st_npc_rayane")
 define st_npc_italo = Character(NOME_ST_NPC_ITALO, color="#9FD3C7", image="st_npc_italo")
+# Só voz, num áudio encaminhado pela Bia (st_15): sem retrato nem contato.
+define st_claire = Character(_("Claire"), color="#F2B8A0")
 
 init 5 python:
     NPC_SPRITES_NOVOS = ('saude_npc_recepcao', 'saude_npc_ivo', 'saude_npc_celia', 'st_npc_joana', 'st_npc_rayane', 'st_npc_italo')

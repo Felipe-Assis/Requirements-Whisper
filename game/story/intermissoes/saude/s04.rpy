@@ -9,10 +9,6 @@
 # ainda reflete as semanas anteriores.
 
 label im_saude_abertura_4:
-    # O almoço é na sexta, depois da scene_14 (segunda), que termina à noite: sem
-    # este fundo, a abertura do almoço apareceria sobre o escritório escuro.
-    scene bg escritorio_interior_tarde_ocupado
-    with dissolve
     "{i}Sexta. O [NOME_DEVELOPER_MANAGEMENT] liberou um almoço estendido até as três: a reunião de arquitetura de segunda rendeu.{/i}"
     if energia_cansaco():
         "{i}A semana foi puxada desde a reunião de segunda, e o corpo ainda lembra.{/i}"
@@ -37,7 +33,7 @@ label im_saude_s4_conversar_developer_security:
     developer_security "Então... o log de acesso do sistema antigo."
     developer_security "Ele guarda quem entrou, a hora e o que a pessoa fez. De qual paciente era a ficha, ele não diz."
     developer_security "Se um prontuário vazar, a gente tem a lista de quem abriu algum. Quem abriu aquele, ninguém sabe."
-    developer_security "No sistema novo, toda vez que alguém abrir um histórico vai ficar o rastro: quem foi, quando e de qual paciente. Sem isso, auditoria vira adivinhação."
+    developer_security "No sistema novo, quando alguém abrir um histórico, vai ficar registrado quem abriu, a hora e de qual paciente era a ficha. Sem isso eu não consigo fazer a auditoria."
     "{i}Ele fala devagar, como sempre, e não olha mais para o celular.{/i}"
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você decide não comentar a mensagem. Se ele quisesse contar, teria contado.{/i}"
@@ -52,8 +48,8 @@ label im_saude_s4_conversar_developer_security:
 label im_saude_s4_conversar_doutora_1:
     "{i}Na sala das médicas, a [NOME_DOUTORA_1] separa uma pilha de planilhas impressas, com uma caneta marca-texto sem tampa na mão.{/i}"
     show doutora_1 retorno at clinica_enquadramento(right_zoom)
-    "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     with dissolve
+    "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     doutora_1 "Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
     doutora_1 "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento."
     if s14_acordo_escopo == "base_primeiro":
@@ -64,16 +60,16 @@ label im_saude_s4_conversar_doutora_1:
         doutora_1 "Mas vocês me ouviram, e ninguém prometeu nada no impulso. Isso já é mais do que eu costumo ter."
     show doutora_1 retorno_thinking at clinica_enquadramento(right_zoom)
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
-    doutora_1 "Fornecedor já me disse muito 'sim'. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."
+    doutora_1 "Já ouvi muito 'sim' de fornecedor. Aí eu perguntava quando iam entregar e ninguém me dava uma data. O último sistema chegou um ano depois, sem metade do que tinham prometido."
     $ cam25_sai()
     doutora_1 "Eu prefiro ouvir um 'ainda não sei' do que ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):
-        "Perguntar para que servem os números da pilha":
+        "Esses números aí são de quê?":
             doutora_1 "São da pesquisa do Instituto: recaídas por mês, por faixa de idade e por estágio de motivação."
             doutora_1 "Se um número sai errado aqui, sai errado num artigo. Com o meu nome em cima!"
-        "Comentar que copiar tudo à mão deve tomar muito tempo":
+        "Copiar tudo isso à mão deve levar uma vida":
             doutora_1 "São duas horas toda sexta. No mês, dá oito horas em que eu não atendo ninguém."
-            doutora_1 "Por isso eu pedi a integração. Parece capricho, mas é tempo de consulta."
+            doutora_1 "Por isso eu pedi a integração. Pode parecer capricho, mas enquanto eu copio número eu não estou atendendo ninguém."
     show doutora_1 retorno_positive
     doutora_1 "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero levar a culpa pela sua fome."
     hide doutora_1
@@ -121,14 +117,14 @@ label im_saude_s4_ajudar_developer_test:
     developer_test "Se eu testar 3, 9 e 15, passa tudo, e eu não aprendo nada."
     "{i}Você pega a caneta dele e marca no guardanapo os pontos onde uma faixa vira a outra: 7 e 8, 10 e 11. E as pontas: 0 e 21.{/i}"
     show developer_test confident
-    developer_test "Isso! Bug adora morar na borda. Alguém escreve 'menor que 7' quando queria 'até 7', e o 7 cai na faixa errada."
+    developer_test "Isso! É bem na borda que eu mais acho bug. Alguém escreve 'menor que 7' quando queria 'até 7', e o 7 cai na faixa errada."
     developer_test "E o que não devia nem entrar?"
     "{i}Você completa a lista: escore 22, número negativo, uma resposta faltando.{/i}"
     developer_test "Essa da resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?"
     "{i}Se somar como zero, o escore sai menor do que devia. Um paciente ansioso pode aparecer como normal.{/i}"
     show developer_test serious
     developer_test "Pois é. Esse é o tipo de erro que ninguém vê na tela, porque o número parece certinho."
-    developer_test "Se faltou resposta, o sistema avisa que a escala tá incompleta. Inventar o que faltou, nunca!"
+    developer_test "Se faltar resposta, o sistema tem que avisar que a escala tá incompleta. Não dá pra inventar o que o paciente ia dizer!"
     show developer_test enthusiastic
     developer_test "Não adianta eu testar só pra ver funcionar, eu tenho que ir atrás de onde quebra."
     "{i}Quando o guardanapo acaba, tem duas colunas de casos, uma mancha de feijão e três setas que só vocês dois entendem.{/i}"
@@ -167,9 +163,9 @@ label im_saude_s4_observar_ambulatorio:
     $ cam25_sai()
     doutora_1 "Sem nome, gostei. Nome de paciente não sai desta sala."
     if pista_tem("saude_p_autosave"):
-        "{i}É a segunda vez que você vê a mesma perda, com outra médica. Já não é azar: é padrão.{/i}"
+        "{i}Já é a segunda vez que você vê isso acontecer, agora com outra médica. Nas duas consultas, bastou a rede cair para o formulário voltar em branco.{/i}"
     else:
-        "{i}O papel ao lado do teclado não é teimosia. É o jeito que ela achou de não depender da sorte.{/i}"
+        "{i}Você olha de novo para o papel ao lado do teclado. Quando a rede cai, é só com ele que ela pode contar.{/i}"
     hide doutora_1
     with dissolve
     call interior_examinar("saude_ficha") from _interior_saude_ficha

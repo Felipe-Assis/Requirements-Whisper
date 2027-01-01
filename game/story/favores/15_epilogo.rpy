@@ -14,8 +14,11 @@ init python:
         return False
 
 label favores_historias_epilogo:
-    $ renpy.dynamic("fh_id", "fh_texto", "fh_nome", "fh_ids", "fh_indice", "fh_cena_antes")
+    $ renpy.dynamic("fh_id", "fh_texto", "fh_nome", "fh_ids", "fh_indice", "fh_cena_antes", "fh_relogio")
     $ fh_cena_antes = favor_cena_guardar()
+    # São lembranças de outros dias: a hora de agora não vale para elas.
+    $ fh_relogio = show_clock
+    $ show_clock = False
     $ fh_ids = list(favores_aceitos)
     $ fh_indice = 0
     $ fh_texto = ""
@@ -33,6 +36,7 @@ label favores_historias_epilogo:
                 "[fh_texto!t]"
         $ fh_indice += 1
     $ g3_fecha(fh_cena_antes)
+    $ show_clock = fh_relogio
     with corte_de_plano
     if favor_historia_valor("foto_joice", "jardim_encontro"):
         $ fh_nome = favor_historia_valor("foto_joice", "gato_nome", "")

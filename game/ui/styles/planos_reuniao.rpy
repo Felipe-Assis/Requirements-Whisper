@@ -27,6 +27,15 @@ transform torre_aberto_meio:
 transform torre_aberto_porta:
     xanchor 0.5 xpos 330 yanchor 0.0 ypos 268 zoom 0.43
 
+init python:
+    def torre_anda(x0, z0, x, z):
+        """De um ponto a outro do piso do plano aberto, na perspectiva dos três lugares acima."""
+        return pessoa_chega((x0, int(533 + 919 * z0), z0), (x, int(533 + 919 * z), z))
+
+    def torre_chega(x, z):
+        """Entra pela porta, à esquerda da tela."""
+        return torre_anda(-180, z, x, z)
+
 # Plano próximo: a escala é a da cadeira de cada lugar. As poses "mesa_*" já
 # trazem a cadeira; Valéria fica de pé atrás da dela.
 transform torre_mesa_de_pe:

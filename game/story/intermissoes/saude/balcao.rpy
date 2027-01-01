@@ -11,7 +11,7 @@ label sa_balcao_convite:
     $ sa_balcao_saida, sa_balcao_ponto, sa_balcao_ficha, sa_balcao_faltam = "", "", {}, []
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at sa_balcao_perto(520)
     $ cam25_foco(0.4, 0.4, z=1.08, t=0)
-    with corte_com_gente
+    with corte_de_plano
     if saude_telefone_ponto:
         "{i}Você se apresenta e conta que atendeu a ligação dela outro dia.{/i}"
         saude_npc_recepcao "Ah, bem que eu conheço essa voz! Então senta aqui, que hoje quem digita é você."
@@ -24,7 +24,7 @@ label sa_balcao_convite:
             saude_npc_recepcao "Pode ficar aí, então. Só não repara na bagunça."
             $ cam25_sai(0)
             show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at clinica_recepcionista()
-            with corte_com_gente
+            with corte_de_plano
             return
 
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
@@ -83,7 +83,7 @@ label sa_balcao_convite:
     hide saude_npc_recepcao
     $ cam25_sai(0)
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
-    with corte_com_gente
+    with corte_de_plano
     return
 
 
@@ -91,7 +91,7 @@ label sa_balcao_requisito:
     "{i}Na saída, a [NOME_DEVELOPER_REQUIREMENTS] espera perto das cadeiras, com o notebook aberto no braço. Ela atravessou a praça para saber como foi.{/i}"
     show developer_requirements thinking at sa_balcao_perto(480)
     $ cam25_foco(0.2, 0.4, z=1.08, t=0)
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "E aí, sobreviveu? Eu refiz a ficha deles aqui. Me mostra: onde foi que ela te atrapalhou?"
     window hide
     call screen sa_apontar(_("Onde a ficha atrapalhou? Toque no lugar."), ("cpf", "aviso"), aviso=_("Sua sessão expirou. Entre de novo."), papel=_("Papel no monitor: “Cadastro pendente. Falta CPF.”"))
@@ -100,13 +100,13 @@ label sa_balcao_requisito:
     $ renpy.dynamic("sa_balcao_viu")
     if sa_balcao_ponto == "cpf":
         $ sa_balcao_viu = _("Sem CPF, a ficha não salvou.")
-        developer_requirements "O CPF obrigatório. Então escreve: o que o sistema precisa permitir?"
+        developer_requirements "Então foi o CPF obrigatório que te travou. Como você escreveria o que o sistema precisa permitir nesse caso?"
     elif sa_balcao_ponto == "aviso":
         $ sa_balcao_viu = _("Levantei do balcão, a sessão expirou e a ficha apagou.")
-        developer_requirements "Apagou sozinha. Então escreve: o que o sistema precisa fazer?"
+        developer_requirements "Quando você voltou, a ficha já tinha apagado, né? Anota aí o que o sistema precisa fazer nessa hora."
     else:
         $ sa_balcao_viu = _("Três cadastros ficaram em papéis no monitor.")
-        developer_requirements "O papel. Então escreve: o que o sistema precisa mostrar?"
+        developer_requirements "Ah, os papéis no monitor! O que você precisava ver na tela pra não depender deles? Anota aí."
     show screen sa_folha(_("O que eu vi no balcão"), _("Ambulatório, sexta-feira da semana 2"), [(sa_balcao_viu, [])])
     # Sem certo e errado: a saída extrema recebe uma pergunta, e a frase muda.
     if sa_balcao_ponto == "cpf":
@@ -114,11 +114,11 @@ label sa_balcao_requisito:
             "Tirar o campo CPF da ficha.":
                 developer_requirements "Resolve hoje. E amanhã, quando esse dado fizer falta, como é que a clínica acha a pessoa?"
             "Salvar a ficha sem CPF e marcar que ele está pendente.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Pronto, isso é um requisito. E você sabe de onde ele veio, né? Do Seu Ivo, que deixou o CPF na outra carteira."
     elif sa_balcao_ponto == "aviso":
         menu (tipo="trabalho"):
             "Guardar o que já foi digitado quando a sessão terminar.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Isso! O que você escreveu é um requisito. E se alguém perguntar de onde veio, é só contar como você perdeu a ficha."
             "Deixar a sessão aberta o dia inteiro.":
                 developer_requirements "Aí ninguém perde a ficha. E quem passar pelo balcão lê a do paciente anterior?"
     else:
@@ -126,12 +126,12 @@ label sa_balcao_requisito:
             "Proibir atendimento sem documento.":
                 developer_requirements "Aí não tem papel. E quem esqueceu o documento volta pra casa sem retorno marcado. É isso que elas querem?"
             "Mostrar quem ficou com o cadastro por terminar.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Viu? Você foi olhar pra que serviam aqueles papéis no monitor e acabou escrevendo um requisito."
     show screen sa_folha(_("O que eu vi no balcão"), _("Ambulatório, sexta-feira da semana 2"), [(sa_balcao_viu, []), (_("O que o sistema precisa fazer"), [SA_BALCAO_REQUISITOS[sa_balcao_ponto]])])
     "{i}A frase fica assim no caderno.{/i}"
     developer_requirements "Agora falta confirmar com as doutoras. Mas já é bem melhor que “cadastro mais prático”."
     hide screen sa_folha
     hide developer_requirements
     $ cam25_sai(0)
-    with corte_com_gente
+    with corte_de_plano
     return

@@ -8,6 +8,8 @@
 # Campos de um plano (o id é o nome do arquivo em images/cidade/):
 #   "tipo": "metro", "onibus", "calcada", "campus", "fachada" ou "interno";
 #   "luz": períodos em que serve (time_period);
+#   "poente": True quando a arte é de sol baixo; antes disso entra o mesmo desenho em <id>_dia;
+#   "dourada": True quando a arte é de dia; com sol baixo entra o mesmo desenho em <id>_poente;
 #   "chuva": True só nos planos de chuva;
 #   "lugar": lugar de MAPA_LUGARES (fachada e interno);
 #   "bairros": onde o trecho faz sentido (vazio = qualquer trajeto do tipo);
@@ -111,7 +113,7 @@ init 1 python:
             "som": "chuva", "falas": [
                 _("Você espera um minuto debaixo do toldo. A chuva não diminui, e o jeito é ir assim mesmo."),
             ]},
-        "campus_manha": {"tipo": "campus", "luz": CIDADE_DIA, "bairros": ("cidade_universitaria",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.45, 1.14), "passa": "direita",
+        "campus_manha": {"tipo": "campus", "luz": CIDADE_DIA, "dourada": True, "bairros": ("cidade_universitaria",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.45, 1.14), "passa": "direita",
             "som": "campus", "falas": [
                 _("O ônibus despeja uma turma inteira na alameda. O cachorro do campus nem levanta a cabeça."),
                 _("Você corta caminho pela sombra das palmeiras."),
@@ -127,7 +129,7 @@ init 1 python:
         # ---- fachadas com movimento
         "torre_manha_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("manha",), "olhar": (0.3, 1.0, 1.12, 0.5, 0.4, 1.06), "passa": "esquerda",
             "som": "bg transito_manha", "falas": [_("Na porta da torre, os crachás já estão na mão de todo mundo.")]},
-        "torre_tarde_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("tarde",), "olhar": (0.6, 0.5, 1.06, 0.4, 0.8, 1.14), "passa": "esquerda",
+        "torre_tarde_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("tarde",), "poente": True, "olhar": (0.6, 0.5, 1.06, 0.4, 0.8, 1.14), "passa": "esquerda",
             "som": "bg transito_tarde", "falas": [_("A torre devolve o sol da tarde nos vidros, e o mate passa gelado na calçada.")]},
         "torre_noite_gente": {"tipo": "fachada", "lugar": "torre_vertice", "luz": ("noite",), "olhar": (0.5, 0.0, 1.16, 0.5, 0.8, 1.10),
             "som": "bg transito_noite", "falas": [_("Sobraram poucas janelas acesas na torre. No saguão, a limpeza já começou.")]},
@@ -135,7 +137,7 @@ init 1 python:
             "som": "chuva", "falas": [_("Debaixo da marquise, uma fila de guarda-chuvas se fecha ao mesmo tempo.")]},
         "casarao_manha_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("manha",), "olhar": (0.0, 0.5, 1.10, 0.6, 0.5, 1.14), "passa": "direita",
             "som": "bg transito_manha", "falas": [_("O portão verde já está aberto, e o cheiro de café chega à calçada.")]},
-        "casarao_tarde_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("tarde",), "olhar": (0.8, 0.5, 1.14, 0.3, 0.5, 1.06), "passa": "esquerda",
+        "casarao_tarde_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("tarde",), "poente": True, "olhar": (0.8, 0.5, 1.14, 0.3, 0.5, 1.06), "passa": "esquerda",
             "som": "bg transito_tarde", "falas": [_("A sombra da árvore já cobre metade da fachada amarela do casarão.")]},
         "casarao_noite_gente": {"tipo": "fachada", "lugar": "casarao", "luz": ("noite",), "olhar": (0.5, 0.8, 1.06, 0.5, 0.2, 1.14),
             "som": "bg transito_noite", "falas": [_("As janelas do casarão ainda estão acesas. Lá embaixo, o café recolhe as cadeiras.")]},
@@ -149,7 +151,7 @@ init 1 python:
             "som": "chuva", "falas": [_("Quem espera consulta se junta debaixo da marquise.")]},
         "predio_manha_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("manha",), "olhar": (0.9, 0.5, 1.12, 0.4, 0.6, 1.08), "passa": "direita",
             "som": "campus", "falas": [_("Na entrada do prédio, alguém descarrega monitores e pede para segurarem a porta. Você segura.")]},
-        "predio_tarde_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("tarde",), "olhar": (0.1, 0.5, 1.08, 0.6, 0.5, 1.14), "passa": "direita",
+        "predio_tarde_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("tarde",), "dourada": True, "olhar": (0.1, 0.5, 1.08, 0.6, 0.5, 1.14), "passa": "direita",
             "som": "campus", "falas": [_("A sombra das palmeiras vira sala de reunião no começo da tarde.")]},
         "predio_noite_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("noite",), "olhar": (0.5, 0.2, 1.14, 0.5, 0.7, 1.08),
             "som": "campus_noite", "falas": [_("Lá em cima ainda tem luz acesa. O vigia faz a ronda e dá boa-noite.")]},
@@ -157,18 +159,18 @@ init 1 python:
             "som": "chuva", "falas": [_("Na entrada do prédio, cada um sacode o guarda-chuva antes de passar.")]},
         "republica_manha_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("manha",), "olhar": (0.4, 0.2, 1.14, 0.6, 0.8, 1.08), "passa": "esquerda",
             "som": "bg transito_manha", "falas": [_("Uma colega da república sai correndo, atrasada para a aula. A vizinha varre a calçada e dá bom-dia a você.")]},
-        "republica_tarde_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("tarde",), "olhar": (0.2, 0.7, 1.08, 0.6, 0.5, 1.14),
+        "republica_tarde_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("tarde",), "dourada": True, "olhar": (0.2, 0.7, 1.08, 0.6, 0.5, 1.14),
             "som": "bg transito_tarde", "falas": [_("Na frente da república, a bola das crianças para no seu pé. Você devolve.")]},
         "republica_noite_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("noite",), "olhar": (0.5, 0.7, 1.06, 0.5, 0.3, 1.15),
             "som": "bg transito_noite", "falas": [_("Tem luz na cozinha da república. Alguém está fazendo o jantar.")]},
         "republica_chuva": {"tipo": "fachada", "lugar": "republica", "luz": ("noite",), "chuva": True, "olhar": (0.4, 0.4, 1.14, 0.5, 0.7, 1.07),
             "som": "chuva", "falas": [_("Na porta da república, um vizinho procura a chave na bolsa. Você segura o guarda-chuva para ele.")]},
-        "aceleradora_gente": {"tipo": "fachada", "lugar": "aceleradora", "luz": ("tarde",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.6, 1.14), "passa": "direita",
+        "aceleradora_gente": {"tipo": "fachada", "lugar": "aceleradora", "luz": ("tarde",), "dourada": True, "olhar": (0.1, 0.5, 1.08, 0.7, 0.6, 1.14), "passa": "direita",
             "som": "bg transito_tarde", "falas": [_("Na porta da Aceleradora Maré, a fila do credenciamento já começou. Dois rapazes entram com um banner enrolado no ombro.")]},
-        "bandejao_gente": {"tipo": "fachada", "lugar": "bandejao", "luz": CIDADE_DIA, "olhar": (0.8, 0.6, 1.12, 0.2, 0.5, 1.08), "passa": "esquerda",
+        "bandejao_gente": {"tipo": "fachada", "lugar": "bandejao", "luz": CIDADE_DIA, "dourada": True, "olhar": (0.8, 0.6, 1.12, 0.2, 0.5, 1.08), "passa": "esquerda",
             "som": "campus", "falas": [_("A fila do bandejão dobra a calçada. Pelo cheiro, hoje tem feijoada.")]},
         # ---- por dentro
-        "torre_elevador": {"tipo": "interno", "lugar": "torre_vertice", "luz": CIDADE_DIA, "olhar": (0.5, 0.4, 1.14, 0.5, 0.4, 1.05),
+        "torre_elevador": {"tipo": "interno", "lugar": "torre_vertice", "luz": CIDADE_DIA, "dourada": True, "olhar": (0.5, 0.4, 1.14, 0.5, 0.4, 1.05),
             "som": "bg compasso_escritorio_manha", "falas": [
                 _("A porta do elevador ia fechando. Alguém põe a mão, e cabe mais um."),
                 _("No elevador, todo mundo olha para a porta."),
@@ -203,24 +205,15 @@ init 1 python:
         return "images/cidade/%s.webp" % pid
 
     def cidade_quadro(pid):
-        """O plano montado: cena, chuva e quem passa. Parado quando o movimento está desligado."""
+        """O plano montado: a rua, quem passa e a chuva. Parado quando o movimento está desligado."""
         p = CIDADE_PLANOS[pid]
-        parado = Transform(cidade_arquivo(pid), xysize=(1920, 1080))
-        cena = At(parado, cidade_olhar(*p["olhar"]))
-        if p.get("dentro"):
-            cena = At(Fixed(cena, xysize=(1920, 1080)), cidade_balanco)
-        camadas = [cena]
-        if p.get("passa"):
-            arquivo, x0, x1 = CIDADE_PASSANTES[p["passa"]]
-            pessoa = Transform("images/cidade/passante_%s.webp" % arquivo, zoom=1.1, blur=8.0,
-                matrixcolor=TintMatrix("#5d668c" if p["luz"] == ("noite",) else "#c4c6d2"))
-            camadas.append(At(pessoa, cidade_cruza(x0, x1, 3.4)))
+        rua = RwRua(pid)
         if p.get("chuva") and not p.get("dentro"):
-            camadas.append(RwChuva())
-        return ConditionSwitch(
-            "persistent.vida_movimento and _preferences.transitions != 0", Fixed(*camadas, xysize=(1920, 1080)),
-            "True", parado)
+            return Fixed(rua, RwChuva(), xysize=(1920, 1080))
+        return rua
 
+# Depois de RwRua (ui/styles/cidade_viva.rpy).
+init 2 python:
     for _cidade_id in CIDADE_PLANOS:
         renpy.image("bg cidade_" + _cidade_id, cidade_quadro(_cidade_id))
 

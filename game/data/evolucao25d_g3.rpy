@@ -103,12 +103,6 @@ init python:
         if luz:
             renpy.show("g3_movel", what=Image(G3_PASTA + "academia_balcao_" + luz + ".webp"), zorder=40)
 
-# Uma transição nunca funde duas poses da mesma pessoa (apareceriam mãos em dobro):
-# - quem está em cena muda de pose ou de lugar no mesmo fundo: corte seco, sem "with";
-# - muda o plano e a pessoa continua: g3_passagem, que escurece e abre;
-# - a pessoa não estava, ou fica igual: corte_de_plano.
-define g3_passagem = Fade(0.3, 0.0, 0.5, color="#12100e")
-
 transform planos_objeto(ox, oy, oz):
     subpixel True
     xanchor 0.5 xpos ox
@@ -136,6 +130,7 @@ init 2 python:
     for _g3_luz in ("", "_noite"):
         CENARIO_FRENTE["favor_pontes_fazer_g3" + _g3_luz] = {"arquivo": G3_PASTA + "pontes_fazer_frente" + _g3_luz + ".webp",
             "perto": 300.0, "desfoque": 0.0, "chega": (90.0, 0.0, 1.14)}
+        CENARIO_PLANOS["favor_galeria_balcao_g3" + _g3_luz]["atras"] = Image(G3_PASTA + "galeria_balcao_atras" + _g3_luz + ".webp")
 
     # Save feito antes destes planos: quando alguém aparece num lugar que só existe no plano novo e o fundo
     # ainda é o antigo, o fundo troca. Partidas novas não passam por isto (ver planos_save_antigo.rpy).

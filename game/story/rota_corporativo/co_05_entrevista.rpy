@@ -9,7 +9,6 @@ label co_05_entrevista:
     call cidade_trajeto("republica", "torre_vertice", hora=(10, 0)) from _cv_co_quarta
     $ set_time(10, 0)
 
-    play music music_office_relaxed fadein 1.0
     scene bg torre_reuniao_dia
     with fade
 
@@ -19,15 +18,15 @@ label co_05_entrevista:
     with dissolve
     co_mentora "Lembra do combinado: você conduz e eu vou anotando. Se precisar, eu entro."
 
-    show co_supervisora neutral at torre_aberto_porta
+    show co_supervisora neutral at torre_chega(330, 0.43)
     with dissolve
     "{i}[NOME_CO_SUPERVISORA] chega primeiro, com o headset no pescoço e o relatório de SLA impresso e dobrado na mão.{/i}"
     co_supervisora "Bom dia! Eu tenho até meio-dia, que a minha equipe tá no pico e eu deixei a fila com o Paulo."
     co_mentora "SLA é o prazo combinado de atendimento. Na central, ele manda em tudo."
 
-    hide co_supervisora with dissolve
-    show co_supervisora neutral at torre_aberto_meio
-    show co_solicitante neutral at torre_aberto_porta
+    show co_supervisora neutral at torre_anda(330, 0.43, 800, 0.52)
+    with None
+    show co_solicitante neutral at torre_chega(330, 0.43)
     with dissolve
     "{i}[NOME_CO_SOLICITANTE] entra logo depois, de colete refletivo e capacete debaixo do braço.{/i}"
     co_solicitante "Fala, pessoal! Desculpa o colete, é que eu vim direto de uma subestação em Nova Iguaçu."
@@ -37,12 +36,11 @@ label co_05_entrevista:
     hide co_mentora
     hide co_supervisora
     hide co_solicitante
-    with dissolve
     scene bg torre_reuniao_mesa
     show co_mentora neutral at torre_mesa_de_pe
     show co_supervisora mesa_neutral at torre_mesa_centro
     show co_solicitante mesa_neutral at torre_mesa_direita
-    with dissolve
+    with corte_de_plano
     "{i}Três pares de olhos se viram para você.{/i}"
 
     menu (tipo="trabalho", questao="co_ok_episodio"):
@@ -58,7 +56,7 @@ label co_05_entrevista:
             $ co_acerto("co_ok_episodio")
             show co_mentora neutral at torre_mesa_de_pe
             "{i}[NOME_CO_MENTORA] faz um sinal discreto de aprovação.{/i}"
-            co_mentora "Boa. Quando a pessoa conta um episódio, já aparece quem sofre, o que acontece e quanto custa."
+            co_mentora "Boa. Agora deixa eles contarem. Assim a gente descobre quem teve o problema, o que aconteceu e quanto isso custou."
 
         "Pergunto se um aviso automático de chamado resolvido já ajudaria.":
             $ co_erro("co_ok_episodio")
@@ -108,7 +106,7 @@ label co_05_entrevista:
             co_solicitante "Se eu tivesse visto isso, não tinha ligado nenhuma vez."
 
     if not co_ok_ambiguidade:
-        co_mentora "\"Fácil\" é como ele quer se sentir. Falta saber o que ele precisa conseguir fazer."
+        co_mentora "Ele falou que quer que seja \"fácil\". O que a gente ainda não sabe é o que ele precisa conseguir fazer."
         menu (tipo="trabalho", questao="co_ok_ambiguidade"):
             "Como você pergunta de novo?"
             "O que precisava acontecer para você não ter ligado três vezes?" (ajuda=True, orientacao=_("Perguntar o que precisava acontecer esclarece o resultado esperado. Assim uma expressão vaga vira uma tarefa que o solicitante e a equipe conseguem conferir do mesmo modo.")):
@@ -145,12 +143,12 @@ label co_05_entrevista:
             show co_solicitante mesa_thinking at torre_mesa_direita
             "{i}[NOME_CO_SOLICITANTE] cruza os braços e se cala.{/i}"
             show co_mentora serious at torre_mesa_de_pe
-            co_mentora "Aí o que o [NOME_CO_SOLICITANTE] precisa some do registro, as ligações continuam, e o projeto perde o motivo de existir."
+            co_mentora "E onde a gente vai anotar o que o [NOME_CO_SOLICITANTE] precisa? Se ele continuar tendo que ligar, para que a gente está fazendo o Compasso?"
 
         "Anoto os dois pedidos como estão e deixo a equipe decidir depois.":
             $ co_erro("co_ok_conflito")
             show co_mentora serious at torre_mesa_de_pe
-            co_mentora "Desse jeito o documento fica com uma regra contradizendo a outra, e quem vai decidir é alguém que não conhece a central. Na inspeção, isso volta mais caro."
+            co_mentora "Aí ficam duas regras que se contradizem e a decisão vai para quem nem conhece a central. Quando isso aparecer na inspeção, vai dar muito mais trabalho para corrigir."
 
     if not co_ok_conflito:
         show co_mentora neutral at torre_mesa_de_pe
@@ -163,11 +161,13 @@ label co_05_entrevista:
                 co_solicitante "Pra mim, é ter que ficar ligando. E técnico meu perdendo o dia."
 
     show co_supervisora mesa_thinking at torre_mesa_centro
+    $ cam25_foco(0.5, y=0.6, z=1.12, t=3.0)
     "{i}Você pergunta quantas ligações da central são de gente cobrando andamento. [NOME_CO_SUPERVISORA] folheia o relatório e corre o dedo por uma coluna.{/i}"
     co_supervisora "Cobrança de andamento... 18\%. É quase uma em cada cinco ligações."
     if "co_p_ligacoes" in pistas_usadas:
         "{i}Você lembra dos risquinhos no post-it do Paulo. Alguém já estava contando.{/i}"
     co_supervisora "Isso é fila, é retrabalho... Olha, eu nunca tinha visto por esse lado."
+    $ cam25_sai(2.0)
     show co_solicitante mesa_neutral at torre_mesa_direita
     co_solicitante "Então, se a pessoa vê o que foi feito, ela não liga. E a sua fila diminui!"
     show co_supervisora mesa_neutral at torre_mesa_centro
@@ -194,17 +194,17 @@ label co_05_entrevista:
     menu (tipo="conversa"):
         "Como você se despede?"
 
-        "Agradeço à [NOME_CO_SUPERVISORA] pelo dado e peço para observar a central de novo.":
+        "Valeu pelo dado, [NOME_CO_SUPERVISORA]! Posso voltar na central?":
             $ add_friendship_point("co_supervisora", 1)
             show co_supervisora mesa_neutral at torre_mesa_centro
             co_supervisora "Pode vir! Senta do lado da Neusa de novo, que ela gostou de você. Só não marca nada às nove."
 
-        "Peço ao [NOME_CO_SOLICITANTE] que teste o protótipo com a equipe de campo.":
+        "[NOME_CO_SOLICITANTE], você testa o protótipo com o pessoal de campo?":
             $ add_friendship_point("co_solicitante", 1)
             show co_solicitante mesa_neutral at torre_mesa_direita
             co_solicitante "Opa, manda que eu testo! O Wellington vai ser o primeiro."
 
-        "Agradeço aos dois juntos e encerro.":
+        "Valeu pela conversa, vocês dois. Ajudou muito!":
             co_supervisora "Obrigada por ouvirem a gente."
             co_solicitante "Valeu, pessoal!"
 
@@ -212,12 +212,11 @@ label co_05_entrevista:
     hide co_mentora
     hide co_supervisora
     hide co_solicitante
-    with dissolve
     scene bg torre_reuniao_dia
     show co_mentora neutral at torre_aberto_perto
     show co_supervisora neutral at torre_aberto_meio
     show co_solicitante neutral at torre_aberto_porta
-    with dissolve
+    with corte_de_plano
     "{i}Antes de sair, os dois passam o contato.{/i}"
     $ add_contact("co_supervisora")
     $ add_contact("co_solicitante")
@@ -226,7 +225,7 @@ label co_05_entrevista:
     hide co_solicitante
     with dissolve
 
-    co_mentora "Olha o que a gente leva daqui: um caso de verdade, o que ele quer dizer com \"fácil\" e os dois de acordo por causa de um número. Bela manhã!"
+    co_mentora "Que bom que ele contou o caso do Wellington! Deu para entender o que ele chama de \"fácil\". E você viu como eles chegaram a um acordo quando olharam aquele número?"
     co_mentora "Agora passa tudo para o notebook, enquanto está fresco."
 
     $ co_registrar("co_reg_elicitacao")

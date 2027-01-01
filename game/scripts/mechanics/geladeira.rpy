@@ -42,7 +42,7 @@ init python:
         pecas = [At("images/abertura/escala_nova.webp" if papel == "nova" else "images/abertura/escala.webp", papel_presa(x, y, z, giro))]
         if papel != "lista":
             contorno = [(3, "#fdf8ea", 0, 0)] if papel == "nome" else []
-            pecas.append(At(Text(louca_nome(), style="mao_texto", size=(64 if store.papel_louca == "inicial" else 42), outlines=contorno, substitute=False),
+            pecas.append(At(Text(louca_nome(), style="mao_texto", size=(64 if store.papel_louca == "inicial" else 42 if len(louca_nome()) <= 4 else 28), outlines=contorno, substitute=False),
                             papel_presa(x, y, 1.0, giro - 4)))
         if papel != "nova":
             pecas.append(At("images/abertura/lista.webp", papel_presa(x + (14 if papel == "lista" else -112), y + 10, z, 6)))
@@ -62,7 +62,7 @@ screen papel_escala(nome=""):
         if nome:
             fixed:
                 pos (30, 126) xysize (440, 300)
-                text nome style "mao_texto" size (290 if papel_louca == "inicial" else 200) outlines [(12, "#fdf8ea", 0, 0)] align (0.5, 0.5) substitute False at Transform(rotate=-7)
+                text nome style "mao_texto" size (290 if papel_louca == "inicial" else 200 if len(nome) <= 4 else 140) outlines [(12, "#fdf8ea", 0, 0)] align (0.5, 0.5) substitute False at Transform(rotate=-7)
 
 screen papel_lista(cafe=False):
     $ itens = [__("detergente"), __("esponja"), __("pão")] + ([__("café")] if cafe else [])
@@ -83,7 +83,7 @@ screen papel_louca_nova():
         if louca_nome():
             fixed:
                 pos (30, 120) xysize (440, 270)
-                text louca_nome() style "mao_texto" size (270 if papel_louca == "inicial" else 190) align (0.5, 0.5) substitute False at Transform(rotate=-5)
+                text louca_nome() style "mao_texto" size (270 if papel_louca == "inicial" else 190 if len(louca_nome()) <= 4 else 135) align (0.5, 0.5) substitute False at Transform(rotate=-5)
         else:
             add Solid("#c9c2b0") pos (90, 340) xysize (320, 3)
 

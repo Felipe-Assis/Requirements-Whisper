@@ -35,6 +35,7 @@ label cidade_oficina:
     "{i}A Aceleradora reservou uma mesa do auditório para uma oficina aberta. [NOME_DEVELOPER_QUALITY] participa como facilitadora convidada; hoje o assunto é uma mostra do bairro, sem dados dos estágios.{/i}"
     # No corredor entre as fileiras: o piso à direita é das cadeiras da plateia.
     show developer_quality positive at g2_oficina_corredor
+    with dissolve
     $ cam25_foco(0.56, 0.40, 1.06, t=3.0)
     developer_quality "A gente tem quarenta e cinco minutos. Vamos escolher por onde começar, pra ajudar quem chega na mostra a encontrar uma atividade."
     if cidade_ultima_escolha == "escuta":
@@ -42,21 +43,19 @@ label cidade_oficina:
     elif cidade_ultima_escolha == "prototipo":
         developer_quality "Da última vez você começou pelo rascunho. Dá pra comparar com outra versão ou voltar nas perguntas que ele deixou."
     # Ela chega para este lado das fileiras; o telão e o meio ficam livres para a escolha.
-    hide developer_quality
-    with g2_entra
     show developer_quality positive at g2_oficina_perto
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.64, 0.36, 1.05, t=2.6)
     menu:
         "Ouvir uma dúvida de quem visita a mostra":
             $ cidade_oficina_escolher("escuta")
             show developer_quality thinking
             "{i}Você faz o papel de visitante e outra pessoa lê o convite. A dúvida é simples: a atividade precisa de inscrição ou basta chegar? Vocês anotam a pergunta antes de desenhar uma solução.{/i}"
-            developer_quality "Uma pergunta concreta assim ajuda a não encher o cartaz com a resposta errada."
+            developer_quality "Imagina a gente encher o cartaz de coisa e a pessoa continuar sem saber se precisa se inscrever!"
         "Experimentar duas versões do cartaz":
             $ cidade_oficina_escolher("prototipo")
             show developer_quality thinking
-            "{i}Vocês recortam dois cartazes de papel: um começa pela programação, outro pelo que a pessoa quer fazer. Ao trocar os papéis de visitante e organizador, fica claro qual orientação faltou.{/i}"
+            "{i}Vocês recortam dois cartazes de papel. Um começa pela programação, o outro pelo que a pessoa quer fazer. Quem faz o papel de visitante escolhe uma oficina nos dois e para com o dedo no ar. “Tá, mas eu me inscrevo onde?”{/i}"
             developer_quality "Com o rascunho a dúvida aparece, né? Agora falta ver se ela aparece também com quem vai usar o cartaz."
     show developer_quality positive
     $ cam25_foco(0.46, 0.44, 1.01, t=2.6)

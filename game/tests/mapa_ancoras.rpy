@@ -42,7 +42,7 @@ testsuite mapa_ancoras_inspecao:
     after testcase:
         $ persistent.texto_maior, persistent.vida_movimento, _preferences.transitions = renpy._rw_ancoras_prefs
     testcase estimativa_dos_baloes:
-        assert eval len(MAPA_LUGARES) == 18
+        assert eval len(MAPA_LUGARES) == 19
         assert eval rw_mapa_sobreposicoes() == []
     testcase balao_mais_de_seis_pessoas:
         run Show("rw_mapa_muitas_pessoas")
@@ -89,7 +89,9 @@ testsuite mapa_ancoras_inspecao:
         $ rw_ft_cartao = False
         run Jump("rw_fachadas_transicao_direta")
         pause until screen "im_transicao"
-        pause 0.5
+        # A conquista do começo da partida precisa sair antes da primeira captura.
+        pause 8.0
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_caixa") is None
         screenshot rw_insp.cap("trajeto_estatico_1")
         pause 0.5
         screenshot rw_insp.cap("trajeto_estatico_2")

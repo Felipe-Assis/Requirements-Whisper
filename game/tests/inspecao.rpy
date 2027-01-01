@@ -10,6 +10,8 @@ init python in rw_insp:
     def cap(nome, maior=False):
         pasta = os.environ.get("RW_INSPECAO_DIR", "X:/dev-tmp/requirements-whisper/integracao-rotas/capturas")
         fase = os.environ.get("RW_INSPECAO_FASE", "atual")
+        if "RW_INSPECAO_DIR" in os.environ:
+            os.makedirs("%s/%s" % (pasta, fase), exist_ok=True)
         return "%s/%s/%s%s.png" % (pasta, fase, nome, "_maior" if maior else "")
 
     TEXTO_LONGO_REQ = ("A estudante cadastrada pode corrigir o valor de um gasto já lançado no mês atual, "
@@ -222,6 +224,8 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until "Perto da janela"
         pause 0.5
         screenshot rw_insp.cap("st_01_equipe", maior)
@@ -245,7 +249,7 @@ testsuite inspecao:
     testcase cena_st_05:
         $ chosen_job = "startup"
         run Jump("st_05_entrevista")
-        advance until "Fundo de investimento"
+        advance until "era o pessoal do fundo"
         pause 0.5
         screenshot rw_insp.cap("st_05_entrevista_tres")
 
@@ -305,6 +309,6 @@ testsuite inspecao:
         advance until "Vamos direto ao ponto"
         pause 0.5
         screenshot rw_insp.cap("saude_18_dupla")
-        advance until "layout da tela de cadastro"
+        advance until "No papel eram quatro linhas"
         pause 0.5
         screenshot rw_insp.cap("saude_18_artefato")

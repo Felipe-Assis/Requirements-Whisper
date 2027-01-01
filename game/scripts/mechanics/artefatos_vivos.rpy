@@ -1,10 +1,10 @@
 # O notebook continua dono dos estilos, foco e retorno das consultas.
-screen av_documento_conteudo(documento, tam, papel=False):
+screen av_documento_conteudo(documento, tam, fonte=gui.notebook_font):
     $ titulo = __(documento["titulo"])
     $ titulo_curto = titulo.partition(" · ")[2] or titulo
-    use produto_assinatura(documento["rota"], titulo_curto, tam)
-    text (__(documento["origem"]) + " · " + __(documento["estado"])) style ("nb_documento_meta" if papel else "nb_dica") size tam
-    text documento["corpo"] style ("nb_documento_texto" if papel else "nb_texto") size tam id "av_documento_corpo"
+    use produto_assinatura(documento["rota"], titulo_curto, tam, fonte)
+    text (__(documento["origem"]) + " · " + __(documento["estado"])) style "nb_documento_meta" font fonte size tam
+    text documento["corpo"] style "nb_documento_texto" font fonte size tam id "av_documento_corpo"
     for titulo, conteudo in documento["linhas"]:
         frame:
             style "nb_documento"
@@ -12,9 +12,9 @@ screen av_documento_conteudo(documento, tam, papel=False):
             padding (22, 16)
             vbox:
                 spacing 8
-                text titulo style "nb_documento_titulo" size (tam + 2)
-                text conteudo style "nb_documento_texto" size tam
-    text documento["limite"] style ("nb_documento_meta" if papel else "nb_dica") size tam
+                text titulo style "nb_documento_titulo" font fonte size (tam + 2)
+                text conteudo style "nb_documento_texto" font fonte size tam
+    text documento["limite"] style "nb_documento_meta" font fonte size tam
 
 screen av_documento_tela(documento):
     modal True
@@ -22,7 +22,7 @@ screen av_documento_tela(documento):
     default rolagem = ui.adjustment()
     $ tam = 34 if texto_maior_ativo() else 28
     key "game_menu" action Return()
-    add Solid("#000000d0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1800
@@ -42,12 +42,14 @@ screen av_documento_tela(documento):
                 pagekeys True
                 scrollbars "vertical"
                 vscrollbar_keyboard_focus True
-                vbox:
-                    xsize 1640
-                    spacing 18
-                    use av_documento_conteudo(documento, tam)
+                frame:
+                    style "nb_documento"
+                    vbox:
+                        xfill True
+                        spacing 18
+                        use av_documento_conteudo(documento, tam, gui.interface_text_font)
             textbutton _("Continuar"):
-                style "nb_botao"
+                style "painel_principal"
                 text_size tam
                 id "av_documento_voltar"
                 default_focus True
@@ -68,7 +70,7 @@ screen av_kanban(dados, tam):
         vbox:
             spacing 8
             use produto_assinatura("startup", _("Quadro do ciclo"), tam)
-            text (_("Capacidade adicional: {n} de {total} vagas ocupadas").format(n=dados["ocupadas"], total=dados["capacidade"])) style "miudo_texto" size tam id "av_capacidade"
+            text (__("Capacidade adicional: {n} de {total} vagas ocupadas").format(n=dados["ocupadas"], total=dados["capacidade"])) style "miudo_texto" size tam id "av_capacidade"
             text _("O plano reserva trabalho. Os casos da bancada mostram o que foi observado.") style "miudo_meta" size (tam - 2)
             text _("Adiar preserva a capacidade de duas vagas: itens fora do ciclo não foram implementados por aparecerem neste quadro.") style "miudo_meta" size (tam - 2)
             if "st_reg_metricas" in registros:
@@ -94,7 +96,7 @@ screen av_kanban(dados, tam):
             vbox:
                 spacing 18
                 text _("Evidência da bancada") style "miudo_titulo" size (tam + 2)
-                text (_("Revisão {n}").format(n=dados["revisao"])) style "miudo_meta" size tam
+                text (__("Revisão {n}").format(n=dados["revisao"])) style "miudo_meta" size tam
                 if dados["casos"]:
                     for caso, ok in dados["casos"]:
                         $ nome_caso = {"cancelar": _("Cancelar exclusão"), "confirmar": _("Confirmar exclusão"), "desfazer": _("Desfazer exclusão")}.get(caso, __(caso))
@@ -127,7 +129,7 @@ screen av_cadastro(dados, tam):
         vbox:
             spacing 16
             use produto_assinatura("saude", _("Cadastro · sequência e fichas"), tam)
-            text (_("Revisão {n} · amostras fictícias").format(n=dados["revisao"])) style "byebyefumo_meta" size tam
+            text (__("Revisão {n} · amostras fictícias").format(n=dados["revisao"])) style "byebyefumo_meta" size tam
             text _("Sequência escolhida") style "byebyefumo_texto" size tam bold True
             text " → ".join(__(SA_CADASTRO_PASSOS[p]) for p in dados["ordem"]) style "byebyefumo_texto" size tam id "av_cadastro_fluxo"
             text (_("CPF pendente: alternativa confirmada com a equipe") if dados["provisorio"] else _("CPF pendente: alternativa ainda sem confirmação")) style "byebyefumo_meta" size tam
@@ -144,7 +146,7 @@ screen av_cadastro(dados, tam):
                     vbox:
                         spacing 14
                         text titulo style "byebyefumo_titulo" size (tam + 2)
-                        text (_("{n} fichas na cópia").format(n=len(fichas))) style "byebyefumo_meta" size tam
+                        text (__("{n} fichas na cópia").format(n=len(fichas))) style "byebyefumo_meta" size tam
                         use av_fichas(fichas, tam)
         text (_("Gravação indevida: a ficha da tentativa permaneceu mesmo após a recusa.") if ensaio["indevida"] else _("Fichas anteriores preservadas. Este resultado pertence apenas ao caso mostrado.")) style "nb_texto" size tam bold True
     else:
@@ -162,12 +164,12 @@ screen av_farol(dados, tam, chamado_id):
             use produto_assinatura("corporativo", _("Regra e linha de eventos"), tam)
             text _("RN-07: Reset de senha sem resposta por 72 h pode ser resolvido pela rotina, com descrição padrão e autor sistema. Não é um SLA universal para todos os chamados.") style "compasso_texto" size tam
             text _("Antes e depois: os eventos abaixo pertencem à amostra e à revisão identificadas. Reabertura acrescenta um evento e conserva a solução anterior; entrega é uma cópia separada.") style "compasso_texto" size tam
-    text (_("Compasso / revisão {n} · {mudanca}").format(n=dados["revisao"], mudanca=__(dict(CO_FAROL_PATCHES)[dados["patch"]]))) style "nb_texto" size tam bold True
+    text (__("Compasso / revisão {n} · {mudanca}").format(n=dados["revisao"], mudanca=__(dict(CO_FAROL_PATCHES)[dados["patch"]]))) style "nb_texto" size tam bold True
     if dados["caso"]:
         text (_("Caso correspondente à amostra atual: ") + __(dict(CO_FAROL_CASOS + CO_FAROL_PERFIS)[dados["caso"]])) style "nb_texto" size tam
         $ chamado = dados["atual"].get(chamado_id)
         if chamado and chamado["estado"] != chamado["estado_publico"]:
-            text (_("Estados divergentes: SGC — {interno}; portal — {publico}.").format(interno=__(chamado["estado"]), publico=__(chamado["estado_publico"]))) style "nb_texto" size tam bold True id "av_farol_divergencia"
+            text (__("Estados divergentes: SGC — {interno}; portal — {publico}.").format(interno=__(chamado["estado"]), publico=__(chamado["estado_publico"]))) style "nb_texto" size tam bold True id "av_farol_divergencia"
         hbox:
             spacing 24
             for titulo, registros in ((_("Antes do ensaio"), dados["antes"]), (_("Depois / consulta pública"), dados["atual"])):
@@ -197,55 +199,61 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
     $ dados = artefato_vivo(rota)
     $ tam = 34 if texto_maior_ativo() else 28
     $ fechar = Return() if em_cena else Hide("artefatos_vivos_tela")
-    key "game_menu" action fechar
     key "K_n" action fechar
-    add Solid("#000000d0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1800
-        ysize 1000
+        if dados:
+            ysize 1000
         align (0.5, 0.5)
         padding (40, 28)
         vbox:
-            spacing 18
-            text _("Artefato do projeto") style "nb_titulo"
+            spacing 16
+            if em_cena:
+                key "game_menu" action fechar
+                text _("Artefato do projeto") style "nb_titulo"
+            else:
+                use painel_cabecalho(_("Artefato do projeto"), fechar, "av_voltar", _("Voltar ao notebook (Esc)"), foco=True)
             text _("Estado atual da partida · consulta sem alterar o trabalho") style "nb_dica" size tam
             if dados and dados["rota"] == "corporativo":
                 hbox:
                     spacing 16
                     for cid in sorted(set(dados["atual"]) | set(dados["retorno"])):
                         textbutton (_("Chamado #") + cid):
-                            style "nb_botao"
+                            style "painel_botao"
                             text_size tam
                             id ("av_chamado_" + cid)
                             selected chamado_id == cid
                             action [SetScreenVariable("chamado_id", cid), Function(rolagem.change, 0)]
-            viewport:
-                style_prefix "nb"
-                id "av_rolagem"
-                ysize (590 if dados and dados["rota"] == "corporativo" else 660)
-                xfill True
-                yadjustment rolagem
-                mousewheel True
-                draggable True
-                arrowkeys True
-                pagekeys True
-                scrollbars "vertical"
-                vscrollbar_keyboard_focus True
-                vbox:
-                    xsize 1640
-                    spacing 22
-                    if not dados:
-                        text _("O instrumento ainda não está disponível nesta etapa da rota.") style "nb_texto" size tam id "av_indisponivel"
-                    elif dados["rota"] == "startup":
-                        use av_kanban(dados, tam)
-                    elif dados["rota"] == "saude":
-                        use av_cadastro(dados, tam)
-                    else:
-                        use av_farol(dados, tam, chamado_id)
-            textbutton (_("Continuar") if em_cena else _("Voltar ao notebook")):
-                style "nb_botao"
-                text_size tam
-                id "av_voltar"
-                default_focus True
-                action fechar
+            if not dados:
+                text _("O instrumento ainda não está disponível nesta etapa da rota.") style "nb_texto" size tam id "av_indisponivel"
+            else:
+                viewport:
+                    style_prefix "nb"
+                    id "av_rolagem"
+                    ysize (590 if dados["rota"] == "corporativo" else 660)
+                    xfill True
+                    yadjustment rolagem
+                    mousewheel True
+                    draggable True
+                    arrowkeys True
+                    pagekeys True
+                    scrollbars "vertical"
+                    vscrollbar_keyboard_focus True
+                    vbox:
+                        xsize 1640
+                        spacing 22
+                        if dados["rota"] == "startup":
+                            use av_kanban(dados, tam)
+                        elif dados["rota"] == "saude":
+                            use av_cadastro(dados, tam)
+                        else:
+                            use av_farol(dados, tam, chamado_id)
+            if em_cena:
+                textbutton _("Continuar"):
+                    style "painel_principal"
+                    text_size tam
+                    id "av_voltar"
+                    default_focus True
+                    action fechar

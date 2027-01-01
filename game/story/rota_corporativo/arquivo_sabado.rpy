@@ -86,6 +86,7 @@ screen co_arquivo_fontes():
 
 label co_17b_arquivo:
     $ disponivel_co_legado = False
+    $ cena_dia("terca")
     $ set_time(17, 0)
     $ cam25_corta()
     scene bg compasso_escritorio_telas_tarde
@@ -190,7 +191,7 @@ label co_18_regra_sabado:
         else:
             "{i}O relato tinha entrado na tabela que foi restaurada, e sumiu na volta. Só o número ficou. Você liga para o plantão e anota tudo de novo.{/i}"
             if co_ensaio_reversao == "pausa":
-                co_dev "A gente pausou a rotina, mas ninguém pausou quem abre chamado. Era isso que a regra segurava."
+                co_dev "Pô, a gente parou a rotina, mas o pessoal do plantão continuou abrindo chamado. Era por isso que a regra segurava os novos!"
             else:
                 co_dev "Era isso que a regra segurava. Agora eu entendi."
     else:

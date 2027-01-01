@@ -1,7 +1,7 @@
 {
  "abertura-scene_1_quarto-1": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "07:03",
+  "hora": "07:00",
   "quem": null,
   "fala": null,
   "cena": {}
@@ -15,7 +15,7 @@
  },
  "abertura-scene_1_quarto-3": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "07:05",
+  "hora": "07:15",
   "quem": null,
   "fala": null,
   "cena": {}
@@ -40,10 +40,10 @@
  },
  "abertura-scene_1_quarto-6": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "linha": 141,
+  "linha": 81,
   "hora": "07:29",
   "quem": null,
-  "fala": "Você abre a sua mochila preferida.",
+  "fala": "Você termina de ler o convite e começa a separar o que vai levar.",
   "cena": {
    "bg": "quarto_manha",
    "mochila": "mochila"
@@ -449,10 +449,10 @@
  },
  "atividade-plantao-2": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 56,
+  "linha": 57,
   "hora": "07:10",
   "quem": "Jorge",
-  "fala": "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
+  "fala": "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
   "cena": {
    "vn_emotes": "",
    "bg": "compasso_escritorio_manha"
@@ -628,10 +628,10 @@
  },
  "atividade-rede-1": {
   "arquivo": "game/story/interiores/rede.rpy",
-  "linha": 92,
+  "linha": 89,
   "hora": "22:00",
   "quem": "Helena Duarte",
-  "fala": "Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. Feche a saída.",
+  "fala": "Seu tiro de luz afasta o invasor por um momento, mas quem segura são as camadas. Feche a saída.",
   "cena": {
    "npc_roommate": "preocupado",
    "favor_pessoa": "",
@@ -706,10 +706,10 @@
  },
  "corporativo-co_01_chegada-2": {
   "arquivo": "game/story/rota_corporativo/co_01_chegada.rpy",
-  "linha": 26,
+  "linha": 25,
   "hora": "09:05",
   "quem": "Valéria",
-  "fala": "Ana? Eu sou a Valéria Nogueira, analista de sistemas. Vou acompanhar seu estágio. Boas-vindas!",
+  "fala": "Oi! É você que começa no estágio hoje, certo? Eu sou a Valéria Nogueira, analista de sistemas, e vou acompanhar você. Boas-vindas!",
   "cena": {
    "co_mentora": "neutral",
    "cenario_cobrir(cenario_transicao(\"elevador\", 530, 540))": ""
@@ -718,10 +718,10 @@
  },
  "corporativo-co_01_chegada-3": {
   "arquivo": "game/story/rota_corporativo/co_01_chegada.rpy",
-  "linha": 53,
+  "linha": 51,
   "hora": "09:15",
   "quem": "Valéria",
-  "fala": "Este é o Jorge Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo.",
+  "fala": "Este é o Jorge Takeda. Ele cuida do SGC, o nosso Sistema de Gestão de Chamados, desde o começo.",
   "cena": {
    "co_mentora": "chegada",
    "cena_olhar_adereco": "",
@@ -762,10 +762,10 @@
  },
  "corporativo-co_01_chegada-6": {
   "arquivo": "game/story/rota_corporativo/co_01_chegada.rpy",
-  "linha": 158,
+  "linha": 156,
   "hora": "11:25",
   "quem": "Jorge",
-  "fala": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que depois a gente apelidou de Tia Neide. Fazia barulho de liquidificador.",
+  "fala": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege, que depois a gente apelidou de Tia Neide. Fazia um barulho de liquidificador.",
   "cena": {
    "cena_olhar_adereco": "",
    "planos_sombra": "p800_1020",
@@ -776,10 +776,10 @@
  },
  "corporativo-co_02_ciclo_legado-1": {
   "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
-  "linha": 18,
+  "linha": 17,
   "hora": "14:00",
   "quem": "Valéria",
-  "fala": "Na faculdade, o ciclo de vida costuma começar do zero: levantar, especificar, projetar, codificar, testar, implantar.",
+  "fala": "Na faculdade, o ciclo de vida costuma começar do zero: você levanta, especifica, projeta, codifica, testa e implanta.",
   "cena": {
    "planos_sombra": "p650_1079",
    "bg": "torre_reuniao_dia",
@@ -789,10 +789,10 @@
  },
  "corporativo-co_02_ciclo_legado-2": {
   "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
-  "linha": 45,
+  "linha": 44,
   "hora": "14:35",
   "quem": "Ingrid",
-  "fala": "Minha parte. A gente usa um pedaço do ITIL, um conjunto de boas práticas para operar serviços de TI. Só o pedaço útil.",
+  "fala": "Agora a minha parte. Aqui a gente usa o ITIL, que é um conjunto de boas práticas para operar serviços de TI. A gente não usa inteiro, só o pedaço que serve.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "torre_reuniao_ilha",
@@ -804,10 +804,10 @@
  },
  "corporativo-co_02_ciclo_legado-3": {
   "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
-  "linha": 56,
+  "linha": 55,
   "hora": "14:55",
   "quem": "Kauã",
-  "fala": "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança.",
+  "fala": "Posso ser sincero? É muito processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços e começar limpo, sem herdar nada.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "torre_reuniao_ilha",
@@ -820,10 +820,10 @@
  },
  "corporativo-co_02_ciclo_legado-4": {
   "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
-  "linha": 59,
+  "linha": 58,
   "hora": "14:55",
   "quem": "Jorge",
-  "fala": "Isso aí tem história, Kauã. Em 2016 a diretoria aprovou uma reescrita. Equipe nova, tecnologia nova, apresentação bonita.",
+  "fala": "Isso aí tem história, Kauã. Em 2016 a diretoria aprovou uma reescrita, com equipe nova, tecnologia nova e uma apresentação muito bonita.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "torre_reuniao_ilha",
@@ -852,10 +852,10 @@
  },
  "corporativo-co_02_ciclo_legado-6": {
   "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
-  "linha": 155,
+  "linha": 153,
   "hora": "16:30",
   "quem": "Jorge",
-  "fala": "Pessoal, a Tia Neide. Rodou o SGC sozinha por anos. Hoje guarda uma réplica do banco, só para consulta.",
+  "fala": "Pessoal, esta é a Tia Neide. Rodou o SGC sozinha durante anos. Hoje ela guarda uma réplica do banco, só para consulta.",
   "cena": {
    "bg": "sala_servidores_neide",
    "cenario_meio": "",
@@ -865,10 +865,10 @@
  },
  "corporativo-co_03_casa_sem1-1": {
   "arquivo": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-  "linha": 37,
+  "linha": 35,
   "hora": "19:00",
   "quem": "Rafa",
-  "fala": "E aí, Ana! Primeira semana em empresa grande. Conta: é só reunião mesmo?",
+  "fala": "E aí! Primeira semana em empresa grande, hein? Me conta, é só reunião mesmo?",
   "cena": {
    "bg": "cozinha_noite_mesa",
    "npc_roommate": "mesa"
@@ -950,7 +950,7 @@
   "linha": 91,
   "hora": "11:00",
   "quem": null,
-  "fala": "A central ocupa o andar inteiro. Neusa, atendente há doze anos, puxa duas cadeiras para vocês.",
+  "fala": "A central ocupa o andar inteiro. Neusa, atendente há quase vinte anos, puxa duas cadeiras para vocês.",
   "cena": {
    "bg": "central_atendimento_manha",
    "servico_local": ""
@@ -975,7 +975,7 @@
   "linha": 137,
   "hora": "16:00",
   "quem": "Jorge",
-  "fala": "Não é gente. É a TRG_FECHA_SENHA_72H. Uma rotina do banco.",
+  "fala": "Não é gente mesmo. É uma rotina do banco, a TRG_FECHA_SENHA_72H.",
   "cena": {
    "co_mentora": "thinking",
    "bg": "sala_arquivo_mesa",
@@ -1013,10 +1013,10 @@
  },
  "corporativo-co_05_entrevista-2": {
   "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
-  "linha": 33,
+  "linha": 32,
   "hora": "10:00",
   "quem": "Edson",
-  "fala": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
+  "fala": "Fala, pessoal! Desculpa o colete, é que eu vim direto de uma subestação em Nova Iguaçu.",
   "cena": {
    "co_solicitante": "neutral",
    "bg": "torre_reuniao_dia",
@@ -1041,10 +1041,10 @@
  },
  "corporativo-co_05_entrevista-4": {
   "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
-  "linha": 78,
+  "linha": 76,
   "hora": "10:00",
   "quem": "Edson",
-  "fala": "Semana passada. O notebook do Wellington, um técnico meu, ficou sem VPN. Sem VPN ele não baixa as ordens de serviço.",
+  "fala": "Foi semana retrasada. O notebook do Wellington, um técnico meu, ficou sem VPN. E sem VPN ele não baixa as ordens de serviço.",
   "cena": {
    "co_solicitante": "mesa_thinking",
    "bg": "torre_reuniao_mesa",
@@ -1070,10 +1070,10 @@
  },
  "corporativo-co_05_entrevista-6": {
   "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
-  "linha": 167,
+  "linha": 166,
   "hora": "10:45",
   "quem": "Rosângela",
-  "fala": "Cobrança de andamento... 18%. Quase uma em cada cinco ligações.",
+  "fala": "Cobrança de andamento... 18%. É quase uma em cada cinco ligações.",
   "cena": {
    "co_mentora": "neutral",
    "vn_emotes": "",
@@ -1085,10 +1085,10 @@
  },
  "corporativo-co_06_avaliacao-1": {
   "arquivo": "game/story/rota_corporativo/co_06_avaliacao.rpy",
-  "linha": 22,
+  "linha": 21,
   "hora": "14:00",
   "quem": "Valéria",
-  "fala": "Vamos por partes. Quero comentar o que você fez ontem, não só o que a gente ouviu.",
+  "fala": "Vamos por partes. Antes de olhar o que eles contaram ontem, eu queria conversar um pouco sobre como você conduziu a entrevista.",
   "cena": {
    "co_mentora": "mesa_thinking",
    "bg": "compasso_escritorio_telas_tarde",
@@ -1143,10 +1143,10 @@
  },
  "corporativo-co_06_avaliacao-5": {
   "arquivo": "game/story/rota_corporativo/co_06_avaliacao.rpy",
-  "linha": 135,
+  "linha": 134,
   "hora": "15:15",
   "quem": "Ingrid",
-  "fala": "Desejo também. Anota aí. A gente volta nisso depois, sem marcar data.",
+  "fala": "Por enquanto, desejo também. Anota aí que a gente volta nisso, sem data marcada.",
   "cena": {
    "co_mentora": "neutral",
    "quadro_corp": "colunas_3",
@@ -1159,10 +1159,10 @@
  },
  "corporativo-co_06_avaliacao-6": {
   "arquivo": "game/story/rota_corporativo/co_06_avaliacao.rpy",
-  "linha": 173,
+  "linha": 172,
   "hora": "18:00",
   "quem": null,
-  "fala": "Às seis, o quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.",
+  "fala": "Já passa das sete. O quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.",
   "cena": {
    "bg": "compasso_escritorio_noite"
   },
@@ -1195,10 +1195,10 @@
  },
  "corporativo-co_07_cafe-3": {
   "arquivo": "game/story/rota_corporativo/co_07_cafe.rpy",
-  "linha": 33,
+  "linha": 32,
   "hora": "15:30",
   "quem": "Jorge",
-  "fala": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
+  "fala": "Culpado. Foi numa sexta à noite, em 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
   "cena": {
    "vn_emotes": "",
    "bg": "copa_torre_maquina",
@@ -1228,7 +1228,7 @@
   "linha": 83,
   "hora": "15:45",
   "quem": "Kauã",
-  "fala": "Tipo pôr a consulta no Compasso primeiro? A central continua no SGC enquanto isso?",
+  "fala": "Tipo pôr só a consulta no Compasso primeiro, e a central continua no SGC enquanto isso?",
   "cena": {
    "vn_emotes": "",
    "bg": "copa_torre_maquina",
@@ -1243,7 +1243,7 @@
   "linha": 120,
   "hora": "16:15",
   "quem": "Kauã",
-  "fala": "Vou pedir para tombarem aquele comentário. Patrimônio histórico do Grupo Vértice.",
+  "fala": "Vou pedir pra tombarem aquele comentário. Patrimônio histórico do Grupo Vértice!",
   "cena": {
    "co_dev": "neutral",
    "planos_sombra": "p620_840 p1000_1000",
@@ -1276,10 +1276,10 @@
  },
  "corporativo-co_08_casa_sem2-3": {
   "arquivo": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-  "linha": 57,
+  "linha": 62,
   "hora": "20:10",
   "quem": null,
-  "fala": "Como você responde ao Kauã?",
+  "fala": "O que vai na plaquinha do Kauã?",
   "cena": {
    "co_dev": "portrait",
    "bg": "quarto_noite"
@@ -1288,10 +1288,10 @@
  },
  "corporativo-co_08_casa_sem2-4": {
   "arquivo": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-  "linha": 62,
+  "linha": 68,
   "hora": "20:10",
   "quem": "Kauã",
-  "fala": "(mensagem) kkkkk exatamente. Só com RFC e escolta armada.",
+  "fala": "(mensagem) kkkkk exatamente! Só com RFC e escolta armada",
   "cena": {
    "co_dev": "portrait",
    "bg": "quarto_noite"
@@ -1311,10 +1311,10 @@
  },
  "corporativo-co_09_historias-1": {
   "arquivo": "game/story/rota_corporativo/co_09_historias.rpy",
-  "linha": 28,
+  "linha": 27,
   "hora": "09:00",
   "quem": "Valéria",
-  "fala": "E lembra deste aqui. Chamado 48213: Resolvido, campo Solução em branco. Para quem abriu, é como se nada tivesse acontecido.",
+  "fala": "E o chamado dele você já conhece, é o 48213. Está como Resolvido, com o campo Solução em branco. Para ele, é como se nada tivesse acontecido.",
   "cena": {
    "co_mentora": "mesa_neutral",
    "tela_sgc": "",
@@ -1339,10 +1339,10 @@
  },
  "corporativo-co_09_historias-3": {
   "arquivo": "game/story/rota_corporativo/co_09_historias.rpy",
-  "linha": 53,
+  "linha": 52,
   "hora": "09:40",
   "quem": "Kauã",
-  "fala": "Olha só: os atores já são os perfis. Solicitante, atendente, supervisor, admin. Metade do controle de acesso saiu daqui.",
+  "fala": "Olha só, os atores já são os perfis: solicitante, atendente, supervisor e admin. Metade do controle de acesso saiu daqui!",
   "cena": {
    "co_mentora": "mesa_neutral",
    "co_dev": "mesa_thinking",
@@ -1353,10 +1353,10 @@
  },
  "corporativo-co_09_historias-4": {
   "arquivo": "game/story/rota_corporativo/co_09_historias.rpy",
-  "linha": 84,
+  "linha": 81,
   "hora": "10:25",
   "quem": null,
-  "fala": "Qual critério verifica a história?",
+  "fala": "Agora a parte que mais importa: como é que a gente sabe que essa história ficou pronta? Que critério você escreveria?",
   "cena": {
    "co_mentora": "mesa_thinking",
    "co_dev": "mesa_thinking",
@@ -1424,10 +1424,10 @@
  },
  "corporativo-co_10_almoco-3": {
   "arquivo": "game/story/rota_corporativo/co_10_almoco.rpy",
-  "linha": 48,
+  "linha": 47,
   "hora": "12:30",
   "quem": "Jorge",
-  "fala": "Senta aí, Ana. Esta é a mesa dos veteranos e dos desconfiados.",
+  "fala": "Senta aí! Esta é a mesa dos veteranos e dos desconfiados.",
   "cena": {
    "bg": "refeitorio_torre_mesa",
    "cenario_meio": "perto",
@@ -1452,10 +1452,10 @@
  },
  "corporativo-co_10_almoco-5": {
   "arquivo": "game/story/rota_corporativo/co_10_almoco.rpy",
-  "linha": 61,
+  "linha": 60,
   "hora": "12:30",
   "quem": "Ingrid",
-  "fala": "Uma sexta de 2019. Uma mudança pequena no fechamento subiu às cinco da tarde, sem plano de volta.",
+  "fala": "O de 2019. Era sexta, cinco da tarde, e subiu uma mudança pequena no fechamento, sem plano de volta.",
   "cena": {
    "bg": "refeitorio_torre_mesa",
    "cenario_meio": "",
@@ -1466,10 +1466,10 @@
  },
  "corporativo-co_10_almoco-6": {
   "arquivo": "game/story/rota_corporativo/co_10_almoco.rpy",
-  "linha": 124,
+  "linha": 122,
   "hora": "13:20",
   "quem": "Jorge",
-  "fala": "Ana, quer ver o PL/SQL da rotina das 72 h? Isso aí tem história, e o código conta metade dela. A outra metade eu conto.",
+  "fala": "Quer ver o PL/SQL da rotina das 72 h? Isso aí tem história. Metade está no código, a outra metade eu conto.",
   "cena": {
    "planos_sombra": "p820_1145",
    "bg": "compasso_escritorio_tarde_ocupado",
@@ -1479,10 +1479,10 @@
  },
  "corporativo-co_11_inspecao-1": {
   "arquivo": "game/story/rota_corporativo/co_11_inspecao.rpy",
-  "linha": 22,
+  "linha": 21,
   "hora": "14:00",
   "quem": "Ingrid",
-  "fala": "Boas-vindas à parte que todo mundo diz que é chata. E que mais economiza retrabalho.",
+  "fala": "Boas-vindas! Todo mundo diz que esta parte é chata, mas é a que mais economiza retrabalho.",
   "cena": {
    "bg": "compasso_escritorio_janela_tarde",
    "cenario_meio": "",
@@ -1546,10 +1546,10 @@
  },
  "corporativo-co_11_inspecao-6": {
   "arquivo": "game/story/rota_corporativo/co_11_inspecao.rpy",
-  "linha": 201,
+  "linha": 210,
   "hora": "18:15",
   "quem": "Ingrid",
-  "fala": "Pois é. Cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar.",
+  "fala": "Pois é, cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "compasso_escritorio_janela_noite",
@@ -1617,10 +1617,10 @@
  },
  "corporativo-co_13_arquitetura-1": {
   "arquivo": "game/story/rota_corporativo/co_13_arquitetura.rpy",
-  "linha": 21,
+  "linha": 20,
   "hora": "09:00",
   "quem": "Kauã",
-  "fala": "Bora! Fiz uma proposta no fim de semana. Um microsserviço para cada parte: chamados, perfis, histórico, notificações.",
+  "fala": "Bora! Fiz uma proposta no fim de semana: um microsserviço pra cada parte. Chamados, perfis, histórico, notificações, tudo separado.",
   "cena": {
    "planos_sombra": "p730_1097",
    "co_dev": "neutral",
@@ -1658,10 +1658,10 @@
  },
  "corporativo-co_13_arquitetura-4": {
   "arquivo": "game/story/rota_corporativo/co_13_arquitetura.rpy",
-  "linha": 143,
+  "linha": 142,
   "hora": "10:25",
   "quem": "Kauã",
-  "fala": "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade. Mas dá uma pena.",
+  "fala": "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade, mas pô, dá uma pena.",
   "cena": {
    "co_dev": "serious",
    "planos_sombra": "p430_1008 p820_1114",
@@ -1686,10 +1686,10 @@
  },
  "corporativo-co_13_arquitetura-6": {
   "arquivo": "game/story/rota_corporativo/co_13_arquitetura.rpy",
-  "linha": 234,
+  "linha": 233,
   "hora": "14:30",
   "quem": "Edson",
-  "fala": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
+  "fala": "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê.",
   "cena": {
    "co_solicitante": "neutral",
    "co_dev": "mesa_thinking",
@@ -1700,10 +1700,10 @@
  },
  "corporativo-co_14_comemoracao-1": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
-  "linha": 18,
+  "linha": 17,
   "hora": "16:00",
   "quem": "Valéria",
-  "fala": "Ana, olha isso. A intranet diz que o Jorge completa 25 anos de Grupo Vértice hoje.",
+  "fala": "Você viu isso? A intranet está dizendo que o Jorge faz 25 anos de Grupo Vértice hoje!",
   "cena": {
    "planos_sombra": "p620_1295",
    "bg": "compasso_escritorio_tarde_ocupado",
@@ -1713,10 +1713,10 @@
  },
  "corporativo-co_14_comemoracao-2": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
-  "linha": 35,
+  "linha": 34,
   "hora": "16:00",
   "quem": "Kauã",
-  "fala": "Eu desenho a tela cinza, você confere se as abas em degradê estão certas. Fidelidade histórica!",
+  "fala": "Eu desenho a tela cinza e você confere se eu acertei as abas em degradê. Tem que ter fidelidade histórica!",
   "cena": {
    "co_mentora": "thinking",
    "vn_emotes": "",
@@ -1740,10 +1740,10 @@
  },
  "corporativo-co_14_comemoracao-4": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
-  "linha": 88,
+  "linha": 90,
   "hora": "17:30",
   "quem": "Jorge",
-  "fala": "Eu sei. Está tudo aqui na cabeça, e isso é um risco. Eu mesmo devia ter resolvido antes.",
+  "fala": "Eu sei. Está tudo aqui na minha cabeça, e isso é um risco. Eu já devia ter resolvido.",
   "cena": {
    "co_mentora": "serious",
    "bg": "compasso_escritorio_festa_bolo",
@@ -1770,10 +1770,10 @@
  },
  "corporativo-co_14_comemoracao-6": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
-  "linha": 139,
+  "linha": 144,
   "hora": "17:30",
   "quem": "Kauã",
-  "fala": "Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio.",
+  "fala": "Hora do bolo! E ninguém corta a parte da Solução vazia, que aquilo é patrimônio!",
   "cena": {
    "co_mentora": "serious",
    "bg": "compasso_escritorio_festa_bolo",
@@ -1786,10 +1786,10 @@
  },
  "corporativo-co_15_gestao-1": {
   "arquivo": "game/story/rota_corporativo/co_15_gestao.rpy",
-  "linha": 19,
+  "linha": 18,
   "hora": "09:00",
   "quem": "Valéria",
-  "fala": "Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h.",
+  "fala": "Vamos por partes. A nossa janela é no sábado da semana 8, das 0h às 4h.",
   "cena": {
    "planos_sombra": "p700_1097",
    "bg": "torre_reuniao_dia",
@@ -1799,10 +1799,10 @@
  },
  "corporativo-co_15_gestao-2": {
   "arquivo": "game/story/rota_corporativo/co_15_gestao.rpy",
-  "linha": 36,
+  "linha": 35,
   "hora": "09:00",
   "quem": "Kauã",
-  "fala": "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias.",
+  "fala": "Ainda falta fechar o contrato com o provedor oficial e conseguir o parecer do jurídico sobre o telefone pessoal. Só pra dar o parecer eles pediram 20 dias!",
   "cena": {
    "co_mentora": "neutral",
    "co_dev": "mesa_thinking",
@@ -1845,7 +1845,7 @@
   "linha": 269,
   "hora": "22:30",
   "quem": null,
-  "fala": "Ingrid projeta o registro do ensaio na parede. Além da carga, há duas linhas que ninguém pediu na segunda: a reversão testada de dois jeitos.",
+  "fala": "Ingrid projeta o registro do ensaio. Logo abaixo da carga, você vê os dois testes de reversão.",
   "cena": {
    "bg": "compasso_escritorio_telas_noite",
    "cenario_meio": "perto",
@@ -1868,10 +1868,10 @@
  },
  "corporativo-co_16_codificacao-1": {
   "arquivo": "game/story/rota_corporativo/co_16_codificacao.rpy",
-  "linha": 24,
+  "linha": 23,
   "hora": "09:00",
   "quem": "Jorge",
-  "fala": "Bom dia, Ana. Hoje você mexe no coração do fechamento. Sem pressão.",
+  "fala": "Bom dia! Hoje você mexe no coração do fechamento. Sem pressão.",
   "cena": {
    "quadro_corp": "equipe_0",
    "bg": "compasso_escritorio_quadro_manha",
@@ -1897,10 +1897,10 @@
  },
  "corporativo-co_16_codificacao-3": {
   "arquivo": "game/story/rota_corporativo/co_16_codificacao.rpy",
-  "linha": 104,
+  "linha": 94,
   "hora": "10:30",
   "quem": "Jorge",
-  "fala": "A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada.",
+  "fala": "É a hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada.",
   "cena": {
    "vn_emotes": "",
    "bg": "compasso_escritorio_telas_manha",
@@ -1992,10 +1992,10 @@
  },
  "corporativo-co_16b_incidente-2": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 56,
+  "linha": 57,
   "hora": "07:10",
   "quem": "Jorge",
-  "fala": "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
+  "fala": "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
   "cena": {
    "vn_emotes": "",
    "bg": "compasso_escritorio_manha"
@@ -2016,10 +2016,10 @@
  },
  "corporativo-co_16b_incidente-4": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 76,
+  "linha": 77,
   "hora": "07:50",
   "quem": "Edson",
-  "fala": "(telefone) Fala! Disseram que eu estou roubando a empresa. Eu estou numa subestação, com um sanduíche na mão.",
+  "fala": "(telefone) Fala, Kauã! Tô numa subestação, com um sanduíche na mão. O que foi?",
   "cena": {
    "co_solicitante": "campo",
    "co_dev": "mesa_neutral",
@@ -2030,10 +2030,10 @@
  },
  "corporativo-co_16b_incidente-5": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 200,
+  "linha": 206,
   "hora": "08:10",
   "quem": "Valéria",
-  "fala": "A conta está fechada, mas a agenda saiu. O que eu digo, e para quem?",
+  "fala": "Então a conta está fechada, mas a agenda saiu. O que é que eu digo, e para quem?",
   "cena": {
    "co_mentora": "neutral",
    "co_dev": "mesa_serious",
@@ -2044,12 +2044,11 @@
  },
  "corporativo-co_16b_incidente-6": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 276,
+  "linha": 287,
   "hora": "14:00",
   "quem": null,
-  "fala": "Que regra vale para trocar senha por telefone?",
+  "fala": "A senha só muda depois de confirmar a identidade. Que caminho a central usa?",
   "cena": {
-   "co_dev": "serious",
    "bg": "central_atendimento_baia",
    "cenario_meio": "",
    "co_supervisora": "thinking"
@@ -2070,10 +2069,10 @@
  },
  "corporativo-co_17_testes_seguranca-1": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 23,
+  "linha": 22,
   "hora": "09:15",
   "quem": "Ingrid",
-  "fala": "Bom dia. Plano de testes, versão final. Seis blocos.",
+  "fala": "Bom dia. Este é o plano de testes, versão final, com seis blocos.",
   "cena": {
    "quadro_corp": "testes_0",
    "bg": "compasso_escritorio_quadro_manha",
@@ -2097,10 +2096,10 @@
  },
  "corporativo-co_17_testes_seguranca-3": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 164,
+  "linha": 167,
   "hora": "11:20",
   "quem": "Ingrid",
-  "fala": "Respira. Ninguém copia, ninguém posta print. A gente decide como relatar.",
+  "fala": "Respira. Ninguém copia e ninguém posta print. Primeiro a gente decide como relatar.",
   "cena": {
    "co_dev": "mesa_serious",
    "bg": "compasso_escritorio_telas_manha",
@@ -2125,10 +2124,10 @@
  },
  "corporativo-co_17_testes_seguranca-5": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 237,
+  "linha": 246,
   "hora": "14:30",
   "quem": "Rosângela",
-  "fala": "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso.",
+  "fala": "Eu tenho quarenta minutos, depois minha equipe volta pra fila. Vamos ver esse Compasso.",
   "cena": {
    "bg": "central_atendimento_tarde",
    "planos_sombra": "p870_980 p1090_900",
@@ -2140,10 +2139,10 @@
  },
  "corporativo-co_17_testes_seguranca-6": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 259,
+  "linha": 268,
   "hora": "14:30",
   "quem": "Rosângela",
-  "fala": "Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN.",
+  "fala": "Vinte segundos! Isso cabe no meu TMA. Paulo, tenta de novo, agora com o modelo de VPN.",
   "cena": {
    "bg": "central_atendimento_baia",
    "co_supervisora": "thinking",
@@ -2155,10 +2154,10 @@
  },
  "corporativo-co_17_testes_seguranca-7": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 276,
+  "linha": 285,
   "hora": "14:30",
   "quem": "Rosângela",
-  "fala": "Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê.",
+  "fala": "Era disso que eu precisava! Lembra da semana que eu passei montando planilha, na auditoria de 2021, pra explicar quem fechou o quê?",
   "cena": {
    "bg": "central_atendimento_baia",
    "co_supervisora": "thinking",
@@ -2170,10 +2169,10 @@
  },
  "corporativo-co_17_testes_seguranca-8": {
   "arquivo": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
-  "linha": 301,
+  "linha": 311,
   "hora": "11:40",
   "quem": "Ingrid",
-  "fala": "Aprovada. Janela de sábado, da meia-noite às quatro.",
+  "fala": "Aprovada! A janela é no sábado, da meia-noite às quatro.",
   "cena": {
    "co_dev": "neutral",
    "planos_sombra": "p700_1245 p1190_1070",
@@ -2195,10 +2194,10 @@
  },
  "corporativo-co_18_implantacao_avaliacao-2": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 46,
+  "linha": 65,
   "hora": "00:05",
   "quem": null,
-  "fala": "Meia-noite e cinco. Na sala de servidores, você confere o backup com Jorge. No canto, o rack bege da Tia Neide pisca, como quem também está de plantão.",
+  "fala": "Meia-noite e cinco. Na sala de servidores, você confere o backup com Jorge. No canto, o rack bege da Tia Neide pisca.",
   "cena": {
    "bg": "sala_servidores_neide",
    "cenario_meio": "perto"
@@ -2207,10 +2206,10 @@
  },
  "corporativo-co_18_implantacao_avaliacao-3": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 90,
+  "linha": 116,
   "hora": "02:10",
   "quem": "Ingrid",
-  "fala": "Critério de parada: zero registro corrompido. Não deu zero.",
+  "fala": "O critério de parada é zero registro corrompido. Não deu zero.",
   "cena": {
    "bg": "compasso_escritorio_telas_noite",
    "co_dev": "mesa_serious",
@@ -2237,10 +2236,10 @@
  },
  "corporativo-co_18_implantacao_avaliacao-5": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 156,
+  "linha": 187,
   "hora": "02:30",
   "quem": "Kauã",
-  "fala": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
+  "fala": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
   "cena": {
    "vn_emotes": "",
    "co_dev": "serious",
@@ -2251,10 +2250,10 @@
  },
  "corporativo-co_18_implantacao_avaliacao-6": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 206,
+  "linha": 241,
   "hora": "04:15",
   "quem": "Ingrid",
-  "fala": "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado.",
+  "fala": "A mudança coube na janela, e o registro fechou às 4h15. Se não está registrado, não aconteceu. Está registrado.",
   "cena": {
    "vn_emotes": "",
    "bg": "compasso_escritorio_noite_ocupado",
@@ -2266,10 +2265,10 @@
  },
  "corporativo-co_18_implantacao_avaliacao-7": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 230,
+  "linha": 271,
   "hora": "15:00",
   "quem": "Rosângela",
-  "fala": "Número é comigo. Ligação de cobrança de andamento era 18% da central. Em dois dias de Compasso, caiu para 11%.",
+  "fala": "Número é comigo. Antes, 18% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11%.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "central_atendimento_tarde",
@@ -2372,10 +2371,10 @@
  },
  "favor-copa_aterro-6": {
   "arquivo": "game/story/favores/16_campeonato.rpy",
-  "linha": 317,
+  "linha": 329,
   "hora": "15:15",
   "quem": "Tomás Azevedo",
-  "fala": "Agora consigo explicar a troca sem dizer ‘olha a última mensagem’.",
+  "fala": "Agora eu explico a troca sem falar 'olha a última mensagem'! Que paz!",
   "cena": {
    "bg": "copa_aterro_dia"
   },
@@ -2439,10 +2438,10 @@
  },
  "favor-mostra-5": {
   "arquivo": "game/story/favores/01_mostra.rpy",
-  "linha": 143,
+  "linha": 141,
   "hora": "17:35",
   "quem": "Helena Duarte",
-  "fala": "Trouxe a pergunta que sobrou. Quer conversar ou guardar?",
+  "fala": "Sabe a pergunta que sobrou? Eu trouxe. Quer conversar sobre ela ou deixar guardada?",
   "cena": {
    "campus_mural": "",
    "planos_sombra": "p780_1037",
@@ -2471,7 +2470,7 @@
   "linha": 19,
   "hora": "15:30",
   "quem": null,
-  "fala": "Helena Duarte, professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.",
+  "fala": "Na aula de Projeto e Sociedade, sua optativa de verão, a professora Helena Duarte escreve o aviso da prova no quadro. A caneta falha em 'COM CONSULTA', e ela termina a palavra com outra cor.",
   "cena": {
    "campus_quadro_texto": "",
    "favor_pessoa": "",
@@ -2524,10 +2523,10 @@
  },
  "favor-prova-5": {
   "arquivo": "game/story/favores/02_prova.rpy",
-  "linha": 117,
+  "linha": 116,
   "hora": "17:50",
   "quem": "Helena Duarte",
-  "fala": "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você.",
+  "fala": "Aqui eu escrevi 'faltou contexto no enunciado'. Isso é bronca em mim, não em você. O enunciado é meu.",
   "cena": {
    "servico_local": "",
    "favor_pessoa": "",
@@ -2537,10 +2536,10 @@
  },
  "favor-prova-6": {
   "arquivo": "game/story/favores/02_prova.rpy",
-  "linha": 165,
+  "linha": 164,
   "hora": "18:05",
   "quem": "Helena Duarte",
-  "fala": "Você perguntou do prazo e de quem recebe o aviso. Quem sabe responder?",
+  "fala": "Você perguntou o prazo e quem recebe o aviso. E quem sabe responder isso?",
   "cena": {
    "servico_local": "",
    "favor_pessoa": "",
@@ -2554,7 +2553,7 @@
   "linha": 24,
   "hora": "12:30",
   "quem": "Joice",
-  "fala": "Tem um concurso no Mercado das Oficinas. Passei duas vezes pelo cartaz fingindo que olhava a loja do lado. Na terceira, peguei o regulamento.",
+  "fala": "Tem um concurso no Mercado das Oficinas. Passei duas vezes pelo cartaz fingindo que tava olhando a loja do lado, e na terceira eu peguei o regulamento.",
   "cena": {
    "bg": "atelie_livre",
    "planos_sombra": "p660_911 p1260_1134",
@@ -2569,7 +2568,7 @@
   "linha": 52,
   "hora": "12:30",
   "quem": "Nina",
-  "fala": "Aqui puxa quando levanto o braço. Em pé, parada, eu gosto. Quando sento, tenho que ficar ajeitando a roupa.",
+  "fala": "Aqui puxa quando eu levanto o braço, ó. Em pé, parada, eu gosto. Mas é só sentar que eu tenho que ficar ajeitando a roupa.",
   "cena": {
    "bg": "atelie_livre",
    "planos_sombra": "p700_1134 p1440_1013",
@@ -2609,10 +2608,10 @@
  },
  "favor-concurso_joice-5": {
   "arquivo": "game/story/favores/03_concurso_joice.rpy",
-  "linha": 115,
+  "linha": 114,
   "hora": "16:40",
   "quem": "Joice",
-  "fala": "Passei a semana tirando excesso e vim vestida de sobra.",
+  "fala": "Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!",
   "cena": {
    "bg": "favor_mercado_salao",
    "planos_sombra": "p1010_1117 p1420_985",
@@ -2624,10 +2623,10 @@
  },
  "favor-concurso_joice-6": {
   "arquivo": "game/story/favores/03_concurso_joice.rpy",
-  "linha": 189,
+  "linha": 187,
   "hora": "11:20",
   "quem": "Joice",
-  "fala": "Queria gostar de tudo ao mesmo tempo. Da peça, do resultado, de como falei. Por enquanto gostei de partes.",
+  "fala": "Eu queria gostar de tudo ao mesmo tempo: da peça, do resultado, de como eu falei. Por enquanto eu gostei de uns pedaços.",
   "cena": {
    "bg": "campus_sala_dia",
    "servico_local": "",
@@ -2651,10 +2650,10 @@
  },
  "favor-feira-2": {
   "arquivo": "game/story/favores/04_feira.rpy",
-  "linha": 28,
+  "linha": 30,
   "hora": "12:00",
   "quem": "Dona Nair",
-  "fala": "Tem uma hora para passear? Não precisa levar nada para a visita valer.",
+  "fala": "Você tem uma hora pra passear por aqui? Não precisa levar nada, não. Só de olhar eu já gosto.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
    "bg": "feira_mesa",
@@ -2706,10 +2705,10 @@
  },
  "favor-feira-6": {
   "arquivo": "game/story/favores/04_feira.rpy",
-  "linha": 107,
+  "linha": 109,
   "hora": "14:00",
   "quem": "Dona Nair",
-  "fala": "Chegou, Ana. Hoje deixei espaço na mesa para conferir as devoluções.",
+  "fala": "Olha quem chegou! Hoje eu deixei um espaço na mesa pra conferir as devoluções.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
    "bg": "feira_mesa",
@@ -2723,7 +2722,7 @@
   "linha": 66,
   "hora": "16:40",
   "quem": "Rafa",
-  "fala": "Vai comer por aqui, Ana? A gente está fazendo uma coisa pequena.",
+  "fala": "E aí, vai comer por aqui? A gente tá fazendo uma coisa pequena.",
   "cena": {
    "servico_local": "",
    "bg": "favor_republica_cozinha",
@@ -2736,7 +2735,7 @@
   "linha": 75,
   "hora": "16:40",
   "quem": "Lia",
-  "fala": "Como assim sete?",
+  "fala": "Sete? Como assim, sete?",
   "cena": {
    "favor_guto": "neutral",
    "bg": "favor_republica_cozinha",
@@ -2751,7 +2750,7 @@
   "linha": 92,
   "hora": "16:40",
   "quem": "Lia",
-  "fala": "Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho.",
+  "fala": "Eu combinei macarrão pra três. Pra sete, vai ser macarrão com uma lembrança de molho!",
   "cena": {
    "favor_guto": "neutral",
    "bg": "favor_republica_cozinha",
@@ -2781,7 +2780,7 @@
   "linha": 106,
   "hora": "16:40",
   "quem": "Lia",
-  "fala": "Quero comer com vocês. Não ficar aqui ouvindo vocês comerem.",
+  "fala": "Eu quero comer com vocês, não ficar aqui só ouvindo vocês comerem!",
   "cena": {
    "servico_local": "",
    "bg": "favor_republica_cozinha"
@@ -2808,7 +2807,7 @@
   "linha": 33,
   "hora": "15:10",
   "quem": "Celina",
-  "fala": "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora, em outro dia.",
+  "fala": "Você chegou bem na hora de eu fingir que tá tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos. A sessão é em outro dia e leva uma hora.",
   "cena": {
    "bg": "favor_cine_foyer",
    "celina": "",
@@ -2836,7 +2835,7 @@
   "linha": 46,
   "hora": "15:10",
   "quem": "Celina",
-  "fala": "Ué. Acabou. Eu lembrava de outra última cena.",
+  "fala": "Ué, acabou? Eu lembrava de outra última cena!",
   "cena": {
    "bg": "favor_cine_foyer",
    "servico_local": "",
@@ -2864,7 +2863,7 @@
   "linha": 85,
   "hora": "15:10",
   "quem": "Seu Ademar",
-  "fala": "Conferi o programa antes de sair. Agora sei para que conversa eu vim.",
+  "fala": "Hoje eu conferi o programa antes de sair de casa. Agora eu sei pra que conversa eu vim.",
   "cena": {
    "bg": "favor_cine_plateia_g3",
    "celina": "",
@@ -2875,10 +2874,10 @@
  },
  "favor-cineclube-6": {
   "arquivo": "game/story/favores/06_cineclube.rpy",
-  "linha": 169,
+  "linha": 172,
   "hora": "14:10",
   "quem": "Celina",
-  "fala": "Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor.",
+  "fala": "Guardei o programa que você me ajudou a corrigir. Da próxima vez eu confiro a duração antes de ligar o projetor.",
   "cena": {
    "bg": "favor_cine_foyer",
    "celina": "",
@@ -2905,10 +2904,10 @@
  },
  "favor-varal_chuva-2": {
   "arquivo": "game/story/favores/07_varal.rpy",
-  "linha": 36,
+  "linha": 38,
   "hora": "16:15",
   "quem": "Iara",
-  "fala": "São três fotos da minha janela. Tirando duas, parece que só fotografei janela. Com as três, parece que passei o dia fazendo isso.",
+  "fala": "São três fotos da minha janela. Se tirar duas, parece que eu só fotografei uma janela. Com as três, parece que eu passei o dia inteiro nisso!",
   "cena": {
    "bg": "favor_aterro_abrigo"
   },
@@ -2961,10 +2960,10 @@
  },
  "favor-varal_chuva-6": {
   "arquivo": "game/story/favores/07_varal.rpy",
-  "linha": 157,
+  "linha": 161,
   "hora": "13:35",
   "quem": "Iara",
-  "fala": "Achou um canto para a janela da tarde? Na minha parede faz companhia para a janela de verdade.",
+  "fala": "Achou um canto pra janela da tarde? Na minha parede ela faz companhia pra janela de verdade.",
   "cena": {
    "planos_sombra": "p1540_1330",
    "bg": "favor_aterro_abrigo_exposicao",
@@ -3016,10 +3015,10 @@
  },
  "favor-campus_avesso-4": {
   "arquivo": "game/story/favores/08_campus_avesso.rpy",
-  "linha": 110,
+  "linha": 112,
   "hora": "18:35",
   "quem": "Joice",
-  "fala": "‘O campus que ninguém vê’? Tem gente que passa aqui todo dia.",
+  "fala": "'O campus que ninguém vê'? Mas tem gente que passa aqui todo dia!",
   "cena": {
    "bg": "campus_sala_noite",
    "servico_local": "",
@@ -3047,7 +3046,7 @@
   "linha": 136,
   "hora": "18:35",
   "quem": "Joice",
-  "fala": "Essas podem entrar na mostra do campus. Assinamos as partes que fizemos.",
+  "fala": "Essas podem entrar na mostra do campus. E cada um assina a parte que fez.",
   "cena": {
    "bg": "campus_sala_noite",
    "servico_local": "",
@@ -3058,10 +3057,10 @@
  },
  "favor-foto_joice-1": {
   "arquivo": "game/story/favores/09_foto_joice.rpy",
-  "linha": 39,
+  "linha": 43,
   "hora": "16:00",
   "quem": "Joice",
-  "fala": "Tenho um monte de foto dos trabalhos e quase nenhuma minha de que gosto. Topa passear e tirar umas, sem transformar isso numa produção?",
+  "fala": "Eu tenho um monte de foto dos trabalhos e quase nenhuma minha que eu goste. Topa passear e tirar umas, sem transformar isso numa produção?",
   "cena": {
    "bg": "favor_orla_tarde",
    "servico_local": "",
@@ -3112,10 +3111,10 @@
  },
  "favor-foto_joice-5": {
   "arquivo": "game/story/favores/09_foto_joice.rpy",
-  "linha": 110,
+  "linha": 123,
   "hora": "16:00",
   "quem": "Joice",
-  "fala": "Quero a tranquila. Parece que eu estava bem sem precisar provar.",
+  "fala": "Quero a tranquila. Parece que eu tava bem, sem ter que provar nada.",
   "cena": {
    "bg": "favor_orla_tarde",
    "joice": "banco_neutral",
@@ -3126,10 +3125,10 @@
  },
  "favor-foto_joice-6": {
   "arquivo": "game/story/favores/09_foto_joice.rpy",
-  "linha": 127,
+  "linha": 155,
   "hora": "19:45",
   "quem": "Joice",
-  "fala": "Pus perto do copo de lápis. Ele escondia metade; mudei o copo. A foto ganhou espaço.",
+  "fala": "Botei perto do copo de lápis. Ele escondia metade da foto, aí eu mudei o copo de lugar!",
   "cena": {
    "bg": "campus_sala_noite",
    "joice": "",
@@ -3213,7 +3212,7 @@
   "linha": 119,
   "hora": "14:50",
   "quem": "Nara",
-  "fala": "Acrescentei. Agora a página diz que tem continuação, e a última continua no caderno.",
+  "fala": "Pronto, acrescentei. Agora a página avisa que tem continuação, e a última continua só no caderno.",
   "cena": {
    "g3_objeto": "",
    "favor_pessoa": "",
@@ -3274,7 +3273,7 @@
   "linha": 83,
   "hora": "15:05",
   "quem": "Sérgio",
-  "fala": "A caixa continua na abertura. A luminária foi para ‘Peças que passaram por aqui’.",
+  "fala": "A caixa continua na abertura, e a luminária foi pra 'Peças que passaram por aqui'.",
   "cena": {
    "cenario_meio": "",
    "favor_pessoa": "",
@@ -3305,7 +3304,7 @@
   "linha": 117,
   "hora": "17:45",
   "quem": "Sérgio",
-  "fala": "Reservei a bancada. Hoje vamos experimentar uma dobradiça de demonstração; as ferramentas ficam aqui.",
+  "fala": "A bancada tá reservada pra gente. Hoje é uma dobradiça de demonstração. Só as ferramentas é que não saem daqui.",
   "cena": {
    "servico_local": "",
    "favor_pessoa": "",
@@ -3345,7 +3344,7 @@
   "linha": 41,
   "hora": "17:10",
   "quem": "Antônio",
-  "fala": "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar.",
+  "fala": "E eu também prometo demais, quando quero receber bem. 'A gente adapta' é fácil de dizer antes de ouvir o que a pessoa precisa.",
   "cena": {
    "servico_local": "",
    "bg": "favor_academia_recepcao_tarde"
@@ -3384,7 +3383,7 @@
   "linha": 113,
   "hora": "18:35",
   "quem": "Antônio",
-  "fala": "Que bom que você veio, Ana. Pode deixar a mochila no gancho. Este horário é para você conhecer o grupo.",
+  "fala": "Que bom que você veio! Pode deixar a mochila no gancho. Esse horário é pra você conhecer o grupo.",
   "cena": {
    "servico_local": "",
    "favor_pessoa": "",
@@ -3458,10 +3457,10 @@
  },
  "favor-voluntariado-6": {
   "arquivo": "game/story/favores/13_voluntariado.rpy",
-  "linha": 114,
+  "linha": 117,
   "hora": "16:30",
   "quem": "Aline",
-  "fala": "Esta sala está reservada para a gente agora. Continuo no centro durante a sessão. A chave volta ao balcão antes da saída.",
+  "fala": "A sala é nossa agora, tá reservada. Eu fico aqui no centro o tempo todo. Só não esquece que a chave volta pro balcão antes de você sair.",
   "cena": {
    "favor_pessoa": "",
    "servico_local": "",
@@ -3567,7 +3566,7 @@
   "linha": 51,
   "hora": "15:30",
   "quem": "Joice",
-  "fala": "Olha isso. Mil e oitenta pontos de largura. A gráfica vai imprimir em A2 e pediu sete mil. Ontem tinha.",
+  "fala": "Olha isso! Mil e oitenta pontos de largura. A gráfica vai imprimir em A2 e pediu sete mil. E ontem tinha!",
   "cena": {
    "servico_local": "",
    "versoes_tela": "",
@@ -3609,7 +3608,7 @@
   "linha": 130,
   "hora": "19:20",
   "quem": "Joice",
-  "fala": "Os moldes ficam fora da pasta da coleção. O programa copiou exatamente o que eu pedi. Que decepção.",
+  "fala": "Ah, os moldes ficam fora da pasta da coleção. O programa copiou exatamente o que eu pedi. Que decepção!",
   "cena": {
    "joice_movel": "",
    "servico_local": "",
@@ -3620,10 +3619,10 @@
  },
  "favor-versoes_joice-6": {
   "arquivo": "game/story/favores/17_versoes_joice.rpy",
-  "linha": 200,
+  "linha": 202,
   "hora": "13:10",
   "quem": "Joice",
-  "fala": "Commit. Parece passo de dança.",
+  "fala": "Commit... Parece passo de dança!",
   "cena": {
    "servico_local": "",
    "versoes_tela": "",
@@ -3664,7 +3663,7 @@
   "linha": 417,
   "hora": "12:40",
   "quem": "Guto",
-  "fala": "Então. Era para cobrar 60 de cada um, e eu cobrei 50. O resto eu botei. Setenta por mês, três meses... 210.",
+  "fala": "Então... Era pra cobrar 60 de cada um, e eu cobrei 50. O resto eu botei. Setenta por mês, três meses... 210.",
   "cena": {
    "bg": "favor_cozinha_mesa_g3",
    "cenario_meio": ""
@@ -3689,10 +3688,10 @@
  },
  "favor-conta_sopa-5": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 733,
+  "linha": 742,
   "hora": "18:15",
   "quem": "Guto",
-  "fala": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
+  "fala": "Ela reclamou! Olha, ficou vermelha! Que orgulho!",
   "cena": {
    "favor_lia": "mesa_conta_positive",
    "npc_roommate": "neutral",
@@ -3705,10 +3704,10 @@
  },
  "favor-conta_sopa-6": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 840,
+  "linha": 849,
   "hora": "16:50",
   "quem": "Guto",
-  "fala": "Ontem eu liguei para a minha avó. Em vez de perguntar se a comida deu, perguntei se ela tinha jantado.",
+  "fala": "Ontem eu liguei pra minha avó. Em vez de perguntar se a comida deu, eu perguntei se ela tinha jantado.",
   "cena": {
    "servico_local": "",
    "favor_lia": "alternativo_neutral",
@@ -3816,7 +3815,7 @@
   "linha": 190,
   "hora": "13:40",
   "quem": "Danilo Moura",
-  "fala": "Era a camisa do meu irmão. Ele jogava aqui, antes de se mudar para o Norte. Eu ficava na grade segurando a garrafa de água.",
+  "fala": "Era a camisa do meu irmão. Ele jogava aqui antes de ir morar no Norte. Eu ficava na grade, segurando a garrafa d'água dele.",
   "cena": {
    "bg": "atelie_mesa_camisas",
    "cenario_meio": ""
@@ -3844,10 +3843,10 @@
  },
  "favor-camisas-5": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 351,
+  "linha": 354,
   "hora": "19:00",
   "quem": "Danilo Moura",
-  "fala": "Sobre o ombro, vou dizer que é a camisa. A camisa vai dizer que é o ombro.",
+  "fala": "Tá pegando um pouco aqui no ombro. Eu vou dizer que é a camisa, mas aposto que a Joice vai dizer que é o ombro.",
   "cena": {
    "servico_local": "",
    "vn_emotes": "",
@@ -3862,10 +3861,10 @@
  },
  "favor-camisas-6": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 422,
+  "linha": 426,
   "hora": "17:20",
   "quem": "Danilo Moura",
-  "fala": "Sabe o que eu mais gostava naquela grade? Ele vinha buscar a água e perguntava o que eu tinha visto do jogo. Eu tinha uns nove anos. Respondia com lista.",
+  "fala": "Sabe o que eu mais gostava naquela grade? Ele vinha pegar a água e perguntava o que eu tinha visto do jogo. Eu tinha uns nove anos e respondia com lista.",
   "cena": {
    "servico_local": "",
    "planos_sombra": "p700_1114 p1240_1053",
@@ -3894,7 +3893,7 @@
   "linha": 132,
   "hora": "17:20",
   "quem": "Bento",
-  "fala": "Pingo. Bento. Rua da Ladeira, número, apartamento. Celular. Trabalho das oito às cinco. Tem medo de guarda-chuva, não gosta que mexam na pata esquerda, toma remédio às sete.",
+  "fala": "Pingo, Bento, Rua da Ladeira, número, apartamento, celular, trabalho das oito às cinco. Tem medo de guarda-chuva, não deixa mexer na pata esquerda e toma remédio às sete.",
   "cena": {
    "favor_pessoa": "",
    "bg": "animais_sala",
@@ -3976,10 +3975,10 @@
  },
  "favor-convite_joice-3": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 65,
+  "linha": 84,
   "hora": "21:30",
   "quem": "Joice",
-  "fala": "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!",
+  "fala": "(mensagem) pera, um encontro ENCONTRO? 😅 Topo!",
   "cena": {
    "bg": "quarto_noite",
    "joice": "portrait"
@@ -3988,10 +3987,10 @@
  },
  "favor-convite_joice-4": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 253,
+  "linha": 293,
   "hora": "16:50",
   "quem": "Joice",
-  "fala": "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?",
+  "fala": "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?",
   "cena": {
    "bg": "favor_praca_tarde",
    "joice": "passeio_neutral"
@@ -4006,11 +4005,11 @@
   "cena": {}
  },
  "favor-convite_joice-6": {
-  "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 168,
+  "arquivo": "game/data/namoro.rpy",
+  "linha": 180,
   "hora": "16:50",
   "quem": "Joice",
-  "fala": "Vou com a que sobrou: eu gosto de você, Ana. Não é só de ter você por perto. É de você.",
+  "fala": "Então vai a que sobrou: eu gosto de você. E não é só de ter você por perto, não.",
   "cena": {
    "bg": "favor_praca_tarde"
   },
@@ -4325,7 +4324,7 @@
   "linha": 21,
   "hora": "13:45",
   "quem": "Emily",
-  "fala": "Olá! Você deve ser Ana, certo? Que bom ter você no nosso time!",
+  "fala": "Oi! É você que tá começando hoje, né? Que bom que chegou!",
   "cena": {
    "developer_requirements": "recepcao",
    "bg": "escritorio_interior_tarde",
@@ -4338,7 +4337,7 @@
   "linha": 45,
   "hora": "13:50",
   "quem": "César",
-  "fala": "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!",
+  "fala": "Oi, mais gente no time, que bom! Eu adoro um teste difícil, então nem estranha se me vir automatizando até o café!",
   "cena": {
    "developer_requirements": "enthusiastic",
    "bg": "escritorio_interior_tarde",
@@ -4349,10 +4348,10 @@
  },
  "saude-scene_2_escritorio-4": {
   "arquivo": "game/story/act1_descoberta/scene_2_escritorio.rpy",
-  "linha": 71,
+  "linha": 74,
   "hora": "13:50",
   "quem": "Emily",
-  "fala": "Aqui, Heitor, responsável pela arquitetura do sistema e banco de dados.",
+  "fala": "Esse aqui é o Heitor. A arquitetura do sistema e o banco de dados ficam com ele.",
   "cena": {
    "developer_project": "serious",
    "bg": "escritorio_interior_tarde",
@@ -4362,10 +4361,10 @@
  },
  "saude-scene_2_escritorio-5": {
   "arquivo": "game/story/act1_descoberta/scene_2_escritorio.rpy",
-  "linha": 83,
+  "linha": 87,
   "hora": "13:50",
   "quem": "Daiana",
-  "fala": "Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!",
+  "fala": "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!",
   "cena": {
    "developer_requirements": "neutral",
    "bg": "escritorio_interior_tarde",
@@ -4376,10 +4375,10 @@
  },
  "saude-scene_2_escritorio-6": {
   "arquivo": "game/story/act1_descoberta/scene_2_escritorio.rpy",
-  "linha": 93,
+  "linha": 98,
   "hora": "13:50",
   "quem": "Lucas",
-  "fala": "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!",
+  "fala": "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama, que eu quero ver se dá pra testar aqui!",
   "cena": {
    "developer_ai": "positive",
    "developer_requirements": "neutral",
@@ -4428,10 +4427,10 @@
  },
  "saude-scene_3_reuniao_inicial-4": {
   "arquivo": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
-  "linha": 77,
+  "linha": 106,
   "hora": "15:01",
   "quem": "Heitor",
-  "fala": "Posso dar um toque? Banco de dados bem planejado faz diferença desde o começo. Design ruim agora gera retrabalho depois. Aliás, a gente vai modelar o banco no DBDiagram antes de codificar.",
+  "fala": "Posso dar um toque? Se a gente descobrir depois que desenhou o banco errado, vai ter que mexer no código também. Vamos modelar tudo no DBDiagram antes de programar.",
   "cena": {
    "developer_project": "mesa thinking",
    "developer_requirements": "enthusiastic",
@@ -4454,10 +4453,10 @@
  },
  "saude-scene_3_reuniao_inicial-6": {
   "arquivo": "game/story/intermissoes/saude/s01.rpy",
-  "linha": 35,
+  "linha": 37,
   "hora": "16:00",
   "quem": "Robert",
-  "fala": "Pois é. Ninguém mexe nela. E toda semana alguém usa a mesma palavra com sentido diferente.",
+  "fala": "Pois é, ninguém mexe nela. E toda semana tem alguém usando a mesma palavra com outro sentido.",
   "cena": {
    "developer_management": "serious",
    "bg": "sala_reunioes_mesa_tarde",
@@ -4470,7 +4469,7 @@
   "linha": 7,
   "hora": "18:40",
   "quem": null,
-  "fala": "As luzes da cidade ainda estão na memória enquanto você relembra o primeiro dia no escritório.",
+  "fala": "O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.",
   "cena": {
    "bg": "republica_exterior_noite"
   },
@@ -4500,10 +4499,10 @@
  },
  "saude-scene_4_retorno_casa-4": {
   "arquivo": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
-  "linha": 58,
+  "linha": 56,
   "hora": "18:47",
   "quem": "Emily",
-  "fala": "(mensagem pelo app) Oi, Ana! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?",
+  "fala": "(mensagem pelo app) Oi, Ana! Parabéns pelo seu primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma olhada no questionário clínico que tá no drive da equipe?",
   "cena": {
    "developer_requirements": "portrait",
    "bg": "quarto_noite_mesa"
@@ -4523,10 +4522,10 @@
  },
  "saude-scene_4_retorno_casa-6": {
   "arquivo": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
-  "linha": 79,
+  "linha": 78,
   "hora": "19:09",
   "quem": "Rafa",
-  "fala": "E aí, Ana! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!",
+  "fala": "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!",
   "cena": {
    "npc_roommate": "mesa",
    "bg": "cozinha_noite_mesa"
@@ -4557,10 +4556,10 @@
  },
  "saude-scene_5_preparacao_entrevista-3": {
   "arquivo": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
-  "linha": 49,
+  "linha": 48,
   "hora": "11:17",
   "quem": "Emily",
-  "fala": "Bom dia, Ana! Achei que você não ia chegar... Tudo bem por aí?",
+  "fala": "Bom dia! Achei que você não vinha mais... Tá tudo bem?",
   "cena": {
    "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
@@ -4599,10 +4598,10 @@
  },
  "saude-scene_5_preparacao_entrevista-6": {
   "arquivo": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
-  "linha": 80,
+  "linha": 79,
   "hora": "11:22",
   "quem": "Emily",
-  "fala": "Hoje você vai participar da entrevista com duas stakeholders: a Dra. Michelle e a Dra. Nathalia, médicas do Instituto que usam o sistema atual todos os dias.",
+  "fala": "Hoje você vem comigo entrevistar a Dra. Michelle e a Dra. Nathalia. As duas são médicas do Instituto e usam o sistema todo dia.",
   "cena": {
    "planos_sombra": "p730_905",
    "developer_requirements": "mesa enthusiastic",
@@ -4624,10 +4623,10 @@
  },
  "saude-scene_6_entrevista_stakeholders-2": {
   "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
-  "linha": 25,
+  "linha": 27,
   "hora": "11:50",
   "quem": "Emily",
-  "fala": "Doutoras, quero apresentar Ana, que acabou de entrar na nossa equipe de desenvolvimento. Hoje a ideia é ouvir vocês.",
+  "fala": "Doutoras, Ana acabou de entrar na nossa equipe de desenvolvimento. Hoje a gente veio mais pra ouvir vocês.",
   "cena": {
    "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista neutral",
@@ -4638,10 +4637,10 @@
  },
  "saude-scene_6_entrevista_stakeholders-3": {
   "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
-  "linha": 35,
+  "linha": 45,
   "hora": "11:54",
   "quem": null,
-  "fala": "Como você começa a entrevista?",
+  "fala": "(baixinho) Olha essas três coisas que a gente precisa descobrir. O que você perguntaria primeiro?",
   "cena": {
    "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista neutral",
@@ -4652,10 +4651,10 @@
  },
  "saude-scene_6_entrevista_stakeholders-4": {
   "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
-  "linha": 55,
+  "linha": 68,
   "hora": "11:54",
   "quem": "Dra. Nathalia",
-  "fala": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+  "fala": "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou.",
   "cena": {
    "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista thinking",
@@ -4681,10 +4680,10 @@
  },
  "saude-scene_6_entrevista_stakeholders-6": {
   "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
-  "linha": 110,
+  "linha": 158,
   "hora": "12:07",
   "quem": null,
-  "fala": "O que fazer com a palavra \"prático\"?",
+  "fala": "O que você pergunta agora?",
   "cena": {
    "bg": "escritorio_medica_mesa",
    "doutora_2": "mesa neutral",
@@ -4696,10 +4695,10 @@
  },
  "saude-scene_6_entrevista_stakeholders-7": {
   "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
-  "linha": 166,
+  "linha": 217,
   "hora": "12:24",
   "quem": "Dra. Nathalia",
-  "fala": "Exatamente! Pode contar comigo também, Ana. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+  "fala": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
   "cena": {
    "bg": "escritorio_medica_mesa",
    "doutora_2": "positive",
@@ -4722,10 +4721,10 @@
  },
  "saude-scene_7_avaliacao_requisitos-2": {
   "arquivo": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
-  "linha": 38,
+  "linha": 37,
   "hora": "13:01",
   "quem": "Emily",
-  "fala": "Você precisou de ajuda nas duas perguntas-chave, e tudo bem: as respostas vieram. Na próxima entrevista, tente abrir pedindo um caso real.",
+  "fala": "Nas duas perguntas principais você precisou de ajuda, e tudo bem, as respostas vieram. Na próxima entrevista, tenta já começar pedindo um caso que aconteceu.",
   "cena": {
    "planos_sombra": "p1290_1340",
    "developer_requirements": "mesa neutral",
@@ -4736,10 +4735,10 @@
  },
  "saude-scene_7_avaliacao_requisitos-3": {
   "arquivo": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
-  "linha": 65,
+  "linha": 64,
   "hora": "13:06",
   "quem": "Daiana",
-  "fala": "Funcional é o que o sistema faz. Não funcional é como ele precisa se comportar: rapidez, segurança, facilidade de uso. Desejo é preferência sem uma necessidade clara por trás.",
+  "fala": "Funcional é o que o sistema faz. Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar. E desejo é quando a pessoa prefere assim, mas não tem uma necessidade clara por trás.",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
    "developer_requirements": "enthusiastic",
@@ -4805,10 +4804,10 @@
  },
  "saude-scene_8_cafe_informal-2": {
   "arquivo": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
-  "linha": 17,
+  "linha": 16,
   "hora": "14:30",
   "quem": "Joseph",
-  "fala": "Ei, Ana, vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias.",
+  "fala": "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco.",
   "cena": {
    "bg": "empresa_cafe_tarde",
    "developer_test": "enthusiastic",
@@ -4831,10 +4830,10 @@
  },
  "saude-scene_8_cafe_informal-4": {
   "arquivo": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
-  "linha": 72,
+  "linha": 69,
   "hora": "14:40",
   "quem": "César",
-  "fala": "Aliás, Ana, você prefere testar seu próprio código ou acha melhor outra pessoa revisar?",
+  "fala": "Aliás, você prefere revisar seu código por conta própria ou já passa pra outra pessoa dar uma olhada?",
   "cena": {
    "developer_test": "cafe thinking",
    "bg": "empresa_cafe_tarde_balcao",
@@ -4858,10 +4857,10 @@
  },
  "saude-scene_8_cafe_informal-6": {
   "arquivo": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
-  "linha": 111,
+  "linha": 106,
   "hora": "14:53",
   "quem": null,
-  "fala": "Com energia renovada pelo café e pela conversa, você volta ao trabalho com novas ideias e a certeza de que não está enfrentando essa jornada sem apoio.",
+  "fala": "O café ajudou a acordar. Você volta à mesa com algumas ideias para testar e já sabe a quem pedir uma segunda opinião se alguma delas der errado.",
   "cena": {
    "bg": "escritorio_interior_tarde_ocupado"
   },
@@ -4872,7 +4871,7 @@
   "linha": 7,
   "hora": "20:05",
   "quem": null,
-  "fala": "Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.",
+  "fala": "Na volta, você relembrou o plantão da Dra. Nathalia e anotou no celular uma pergunta que ficou faltando na entrevista.",
   "cena": {
    "bg": "fachada_instituto_noite",
    "servico_local": ""
@@ -4893,10 +4892,10 @@
  },
  "saude-scene_9_retorno_casa_sem2-3": {
   "arquivo": "game/story/intermissoes/saude/s02.rpy",
-  "linha": 98,
+  "linha": 105,
   "hora": "17:40",
   "quem": "Sônia",
-  "fala": "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa.",
+  "fala": "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa.",
   "cena": {
    "bg": "",
    "servico_local": "",
@@ -4952,10 +4951,10 @@
  },
  "saude-scene_10_criacao_casos_uso-2": {
   "arquivo": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
-  "linha": 21,
+  "linha": 20,
   "hora": "09:18",
   "quem": "Emily",
-  "fala": "Bom dia, Ana! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento.",
+  "fala": "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?",
   "cena": {
    "developer_requirements": "thinking",
    "planos_sombra": "p540_1304",
@@ -5004,10 +5003,10 @@
  },
  "saude-scene_10_criacao_casos_uso-6": {
   "arquivo": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
-  "linha": 113,
+  "linha": 118,
   "hora": "11:42",
   "quem": "Daiana",
-  "fala": "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!",
+  "fala": "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!",
   "cena": {
    "developer_requirements": "mesa serious",
    "bg": "escritorio_manha_bancada",
@@ -5031,10 +5030,10 @@
  },
  "saude-scene_11_almoco_equipe-2": {
   "arquivo": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
-  "linha": 19,
+  "linha": 18,
   "hora": "13:24",
   "quem": "Daiana",
-  "fala": "Sem pressa, Ana. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!",
+  "fala": "Sem pressa! Ainda dá tempo, se aquele relógio da cozinha estiver certo. E vê se a placa fala de pudim!",
   "cena": {
    "cena_olhar_adereco": "",
    "bg": "refeitorio_tarde_ocupado",
@@ -5058,10 +5057,10 @@
  },
  "saude-scene_11_almoco_equipe-4": {
   "arquivo": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
-  "linha": 53,
+  "linha": 52,
   "hora": "13:24",
   "quem": "Joseph",
-  "fala": "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?",
+  "fala": "Sabia que você ia sentar aqui! Me diz uma coisa: tem algum padrão de arquitetura que você curte mais?",
   "cena": {
    "developer_project": "thinking",
    "bg": "refeitorio_tarde_perto",
@@ -5075,7 +5074,7 @@
   "linha": 72,
   "hora": "13:24",
   "quem": "Daiana",
-  "fala": "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!",
+  "fala": "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!",
   "cena": {
    "developer_project": "serious",
    "bg": "refeitorio_tarde_perto",
@@ -5087,10 +5086,10 @@
  },
  "saude-scene_11_almoco_equipe-6": {
   "arquivo": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
-  "linha": 261,
+  "linha": 263,
   "hora": "13:52",
   "quem": null,
-  "fala": "Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.",
+  "fala": "O almoço termina com a Daiana raspando o fundo do potinho de pudim. Do outro lado da mesa, alguém ainda tenta negociar uma colherada.",
   "cena": {
    "bg": "escritorio_interior_tarde_ocupado"
   },
@@ -5124,10 +5123,10 @@
  },
  "saude-scene_12_especificacao_requisitos-3": {
   "arquivo": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
-  "linha": 60,
+  "linha": 72,
   "hora": "14:00",
   "quem": null,
-  "fala": "1 de 4 · Qual problema pesa mais neste requisito?",
+  "fala": "Duas pessoas vão programar isso, cada uma no seu canto. Em que ponto a conta delas pode sair diferente?",
   "cena": {
    "developer_requirements": "mesa neutral",
    "bg": "escritorio_tarde_bancada"
@@ -5160,10 +5159,10 @@
  },
  "saude-scene_12_especificacao_requisitos-6": {
   "arquivo": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
-  "linha": 198,
+  "linha": 199,
   "hora": "14:20",
   "quem": "Daiana",
-  "fala": "Deixa eu inspecionar também? Requisito estranho ou fora do padrão a gente corta antes de complicar pro time!",
+  "fala": "Deixa eu dar uma olhada! Se tiver algum requisito estranho ou fora do padrão, ainda dá tempo de tirar antes de dar trabalho pra equipe.",
   "cena": {
    "planos_sombra": "p1290_1340",
    "developer_requirements": "mesa thinking",
@@ -5174,10 +5173,10 @@
  },
  "saude-scene_12_especificacao_requisitos-7": {
   "arquivo": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
-  "linha": 247,
+  "linha": 282,
   "hora": "14:30",
   "quem": "Emily",
-  "fala": "Pedido novo, e chegou na hora certa. Que tal você escrever esse? Um requisito e um critério de aceitação, usando o checklist.",
+  "fala": "Pedido novo, e chegou na hora certa! Quer escrever esse? Um requisito e um critério de aceitação, usando o checklist.",
   "cena": {
    "planos_sombra": "p730_905",
    "developer_requirements": "mesa thinking",
@@ -5190,7 +5189,7 @@
   "linha": 10,
   "hora": "19:05",
   "quem": null,
-  "fala": "É sexta, fim de tarde. Já em casa, você tira o notebook da mochila.",
+  "fala": "É sexta à noite. Já em casa, você tira o notebook da mochila.",
   "cena": {
    "bg": "quarto_noite"
   },
@@ -5292,10 +5291,10 @@
  },
  "saude-scene_14_discussao_arquitetura-4": {
   "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
-  "linha": 115,
+  "linha": 116,
   "hora": "09:21",
   "quem": "Heitor",
-  "fala": "E vamos detalhar no banco: índices para CPF, datas de exame e campo ativo para facilitar buscas rápidas. Versionamento de registros é essencial para histórico clínico!",
+  "fala": "No banco, eu quero índice pra CPF e pra data de exame, e um campo ativo, pra busca ficar rápida. E versão em cada registro, porque em histórico clínico a gente não apaga nada por cima.",
   "cena": {
    "developer_project": "thinking",
    "planos_sombra": "p850_1288 p1080_1106 p1280_1158 p1590_1496",
@@ -5338,10 +5337,10 @@
  },
  "saude-scene_14_discussao_arquitetura-7": {
   "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
-  "linha": 215,
+  "linha": 224,
   "hora": "14:25",
   "quem": "Joseph",
-  "fala": "Com o efeito e a prioridade anotados, a equipe sabe o que está assumindo.",
+  "fala": "Tá anotado o que muda e o que vem primeiro. Agora a equipe sabe no que tá entrando.",
   "cena": {
    "bg": "escritorio_tarde_quadro",
    "quadro_cena": "",
@@ -5374,10 +5373,10 @@
  },
  "saude-scene_15_aniversario_surpresa-3": {
   "arquivo": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
-  "linha": 18,
+  "linha": 19,
   "hora": "15:05",
   "quem": "Lucas",
-  "fala": "Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?",
+  "fala": "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?",
   "cena": {
    "planos_sombra": "p540_1304 p1120_1222",
    "developer_ai": "positive",
@@ -5432,10 +5431,10 @@
  },
  "saude-scene_16_reuniao_gerenciamento-1": {
   "arquivo": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
-  "linha": 11,
+  "linha": 13,
   "hora": "09:08",
   "quem": null,
-  "fala": "O novo dia começa com o time reunido em torno do quadro branco. A luz da manhã invade a sala enquanto todos ajeitam seus blocos de anotações e cafés.",
+  "fala": "Pouco depois das nove, o sol bate bem no meio do quadro branco. Você inclina a cabeça para ler a primeira linha. Do outro lado da mesa, mais duas cabeças se inclinam.",
   "cena": {
    "bg": "escritorio_interior_manha_ocupado"
   },
@@ -5443,10 +5442,10 @@
  },
  "saude-scene_16_reuniao_gerenciamento-2": {
   "arquivo": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
-  "linha": 19,
+  "linha": 26,
   "hora": "09:08",
   "quem": "Robert",
-  "fala": "Vamos revisar nosso cronograma e discutir riscos do projeto. Gerenciar bem o tempo e priorizar as tarefas é tão importante quanto codar.",
+  "fala": "Bom dia, gente. Vamos rever o cronograma e os riscos do projeto? Eu sei que vocês querem voltar pro código, mas decidir o que vem primeiro é tão importante quanto programar.",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
    "developer_management": "serious",
@@ -5457,10 +5456,10 @@
  },
  "saude-scene_16_reuniao_gerenciamento-3": {
   "arquivo": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
-  "linha": 29,
+  "linha": 36,
   "hora": "09:08",
   "quem": "Robert",
-  "fala": "Uma mudança desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação na próxima rodada, como combinamos com a Dra. Michelle. Sem data prometida.",
+  "fala": "Mudou uma coisa desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação, na próxima rodada, como a gente combinou com a Dra. Michelle. Data ninguém prometeu.",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
    "developer_management": "serious",
@@ -5485,10 +5484,10 @@
  },
  "saude-scene_16_reuniao_gerenciamento-5": {
   "arquivo": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
-  "linha": 116,
+  "linha": 130,
   "hora": "09:08",
   "quem": "Robert",
-  "fala": "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois.",
+  "fala": "Agora, na prática: pra primeira entrega, a equipe dá conta de dois itens. Só dois.",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
    "developer_management": "serious",
@@ -5513,10 +5512,10 @@
  },
  "saude-scene_16_reuniao_gerenciamento-7": {
   "arquivo": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
-  "linha": 192,
+  "linha": 215,
   "hora": "14:30",
   "quem": "Daiana",
-  "fala": "Não esqueçam: registrar tudo no nosso wiki ajuda muito quem entrar depois. Documentação de gestão é qualidade também!",
+  "fala": "Põe tudo lá no wiki, gente! Quem chegar depois precisa entender como a gente decidiu esses prazos. Pra mim, documentação de gestão também conta na qualidade.",
   "cena": {
    "planos_sombra": "p820_1167",
    "bg": "escritorio_interior_tarde_ocupado",
@@ -5575,10 +5574,10 @@
  },
  "saude-scene_17_tarde_estudos_tecnicos-5": {
   "arquivo": "game/story/intermissoes/saude/s05.rpy",
-  "linha": 146,
+  "linha": 147,
   "hora": "17:40",
   "quem": null,
-  "fala": "Quatro da tarde no ambulatório. A sala de espera está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.",
+  "fala": "A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.",
   "cena": {
    "bg": "",
    "servico_local": ""
@@ -5587,10 +5586,10 @@
  },
  "saude-scene_17b_resumos_ia-1": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 32,
+  "linha": 31,
   "hora": "14:10",
   "quem": "Dra. Nathalia",
-  "fala": "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Fiz os resumos do grupo de quarta num chat de IA, viu? Catorze, em dez minutos. Eu costumo levar a noite inteira.",
+  "fala": "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Eu fiz os resumos do grupo de quarta num chat de IA. Catorze, em dez minutos! Eu costumo levar a noite inteira.",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
    "bg": "escritorio_tarde_bancada",
@@ -5647,10 +5646,10 @@
  },
  "saude-scene_17b_resumos_ia-5": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 145,
+  "linha": 151,
   "hora": "14:10",
   "quem": "Lucas",
-  "fala": "E aí, Ana? O que você diz para ela fazer hoje?",
+  "fala": "E aí, qual é a primeira coisa que ela faz hoje?",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
    "bg": "escritorio_tarde_bancada",
@@ -5662,10 +5661,10 @@
  },
  "saude-scene_17b_resumos_ia-6": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 80,
+  "linha": 79,
   "hora": "16:20",
   "quem": "Lucas",
-  "fala": "Entrou na lista de pedidos futuros. Não muda a entrega deste mês, mas agora está escrito.",
+  "fala": "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito.",
   "cena": {
    "developer_ai": "positive",
    "planos_sombra": "p540_1304 p1120_1222",
@@ -5687,10 +5686,10 @@
  },
  "saude-scene_18_codificacao_implementacao-2": {
   "arquivo": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
-  "linha": 24,
+  "linha": 23,
   "hora": "09:14",
   "quem": "Joseph",
-  "fala": "Vamos direto ao ponto, Ana. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!",
+  "fala": "Vamos direto ao ponto. Eu preciso conseguir ler esse código depois, e ele tem que rodar bem e ser seguro. Se travar, me chama. Só não me vem com gambiarra nem com copia e cola!",
   "cena": {
    "developer_test": "enthusiastic",
    "planos_sombra": "p730_905 p1290_1340",
@@ -5701,10 +5700,10 @@
  },
  "saude-scene_18_codificacao_implementacao-3": {
   "arquivo": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
-  "linha": 33,
+  "linha": 32,
   "hora": "09:14",
   "quem": null,
-  "fala": "Você revisa o layout da tela de cadastro de paciente, planejando cada campo e interação conforme os requisitos levantados. Essa interface será seu desafio do dia!",
+  "fala": "Nome, documento, data de nascimento, nome da mãe. No papel eram quatro linhas. Na tela, cada uma quer saber o que acontece se ficar em branco.",
   "cena": {
    "developer_test": "confident",
    "planos_sombra": "p730_905 p1290_1340",
@@ -5754,10 +5753,10 @@
  },
  "saude-scene_19_testes_seguranca-1": {
   "arquivo": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
-  "linha": 14,
+  "linha": 13,
   "hora": "09:10",
   "quem": null,
-  "fala": "Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.",
+  "fala": "Nove e dez da manhã. Na mesa de testes, Daiana já abriu o checklist. Ao lado dela, Mateus confere quem pode entrar no sistema.",
   "cena": {
    "bg": "escritorio_interior_manha_ocupado"
   },
@@ -5857,10 +5856,10 @@
  },
  "saude-scene_20_deploy_final-3": {
   "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
-  "linha": 98,
+  "linha": 120,
   "hora": "12:50",
   "quem": "Lucas",
-  "fala": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+  "fala": "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!",
   "cena": {
    "developer_ai": "cafe positive",
    "bg": "empresa_cafe_tarde_balcao"
@@ -5883,10 +5882,10 @@
  },
  "saude-scene_20_deploy_final-5": {
   "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
-  "linha": 159,
+  "linha": 190,
   "hora": "13:30",
   "quem": "Emily",
-  "fala": "(no viva-voz) Pode ficar tranquila, Dra. Michelle! A equipe está conferindo tudo, logo estará no ar!",
+  "fala": "(no viva-voz) Pode ficar tranquila, Dra. Michelle! A gente tá conferindo tudo, daqui a pouco tá no ar!",
   "cena": {
    "planos_sombra": "p640_1522 p1290_1340",
    "developer_project": "thinking",
@@ -5908,10 +5907,10 @@
  },
  "saude-scene_20_deploy_final-7": {
   "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
-  "linha": 226,
+  "linha": 290,
   "hora": "13:38",
   "quem": "Robert",
-  "fala": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
+  "fala": "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto.",
   "cena": {
    "planos_sombra": "p340_1468 p640_1194 p880_1112 p1110_1167 p1450_1441",
    "bg": "escritorio_interior_tarde_ocupado",
@@ -5926,10 +5925,10 @@
  },
  "saude-scene_21_avaliacao_final-1": {
   "arquivo": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
-  "linha": 13,
+  "linha": 12,
   "hora": "08:42",
   "quem": null,
-  "fala": "O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.",
+  "fala": "No último dia, dá para ouvir o clique do mouse lá do fundo do escritório. Na parede, o primeiro slide da apresentação aparece, some e aparece de novo.",
   "cena": {
    "bg": "escritorio_interior_manha_ocupado"
   },
@@ -5940,7 +5939,7 @@
   "linha": 16,
   "hora": "08:42",
   "quem": "Robert",
-  "fala": "Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!",
+  "fala": "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!",
   "cena": {
    "developer_management": "serious",
    "planos_sombra": "p540_1304",
@@ -5950,10 +5949,10 @@
  },
  "saude-scene_21_avaliacao_final-3": {
   "arquivo": "game/story/intermissoes/saude/s08.rpy",
-  "linha": 11,
+  "linha": 12,
   "hora": "09:30",
   "quem": "Robert",
-  "fala": "A apresentação está pronta. Até o almoço, cada um faz o que precisa.",
+  "fala": "A apresentação tá pronta. Até o almoço, cada um faz o que precisar.",
   "cena": {
    "developer_management": "serious",
    "planos_sombra": "p540_1304",
@@ -5989,10 +5988,10 @@
  },
  "saude-scene_21_avaliacao_final-6": {
   "arquivo": "game/story/intermissoes/saude/s08.rpy",
-  "linha": 48,
+  "linha": 49,
   "hora": "11:20",
   "quem": "Emily",
-  "fala": "Agora vai. Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra.",
+  "fala": "Agora vai! Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra.",
   "cena": {
    "developer_requirements": "enthusiastic",
    "bg": "escritorio_interior_manha_ocupado",
@@ -6013,10 +6012,10 @@
  },
  "startup-st_01_chegada-2": {
   "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
-  "linha": 46,
+  "linha": 51,
   "hora": "09:15",
   "quem": "Otávio",
-  "fala": "Prazer, Ana. Cuido da API, da infraestrutura e de tudo que guarda dado de alguém.",
+  "fala": "Prazer. Eu cuido da API, da infraestrutura e de tudo que guarda dado de alguém.",
   "cena": {
    "bg": "startup_coworking_aberto",
    "st_techlead": "neutral",
@@ -6027,10 +6026,10 @@
  },
  "startup-st_01_chegada-3": {
   "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
-  "linha": 82,
+  "linha": 89,
   "hora": "09:15",
   "quem": "Lorena",
-  "fala": "Oi, Ana, prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.",
+  "fala": "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela.",
   "cena": {
    "bg": "startup_coworking_chegada",
    "st_mentora": "neutral",
@@ -6041,10 +6040,10 @@
  },
  "startup-st_01_chegada-4": {
   "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
-  "linha": 98,
+  "linha": 105,
   "hora": "09:30",
   "quem": null,
-  "fala": "Na tela da esquerda, a lista de outubro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.",
+  "fala": "Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.",
   "cena": {
    "st_mobile": "thinking",
    "vn_emotes": "",
@@ -6056,10 +6055,10 @@
  },
  "startup-st_01_chegada-5": {
   "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
-  "linha": 125,
+  "linha": 135,
   "hora": "10:05",
   "quem": "Tainá",
-  "fala": "Hoje são 800 estudantes no beta. A nota nas lojas está em 3,4.",
+  "fala": "Hoje são 800 estudantes no beta, e a nota nas lojas tá em 3,4.",
   "cena": {
    "bg": "startup_coworking_chegada",
    "vn_emotes": "",
@@ -6070,10 +6069,10 @@
  },
  "startup-st_01_chegada-6": {
   "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
-  "linha": 147,
+  "linha": 156,
   "hora": "10:50",
   "quem": "Tainá",
-  "fala": "E você, Ana? O que mais chamou sua atenção até agora?",
+  "fala": "E você? O que mais te chamou a atenção até agora?",
   "cena": {
    "coworking_conteudo": "",
    "st_mobile": "neutral",
@@ -6097,10 +6096,10 @@
  },
  "startup-st_02_reuniao_ciclo-2": {
   "arquivo": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
-  "linha": 17,
+  "linha": 16,
   "hora": "10:00",
   "quem": "Vinícius",
-  "fala": "Pessoal, dois minutos, prometo! Ana, né? Vinícius, CEO. Boas-vindas à revolução do trocado!",
+  "fala": "Pessoal, dois minutinhos, prometo! E você chegou agora, né? Eu sou o Vinícius, o CEO. Boas-vindas à revolução do trocado!",
   "cena": {
    "bg": "casarao_reuniao_dia",
    "st_ceo": "neutral"
@@ -6112,7 +6111,7 @@
   "linha": 60,
   "hora": "10:20",
   "quem": "Tainá",
-  "fala": "Esse é o nosso quadro. Cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto.",
+  "fala": "Esse é o nosso quadro. São cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto.",
   "cena": {
    "st_kanban": "",
    "quadro_cena": "",
@@ -6125,7 +6124,7 @@
   "linha": 74,
   "hora": "10:35",
   "quem": "Otávio",
-  "fala": "Deixa eu pôr um pé no freio. Startup tem fama de pular etapa: especificação nunca, teste depois.",
+  "fala": "Deixa eu pôr o pé no freio um instante. Startup tem fama de pular etapa: especificação ninguém faz, e o teste fica pra depois.",
   "cena": {
    "cenario_meio": "",
    "quadro_cena": "",
@@ -6153,10 +6152,10 @@
  },
  "startup-st_02_reuniao_ciclo-6": {
   "arquivo": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
-  "linha": 100,
+  "linha": 101,
   "hora": "10:55",
   "quem": "Tainá",
-  "fala": "Para a equipe, o que é um MVP?",
+  "fala": "E aí, pra gente, o que é um MVP?",
   "cena": {
    "cenario_meio": "",
    "quadro_cena": "",
@@ -6225,10 +6224,10 @@
  },
  "startup-st_03_casa_sem1-6": {
   "arquivo": "game/story/rota_startup/st_03_casa_sem1.rpy",
-  "linha": 92,
+  "linha": 93,
   "hora": "20:25",
   "quem": "Rafa",
-  "fala": "Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu.",
+  "fala": "Pô, por isso que eu controlo tudo numa planilha. App nenhum acerta! Na planilha, se der errado, pelo menos o erro é meu.",
   "cena": {
    "bg": "cozinha_noite_mesa",
    "npc_roommate": "retorno_positive"
@@ -6250,10 +6249,10 @@
  },
  "startup-st_04_preparacao-2": {
   "arquivo": "game/story/rota_startup/st_04_preparacao.rpy",
-  "linha": 27,
+  "linha": 25,
   "hora": "09:30",
   "quem": "Lorena",
-  "fala": "Bom dia, Ana! Juntei tudo o que o beta mandou até agora: avaliações da loja e mensagens do suporte. São 37.",
+  "fala": "Bom dia! Juntei tudo que o pessoal do beta mandou até agora, avaliação da loja e mensagem do suporte. Deu 37.",
   "cena": {
    "bg": "startup_coworking_parede",
    "planos_sombra": "p760_1176",
@@ -6267,7 +6266,7 @@
   "linha": 43,
   "hora": "09:40",
   "quem": "Lorena",
-  "fala": "Cada fonte mostra um pedaço. A avaliação diz o que irritou. A métrica diz quantos foram embora. A conversa diz por quê.",
+  "fala": "Cada uma mostra um pedaço, né? Pelas avaliações eu sei o que irritou o pessoal. No painel eu vejo quantos foram embora. Agora, pra saber por que foram, eu preciso conversar com eles.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "quadro_cena": "",
@@ -6282,7 +6281,7 @@
   "linha": 51,
   "hora": "09:40",
   "quem": "Lorena",
-  "fala": "Oxe! Aconteceu com você também? Então é mais uma evidência. E com horário e lugar, que é o que quase nenhuma avaliação traz.",
+  "fala": "Oxe, aconteceu com você também? Então é mais uma evidência! E com horário e lugar, que quase nenhuma avaliação traz.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "quadro_cena": "",
@@ -6346,10 +6345,10 @@
  },
  "startup-st_05_entrevista-3": {
   "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
-  "linha": 82,
+  "linha": 80,
   "hora": "14:20",
   "quem": "Bia",
-  "fala": "Tipo assim: eu estava no ônibus, voltando do campus. Lancei o almoço, R$ 20, que foi o prato feito do restaurante perto do bloco.",
+  "fala": "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. R$ 20, do prato feito lá perto do bloco.",
   "cena": {
    "st_estudante": "sentada",
    "cenario_meio": "",
@@ -6404,10 +6403,10 @@
  },
  "startup-st_06_classificacao-2": {
   "arquivo": "game/story/rota_startup/st_06_classificacao.rpy",
-  "linha": 30,
+  "linha": 29,
   "hora": "10:00",
   "quem": "Lorena",
-  "fala": "E tem um motivo prático para separar, Ana. Cada tipo vira um teste diferente.",
+  "fala": "E separar tem um motivo bem prático: cada tipo a gente testa de um jeito.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "quadro_cena": "",
@@ -6434,10 +6433,10 @@
  },
  "startup-st_06_classificacao-4": {
   "arquivo": "game/story/rota_startup/st_06_classificacao.rpy",
-  "linha": 154,
+  "linha": 148,
   "hora": "13:40",
   "quem": "Lorena",
-  "fala": "Estou lendo suas anotações da entrevista. Estão boas. Só uma coisa aqui me pegou.",
+  "fala": "Tô lendo suas anotações da entrevista. Ficaram boas! Só teve uma coisa aqui que me pegou.",
   "cena": {
    "bg": "startup_coworking_mesa_tarde",
    "cenario_meio": "",
@@ -6447,10 +6446,10 @@
  },
  "startup-st_06_classificacao-5": {
   "arquivo": "game/story/rota_startup/st_06_classificacao.rpy",
-  "linha": 166,
+  "linha": 160,
   "hora": "13:40",
   "quem": "Lorena",
-  "fala": "Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo.",
+  "fala": "Claro. Eu volto no que ela contou e escrevo só o que dá pra ver acontecendo.",
   "cena": {
    "bg": "startup_coworking_mesa_tarde",
    "cenario_meio": "",
@@ -6460,10 +6459,10 @@
  },
  "startup-st_06_classificacao-6": {
   "arquivo": "game/story/rota_startup/st_06_classificacao.rpy",
-  "linha": 204,
+  "linha": 199,
   "hora": "15:35",
   "quem": "Tainá",
-  "fala": "Olha que bonito. De um lado, o que é necessidade confirmada. Do outro, o que ainda é aposta.",
+  "fala": "Olha que bonito! De um lado tá o que é necessidade confirmada, do outro o que ainda é aposta.",
   "cena": {
    "planos_sombra": "p1080_1176 p1420_1451",
    "quadro_cena": "",
@@ -6514,10 +6513,10 @@
  },
  "startup-st_07_social-4": {
   "arquivo": "game/story/rota_startup/st_07_social.rpy",
-  "linha": 47,
+  "linha": 65,
   "hora": "17:40",
   "quem": "Davi",
-  "fala": "Pô, foi aos 17. Uma calculadora de nota: você botava as provas e ela dizia quanto faltava para passar.",
+  "fala": "Pô, eu tinha 17 anos. Era uma calculadora de nota: você botava as provas e ela dizia quanto faltava pra passar.",
   "cena": {
    "bg": "cafe_casarao_mesinha",
    "cenario_meio": "",
@@ -6528,10 +6527,10 @@
  },
  "startup-st_07_social-5": {
   "arquivo": "game/story/rota_startup/st_07_social.rpy",
-  "linha": 82,
+  "linha": 100,
   "hora": "18:05",
   "quem": "Davi",
-  "fala": "Outra coisa que aprendi aqui: testo também no celular mais barato da loja. É nele que os engasgos aparecem primeiro.",
+  "fala": "Outra coisa que eu aprendi aqui foi testar também no celular mais barato da loja. É nele que o app engasga primeiro.",
   "cena": {
    "bg": "cafe_casarao_mesinha",
    "cenario_meio": "",
@@ -6566,10 +6565,10 @@
  },
  "startup-st_08_casa_sem2-3": {
   "arquivo": "game/story/intermissoes/startup/s02.rpy",
-  "linha": 201,
+  "linha": 245,
   "hora": "17:00",
   "quem": "Bia",
-  "fala": "Ah. Nem percebi que fiz isso.",
+  "fala": "Ah... Nem percebi que eu fiz isso. Eu abri a lista e ainda peguei o caderno, foi?",
   "cena": {
    "bg": "bandejao_universitario_tarde_ocupado",
    "st_estudante": "thinking",
@@ -6592,10 +6591,10 @@
  },
  "startup-st_08_casa_sem2-5": {
   "arquivo": "game/story/rota_startup/st_08_casa_sem2.rpy",
-  "linha": 69,
+  "linha": 75,
   "hora": "19:25",
   "quem": "Otávio",
-  "fala": "(mensagem) Perfeito. Com horário, um bug deixa de ser fantasma. Vou cruzar com os registros e te chamo quando tiver uma resposta.",
+  "fala": "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta.",
   "cena": {
    "bg": "quarto_noite",
    "st_techlead": "portrait"
@@ -6604,10 +6603,10 @@
  },
  "startup-st_08_casa_sem2-6": {
   "arquivo": "game/story/rota_startup/st_08_casa_sem2.rpy",
-  "linha": 87,
+  "linha": 94,
   "hora": "20:20",
   "quem": null,
-  "fala": "Você fecha o notebook. Na última página, uma frase escrita à mão: \"Perguntar pela última vez em que aconteceu.\"",
+  "fala": "Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. \"Posso ver onde você anota?\"",
   "cena": {
    "bg": "quarto_noite"
   },
@@ -6641,10 +6640,10 @@
  },
  "startup-st_09_historias-3": {
   "arquivo": "game/story/rota_startup/st_09_historias.rpy",
-  "linha": 51,
+  "linha": 54,
   "hora": "09:35",
   "quem": null,
-  "fala": "Qual história vai para o cartão?",
+  "fala": "O começo e o fim são iguais nas três: \"Como estudante, quero... para voltar a confiar no total.\" O que vai no meio?",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "st_mobile": "neutral",
@@ -6657,10 +6656,10 @@
  },
  "startup-st_09_historias-4": {
   "arquivo": "game/story/rota_startup/st_09_historias.rpy",
-  "linha": 125,
+  "linha": 119,
   "hora": "10:30",
   "quem": null,
-  "fala": "Na tela da esquerda, a lista de outubro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.",
+  "fala": "Na tela da esquerda, a lista de janeiro: total de R$ 100, dois almoços de R$ 20, livros e transporte. Cada linha tem uma lixeira.",
   "cena": {
    "st_prototipo": "",
    "st_mentora": "neutral",
@@ -6671,10 +6670,10 @@
  },
  "startup-st_09_historias-5": {
   "arquivo": "game/story/rota_startup/st_09_historias.rpy",
-  "linha": 136,
+  "linha": 132,
   "hora": "10:55",
   "quem": "Bia",
-  "fala": "(mensagem) Égua, ficou bonito! Mas tipo assim: e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus.",
+  "fala": "(mensagem) Égua, ficou bonito! Mas e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus.",
   "cena": {
    "st_estudante": "portrait",
    "st_mobile": "sentado",
@@ -6686,10 +6685,10 @@
  },
  "startup-st_09_historias-6": {
   "arquivo": "game/story/rota_startup/st_09_historias.rpy",
-  "linha": 225,
+  "linha": 220,
   "hora": "11:35",
   "quem": "Tainá",
-  "fala": "Bom trabalho, Ana. Do post-it ao cartão pronto numa manhã.",
+  "fala": "Mandou bem! Numa manhã só, a gente foi do post-it ao cartão pronto.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "st_mobile": "neutral",
@@ -6713,10 +6712,10 @@
  },
  "startup-st_10_almoco-2": {
   "arquivo": "game/story/rota_startup/st_10_almoco.rpy",
-  "linha": 20,
+  "linha": 21,
   "hora": "12:30",
   "quem": "Tainá",
-  "fala": "Chegou na hora, Ana! Pega um prato antes que o Davi repita pela terceira vez.",
+  "fala": "Chegou na hora! Pega um prato antes que o Davi repita pela terceira vez.",
   "cena": {
    "bg": "copa_casarao_almoco",
    "st_mentora": "neutral",
@@ -6738,10 +6737,10 @@
  },
  "startup-st_10_almoco-4": {
   "arquivo": "game/story/rota_startup/st_10_almoco.rpy",
-  "linha": 46,
+  "linha": 49,
   "hora": "12:30",
   "quem": "Otávio",
-  "fala": "Veja bem: em 2004 eu ajudei a construir um internet banking por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta.",
+  "fala": "Veja bem, em 2004 eu ajudei a fazer um internet banking que funcionava por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta.",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -6771,10 +6770,10 @@
  },
  "startup-st_10_almoco-6": {
   "arquivo": "game/story/rota_startup/st_10_almoco.rpy",
-  "linha": 136,
+  "linha": 138,
   "hora": "13:05",
   "quem": "Lorena",
-  "fala": "Primeiro, o total certo. Segundo, gente voltando. Terceiro, aí sim, o fundo.",
+  "fala": "Vamos acertar esse total primeiro e ver se o pessoal volta a usar o app. Aí sim a gente tem o que mostrar pro fundo.",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -6787,10 +6786,10 @@
  },
  "startup-st_11_inspecao-1": {
   "arquivo": "game/story/rota_startup/st_11_inspecao.rpy",
-  "linha": 17,
+  "linha": 16,
   "hora": "14:00",
   "quem": null,
-  "fala": "Quarta à tarde. A luz entra laranja pelas janelas em arco e deixa os post-its com cor de bala.",
+  "fala": "Quarta à tarde. A luz entra pelas janelas em arco e deixa os post-its com cor de bala.",
   "cena": {
    "bg": "startup_coworking_tarde"
   },
@@ -6798,10 +6797,10 @@
  },
  "startup-st_11_inspecao-2": {
   "arquivo": "game/story/rota_startup/st_11_inspecao.rpy",
-  "linha": 29,
+  "linha": 28,
   "hora": "14:00",
   "quem": "Lorena",
-  "fala": "Checklist curto, quatro perguntas. Primeiro: falta alguma coisa? Segundo: dá para entender de dois jeitos?",
+  "fala": "O checklist é curtinho, são quatro perguntas. Primeira: falta alguma coisa? Segunda: dá pra entender de dois jeitos?",
   "cena": {
    "bg": "startup_coworking_mesa_tarde",
    "st_mentora": "neutral",
@@ -6857,10 +6856,10 @@
  },
  "startup-st_11_inspecao-6": {
   "arquivo": "game/story/rota_startup/st_11_inspecao.rpy",
-  "linha": 192,
+  "linha": 188,
   "hora": "19:00",
   "quem": "Lorena",
-  "fala": "Por hoje é isso. Amanhã o Davi recebe uma especificação que dá para testar linha por linha.",
+  "fala": "Por hoje chega! Amanhã o Davi recebe uma especificação que dá pra testar linha por linha.",
   "cena": {
    "bg": "startup_coworking_noite",
    "planos_sombra": "p600_1100",
@@ -6927,10 +6926,10 @@
  },
  "startup-st_13_arquitetura-2": {
   "arquivo": "game/story/rota_startup/st_13_arquitetura.rpy",
-  "linha": 40,
+  "linha": 42,
   "hora": "10:00",
   "quem": "Otávio",
-  "fala": "Veja bem. Começa no celular. O app guarda cada lançamento num banco local, dentro do aparelho. Por isso a Bia consegue lançar o bandejão mesmo sem sinal.",
+  "fala": "Veja bem, começa no celular. O app guarda cada lançamento num banco local, dentro do aparelho mesmo. É por isso que a Bia consegue lançar o bandejão até sem sinal.",
   "cena": {
    "bg": "startup_coworking_parede",
    "quadro_cena": "",
@@ -6940,10 +6939,10 @@
  },
  "startup-st_13_arquitetura-3": {
   "arquivo": "game/story/rota_startup/st_13_arquitetura.rpy",
-  "linha": 81,
+  "linha": 92,
   "hora": "10:25",
   "quem": "Otávio",
-  "fala": "Então, Ana. Como você evitaria o gasto duplicado?",
+  "fala": "Então me diz: como você evitaria o gasto duplicado?",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
    "st_mobile": "thinking",
@@ -6955,10 +6954,10 @@
  },
  "startup-st_13_arquitetura-4": {
   "arquivo": "game/story/rota_startup/st_13_arquitetura.rpy",
-  "linha": 185,
+  "linha": 196,
   "hora": "14:30",
   "quem": "Vinícius",
-  "fala": "Time! Acabei de sair da reunião com o fundo. Eles amaram a história da Bia!",
+  "fala": "Time! Acabei de sair da reunião com o fundo, e eles amaram a história da Bia!",
   "cena": {
    "bg": "startup_coworking_tarde",
    "st_ceo": "neutral"
@@ -6982,10 +6981,10 @@
  },
  "startup-st_13_arquitetura-6": {
   "arquivo": "game/story/rota_startup/st_13_arquitetura.rpy",
-  "linha": 263,
+  "linha": 273,
   "hora": "15:05",
   "quem": "Tainá",
-  "fala": "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.",
+  "fala": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -7000,7 +6999,7 @@
   "linha": 20,
   "hora": "18:30",
   "quem": null,
-  "fala": "Sexta-feira, fim de tarde. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.",
+  "fala": "Sexta-feira, começo da noite. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.",
   "cena": {
    "bg": "startup_terraco_noite"
   },
@@ -7008,10 +7007,10 @@
  },
  "startup-st_14_comemoracao-2": {
   "arquivo": "game/story/rota_startup/st_14_comemoracao.rpy",
-  "linha": 28,
+  "linha": 39,
   "hora": "18:30",
   "quem": "Vinícius",
-  "fala": "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui.",
+  "fala": "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui!",
   "cena": {
    "bg": "startup_terraco_noite",
    "planos_sombra": "p640_1374",
@@ -7021,10 +7020,10 @@
  },
  "startup-st_14_comemoracao-3": {
   "arquivo": "game/story/rota_startup/st_14_comemoracao.rpy",
-  "linha": 80,
+  "linha": 95,
   "hora": "19:10",
   "quem": "Lorena",
-  "fala": "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?",
+  "fala": "Tô feliz, juro. Mas ter mil cadastros não quer dizer que tem mil pessoas usando. Cadê a evidência de que elas voltam?",
   "cena": {
    "planos_sombra": "p760_1354 p1330_1444 p1590_902 p1790_868",
    "st_mobile": "neutral",
@@ -7051,10 +7050,10 @@
  },
  "startup-st_14_comemoracao-5": {
   "arquivo": "game/story/rota_startup/st_14_comemoracao.rpy",
-  "linha": 145,
+  "linha": 162,
   "hora": "20:40",
   "quem": "Otávio",
-  "fala": "Startup cansa, viu. Dá vontade de provar alguma coisa virando a noite.",
+  "fala": "Startup cansa, viu. Dá uma vontade de provar alguma coisa virando a noite...",
   "cena": {
    "bg": "startup_terraco_mureta",
    "st_techlead": "mureta",
@@ -7079,7 +7078,7 @@
   "linha": 38,
   "hora": "09:30",
   "quem": "Tainá",
-  "fala": "A importação ficou como investigação, como combinamos: não ocupa vaga. O protótipo do consentimento é coisa de uma tarde.",
+  "fala": "A importação ficou como investigação, então não ocupa vaga. O protótipo do consentimento a gente faz numa tarde.",
   "cena": {
    "bg": "casarao_reuniao_quadro",
    "cenario_meio": ""
@@ -7102,7 +7101,7 @@
  },
  "startup-st_15_gestao-4": {
   "arquivo": "game/story/rota_startup/st_15_gestao.rpy",
-  "linha": 164,
+  "linha": 170,
   "hora": "11:20",
   "quem": null,
   "fala": "O painel aparece no telão: cadastros subindo depois da festa dos mil. Ao lado, a retenção de 30 dias, parada em 22%.",
@@ -7156,7 +7155,7 @@
   "linha": 37,
   "hora": "10:00",
   "quem": null,
-  "fala": "Na tela da esquerda, a lista do mês: total de R$ 100,00 e o almoço de R$ 20,00 no topo. Na da direita, a caixa que pergunta \"Excluir Almoço, R$ 20,00?\", com os botões Cancelar e Excluir.",
+  "fala": "Na tela da esquerda, a lista do mês: total de R$ 100,00 e dois almoços de R$ 20,00 no topo. Na da direita, a caixa que pergunta \"Excluir Almoço, R$ 20,00?\", com os botões Cancelar e Excluir.",
   "cena": {
    "bg": "startup_coworking_janela",
    "tela_app": ""
@@ -7179,10 +7178,10 @@
  },
  "startup-st_16_codificacao-4": {
   "arquivo": "game/story/rota_startup/st_16_codificacao.rpy",
-  "linha": 93,
+  "linha": 94,
   "hora": "10:40",
   "quem": "Davi",
-  "fala": "Vermelho é bom nessa hora, viu? Prova que o teste testa alguma coisa.",
+  "fala": "Nessa hora, vermelho é bom! Prova que o teste testa alguma coisa.",
   "cena": {
    "bg": "startup_coworking_janela",
    "cenario_meio": "",
@@ -7192,10 +7191,10 @@
  },
  "startup-st_16_codificacao-5": {
   "arquivo": "game/story/rota_startup/st_16_codificacao.rpy",
-  "linha": 146,
+  "linha": 158,
   "hora": "14:00",
   "quem": "Davi",
-  "fala": "Seu PR tá na minha fila. Mas antes: abri o meu, da fila de sincronização. Cada lançamento sai do celular com um id único, e o servidor ignora repetição.",
+  "fala": "Seu PR tá na minha fila. Mas, antes, eu abri o meu, da fila de sincronização. Cada lançamento sai do celular com um id único, e o servidor ignora o que vier repetido.",
   "cena": {
    "bg": "startup_coworking_janela_tarde",
    "st_techlead": "neutral",
@@ -7220,10 +7219,10 @@
  },
  "startup-st_16_codificacao-7": {
   "arquivo": "game/story/rota_startup/st_16_codificacao.rpy",
-  "linha": 262,
+  "linha": 272,
   "hora": "17:10",
   "quem": "Lorena",
-  "fala": "Cheguei! Tava no primeiro teste de usabilidade com os calouros. O segundo é sexta, e tem cadeira para você.",
+  "fala": "Cheguei! Tava no primeiro teste de usabilidade com o pessoal do primeiro ano. O segundo é sexta, e tem cadeira pra você.",
   "cena": {
    "bg": "startup_coworking_tarde",
    "st_qualidade": "neutral"
@@ -7232,10 +7231,10 @@
  },
  "startup-st_16_codificacao-8": {
   "arquivo": "game/story/rota_startup/st_16_codificacao.rpy",
-  "linha": 288,
+  "linha": 313,
   "hora": "18:00",
   "quem": "Lorena",
-  "fala": "Excluí o almoço de R$ 20 com a rede lenta: o total foi para R$ 80. Toquei em Excluir e cancelei: o almoço ficou e o total ficou em R$ 100.",
+  "fala": "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço ficou lá, e o total continuou em R$ 100.",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -7250,7 +7249,7 @@
   "linha": 38,
   "hora": "14:00",
   "quem": "Vinícius",
-  "fala": "Duas noites, meu! Eu descrevia, a IA escrevia, eu testava. O nome é \"Caiu?\". Ele avisa quando a bolsa cai na conta.",
+  "fala": "Duas noites, meu! Eu descrevia, a IA escrevia, e eu testava. O nome é \"Caiu?\", e ele avisa quando a bolsa cai na conta.",
   "cena": {
    "bg": "startup_coworking_janela",
    "cenario_meio": ""
@@ -7290,10 +7289,10 @@
  },
  "startup-st_16b_duas_noites-4": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 89,
+  "linha": 97,
   "hora": "14:00",
   "quem": "Otávio",
-  "fala": "A lista está aberta para quem tiver o link. O que você faria agora, Ana?",
+  "fala": "A lista tá aberta pra quem tiver o link. O que você faria agora?",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -7305,11 +7304,11 @@
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-5": {
-  "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 196,
+  "arquivo": "game/story/rota_startup/st_aviso.rpy",
+  "linha": 44,
   "hora": "16:10",
   "quem": "Vinícius",
-  "fala": "Que o telefone delas ficou aberto desde quarta à noite. Que já fechou. E que, se alguém ligar falando da bolsa, não sou eu.",
+  "fala": "O resto eu já escrevi. Só não consigo começar. Como é que se começa um negócio desses?",
   "cena": {
    "bg": "startup_coworking_manha",
    "planos_sombra": "p600_1100 p990_1111",
@@ -7345,10 +7344,10 @@
  },
  "startup-st_17_testes_seguranca-2": {
   "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
-  "linha": 35,
+  "linha": 43,
   "hora": "09:00",
   "quem": "Lorena",
-  "fala": "Segundo, o meio: alguns testes de integração, com o app falando com a API de verdade. É onde aparece o id repetido chegando duas vezes.",
+  "fala": "Segundo, o meio: alguns testes de integração, com o app falando com a API de verdade. É onde a gente pega o id repetido chegando duas vezes.",
   "cena": {
    "bg": "startup_coworking_chegada",
    "st_techlead": "sentado",
@@ -7359,10 +7358,10 @@
  },
  "startup-st_17_testes_seguranca-3": {
   "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
-  "linha": 43,
+  "linha": 58,
   "hora": "09:00",
   "quem": null,
-  "fala": "Como testar o pico do início do semestre?",
+  "fala": "Como montar o teste de carga?",
   "cena": {
    "bg": "startup_coworking_chegada",
    "st_techlead": "sentado",
@@ -7373,10 +7372,10 @@
  },
  "startup-st_17_testes_seguranca-4": {
   "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
-  "linha": 80,
+  "linha": 90,
   "hora": "10:40",
   "quem": "Otávio",
-  "fala": "Limite de conexões. Exatamente o que eu temia. Melhor descobrir hoje do que na quarta que vem.",
+  "fala": "Limite de conexões, era bem isso que eu temia. Melhor descobrir hoje do que na quarta que vem.",
   "cena": {
    "bg": "startup_coworking_chegada",
    "st_techlead": "sentado",
@@ -7401,10 +7400,10 @@
  },
  "startup-st_17_testes_seguranca-6": {
   "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
-  "linha": 139,
+  "linha": 146,
   "hora": "11:05",
   "quem": "Bia",
-  "fala": "(mensagem) Oi! Tipo assim: uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?",
+  "fala": "(mensagem) Oi! Uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?",
   "cena": {
    "st_estudante": "portrait",
    "cenario_meio": "",
@@ -7416,10 +7415,10 @@
  },
  "startup-st_17_testes_seguranca-7": {
   "arquivo": "game/story/intermissoes/startup/s07.rpy",
-  "linha": 168,
+  "linha": 200,
   "hora": "12:00",
   "quem": "Bia",
-  "fala": "Senta aqui, dá pra ver a fila inteira daqui. É o melhor camarote do campus.",
+  "fala": "Senta aqui, que dá pra ver a fila inteira. É o melhor camarote do campus.",
   "cena": {
    "bg": "bandejao_universitario_tarde_ocupado",
    "st_estudante": "neutral",
@@ -7429,10 +7428,10 @@
  },
  "startup-st_17_testes_seguranca-8": {
   "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
-  "linha": 211,
+  "linha": 223,
   "hora": "15:20",
   "quem": "Lorena",
-  "fala": "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
+  "fala": "Achei uma! Lancei o bandejão, R$ 4,50, em modo avião, e depois liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
   "cena": {
    "bg": "startup_coworking_janela_tarde",
    "vn_emotes": "",
@@ -7454,10 +7453,10 @@
  },
  "startup-st_18_lancamento-2": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 36,
+  "linha": 43,
   "hora": "09:00",
   "quem": null,
-  "fala": "Como liberar a 1.0?",
+  "fala": "Quando a loja aprovar, a exclusão nova liga pra 10% das pessoas. Que sinal você espera pra aumentar?",
   "cena": {
    "planos_sombra": "p510_1043 p750_1363 p990_1111",
    "st_mobile": "neutral",
@@ -7472,7 +7471,7 @@
   "linha": 91,
   "hora": "11:20",
   "quem": "Lorena",
-  "fala": "Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia.",
+  "fala": "Oxe, mas já tá lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada, por causa da pergunta da Bia.",
   "cena": {
    "st_mobile": "sentado",
    "cenario_meio": "",
@@ -7495,11 +7494,11 @@
   "percurso": "startup"
  },
  "startup-st_18_lancamento-5": {
-  "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 167,
+  "arquivo": "game/story/rota_startup/st_tunel.rpy",
+  "linha": 19,
   "hora": "14:20",
   "quem": null,
-  "fala": "Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.",
+  "fala": "Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi leva o celular da demo com as duas mãos, como quem carrega um bolo.",
   "cena": {
    "bg": "transito_tarde"
   },
@@ -7507,10 +7506,10 @@
  },
  "startup-st_18_lancamento-6": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 184,
+  "linha": 195,
   "hora": "15:00",
   "quem": "Vinícius",
-  "fala": "Time! Faltam vinte minutos. Somos a quarta startup. Eu tô ótimo. Tô ótimo, né?",
+  "fala": "Time! Faltam vinte minutos, e a gente é a quarta startup. Eu tô ótimo. Tô ótimo, né?",
   "cena": {
    "st_estudante": "neutral",
    "cenario_meio": "",
@@ -7522,10 +7521,10 @@
  },
  "startup-st_18_lancamento-7": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 271,
+  "linha": 281,
   "hora": "15:25",
   "quem": "Vinícius",
-  "fala": "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41% para 57%. E 312 estudantes fecharam o último mês com o total conferido.",
+  "fala": "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou no beta, a retenção semanal subiu de 41% pra 57%. E 312 estudantes fecharam o último mês com o total conferido!",
   "cena": {
    "demoday_slide": "",
    "bg": "demo_day_auditorio",
@@ -7536,10 +7535,10 @@
  },
  "startup-st_18_lancamento-8": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 303,
+  "linha": 312,
   "hora": "15:25",
   "quem": "Bia",
-  "fala": "Oi. Eu sou a Bia, faço Engenharia Ambiental e sou bolsista.",
+  "fala": "Oi! Eu sou a Bia, faço Engenharia Ambiental e sou bolsista.",
   "cena": {
    "demoday_slide": "",
    "bg": "demo_day_coxia",

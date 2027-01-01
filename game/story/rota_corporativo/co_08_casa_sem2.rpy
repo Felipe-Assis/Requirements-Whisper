@@ -7,16 +7,14 @@ label co_08_casa_sem2:
     $ set_available('all')
     if im_retorno_apresentado(2):
         $ time_at_least(19, 10)
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Sexta à noite. Em casa, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas.{/i}"
     else:
         $ set_time(20, 0)
 
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         play sound "audio/effects/bus.ogg"
         "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
@@ -26,9 +24,8 @@ label co_08_casa_sem2:
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada
 
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
     scene bg quarto_noite_mesa
@@ -50,14 +47,14 @@ label co_08_casa_sem2:
     call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44
     show co_dev portrait at retrato_remoto
     with dissolve
-    co_dev "(mensagem) Olha o que eu fiz kkk"
+    co_dev "(mensagem) olha o que eu fiz kkk"
     $ papo_guardar("co_dev", "chega:co_s2_moldura")
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada. A plaquinha de baixo está em branco.{/i}"
     $ conversa_entregar("co_dev", "co_s2_moldura:foto", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. A plaquinha está em branco"), lida=True)
-    co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
+    co_dev "(mensagem) já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]"
     $ papo_guardar("co_dev", "co_s2_moldura:2")
 
-    co_dev "(mensagem) Só a plaquinha ainda dá pra mudar. O que eu escrevo nela?"
+    co_dev "(mensagem) só a plaquinha ainda dá pra mudar. O que vc escreveria nela?"
     $ papo_guardar("co_dev", "co_s2_moldura:3")
 
     # Jorge responde no grupo: em particular, seria mais uma conversa que chega sozinha na semana.
@@ -68,14 +65,14 @@ label co_08_casa_sem2:
             $ co_placa_kaua = "tombado"
             $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Patrimônio tombado”"))
             $ add_friendship_point("co_dev", 1)
-            co_dev "(mensagem) kkkkk exatamente. Só com RFC e escolta armada."
+            co_dev "(mensagem) kkkkk exatamente! Só com RFC e escolta armada"
             $ papo_guardar("co_dev", "co_s2_moldura:4")
 
         "“Era para trocar na semana seguinte”":
             $ co_placa_kaua = "semana"
             $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Era para trocar na semana seguinte”"))
             $ add_friendship_point("co_legado", 1)
-            co_dev "(mensagem) kkkk aposto que era isso mesmo. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma"
+            co_dev "(mensagem) kkkk aposto que era isso msm. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma"
             $ papo_guardar("co_dev", "co_s2_moldura:4")
             $ conversa_entregar("grupo_corporativo", "co_s2_placa", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Era para trocar na semana seguinte”"), lida=True)
             hide co_dev
@@ -120,7 +117,7 @@ label co_08_casa_sem2:
     $ advance_minutes(5 if co_placa_kaua == "semana" else 15)
     "{i}Antes de dormir, você pega o celular de novo.{/i}"
     call momento_mudei_de_numero from _momento_numero_corporativo
-    "Quem será que ainda está online?"
+    "Só de ver o nome do [NOME_CO_DEV] no Papo, você lembra da moldura dourada em volta daquele aviso."
 
     call screen contacts_screen
 
@@ -128,19 +125,12 @@ label co_08_casa_sem2:
     pause 0.8
     window show
 
-    "{i}Na faculdade, levantar requisitos parecia perguntar o que as pessoas querem. Esta semana mostrou outra coisa: primeiro, perguntar o que aconteceu.{/i}"
+    "{i}Você lembra das aulas de requisitos. Na época, parecia que era só perguntar o que as pessoas queriam. Esta semana, o pedido só fez sentido depois que o [NOME_CO_SOLICITANTE] contou o que aconteceu com o Wellington.{/i}"
     "{i}Você fecha o notebook e apaga a luz.{/i}"
     $ set_time(22, 0)
 
-    scene black
-    show ultima_imagem co_2
-    with fade
-
-    window hide
-    pause 1.0
-    window show
-
-    "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
+    call fecha_semana("co_2") from _fecha_co_08_casa_sem2
+    "{i}Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como.{/i}"
     hide ultima_imagem
     with dissolve
 

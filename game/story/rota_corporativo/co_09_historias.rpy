@@ -7,7 +7,6 @@ label co_09_historias:
     $ set_available("co_legado", "co_qualidade", "co_supervisora", "co_solicitante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg compasso_escritorio_manha_ocupado
     with fade
 
@@ -19,7 +18,7 @@ label co_09_historias:
     $ corp_foco("co_mentora", 1.12, t=3.2)
     "{i}[NOME_CO_MENTORA] já está na mesa redonda perto da janela, com o caderno vinho e duas canetas de cores diferentes.{/i}"
 
-    co_mentora "Bom dia! Vamos por partes: hoje a gente pega a conversa e transforma em especificação."
+    co_mentora "Bom dia! Abre aí as anotações da entrevista. Hoje a gente vai usar o que vocês ouviram para escrever a especificação."
     $ cam25_sai()
     co_mentora "Lembra do episódio do [NOME_CO_SOLICITANTE], né? O notebook do Wellington sem VPN, três ligações e um dia de campo perdido."
 
@@ -81,27 +80,29 @@ label co_09_historias:
     show co_mentora mesa_thinking at corp_mesa(740, 235, 0.34)
     co_mentora "Agora a parte que mais importa: como é que a gente sabe que essa história ficou pronta? Que critério você escreveria?"
 
-    menu (tipo="trabalho", questao="co_ok_criterio"):
-        "Qual critério verifica a história?"
-        "A pessoa solicitante deve receber atendimento de qualidade.":
+    hide co_dev
+    show co_mentora mesa_thinking at corp_mesa(1560, 235, 0.34)
+    show screen leitura_papel(_("A história"), _("Como solicitante, quero consultar o estado e a solução registrada do meu chamado, para não precisar ligar para a central."), _("Resolvido. Solução: em branco."), rotulo=_("Chamado 48213, hoje no SGC"), largura=CO_PAPEL)
+    with corte_de_plano
+    menu (tipo="trabalho", questao="co_ok_criterio", coluna=CO_OPCOES):
+        "Dado um chamado Em atendimento, quando o suporte registra a solução e resolve, o que o teste confere?"
+        "A central recebe o aviso de Resolvido.":
             $ co_erro("co_ok_criterio")
-            co_mentora "É um objetivo importante, mas não diz o que observar no sistema. Quem for testar vai olhar para onde? Cada pessoa ia aprovar por um motivo diferente."
-        "O atendente deve conseguir clicar no botão Resolver.":
+            co_mentora "Aí quem fica sabendo é a central. O [NOME_CO_SOLICITANTE] continua ligando para perguntar."
+        "A consulta mostra Resolvido e quem atendeu.":
             $ co_erro("co_ok_criterio")
-            co_mentora "Só que clicar não garante o que o [NOME_CO_SOLICITANTE] vai ver do outro lado. No 48213, alguém também clicou em Resolver."
-        "Dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta do solicitante mostra Resolvido e o texto registrado." (ajuda=True, orientacao=_("O critério identifica estado inicial, ação do suporte e o que o solicitante deve ver. Essa sequência permite executar o caso e comparar tanto o status quanto o texto da solução.")):
+            co_mentora "Ele ia saber quem atendeu e continuar sem saber o que foi feito."
+        "A consulta mostra Resolvido e a solução." (ajuda=True, orientacao=_("O critério identifica estado inicial, ação do suporte e o que o solicitante deve ver. Essa sequência permite executar o caso e comparar tanto o status quanto o texto da solução.")):
             $ co_acerto("co_ok_criterio")
-            show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
+            show co_mentora mesa_neutral at corp_mesa(1560, 235, 0.34)
             co_mentora "Muito bom! Tem a situação inicial, a ação e um resultado que qualquer pessoa confere na tela. Dá para aprovar ou reprovar sem discussão."
 
     if not co_ok_criterio:
-        co_mentora "Um critério precisa dizer três coisas: de onde a gente parte, o que acontece e o que dá para conferir no fim."
-        menu (tipo="trabalho", questao="co_ok_criterio"):
-            "O que falta para verificar?"
-            "Registrar a situação inicial, a ação e o resultado que o solicitante confere." (ajuda=True, orientacao=_("O critério identifica estado inicial, ação do suporte e o que o solicitante deve ver. Essa sequência permite executar o caso e comparar tanto o status quanto o texto da solução.")):
-                show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
-                co_mentora "Então fica assim: dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta mostra Resolvido e o texto registrado."
-                co_mentora "Agora qualquer pessoa da equipe testa do mesmo jeito. Você chegou lá!"
+        call co_caso_criterio from _co_caso_criterio
+    hide screen leitura_papel
+    show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
+    show co_dev mesa_thinking at corp_mesa(1215, 225, 0.32)
+    with corte_de_plano
 
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.32)
     $ corp_foco("co_dev", 1.16)
@@ -116,7 +117,7 @@ label co_09_historias:
         "E se o atendente tentar resolver sem descrever a solução?"
         "Preencho automaticamente com 'Resolvido', para não atrasar o atendimento.":
             $ co_erro("co_ok_caso_limite")
-            co_mentora "Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] ia abrir a consulta e ler \"Resolvido: Resolvido\". É o chamado 48213 de novo, com outra roupa."
+            co_mentora "Olha o que o [NOME_CO_SOLICITANTE] ia ler na consulta. \"Resolvido: Resolvido\". Ele ia continuar sem saber o que fizeram, igualzinho ao que aconteceu no chamado 48213."
         "Mantenho Em atendimento, peço a descrição e confirmo com a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
             $ co_acerto("co_ok_caso_limite")
             show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
@@ -136,7 +137,7 @@ label co_09_historias:
     show co_mentora mesa_serious at corp_mesa(740, 235, 0.34)
     co_mentora "Só tem um porém: a rotina das 72 h fecha chamado de senha sem descrição nenhuma. Esse caso limite briga com ela."
     $ corp_foco("co_mentora", 1.18, t=2.2, desfoque=4.0)
-    co_mentora "Vou anotar para a inspeção de quinta. Hoje a gente não resolve, mas também não deixa sumir."
+    co_mentora "Vou pôr isso na pauta da inspeção de quinta. Se a gente não pode resolver hoje, pelo menos já fica anotado."
     show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
     $ cam25_sai()
     co_mentora "Guarda os três no notebook: a história, o critério e o caso limite. Você ainda vai voltar neles muitas vezes."
@@ -144,11 +145,10 @@ label co_09_historias:
 
     hide co_mentora
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg compasso_escritorio_telas_tarde
-    with fade
+    with passa_o_tempo
     $ set_time(14, 30)
 
     call co_placa_parede from _co09_placa_parede
@@ -200,7 +200,6 @@ label co_09_historias:
     $ set_time(17, 0)
     hide co_mentora
     hide co_dev
-    with dissolve
     scene bg compasso_escritorio_quadro_tarde
     show quadro_corp historias at corp_tela
     with corte_de_plano
@@ -209,3 +208,35 @@ label co_09_historias:
 
     $ cam25_sai()
     return
+
+
+label co_caso_criterio:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("A história"), _("Como solicitante, quero consultar o estado e a solução registrada do meu chamado, para não precisar ligar para a central."), _("Na consulta, desde 10h02: Em atendimento."), rotulo=_("Resolvido pelo atendente às 10h15"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_criterio.pergunta:
+    menu (tipo="trabalho", questao="co_ok_criterio", coluna=CO_OPCOES):
+        co_mentora "Faz de conta que o [NOME_CO_DEV] testou às 10h20, com o SGC no ar, e deu isto. Passou?"
+        "Passou: a solução foi registrada às 10h15.":
+            if leitura_errar("registro"):
+                jump co_caso_criterio.outra_vez
+            co_mentora "Foi, na tela do atendente. De que tela a história fala?"
+            jump co_caso_criterio.pergunta
+        "Falhou: a consulta parou nas 10h02." (ajuda=True, orientacao=_("O critério fala da consulta de quem abriu o chamado. Ela ainda mostra o estado anterior, mesmo com a solução já registrada na tela do atendente.")):
+            $ leitura_certo()
+        "Falta saber: quem abriu ainda não respondeu.":
+            if leitura_errar("resposta"):
+                jump co_caso_criterio.outra_vez
+            co_mentora "Eu gosto de ouvir quem abriu. Mas para esse critério basta olhar a consulta dessa pessoa."
+            jump co_caso_criterio.pergunta
+    show co_mentora mesa_neutral at corp_mesa(1560, 235, 0.34)
+    co_mentora "Falhou, e a gente nem precisou discutir. Com o critério de aceitação escrito, foi só olhar a hora na consulta."
+    return
+
+label co_caso_criterio.outra_vez:
+    if leitura_dica():
+        co_mentora "Olha a hora em cada tela. E lê de novo quem é que quer consultar."
+    else:
+        call leitura_lembrar from _co_caso_criterio_lembrar
+    jump co_caso_criterio.pergunta

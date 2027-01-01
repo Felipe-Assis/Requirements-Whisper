@@ -160,7 +160,7 @@ class CopaMundoTests(unittest.TestCase):
         self.rota = "saude"
         self.reg = {"acoes": [], "pagas": [], "minutos_usados": 0}
         noop = lambda *a, **k: None
-        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s,
+        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s, "gente_item_nome": lambda i: self.ns["FAVORES_HISTORIAS_ITENS"][i]["nome"],
             "current_route": lambda: self.rota,
             "route_contact_ids": lambda: [], "Transform": noop, "renpy": SimpleNamespace(image=noop, hide=noop,
             show_screen=noop, notify=noop, sound=SimpleNamespace(play=noop),
@@ -299,11 +299,11 @@ class CopaMundoTests(unittest.TestCase):
         def varal():
             return [f["favor_sala_bg"]("favor_aterro", 6) for self.store.game_hour in (9, 15, 20)]
         self.assertEqual(varal(), ["favor_aterro_abrigo", "favor_aterro_abrigo", "favor_aterro_abrigo_noite"])
-        antes = [f["favor_sala_bg"]("copa_mesa", 6) for self.store.game_hour in (9, 15, 20)]
-        self.assertEqual(antes, ["copa_aterro_dia", "copa_aterro_dia", "copa_aterro_noite"])
+        antes = [f["favor_sala_bg"]("copa_mesa", 6) for self.store.game_hour in (9, 15, 18, 20)]
+        self.assertEqual(antes, ["copa_aterro_dia", "copa_aterro_dia", "copa_aterro_poente", "copa_aterro_noite"])
         f["favor_iniciar"]("varal_chuva")
         f["favor_concluir"]("varal_chuva", "montagem_confirmada")
-        depois = [f["favor_sala_bg"]("copa_mesa", 6) for self.store.game_hour in (9, 15, 20)]
+        depois = [f["favor_sala_bg"]("copa_mesa", 6) for self.store.game_hour in (9, 15, 18, 20)]
         self.assertEqual(depois, antes, "a conclusão do Varal não muda o fundo da mesa")
         self.assertEqual(varal(), ["favor_aterro_abrigo_exposicao", "favor_aterro_abrigo_exposicao", "favor_aterro_abrigo_noite"])
 

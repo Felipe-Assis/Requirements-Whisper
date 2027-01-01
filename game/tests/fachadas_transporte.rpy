@@ -221,12 +221,13 @@ testsuite fachadas_transporte:
         $ config.with_callback = rw_ft_observar_transicao
         run Jump(cena[0])
         advance until eval cena[1] in (_last_say_what or "") timeout 12
-        assert eval (any(renpy._rw_ft_fades) if modo == (2, True) else not any(renpy._rw_ft_fades))
+        # As passagens de lugar seguem Transições, mesmo com Movimento na tela desligado.
+        assert eval any(renpy._rw_ft_fades) == (modo[0] != 0)
         assert eval (game_hour, game_minute) == cena[3]
         assert eval (energia_diaria, im_minutos) == renpy._rw_ft_custo and hud_local_dados() is None
         screenshot rw_insp.cap("r29_narrativa_" + cena[0] + "_" + ("normal" if modo == (2, True) else ("reduzido" if modo == (2, False) else "desligado")))
         advance until eval cena[2] in (_last_say_what or "") timeout 12
-        assert eval (any(renpy._rw_ft_chegadas) if modo == (2, True) else not any(renpy._rw_ft_chegadas))
+        assert eval any(renpy._rw_ft_chegadas) == (modo[0] != 0)
         assert eval (game_hour, game_minute) == cena[4]
         assert eval (energia_diaria, im_minutos) == renpy._rw_ft_custo
 

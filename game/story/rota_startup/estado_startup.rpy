@@ -44,6 +44,9 @@ default st_pareou_confirmacao = False
 default st_bug_adiado = False
 default st_incidente_sabado = False
 
+# P13: o brinde da semana 4 que a Lorena prometeu imprimir. Vale "mil", "time" ou "bug": o papel fica no notebook da mesa da semana 5 à 8.
+default st_brinde = None
+
 # None distingue quem não passou pela bancada de quem escolheu A.
 default st_candidata_original = None
 default st_rafa_resultado = None
@@ -79,19 +82,25 @@ init python:
 
     def st_liberar_granago():
         """Na aprovação da loja, na semana 8. O plantão decide se amplia."""
-        if not st_granago_revisao or st_granago_percentual:
+        if not st_granago_revisao or st_granago_percentual or st_plantao:
             return False
         store.st_granago_percentual = 10
         return True
 
     def st_versao_bia():
-        return st_granago_revisao if st_granago_percentual else None
+        """A 1.0 que a Bia recebeu. Desligar o botão na quarta não tira o aplicativo do ar."""
+        no_ar = st_granago_percentual or (st_plantao or {}).get("decisao")
+        return st_granago_revisao if no_ar else None
 
 default st_d02_mvp = False
 default st_d04_roteiro = False
 default st_d05_episodio = False
 default st_d05_ambiguidade = False
 default st_d05_conflito = False
+# st_01: o rascunho que a Tainá entrega na chegada e o que a pessoa notou nele
+# ("saiu", "igual" ou None para quem não mexeu ou não notou).
+default st_rascunho_uso = None
+default st_rascunho_notou = None
 default st_d06_funcional = False
 default st_d06_nao_funcional = False
 default st_d06_ideia = False
@@ -223,7 +232,7 @@ init 2 python:
 
     # Escrita livre (st_11, retomada na st_12).
     ST_ESCRITA_ID = "st_escrita_valor"
-    ST_ESCRITA_PEDIDO = _("A estudante precisa corrigir o valor de um gasto. O novo valor deve ser maior que zero; ao confirmar, a lista e o total do mês devem refletir a alteração.")
+    ST_ESCRITA_PEDIDO = _("A Bia lançou o bandejão por R$ 45,00 em vez de R$ 4,50. O que o aplicativo precisa permitir? O novo valor deve ser maior que zero.")
 
     # Planejamento da st_15: 2 de 4 itens; ST_PLANO_NECESSARIOS são índices.
     ST_PLANO_ITENS = [

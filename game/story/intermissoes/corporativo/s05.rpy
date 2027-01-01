@@ -9,8 +9,6 @@
 # Descansar tem label por semana (im_corporativo_s5_descansar_*).
 
 label im_corporativo_abertura_5:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, três da tarde. A RFC voltou da [NOME_CO_QUALIDADE] com dois comentários pequenos, e a baia inteira respira.{/i}"
     "{i}Tem novidade no mapa: a sala do CAB, no 15º andar. A [NOME_CO_QUALIDADE] passa a tarde lá.{/i}"
     if energia_exaustao():
@@ -166,12 +164,12 @@ label im_corporativo_s5_conversar_co_mentora:
             co_mentora "Dorme mesmo. Você cortou uma lista de quatro itens para dois, isso cansa."
     if co_plano_cobertura == 2:
         co_mentora "Eu vi que você cortou o tema de cores sem dó."
-        co_mentora "Você olhou para o problema do [NOME_CO_SOLICITANTE] e decidiu por ele."
+        co_mentora "Você lembrou do que o [NOME_CO_SOLICITANTE] contou na entrevista e escolheu o que ia ajudar no caso dele."
     else:
         show co_mentora thinking at corp_pos(700, 0.60)
         co_mentora "O plano de segunda não fechou de primeira, e tudo bem. Me conta: o que você olhou primeiro, os itens ou o problema?"
         "{i}Você admite que olhou os itens.{/i}"
-        co_mentora "Vamos por partes, então: primeiro o problema que apareceu na entrevista, depois o item que resolve."
+        co_mentora "Da próxima vez, lembra do problema que eles contaram na entrevista. Aí olha a lista e vê qual item ajuda a resolver aquilo."
     show co_mentora neutral at corp_pos(700, 0.60)
     $ corp_foco("co_mentora", 1.20, t=1.8)
     co_mentora "Semana que vem você mexe no fechamento. Pergunta bastante para o [NOME_CO_LEGADO], que ele gosta mais do que admite."
@@ -295,7 +293,7 @@ label im_corporativo_s5_ajudar_co_qualidade:
 # ---------------- Descansar ----------------
 
 label im_corporativo_s5_descansar_cafe:
-    "{i}No café do térreo, o atendente já sabe o seu pedido. Coado, sem açúcar, xícara grande.{/i}"
+    "{i}No café do térreo, o atendente levanta duas xícaras para você escolher. Você aponta a grande e pede um coado sem açúcar.{/i}"
     "{i}Você senta perto da porta giratória.{/i}"
     if energia_cansaco():
         "{i}A semana pesa nos ombros. Você fecha os olhos com a xícara entre as mãos, e o atendente baixa o volume do rádio.{/i}"
@@ -307,7 +305,7 @@ label im_corporativo_s5_descansar_refeitorio:
     "{i}O refeitório está vazio a esta hora. Só a máquina de chá faz barulho.{/i}"
     "{i}Você senta de frente para a janela. A baía está parada, cor de cobre.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara, e você acorda com a marca da manga no rosto.{/i}"
+        "{i}Você apoia a testa no braço. Dez minutos depois, passa a mão no rosto e sente até a costura da manga marcada na bochecha.{/i}"
     else:
         "{i}Você não abre o notebook. Fica olhando uma barca atravessar até sumir atrás do morro.{/i}"
     return

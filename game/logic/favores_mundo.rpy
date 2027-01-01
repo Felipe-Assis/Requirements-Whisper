@@ -203,7 +203,7 @@ init 6 python:
         (a exposição entra como camada, em localidade_camadas_visita)."""
         if poi_id != "copa_mesa":
             return None
-        return "copa_aterro_" + ("noite" if time_period() == "noite" else "dia")
+        return "copa_aterro_" + ("noite" if time_period() == "noite" else "poente" if sol_baixo() else "dia")
 
     def _favor_sala_bg_dia(poi_id, semana):
         if poi_id in ("favor_aterro", "copa_mesa") and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
@@ -324,12 +324,12 @@ init 6 python:
         ],
         "favor_mercado_atelie": [
             # A imagem inclui outra cadeira; mostrar na leitura evita duplicar o móvel do fundo.
-            ("peca", "peca_cadeira_original", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
+            ("peca", "peca_cadeira_original", "objetos", None, (190, 240), _("Peça da Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and not _fetapa("concurso_joice", "confirmar"),
-             lambda: _("A peça de Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
-            ("peca", "peca_cadeira_simplificada", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
+             lambda: _("A peça da Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
+            ("peca", "peca_cadeira_simplificada", "objetos", None, (190, 240), _("Peça da Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and _fetapa("concurso_joice", "confirmar"),
-             lambda: _("A versão simplificada de Joice, sem o recorte removido. A decisão final foi dela.")),
+             lambda: _("A versão simplificada da Joice, sem o recorte removido. A decisão final foi dela.")),
             ("manequim", "manequim_peca", "objetos", None, (260, 400), _("Manequim com a peça"),
              lambda: _fetapa("concurso_joice", "confirmar"),
              lambda: _("O manequim mostra a peça simplificada para a apresentação combinada. Autorização de retrato não foi necessária.")),
@@ -367,7 +367,7 @@ init 6 python:
         "favor_republica_cozinha": [
             ("salgado", "salgado_saco", "objetos", (230, 641), (159, 159), _("Saco de salgado em cima da mesa"),
              lambda: ladeira_salgado_em_casa(),
-             lambda: _("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de Rafa: ‘Falei que não era pra espalhar. Espalhei.’")),
+             lambda: __("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de {nome}: ‘Falei que não era pra espalhar. Espalhei.’").format(nome=NOME_NPC_ROOMMATE)),
             ("panela", "jantar_panela_funda", "objetos", (602, 505), (104, 86), _("Panela funda"),
              lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
              lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),
@@ -460,6 +460,9 @@ init 6 python:
         if composto is None:
             return None
         if _fe("foto_joice", "local") == "cafe" and nome in FAVORES_ASSET_COMPOSTOS_CAFE:
+            # A folha guarda o tempo do passeio. Saves anteriores só tinham a janela com chuva.
+            if _fe("foto_joice", "cg_cafe") in ("j2_cafe_seco", "j2_cafe_seco_noite"):
+                nome += "_seco"
             composto = FAVORES_ASSET_COMPOSTOS_CAFE[nome]
         pasta, pecas = composto
         caminhos = tuple(_favor_caminho(pasta, peca) for peca in pecas)
@@ -524,7 +527,9 @@ init 6 python:
 
     def favor_documento_corpo(item_id):
         registro = _favor_itens()[item_id]
-        base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        base = gente_item_nome(item_id)
+        if item_id == "feira_receita" and gente_visto("receita_guto"):
+            return gente_receita_corpo(base)
         if item_id == "copa_casos":
             return copa_documento()
         if item_id == "folha_prova":
@@ -549,24 +554,37 @@ init 6 python:
         documentos = []
         for item_id, registro in _favor_itens().items():
             if registro["estado"] == "documento" and item_id in FAVORES_HISTORIAS_ITENS:
-                documentos.append({"id": "favor_doc_" + item_id, "titulo": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
+                documentos.append({"id": "favor_doc_" + item_id, "titulo": gente_item_nome(item_id),
                                    "origem": __(FAVORES[registro["favor"]]["titulo"]),
-                                   "estado": _("Recebido na semana {n}").format(n=registro["semana"]),
+                                   "estado": __("Recebido na semana {n}").format(n=registro["semana"]),
                                    "corpo": favor_documento_corpo(item_id)})
         return documentos
 
-    def favor_etapa_situacao(favor_id, etapa):
-        """Texto honesto da etapa: feita, aberta agora, aguardando ou fora da janela."""
+    def favor_semana_aberta():
+        """A primeira semana que ainda tem tempo livre para um favor: esta ou, se o dela já acabou, a próxima."""
+        semana = max(1, store.im_semana_atual or agenda_semana_visivel())
+        return semana + (not store.im_semana_atual and im_bloco_concluido(semana, "principal"))
+
+    def favor_etapa_situacao(favor_id, etapa, encerrado=False):
+        """Texto honesto da etapa: feita, por fazer ou fora da janela. "encerrado": sem uma etapa
+        anterior, que já passou, esta não abre mais."""
         a = favor_alvo("%s:%s" % (favor_id, etapa))
         info = favor_etapa_info(a)
         registro = _favor_ler(favor_id)
         janela = __("semana {a}").format(a=info["semana_min"]) if info["semana_min"] == info["semana_max"] else __("semanas {a} a {b}").format(a=info["semana_min"], b=info["semana_max"])
         if etapa in registro["etapas"]:
             return __("feita na semana {n}").format(n=registro["etapas"][etapa]["semana"])
-        semana = max(1, store.im_semana_atual or 1)
-        if semana > info["semana_max"]:
-            return __("a janela ({j}) já passou").format(j=janela)
+        if favor_semana_aberta() > info["semana_max"]:
+            return __("já passou · {j}").format(j=janela)
+        if encerrado:
+            return __("não abre mais · {j}").format(j=janela)
         return __("pendente · {j}").format(j=janela)
+
+    def favor_quem(favor_id):
+        """Quem pediu o favor. Quem só entra em algumas etapas fica de fora: a pessoa pode ainda não ter aparecido."""
+        gente = ["joice"] if favor_id in FAVORES_COM_JOICE + ("convite_joice",) else []
+        gente += [cid for cid, p in FAVORES_PESSOAS.items() if favor_id in p["favores"] and "etapas" not in p]
+        return mapa_lista_nomes([im_nome(cid) for cid in gente]) if gente else ""
 
     def favores_painel_dados():
         """Cartões do notebook: aceitos, andamento, objetos e devoluções. Só leitura."""
@@ -575,6 +593,7 @@ init 6 python:
             favor_id = item["id"]
             registro = _favor_ler(favor_id)
             etapas = encontro_etapas_texto() if favor_id == "convite_joice" else []
+            visiveis = []
             for etapa in (favor_etapas_ids(favor_id) if favor_id in FAVORES_HISTORIAS else ()):
                 if etapa == "relato" and "relato" not in registro["etapas"]:
                     continue
@@ -583,11 +602,17 @@ init 6 python:
                 # Com o favor concluído, a visita extra é convite no alto do cartão, não pendência.
                 if etapa == "continuidade" and registro["concluido"] and etapa not in registro["etapas"]:
                     continue
+                visiveis.append(etapa)
+            # Perdeu uma etapa e nenhuma outra pode abrir.
+            encerrado = (not registro["concluido"] and favor_proxima(favor_id) is None
+                         and any(e not in registro["etapas"] and favor_semana_aberta() > favor_etapa_info(favor_alvo("%s:%s" % (favor_id, e)))["semana_max"] for e in visiveis))
+            for etapa in visiveis:
                 titulo = next((e["titulo"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa), None) or FAVORES_ETAPAS_EXTRA[(favor_id, etapa)]["titulo"]
-                etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa)))
-            objetos = [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), favor_item_estado_texto(i)) for i in registro["itens"]
+                etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa, encerrado)))
+            objetos = [(gente_item_nome(i), favor_item_estado_texto(i)) for i in registro["itens"]
                        if i in _favor_itens() and i in FAVORES_HISTORIAS_ITENS]
-            item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos})
+            item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos, "quem": favor_quem(favor_id),
+                         "situacao": __("concluído") if registro["concluido"] else __("já passou") if encerrado else __("em andamento")})
             cartoes.append(item)
         return cartoes
 
@@ -661,11 +686,13 @@ init 6 python:
         pessoa = FAVORES_PESSOAS[cid]
         return alvo["favor"] in pessoa["favores"] and ("etapas" not in pessoa or alvo["etapa"] in pessoa["etapas"])
 
-    def favor_convivencia_ocupados(semana):
+    def favor_convivencia_ocupados(semana, sem_mural=False):
         ocupados = set()
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)
             if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
+                continue
+            if sem_mural and alvo == "robo:continuidade":
                 continue
             ocupados.update(cid for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a))
         return ocupados
@@ -681,7 +708,7 @@ init 6 python:
 
     FAVORES_ALVOS_PESSOAS = _favor_montar_alvos_pessoas()
 
-    def favor_locais(semana):
+    def favor_locais(semana, sem_mural=False):
         """{pessoa: POI} dos favores aceitos com etapa aberta. Cada pessoa fica num lugar só: durante uma
         etapa, onde ela acontece; fora dela, na primeira etapa aberta (a mostra vem antes da prova). O trio
         da copa fica na mesa quando nada o chama para outro lugar."""
@@ -694,6 +721,8 @@ init 6 python:
                 if ctx["favor"] in pessoa["favores"] and ("etapas" not in pessoa or ctx["etapa"] in pessoa["etapas"]):
                     locais[cid] = store.im_local
         for a, poi, pessoas in FAVORES_ALVOS_PESSOAS:
+            if sem_mural and a["favor"] == "robo" and a["etapa"] == "continuidade":
+                continue
             # O mapa consulta isto por sala: só os favores aceitos chegam à verificação da etapa.
             if favor_aceito(a["favor"]) and favor_etapa_bloqueio(a, semana) is None:
                 for cid in pessoas:
@@ -726,16 +755,16 @@ init 6 python:
         if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
             return presentes
         agenda = list((convivencia_agenda() if agenda is None else agenda).values())
-        passeando = {e["cid"] for e in agenda}
+        passeando = {cid: e["poi"] for e in agenda for cid in (e["cid"],) + e.get("junto", ())}
         presentes = [cid for cid in presentes if cid not in passeando]
-        presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)
+        presentes.extend(cid for cid, poi in passeando.items() if poi == poi_id)
         return presentes
 
     def favor_atividade(cid, poi_id, semana):
         """(ícone, frase) do balão: o título da primeira etapa aberta dessa pessoa no local."""
         if "convivencia_elegiveis" in globals():
             for encontro in convivencia_elegiveis(poi_id):
-                if encontro["cid"] == cid:
+                if cid in (encontro["cid"],) + encontro.get("junto", ()):
                     return ("conversando", __(encontro["atividade"]))
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)

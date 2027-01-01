@@ -1,0 +1,10 @@
+Boson Higgs Audio v3 is licensed under the Boson Higgs Audio v3 Research and Non-Commercial License, Copyright (c) Boson AI USA, Inc. All Rights Reserved.
+
+As falas das cenas deste jogo foram geradas com o Higgs Audio v3. O modelo não acompanha o jogo. A licença dele está em higgs-audio-v3.txt, nesta pasta.
+
+Powered by Stability AI
+This Stability AI Model is licensed under the Stability AI Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.
+
+Parte dos ambientes e efeitos deste jogo foi gerada com o Stable Audio 3 Small-SFX. O modelo não acompanha o jogo. A cópia do acordo está em StabilityAI-Community-License.txt (versão de 5 de julho de 2024), e a página oficial, em https://stability.ai/community-license-agreement.
+
+As quatro mensagens da Claire foram geradas com Maya1, da Maya Research (Apache 2.0), e decodificadas com SNAC 24 kHz, de Hubert Siuzdak (snac 1.2.1, MIT). Os modelos e o decodificador não acompanham o jogo.

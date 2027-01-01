@@ -9,10 +9,14 @@ default cenario_local_ativo = None
 
 init python:
     def cenario_cafe_luz(bg):
+        if bg.startswith(("empresa_exterior_", "fachada_instituto_", "favor_orla_", "praia_areia_")):
+            return bg.rsplit("_", 1)[0] + "_" + cenario_luz_externa()
         if bg.startswith("aterro_parque_"):
             return "aterro_parque_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "dia")
         if bg.startswith("startup_coworking_"):
             return "startup_coworking_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
+        if bg.startswith("startup_terraco_"):
+            return "startup_terraco_" + ("noite" if time_period() == "noite" else "poente" if sol_baixo() else "dia")
         if bg.startswith("cafe_esquina_") and bg != "cafe_esquina_chuva":
             return "cafe_esquina_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
         if bg.startswith("cafe_casarao_"):
@@ -38,7 +42,18 @@ init python:
     def cenario_cobrir(arquivo):
         if not arquivo or not renpy.loadable(arquivo):
             raise Exception("Cenário ainda não entregue: %s" % arquivo)
-        return Transform(arquivo, xysize=(1920, 1080), fit="cover")
+        return Transform(rw_vivo(arquivo), xysize=(1920, 1080), fit="cover")
+
+    def cenario_mostrar(fundo, montar=None):
+        """Troca a cena sem perder os atributos de bg lidos pelo piso, pela câmera e pelo mapa."""
+        imagem = montar(fundo) if montar else None
+        if fundo.startswith("images/cidade/"):
+            # As artes da rua são registradas com este prefixo, já com movimento e som.
+            fundo, imagem = "bg cidade_" + _cidade_nome(fundo), None
+        elif fundo.startswith("images/"):
+            fundo = "bg " + fundo.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        renpy.scene()
+        renpy.show(fundo, what=imagem)
 
     def clinica_enquadramento(padrao):
         return clinica_profissional if store.cenario_local_ativo in ("saude_recepcao", "saude_atendimento") else padrao
@@ -107,6 +122,8 @@ init python:
     def cenario_arquivo(local, minutos=None):
         periodo = cenario_periodo(minutos)
         if local == "praia_areia":
+            if sol_baixo(minutos):
+                return "images/evolucao/cidade/praia_areia_poente.webp"
             return "images/evolucao/cidade/praia_areia_%s.png" % periodo
         periodo = "noite" if periodo == "noite" else "dia"
         pasta = "campus" if local in ("biblioteca", "laboratorio") else "interiores"
@@ -118,8 +135,7 @@ init python:
         arquivo = cenario_arquivo(local)
         if not renpy.loadable(arquivo):
             raise Exception("Cenário ainda não entregue: " + arquivo)
-        renpy.scene()
-        renpy.show("bg", what=cenario_cobrir(arquivo))
+        cenario_mostrar(arquivo)
         store.cenario_local_ativo = local
         cenario_servico_mostrar()
 
@@ -141,20 +157,32 @@ init python:
             sufixo = "_noite"
         return "images/bg/transicao_%s%s.png" % (meio, sufixo)
 
+    def cenario_luz_externa():
+        return "poente" if sol_baixo() else time_period()
+
     def cenario_fachada(lugar):
         # Fachadas diurnas compartilhadas entre manhã/tarde; noite tem arte própria.
         if lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"):
-            periodo = "noite" if time_period() == "noite" else ("manha" if lugar == "republica" else "dia")
+            if lugar != "republica" and sol_baixo():
+                return "images/bg/%s_exterior_poente.webp" % lugar
+            periodo = "noite" if time_period() == "noite" else ("dia" if lugar != "republica" else "tarde" if sol_baixo() else "manha")
             return "images/bg/%s_exterior_%s.png" % (lugar, periodo)
         if lugar == "praca_campus" and "feira" in _favor_sala_bg_dia("favor_praca", store.im_semana_atual):
             return None
+        if lugar == "orla" and sol_baixo():
+            return "images/favores/bg/orla_poente.webp"
         if lugar in ("praca_campus", "orla"):
             return "images/favores/bg/%s_%s.png" % (lugar.split("_")[0], time_period())
         if lugar == "aterro":
-            return "images/bg/aterro_parque_%s.png" % ("dia" if time_period() == "manha" else time_period())
+            # A mesma luz da chegada até a saída: a arte da tarde é de sol baixo.
+            return "images/bg/%s.png" % cenario_cafe_luz("aterro_parque_dia")
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
-        return "images/bg/%s_%s.png" % (base, time_period()) if base else None
+        if base and lugar != "casarao" and sol_baixo():
+            return "images/bg/%s_poente.webp" % base
+        # A arte da tarde do casarão é de pôr do sol.
+        periodo = "manha" if lugar == "casarao" and time_period() == "tarde" and not sol_baixo() else time_period()
+        return "images/bg/%s_%s.png" % (base, periodo) if base else None
 
     def cenario_clinico(op):
         if current_route() != "saude":
@@ -179,7 +207,7 @@ init python:
             for bloco, registro in blocos.items():
                 for poi, acao, alvo in registro.get("acoes", []):
                     if acao in descricoes:
-                        visitas.append(_("Semana {n}: {visita}").format(n=semana, visita=descricoes[acao]))
+                        visitas.append(__("Semana {n}: {visita}").format(n=semana, visita=__(descricoes[acao])))
         if visitas:
             docs.append({"id": "cenarios_visitas", "titulo": _("Pausas e leituras"),
                          "origem": _("Tempo livre"), "estado": _("Memória das visitas, sem avaliação"),

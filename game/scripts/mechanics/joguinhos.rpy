@@ -59,7 +59,6 @@ init -1 python in jogos:
     # A tela do celular nos protótipos e onde ela fica no quadro de 1920 por 1080.
     W, H, PX, PY = 612, 1008, 144, 36
     PASTA = "images/evolucao/joguinhos/"
-    FONTE = "DejaVuSans-Bold.ttf"
     CANAIS = ("jogos_1", "jogos_2", "jogos_3", "jogos_4")
     # Cada arquivo de jogo põe aqui o que é dele: nova, passo, anda, eventos, anima, desenha, botoes, inicio e pronto.
     ARTE = python_dict()
@@ -254,7 +253,7 @@ init -1 python in jogos:
         if d is None:
             if len(_textos) > 600:
                 _textos.clear()
-            x = renpy.text.text.Text(t, style="_text", size=p, font=FONTE, color=cor, outlines=[(o, borda, 0, 0)] if borda else [],
+            x = renpy.text.text.Text(t, style="_text", size=p, font=store.gui.interface_text_font, bold=True, color=cor, outlines=[(o, borda, 0, 0)] if borda else [],
                 substitute=False, layout="nobreak")
             d = _textos[k] = (x, x.size()[0] - 2 * o)
         return d
@@ -482,7 +481,7 @@ init -1 python in jogos:
             """Toda saída passa por aqui: botão Sair, fim, outra rodada, carregar um save."""
             self.J = self.T = self.arte = self.pede = None
             self.jogo = self.modo = self.par = ""
-            self.para = self.gravou = self.parado = self.toque = self.quer = False
+            self.para = self.voltou = self.gravou = self.parado = self.toque = self.quer = False
             self.ac = self.ult = 0.0
             self.escrito = ""
             self.alvos = python_dict()
@@ -572,7 +571,7 @@ init -1 python in jogos:
         def pausa(self, v):
             if self.J is None or self.J.fase == "fim" or self.para == v:
                 return
-            self.para = v
+            self.para, self.voltou = v, not v
             self.solta()
             cala(True)
             del self.frases[:]
@@ -812,6 +811,9 @@ init -1 python in jogos:
                 raise renpy.IgnoreEvent()
 
         def _tts_all(self, raw=False):
+            if mesa.voltou and not mesa.parado:
+                # Quem volta da pausa já ouviu as regras ao começar: a leitura da tela acaba aqui, sem a coluna do lado.
+                return renpy.display.tts.TTSDone("")
             return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) + " " + __("Aperte Q para ouvir seus pontos.") if mesa.J is not None and not mesa.para else ""
 
         _tts = _tts_all
@@ -837,7 +839,7 @@ init -1 python in jogos:
 
         def _texto(self, i, t, cor):
             if self.d.get(i, (None,))[0] != t:
-                self.d[i] = (t, renpy.text.text.Text(t, style="_text", size=self.tam, font=FONTE, color=cor, substitute=False, xmaximum=self.largo))
+                self.d[i] = (t, renpy.text.text.Text(t, style="_text", size=self.tam, font=store.gui.interface_text_font, bold=True, color=cor, substitute=False, xmaximum=self.largo))
             return renpy.render(self.d[i][1], self.largo, 600, 0, 0)
 
         def render(self, w, h, st, at):
@@ -1128,7 +1130,7 @@ init python in jogos:
 default jogos_folha = None
 
 style jogos_t is _text:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
     size 27
     color "#1f2a44"
     layout "tex"
@@ -1139,7 +1141,8 @@ style jogos_b is _button:
     focus_mask None
 
 style jogos_b_text is jogos_t:
-    font "DejaVuSans-Bold.ttf"
+    font gui.interface_text_font
+    bold True
     textalign .5
     align (.5, .5)
 
@@ -1185,11 +1188,11 @@ screen jogos_quadro(titulo, c, dest=False):
         vbox:
             spacing 12
             xfill True
-            text titulo style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(35) color jogos.cor_titulo(c)
+            text titulo style "jogos_t" bold True size jogos.tam(35) color jogos.cor_titulo(c)
             transclude
 
 screen jogos_paragrafo(t, c, negrito=False, p=27):
-    text t style "jogos_t" size jogos.tam(p) color jogos.cor_texto(c) font ("DejaVuSans-Bold.ttf" if negrito else "DejaVuSans.ttf")
+    text t style "jogos_t" size jogos.tam(p) color jogos.cor_texto(c) bold negrito
 
 screen jogos_linhas(l, c, preco=False):
     vbox:
@@ -1202,11 +1205,11 @@ screen jogos_linhas(l, c, preco=False):
                 fixed:
                     yfit True
                     text a style "jogos_t" size jogos.tam(27) color jogos.cor_texto(c) xmaximum 740
-                    text b style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(27) color jogos.cor_titulo(c) xalign 1.0
+                    text b style "jogos_t" bold True size jogos.tam(27) color jogos.cor_titulo(c) xalign 1.0
             else:
                 hbox:
                     spacing 24
-                    text a style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(27) color jogos.cor_linha(c) min_width jogos.coluna(c) xmaximum jogos.coluna(c)
+                    text a style "jogos_t" bold True size jogos.tam(27) color jogos.cor_linha(c) min_width jogos.coluna(c) xmaximum jogos.coluna(c)
                     text b style "jogos_t" size jogos.tam(27) color jogos.cor_texto(c)
 
 screen jogos_mensagem(cid, em, falas, c):
@@ -1238,7 +1241,7 @@ screen jogos_topo(titulo, c):
             xpos 212
             xysize (360, 86)
             background jogos.Caixa(c.a, c.a, l=0)
-            text titulo style "jogos_t" font "DejaVuSans-Bold.ttf" size 38 color c.b align (.5, .5)
+            text titulo style "jogos_t" bold True size 38 color c.b align (.5, .5)
 
 screen jogos_jogar(c, foco=False):
     grid 2 1:
@@ -1326,7 +1329,7 @@ screen jogos_app(c):
             padding (20, 30, 20, 24)
             vbox:
                 spacing 16
-                text _("Joguinhos") style "jogos_t" font "DejaVuSans-Bold.ttf" size 46 color c.a xalign .5
+                text _("Joguinhos") style "jogos_t" bold True size 46 color c.a xalign .5
                 for n, x in enumerate(jogos.lista()):
                     $ tem = x in jogos_tem
                     button:
@@ -1348,7 +1351,7 @@ screen jogos_app(c):
                             vbox:
                                 yalign .5
                                 spacing 6
-                                text jogos.NOMES[x] style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(32) color c.a
+                                text jogos.NOMES[x] style "jogos_t" bold True size jogos.tam(32) color c.a
                                 text jogos.meu(x) style "jogos_t" size jogos.tam(26) color c.a
                                 text (__("Convite: %s, semana %s") % (jogos.nome(jogos.convite(x)[0]), jogos.COMECO[x])) style "jogos_t" size jogos.tam(26) color c.a
                 if not jogos.lista():
@@ -1365,7 +1368,7 @@ screen jogos_capa(j, c, parceiro, pausa, uma, direto):
         padding (22, 7, 22, 9)
         xalign .5
         ypos dict(frescobol=312, pombo=384, louca=276)[j]
-        text jogos.frase_capa(j) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.b
+        text jogos.frase_capa(j) style "jogos_t" bold True size jogos.tam(26) color c.b
     vbox:
         xpos 20
         xsize 572
@@ -1407,7 +1410,7 @@ screen jogos_capa(j, c, parceiro, pausa, uma, direto):
                                     xysize (174, 96)
                                     add Solid(("#bfe3dc", "#ffd9a0", "#ffc1ac")[k])
                                     add jogos.foto(cid, 174, 96)
-                                text (("✓ " if cid == par else "") + jogos.nome(cid)) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(25) color c.a xalign .5
+                                text (("✓ " if cid == par else "") + jogos.nome(cid)) style "jogos_t" bold True size jogos.tam(25) color c.a xalign .5
                     for k in range(3 - len(tres)):
                         null
         if jogos.acabou():
@@ -1432,7 +1435,7 @@ screen jogos_pausa(c):
         xsize 472
         yalign .5
         spacing 20
-        text _("Pausa") style "jogos_t" font "DejaVuSans-Bold.ttf" size 60 color c.b xalign .5
+        text _("Pausa") style "jogos_t" bold True size 60 color c.b xalign .5
         use jogos_botao(_("Continuar"), Function(jogos.mesa.pausa, False), c, pri=True, foco=True, nome="jogos_continuar")
         if not jogos.gasta():
             use jogos_botao(_("Começar de novo"), Function(jogos.de_novo), c, nome="jogos_de_novo")
@@ -1453,29 +1456,29 @@ screen jogos_fim(j, c, uma):
         vbox:
             xfill True
             spacing 4
-            text a.motivo(J) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.a xalign .5 textalign .5
+            text a.motivo(J) style "jogos_t" bold True size jogos.tam(26) color c.a xalign .5 textalign .5
             fixed:
                 ysize 92
-                text str(r.pts) style "jogos_t" font "DejaVuSans-Bold.ttf" size 96 color c.f align (.5, .5)
-            text (_("Seu novo recorde") if r.novo else _("pontos")) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.a xalign .5
+                text str(r.pts) style "jogos_t" bold True size 96 color c.f align (.5, .5)
+            text (_("Seu novo recorde") if r.novo else _("pontos")) style "jogos_t" bold True size jogos.tam(26) color c.a xalign .5
             if r.subiu:
                 frame:
                     style "empty"
                     xfill True
                     background jogos.Caixa(c.c, c.a, raio=14, l=4)
                     padding (10, 6, 10, 8)
-                    text _("Subiu de nível!") style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.a xalign .5
+                    text _("Subiu de nível!") style "jogos_t" bold True size jogos.tam(26) color c.a xalign .5
             if r.passou:
-                text r.passou style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.f xalign .5 textalign .5
+                text r.passou style "jogos_t" bold True size jogos.tam(26) color c.f xalign .5 textalign .5
             for x, y in a.numeros(J):
                 add Solid("#00000022") ysize 3
                 fixed:
                     yfit True
                     text x style "jogos_t" size jogos.tam(26) color c.a
-                    text str(y) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.a xalign 1.0
+                    text str(y) style "jogos_t" bold True size jogos.tam(26) color c.a xalign 1.0
             add Solid("#00000022") ysize 3
             text (__("Nível %s de 5") % n) style "jogos_t" size jogos.tam(25) color c.a xalign .5
-            text jogos.NIVEIS[j][n - 1] style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(31) color c.a xalign .5
+            text jogos.NIVEIS[j][n - 1] style "jogos_t" bold True size jogos.tam(31) color c.a xalign .5
             add jogos.Parado("enche", c.a, c.d, cheio, wh=(500, 28))
             text falta style "jogos_t" size jogos.tam(25) color c.a xalign .5 textalign .5
     vbox:
@@ -1527,20 +1530,20 @@ screen jogos_niveis(j, c):
                                 xysize (60, 60)
                                 yalign .5
                                 add jogos.Caixa(c.a, c.a, raio=30, l=0)
-                                text str(i + 1) style "jogos_t" font "DejaVuSans-Bold.ttf" size 32 color c.b align (.5, .5)
+                                text str(i + 1) style "jogos_t" bold True size 32 color c.b align (.5, .5)
                             vbox:
                                 yalign .5
                                 spacing 3
-                                text t style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(29) color c.a
+                                text t style "jogos_t" bold True size jogos.tam(29) color c.a
                                 text jogos.pede_nivel(j, i) style "jogos_t" size jogos.tam(25) color c.a
                                 if n == i + 1:
                                     frame:
                                         style "empty"
                                         background jogos.Caixa(c.a, c.a, raio=8, l=0)
                                         padding (12, 2, 12, 4)
-                                        text _("Você está aqui") style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(25) color c.b
+                                        text _("Você está aqui") style "jogos_t" bold True size jogos.tam(25) color c.b
                                 elif n > i + 1:
-                                    text _("✓ Passou") style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(25) color c.a
+                                    text _("✓ Passou") style "jogos_t" bold True size jogos.tam(25) color c.a
         if not jogos.acabou():
             use jogos_botao(_("Jogar"), Function(jogos.joga, "tempo"), c, pri=True, nome="jogos_jogar")
 
@@ -1570,11 +1573,11 @@ screen jogos_recordes(j, c):
                             yfit True
                             vbox:
                                 xmaximum 340
-                                text x.nome style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(28) color c.a
+                                text x.nome style "jogos_t" bold True size jogos.tam(28) color c.a
                                 text x.quando style "jogos_t" size jogos.tam(25) color c.a
                             vbox:
                                 xalign 1.0
-                                text str(x.pts) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(36) color c.a xalign 1.0
+                                text str(x.pts) style "jogos_t" bold True size jogos.tam(36) color c.a xalign 1.0
                                 if x.seq is not None:
                                     text (__("%s seguidas") % x.seq) style "jogos_t" size jogos.tam(25) color c.a xalign 1.0
                 if jogos.recorde(j) is None:

@@ -37,7 +37,7 @@ label favor_robo_sala:
     if robo_estado and robo_estado["tira"] == "sala":
         $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_LADO)
         show yasmin neutral at ROBO_YASMIN
-        yasmin "Voltou! Ninguém mexeu na fita."
+        yasmin "Tu voltou! Olha a fita, ninguém mexeu." id favor_robo_sala_d542c6ee
         jump favor_robo_sala_jogo
     "{i}Ainda falta fechar o quadrado de fita no chão. As cadeiras estão todas contra a parede.{/i}"
     $ favor_historia_pessoa("aline", "faixa", lugar=ALINE_FAIXA)
@@ -50,43 +50,43 @@ label favor_robo_sala:
     $ cam25_sai(0)
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_LADO)
     show yasmin neutral at ROBO_YASMIN
-    with g3_passagem
-    yasmin "É pra fazer um jogo. Só que sem computador."
-    favor_aline "O computador daqui é um só, e hoje ele é da prestação de contas."
-    yasmin "Aí o robô tem que ser gente. Eu escrevo, a pessoa faz."
+    with corte_de_plano
+    yasmin "Quer brincar de robô? Era pra ser no computador, mas tão usando!" id favor_robo_sala_761353a0
+    favor_aline "Só tem um, e hoje é dia de prestação de contas." id favor_robo_sala_e43562ec
+    yasmin "Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?" id favor_robo_sala_4905584b
     $ vn_emote_mostrar("yasmin", "interrogacao")
-    yasmin "Tu sabe ser robô?"
-    favor_aline "É meia hora. Topa?"
+    yasmin "Tem que pegar os lápis lá na estante e botar na mesa. Tu sabe andar que nem robô?" id favor_robo_sala_8c238aa7
+    favor_aline "Você tem meia hora pra brincar com ela? Topa?" id favor_robo_sala_5a6bdbf5
     call favor_historia_convite("robo") from _favor_robo_convite
     if not _return:
-        yasmin "Tá. Aline, é tu."
+        yasmin "Aaah… Aline, tu não quer ser o robô? Vai, por favor!" id favor_robo_sala_2fb68997
         favor_aline "Eu? Com esse joelho?"
         return False
     menu (tipo="conversa"):
-        yasmin "Tu já fez jogo?"
-        "Fiz um aplicativo uma vez. Ninguém usou.":
+        yasmin "Tu já fez um jogo?"
+        "Fiz um aplicativo uma vez, mas ninguém chegou a usar.":
             $ favor_escolher("robo", "aplicativo", True)
-            yasmin "Era de quê?"
+            yasmin "Era de quê? De bicho?"
             menu (tipo="conversa"):
                 "De lavar louça.":
                     show yasmin positive at ROBO_YASMIN
-                    yasmin "Aí também, né."
+                    yasmin "Eca, louça? Eu é que não ia jogar isso!"
         "Nunca. Esse é o primeiro":
             show yasmin positive at ROBO_YASMIN
-            yasmin "O meu também."
-    yasmin "Fica no xis. Eu ponho a tira na tua frente."
+            yasmin "O meu também!"
+    yasmin "Fica aqui no xis, ó, com os dois pés! A tira eu boto bem aqui na tua frente. E eu sei fazer o barulho, quer ver? Bip, bip!" id favor_robo_sala_f2210105
 
 label favor_robo_sala_jogo:
     call robo_jogo("sala") from _favor_robo_sala_jogo
     if _return != "fim":
         $ favor_escolher("robo", "parou", im_semana_atual)
         favor_aline "Pode ir. A fita fica aí até amanhã."
-        yasmin "E ninguém pisa!"
+        yasmin "Aline, fala pra ninguém pisar na fita, tá? É que eu quero brincar de novo!" id favor_robo_sala_jogo_779a7b1e
         return False
     $ favor_historia_pessoa("aline", "positive", lugar=ROBO_ALINE_LADO)
     show yasmin positive at ROBO_YASMIN
     $ vn_emote_mostrar("yasmin", "brilho")
-    yasmin "Agora eu quero um maior."
+    yasmin "Agora eu quero um grandão, maior que essa sala!" id favor_robo_sala_jogo_19656191
     # Quem parou aqui e gastou o dia não ouve um convite que o relógio já fechou. Não há outra semana.
     if ladeira_sem_subida() == "tempo":
         favor_aline "Hoje não dá mais tempo de subir com eles. Mas a tira fica aqui, pra quem quiser ser o robô."
@@ -100,9 +100,9 @@ label favor_robo_sala_jogo:
         favor_aline "Da próxima vez eu levo o giz lá pra cima. A vó dela quer ver esse robô. Vem?"
     menu (tipo="conversa"):
         "Vou, sim":
-            yasmin "Vem de tênis."
+            yasmin "Vem de tênis, tá?" id favor_robo_sala_jogo_e12ee4f3
         "Se eu conseguir, eu apareço":
-            favor_aline "Combinado. Se não der, não deu."
+            favor_aline "Combinado! E se não der, tranquilo, a gente se vê depois." id favor_robo_sala_jogo_001beaaa
     return True
 
 
@@ -112,7 +112,7 @@ label favor_robo_largo:
     if robo_estado and robo_estado["tira"] == "largo":
         $ ladeira_corte("ladeira_escada", giz="inteiro")
         call favor_robo_turno from _favor_robo_turno_volta
-        yasmin "Voltou! O giz ainda tá aí."
+        yasmin "Aí, tu voltou! Ainda dá pra ver o xis, ó."
         jump favor_robo_largo_jogo
     call ladeira_chegada("metade") from _ladeira_chegada_robo
     "{i}Depois da curva, o largo. O quadriculado de giz ainda tá pela metade.{/i}"
@@ -120,21 +120,21 @@ label favor_robo_largo:
     call favor_robo_turno from _favor_robo_turno
     show yasmin apontando at ROBO_YASMIN_LADO
     $ ladeira_foco(0.40, 0.46, 1.10, t=1.6)
-    yasmin "Risca aí, Samuca. Eu escrevo."
+    yasmin "Samuca, tu vai riscando aí pra mim? É que eu ainda tô escrevendo!" id favor_robo_largo_aa31f7c8
     show samuel discutindo at ROBO_SAMUEL
     $ rw_audio_gesto("giz_chao")
-    samuel "Tô riscando desde que tu nasceu."
+    samuel "Tô riscando desde que tu nasceu, pô!" id favor_robo_largo_b004205c
     show yasmin teimando at ROBO_YASMIN_LADO
-    yasmin "Mentira. Tu só é mais alto."
+    yasmin "Hahaha! Mentira! Tu só é mais alto, Samuca! Só isso!" id favor_robo_largo_6feded5e
     favor_aline "O [NOME_SAMUEL] mora aqui em cima. A mãe dele é a dona da birosca."
     show samuel thinking at ROBO_SAMUEL
     $ ladeira_foco(0.54, 0.46, 1.10, t=1.6)
-    samuel "Esse que é o robô? Anda uns dois aí, pra eu ver."
+    samuel "Tu que é o robô? Então anda aí! Dá uns dois passos aí pra eu ver!" id favor_robo_largo_773669ff
     $ vn_emote_mostrar("yasmin", "bufando")
-    yasmin "Tá escrito dois. Não tá escrito uns dois."
+    yasmin "Uns dois, não, Samuca! Olha aqui o que eu escrevi. É dois!" id favor_robo_largo_96df64d5
     $ ladeira_corte("ladeira_janela", aceno=True)
     "{i}Na janela azul, uma mão afasta a cortina e bate duas vezes no parapeito.{/i}"
-    yasmin "É a minha vó. Ela falou pra começar."
+    yasmin "Minha vó mandou começar. Já vai, vó!" id favor_robo_largo_dd86c49f
     # Rente ao chão só na largada; daqui o corte é seco para o tabuleiro.
     $ ladeira_corte("ladeira_rente", cair=True)
     "{i}Uma tampinha azul cai do bolso do [NOME_SAMUEL], gira no cimento e para. A vez é sua.{/i}"
@@ -150,12 +150,12 @@ label favor_robo_largo_jogo:
     call favor_robo_turno from _favor_robo_turno_fim
     if robo_saida == "sai":
         $ favor_escolher("robo", "parou", im_semana_atual)
-        favor_aline "Pode ir. Giz só sai com chuva."
-        samuel "E com bola."
+        favor_aline "Pode ir, que isso aqui vai ficar. Giz só sai com chuva!" id favor_robo_largo_jogo_e9e31e24
+        samuel "Sai com bola também, pô! Quer ver?"
         return False
-    samuel "Amanhã eu ponho uma moto no meio."
+    samuel "Amanhã eu vou botar uma moto bem no meio, hein! Aí eu quero ver como é que tu vai fazer!" id favor_robo_largo_jogo_a24ec450
     show yasmin positive at ROBO_YASMIN_LADO
-    yasmin "Põe. Eu escrevo a moto."
+    yasmin "Então bota! Me dá um pedacinho desse papel que eu já escrevo a da moto também!" id favor_robo_largo_jogo_90fc62c2
     $ ladeira_corte("ladeira_janela", aceno=True)
     "{i}Da janela azul, a mão dá tchau. Desta vez é para você.{/i}"
     # Uma janela acende no morro enquanto o quadro abre, sem a caixa por cima das tampinhas.
@@ -175,7 +175,7 @@ label favor_robo_turno:
     show yasmin neutral at ROBO_YASMIN_LADO
     show samuel neutral at ROBO_SAMUEL
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_LARGO)
-    with g2_entra
+    with dissolve
     return
 
 
@@ -185,12 +185,12 @@ label favor_robo_laje:
     $ ladeira_corte("ladeira_escada", giz="inteiro")
     call favor_robo_turno from _favor_robo_turno_laje
     if contato_favor_bento:
-        yasmin "O Bento já deve tá na curva. Lá de cima dá pra chamar o Pingo."
+        yasmin "O Bento já deve tá na curva. Vamos chamar o Pingo lá de cima?"
     else:
-        yasmin "O Bento já deve tá na curva, com o cachorro. Lá de cima dá pra chamar o Pingo."
-    favor_aline "Subo junto. Só não corre na escada."
+        yasmin "O Bento já deve tá na curva com o cachorro dele, o Pingo. Vamos chamar o Pingo lá de cima?"
+    favor_aline "Eu subo com vocês. Vão devagar na escada, tá?" id favor_robo_laje_7bd4253c
     menu (tipo="conversa"):
-        samuel "Bora? É a minha laje."
+        samuel "Bora? É na minha laje!"
         "Subir com eles":
             $ favor_escolher("robo", "laje", "subiu")
             call favor_robo_laje_vista from _favor_robo_laje_vista
@@ -203,7 +203,7 @@ label favor_robo_laje:
     # A coleira fica no mosquetão da guia que o Bento segura.
     $ g2_animal("pingo_sentado", 1131, 752, 0.185)
     $ g2_bento("guia_neutral", 1230, 775, 0.42)
-    with g2_entra
+    with dissolve
     if game_hour < 17:
         favor_bento "Dei uma fugida. Tenho vinte minutos e um cachorro."
     else:
@@ -235,34 +235,34 @@ label favor_robo_laje_vista:
     hide screen ladeira_camera
     window auto
     show samuel costas_apontando at ROBO_SAMUEL_LAJE
-    samuel "Tá vendo a pipa azul na antena? É minha. Era."
+    samuel "Tá vendo a pipa azul, lá na antena? Eu que fiz! Aí agarrou…" id favor_robo_laje_vista_5ab658c3
     show samuel costas at ROBO_SAMUEL_LAJE
     menu (tipo="conversa"):
-        yasmin "Onde é que tu trabalha?"
+        yasmin "Daqui dá pra ver onde tu trabalha?"
         "Mostrar":
             $ favor_escolher("robo", "vista", "trabalho")
             if current_route() == "corporativo":
                 $ ladeira_foco(0.36, 0.34, 1.20, t=2.0)
-                samuel "A do helicóptero? Tu já andou?"
+                samuel "A do helicóptero? Caraca, tu já andou nele?"
                 menu (tipo="conversa"):
-                    "Só de elevador. Para em todo andar.":
-                        yasmin "Então é ônibus."
+                    "Eu só andei de elevador. E olha que ele para em todo andar!":
+                        yasmin "Que nem ônibus!"
             elif current_route() == "saude":
                 $ ladeira_foco(0.42, 0.36, 1.20, t=2.0)
                 "{i}A ilha é uma linha clara atrás da Torre e do guindaste.{/i}"
-                samuel "Vai de barco?"
+                samuel "Tu vai de barco pra ilha todo dia?"
                 menu (tipo="conversa"):
                     "De ônibus, pela ponte.":
-                        samuel "Sem graça."
+                        samuel "Pô… eu ia querer ir de barco."
             else:
-                samuel "Não dá pra ver nada. Tem um prédio na frente."
-                yasmin "Melhor. De lá também ninguém te vê aqui."
+                samuel "Pô, sai da frente, prédio! Não dá pra ver nada!"
+                yasmin "Então dá pra tu se esconder aqui! De lá ninguém te vê, ó!" id favor_robo_laje_vista_ed91006a
         "Só olhar":
             $ favor_escolher("robo", "vista", "olhar")
             $ ladeira_foco(0.70, 0.34, 1.20, t=2.0)
-            yasmin "Sumiu o Pão de Açúcar, recolhe a roupa. É assim que a vizinha faz."
+            yasmin "Quando o Pão de Açúcar some, chove. Aí a vizinha sai correndo pra pegar a roupa!"
     show yasmin costas_apontando at ROBO_YASMIN_LAJE
-    yasmin "Olha eles! Pingo!"
+    yasmin "Ali, ó, os dois! Piiingo!"
     if jl_movimento():
         $ ladeira_foco(0.86, 0.73, 1.72, t=1.6)
     else:
@@ -276,7 +276,7 @@ label favor_robo_laje_vista:
         show samuel costas at ROBO_SAMUEL_LAJE
         show yasmin costas_apontando at ROBO_YASMIN_LAJE
     $ vn_emote_mostrar("samuel", "exclamacao")
-    samuel "Tu não, Bento!"
+    samuel "Hahaha! Tu não, Bento!"
     $ cam25_sai(0)
     return
 
@@ -285,18 +285,18 @@ label favor_robo_laje_vista:
 
 label favor_robo_mural:
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_MURAL)
-    with g2_entra
+    with dissolve
     favor_aline "Olha o que apareceu hoje. Eu só emprestei a tachinha."
     $ renpy.show("robo_mural", what=robo_mural())
-    with g2_troca
+    with dissolve
     "{i}Na cortiça, a tira da sala, com o cartão do varal riscado. Do lado, um bilhete a caneta.{/i}"
     "{i}[robo_bilhete!ti]{/i}"
     $ renpy.hide("robo_mural")
-    with g2_troca
+    with dissolve
     favor_aline "Já tem gente de outra rua sendo robô. Eu nem fico mais no xis."
     menu (tipo="conversa"):
         "Alguém ainda se perde?":
-            favor_aline "Todo dia. Aí ela pega a caneta."
+            favor_aline "Todo dia alguém se perde! Aí lá vai ela pegar a caneta de novo." id favor_robo_mural_237b29a1
         "E o robô passa por quem deitar?":
-            favor_aline "Passa. O Pingo já deitou em cima de três versões."
+            favor_aline "Passa, sim. Só o Pingo já deitou em cima de três versões desse jogo!" id favor_robo_mural_de4ff577
     return True

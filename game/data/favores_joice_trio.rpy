@@ -45,11 +45,10 @@ init 9 python:
             renpy.show_screen(nome, estado, lado)
 
     def trio_cg(cid):
-        """A ilustração na luz da hora. As pessoas saem antes, para não se fundirem com as pintadas."""
+        """A ilustração na luz da hora."""
         trio_tela()
         g2_some()
         cam25_sai(0)
-        renpy.with_statement(g2_entra)
         cg_mostrar(cid + ("_noite" if time_period() == "noite" else ""))
 
     def trio_objeto(arquivo, x, y, largura, tag="trio_objeto", zorder=0, giro=0):

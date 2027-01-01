@@ -107,7 +107,7 @@ label favor_camisas_procurar:
         "Oito e um cabide vazio.":
             $ favor_escolher("camisas", "contagem", "cabide")
             copa_danilo "Tu viu também? Tadinho do cabide, olha a cara de decepção dele!"
-    copa_danilo "O time é de nove. Do jeito que tá, alguém vai jogar de casaco."
+    copa_danilo "O time é de nove, pô. Pra Copa só dá pra inscrever oito, mas no treino vai todo mundo. Do jeito que tá, alguém vai treinar de casaco."
     call convivencia_trocar_contato("copa_danilo") from _favor_camisas_contato
     show copa_danilo a_papel at g1_pe(760, 0.70)
     if favor_aceito("copa_aterro"):
@@ -197,7 +197,7 @@ label favor_camisas_procurar:
     $ atelie_corte("livre_camisas")
     show joice fita_neutral at g1_pe(1330, 0.60)
     show copa_danilo camisa_maos at g1_pe(640, 0.74)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.36, 0.26, z=1.10, t=2.6)
     menu (tipo="conversa"):
         copa_danilo "E tu? No meu lugar, fazia o quê?"
@@ -208,7 +208,7 @@ label favor_camisas_procurar:
             $ favor_escolher("camisas", "conversa", "outra_pessoa")
             copa_danilo "Vou botar o Bruno pra conduzir! O cara quer a 4 desde moleque, ambição zero na vida. Falo com todo o respeito!"
     $ cam25_foco(0.62, 0.28, z=1.08, t=2.2)
-    joice "A nona eu corto hoje. O número das duas eu deixo pro fim, que tecido não gosta de decisão pela metade."
+    joice "A nona eu corto hoje. Agora, o número dessas duas eu só ponho quando vocês decidirem, que eu não quero desmanchar tudo depois."
     menu (tipo="conversa"):
         joice "E você, tinha um número quando jogava na escola? Ou fugia da educação física?"
         "Tinha. Defendia aquele número com a vida.":
@@ -221,7 +221,7 @@ label favor_camisas_procurar:
             $ favor_escolher("camisas", "escola", "fugia")
             joice "Eu também! O meu era de tornozelo. Eu mudava de tornozelo toda semana."
     $ cam25_sai(2.0)
-    copa_danilo "Fechou, então. O código a gente já tem. O número fica pendente, mas com data. Com data eu durmo. Tamo junto! Valeu por vir contar camisa comigo."
+    copa_danilo "Fechou, então. O código a gente já tem. O número ainda tá pendente, mas já tem data, aí eu consigo dormir! Tamo junto! Valeu por vir contar camisa comigo."
     $ favor_retornar("camisas", "preparar")
     return True
 
@@ -229,6 +229,7 @@ label favor_camisas_procurar:
 # Falta quem corte a nona camisa e borde os códigos: Danilo pergunta, e quem joga chama Joice.
 label favor_camisas_quem_costura:
     show copa_danilo a_pendencia at g1_pe(1010, 0.76)
+    with dissolve
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.0)
     copa_danilo "Vai de A1 até A9! Só que o código tem que ir na camisa, e ainda falta uma. E a costureira meteu o pé ontem, foi viajar. Deixou um beijo e a máquina!"
     menu (tipo="conversa"):
@@ -242,10 +243,10 @@ label favor_camisas_quem_costura:
         "Joice. Digo que é urgente?":
             $ favor_escolher("camisas", "chamou_joice", "urgente")
             copa_danilo "Não, não! Fala que não é urgente. É um pouco urgente."
-    $ papo_responder("joice", "joice_camisas:eu", _("Quer ajudar a costurar umas camisas de time? É um pouco urgente"))
+    $ papo_responder("joice", "joice_camisas:eu", _("topa ajudar a costurar umas camisas de time? É um pouco urgente 😅"))
     call mensagem_recebida_entrada("joice") from _favor_camisas_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
+    joice "(mensagem) camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
     $ papo_guardar("joice", "joice_camisas:2")
     hide joice
     show copa_danilo a_escuta at g1_pe(1010, 0.76)
@@ -304,7 +305,7 @@ label favor_camisas_conferir:
         "Marcar que o Téo saiu, guardar a data e o sinal, e registrar a A8 com o Caíque daqui em diante":
             $ favor_escolher("camisas", "saida", "historico")
             $ trio_tela("lista_camisas", "historico", "direita")
-            copa_danilo "Quem era, quando saiu, quanto pagou. E com quem tá a camisa agora. Boa! Assim eu respondo pros dois sem deixar ninguém na mão."
+            copa_danilo "Boa! Se o Téo perguntar, eu sei quando ele saiu e quanto pagou. E aqui eu vejo com quem tá a camisa agora. Dá pra responder pros dois."
         "Apagar o Téo e escrever Caíque no lugar":
             $ favor_escolher("camisas", "saida", "por_cima")
             $ trio_tela("lista_camisas", "por_cima", "direita")
@@ -327,14 +328,14 @@ label favor_camisas_conferir:
     call favor_camisas_chamar from _favor_camisas_chamar
     copa_danilo "Aquele ali é o João que se atrasa. A dele é a A3. Pode entregar que nem precisa perguntar o nome."
     show joice campus_laugh at g1_pe(1080, 0.60)
-    joice "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!"
+    joice "A3, grande, número 17. Serviu! Olha só, agora esse João tem uma linha só pra ele!"
 
     # Danilo volta vestido com a 23.
     hide joao_atrasado
     hide copa_danilo
     hide joice
     $ cam25_sai(0)
-    with g2_entra
+    with dissolve
     show joice campus_neutral at g1_pe(1290, 0.66)
     show copa_danilo camisa23_neutral at g1_pe(780, 0.71)
     with corte_de_plano
@@ -350,7 +351,7 @@ label favor_camisas_conferir:
         "Está apertada no ombro.":
             $ favor_escolher("camisas", "ficou", "ombro")
             copa_danilo "Aí sim! Até que enfim alguém respondeu o que eu perguntei."
-    copa_danilo "No ombro tá pegando um pouco. Eu vou falar que é a camisa, e a camisa vai falar que é o ombro."
+    copa_danilo "Tá pegando um pouco aqui no ombro. Eu vou dizer que é a camisa, mas aposto que a Joice vai dizer que é o ombro."
     $ cam25_foco(0.56, 0.24, z=1.08, t=2.0)
     joice "É o ombro! Me dá aqui, que eu solto um ponto."
     show copa_danilo camisa23_positive at g1_pe(780, 0.71)
@@ -373,6 +374,7 @@ label favor_camisas_chamar:
             show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
             "{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}"
             show joice campus_laugh at g1_pe(1080, 0.60)
+            with dissolve
             joice "Dois! Na lista eu já sabia, mas ao vivo é muito melhor."
             show joice campus_neutral at g1_pe(1080, 0.60)
             menu (tipo="conversa"):
@@ -381,7 +383,7 @@ label favor_camisas_chamar:
                     $ favor_escolher("camisas", "chamou", "camisa_nova")
                     hide joao_atrasado
                     hide joao_goleiro
-                    with g2_entra
+                    with dissolve
                     show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
                     show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)
                     "{i}O goleiro veste a dele e volta para o gramado. Você chama de novo. Vêm os dois.{/i}"
@@ -391,7 +393,7 @@ label favor_camisas_chamar:
                 "Chamar pelo código":
                     pass
             hide joao_goleiro
-            with g2_entra
+            with dissolve
             "{i}Você confere a barra da camisa e chama: A3! O goleiro, que é o A4, volta para o gol. O outro fica, com um tênis na mão.{/i}"
         "Esperar o João que se atrasa":
             $ favor_escolher("camisas", "chamou", "esperar")
@@ -438,6 +440,6 @@ label favor_camisas_sobra:
             $ favor_escolher("camisas", "grade", "eu")
             copa_danilo "Então tu sabe como é segurar a garrafa d'água. Esse cargo não tem reserva."
     $ cam25_sai(4.0)
-    copa_danilo "Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei como possível. Tô aprendendo a gostar de possível."
+    copa_danilo "Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei ‘possível’. E olha, só de ser possível eu já fiquei feliz!"
     $ favor_retornar("camisas", "continuidade")
     return True

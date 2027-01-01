@@ -64,9 +64,10 @@ def main():
                 scope = line.strip().split(":")[0]
             if not line.lstrip().startswith("#"):
                 source_lines.append((path, n, line, scope))
-            m = re.match(r'\s*image\s+(.+?)\s*=.*?["\'](images/[^"\']+)["\']', line)
+            m = re.match(r'\s*image\s+(.+?)\s*=(.*)', line)
             if m:
-                declarations.setdefault("game/" + m[2], []).append(m[1])
+                for asset in re.findall(r'["\'](images/[^"\']+)["\']', m[2]):
+                    declarations.setdefault("game/" + asset, []).append(m[1])
     rows = []
     for file in sorted((ROOT / "game").rglob("*")):
         if not file.is_file() or file.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".svg"} or any(p in {"cache", "saves"} for p in file.parts):
@@ -100,7 +101,7 @@ def main():
             dynamic.append({"source": "game/data/campeonato.rpy", "selector": "COPA_POSES → renpy.image", "reach": "Uniformes esportivos A/B finais; quatro encontros nas semanas 3–7, condicionados à agenda e às decisões. Não são os estudos civis superados."})
         if file.stem == "copa_cartao" or file.stem.startswith("copa_aterro"):
             lids = ["aterro"]
-        if file.stem in {"copa_aterro_dia", "copa_aterro_noite"}:
+        if file.stem in {"copa_aterro_dia", "copa_aterro_poente", "copa_aterro_noite"}:
             family = "Copa do Aterro · abrigo seco"
         if file.stem.startswith("varal_impressao_"):
             lids = ["aterro"]
@@ -173,7 +174,8 @@ def main():
         if "joice" in path.lower() and not family:
             lids += ["casa_joice", "praca_campus", "orla", "galeria"]
         cg_places = {"j6_campus": ["predio_projeto"], "j7_casual_preto": ["cafe_esquina"], "j8_chuva": ["casa_joice"], "j9_casa": ["casa_joice"], "j9_casa_noite": ["casa_joice"], "j10_praia": ["praca_campus"], "j2_cafe": ["cafe_esquina"], "j2_cafe_noite": ["cafe_esquina"], "j2_orla": ["orla"], "j1_seco": ["casa_joice"], "j1_chuva": ["casa_joice"], "j5_casa": ["casa_joice"], "j5_campus": ["predio_projeto"]}
-        cg_places.update({"favor_mostra": ["aceleradora"], "favor_cineclube": ["cineclube"],
+        cg_places.update({"j2_cafe_seco": ["cafe_esquina"], "j2_cafe_seco_noite": ["cafe_esquina"],
+                          "favor_mostra": ["aceleradora"], "favor_cineclube": ["cineclube"],
                           "favor_portfolio": ["galeria"], "favor_catalogo": ["galeria"],
                           "favor_academia": ["academia"], "favor_voluntariado": ["pontes"],
                           "favor_animais": ["pontes"], "favor_prova": ["predio_projeto"],
@@ -182,6 +184,8 @@ def main():
                           "favor_varal_chuva_noite": ["aterro"], "favor_campus_avesso": ["predio_projeto"]})
         if "/cgs/" in path and file.stem in cg_places:
             lids = cg_places[file.stem]
+        if file.stem.startswith("foto_joice_cafe_"):
+            lids = ["cafe_esquina"]
         if file.stem.startswith(tuple(lugar + "_exterior_" for lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"))):
             lugar = file.stem.split("_exterior_")[0]
             lids = [lugar]

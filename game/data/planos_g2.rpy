@@ -7,7 +7,7 @@
 # por tools/cenarios/planos_g2.py. Um corte de plano dentro de um favor é
 #     $ g2_corte("feira_mesa")
 #     show favor_nair neutral at planos_pessoa(1590, 1180, 0.66)
-#     with g2_entra
+#     with corte_de_plano
 # O corte não usa "scene": a história do favor devolve ao chamador o que já estava na tela.
 
 init python:
@@ -23,18 +23,26 @@ init python:
     G2_ABERTOS = {
         "favor_praca_feira_ocupada": (362, 1272), "favor_praca_feira_ocupada_noite": (362, 1272),
         "favor_praca_manha": (262, 1272), "favor_praca_tarde": (262, 1272), "favor_praca_noite": (262, 1272),
-        "favor_orla_manha": (400, 960), "favor_orla_tarde": (400, 960), "favor_orla_noite": (400, 960),
-        "copa_aterro_dia": (487, 937), "copa_aterro_noite": (487, 937),
+        "favor_orla_manha": (400, 960), "favor_orla_tarde": (400, 960), "favor_orla_poente": (400, 960), "favor_orla_noite": (400, 960),
+        "copa_aterro_dia": (487, 937), "copa_aterro_poente": (487, 937), "copa_aterro_noite": (487, 937),
         "favor_aterro_abrigo": (487, 937), "favor_aterro_abrigo_exposicao": (487, 937), "favor_aterro_abrigo_noite": (487, 937),
     }
 
+    def g2_luzes(nome):
+        """As luzes em que o plano foi pintado. Só a mesa da Copa tem a do sol baixo."""
+        return ("", "_poente", "_noite") if nome == "copa_mesa" else ("", "_noite")
+
     for _g2_nome in G2_PLANOS:
-        for _g2_luz in ("", "_noite"):
+        for _g2_luz in g2_luzes(_g2_nome):
             renpy.image("bg " + _g2_nome + _g2_luz, "images/planos_g2/%s_fundo%s.webp" % (_g2_nome, _g2_luz))
 
     def g2_plano(nome):
         """O plano na luz da hora."""
-        return nome + ("_noite" if time_period() == "noite" else "")
+        luz = "_noite" if time_period() == "noite" else "_poente" if sol_baixo() else ""
+        return nome + (luz if luz in g2_luzes(nome) else "")
+
+    def g2_plano_base(nome):
+        return nome.replace("_noite", "").replace("_poente", "")
 
     def g2_cam25_animal(x, y, z, t=1.6):
         """cam25_foco com o animal no plano do fundo: ele está deitado ou parado no cenário,
@@ -60,44 +68,38 @@ init python:
 
     def g2_bento(expressao="neutral", x=1480, y=1072, z=0.60, zorder=0):
         """Bento num lugar do plano; sem lugar, atrás da mesa dos folhetos."""
-        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/bento/%s.png" % expressao, "favor_pessoa", "favor_bento"),
+        config.show("favor_pessoa", what=rosto_vivo("images/characters/bento/%s.png" % expressao, "favor_pessoa", "favor_bento"),
                    at_list=[planos_pessoa(x, y, z)], zorder=zorder)
 
     def g2_bento_pose(pose, transform, zorder=0, quem="favor_bento"):
-        renpy.show("favor_pessoa", what=rosto_vivo("images/planos_g2/pessoas/%s.webp" % pose, "favor_pessoa", quem),
+        config.show("favor_pessoa", what=rosto_vivo("images/planos_g2/pessoas/%s.webp" % pose, "favor_pessoa", quem),
                    at_list=[transform], zorder=zorder)
 
     def g2_some():
-        """Tira o elenco de cena. Antes de um corte ou de uma ilustração, para a transição
-        nunca fundir duas poses da mesma pessoa."""
+        """Tira o elenco de cena, antes de um corte ou de uma ilustração."""
         for tag in FAVORES_TAGS_CENA + tuple(COPA_POSES) + ("servico_local", "varal_exposicao"):
             renpy.hide(tag)
 
     def g2_corte(nome=None, foco=None, some=True):
-        """Troca o enquadramento em dois tempos: aqui entra o fundo novo, já vazio; quem
-        continua é mostrado depois, com "with g2_entra". Sem nome, só troca de lugar no
-        mesmo fundo. foco: onde a câmera já está quando o plano abre."""
+        """Troca o enquadramento. Quem continua é mostrado depois, e "with corte_de_plano" abre
+        tudo junto. Sem nome, só troca de lugar no mesmo fundo. foco: onde a câmera já está
+        quando o plano abre."""
         g2_some()
         if nome:
             cam25_corta()
             renpy.show("bg " + g2_plano(nome))
         if foco:
             cam25_foco(*foco, t=0)
-        renpy.with_statement(g2_troca if nome else g2_entra)
 
     def g2_cg(cid):
         """Ilustração: as pessoas saem antes, e a cena volta sem elas."""
         g2_some()
         cam25_corta()
-        renpy.with_statement(g2_entra)
         cg_mostrar(cid)
-
-define g2_troca = Dissolve(0.55)
-define g2_entra = Dissolve(0.25)
 
 init 2 python:
     for _g2_nome, (_g2_movel, _g2_piso, _g2_som) in G2_PLANOS.items():
-        for _g2_luz in ("", "_noite"):
+        for _g2_luz in g2_luzes(_g2_nome):
             CENARIO_PLANOS[_g2_nome + _g2_luz] = {"piso": _g2_piso, "pos": {}}
             if _g2_movel:
                 CENARIO_PLANOS[_g2_nome + _g2_luz]["meio"] = "images/planos_g2/%s_meio%s.webp" % (_g2_nome, _g2_luz)
@@ -109,7 +111,7 @@ init 2 python:
 # O plano próximo soa como o lugar dele (o manifesto é lido em init 20).
 init 21 python:
     for _g2_nome, (_g2_movel, _g2_piso, _g2_som) in G2_PLANOS.items():
-        for _g2_luz in ("", "_noite"):
+        for _g2_luz in g2_luzes(_g2_nome):
             RW_AUDIO["bindings"].setdefault("bg " + _g2_nome + _g2_luz,
                 RW_AUDIO["bindings"].get("bg " + _g2_som + _g2_luz) or RW_AUDIO["bindings"]["bg " + _g2_som])
 
@@ -145,7 +147,7 @@ init python:
 
     def g2_profundidade_sincroniza():
         nome = plano_nome()
-        if nome.replace("_noite", "") not in G2_PLANOS and nome not in G2_ABERTOS:
+        if g2_plano_base(nome) not in G2_PLANOS and nome not in G2_ABERTOS:
             return
         ligada = store.cam25_camera and store.cam_ativo
         for tag in renpy.get_showing_tags("master"):
@@ -407,7 +409,7 @@ init 4 python:
             for t in renpy.get_at_list(tag, layer="master") or [])
 
     def g2_save_antigo():
-        if plano_nome().replace("_noite", "") in G2_PLANOS:
+        if g2_plano_base(plano_nome()) in G2_PLANOS:
             return
         etapa, pilha, passeio = getattr(store, "etapa", None), renpy.get_return_stack(), getattr(store, "cv_id", None)
         if g2_lugar_antigo("copa_danilo") and etapa in G2_COPA_LUGARES:

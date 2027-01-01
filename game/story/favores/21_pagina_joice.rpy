@@ -59,7 +59,7 @@ label pagina_joice_abrir:
 label pagina_joice_sombra:
     $ campus_corte("quadro")
     show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
-    with corte_g1
+    with corte_de_plano
     "{i}Na sala de estudo do campus, [NOME_JOICE] chega com o notebook aberto no braço. Na tela, a mesma folha aparece em sete fotos seguidas.{/i}"
     joice "Olha a minha situação! Eu desenho faz anos, e tá tudo guardado em caderno. Quem quer ver tem que me encontrar."
     $ cam25_foco(0.48, 0.22, z=1.16, t=2.4)
@@ -72,7 +72,7 @@ label pagina_joice_sombra:
 
     $ campus_corte("mesa")
     show joice mesa_neutral at campus_enquadramento()
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.50, 0.32, z=1.08, t=2.4)
     joice "Trouxe três folhas e uma luminária. Se a luz vier do lugar certo, acho que a minha sombra sai daí."
     $ pagina_jogo = ("pagina_sombra", "fotos")
@@ -111,6 +111,7 @@ label pagina_joice_sombra:
     $ cam25_sai(1.6)
     joice "Pronto. Semana que vem tem mais desenho. Obrigada, viu?"
     $ favor_retornar("pagina_joice", "preparar")
+    $ rw_app_apresentar("pagina_joice", cel_rota(), cel_semana())
     return True
 
 
@@ -118,11 +119,11 @@ label pagina_joice_olhos:
     $ joice_plano("cafe")
     $ joice_cafe_mesa()
     show joice cafe_neutral at planos_pessoa(*JOICE_LUGARES["cafe"][3:6])
-    with corte_g1
+    with corte_de_plano
     "{i}No café da esquina, [NOME_JOICE] começa a falar antes mesmo do oi. A página está no ar.{/i}"
     $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     joice "Tá no ar! Mandei pra Dona Nair, lá da feira de trocas da praça, toda feliz. Sabe o que ela me respondeu?"
-    "{i}O celular de [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
+    "{i}O celular da [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
     joice "Ela enxerga pouco, então o celular lê a tela pra ela. E foi isso que ele leu! Você ia saber que desenho é esse?"
     show joice cafe_olhos
     joice "Vamos fazer assim: eu fecho os olhos e você me diz qual frase combina. Se eu descobrir o desenho, a frase presta."
@@ -159,13 +160,13 @@ label pagina_joice_olhos:
 label pagina_joice_cor:
     $ joice_plano("casa")
     show joice casa_positive at g1_pe(1330, 0.66)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] abre a porta rindo e aponta para a mesa do canto.{/i}"
     joice "Entra! Não repara na mesa. Quer dizer, repara, é nela que você vai trabalhar."
     $ joice_plano("joice_escrivaninha")
     $ pagina_tela("bruxa")
     show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.55, 0.34, z=1.08, t=2.6)
     joice "Sabe o que um conhecido me falou? Que dava pra pedir quarenta desenhos “no meu estilo” pra um gerador, em um minuto."
     show joice escrivaninha_thinking
@@ -231,7 +232,7 @@ label pagina_joice_cor:
 label pagina_joice_bilhetes:
     $ campus_corte("quadro")
     show joice campus_thinking at g1_pe(1130, 0.64)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] chega abraçada ao caderno. Ele está cheio de papeizinhos soltos entre as folhas.{/i}"
     joice "Venderam! As cópias venderam! Foi tanta gente que eu anotei tudo em bilhete."
     if guto_conhece_joice():
@@ -240,14 +241,14 @@ label pagina_joice_bilhetes:
         joice "O Guto, aquele que faz a sopa de quinta aí na sua república, comprou uma cópia e ficou cuidando da banca na hora da minha aula."
     $ guto_joice_apresentados = True
     show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
-    with g2_entra
+    with dissolve
     $ cam25_foco(0.36, 0.28, z=1.10, t=1.8)
     favor_guto "Eu anotei uns também! Um era de um cara alto. Deixei em cima da mesa... ou embaixo de alguma coisa."
     joice "Cara alto! Foi isso que ele escreveu, juro. O nome ficou pra depois."
     favor_guto "Ele tava com pressa, e eu também! Anotei o que deu."
     $ campus_corte("mesa")
     show joice mesa_neutral at campus_enquadramento()
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.50, 0.32, z=1.08, t=2.2)
     joice "São três dias de pedido! Me ajuda a responder esse povo? Tudo que a gente precisa saber tá nos bilhetes. Eu acho."
     $ pagina_jogo = ("pagina_bilhetes", "bilhetes")
@@ -279,13 +280,13 @@ label pagina_joice_bilhetes:
 label pagina_joice_painel:
     $ joice_plano("laboratorio")
     show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
-    with corte_g1
+    with corte_de_plano
     "{i}A monitoria liberou uma máquina do laboratório. [NOME_JOICE] traz a lista dos três problemas, com uma mancha de café no meio.{/i}"
     joice "Eu trouxe o papel. A caneca veio também, mas vai ficar bem longe dele."
     $ joice_plano("laboratorio_monitor")
     $ pagina_tela("cartao")
     show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.30, z=1.08, t=2.6, desfoque=0.0)
     joice "Antes de tudo: como é que a pessoa paga? Já me mandaram número de cartão por mensagem! Fiquei com medo até de ler."
     menu (tipo="conversa"):
@@ -330,13 +331,13 @@ label pagina_joice_painel:
 label pagina_joice_robo:
     $ joice_plano("casa")
     show joice casa_thinking at g1_pe(1330, 0.66)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] chamou você para resolver as mensagens da página. Quando você entra, o celular dela vibra no sofá, para e vibra de novo.{/i}"
     joice "Sessenta mensagens hoje! Quase tudo é “quanto é” e “já saiu?”. Faz três dias que eu não encosto nas tulipas."
     $ joice_plano("joice_escrivaninha")
     $ pagina_tela("pedidos")
     show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.55, 0.34, z=1.08, t=2.4)
     joice "Pensei num robô pra responder as mais fáceis. Só que tem um tal de Caio que já tentou de tudo pra não pagar."
     joice "Se ele enrola até gente, imagina um robô. E você, gosta quando é um robô que te atende?"
@@ -378,13 +379,13 @@ label pagina_joice_tulipas:
     $ renpy.show(("bg", "favor_pontes_entrada" + ("_noite" if time_period() == "noite" else "")))
     $ g2_animal("pingo_deitado", 800, 718, 0.13)
     show joice quadro_neutral at planos_pessoa(500, 1143, 0.42) zorder 1
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] espera no portão do Centro Pontes com a pintura nas mãos. Ela confere de novo se a tinta secou.{/i}"
     $ g2_cam25_animal(0.30, 0.62, z=1.32, t=2.4)
     joice "Secou faz três dias, eu sei. Tô conferindo mesmo assim."
     joice "Vamos combinar uma coisa? Eu digo o preço e paro de falar. Se eu continuar, você me olha feio."
     $ g2_bento("neutral", 1080, 1143, 0.42)
-    with g2_entra
+    with dissolve
     $ g2_cam25_animal(0.44, 0.62, z=1.28, t=2.0)
     favor_bento "E aí, Joice! São essas? Deixa eu ver de pertinho."
     favor_bento "Lá em casa não pode ter tulipa de verdade. Faz mal pra cachorro, e o Pingo come tudo que cai no chão."

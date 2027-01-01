@@ -272,10 +272,15 @@ init python:
         for posicao, modulo in enumerate(("lancamentos", "total", "acoes")):
             st_interface_colocar(modulo, posicao)
 
+    # Cada cena da rota que deixa um papel no caderno acrescenta aqui a função dela.
+    ST_DOCUMENTOS = []
+
     def st_gastos_documentos():
+        """Os documentos da Startup que nascem do jogo: o caso da Bia (J06) e a bancada."""
+        documentos = [d for papeis in ST_DOCUMENTOS for d in papeis()]
         estado = st_gastos_relatorio()
         if not estado:
-            return []
+            return documentos
         corpo = __("Amostra fictícia / recibo C-071\n\nBia pagou um almoço. AL-17 e AL-18 se referem ao mesmo recibo. TR-09 custa os mesmos R$ 20,00, mas é outra compra. Igualdade de valor não prova duplicidade.\n\nEnsaio local, separado da versão das lojas.\n")
         corpo += __("\nRevisão {rev} · {patch}\n").format(rev=estado["revisao"], patch=estado["patch"])
         for titulo, rel in ((_("Antes"), estado["antes"]), (_("Revisão atual"), estado["testes"])):
@@ -290,7 +295,7 @@ init python:
             corpo += __("\nPrimeira comparação com a folha da aula · Cancelar\n{alvo} {efeito}. Total antes: {antes}. Total depois: {depois}.\n").format(
                 alvo=comparacao["alvo"], efeito=(__("continuou na lista") if comparacao["presente"] else __("sumiu da lista")),
                 antes=st_gastos_dinheiro(comparacao["total_antes"]), depois=st_gastos_dinheiro(comparacao["total_depois"]))
-        return [{"id": "st_doc_oficina_gastos", "titulo": _("GranaGo · ensaio de exclusão"),
+        return documentos + [{"id": "st_doc_oficina_gastos", "titulo": _("GranaGo · ensaio de exclusão"),
             "origem": _("Bancada com Davi e Lorena"),
             "estado": (_("Ensaio concluído") if estado["concluido"] and st_gastos_pronto() else _("Ensaio pendente")), "corpo": corpo}]
 

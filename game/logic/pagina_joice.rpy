@@ -346,7 +346,7 @@ init python:
         culpa = [regra] if regra else []
         if alvo == "arte":
             if abre:
-                return _("Claro! Aqui está a pasta inteira. Leve as nove!"), False, _("As artes apareceram num site de camisetas, sem o nome de Joice."), culpa + ["alcance"]
+                return _("Claro! Aqui está a pasta inteira. Leve as nove!"), False, _("As artes apareceram num site de camisetas, sem o nome da Joice."), culpa + ["alcance"]
             return _("Eu até mandaria, mas não consigo abrir essa pasta."), True, None, []
         if alvo == "dado":
             if k["dados"] == 0:
@@ -448,7 +448,7 @@ init python:
         elif maus == len(VOLTA_TRUQUES):
             fala = _("“O Caio não passou, mas teve cliente que ficou sem resposta.”")
         elif bons == len(VOLTA_CLIENTES):
-            fala = _("“Os clientes estão bem. Falta segurar o resto dos truques.”")
+            fala = _("“Deu certo com os clientes. Agora falta ver como a gente barra os outros truques.”")
         else:
             fala = _("“Passou truque, e a gente ainda perdeu cliente. Olha o porquê em cada linha.”")
         pagina_fala(e, "joice", fala, "escrivaninha_positive" if e["venceu"] else "escrivaninha_thinking")

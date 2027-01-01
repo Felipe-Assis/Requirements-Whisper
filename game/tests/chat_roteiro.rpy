@@ -24,7 +24,7 @@ testsuite chat_roteiro:
         $ chat_fechar()
 
     testcase cadastro_47_e_comuns_fora_da_equipe:
-        assert eval len(AMIGOS_DATA) == 47
+        assert eval len(AMIGOS_DATA) == 48
         assert eval set(CHAT_ROTEIROS) == set(AMIGOS_DATA)
         assert eval all(renpy.loadable(d["portrait"]) for d in AMIGOS_DATA.values())
         assert eval all(cid not in route_team() for cid in CONTATOS_CIDADE)
@@ -95,6 +95,11 @@ testsuite chat_roteiro:
         assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value < renpy.get_screen_variable("chat_adj", screen="chat_with_backend").range
         keysym "K_PAGEUP"
         keysym "K_PAGEUP"
+        # No toque os balões são maiores, e a mesma conversa pede mais páginas.
+        if eval renpy.variant("touch"):
+            keysym "K_PAGEUP"
+            keysym "K_PAGEUP"
+            keysym "K_PAGEUP"
         pause 0.1
         assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value == 0
         keysym "K_PAGEDOWN"
@@ -120,7 +125,7 @@ testsuite chat_roteiro:
         # Continuar responde do jeito da pessoa e a lista de assuntos volta.
         click id "chat_assunto_despedida"
         pause until eval chat_roteiro_opcoes("st_mobile")
-        assert "Então eu chamo mesmo, hein?"
+        assert "vou cobrar esse trocadilho"
         click id "chat_escolha_continuar"
         pause until eval len(chat_history) == 4 and not chat_roteiro_pendente("st_mobile")
         assert eval "trocadilho" in chat_history[-1][1]
@@ -140,6 +145,22 @@ testsuite chat_roteiro:
         advance until screen "chat_with_backend"
         assert eval chat_roteiro_assuntos("st_mobile")
         keysym "K_ESCAPE"
+
+    testcase robo_no_papo_so_depois_da_brincadeira:
+        $ chosen_job = "saude"
+        $ im_semana_atual = 8
+        $ contato_favor_aline = contato_favor_bento = True
+        $ disponivel_favor_aline = disponivel_favor_bento = True
+        $ chat_roteiro_progresso = {cid: {"concluidos": {"apresentacao"}, "atual": None} for cid in ("favor_aline", "favor_bento")}
+        $ favor_escolher("robo", "convite", "recusado")
+        assert eval not any(a.get("favor") == "robo" for cid in ("favor_aline", "favor_bento") for a in chat_roteiro_assuntos(cid, limite=None))
+        $ favor_aceitar("robo")
+        $ favor_escolher("robo", "convite", "aceito")
+        $ favor_retornar("robo", "preparar")
+        assert eval any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_aline"))
+        assert eval not any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_bento", limite=None))
+        $ favor_retornar("robo", "retorno")
+        assert eval any(a.get("favor") == "robo" for a in chat_roteiro_assuntos("favor_bento"))
 
     testcase semana_avancada_nao_inventa_favor:
         $ chosen_job = "startup"

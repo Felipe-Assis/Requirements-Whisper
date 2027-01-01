@@ -5,7 +5,6 @@ label scene_10_criacao_casos_uso:
     $ set_time(8, 25)
     call cidade_trajeto("republica", "predio_projeto", hora=(9, 10)) from _cv_sa_quinta
     $ set_time(9, 10)
-    play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     with fade
 
@@ -15,14 +14,14 @@ label scene_10_criacao_casos_uso:
     else:
         "{i}Quinta-feira da semana 3. Você chega cedo ao escritório para escrever os primeiros casos de uso e revisar a especificação com a equipe.{/i}"
     "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
-    with dissolve
 
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?" id scene_10_criacao_casos_uso_f4251f29
     $ advance_minutes(3)
 
     # Caça à ambiguidade: o rascunho de requisito que saiu da entrevista.
-    developer_requirements "Só que antes olha esse rascunho, que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele já nasce com o problema."
+    developer_requirements "Antes, dá uma olhada nesse rascunho que eu fiz com as anotações da entrevista. Se eu deixar uma palavra vaga aqui, como é que a gente vai saber o que escrever no caso de uso?"
     call amb_atividade("saude_amb_historico") from _amb_s10
     show developer_requirements positive at sa_lugar(left_zoom)
     developer_requirements "Agora dá pra testar cada pedaço. Os 3 minutos são proposta nossa, a gente confirma com a [NOME_DOUTORA_2] antes de fechar."
@@ -33,7 +32,7 @@ label scene_10_criacao_casos_uso:
     # O notebook já está na bancada deste plano.
     scene bg escritorio_manha_bancada
     show developer_requirements mesa positive at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.42, 0.34, 1.12)
     developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
     developer_requirements "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo." id scene_10_criacao_casos_uso_423e1e1d
@@ -55,13 +54,14 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(3)
     "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
     "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
-    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos"))
+    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos."))
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto
     developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios." id scene_10_criacao_casos_uso_9e6fbfed
     $ papo_guardar("developer_project", "sa_s3_diagrama")
     hide developer_project
+    with dissolve
     show developer_requirements mesa neutral
     developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
     $ advance_minutes(2)
@@ -86,27 +86,27 @@ label scene_10_criacao_casos_uso:
     developer_requirements "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar." id scene_10_criacao_casos_uso_cbc9d2fc
     hide developer_test
 
-    $ advance_minutes(110)
+    call tempo_passa(110) from _tempo_scene_10
     "{i}Após algumas horas intensas, vocês decidem fazer uma pausa para alongar e conversar.{/i}"
     show developer_requirements mesa neutral
     menu (tipo="conversa"):
         "Durante a pausa, sobre o que você quer conversar com [NOME_DEVELOPER_REQUIREMENTS]?"
-        "Pergunto sobre desafios enfrentados em projetos antigos.":
+        "Você já viu um sistema travar por bobagem?":
             show developer_requirements mesa serious
             developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso." id scene_10_criacao_casos_uso_25410a8c
-        "Pergunto como manter o time motivado em tarefas repetitivas.":
+        "E quando a tarefa é chata, como você anima o time?":
             show developer_requirements mesa thinking
             developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais." id scene_10_criacao_casos_uso_9827dded
-        "Falo sobre como a universidade está ajudando no trabalho.":
+        "Sabe que a faculdade tá me ajudando aqui?":
             show developer_requirements mesa positive
             developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa." id scene_10_criacao_casos_uso_5ac71608
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
             if sa_balcao_ponto:
-                developer_requirements "Pra recepção, o paciente tá no papel. Pro sistema, ele nem existe. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+                developer_requirements "Então o nome dele ficou lá no papel, mas se a gente for procurar no sistema, não acha. Já vi um cadastro inteiro travar por causa de um caso assim."
             else:
-                developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+                developer_requirements "Num papel? E se a médica procurar o paciente no sistema, como é que ela acha? Já vi um cadastro inteiro travar porque ninguém previu o que fazer sem o CPF."
             developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."
             "{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}"
             $ add_friendship_point("developer_requirements", 0.5)
@@ -119,6 +119,7 @@ label scene_10_criacao_casos_uso:
     $ papo_guardar("grupo_saude", "sa_s3_revisao", "developer_quality")
     stop sound fadeout .015
     hide developer_quality
+    with dissolve
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)
     developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
@@ -126,12 +127,11 @@ label scene_10_criacao_casos_uso:
 
     hide developer_requirements
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     $ advance_minutes(15)
     "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
-    "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
+    "{i}O rascunho já tem as observações da equipe. Agora falta aquela última leitura dos casos de uso que vocês combinaram pelo chat.{/i}" id scene_10_criacao_casos_uso_d955d62a
     $ registrar("saude_reg_casos_uso")
     call joice_cel_sa_s3 from _jc_gancho_sa_s3
 

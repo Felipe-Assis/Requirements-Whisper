@@ -6,10 +6,10 @@ label st_14_comemoracao:
     $ set_available("st_estudante")
     $ time_at_least(19, 10)
 
-    play music music_coffee_break_energized fadein 1.0
     $ cidade_mostrar("fachada", "casarao")
-    with cidade_corte()
+    with fade
     "{i}Da calçada já dá para ouvir a música lá em cima. Quem passa olha para o terraço e sorri.{/i}"
+    call ligacao_lorena_s4 from _st14_ligacao_lorena
     scene bg startup_terraco_noite
     with fade
 
@@ -23,6 +23,16 @@ label st_14_comemoracao:
     "{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}"
 
     $ renpy.hide("objeto_perto", layer="frente")
+    if ligacoes.get("lorena_s4"):
+        show st_qualidade neutral at st_lugar("perto")
+        with dissolve
+        if ligacoes["lorena_s4"] == "perdida":
+            $ ligacao_explicar("lorena_s4")
+            st_qualidade "Oxe, liguei e ninguém atendeu. Agora é guaraná quente pra todo mundo."
+        else:
+            st_qualidade "Primeiro, obrigada. Segundo, você ouviu ou adivinhou?"
+        hide st_qualidade
+        with dissolve
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.33, 0.36, 1.10, t=1.6)
@@ -34,7 +44,7 @@ label st_14_comemoracao:
     show st_mobile neutral at st_lugar("caixa")
     with dissolve
     st_mobile "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?"
-    st_mentora "E alguém pega os copos, que copo não nasce sozinho na mesa."
+    st_mentora "E alguém pode pegar os copos pra mim? Tem gente chegando e nenhum copo na mesa!" id st_14_comemoracao_f35d6a3b
 
     menu (tipo="conversa"):
         "Como você ajuda na festa?"
@@ -57,6 +67,10 @@ label st_14_comemoracao:
         "Preparo o guaraná com gelo e os copos para todo mundo.":
             $ add_friendship_point("st_mentora", 1)
             st_mentora "Salvou a festa! Sabe que no banco a gente comemorava meta com bolo seco, lá na copa? Isso aqui é outro nível."
+            if ligacoes.get("lorena_s4") == "perdida":
+                "{i}Você desce correndo, pega as duas fôrmas e volta a tempo de salvar o guaraná.{/i}"
+            elif ligacoes.get("lorena_s4"):
+                "{i}Você puxa o balde de gelo que trouxe da cozinha.{/i}"
             "{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da GranaGo foi numa mesa de bar, com o app desenhado num guardanapo.{/i}"
 
     hide st_ceo
@@ -87,12 +101,11 @@ label st_14_comemoracao:
     hide st_techlead
     hide st_ceo
     hide st_mobile
-    with dissolve
 
     $ advance_minutes(30)
     $ cam25_corta()
     scene bg startup_terraco_noite
-    with corte_de_plano
+    with passa_o_tempo
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     st_ceo "Atenção, time! Brinde! E quem faz é a pessoa mais nova da casa. A palavra é sua!"
@@ -104,13 +117,15 @@ label st_14_comemoracao:
         "O que você diz no brinde?"
 
         "“Aos mil, e aos que vão continuar usando.”":
+            $ st_brinde = "mil"
             $ add_friendship_point("st_techlead", 1)
             show st_techlead neutral at st_lugar("caixa")
             with dissolve
-            st_techlead "Essa é a métrica certa."
+            st_techlead "É isso aí. Quantos desses mil vão continuar usando? É esse número que eu quero ver."
             "{i}Otávio ergue a caneca esmaltada, cheia de guaraná, e Lorena faz um sinal de positivo do outro lado do terraço.{/i}"
 
         "“Ao time que me recebeu tão bem.”":
+            $ st_brinde = "time"
             $ add_friendship_point("st_mentora", 1)
             show st_mentora neutral at st_lugar("caixa")
             with dissolve
@@ -119,6 +134,7 @@ label st_14_comemoracao:
 
         "“Ao próximo bug que a gente vai achar antes do usuário.”":
             $ add_friendship_point("st_qualidade", 1)
+            $ st_brinde = "bug"
             show st_qualidade neutral at st_lugar("caixa")
             with dissolve
             st_qualidade "Esse brinde é meu! Vou imprimir e colar no monitor."
@@ -137,7 +153,7 @@ label st_14_comemoracao:
     $ set_time(20, 40)
     $ rw_audio_direct("conversa")
     scene bg startup_terraco_mureta
-    with corte_de_plano
+    with passa_o_tempo
     "{i}Mais tarde, a música baixa e a equipe se espalha pelos puffs. Você vai até o guarda-corpo pegar um pouco de vento. Otávio já está lá.{/i}"
 
     show st_techlead mureta at st_lugar("mureta")
@@ -151,13 +167,9 @@ label st_14_comemoracao:
     $ cam25_sai()
     "{i}Ele bate de leve no guarda-corpo, como quem encerra o assunto, e volta para a mesa da pizza.{/i}"
 
-    hide st_techlead
-    with dissolve
-
     # Volta para casa.
     $ set_available("all")
     $ set_time(21, 30)
-    play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
     with fade
 
@@ -166,11 +178,12 @@ label st_14_comemoracao:
     "{i}Em casa, você tira o tênis e se joga na cama. O celular vibra.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
-    st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?"
+    st_estudante "(mensagem) égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein? 😂"
     $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
-    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa. Só essa prestou, pq ninguém piscou kkk"), foto="images/bg/startup_terraco_noite.png")
-    $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente nela, Davi 🙂"))
+    with dissolve
+    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
+    $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente na foto, Davi!"))
 
     $ recados_entregar()
 
@@ -180,15 +193,10 @@ label st_14_comemoracao:
     call screen contacts_screen
 
     # A última imagem da semana: mil cadastros e, ao lado, quantos voltam.
-    scene black
-    show ultima_imagem st_4
-    with fade
-    window hide
-    pause 1.1
-    window show
 
+    call fecha_semana("st_4") from _fecha_st_14_comemoracao
     "{i}Fim da Semana 4{/i}"
-    scene black
+    hide ultima_imagem
     with dissolve
 
     return
@@ -197,7 +205,7 @@ label st_14_comemoracao:
 label st_14_lampada:
     $ rw_audio_ui("epilogo_interruptor")
     scene bg startup_terraco_apagado
-    with dissolve
+    with None
     "{i}O varal pisca duas vezes e apaga inteiro. Sobram as luminárias da parede e a cidade lá embaixo.{/i}"
     show st_techlead neutral at st_lugar("meio")
     show st_mobile thinking at st_lugar("caixa")
@@ -215,7 +223,7 @@ label st_14_lampada:
             scene bg startup_terraco_noite
             show st_techlead neutral at st_lugar("meio")
             show st_ceo neutral at st_lugar("caixa")
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
             "{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}"
             st_ceo "Voltou! E a gente resolveu antes de a pizza chegar! Vou contar essa no próximo pitch."
@@ -228,10 +236,9 @@ label st_14_lampada:
             st_techlead "Deixa comigo, são uns quatro testes."
             hide st_mobile
             hide st_techlead
-            with dissolve
             $ rw_audio_sfx("cable_connect")
             scene bg startup_terraco_noite
-            with dissolve
+            with None
             "{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e joga a lâmpada queimada no lixo.{/i}"
     hide st_techlead
     with dissolve

@@ -20,7 +20,7 @@ init python:
         "images/mapa/lugares/aceleradora.png", "images/mapa/lugares/subestacao.png",
         "images/mapa/lugares/casa_joice.png",
         "images/mapa/lugares/mercado.png", "images/mapa/lugares/cineclube.png", "images/mapa/lugares/galeria.png",
-        "images/mapa/lugares/academia.png", "images/mapa/lugares/pontes.png",
+        "images/mapa/lugares/padaria.png", "images/mapa/lugares/academia.png", "images/mapa/lugares/pontes.png",
         "images/mapa/icones/conversando.png", "images/mapa/icones/estudando.png",
         "images/mapa/icones/reuniao.png", "images/mapa/icones/celular.png",
         "images/mapa/icones/descansando.png", "images/mapa/icones/observando.png",
@@ -33,7 +33,7 @@ init python:
     RW_MAPA_LARGURAS = {"republica": 220, "predio_projeto": 300, "praca_campus": 220, "instituto": 270,
                         "bandejao": 230, "casarao": 330, "cafe_esquina": 170, "orla": 280, "aterro": 300,
                         "torre_vertice": 270, "aceleradora": 320, "subestacao": 260, "casa_joice": 190,
-                        "mercado": 200, "cineclube": 230, "galeria": 240, "academia": 230, "pontes": 240}
+                        "mercado": 200, "padaria": 190, "cineclube": 230, "galeria": 240, "academia": 230, "pontes": 240}
 
     def rw_mapa_caminhos():
         """Todos os caminhos de imagem que o motor do mapa usa."""
@@ -343,6 +343,8 @@ testsuite intermissoes:
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
+        advance until screen "choice"
+        click "E funciona?"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute) == (16, 0) and im_minutos == 150
         click id "im_interior_mapa"
@@ -359,6 +361,8 @@ testsuite intermissoes:
         pause until screen "cenario_endereco" timeout 5
         pause until eval not rw_chegada_andando() timeout 15
         keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa você ensaiou."
         advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
         click id "im_interior_mapa"
@@ -464,7 +468,11 @@ testsuite intermissoes:
         # O convite da semana 7 tem suíte própria (rede.rpy).
         $ rede_convite = "depois"
         # Os momentos curtos têm suíte própria (temas_restantes).
-        $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso"]
+        $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso", "outra_vaga"]
+        # As ligações também (evo_ligacoes).
+        $ ligacoes = {lid: "atendida" for lid in LIGACOES}
+        # As mensagens dos joguinhos também (jogos_conversas).
+        $ jogos_conversas = {"davi", "joice_frescobol"}
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"
@@ -492,7 +500,7 @@ testsuite intermissoes:
         pause 0.3
         run FileLoad("rw_virada_ponto", confirm=False)
         pause until screen "im_parada"
-        assert eval (game_hour, game_minute) == (21, 45)
+        assert eval (game_hour, game_minute) == (21, 20)
         click id "im_parada_continuar"
         pause until screen "im_indicador_dia"
         assert eval (game_hour, game_minute) == (9, 0)

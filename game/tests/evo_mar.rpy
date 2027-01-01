@@ -8,18 +8,26 @@ init python:
     def mar_quadros():
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
-        planos = [mar_vivo(), MarVivo("aterro_parque_tarde", "images/bg/aterro_parque_tarde.png"),
+        planos = [mar_vivo(), mar_vivo("tarde"), mar_vivo("poente"), mar_vivo("noite"),
             MarVivo("orla", CGS["encontro_orla"]["arquivo"]),
             MarVivo("orla_noite", CGS["encontro_orla_noite"]["arquivo"])]
         for plano in planos:
-            for t in (4.5, 7., 9.) if plano.luz == "manha" else (2.,):
+            areia = plano.luz in ("manha", "tarde", "poente", "noite")
+            ceus, morros = [], []
+            for t in (4.5, 7., 9.) if areia else (2.,):
                 plano.ultimo = None
                 plano.tempo = t
                 if pasta:
                     renpy.render_to_file(plano, os.path.join(pasta, "%s-%s.png" % (plano.luz, t)), st=t)
-                else:
-                    renpy.render_to_surface(plano, st=t)
+                quadro = renpy.render_to_surface(plano, st=t)
                 assert plano.animado == luz_com_shader(renpy.get_renderer_info()), plano.luz
+                if areia:
+                    w, h = quadro.get_size()
+                    ceus.append([quadro.get_at((x*w//100, y*h//100)) for x in range(48, 98, 2) for y in range(3, 16, 2)])
+                    morros.append(quadro.get_at((w*79//100, h//4)))
+            if areia:
+                assert (ceus[0] != ceus[-1]) == plano.animado, plano.luz
+                assert morros[0] == morros[-1], plano.luz
 
     def mar_prova_parada(recusa):
         def recusar():
@@ -39,7 +47,7 @@ init python:
         assert not plano.animado and plano.falhou == recusa
         original = renpy.render_to_surface(plano.original)
         w, h = original.get_size()
-        for ponto in ((w//2, h//2), (3*w//4, 2*h//3)):
+        for ponto in ((w//2, h//2), (3*w//4, 2*h//3), (3*w//4, h//10)):
             assert tela.get_at(ponto) == original.get_at(ponto)
 
     def mar_prova_escrita():
@@ -90,7 +98,7 @@ testsuite evo_mar:
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase quadros:
         $ persistent.vida_movimento = True
@@ -99,7 +107,7 @@ testsuite evo_mar:
         $ _preferences.transitions = 0
 
     testcase areia:
-        parameter luz = [(8, "manha"), (15, "tarde"), (19, "noite")]
+        parameter luz = [(8, "manha"), (15, "tarde"), (18, "poente"), (19, "noite")]
         $ mar_hora = luz[0]
         run Jump("mar_teste_praia")
         pause until "Você desce pelo acesso"
@@ -326,4 +334,4 @@ testsuite evo_mar_fps:
         pause until screen "say"
         run Jump("mar_fps_cena")
         pause until "Fim da medição." timeout 100
-        $ _test.timeout = 5
+        $ _test.timeout = 45

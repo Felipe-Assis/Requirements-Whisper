@@ -103,9 +103,12 @@ testsuite planos_g2:
         assert eval not renpy.showing("favor_pessoa") and not renpy.showing("favor_animal")
 
     testcase copa_na_mesa_e_no_abrigo:
+        # Às 18h a mesa e o plano aberto ficam os dois no sol baixo.
+        parameter luz = [(15, "", "dia"), (18, "_poente", "poente"), (20, "_noite", "noite")]
+        $ set_time(luz[0], 0)
         $ pg2_op = ("copa_aterro", "combinar", 3)
         run Jump("pg2_favor")
-        advance until eval plano_nome() == "copa_mesa"
+        advance until eval plano_nome() == "copa_mesa" + luz[1]
         assert eval max(pg2_zorder("copa_renato"), pg2_zorder("copa_danilo")) < pg2_zorder("cenario_meio") < pg2_zorder("copa_tomas")
         advance until screen "favor_folha"
         click id "favor_voltar"
@@ -114,11 +117,11 @@ testsuite planos_g2:
         advance until screen "choice"
         click id "choice_opcao_0"
         advance until "Fim do teste de planos."
-        assert eval plano_nome().startswith("copa_aterro_") and not renpy.showing("cenario_meio") and not renpy.showing("copa_tomas")
+        assert eval plano_nome() == "copa_aterro_" + luz[2] and not renpy.showing("cenario_meio") and not renpy.showing("copa_tomas")
 
     # Cada passeio no piso do lugar, com o rosto grande o bastante e fora da faixa do menu.
     testcase cada_passeio_no_seu_lugar:
-        parameter eid = ["aline_orla", "antonio_orla", "tomas_orla", "rayane_orla", "guto_praca", "rafa_praca", "lia_praca", "ivo_praca", "celina_praca", "sergio_feira", "dora_feira", "rosangela_praca", "nara_aterro", "bento_aterro", "nina_cafe", "antonio_cafe", "helena_cafe", "danilo_cafe", "sonia_cafe", "joana_cafe", "italo_cafe", "aline_galeria", "ademar_galeria", "nair_galeria", "renato_galeria", "celia_galeria", "nina_cine", "guto_cine", "iara_cine"]
+        parameter eid = ["aline_orla", "antonio_orla", "tomas_orla", "rayane_orla", "guto_praca", "rafa_praca", "rafa_cozinha", "lia_praca", "ivo_praca", "celina_praca", "sergio_feira", "dora_feira", "rosangela_praca", "nara_aterro", "bento_aterro", "nina_cafe", "antonio_cafe", "helena_cafe", "danilo_cafe", "sonia_cafe", "joana_cafe", "italo_cafe", "aline_galeria", "ademar_galeria", "nair_galeria", "renato_galeria", "celia_galeria", "nina_cine", "guto_cine", "iara_cine"]
         $ persistent.vida_movimento = False
         run Call("pg2_passeio", eid, CONVIVENCIA_ENCONTROS[eid]["semana_max"])
         pause until "Passeio à mostra."

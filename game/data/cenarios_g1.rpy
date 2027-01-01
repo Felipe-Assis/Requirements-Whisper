@@ -26,7 +26,6 @@ transform g1_sobe:
     yoffset 520
     ease 0.6 yoffset 0
 
-image g1_escuro = Solid("#1c1511")
 
 init python:
     def _g1_gente(quadro):
@@ -35,27 +34,11 @@ init python:
             quadro.visit_all(lambda d: achou.append(d) if isinstance(d, RostoVivo) else None)
         return bool(achou)
 
-    # corte_g1 e surge_g1 só servem aos encontros de story/joice.rpy.
-    def corte_g1(old_widget=None, new_widget=None):
-        """Troca de plano. Com gente nos dois quadros, passa por um escuro curto:
-        um dissolve direto fundiria as duas poses e mostraria mãos em dobro."""
-        if _g1_gente(old_widget) and _g1_gente(new_widget):
-            return Fade(0.18, 0.0, 0.34, color="#1c1511")(old_widget=old_widget, new_widget=new_widget)
-        return Dissolve(0.8)(old_widget=old_widget, new_widget=new_widget)
-
     def surge_g1(old_widget=None, new_widget=None):
         """Chegada de alguém. Quem já estava em cena troca de pose de uma vez."""
         if _g1_gente(old_widget) and _g1_gente(new_widget):
             return Dissolve(0.0)(old_widget=old_widget, new_widget=new_widget)
         return Dissolve(0.5)(old_widget=old_widget, new_widget=new_widget)
-
-    def g1_escurece(cid=None):
-        """Antes de cg_mostrar(cid) ou cg_retirar(): um escuro curto, para a CG não se
-        fundir com o sprite da mesma pessoa. cg_retirar limpa a camada."""
-        if store.cg_ativa == cid or (cid and not cg_disponivel(cid)) or not cg_transicao():
-            return
-        renpy.show("g1_escuro", layer="cg", zorder=10 if store.cg_ativa else -1)
-        renpy.with_statement(Dissolve(0.18))
 
 image favor_nina cadeira_neutral = "images/characters/favor_nina/cadeira_neutral.png"
 # Quem visita a mostra está de costas, perto da câmera e um pouco fora de foco.
@@ -241,12 +224,8 @@ init 7 python:
                      "mesa": ("campus_sala_dia", "campus_sala_noite")}
 
     def g1_tira_gente():
-        """Quem está em cena sai antes de o plano mudar: no meio do dissolve, a mesma pessoa
-        apareceria em duas poses. Os sprites de quem chamou o favor ficam."""
-        havia = any(renpy.showing(tag) for tag in FAVORES_TAGS_CENA)
+        """Quem está em cena sai com o plano antigo. Os sprites de quem chamou o favor ficam."""
         favor_cena_limpar()
-        # Sem ninguém, assenta o quadro: quem acabou de ser escondido ainda estaria no dissolve seguinte.
-        renpy.with_statement(Dissolve(0.3) if havia else None)
 
     def campus_corte(plano):
         """Corta para outro plano da sala, na luz da hora. A cena mostra quem está nele."""
@@ -285,7 +264,7 @@ init 7 python:
 
     def g1_vem(x0, zoom0, x, zoom):
         """Chega andando do fundo; sem movimento, já está no lugar."""
-        if not persistent.vida_movimento:
+        if not im_animacoes_ligadas():
             return g1_pe(x, zoom)
         horizonte, por_zoom = next((p for n, p in G1_PISO.items() if (plano_nome() or "").startswith(n)), (380, 1056))
         return g1_chega(x0, int(horizonte + por_zoom * zoom0), zoom0, x, int(horizonte + por_zoom * zoom), zoom)
@@ -348,32 +327,32 @@ init 7 python:
             campus_corte("quadro")
             if len(ordem) == 3:
                 campus_mural_serie(ordem)
-            renpy.show(favor_joice_imagem("neutral"), at_list=[g1_pe(980, 0.70)])
+            config.show(favor_joice_imagem("neutral"), at_list=[g1_pe(980, 0.70)])
             cam25_foco(0.6, 0.2, z=1.12, t=2.8)
             return
         campus_corte("mesa")
-        renpy.show(campus_joice_mesa("neutral"), at_list=[campus_enquadramento()])
+        config.show(campus_joice_mesa("neutral"), at_list=[campus_enquadramento()])
         if destino == "privado" and ordem:
             g1_celular(CAMPUS_FOTO_QUADRO[ordem[0]])
 
     def foto_joice_lugar(estado):
         """Depois da foto: sentada no banco da orla, ou de pé junto à janela do café."""
         if favor_historia_valor("foto_joice", "local") == "cafe":
-            renpy.show("joice passeio_" + estado, at_list=[g1_pe(800, 0.72)])
+            config.show("joice passeio_" + estado, at_list=[g1_pe(800, 0.72)])
         else:
-            renpy.show("joice banco_thinking" if estado == "thinking" else "joice banco_neutral", at_list=[planos_pessoa(1130, 1060, 0.82)])
+            config.show("joice banco_thinking" if estado == "thinking" else "joice banco_neutral", at_list=[planos_pessoa(1130, 1060, 0.82)])
 
     def favor_pose(nome, pose, x, zoom, y=None):
         """favor_historia_pessoa com lugar próprio; y só para quem está sentado."""
         renpy.hide("favor_pessoa")
         renpy.hide("favor_banco")
-        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/%s/%s.png" % (nome, pose), "favor_pessoa", "favor_" + nome),
+        config.show("favor_pessoa", what=rosto_vivo("images/characters/%s/%s.png" % (nome, pose), "favor_pessoa", "favor_" + nome),
                    at_list=[g1_pe(x, zoom) if y is None else planos_pessoa(x, y, zoom)])
 
     def campus_quadro_prova(inteiro=True):
         """'COM CONSULTA' no quadro: a palavra termina com a segunda caneta."""
         texto = _("COM CON{color=#b8322a}SULTA{/color}") if inteiro else _("COM CON")
-        letreiro = Text(texto, size=126, color="#26343c", italic=True, layout="nobreak")
+        letreiro = Text(texto, font="DejaVuSans.ttf", size=126, color="#26343c", italic=True, layout="nobreak")
         renpy.show("campus_quadro_texto", what=Fixed(
             localidade_material_projetado(Fixed(letreiro, xysize=(1100, 220)), ((318, 262), (776, 168), (776, 262), (318, 324)), (1920, 1080)),
             xysize=(config.screen_width, config.screen_height)))

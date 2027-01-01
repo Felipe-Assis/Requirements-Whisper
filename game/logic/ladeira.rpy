@@ -45,7 +45,7 @@ init python:
             # A curva já no quadro, para quem joga sem a câmera.
             return Fixed(Transform(ladeira_laje(luz, **k), crop=(805, 453, 1115, 627), xysize=(1920, 1080)))
         monta = {"ladeira_escada": ladeira_escada, "ladeira_janela": ladeira_janela, "ladeira_rente": ladeira_rente,
-                 "ladeira_laje": ladeira_laje}.get(plano)
+                 "ladeira_laje": ladeira_laje, "ladeira_balcao": ladeira_balcao}.get(plano)
         return monta(luz, **k) if monta else None
 
     def ladeira_motivo(alvo, chegada):
@@ -64,9 +64,10 @@ init python:
             return __("Dá para ir em qualquer tempo livre, chegando até as 19h")
         return None
 
-    def ladeira_ocupados(semana):
+    def ladeira_ocupados(semana, sem_mural=False):
         """Quem o mapa ou a agenda já põe em outro lugar. Os favores abertos ficam em favor_locais."""
-        ocupados = set(convivencia_ocupados(semana))
+        reservas = favor_convivencia_ocupados(semana, sem_mural=True) if sem_mural else None
+        ocupados = set(convivencia_ocupados(semana, reservas))
         ocupados.update(e["cid"] for e in convivencia_agenda().values())
         for pessoas in (im_dados(semana) or {}).get("agenda", {}).values():
             ocupados.update(pessoas)
@@ -104,7 +105,7 @@ init python:
             ladeira_foco(*foco, t=0)
         if k.get("aceno"):
             rw_audio_gesto("parapeito", .55, "" if persistent.vida_movimento and _preferences.transitions else "<from 0.37>")
-        renpy.with_statement(g2_troca)
+        renpy.with_statement(corte_de_plano)
 
     def ladeira_observacoes():
         """As duas cenas do dia. A semana roda a lista, então a visita seguinte não repete o par."""
@@ -126,13 +127,67 @@ init python:
 
     def ladeira_pombo_pode():
         """Só para quem conhece as crianças, já jogou e vê o Pingo na tabela. A Aline precisa estar por perto."""
-        if "favor_aline" in ladeira_ocupados(store.im_semana_atual):
-            return False
-        return (not store.ladeira_pombo_falado and time_period() != "noite" and _fetapa("robo", "retorno")
+        return (not store.ladeira_pombo_falado and _fetapa("robo", "retorno") and ladeira_com_aline()
                 and store.jogos.tem_contato("favor_bento") and store.jogos.recorde("pombo") is not None)
 
     def ladeira_sub(sala):
         """A linha do mapa: o horário da visita combinada ou o aviso de que tem gente. Sem dizer quem."""
         if favor_aceito("robo") and favor_etapa_bloqueio(favor_alvo("robo:retorno")) is None:
             return _("dá para ir em qualquer tempo livre, chegando até as 19h · depois das 17h30 o sol bate na cidade")
+        abre = ladeira_primeira_semana()
+        if abre and not ladeira_lembranca(4):
+            if im_ja_feita(store.im_semana_atual, "visita_publica", "favor_ladeira_largo", "favor_ladeira_largo"):
+                return _("O passeio desta semana já foi usado.")
+            if store.im_semana_atual == 8:
+                return _("Hoje ainda dá pra brincar no largo. É só chegar antes das 19h.")
+            return __("Brincadeira no passeio livre a partir da semana {semana}. Uma por semana, até a 8ª, de dia e com Aline.").format(semana=abre)
         return _("tem gente na birosca") if ladeira_visitante() else sala["sub"]
+
+    LADEIRA_TITULOS = {1: _("Três de quê?"), 2: _("Foi gol?"), 3: _("Os dois de uma vez"), 4: _("Corre, Tampa!")}
+    LADEIRA_METAS = {"louca": 450, "frescobol": 600, "pombo": 900}
+
+    def ladeira_primeira_semana():
+        retorno = _favor_ref("robo")["etapas"].get("retorno", {}).get("semana")
+        if retorno and _fe("robo", "convite") != "recusado":
+            return min(retorno + 1, 8)
+
+    def ladeira_lembranca(volta):
+        return next((v for v in _fe("robo", "voltas_largo", []) if v["volta"] == volta), {})
+
+    def ladeira_melhora(jogo, pontos):
+        for visita in reversed(_fe("robo", "voltas_largo", [])):
+            if visita.get("jogo") == jogo:
+                return visita["pontos"] if pontos > visita["pontos"] else None
+
+    def ladeira_proxima_volta():
+        semana = store.im_semana_atual
+        abre = ladeira_primeira_semana()
+        if not abre or not abre <= semana <= 8 or store.im_bloco_atual not in FAVORES_BLOCOS:
+            return None
+        visitas = _fe("robo", "voltas_largo", [])
+        if not visitas:
+            return 1
+        ultima = visitas[-1]
+        if ultima["semana"] < semana and ultima["volta"] < 4:
+            return 4 if semana == 8 else ultima["volta"] + 1
+
+    def ladeira_com_aline(chegada=None):
+        # O bilhete não precisa de Aline. Outras obrigações continuam valendo.
+        semana = store.im_semana_atual
+        if chegada is None:
+            chegada = _im_minutos_do_dia()
+        return (store.im_bloco_atual in FAVORES_BLOCOS and 360 <= chegada < LADEIRA_CHEGADA_ATE
+                and "favor_aline" not in ladeira_ocupados(semana, sem_mural=True)
+                and "favor_aline" not in favor_locais(semana, sem_mural=True))
+
+    def ladeira_cartao(rotulo, motivo, feita, chegada):
+        if feita:
+            return rotulo, None, __("O passeio desta semana já foi usado.")
+        volta = ladeira_proxima_volta()
+        if not volta or not 360 <= chegada < LADEIRA_CHEGADA_ATE:
+            return rotulo, None, motivo
+        if not ladeira_com_aline(chegada):
+            return rotulo, __("Aline está ocupada. Neste passeio não vai ter brincadeira."), motivo
+        aviso = (__("Último passeio do estágio. Hoje só cabe esta brincadeira.") if store.im_semana_atual == 8
+                 else __("Só dá pra passear aqui uma vez por semana. Na semana 8, quem já brincou vai direto a Corre, Tampa!"))
+        return __("Brincar no largo · {titulo}").format(titulo=__(LADEIRA_TITULOS[volta])), aviso, motivo

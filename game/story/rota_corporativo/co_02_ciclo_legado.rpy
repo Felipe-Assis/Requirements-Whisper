@@ -7,7 +7,6 @@ label co_02_ciclo_legado:
     $ set_available()
     $ set_time(14, 0)
 
-    play music music_office_concentrated_1 fadein 1.5
     scene bg torre_reuniao_dia
     with fade
 
@@ -40,9 +39,9 @@ label co_02_ciclo_legado:
     show co_qualidade ilha_neutral at corp_tela
     show co_legado ilha_neutral at corp_tela
     $ cam25_foco(0.40, y=0.40, z=1.10, t=0)
-    with corp_corte
+    with corte_de_plano
     $ cam25_sai(3.0)
-    co_qualidade "Agora a minha parte. Aqui a gente usa o ITIL, um conjunto de boas práticas para operar serviços de TI. Inteiro, não. Só o pedaço útil."
+    co_qualidade "Agora a minha parte. Aqui a gente usa o ITIL, que é um conjunto de boas práticas para operar serviços de TI. A gente não usa inteiro, só o pedaço que serve."
     co_qualidade "Incidente é quando alguma coisa parou e precisa voltar a funcionar. Problema é a causa, e a mesma causa pode dar em vários incidentes."
     co_qualidade "Mudança é qualquer alteração planejada em produção. Ela começa com uma RFC, o pedido de mudança, que diz o que muda, o impacto, a janela, os testes, o plano de volta e os responsáveis."
     co_qualidade "A RFC vai para o CAB, que se reúne às quintas. Se for aprovada, a mudança entra numa janela, um horário combinado. A nossa é no sábado, da meia-noite às quatro."
@@ -84,7 +83,7 @@ label co_02_ciclo_legado:
         "Alterar direto a tela de fechamento. É uma mudança pequena.":
             $ co_erro("co_ok_manutencao")
             co_qualidade "Em 2019 também era uma mudança pequena no fechamento, e ela quebrou o relatório mensal da diretoria."
-            co_qualidade "Eram só três linhas. Ser pequena no código não quer dizer que o efeito é pequeno."
+            co_qualidade "E sabe quantas linhas de código a gente mudou para estragar o relatório inteiro? Só três."
 
     if not co_ok_manutencao:
         co_mentora "Tudo bem, é para isso que a gente conversa. O que a gente precisa saber antes de mudar qualquer coisa?"
@@ -94,7 +93,7 @@ label co_02_ciclo_legado:
             "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar." (ajuda=True, orientacao=_("Conhecer os fluxos atuais permite identificar o que deve continuar funcionando. Os testes de regressão tornam essa preservação verificável antes de alterar o legado.")):
                 co_mentora "Exato. A gente conhece como o sistema funciona hoje e deixa os testes prontos para avisar se alguma coisa quebrar. Só depois disso a gente muda."
 
-    co_dev "Tá bom, tá bom. Primeiro explora o mapa, depois entra na fase nova."
+    co_dev "Tá bom, tá bom. Eu já tava querendo ir pra fase nova e nem olhei o mapa dessa aqui ainda."
     co_legado "Viu? Já está aprendendo, [NOME_CO_DEV]."
     $ advance_minutes(45)
 
@@ -135,7 +134,6 @@ label co_02_ciclo_legado:
     hide co_qualidade
     hide co_legado
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg sala_servidores
@@ -172,11 +170,7 @@ label co_02_ciclo_legado:
     with dissolve
     co_qualidade "Se não está registrado, não aconteceu. Agora aconteceu."
 
-    $ advance_minutes(60)
-    hide co_mentora
-    hide co_legado
-    hide co_qualidade
-    with dissolve
+    call tempo_passa(60, sai=("co_mentora", "co_legado", "co_qualidade")) from _tempo_co_02
     "{i}Às cinco e meia, a equipe deixa a sala gelada. Você sai com as mãos frias e a cabeça cheia de siglas que, pela primeira vez, fazem sentido.{/i}"
 
     return

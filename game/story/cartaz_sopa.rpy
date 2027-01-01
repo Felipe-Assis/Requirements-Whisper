@@ -20,10 +20,12 @@ init python:
                 + (["lia"] if favor_estado("jantar")["concluido"] else []))
 
 label cartaz_sopa:
+    $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ cartaz_sopa_visto = True
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     # Guto só é apresentado no jantar, que é opcional. Para quem não o conhece, o convite vem de Rafa,
     # que divide a república com quem joga.
     $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem", "cartaz_ajuda", "cartaz_foto")
@@ -39,18 +41,18 @@ label cartaz_sopa:
     call mensagem_recebida_entrada("favor_guto") from _cartaz_sopa_mensagem
     show favor_guto portrait at retrato_remoto
     with dissolve
-    favor_guto "(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅"
+    favor_guto "(mensagem) fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Já olhei tanto q nem sei mais se ficou bom 😅"
     $ papo_guardar("favor_guto", "chega:sopa_cartaz")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
-            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Tô descendo"))
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("tô descendo"))
         "Responder que hoje você vai dormir cedo":
-            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Hoje eu vou dormir cedo"))
-            favor_guto "(mensagem) Blz, a gente se vira. Quinta tem sopa, hein"
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("hoje eu vou dormir cedo"))
+            favor_guto "(mensagem) blz, a gente se vira. Quinta tem sopa, hein"
             $ papo_guardar("favor_guto", "sopa_cartaz:2")
             hide favor_guto
             scene black
-            with dissolve
+            with fade
             return
     hide favor_guto
 
@@ -58,10 +60,10 @@ label .cozinha:
     # Primeiro só Guto e quem joga.
     scene bg favor_republica_cozinha_noite
     show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
-    with corte_de_plano
+    with fade
     $ cam25_foco(0.56, 0.36, 1.08, t=2.4)
     if not cartaz_conhece_guto:
-        favor_guto "Oi! Foi o Rafa que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer."
+        favor_guto "Oi! Foi o [NOME_NPC_ROOMMATE] que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer."
     "{i}O cartaz está aberto em cima da pia. Tem flores grandes, folhas tortas e o horário da sopa.{/i}"
     show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
     favor_guto "Sabe aquele desenho que você prendeu na geladeira? Eu pedi pra IA fazer umas flores iguais. Era uma homenagem."
@@ -86,8 +88,8 @@ label .cozinha:
         favor_guto "Você me ajuda? Eu não sei nem como começar."
         "Chamar Joice para ver o cartaz de perto":
             $ cartaz_foto = False
-            "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
-            $ papo_responder("joice", "joice_cartaz:eu", _("O Guto fez um cartaz pra sopa e você precisa ver uma coisa. Vem aqui na cozinha?"))
+            "{i}Você escreve que o [NOME_FAVOR_GUTO] fez um cartaz e que uma das folhas é igual à do desenho dela.{/i}"
+            $ papo_responder("joice", "joice_cartaz:eu", _("o Guto fez um cartaz pra sopa e tem uma folha tortinha igual à do seu desenho. Vem aqui na cozinha ver de perto?"))
         "Mandar uma foto e deixar que ela decida se vem":
             $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
@@ -97,11 +99,11 @@ label .cozinha:
     with dissolve
     # Quem a chamou "com urgência" para a conta da sopa ouve isso dela agora.
     if favor_historia_valor("conta_sopa", "convite_joice") != "vago":
-        joice "(mensagem) Ué. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) ué, essa folha é minha?? Tô indo aí"
     elif cartaz_foto:
-        joice "(mensagem) Outro dia era urgente, hoje nem legenda tem kkk Pera. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) outro dia era urgente, hoje nem legenda tem kkk pera, essa folha é minha?? Tô indo aí"
     else:
-        joice "(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) olha, dessa vez vc explicou kkk pera, essa folha é minha?? Tô indo aí"
     $ papo_guardar("joice", "joice_cartaz")
     hide joice
     with dissolve
@@ -158,12 +160,12 @@ label .cozinha:
     hide npc_roommate
     hide favor_lia
     if cartaz_ajuda:
-        with g2_entra
+        with dissolve
     $ cg_mostrar("_".join(["j11"] + cartaz_ajuda))
     if cartaz_ajuda == ["rafa", "lia"]:
-        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, [NOME_NPC_ROOMMATE] ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
     elif cartaz_ajuda == ["rafa"]:
-        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, e Joice empurra a cola para o seu lado.{/i}"
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, [NOME_NPC_ROOMMATE] ataca o papel verde, e Joice empurra a cola para o seu lado.{/i}"
     elif cartaz_ajuda == ["lia"]:
         "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Lia dobra um caule de papel verde, e Joice empurra a cola para o seu lado.{/i}"
     else:
@@ -188,7 +190,7 @@ label .cozinha:
     with corte_de_plano
     if cartaz_sopa_pronto:
         joice "Ficou meio torto, e eu gostei assim."
-        favor_guto "E tem o nome de quem fez. Os dois."
+        favor_guto "E olha ali no canto, dessa vez tem o nome de quem fez: o da Joice e o meu!"
     else:
         "{i}Guto cola o que falta, e você prende o cartaz na porta do armário. No canto de baixo, com duas letras diferentes, está escrito: Joice e Guto.{/i}"
     if "rafa" in cartaz_ajuda:
@@ -199,9 +201,9 @@ label .cozinha:
     joice "Aí deixa de ser surpresa."
     favor_guto "É, essa parte eu ainda não resolvi. E obrigado pela ajuda! Sozinho eu tinha pendurado."
     if cartaz_ajuda == ["rafa", "lia"]:
-        "{i}Rafa e Lia juntam os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] e Lia juntam os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
     elif cartaz_ajuda == ["rafa"]:
-        "{i}Rafa junta os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] junta os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
     elif cartaz_ajuda == ["lia"]:
         "{i}Lia junta os retalhos, Guto lava a tesoura. Você acompanha [NOME_JOICE] até o portão.{/i}"
     else:
@@ -211,7 +213,7 @@ label .cozinha:
     hide npc_roommate
     hide favor_lia
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -220,16 +222,16 @@ label cartaz_sopa_ajuda:
     $ cam25_sai(0)
     if "rafa" in cartaz_ajuda:
         show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
-        with g2_entra
+        with dissolve
         if cartaz_conhece_guto:
             npc_roommate "Hoje não tem planilha, né? Então eu ajudo."
             favor_guto "Só papel. Aqui você pode escrever ‘reais’ à vontade."
         else:
             npc_roommate "Sabe quando eu falei que o outro tava bom? Retiro metade. Me dá essa tesoura."
-        "{i}Rafa puxa a terceira cadeira e pega a outra tesoura.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] puxa a terceira cadeira e pega a outra tesoura.{/i}"
     if "lia" in cartaz_ajuda:
         show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
-        with g2_entra
+        with dissolve
         favor_lia "Barulho de tesoura a essa hora? É comida ou é papel?"
         favor_guto "É papel. Hoje ninguém cozinha."
         if favor_historia_valor("jantar", "tarefa") == "lavar":
@@ -245,20 +247,20 @@ label cartaz_sopa_convite_rafa:
     call mensagem_recebida_entrada("npc_roommate") from _cartaz_sopa_mensagem_rafa
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
+    npc_roommate "(mensagem) ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
     $ papo_guardar("npc_roommate", "chega:rafa_cartaz")
-    npc_roommate "(mensagem) Eu disse q tava bom e ele não acreditou"
+    npc_roommate "(mensagem) eu disse q tava bom e ele não acreditou 😂"
     $ papo_guardar("npc_roommate", "rafa_cartaz:2")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
-            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Tô descendo"))
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("tô descendo"))
             hide npc_roommate
             return True
         "Responder que hoje você vai dormir cedo":
-            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Hoje eu vou dormir cedo"))
-            npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("hoje eu vou dormir cedo"))
+            npc_roommate "(mensagem) blz, então ele vai ter q acreditar em mim"
             $ papo_guardar("npc_roommate", "rafa_cartaz:3")
             hide npc_roommate
             scene black
-            with dissolve
+            with fade
             return False

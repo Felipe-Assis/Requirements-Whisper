@@ -76,6 +76,12 @@ init python:
     def rw_cel_texto(tela, wid):
         return renpy.get_widget(tela, wid).text[0]
 
+    def rw_cel_sobra_respostas():
+        """O que a área de respostas tem além dos botões: margens, título e espaço vazio."""
+        area = renpy.get_widget("chat_with_backend", "chat_respostas")
+        botoes = renpy.get_widget("chat_with_backend", "chat_escolhas_rolagem").child
+        return area.window_size[1] - renpy.render(botoes, 562, 10000, 0, 0).get_size()[1]
+
     def rw_cel_lugar(app):
         return rw_apps_lugares(cel_rota(), cel_semana())[app]
 
@@ -104,7 +110,6 @@ init python:
                     if p.get("lugar") and not bg.startswith("empresa_exterior") and mapa_lugar_do_cenario(bg) != p["lugar"]:
                         erros.append((rota, p["id"], bg, p["lugar"], mapa_lugar_do_cenario(bg)))
         store.chosen_job = rota_antes
-        renpy.log("SALAS " + repr(erros))
         return erros
 
     def rw_cel_anotar_cliques():
@@ -140,10 +145,11 @@ init python:
         store.favores_aceitos = {favor_id: {"semana": 3, "rota": "startup", "hora": 17, "minuto": 40}}
         furos, vistos, cartoes = set(), set(), set()
 
-        def linha_do_cartao():
-            renpy.show_screen("favores_lista")
-            linha = renpy.get_widget("favores_lista", "favor_agora_" + favor_id)
-            renpy.hide_screen("favores_lista")
+        def linha_do_cartao(aberto):
+            store.rw_notebook_lugar["favor"] = favor_id if aberto else None
+            renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
+            linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
+            renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""
 
         def abre(etapa, semana):
@@ -180,7 +186,10 @@ init python:
             if passo is not None and (passo["etapa"], registro["concluido"]) not in cartoes:
                 cartoes.add((passo["etapa"], registro["concluido"]))
                 convite = registro["concluido"] and passo["etapa"] == "continuidade"
-                linha = linha_do_cartao()
+                # O próximo passo está no cartão fechado; a visita extra, só no aberto.
+                if convite and linha_do_cartao(False):
+                    furos.add(("convite no cartão fechado", semana, passo["etapa"]))
+                linha = linha_do_cartao(convite)
                 if __(favor_etapa_info(passo)["titulo"]) not in linha:
                     furos.add(("cartão sem o passo", semana, passo["etapa"]))
                 elif linha.startswith("Agora: ") == convite:
@@ -522,7 +531,7 @@ testsuite evo_celular:
         assert eval (CHAT_EMOTES_ROTEIRO[(quem, "apresentacao", None)] in ("exclamacao", "gota"))
         assert eval (renpy.get_widget("chat_with_backend", "chat_escolhas_rolagem").yadjustment.range == 0)
         # A área de resposta termina logo depois do último botão.
-        assert eval (renpy.get_widget("chat_with_backend", "chat_respostas").window_size[1] < (270 if maior else 220))
+        assert eval (rw_cel_sobra_respostas() <= (90 if maior else 82))
         click id "chat_fechar"
         pause until not screen "chat_with_backend"
 
@@ -621,7 +630,7 @@ testsuite evo_celular:
         click id "tutorial_proximo"
         pause until screen "inventory_screen"
         click id "tutorial_proximo"
-        pause until screen "contacts_screen"
+        pause until screen "celular_inicio"
         click id "tutorial_pular"
         pause until "Você decide conversar"
         advance until screen "chat_with_backend"
@@ -733,8 +742,9 @@ testsuite evo_celular:
     testcase mapa_reconhece_os_cenarios:
         $ rw_celular_preparar("startup", 1)
         # Cada sala do mapa, em cada rota, leva ao próprio lugar. Rua e ônibus não dizem onde a pessoa está.
-        $ rw_cel_erros = rw_cel_salas_fora()
-        assert eval (rw_cel_erros == [])
+        python hide:
+            erros = rw_cel_salas_fora()
+            assert not erros, erros
         assert eval (not any(mapa_lugar_do_cenario(c) for c in ("transito_noite", "ponto_noite", "onibus_tarde", "creditos", "")))
 
     testcase favores_sempre_tem_destino:
@@ -757,6 +767,10 @@ testsuite evo_celular:
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         click id "notebook_aba_favores"
+        pause 0.3
+        # O convite não é pendência: só aparece com o cartão aberto.
+        assert eval (renpy.get_widget("notebook_registros", "favor_agora_varal_chuva") is not None) == (len(etapas) == 1)
+        click id "notebook_favor_varal_chuva"
         pause 0.3
         screenshot rw_insp.cap("favor_concluido_" + etapas[-1], maior)
         # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
@@ -787,7 +801,7 @@ testsuite evo_celular:
         $ im_iniciar(8)
         $ favores_dados["concurso_joice"] = dict(_favor_registro_novo(), etapas={"preparar": {"semana": 5}, "confirmar": {"semana": 6}})
         assert eval (favor_proxima("concurso_joice")["etapa"] == "relato")
-        assert eval any(l["titulo"] == "Receber o relato de Joice" for l in cel_agenda())
+        assert eval any(l["titulo"] == "Receber o relato da Joice" for l in cel_agenda())
         $ favor_aceitar("portfolio")
         $ im_semana_atual = agenda_semana_atual = 7
         $ energia_semana = 0
@@ -805,6 +819,7 @@ testsuite evo_celular:
         $ rw_celular_preparar(caso[0], caso[1])
         $ rw_cel_pessoas(caso[0])
         $ momentos_vistos = ["pudim", "aviso", "formula"]
+        $ ligacoes = {"vo_s3": "perdida", "rafa_s5": "perdida"}
         # Pela virada de verdade: a agenda da semana seguinte é aberta antes da tela do fim da semana.
         run Call("im_ponto_parada", caso[1])
         advance until screen "agenda_virada"
@@ -1018,6 +1033,31 @@ testsuite evo_celular:
         click id "celular_guardar"
         pause until "Celular guardado."
 
+    testcase lista_de_compras_nas_notas:
+        $ rw_celular_preparar("startup", 2)
+        $ momentos_vistos = []
+        assert eval cel_notas() == []
+        $ momentos_vistos = ["lista"]
+        assert eval [(n["titulo"], n["corpo"].split("\n"), n["semana"]) for n in cel_notas()] == [("Lista de compras", ["detergente", "esponja", "pão", "café"], 1)]
+        # Os mesmos itens do papel preso na geladeira.
+        run Show("papel_lista", cafe=True)
+        pause 0.1
+        assert eval cel_notas()[0]["corpo"].split("\n") == renpy.get_screen("papel_lista").scope["itens"]
+        run Hide("papel_lista")
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_notas"
+        pause until screen "app_notas"
+        click id "nota_0"
+        pause until id "nota_corpo"
+        screenshot rw_insp.cap("nota_compras")
+        click id "celular_voltar"
+        pause until id "nota_0"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Celular guardado."
+
     testcase fim_da_semana:
         parameter rota = ["startup", "saude", "corporativo"]
         parameter semana = [1, 2, 3, 4, 5, 6, 7]
@@ -1039,6 +1079,6 @@ testsuite evo_celular:
         screenshot rw_insp.cap("parada_%s_%d" % (rota, semana), True)
         click id "im_parada_ver_resumo"
         pause until id "im_parada_numeros"
-        screenshot rw_insp.cap("parada_resumo", True)
+        screenshot rw_insp.cap("parada_resumo_%s_%d" % (rota, semana), True)
         click id "im_parada_continuar"
         pause until "Parada encerrada."

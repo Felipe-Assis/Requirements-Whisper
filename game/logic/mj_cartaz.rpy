@@ -22,7 +22,7 @@ init python:
                   "joice": (250, 62), "guto": (250, 62)}
     CART_ORDEM = ("flor", "panela", "colher", "caracol", "joice", "guto")
     CART_NOMES = {"flor": _("a flor torta"), "panela": _("a panela"), "colher": _("a colher"), "caracol": _("o caracol"),
-                  "joice": _("o nome de Joice"), "guto": _("o nome de Guto")}
+                  "joice": _("o nome da Joice"), "guto": _("o nome do Guto")}
     # Onde a peça cai quando é escolhida pelo teclado ou por um clique.
     CART_CASA = {"flor": (40, 210), "panela": (225, 220), "colher": (490, 200), "caracol": (430, 400), "joice": (40, 430), "guto": (40, 520)}
     # Faixas do texto do cartaz: (x, y, largura, altura).
@@ -181,7 +181,7 @@ init python:
         elif "panela" not in s["pos"] and "colher" not in s["pos"]:
             mj_diz(s, cart_f("joice", "casa_thinking", __("Pera. Quem passar vai achar que é festa de flor. Falta a comida.")))
         elif "joice" not in s["pos"] or "guto" not in s["pos"]:
-            mj_diz(s, cart_f("joice", "casa_thinking", __("Pera. Falta nome. Foi por isso que a gente refez.")))
+            mj_diz(s, cart_f("joice", "casa_thinking", __("Pera, tá faltando nome! Foi por isso que a gente teve que refazer o cartaz.")))
         else:
             s["pendurado"], s["ultima"] = True, None
             mj_diz(s, cart_f("guto", "reacao", __("Ficou na altura dos olhos. Dos meus, pelo menos.")))
@@ -215,7 +215,7 @@ init python:
         if "panela" not in s["pos"] and "colher" not in s["pos"]:
             return (__("Quem passa com pressa só olha o desenho. Dá para saber que é comida?"), __("Cole a panela ou a colher."), cart_colar, "panela")
         if "joice" not in s["pos"] or "guto" not in s["pos"]:
-            return (__("Lembra por que a gente está refazendo?"), __("Cole o meu nome e o de Guto."), _cart_nomes)
+            return (__("Lembra por que a gente está refazendo?"), __("Cole o meu nome e o do Guto."), _cart_nomes)
         if not s["pendurado"]:
             return (__("Está bonito aí na mesa. Vamos pôr na parede?"), __("Aperte “Pendurar”."), cart_pendurar)
         return None
@@ -234,7 +234,7 @@ init python:
             q.append(__("Joice guardou a flor para o próximo cartaz."))
         q.append(__("Guto leu o cartaz em voz alta, com os dois nomes."))
         return {"titulo": __("Pendurado na cozinha"), "ok": True, "houve": " ".join(q),
-                "fica": __("O gosto é seu, mas o combinado dá para conferir: quem lê entende sem perguntar, e quem fez aparece."),
+                "fica": __("Você escolheu como montar o cartaz. Agora dá para conferir se quem passa entende o recado sem perguntar e se aparecem os nomes de quem fez."),
                 "avalia": None, "como": __("O cartaz fica no armário da cozinha do jeito que você montou, nas próximas visitas."),
                 "nota": None, "conquista": __("Dois Nomes no Cartaz")}
 

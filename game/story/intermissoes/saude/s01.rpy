@@ -8,11 +8,12 @@
 
 label im_saude_abertura_1:
     show developer_requirements positive at sa_lugar(center_zoom)
+    with dissolve
     developer_requirements "Hoje ninguém vai te passar tarefa até as seis. Primeiro dia é pra conhecer a casa."
     developer_requirements "Esse é o mapa da cidade. Por enquanto, o que interessa é o nosso canto do campus. Em cada lugar aparece quem tá lá e o que dá pra fazer."
     show developer_requirements thinking
     developer_requirements "Tudo gasta tempo: conversar leva meia hora, estudar leva uma hora, e andar até a praça também conta. Não vai caber tudo, e tudo bem, o resto fica pra outro dia."
-    developer_requirements "No mapa, a energia aparece ao lado do relógio. Ajudar alguém cansa; descansar recupera."
+    developer_requirements "No mapa, a energia aparece ao lado do relógio. Quando você ajuda alguém, gasta um pouco. Pra recuperar, é só descansar."
     show developer_requirements neutral
     $ cam25_foco(0.5, 0.32, 1.18)
     developer_requirements "Às vezes você vai reparar num detalhe que vira pista e ajuda numa decisão lá na frente."
@@ -26,6 +27,7 @@ label im_saude_abertura_1:
 label im_saude_s1_estudar_sala_reunioes:
     # Glossário do projeto (saude_extra_glossario)
     show developer_management thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}Na sala de reuniões, [NOME_DEVELOPER_MANAGEMENT] abre o wiki da equipe no projetor.{/i}"
     $ cam25_sai(3.5)
@@ -41,5 +43,6 @@ label im_saude_s1_estudar_sala_reunioes:
     developer_management "Gostei que você deixou as perguntas em aberto. Assim a gente vê também o que ainda não sabe."
     developer_management "Se você mantiver isso em dia, vira a página mais lida do wiki."
     hide developer_management
+    with dissolve
     "{i}Você copia o glossário para o seu notebook, para levar na semana que vem.{/i}"
     return

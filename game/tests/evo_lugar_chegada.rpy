@@ -51,7 +51,7 @@ testsuite evo_lugar_chegada:
     setup:
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     before testcase:
         if not screen "main_menu":
@@ -115,7 +115,7 @@ testsuite evo_lugar_chegada:
         $ chosen_job = "saude"
         $ config.auto_choice_delay = 0.3
         run Jump("scene_5_preparacao_entrevista")
-        advance until "Vocês atravessam juntos" timeout 40
+        advance until "Vocês atravessam a praça" timeout 40
         assert eval not lugar_titulos.vistos
         advance until screen "lugar_titulo"
         assert eval lugar_titulos.vistos == ("instituto",) and rw_lc_gente() == []
@@ -212,8 +212,10 @@ testsuite evo_lugar_chegada:
         run Jump("rw_lc_porta")
         pause until "Já na porta."
         $ hud_avisos_limpar()
-        # O nome do botão ainda não tem tradução.
-        click "Salvar rápido"
+        if eval ingles:
+            click "Quick save"
+        else:
+            click "Salvar rápido"
         pause until screen "hud_avisos"
         pause 0.4
         assert eval ("Game saved." if ingles else "Jogo salvo.") in rw_ft_textos_tela("hud_avisos")

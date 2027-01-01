@@ -27,7 +27,8 @@ label scene_1_quarto:
 
     # Preenchendo o currículo
     "Você liga o notebook e abre o currículo. Antes das vagas, ele precisa de uma atualização."
-    show item notebook_aberto as notebook at notebook_na_mesa
+    # Na camada dos objetos do quarto: a câmera move o notebook junto com a mesa.
+    show item notebook_aberto as notebook at notebook_na_mesa onlayer quarto
     pause 0.6
     $ advance_minutes(3)
 
@@ -37,9 +38,6 @@ label scene_1_quarto:
 
     # A idade não é mais pedida (player_age segue com o default "").
     $ advance_minutes(2)
-
-    hide notebook
-    with dissolve
 
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(4)
@@ -60,7 +58,6 @@ label scene_1_quarto:
 
     call joice_apresentacao from _joice_antes_vagas
     "Três vagas de estágio entraram no portal hoje."
-    with dissolve
     $ advance_minutes(4)
 
     # Portal: comparar e abrir detalhes não escolhem nada; só a candidatura confirmada.
@@ -80,6 +77,8 @@ label scene_1_quarto:
     "Você clica em Enviar. Pouco depois, uma resposta chega à sua caixa de entrada."
     call convite_candidatura from _scene_1_convite
     "Você termina de ler o convite e começa a separar o que vai levar." id scene_1_quarto_a31140ae
+    hide notebook onlayer quarto
+    with dissolve
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
     show item mochila as mochila at objeto_detalhe
     $ add_to_inventory("mochila")
@@ -104,8 +103,6 @@ label scene_1_quarto:
     pause 0.8
     hide screen quarto_ambiente
     scene black with fade
-    "..."
-    pause 1.2
 
     jump scene_2_escritorio
 
@@ -119,6 +116,11 @@ label abertura_mar:
 
 
 # Quem já viu a manhã pula para a escrivaninha, com os mesmos objetos e no mesmo horário.
+init python:
+    def abertura_guardar_vo():
+        store.contato_vo = True
+        conversa_entregar("vo", "vo_gaveta", "vo", __("E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."), audio="audio/voz/vo/abertura_manha_ba2ccc03.ogg", lida=True)
+
 label abertura_atalho:
     $ rw_pausa_musica = False
     scene bg quarto_manha
@@ -127,7 +129,10 @@ label abertura_atalho:
     $ add_to_inventory("bloco_de_notas")
     $ add_to_inventory("caneta")
     show screen quarto_ambiente
-    with dissolve
+    with fade
+    # A manhã aconteceu do mesmo jeito: o áudio da Vó também está no celular.
+    $ set_time(7, 3)
+    $ abertura_guardar_vo()
     $ set_time(7, 20)
     return
 
@@ -187,7 +192,7 @@ label abertura_manha:
     $ cam25_corta()
     scene bg quarto_manha
     show screen quarto_ambiente
-    with dissolve
+    with corte_de_plano
     "Seu celular vibra com uma notificação sobre oportunidades de estágio." id scene_1_quarto_7ca58c27
     call quarto_pegar("celular") from _quarto_pegar_celular
     $ add_to_inventory("celular")
@@ -198,7 +203,7 @@ label abertura_manha:
 
     scene bg favor_republica_cozinha
     $ geladeira_prende("manha")
-    with corte_de_plano
+    with fade
     $ cam25_foco(0.72, 0.42, z=1.70, t=4.0, prof=0.0, desfoque=0.0)
     menu (coluna=(430, 700)):
         "A lista de compras está presa na geladeira, por cima de outro papel."
@@ -228,6 +233,8 @@ label abertura_manha:
     with dissolve
     $ rw_audio_sfx("cell_vibration_message")
     abertura_vo "(mensagem de voz) E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."
+    # O áudio fica na conversa com ela, para ouvir de novo.
+    $ abertura_guardar_vo()
     "{i}Não tem. Eu vi a gaveta no Natal.{/i}"
     $ advance_minutes(12)
 
@@ -277,15 +284,15 @@ label scene_1_quarto_vaga_legado:
             "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
             "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
             "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
-            "A possibilidade de aprendizado técnico e impacto social é ainda maior."
+            "Você aprenderia a fazer tudo isso enquanto ajuda quem atende os pacientes do Instituto."
         "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
             $ chosen_job = "startup"
             "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
-            "Startups costumam ser ambientes dinâmicos e cheios de desafios."
-            "Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?"
+            "Numa startup, o que você está fazendo hoje pode mudar de uma hora para outra."
+            "Com pouca gente na equipe e tanta ideia para testar, será que dá para aprender e crescer mais rápido?"
         "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
             $ chosen_job = "corporativo"
             "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional." id scene_1_quarto_824b7f29
+            "É uma empresa tradicional. Você pensa nos benefícios, na estabilidade e em como seria trabalhar lá." id scene_1_quarto_824b7f29
             "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
     return

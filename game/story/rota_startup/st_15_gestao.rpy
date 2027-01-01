@@ -7,7 +7,6 @@ label st_15_gestao:
     $ set_available("st_estudante")
     $ set_time(9, 30)
 
-    play music music_office_focused fadein 1.0
     $ localidades_conteudo_limpar()
     scene bg casarao_reuniao_quadro
     show cenario_meio st_reuniao zorder 40
@@ -73,6 +72,7 @@ label .feedback_plano:
         show st_estudante portrait at retrato_remoto
         st_estudante "(mensagem) Isso! Se eu desistir, o gasto fica. Se eu excluir, o total muda na hora. É só isso que eu quero."
         hide st_estudante
+        with dissolve
         st_mentora "Medalha e compartilhar nas redes podem até ter valor um dia. Hoje não resolvem o problema de ninguém."
     else:
         st_mentora "Antes de fechar, deixa eu mostrar pra quem vai usar."
@@ -88,6 +88,7 @@ label .feedback_plano:
         else:
             st_estudante "(mensagem) Consigo apagar, mas o total não muda? Aí não adianta nada."
         hide st_estudante
+        with dissolve
         show st_mentora serious at st_lugar("quadro")
         st_mentora "Viu? Cada extra que entrou tirou o lugar de uma coisa que a Bia confirmou que precisa. Pode até ser bom, só não é pra agora."
         menu (tipo="trabalho", questao="st_d15_plano"):
@@ -98,6 +99,11 @@ label .feedback_plano:
         jump .feedback_plano
 
     hide st_estudante
+    hide st_mentora
+    with dissolve
+    call st_bia_volta from _st_15_bia_volta
+    hide st_mentora
+    with dissolve
     $ advance_minutes(25)
 
     show st_mentora neutral at st_lugar("quadro")
@@ -113,7 +119,7 @@ label .feedback_plano:
     menu (tipo="trabalho", questao="st_d15_riscos"):
         "Como tratar os riscos destas três semanas?"
 
-        "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
+        "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
             $ st_decidir("st_d15_riscos", True)
             st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
@@ -126,11 +132,11 @@ label .feedback_plano:
                 "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):
                     st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
-        "Fazer uma planilha com todos os riscos possíveis, sem dono.":
+        "Listar na planilha tudo que pode dar errado, sem dizer quem cuida de cada risco.":
             $ st_decidir("st_d15_riscos", False)
             show st_qualidade serious at st_lugar("meio") behind st_mobile
             with dissolve
-            st_qualidade "São sessenta linhas que ninguém abre. E risco sem dono fica ali só de enfeite."
+            st_qualidade "Oxe, quem é que vai abrir uma planilha de sessenta linhas? Se a gente nem combinar quem vai cuidar de cada risco, vai ficar por isso mesmo."
             hide st_qualidade
             with dissolve
             menu (tipo="trabalho", questao="st_d15_riscos"):
@@ -147,14 +153,13 @@ label .feedback_plano:
 
     hide st_mentora
     hide st_mobile
-    with dissolve
 
     $ set_time(11, 20)
     scene bg casarao_reuniao_dia
-    with corte_de_plano
+    with passa_o_tempo
     "{i}A porta de vidro se abre. Vinícius entra com o notebook debaixo do braço.{/i}"
 
-    show st_ceo neutral at st_anda("porta", "perto", 1.4)
+    show st_ceo neutral at st_anda("porta", "perto")
     with dissolve
     st_ceo "Bom dia! Preciso fechar o slide principal do demo day. Que número eu mostro?"
 
@@ -164,7 +169,6 @@ label .feedback_plano:
     with dissolve
     "{i}O painel aparece no telão: cadastros subindo depois da festa dos mil. Ao lado, a retenção de 30 dias, parada em 22%%.{/i}"
     hide st_painel
-    with dissolve
 
     # Ele se apoia na mesa; Lorena continua sentada.
     scene bg casarao_reuniao_mesa
@@ -179,7 +183,7 @@ label .feedback_plano:
     menu (tipo="trabalho", questao="st_d15_metrica"):
         "Que métrica Vinícius deve mostrar no demo day?"
 
-        "Total de downloads.":
+        "Quantos downloads o app já teve desde que chegou às lojas.":
             $ st_decidir("st_d15_metrica", False)
             show st_qualidade sentada at st_lugar("frente")
             st_qualidade "Download sobe com anúncio, sobe com festa de mil cadastros... Isso não mostra se o app ajudou alguém."
@@ -187,14 +191,14 @@ label .feedback_plano:
             menu (tipo="trabalho", questao="st_d15_metrica"):
                 "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
                     show st_ceo mesa at st_lugar("apoio")
-                    st_ceo "Gente voltando e confiando. É isso que todo fundo me pergunta!"
+                    st_ceo "Olha aí, é isso que todo fundo me pergunta! Se o pessoal confia na conta e volta a usar o app."
 
-        "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
+        "A retenção semanal e quantos estudantes fecharam o mês com o total conferido." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
             $ st_decidir("st_d15_metrica", True)
             show st_ceo mesa at st_lugar("apoio")
             st_ceo "É isso que todo fundo me pergunta: as pessoas voltam?"
 
-        "Número de funcionalidades entregues.":
+        "Quantas funcionalidades a equipe conseguiu entregar no aplicativo.":
             $ st_decidir("st_d15_metrica", False)
             hide st_ceo
             show st_techlead serious at st_lugar("janela") behind st_qualidade
@@ -206,7 +210,7 @@ label .feedback_plano:
             menu (tipo="trabalho", questao="st_d15_metrica"):
                 "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True, orientacao=_("Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.")):
                     show st_ceo mesa at st_lugar("apoio")
-                    st_ceo "Gente voltando e confiando. É isso que todo fundo me pergunta!"
+                    st_ceo "Olha aí, é isso que todo fundo me pergunta! Se o pessoal confia na conta e volta a usar o app."
 
     show st_qualidade sentada at st_lugar("frente")
     st_qualidade "Pra medir o total conferido, o app pergunta no fim do mês: “Seu total bate com o que você gastou?”. É um toque, sim ou não, e dá pra contar."
@@ -231,28 +235,35 @@ label .feedback_plano:
     call screen av_documento_tela(av_documentos_didaticos("startup")[0])
     st_qualidade "Essa é a medida que a gente acabou de combinar, mesmo que a primeira ideia tenha sido outra. E a retenção de trinta dias continua separada da semanal, tá?"
 
+    call st_15_audio_claire from _st_15_audio_claire
+
     hide st_mentora
     hide st_qualidade
-    with dissolve
 
     # Tarde: quadro atualizado e conversa com a Tainá.
     $ set_time(15, 40)
     $ localidades_conteudo_limpar()
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}"
     call joice_cel_st_s5 from _jc_gancho_st_s5
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     $ localidades_conteudo_mostrar("coworking", "kanban")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
+    if st_brinde:
+        $ renpy.dynamic("_st_brinde")
+        $ _st_brinde = __(ST_BRINDES[st_brinde])
+        "{i}No notebook da mesa tem um papel preso com fita. É o seu brinde do terraço: “[_st_brinde]”{/i}"
 
     show st_mentora sentada at st_lugar("lado")
     with dissolve
     $ st_av_itens = "; ".join(artefato_vivo("startup")["no_ciclo"])
-    st_mentora "Ficaram no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega."
+    st_mentora "Olha o que entrou no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega."
     $ cam25_foco(0.30, 0.36, 1.14, t=3.4)
     st_mentora "Ei, antes de você ir: como você tá com essa pressão toda? Três semanas, lojas, demo day..."
 
@@ -260,7 +271,7 @@ label .feedback_plano:
     menu (tipo="conversa"):
         "Como você responde à Tainá?"
 
-        "“Com honestidade: a ansiedade aparece, mas o plano ajudou.”":
+        "“Para falar a verdade, dá um frio na barriga. Mas o plano ajudou.”":
             $ add_friendship_point("st_mentora", 1)
             show st_mentora sentada at st_lugar("lado")
             st_mentora "Obrigada por falar. Agora a gente pode ver o que dá pra mudar."
@@ -282,7 +293,6 @@ label .feedback_plano:
     # Volta para casa.
     $ set_available("all")
     $ time_at_least(19, 30)
-    play music music_home_reflecting fadein 1.5
     $ localidades_conteudo_limpar()
     scene bg quarto_noite
     with fade
@@ -291,23 +301,56 @@ label .feedback_plano:
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.35, 0.5, 1.16, t=7.0)
-    "{i}Na disciplina, gerência de projeto era um capítulo de cronogramas. Na GranaGo, foi dizer não para medalhas, com motivo, e escolher um número que mostre se a vida da Bia melhorou.{/i}"
+    "{i}Na disciplina, você estudou gerência de projeto montando cronogramas. Hoje foi preciso dizer não para as medalhas, explicar o motivo e escolher um número que mostre se a vida da Bia melhorou.{/i}"
     $ cam25_sai()
     call recado_chegando from _recado_st_s5
-    "{i}O celular está ao lado do teclado. Talvez valha conversar com alguém antes de dormir.{/i}"
+    "{i}Antes de dormir, você pega o celular. Na lista de contatos, você para no nome do [NOME_ST_MOBILE]. Ele ficou com os dois cartões e a data de envio às lojas.{/i}"
 
     call screen contacts_screen
 
-    play music music_home_dreamy fadein 1.0
     $ localidades_conteudo_limpar()
-    scene black
-    with fade
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana("st_5") from _fecha_st_15_gestao
     "{i}O resto da semana segue o plano combinado na segunda.{/i}"
     "{i}Fim da Semana 5\n\nOs downloads foram para o slide pequeno. O grande ficou para a retenção.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     $ localidades_conteudo_limpar()
+    return
+
+
+# O áudio da Claire: uma palavra da equipe vista por quem chegou agora. Conversa,
+# sem contar como decisão de aprendizagem. O botão continua "Lançar gasto".
+label st_15_audio_claire:
+    $ advance_minutes(5)
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_claire
+    show st_estudante portrait at retrato_remoto
+    st_estudante "(mensagem) Gente, escutem isso! É a Claire, de Toronto. Ela faz intercâmbio aqui na UG e mora com a gente na república."
+    hide st_estudante
+    show st_mentora neutral at st_lugar("janela") behind st_qualidade
+    show st_mobile neutral at st_lugar("lado")
+    with dissolve
+    "{i}Tainá põe no viva-voz e deixa o celular no meio da mesa. Davi, que já estava na porta, volta para ouvir.{/i}"
+    st_claire "(mensagem de voz) Oi, Bia! Aqui é a Claire, do quarto de cima. Eu baixei o aplicativo dos gastos, aquele que você me mostrou."
+    st_claire "(mensagem de voz) Mas tem um botão que eu não entendi. Ele fala: lançar gasto. Eu procurei no dicionário. Lançar é jogar longe!"
+    st_claire "(mensagem de voz) Eu não quero jogar o meu dinheiro longe, Bia. Eu quero guardar!"
+    show st_mobile thinking at st_lugar("lado")
+    st_mobile "Mano... Esse botão fui eu que escrevi. E ela tá certa, né? Eu nunca tinha parado pra pensar nisso."
+    menu (tipo="conversa"):
+        st_qualidade "Oxe, nem eu! E você, quando chegou aqui, entendeu esse “lançar” de primeira?"
+        "Estranhei, mas não falei nada.":
+            st_mentora "Ai, e eu te pedindo pra lançar tudo o que você gastasse, logo na primeira semana! Da próxima vez me para na hora, tá?"
+        "Entendi, mas também nunca parei para pensar.":
+            st_mobile "É que aqui todo mundo fala assim o dia inteiro. Aí parece que lá fora todo mundo fala também."
+        "Eu perguntaria que palavra ela usaria.":
+            st_qualidade "Isso! E sem dar sugestão, viu? Se eu chego com três nomes prontos, ela escolhe um só pra me agradar."
+    show st_mobile neutral at st_lugar("lado")
+    if mentoria_passos.get("startup", 0) >= 1:
+        st_qualidade "Só que por enquanto foi uma pessoa. Vou anotar e levar essa dúvida pro clube, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão."
+    else:
+        st_qualidade "Só que por enquanto foi uma pessoa. Vou anotar e perguntar pra mais gente, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão."
+    "{i}Tainá vai guardar o celular, e chega mais um áudio.{/i}"
+    st_claire "(mensagem de voz) Ah! Hoje tem bolo aqui em casa. Traz café?"
+    st_mentora "Esse eu acho que não era pra gente. Alguém avisa a Bia, senão ela esquece o café!"
+    hide st_mobile
     return

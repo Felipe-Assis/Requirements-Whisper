@@ -24,11 +24,15 @@ init -1 python:
         vec2 uv=v_tex_coord, tam=vec2(1672.,941.), p=uv*tam;
         vec3 base=texture2D(tex0,uv).rgb, c=base;
         float t=u_mar_t, horiz=u_mar_luz.x, sol=u_mar_luz.y, solL=u_mar_luz.z, per=u_mar_luz.w;
-        float x=(p.x+.5)/tam.x;
-        vec3 linha=(texture2D(tex1,vec2(x,.25)).rgb*256.+texture2D(tex1,vec2(x,.75)).rgb)*(255./32.);
+        // Só a faixa alcançada pela água precisa ler as duas linhas de espuma.
+        vec3 linha=vec3(0.);
+        if (p.y>horiz+1. && p.x>735.) {
+            float x=(p.x+.5)/tam.x;
+            linha=(texture2D(tex1,vec2(x,.25)).rgb*256.+texture2D(tex1,vec2(x,.75)).rgb)*(255./32.);
+        }
         float e=linha.x, D=max(linha.y-e,0.), d=p.y-e, cru=linha.z-e;
         // A saia muda um pouco com a roupa. A faixa à esquerda nunca arrasta o tecido.
-        if(e>1. && p.y>horiz+1. && d<=D*1.6 && p.x>735.){
+        if(e>1. && d<=D*1.6){
             float s=clamp((e-horiz)/200.,.12,1.6);
             float q=t/per+(e-horiz)*.0011+p.x*.00012;
             float n=floor(q),u=fract(q);
@@ -90,56 +94,70 @@ init -1 python:
         gl_FragColor=vec4(mix(base,c,smoothstep(735.,765.,p.x)),1.);
     """)
 
-    # No Aterro a mureta esconde a areia. À noite, no encontro, há só uma
-    # faixa de baía entre Joice e a mão. A água não atravessa o poste.
+    # Nas ilustrações com a Joice, a máscara diz onde há água da baía (b), céu que passa (g) e folha (r). Ela fica de fora.
     renpy.register_shader("rw.baia", variables="""
         uniform sampler2D tex0;
+        uniform sampler2D tex2;
         uniform float u_mar_t;
-        uniform vec4 u_mar_baia;
+        uniform float u_mar_topo;
         attribute vec2 a_tex_coord;
         varying vec2 v_tex_coord;
     """, vertex_200="""
         v_tex_coord = a_tex_coord;
     """, fragment_300="""
-        bool aterro = u_mar_baia.x > 0.;
-        vec2 tam = aterro ? vec2(1536.,1024.) : vec2(1672.,941.);
+        vec2 tam = vec2(1672.,941.);
         vec2 p = v_tex_coord*tam;
         vec3 c = texture2D(tex0,v_tex_coord).rgb;
-        float t = u_mar_t, z = p.y-u_mar_baia.y;
-        float fim = aterro ? 516.+(p.x-710.)*u_mar_baia.z : 301.;
-        if (z>0. && p.y<fim && p.x>u_mar_baia.w && (!aterro || abs(p.x-u_mar_baia.x)>10.)){
-            float f = smoothstep(0.,8.,min(z,fim-p.y));
+        float t = u_mar_t, z = p.y-u_mar_topo, f = texture2D(tex2,v_tex_coord).b;
+        if (f>0.){
             float a = sin(z*.48+t*1.8+sin(p.x*.051+t))*sin(z*1.9-p.x*.02+t);
             vec3 mar = texture2D(tex0,(p+vec2(a,1.5*a)*f)/tam).rgb;
             c = mix(c,mar*(1.+a*.15),f);
-            if (aterro) {
-                vec2 b = p-vec2(1550.-mod(t*24.+300.,920.),u_mar_baia.y+18.+sin(t*2.)*.65);
-                float x = abs(b.x);
-                if (b.x>12. && b.x<95. && abs(b.y-(b.x-12.)*.034+a)<1.2)
-                    c = mix(c,vec3(.86,.92,1.),.38*(1.-b.x/95.));
-                if (x<22.+b.y && b.y>=-3. && b.y<1.) c=vec3(.16,.23,.28);
-                if (x<17. && b.y>=-8. && b.y<-3.)
-                    c = b.y<-7. || b.y>-5. || mod(b.x,4.)<1. ? vec3(.84,.82,.71) : vec3(.2,.31,.38);
-                if (abs(b.x+7.)<5. && b.y>=-11. && b.y<-8.) c=vec3(.74,.78,.78);
-            }
         }
         gl_FragColor=vec4(c,1.);
+    """)
+
+    # A nuvem pintada anda e recomeça aos poucos, numa segunda leitura que entra enquanto a primeira sai.
+    renpy.register_shader("rw.foto_orla", variables="""
+        uniform sampler2D tex0;
+        uniform sampler2D tex2;
+        uniform float u_mar_t;
+        varying vec2 v_tex_coord;
+    """, fragment_310="""
+        vec3 foto = texture2D(tex2,v_tex_coord).rgb;
+        if (foto.r+foto.g>.004){
+            vec2 fp = v_tex_coord*vec2(1672.,941.);
+            if (foto.g>foto.r){
+                float u = u_mar_t/26., a = fract(u), b = fract(u+.5);
+                vec3 um = texture2D(tex0,(fp-vec2(34.*(a-.5)*foto.g,0.))/vec2(1672.,941.)).rgb;
+                vec3 dois = texture2D(tex0,(fp-vec2(34.*(b-.5)*foto.g,0.))/vec2(1672.,941.)).rgb;
+                gl_FragColor.rgb = mix(um,dois,abs(2.*a-1.));
+            } else {
+                float raj = .55+.45*sin(u_mar_t*.37-fp.x*.004);
+                vec2 v = vec2(3.6*sin(u_mar_t*1.25+fp.x*.011+fp.y*.006)+1.2*sin(u_mar_t*2.3+fp.x*.05),
+                              1.9*sin(u_mar_t*1.05+fp.x*.014+1.7)+.8*sin(u_mar_t*2.7+fp.y*.06));
+                gl_FragColor.rgb = texture2D(tex0,(fp-v*raj*foto.r)/vec2(1672.,941.)).rgb;
+            }
+        }
     """)
 
     # horizonte, centro e largura do reflexo, período da onda, cor da luz
     MAR_LUZ = {
         "manha": ((366., 1610., 120., 7.5), (1., .98, .92)),
         "tarde": ((366., 1600., 150., 7.5), (1., .97, .88)),
+        "poente": ((366., 1600., 150., 7.5), (1., .87, .68)),
         "noite": ((366., 1420., 190., 8.5), (1., .78, .42)),
         "orla": ((354., 856., 60., 7.), (1., .80, .45)),
     }
+
+    # Ilustrações com a Joice: a máscara e, na baía, a linha da outra margem.
+    MAR_FOTOS = {"orla": ("orla_tarde", 354.), "orla_noite": ("orla_noite", 253.), "orla_dia": ("orla_dia", 366.), "praca": ("praca", 0.)}
 
     class MarVivo(renpy.Displayable):
         def __init__(self, luz, arquivo):
             super().__init__()
             self.luz = luz
-            self.aterro = luz.startswith("aterro_parque_")
-            self.original = bg_cobrir(arquivo) if self.aterro else cg_cobrir(arquivo)
+            self.original = cg_cobrir(arquivo)
             self.programa = "rw.mar" if luz in MAR_LUZ else "rw.baia"
             self.modelo = None
             self.tempo = 0.
@@ -160,14 +178,24 @@ init -1 python:
             if not renpy.loadable(self.beira):
                 return
             # Compilar antes do desenho permite voltar à ilustração se o driver recusar.
-            renpy.display.draw.shader_cache.get((self.programa,))
-            m = Model(size=(1536, 1024) if self.aterro else (1920, 1080))
-            m.shader(self.programa).texture(self.arquivo)
+            areia = self.luz in ("manha", "tarde", "poente", "noite")
+            programas = (self.programa, "rw.ceu_areia" if areia else "rw.foto_orla")
+            renpy.display.draw.shader_cache.get(programas)
+            m = Model(size=(1920, 1080))
+            m.shader(self.programa).texture(self.arquivo).texture(self.beira)
+            if not areia:
+                foto, topo = MAR_FOTOS[self.luz]
+                m.shader("rw.foto_orla").texture("images/movimento/foto_%s.webp" % foto).uniform("u_mar_topo", topo)
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
-                m.texture(self.beira).uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
-            else:
-                m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
+                m.uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
+                if areia:
+                    m.shader("rw.ceu_areia").texture("images/movimento/mov_nuvens.webp")
+                    m.texture("images/evolucao/cidade/praia_areia_manha.png")
+                    m.uniform("u_rw_noite", float(self.luz == "noite"))
+                    m.uniform("u_rw_nuvem", {"tarde": (1., .96, .91), "poente": (.98, .90, .845)}.get(self.luz, (1., 1., 1.)))
+                    m.uniform("u_mar_tarde", float(self.luz == "tarde"))
+                    m.uniform("u_mar_poente", float(self.luz == "poente"))
             self.modelo = m
 
         def render(self, width, height, st, at):
@@ -197,21 +225,24 @@ init -1 python:
             if not parar or self.velocidade > 0.:
                 renpy.redraw(self, 0)
             self.modelo.uniform("u_mar_t", self.tempo)
-            if self.aterro:
-                return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)
+            if "rw.ceu_areia" in self.modelo.shaders:
+                rw_nuvens_posicao(self.modelo, RW_AMBIENTES["orla"], self.tempo * .42)
             return self.modelo.render(1920, 1080, 0, 0)
 
     def mar_vivo(luz="manha"):
+        if luz == "poente":
+            return MarVivo(luz, "images/evolucao/cidade/praia_areia_poente.webp")
         return MarVivo(luz, "images/evolucao/cidade/praia_areia_%s.png" % luz)
 
     def mar_aterro():
-        nome = cenario_cafe_luz("aterro_parque_dia")
-        # Substitui o fundo no mesmo tag. A luz da 1A não é composta por cima.
-        renpy.show(("bg", nome), what=MarVivo(nome, "images/bg/%s.png" % nome))
+        # O fundo com nome já é o lugar inteiro (RW_AMBIENTES_FUNDOS): água, barca, bondinho, céu e folhas.
+        renpy.show(("bg", cenario_cafe_luz("aterro_parque_dia")))
 
     def mar_encontro(cid):
-        if cid.startswith("encontro_orla") and cg_ativa == cid:
-            luz = "orla_noite" if cid.startswith("encontro_orla_noite") else "orla"
+        # Da mais específica para a mais geral: a roupa vem no fim do nome.
+        luz = next((luz for base, luz in (("encontro_orla_noite", "orla_noite"), ("encontro_orla", "orla"), ("j2_orla", "orla_dia"), ("encontro_praca", "praca"))
+            if cid.startswith(base)), None)
+        if luz and cg_ativa == cid:
             renpy.show("cg_" + cid, what=MarVivo(luz, CGS[cid]["arquivo"]), layer="cg")
 
     # No plano fechado o sulco ocupa uma textura inteira. A lâmina transparente
@@ -341,3 +372,31 @@ init -1 python:
                     renpy.redraw(self, 3. - st)
                 return renpy.render(Fixed(self.fundo, self.risco), 1920, 1080, st, at)
             return renpy.render(self.fundo, 1920, 1080, st, at)
+
+# O mesmo modelo desenha a água e o céu, com um só relógio e uma só passagem na GPU.
+init 1 python:
+    renpy.register_shader("rw.ceu_areia", variables="""
+        uniform sampler2D tex2;
+        uniform sampler2D tex3;
+        uniform float u_rw_noite;
+        uniform float u_mar_tarde;
+        uniform float u_mar_poente;
+        uniform vec3 u_rw_nuvem;
+        uniform vec4 u_rw_perto;
+        uniform vec4 u_rw_alto;
+        varying vec2 v_tex_coord;
+    """, fragment_functions=RW_NUVENS, fragment_310="""
+        // A manhã dá o recorte do céu limpo nos três horários. À tarde a arte já traz nuvens.
+        // Uniformes usados em rw_ceu: u_rw_nuvem u_rw_perto u_rw_alto u_rw_noite
+        vec2 praia = v_tex_coord * vec2(1672., 941.);
+        if (praia.y < 300. && praia.x > 360.) {
+            vec3 fundo = gl_FragColor.rgb;
+            // No poente o céu de manhã só delimita onde podem passar nuvens.
+            vec3 dia = (u_mar_tarde + u_mar_poente + u_rw_noite > .5) ? texture2D(tex3, v_tex_coord).rgb : fundo;
+            float ceu = smoothstep(.82, .90, dia.b) * smoothstep(.08, .15, dia.b - dia.r);
+            if (ceu > 0.) {
+                vec3 limpo = mix(fundo, dia + vec3(.055, .035, .0) * (1. - praia.y / 300.), u_mar_tarde);
+                gl_FragColor.rgb = mix(fundo, rw_ceu(praia, limpo, tex2), ceu);
+            }
+        }
+    """)

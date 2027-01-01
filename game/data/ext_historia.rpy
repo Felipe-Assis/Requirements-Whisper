@@ -87,7 +87,7 @@ init python:
         y = 60
         for entra, texto, cor in JOSEPH_QUADRO:
             if entra <= etapa:
-                partes += [(60, y), Text(texto, size=74, color=cor, bold=True, layout="nobreak")]
+                partes += [(60, y), Text(texto, font="DejaVuSans.ttf", size=74, color=cor, bold=True, layout="nobreak")]
             y += 160
         store.quadro_cena_id = ""
         renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1200, 900), *partes),
@@ -162,7 +162,7 @@ screen salao_antigo(estado):
                 xfill True
                 background Solid("#7a2fa0")
                 padding (18, 8)
-                text _("✂ AGENDA DO SALÃO ✂ versão 2 FINAL") size hud_tam(24) bold True color "#fff27a" font gui.interface_text_font
+                text _("✂ AGENDA DO SALÃO ✂ versão 2 FINAL") size hud_tam(24) bold True color "#fff27a" font gui.aparelho_text_font
             frame:
                 xfill True
                 background Solid("#fff8fc")
@@ -170,9 +170,9 @@ screen salao_antigo(estado):
                 if estado == "codigo":
                     vbox:
                         spacing 8
-                        text _("1  # agenda da madrinha") size hud_tam(25) color "#5a7a5a" font gui.interface_text_font
-                        text _("2  # feita em duas noites") size hud_tam(25) color "#5a7a5a" font gui.interface_text_font
-                        text _("3  # NAO MEXER. SE MEXER A TERCA SOME.") size hud_tam(25) bold True color "#c0267a" font gui.interface_text_font
+                        text _("1  # agenda da madrinha") size hud_tam(25) color "#5a7a5a" font gui.aparelho_text_font
+                        text _("2  # feita em duas noites") size hud_tam(25) color "#5a7a5a" font gui.aparelho_text_font
+                        text _("3  # NAO MEXER. SE MEXER A TERCA SOME.") size hud_tam(25) bold True color "#c0267a" font gui.aparelho_text_font
                 else:
                     hbox:
                         spacing 8
@@ -185,8 +185,8 @@ screen salao_antigo(estado):
                                 vbox:
                                     xalign 0.5
                                     spacing 6
-                                    text dia size hud_tam(22) bold True xalign 0.5 color ("#7a2fa0" if aberto else "#8b7f88") font gui.interface_text_font
-                                    text (_("abre") if aberto else _("folga") if i == 0 else _("sumiu")) size hud_tam(19) xalign 0.5 color ("#3d2a44" if aberto else "#6b5f68") font gui.interface_text_font
+                                    text dia size hud_tam(22) bold True xalign 0.5 color ("#7a2fa0" if aberto else "#8b7f88") font gui.aparelho_text_font
+                                    text (_("abre") if aberto else _("folga") if i == 0 else _("sumiu")) size hud_tam(19) xalign 0.5 color ("#3d2a44" if aberto else "#6b5f68") font gui.aparelho_text_font
 
 # Os seis nomes no campo errado, depois do script e com os campos novos.
 screen salao_clientes(estado):
@@ -204,23 +204,23 @@ screen salao_clientes(estado):
                         fixed:
                             xsize 210
                             yfit True
-                            text titulo size hud_tam(20) bold True color "#7a2fa0" font gui.interface_text_font
+                            text titulo size hud_tam(20) bold True color "#7a2fa0" font gui.aparelho_text_font
             else:
-                text _("Nome da cliente") size hud_tam(20) bold True color "#7a2fa0" font gui.interface_text_font
+                text _("Nome da cliente") size hud_tam(20) bold True color "#7a2fa0" font gui.aparelho_text_font
             for sujo, nome, cuidado, preferencia in SALAO_CLIENTES:
                 if estado == "campos":
                     hbox:
                         fixed:
                             xsize 210
                             yfit True
-                            text nome size hud_tam(21) color "#1f2a33" font gui.interface_text_font
+                            text nome size hud_tam(21) color "#1f2a33" font gui.aparelho_text_font
                         fixed:
                             xsize 210
                             yfit True
-                            text cuidado size hud_tam(21) bold True color "#b23a2c" font gui.interface_text_font
+                            text cuidado size hud_tam(21) bold True color "#b23a2c" font gui.aparelho_text_font
                         fixed:
                             xsize 210
                             yfit True
-                            text preferencia size hud_tam(21) color "#1f2a33" font gui.interface_text_font
+                            text preferencia size hud_tam(21) color "#1f2a33" font gui.aparelho_text_font
                 else:
-                    text (nome if estado == "limpo" else sujo) size hud_tam(23) color "#1f2a33" font gui.interface_text_font
+                    text (nome if estado == "limpo" else sujo) size hud_tam(23) color "#1f2a33" font gui.aparelho_text_font

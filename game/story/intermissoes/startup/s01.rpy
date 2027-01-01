@@ -8,8 +8,6 @@
 # A abertura roda antes do mapa, sem fundo de local: mostra a mesa da equipe,
 # que é o ponto de partida.
 label im_startup_abertura_1:
-    scene bg startup_coworking_tarde
-    with dissolve
     show st_mentora neutral at planos_posicao(center_zoom)
     with dissolve
     st_mentora "Sexta, três da tarde, e a semana já rendeu! Aqui a tarde de sexta é livre, cada um escolhe o que fazer com ela."
@@ -40,10 +38,22 @@ label im_startup_descansar_cafe:
         "{i}Você senta perto da janela e fica um tempo olhando para a xícara, sem beber.{/i}"
         "{i}A atendente passa, olha duas vezes e deixa um segundo café na mesa.{/i}"
         "Atendente" "Esse é por conta da casa. Tá com cara de quem precisa."
-        "{i}Você aceita. A cabeça desacelera aos poucos, um gole de cada vez.{/i}"
+        menu (tipo="vida"):
+            "{i}Você aceita. A cabeça desacelera aos poucos, um gole de cada vez.{/i}"
+            "Dá pra ver tanto assim?":
+                "Atendente" "Dá, mas não liga, não. Nesse horário, metade de quem entra aqui tá com essa cara."
+            "Valeu. Hoje foi puxado.":
+                "Atendente" "Imagina! Toma com calma, que ninguém vai te pedir a mesa. E, se quiser, o pão de queijo saiu agora."
     else:
         "{i}Você pega uma mesinha na calçada e olha a rua: bicicleta de entrega, gente voltando da praia, um cachorro dormindo na sombra da amendoeira.{/i}"
-        "{i}No caderno, uma linha só: uma coisa boa da semana. Você pensa um pouco e escreve.{/i}"
+        menu (tipo="vida"):
+            "{i}No caderno, uma linha só: uma coisa boa da semana. Você pensa um pouco antes de escrever.{/i}"
+            "Uma conversa.":
+                "{i}Você anota o nome de quem estava nela e, embaixo, a frase que ficou.{/i}"
+            "Uma coisa que deu certo.":
+                "{i}Você escreve e sublinha duas vezes. No papel, parece maior do que parecia na hora.{/i}"
+            "Este café.":
+                "{i}Você escreve \"café\" e, para ser justo, põe \"pão de queijo\" ao lado.{/i}"
         "{i}Quando o café acaba, a cabeça está mais leve que a xícara.{/i}"
     $ cam25_sai(1.0)
     return
@@ -53,15 +63,25 @@ label im_startup_descansar_terraco:
     "{i}A escada estreita termina no deck de madeira do terraço. Entre dois prédios, aparece um pedaço do Pão de Açúcar.{/i}"
     if im_semana_atual == 6:
         if game_hour < 19:
-            "{i}Às sete em ponto, o varal de lâmpadas acende sozinho, uma de cada vez.{/i}"
+            "{i}O varal de lâmpadas ainda está apagado. Uma das pontas balança com o vento.{/i}"
         else:
             "{i}O varal de lâmpadas já está aceso. Lá embaixo, Botafogo troca o barulho de trabalho pelo barulho de bar.{/i}"
     if energia_cansaco():
         "{i}Tem um puff no canto. Você deita só para descansar os olhos.{/i}"
-        "{i}Dez minutos depois, acorda com um bem-te-vi gritando na grade. Ninguém viu. O corpo agradece.{/i}"
+        menu (tipo="vida"):
+            "{i}Dez minutos depois, você acorda com um bem-te-vi gritando na grade. Ninguém viu.{/i}"
+            "Levantar devagar.":
+                "{i}Você estica os braços e espera a tontura passar. O corpo agradece.{/i}"
+            "Mais cinco minutos.":
+                "{i}O bem-te-vi vai gritar em outro prédio. O corpo agradece.{/i}"
     else:
         "{i}Os vasos de manjericão do [NOME_ST_TECHLEAD] estão com a terra seca. Num deles, um cartãozinho: \"Não arrancar. Assinado: O.\"{/i}"
-        "{i}Você rega um por um, sem arrancar nada. O cheiro sobe com o vento da baía.{/i}"
+        menu (tipo="vida"):
+            "{i}Tem um regador cheio atrás do vaso maior.{/i}"
+            "Regar um por um.":
+                "{i}Você rega todos, sem arrancar nada. A terra escurece devagar, e o cheiro sobe com o vento da baía.{/i}"
+            "Só olhar a baía.":
+                "{i}Você encosta na grade. O vento traz o cheiro do manjericão mesmo com a terra seca.{/i}"
         "{i}Por alguns minutos, ninguém precisa de nada de você.{/i}"
     $ cam25_sai(1.0)
     return
@@ -71,15 +91,29 @@ label im_startup_descansar_ponto:
     $ cam25_foco(0.28, 0.42, 1.08, t=9.0, desfoque=0.6)
     "{i}Você desce até o calçadão de ondas pretas e brancas e caminha até o ponto, sem fone. Só o barulho do mar e dos ônibus.{/i}"
     if energia_cansaco():
-        "{i}No ponto, você senta no banco e não levanta mais.{/i}"
-        "{i}Passa um ônibus. Passa outro. Passa o terceiro. Nenhum era o seu, e tudo bem.{/i}"
-        "{i}Na volta, as pernas estão pesadas, mas a cabeça parou de girar.{/i}"
+        "{i}No ponto, você senta no banco. Que vontade de ficar aqui até amanhã.{/i}"
+        menu (tipo="vida"):
+            "{i}Passa um ônibus. Passa outro. Passa o terceiro. Nenhum era o seu, e tudo bem.{/i}"
+            "Esperar o quarto.":
+                "{i}Ele passa vazio, com as luzes acesas. O motorista acena, e você acena de volta.{/i}"
+            "Voltar andando.":
+                "{i}Você vai pela orla, parando onde dá vontade, sem olhar a hora.{/i}"
+        "{i}Na chegada, as pernas estão pesadas, mas a cabeça parou de girar.{/i}"
     elif im_semana_atual == 1:
-        "{i}Do banco do ponto dá para ver a boca do túnel no morro. Um ônibus entra nele e some no escuro.{/i}"
-        "{i}Por curiosidade, você caminha até perto da entrada. O sinal do celular cai de quatro barrinhas para uma.{/i}"
-        "{i}Você guarda o celular no bolso e volta pela orla, sem pressa.{/i}"
+        menu (tipo="vida"):
+            "{i}Do banco do ponto dá para ver a boca do túnel no morro. Um ônibus entra nele e some no escuro.{/i}"
+            "Caminhar até a entrada.":
+                "{i}Por curiosidade, você chega perto. O sinal do celular cai de quatro barrinhas para uma.{/i}"
+            "Ficar no banco mais um pouco.":
+                "{i}Outro ônibus entra no túnel e some do mesmo jeito. No celular, o sinal oscila entre três barrinhas e quatro.{/i}"
+        "{i}Você guarda o celular no bolso e volta pela orla, sem pressa, vendo o mar.{/i}"
     else:
-        "{i}Um vendedor de mate passa com os dois galões nas costas: \"Olha o mate, olha o limão!\" Você compra um copo.{/i}"
+        menu (tipo="vida"):
+            "{i}Um vendedor de mate passa com os dois galões nas costas: \"Olha o mate, olha o limão!\"{/i}"
+            "Metade mate, metade limão.":
+                "{i}Ele enche o copo dos dois galões ao mesmo tempo, sem derramar uma gota.{/i}"
+            "Só mate.":
+                "{i}Vem gelado, até a borda, e ainda ganha um chorinho no fim.{/i}"
         "{i}Na mureta da praia, gente de todo tipo olhando o mar. Você fica ali até o copo esvaziar.{/i}"
     $ cam25_sai(1.0)
     return
@@ -101,10 +135,15 @@ label im_startup_s1_conversar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
     st_mobile "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama."
-    "{i}O build termina. O app abre no Tijolo depois de uma pausa longa o bastante para você contar até cinco.{/i}"
-    st_mobile "Viu? Cinco segundos! No Foguete eu nem ia perceber."
-    st_mobile "E antes que você pergunte: não, eles não descansam no fim de semana."
-    st_mobile "Celular de teste não tira férias, no máximo tira print."
+    menu (tipo="conversa"):
+        "{i}O build termina. O app abre no Tijolo depois de uma pausa longa o bastante para você contar até cinco.{/i}"
+        "Cinco segundos. Eu contei.":
+            st_mobile "Viu? No Foguete eu nem ia perceber. Eu ia achar que tava tudo rápido, e a galera reclamando lá na loja."
+        "E se você comprasse um melhor?":
+            st_mobile "Aí eu ia achar que tá tudo rápido, entendeu? Esses cinco segundos somem no Foguete. Deixa ele aí!"
+        "O Tijolo é seu ou da empresa?":
+            st_mobile "Era meu, acredita? Usei uns três anos. Eu ia passar pra frente, aí a [NOME_ST_QUALIDADE] veio com a lista, e ele acabou ficando."
+    st_mobile "E fim de semana eles vão comigo no ônibus, viu? Celular de teste não tira férias, no máximo tira print."
     "{i}Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.{/i}"
     hide st_mobile
     with dissolve
@@ -120,8 +159,8 @@ label im_startup_s1_ajudar_st_mobile:
     "{i}Depois, o cabo no Tijolo. O build leva seis minutos inteiros. [NOME_ST_MOBILE] aproveita para buscar água.{/i}"
     show st_mobile thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mobile "Rodou? Agora vem o passeio. Lança um gasto de teste e toca em Salvar, que a gente vai atrás dele."
-    st_mobile "Você toca em Salvar, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."
+    st_mobile "Rodou? Agora vem o passeio. Lança um gasto de teste e confirma ali embaixo, que a gente vai atrás dele."
+    st_mobile "Na hora que você confirma, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."
     st_mobile "São cinco paradas, e todo gasto passa por todas. Quando o total sai errado, foi alguma delas que falhou."
     "{i}Você pergunta onde ficam os testes. Ele abre uma pasta. Dentro, três arquivos.{/i}"
     st_mobile "Pois é, três. Um testa se o app abre, o outro testa se o login aparece..."
@@ -131,11 +170,15 @@ label im_startup_s1_ajudar_st_mobile:
     "{i}Na tela de lançamento, o botão diz \"Salva\". [NOME_ST_MOBILE] aponta e espera.{/i}"
     "{i}Você troca para \"Salvar\", escreve a mensagem do commit e envia. Uma letra.{/i}"
     st_mobile "Pronto, você já tá no histórico do GranaGo! Agora roda de novo pra conferir."
-    "{i}Mais seis minutos. O botão aparece certo no Tijolo, e vocês comemoram como se fosse gol.{/i}"
+    menu (tipo="conversa"):
+        "{i}Mais seis minutos. O botão aparece certo no Tijolo, e vocês comemoram como se fosse gol.{/i}"
+        "Foi só uma letra, mas eu gostei.":
+            st_mobile "E tem que gostar mesmo! No meu primeiro commit aqui eu fui trocar uma cor e errei a cor."
+        "Tudo isso por uma letra?":
+            st_mobile "Pois é! E hoje até que foi rápido. Tem dia que dá erro no finzinho e eu começo tudo de novo."
     show st_mobile thinking at planos_posicao(left_zoom)
-    st_mobile "Olha isso: seis minutos pra ver uma letra mudar."
-    st_mobile "Agora imagina a cada ajuste. Seis minutos pra ver uma vírgula!"
-    st_mobile "Por isso a gente roda os testes antes de sair olhando na tela. Teste leva segundos, e o olho cansa."
+    st_mobile "Seis minutos pra ver uma letra mudar. Agora imagina fazer isso a cada ajuste!"
+    st_mobile "Por isso a gente roda os testes antes de sair olhando na tela. Em segundos eu já sei se alguma coisa quebrou, e nem preciso do cabo."
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Valeu pela tarde. No dia que aquela pasta passar de três arquivos, o primeiro brinde é seu."
     hide st_mobile
@@ -153,10 +196,14 @@ label im_startup_s1_conversar_st_techlead:
     st_techlead "Presente da minha primeira equipe, em 1998. A gente fazia folha de pagamento, com o servidor numa sala sem janela."
     st_techlead "É a única coisa daquela época que nunca deu bug."
     show st_techlead neutral at planos_posicao(right_zoom)
-    st_techlead "E você, já entendeu como o GranaGo funciona por dentro? Me explica."
-    "{i}Você tenta. Fala de tela, de banco, de nuvem, de sincronizar. A explicação dá voltas.{/i}"
+    menu (tipo="conversa"):
+        st_techlead "E você, já entendeu como o GranaGo funciona por dentro? Me explica."
+        "A pessoa salva, e o gasto vai pra nuvem.":
+            st_techlead "É isso mesmo. Só faltou o meio do caminho, que é onde costuma dar problema. Olha aqui."
+        "Sei a tela. Depois dela, me perco.":
+            st_techlead "É normal, a tela é a parte que a gente vê. O resto eu também só entendi quando desenhei. Olha aqui."
     "{i}Ele puxa um guardanapo do pote e desenha três caixas: celular, nuvem, banco. Duas setas entre elas.{/i}"
-    st_techlead "O gasto nasce aqui, no celular. Quando tem sinal, ele vai pra nuvem, e de lá pro banco, que é onde ele mora."
+    st_techlead "Quando a pessoa lança um gasto, o app guarda primeiro aqui, no celular. Assim que tem sinal, ele manda pra nuvem, e de lá vai pro banco, onde fica guardado."
     st_techlead "Quando alguma coisa dá errado, eu pergunto sempre a mesma coisa: em qual seta ele se perdeu?"
     st_techlead "Depois tenta desenhar você, num guardanapo também. Se não couber, é porque alguma parte ainda tá confusa."
     "{i}Ele empurra o guardanapo para o seu lado. Você guarda no caderno.{/i}"
@@ -188,6 +235,7 @@ label im_startup_s1_conversar_st_mentora:
     "{i}Ela anota a dúvida do jeito que você falou e cola o post-it no seu caderno.{/i}"
     st_mentora "Segunda a gente entrevista uma estudante do beta. Leva esse post-it."
     st_mentora "Se a gente não anota, chega na hora e ninguém lembra mais."
+
     call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta
     hide st_mentora
     with dissolve
@@ -205,7 +253,12 @@ label im_startup_s1_estudar_sala_vidro:
     hide st_mentora
     with dissolve
     $ cam25_sai(1.2)
-    "{i}Você volta à parede. Dos seis em \"Fazendo\", três esperam uma resposta. Ninguém está trabalhando neles agora.{/i}"
+    menu (tipo="vida"):
+        "{i}Você volta à parede. Dos seis em \"Fazendo\", três esperam uma resposta. Ninguém está trabalhando neles agora.{/i}"
+        "Anotar de quem é cada resposta.":
+            "{i}Dois são do [NOME_ST_TECHLEAD]. Ele nem deve saber.{/i}"
+        "Anotar há quantos dias esperam.":
+            "{i}O mais velho espera há nove.{/i}"
     return
 
 label im_startup_s1_conversar_st_qualidade:
@@ -220,9 +273,16 @@ label im_startup_s1_conversar_st_qualidade:
     st_qualidade "\"Meu total está errado\", por exemplo, tem um \"conferir\" escondido. Ela queria conferir o mês e não conseguiu."
     st_qualidade "Depois eu quero saber quando foi. Queixa sem dia eu nem sei por onde começar. Com o dia, já dá pra investigar."
     "{i}Ela passa o celular para você. A próxima avaliação: \"lancei e sumiu, app inútil\".{/i}"
-    "{i}Você pensa um pouco e arrisca: o verbo escondido é \"guardar\".{/i}"
     show st_qualidade neutral at planos_posicao(right_zoom)
-    st_qualidade "Oxe, que rápido! E o \"quando\"? Não diz. Então essa vai pra pilha das que a gente precisa perguntar."
+    menu (tipo="conversa"):
+        st_qualidade "E aí, qual é o verbo escondido nessa?"
+        "Guardar.":
+            st_qualidade "Oxe, que rápido! Isso mesmo, ela queria guardar o gasto e achou que tinha guardado."
+        "Achar de novo.":
+            st_qualidade "Olha, nesse eu não tinha pensado! Então pode ser que o gasto nem tenha sumido, e ela só não achou."
+        "Desistir.":
+            st_qualidade "Ai! Esse aí veio logo depois, né? Mas antes de desistir ela queria guardar o gasto, tadinha."
+    st_qualidade "E o \"quando\"? Não diz. Então essa vai pra pilha das que a gente precisa perguntar."
     st_qualidade "Agora me diz: qual é o verbo de \"o app me julgou pelo café\"?"
     "{i}Você não faz ideia. Ela também não. As duas risadas saem juntas.{/i}"
     hide st_qualidade

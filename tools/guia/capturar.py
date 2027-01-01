@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 RAIZ = Path(__file__).resolve().parents[2]
 SDK = Path(r"C:\Program Files (x86)\renpy-8.5.3-sdk")
+BASH = r"C:\Program Files\Git\bin\bash.exe"  # o bash do PATH pode ser o do WSL
 
 # percurso: (rota, conjunto de rw_percursos, filtro de arquivos ou telas). Sem conjunto, é a campanha.
 _FAVOR = "story/favores/,story/joice,favor_"
@@ -41,7 +42,7 @@ PERCURSOS = {
 EXTRAS = {"convite": {"RW_AUTOPILOTO_JOICE": "3", "RW_AUTOPILOTO_FORCAR": "Quero namorar você."}}
 
 
-def rodar(nome, base, limite):
+def rodar(nome, base, limite, vez=None):
     rota, conjunto, filtro = PERCURSOS[nome]
     pasta = base / nome
     projeto = base / ("_projeto-" + nome)
@@ -58,10 +59,13 @@ def rodar(nome, base, limite):
                     SDL_AUDIODRIVER="dummy", **EXTRAS.get(nome, {}))
     try:
         with open(pasta / "saida.txt", "w", encoding="utf-8") as saida:
-            codigo = subprocess.run([str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"),
-                                     str(projeto), "--savedir", str(perfil)],
-                                    cwd=projeto, env=ambiente, stdout=saida, stderr=subprocess.STDOUT,
-                                    timeout=limite, creationflags=subprocess.CREATE_NO_WINDOW).returncode
+            # Com fila, o limite conta também a espera; 75 é "sem vaga, repita".
+            codigo = 75
+            while codigo == 75:
+                codigo = subprocess.run(([BASH, str(vez)] if vez else []) + [str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"),
+                                        str(projeto), "--savedir", str(perfil)],
+                                        cwd=projeto, env=ambiente, stdin=subprocess.DEVNULL, stdout=saida, stderr=subprocess.STDOUT,
+                                        timeout=limite, creationflags=subprocess.CREATE_NO_WINDOW).returncode
         for diagnostico in ("traceback.txt", "errors.txt"):
             if (projeto / diagnostico).exists():
                 shutil.copy2(projeto / diagnostico, pasta / diagnostico)
@@ -78,11 +82,12 @@ def main():
     p.add_argument("--percursos", default=",".join(PERCURSOS))
     p.add_argument("--paralelos", type=int, default=3)
     p.add_argument("--limite", type=int, default=5400, help="segundos por percurso")
+    p.add_argument("--vez", type=Path, help="script que espera a vez de abrir o jogo")
     a = p.parse_args()
     if a.saida.resolve().is_relative_to(RAIZ):
         raise SystemExit("Use uma pasta fora do repositório.")
     with ThreadPoolExecutor(a.paralelos) as grupo:
-        for nome, codigo, quadros in grupo.map(lambda n: rodar(n, a.saida, a.limite), a.percursos.split(",")):
+        for nome, codigo, quadros in grupo.map(lambda n: rodar(n, a.saida, a.limite, a.vez), a.percursos.split(",")):
             print(f"{nome}: código {codigo}, {quadros} quadros", flush=True)
 
 

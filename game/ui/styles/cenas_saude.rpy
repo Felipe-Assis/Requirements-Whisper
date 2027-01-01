@@ -25,6 +25,7 @@ image bg escritorio_festa_bolo = "images/bg/profundidade/escritorio_festa_bolo.w
 image bg quarto_noite_mesa = "images/bg/profundidade/quarto_noite_mesa.webp"
 image bg cozinha_noite_mesa = "images/bg/profundidade/cozinha_noite_mesa.webp"
 image bg transito_manha_ponto = "images/bg/profundidade/transito_manha_ponto.webp"
+image bg onibus_dia = onibus_por_dentro("tarde", "dia")
 image bg onibus_tarde = onibus_por_dentro("tarde")
 image bg onibus_noite = onibus_por_dentro("noite")
 
@@ -68,10 +69,6 @@ image npc_roommate mesa = "images/characters/npc_roommate/mesa_neutral.png"
 image doutora_1 telao neutral = telao_chamada("doutora_1 neutral")
 image doutora_1 telao serious = telao_chamada("doutora_1 serious")
 
-# Corte de plano com gente dos dois lados: escurece e abre no plano novo. O dissolve
-# misturava duas poses da mesma pessoa e, por um instante, apareciam quatro mãos.
-define corte_com_gente = Fade(0.16, 0.02, 0.34, color="#12191d")
-
 init python:
     TELAO = (800, 450)
 
@@ -88,9 +85,9 @@ init python:
             Transform(Solid("#23282d", xysize=(largura + 28, 10)), pos=(16, altura + 46)),
             xysize=(largura + 60, altura + 60))
 
-    def onibus_por_dentro(periodo):
+    def onibus_por_dentro(periodo, rua=None):
         """O ônibus em primeiro plano e a cidade correndo atrás dos vidros."""
-        faixa = "images/bg/profundidade/onibus_cidade_%s.webp" % periodo
+        faixa = "images/bg/profundidade/onibus_cidade_%s.webp" % (rua or periodo)
         return Fixed(
             ConditionSwitch("persistent.vida_movimento", At(HBox(faixa, faixa), onibus_janela), "True", faixa),
             "images/bg/profundidade/onibus_%s.webp" % periodo,
@@ -113,6 +110,7 @@ init python:
         "bg quarto_noite_mesa": "bg quarto_noite",
         "bg cozinha_noite_mesa": "bg cozinha_noite",
         "bg transito_manha_ponto": "bg transito_manha",
+        "bg onibus_dia": "bg transito_tarde",
         "bg onibus_tarde": "bg transito_tarde",
         "bg onibus_noite": "bg transito_noite",
         "bg ponto_noite": "bg transito_noite",
@@ -175,6 +173,7 @@ init 1 python:
     for _plano in ("escritorio_medica_mesa", "saude_consultorio_mesa_noite"):
         # O fundo do consultório não traz a mesa: as telas que cobrem a cena a desenham por cima.
         frente_registra(_plano, _plano, perto=60.0, desfoque=0.0, inteiro=True)
+    CENARIO_FRENTE["saude_consultorio_mesa_noite"]["atras"] = Image("images/planos/saude_consultorio_mesa_noite_atras.webp")
     for _plano in ("sala_reunioes_mesa_manha", "sala_reunioes_mesa_tarde", "sala_reunioes_mesa_noite",
                    "escritorio_manha_bancada", "escritorio_tarde_bancada", "escritorio_noite_bancada"):
         frente_registra(_plano, _plano, perto=110.0, desfoque=0.0)
@@ -254,3 +253,31 @@ transform reuniao_perto:
     xanchor 0.5 xpos 1550
     yanchor 1.0 ypos 800
     zoom 0.93
+
+# Quem pergunta com uma folha aberta (LEITURA_OPCOES) fica à direita dela. Na bancada, pose "mesa".
+# Na entrevista, o quadro inteiro de Emily vem para perto, espelhado: ela olha para a folha.
+transform sa_leitura_perto:
+    subpixel True
+    xanchor 0.5 xpos 1570
+    yanchor 1.0 ypos 905
+    zoom 0.94
+
+# A dois, na bancada: Emily ouve, um pouco atrás, e o colega pergunta.
+transform sa_leitura_ouve:
+    subpixel True
+    xanchor 0.5 xpos 1390
+    yanchor 1.0 ypos 872
+    zoom 0.76
+
+transform sa_leitura_colega:
+    subpixel True
+    xanchor 0.5 xpos 1700
+    yanchor 1.0 ypos 905
+    zoom 0.94
+
+transform sa_entrevista_perto:
+    subpixel True
+    xanchor 0.0 xpos -440
+    yanchor 0.0 ypos -130
+    zoom 1.0
+    xzoom -1.25 yzoom 1.25

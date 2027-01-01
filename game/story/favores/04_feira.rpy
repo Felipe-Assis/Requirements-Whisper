@@ -13,6 +13,7 @@ label favor_historia_feira_cena(etapa="preparar"):
     if etapa == "preparar":
         # Plano aberto: a feira inteira, com Nair ao lado da mesa dela.
         show favor_nair neutral at planos_pessoa(1240, 731, 0.29)
+        with dissolve
         $ objeto_foco("flores", 0.66, 0.44, 1.14, t=3.6)
         "{i}É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. [NOME_FAVOR_NAIR], a dona das peças, endireita, olha e resolve deixar.{/i}"
         $ renpy.hide("objeto_perto", layer="frente")
@@ -20,7 +21,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         # O corte cai no rádio e a câmera sobe até ela enquanto Nair fala dele.
         $ g2_corte("feira_mesa", foco=(0.52, 0.50, 1.13))
         show favor_nair neutral at favor_corpo_feira
-        with g2_entra
+        with corte_de_plano
         $ cam25_foco(0.66, 0.40, 1.05, t=3.2)
         favor_nair "Pode olhar! Só tem um detalhe com o rádio: ele funciona, mas nem sempre pega a estação que a gente quer."
         call convivencia_trocar_contato("favor_nair")
@@ -37,7 +38,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         favor_nair "Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar."
         $ cg_retirar()
         show favor_nair reacao at favor_corpo_feira
-        with g2_entra
+        with dissolve
         $ cam25_foco(0.60, 0.44, 1.03, t=2.6)
         $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido", "fh_nome_oferecido", "fh_nome_recebido")
         $ fh_feira_feita = False
@@ -92,7 +93,7 @@ label favor_historia_feira_cena(etapa="preparar"):
                     $ favor_entregar("feira", "feira_receita")
                     $ fh_feira_feita = True
                     $ cam25_foco(0.62, 0.64, 1.22, t=1.8)
-                    favor_nair "O tempo do forno sumiu debaixo da mancha. Escreve ‘conferir’, não vai inventar um forno obediente."
+                    favor_nair "A mancha tá bem em cima do tempo de forno. Bota aí ‘conferir’, que se eu chutar os minutos você ainda vai queimar o bolo!"
         # Recua até a mesa inteira.
         $ cam25_foco(0.50, 0.46, 1.01, t=3.0)
         "{i}Você termina a visita com a escolha que fez. As outras coisas continuam na mesa.{/i}"
@@ -103,7 +104,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         # Nair passa para o lado de quem chega; a câmera vem da mesa até ela.
         $ g2_corte("feira_mesa")
         show favor_nair alternativo_neutral at planos_pessoa(1650, 1392, 0.84) zorder 42
-        with g2_entra
+        with corte_de_plano
         $ cam25_foco(0.74, 0.32, 1.07, t=2.6)
         favor_nair "Olha quem chegou! Hoje eu deixei um espaço na mesa pra conferir as devoluções."
         call convivencia_trocar_contato("favor_nair")
@@ -145,7 +146,10 @@ label favor_historia_feira_cena(etapa="preparar"):
         elif favor_historia_valor("feira", "escolha") == "desenho":
             favor_nair "Você levou a curva da luminária, né? A luminária mesma continua por aqui."
         elif favor_historia_valor("feira", "escolha") == "receita":
-            favor_nair "Eu ainda tô procurando o tempo do forno debaixo daquela mancha. A sua cópia ficou mais honesta que a minha."
+            if gente_visto("receita_nair"):
+                favor_nair "Escrevi os quarenta minutos bem aqui, do lado da mancha. E copiei a receita inteira na outra página, por via das dúvidas!"
+            else:
+                favor_nair "Eu ainda tô procurando o tempo do forno debaixo daquela mancha. A sua cópia ficou mais honesta que a minha."
         else:
             favor_nair "Pode olhar à vontade. Daqui não saiu nada sem combinar."
         if favor_historia_valor("feira", "escolha") not in ("luminaria", "feira_porta_retrato", "feira_caixa_costura"):

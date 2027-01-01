@@ -16,8 +16,26 @@ init python:
         return renpy.game.context().scene_lists.get_displayable_by_tag("master", "ultima_imagem")._tts_all(False)
 
 testsuite ultima_imagem:
+    testcase hora_do_fundo:
+        parameter caso = [
+            ("sa_6", 7, 0, "planos/quarto_manha.webp"),
+            ("sa_6", 15, 29, "planos/quarto_manha.webp"),
+            ("sa_6", 19, 0, "profundidade/quarto_noite_mesa.webp"),
+            ("co_5", 18, 0, "compasso_escritorio_poente.webp"),
+            ("co_6", 18, 0, "compasso_escritorio_poente.webp"),
+            ("co_6", 17, 29, "compasso_escritorio_tarde.png")]
+        $ set_time(caso[1], caso[2])
+        assert eval ultima_lugar(caso[0]) == "images/bg/" + caso[3]
+
     testcase cartao:
         parameter caso = [
+            ("saude", "scene_18_2_codificacao_final", 6, "sa_6", "cadastro de pacientes", ""),
+            ("saude", "scene_18_codificacao_implementacao", 6, "sa_6", "cadastro de pacientes", ""),
+            ("saude", "scene_15_aniversario_surpresa", 4, "sa_4", "bolo de aniversário", ""),
+            ("saude", "scene_13_retorno_casa_sem3", 3, "sa_3", "Recusar", ""),
+            ("saude", "scene_9_retorno_casa_sem2", 2, "sa_2", "Histórico perdido", ""),
+            ("corporativo", "co_16_codificacao", 6, "co_6", "Perfil errado", ""),
+            ("startup", "st_15_gestao", 5, "st_5", "Retenção semanal", ""),
             ("startup", "st_03_casa_sem1", 1, "st_1", "Lanche · 19h40", ""),
             ("startup", "st_08_casa_sem2", 2, "st_2", "Caderno da Bia", "confere no caderno"),
             ("startup", "st_12_casa_sem3", 3, "st_3", "Registros do servidor", "nos registros do servidor"),
@@ -31,7 +49,7 @@ testsuite ultima_imagem:
             ("corporativo", "co_15_gestao", 5, "co_5", "Aprovação do CAB", "Quem decide é o CAB"),
             ("corporativo", "co_17_testes_seguranca", 7, "co_7", "Janela de mudança", "lista do vigia"),
             ("saude", "scene_4_retorno_casa", 1, "sa_1", "Entrevista", "ainda está em branco"),
-            ("saude", "scene_17_tarde_estudos_tecnicos", 5, "", "resumos do grupo", ""),
+            ("saude", "scene_17_tarde_estudos_tecnicos", 5, "sa_5", "resumos do grupo", ""),
             ("saude", "scene_19_testes_seguranca", 7, "sa_7", "Memória do servidor", "reinicia toda madrugada")]
         python hide:
             import renpy.test.testsettings as ts
@@ -46,6 +64,8 @@ testsuite ultima_imagem:
         $ player_name = "Alex"
         $ chosen_job = caso[0]
         $ rw_ui_cartao = ""
+        if eval caso[3] == "co_6":
+            $ co_registrar("co_reg_transicao")
         if eval caso[3] == "sa_7":
             $ pista_ganhar("saude_p_memoria")
         $ autopiloto.ligar(caso[0], "primeira", mapa="pular")
@@ -57,13 +77,14 @@ testsuite ultima_imagem:
         # A imagem e a frase são as desta semana, e o leitor de tela lê a pista.
         assert eval caso[4] in rw_ui_leitura()
         assert eval caso[5] in rw_ui_cartao
-        assert eval not caso[3] or ("_noite" in ultima_lugar(caso[3])) == (caso[3] not in ("st_6", "co_5"))
+        assert eval renpy.loadable(ultima_lugar(caso[3]))
+        assert eval ("_noite" in ultima_lugar(caso[3])) == (time_period() == "noite")
         screenshot rw_insp.cap("ultima_imagem_" + caso[1])
         $ rw_ui_cartao = None
 
     # Cada imagem sozinha, com a letra normal e a maior: nada pode passar da caixa de texto.
     testcase desenhos:
-        parameter nome = ["sa_1", "sa_7", "st_1", "st_2", "st_3", "st_4", "st_6", "st_7", "co_1", "co_2", "co_3", "co_4", "co_5", "co_7"]
+        parameter nome = [r + "_" + str(n) for r in ("sa", "st", "co") for n in range(1, 8)]
         parameter maior = [False, True]
         if not screen "main_menu":
             run MainMenu(confirm=False)

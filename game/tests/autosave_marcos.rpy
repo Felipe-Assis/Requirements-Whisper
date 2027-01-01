@@ -14,12 +14,13 @@ init python:
 
 label rw_teste_autosave_chegada:
     $ chosen_job = "saude"
-    $ LUGAR_TITULO_TEMPO = 2.4
+    # Bem mais que os 2,1 s que o caso espera: com a máquina cheia, 2,4 s acabavam antes.
+    $ LUGAR_TITULO_TEMPO = 4.0
     $ autosave_solicitar("Semana 1 concluída")
     if renpy._rw_autosave_chegada == "lugar_titulo":
         $ lugar_titulo_chegar("mercado")
     elif renpy._rw_autosave_chegada == "ladeira_camera":
-        call screen ladeira_camera(2.4)
+        call screen ladeira_camera(4.0)
     "Depois da chegada."
     return
 
@@ -56,9 +57,26 @@ testsuite autosave_marcos:
             assert eval renpy.get_screen(chegada)
             assert screen "autosave_feedback"
             assert eval not renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
-        pause until "Depois da chegada." timeout 5
+        pause until "Depois da chegada." timeout 9
         assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
         pause 1.0
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause until not screen "autosave_feedback" timeout 3
+
+    testcase aviso_espera_fechar_a_mochila:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start("rw_teste_autosave")
+        pause until screen "say"
+        run Show("inventory_screen")
+        run Show("autosave_feedback")
+        pause 0.2
+        assert eval not renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause 1.9
+        assert screen "autosave_feedback"
+        click id "inventory_fechar"
+        pause until not screen "inventory_screen"
         assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
         pause until not screen "autosave_feedback" timeout 3
 

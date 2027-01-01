@@ -70,6 +70,16 @@ init 7 python:
     def namorando():
         return getattr(store, "namoro_estado", None) == "namoro"
 
+    def namoro_comecou_no_domingo():
+        """Se foi no encontro de domingo desta semana. Vocês só chegaram em casa às dez."""
+        ultimo = store.encontros_feitos[-1] if store.encontros_feitos else None
+        return bool(ultimo and ultimo["fim"] == "namoro" and ultimo["semana"] == chat_semana_contexto()
+                    and ultimo["hora"].startswith("domingo"))
+
+    def domingo_a_noite(hora, minuto):
+        """(hora, minuto) de uma cena de domingo à noite, que nunca vem antes da volta do encontro."""
+        return divmod(hora * 60 + minuto + (130 if namoro_comecou_no_domingo() else 0), 60)
+
     def encontro_falta():
         return max(0, ENCONTRO_AFINIDADE - get_friendship_point("joice"))
 
@@ -141,7 +151,24 @@ init 7 python:
         semana = semana or chat_semana_contexto()
         if hora == "sabado_tarde" and semana == 6 and favor_aceito("copa_aterro"):
             return __("A copa do Aterro é neste sábado à tarde.")
+        # Na tarde desse domingo o Danilo conta o sábado no abrigo da chuva (st_sabado_domingo).
+        if hora == "domingo_manha" and semana == 4 and current_route() == "startup":
+            return __("O domingo tem previsão de chuva.")
+        # O convite pode abrir só no fim do próprio sábado.
+        if hora == "sabado_tarde" and cel_dia_atual() == "sabado" and (store.game_hour, store.game_minute) > ENCONTRO_HORAS[hora][1:3]:
+            return __("O sábado já começou.")
+        # Com a ligação da manhã já atendida, uma segunda à noite cairia no mesmo dia.
+        if hora.startswith("sabado") and not ligacao_dia_livre(semana, "sabado"):
+            return __("O sábado já começou.")
+        if hora.startswith("domingo") and not ligacao_dia_livre(semana, "domingo"):
+            return __("O domingo já começou.")
         return None
+
+    def encontro_dia_reservado():
+        """(semana, dia) do encontro marcado ou do que virou namoro: nesse, Joice ainda fala com você ao telefone."""
+        ultimo = store.encontros_feitos[-1] if store.encontros_feitos else None
+        encontro = store.encontro_marcado or (ultimo if ultimo and ultimo["fim"] == "namoro" else None)
+        return (encontro["semana"], encontro["hora"].split("_")[0]) if encontro else None
 
     def encontro_horas(programa, semana=None):
         """[(id, motivo ou None)] dos horários do programa."""
@@ -155,13 +182,13 @@ init 7 python:
         store.encontro_marcado = {"programa": programa, "hora": hora, "objeto": objeto, "semana": chat_semana_contexto()}
         titulo, quando = __(ENCONTRO_PROGRAMAS[programa]["titulo"]), __(ENCONTRO_HORAS[hora][0]).lower()
         vez = "convite_joice:%d:" % (len(store.encontros_feitos) + 1)
-        chat_guardar("joice", "user", __("Oi! Topa sair cmg? Pensei em: {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
+        chat_guardar("joice", "user", __("oi! Topa sair cmg? Pensei em {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
         if store.encontros_feitos:
-            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛"), vez + "joice")
-            chat_guardar("joice", "assistant", __("Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice2")
+            chat_guardar("joice", "assistant", __("topo! Tava torcendo pra vc chamar de novo 💛"), vez + "joice")
+            chat_guardar("joice", "assistant", __("dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice2")
         else:
-            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo!"), vez + "joice")
-            chat_guardar("joice", "assistant", __("Já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice2")
+            chat_guardar("joice", "assistant", __("pera, um encontro ENCONTRO? 😅 Topo!"), vez + "joice")
+            chat_guardar("joice", "assistant", __("já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice2")
         favor_aceitar("convite_joice")
         return True
 
@@ -206,6 +233,7 @@ init 7 python:
             "sopa": _encontro_feito("conta_sopa") and sopa_com_joice(),
             "camisas": _encontro_feito("camisas"),
             "plaquinha": _encontro_feito("plaquinha"),
+            "pilha": "joice_pilha" in store.jogos_conversas,
             "campus": _encontro_feito("campus_avesso"),
             "foto": bool(_favor_ref("foto_joice")["escolhas"].get("versao") in ("riso", "tranquila")),
             "gato": "jardim_conhecer" in _favor_ref("foto_joice")["etapas"],

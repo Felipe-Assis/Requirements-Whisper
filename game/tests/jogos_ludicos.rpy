@@ -156,6 +156,22 @@ testsuite jogos_ludicos:
         python hide:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, persistent.im_pular = renpy._rw_jl_prefs
 
+    testcase botao_principal_apagado_se_le:
+        python:
+            def rw_jl_brilho(cor):
+                canais = [c / 255.0 for c in Color(cor)[:3]]
+                return sum([p * (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4) for p, c in zip((.2126, .7152, .0722), canais)])
+            def rw_jl_contraste(a, b):
+                a, b = sorted((rw_jl_brilho(a), rw_jl_brilho(b)))
+                return (b + .05) / (a + .05)
+            def rw_jl_cor(estado):
+                estilo = Style("jl_principal_text")
+                estilo.set_prefix(estado)
+                return estilo.color
+        # O fundo apagado é #132f2b; o aceso, #f3c14b.
+        assert eval rw_jl_contraste(rw_jl_cor("insensitive_"), "#132f2b") >= 4.5
+        assert eval rw_jl_contraste(rw_jl_cor("idle_"), "#f3c14b") >= 4.5
+
     testcase regras:
         assert eval rw_jogos.resolve("shiu") == 4
         assert eval rw_jogos.resolve("lampada") == 80
@@ -529,7 +545,7 @@ testsuite jogos_ludicos:
         $ persistent.im_pular = True
         run Jump("scene_15_aniversario_surpresa")
         advance until screen "choice" timeout 30
-        click "Fico responsável por comprar"
+        click "Deixa o bolo comigo"
         advance until screen "choice" timeout 30
         click "Baixar uma playlist divertida"
         advance until "ninguém se escondeu" timeout 30
@@ -560,6 +576,8 @@ testsuite jogos_ludicos:
         $ _preferences.transitions = 2
         $ _test.timeout = 20
         $ chosen_job = "startup"
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         advance until screen "choice" timeout 30
         click "Monto a playlist com o"
@@ -592,7 +610,7 @@ testsuite jogos_ludicos:
         click "Ao time que me recebeu"
         advance until "as notas ficavam numa lata de biscoito" timeout 30
         advance until screen "choice" timeout 30
-        click "Perguntar quanto deu a pizza"
+        click "E essa pizza aí, deu quanto?"
         advance until "queimada na mesa, ao lado do notebook" timeout 30
         run Jump("rw_epi_quarto")
         advance until screen "epilogo_quarto" timeout 30

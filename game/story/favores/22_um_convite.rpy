@@ -10,20 +10,36 @@
 default encontro_avisado = False
 
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
-label encontro_do_fim_de_semana(semana):
+label encontro_do_fim_de_semana(semana, sexta=True):
+    # Quem já passou pela sexta chama com sexta=False; o que veio depois dela ainda pode abrir o convite.
+    if sexta:
+        call encontro_da_sexta from _encontro_da_sexta
+    else:
+        $ cena_dia("sabado")
+        $ cena_hora(18, 40)
+    call encontro_convidar_na_semana from _encontro_convidar_semana
+    if encontro_marcado:
+        call encontro_joice from _encontro_joice_semana
+    elif namorando():
+        call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
+    return
+
+# Sexta: a tarde das tintas e o convite, antes de qualquer ligação ou programa do fim de semana.
+# tintas=False quando a sexta já teve tempo livre: a tarde passou, e as tintas cabiam nele (tintas_da_sexta).
+label encontro_da_sexta(tintas=True):
     $ joice_pontos_acertar()
-    if tintas_pode() and recados_cabe():
+    $ cena_dia("sexta")
+    if tintas and tintas_pode() and recados_cabe():
         call joice_tintas from _joice_tintas_semana
+    $ cena_hora(*max((20, 30), (game_hour, game_minute)))
+    call encontro_convidar_na_semana from _encontro_convidar_sexta
+    return
+
+label encontro_convidar_na_semana:
+    $ joice_pontos_acertar()
     if encontro_situacao() == "pode" and not encontro_avisado:
         $ encontro_avisado = True
         call encontro_oferecer from _encontro_oferecer_semana
-    if encontro_marcado:
-        call encontro_joice from _encontro_joice_semana
-        # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega, na mesma noite da ligação.
-        if semana == 7 and namorando():
-            call namoro_fim_de_semana(semana, mesma_noite=True) from _namoro_fim_de_semana_encontro
-    elif namorando():
-        call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
     return
 
 # Última ocasião: antes de o epílogo começar a se despedir.
@@ -31,8 +47,6 @@ label encontro_antes_do_fim:
     $ renpy.dynamic("ef_antes")
     $ ef_antes = len(encontros_feitos)
     $ joice_pontos_acertar()
-    if tintas_pode():
-        call joice_tintas from _joice_tintas_fim
     if encontro_situacao() == "pode":
         call encontro_oferecer(ultima=True) from _encontro_oferecer_fim
     if encontro_marcado:
@@ -51,7 +65,7 @@ label encontro_oferecer(ultima=False):
     $ show_clock = False
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}A conversa com [NOME_JOICE] está aberta no celular. Você já escreveu e apagou a mesma frase duas vezes.{/i}"
     if encontros_feitos:
         "{i}O último encontro ficou com vontade de mais um.{/i}"
@@ -64,18 +78,18 @@ label encontro_oferecer(ultima=False):
                 call mensagem_recebida_entrada("joice") from _encontro_resposta
                 show joice portrait at retrato_remoto
                 if encontros_feitos:
-                    joice "(mensagem) Topo! Tava torcendo pra vc chamar de novo 💛"
-                    joice "(mensagem) Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"
+                    joice "(mensagem) topo! Tava torcendo pra vc chamar de novo 💛"
+                    joice "(mensagem) dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"
                 else:
-                    joice "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!"
-                    joice "(mensagem) Já tô escolhendo a roupa, me ignora. Até lá 💛"
+                    joice "(mensagem) pera, um encontro ENCONTRO? 😅 Topo!"
+                    joice "(mensagem) já tô escolhendo a roupa, me ignora. Até lá 💛"
                 hide joice
             else:
                 call encontro_adiar(ultima) from _encontro_adiar_tela
         "Deixar para outra hora":
             call encontro_adiar(ultima) from _encontro_adiar_menu
     scene black
-    with dissolve
+    with fade
     $ show_clock = eo_relogio
     return
 
@@ -90,6 +104,8 @@ label encontro_joice(ultima=False):
     $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_look", "ej_roupa", "ej_cg", "ej_outra", "ej_fim", "ej_perdeu")
     $ ej = dict(encontro_marcado)
     $ ej_hora = (game_hour, game_minute, show_clock)
+    if not ultima:
+        $ cena_dia("domingo" if ej["hora"].startswith("domingo") else "sabado")
     $ encontro_dia = 0
     $ ej_lembrancas = encontro_lembrancas()
     # A hora do encontro vale só aqui: o relógio da semana não anda.
@@ -195,7 +211,6 @@ label encontro_joice(ultima=False):
         joice "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!"
         "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês vão andando para o ponto de ônibus, sem pressa nenhuma.{/i}"
         # Uma ilustração não atravessa label (cg_guarda_de_label): esta sai para o escuro, e o dia sai junto.
-        $ g1_escurece()
         $ cam25_sai(0)
         scene black
         $ cg_retirar()
@@ -203,9 +218,15 @@ label encontro_joice(ultima=False):
         $ game_hour, game_minute = (22, 20) if ej["programa"] == "cinema" else (21, 10)
         call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim
         call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto
+        if not ultima:
+            $ ligacao_dia_marcar(ej["semana"], "domingo" if ej["hora"].startswith("domingo") else "sabado")
         call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao
+        # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega, meia hora depois da ligação.
+        if ej["semana"] == 7 and not ultima:
+            $ advance_minutes(30)
+            call namoro_fim_de_semana(7, mesma_noite=True) from _namoro_fim_de_semana_encontro
     elif ej_fim == "calma":
-        joice "Eu gosto dessa ideia. Só não quero chegar nela pulando página."
+        joice "Eu gosto dessa ideia. Só que... a gente pode ir um pouquinho mais devagar?"
         joice "A gente ainda se conhece pouco fora do celular. Me chama pra mais um? Eu escolho a comida, você escolhe o resto."
         "{i}Ela não solta a sua mão na hora de atravessar a rua. Só depois.{/i}"
     elif ej_fim == "amizade":
@@ -222,14 +243,13 @@ label encontro_joice(ultima=False):
         joice "Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo."
     if ej_fim != "namoro":
         $ encontro_encerrar(ej_fim, ej_lembrancas)
-    $ g1_escurece()
     $ cam25_sai(0)
     if cg_ativa:
         scene black
         $ cg_retirar()
     else:
         scene black
-        with dissolve
+        with fade
     $ game_hour, game_minute, show_clock = ej_hora
     $ set_available("all")
     $ disponivel_joice = True
@@ -248,22 +268,22 @@ label encontro_lugar(programa, roupa):
         else:
             scene bg favor_praca_tarde
         # Mais perto do que nos outros lugares: no plano aberto da praça, a lista de respostas cobre o rosto.
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
     elif programa == "orla":
         scene bg favor_orla_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
     elif programa == "orla_noite":
         scene bg favor_orla_noite
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
     elif programa == "cinema":
         scene bg favor_cine_foyer
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
     elif programa == "casa":
         scene bg joice_casa_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
     else:
         scene bg favor_galeria_corredor
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1180, 0.40, 960, 0.64)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1180, 0.40, 960, 0.64)])
     with fade
     return
 
@@ -315,7 +335,7 @@ label encontro_atividade(programa, roupa):
         $ cam25_sai(0)
         scene bg favor_cine_sala_escura
         with fade
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1080, 0.60)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1080, 0.60)])
         with dissolve
     else:
         $ cam25_foco(0.5, 0.36, z=1.05, t=2.6)
@@ -337,8 +357,8 @@ label encontro_sim(roupa, lembrancas):
         $ cg_mostrar(es_cg)
     else:
         scene bg favor_praca_noite
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
-        with dissolve
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
+        with fade
     "{i}No caminho do ponto, ela para embaixo de um poste e tira do bolso uma folha de caderno dobrada.{/i}"
     menu (tipo="conversa"):
         joice "Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar."
@@ -352,7 +372,6 @@ label encontro_sim(roupa, lembrancas):
         "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
     else:
         "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
-    $ g1_escurece()
     $ cg_retirar()
     hide joice
     return
@@ -366,8 +385,8 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
     $ rw_audio_direct("rua")
     scene bg ponto_noite
     $ g1_folhas("galho")
-    $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1500, 0.42)])
-    with dissolve
+    $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1500, 0.42)])
+    with fade
     "{i}O ponto está vazio. Vocês param debaixo da cobertura, ainda de mãos dadas.{/i}"
     if not ep_casa:
         joice "A gente mora perto e pega ônibus diferente. Que ódio!"
@@ -407,9 +426,9 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         "{i}Ela faz que não com a cabeça para o motorista. A porta fecha, e o ônibus vai embora.{/i}"
     $ rw_audio_sfx("bus_door")
     show bg ponto_noite
-    with Dissolve(0.8)
+    with dissolve
     # Ela sai de debaixo da cobertura e vem para perto; no fim, o rosto fica acima das três respostas da deixa.
-    $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1500, 1003, 0.42, 1010, 1330, 0.80) if persistent.vida_movimento else planos_pessoa(1010, 1330, 0.80)])
+    $ config.show("joice " + roupa + "_neutral", at_list=[g1_chega(1500, 1003, 0.42, 1010, 1330, 0.80) if persistent.vida_movimento else planos_pessoa(1010, 1330, 0.80)])
     joice "O próximo demora uns vinte minutos. Que pena, né?"
 
     # A deixa.
@@ -447,10 +466,11 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         $ renpy.stop_skipping()
         $ _skipping = False
         $ rw_audio_direct("beijo")
+        show black
+        with dissolve
         # O ponto fica embaixo do escuro: é por ele que a direção de áudio sabe onde a cena está.
         scene bg ponto_noite
         show black
-        with Dissolve(0.5)
         $ cam25_sai(0)
         $ beijo_pausa(0.4)
         # Uma ilustração não atravessa label: ela abre e fecha aqui dentro.
@@ -464,10 +484,9 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         $ _skipping = True
         window auto
         joice "Errei o ângulo. Eu, que vivo de ângulo."
-        $ g1_escurece()
         scene bg ponto_noite
         $ g1_folhas("galho")
-        $ renpy.show("joice " + roupa + "_positive", at_list=[planos_pessoa(1010, 1330, 0.80)])
+        $ config.show("joice " + roupa + "_positive", at_list=[planos_pessoa(1010, 1330, 0.80)])
         $ cg_retirar()
         menu (tipo="conversa"):
             "A gente pode treinar.":
@@ -505,7 +524,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         with dissolve
         "{i}Ela senta na janela e dá tchau até o ônibus virar a esquina. O seu passa logo depois.{/i}"
     scene black
-    with Dissolve(1.0)
+    with fade
     return ep_beijo
 
 # Já em casa, quem joga escolhe se liga ou se espera; a conversa é a mesma.
@@ -516,7 +535,7 @@ label encontro_ligacao(programa, semana, beijo, ultima=False):
     $ rw_audio_direct("chegada")
     $ advance_minutes(40)
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Você entra em casa sem fazer barulho e senta na cama. O celular está na sua mão.{/i}"
     # Aparece aqui, e não no ponto, para não cobrir o beijo. Vale também para quem só ficou de mãos dadas.
     $ ponto_joice_conq = True
@@ -597,13 +616,15 @@ label namoro_fim_de_semana(semana, mesma_noite=False):
     return
 
 label namoro_bom_dia:
+    $ cena_dia("domingo")
+    $ cena_hora(7)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["bom_dia"]
     $ renpy.dynamic("nb_relogio")
     $ nb_relogio = show_clock
     $ show_clock = False
     $ cam25_corta()
     scene bg quarto_manha
-    with dissolve
+    with fade
     "{i}O celular acende antes do despertador.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem
     show joice portrait at retrato_remoto
@@ -615,13 +636,13 @@ label namoro_bom_dia:
         "O que você responde a Joice?"
         "Bom dia. E servia bem?" if "mangas" in momentos_vistos:
             $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. E servia bem?"))
-            joice "(mensagem) Servia. No sonho eu acertei de primeira 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+            joice "(mensagem) servia sim! No sonho eu acertei de primeira 😅 Vai, toma café. Café de vrdd, não vale só o cheiro"
         "Bom dia. O sonho foi bom?" if "mangas" not in momentos_vistos:
             $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. O sonho foi bom?"))
-            joice "(mensagem) Foi, só acabou cedo 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
-        "Bom dia. Dormi pensando em você.":
-            $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. Dormi pensando em você."))
-            joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
+            joice "(mensagem) foi, só acabou cedo 😅 Vai, toma café. Café de vrdd, não vale só o cheiro"
+        "bom dia 💛 Dormi pensando em você":
+            $ namoro_mensagem("chega:namoro_bom_dia", _("bom dia 💛 Dormi pensando em você"))
+            joice "(mensagem) para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
     $ namoro_mensagem("namoro_bom_dia:2")
     hide joice
     show npc_roommate base_positive at right_zoom
@@ -634,11 +655,14 @@ label namoro_bom_dia:
             npc_roommate "Os dois! Que fase boa! Chama ela pro jantar, mas avisa que a panela é uma só."
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     $ show_clock = nb_relogio
     return
 
 label namoro_equipe:
+    # "No fim do expediente": a história não diz de que dia.
+    $ cena_dia(None)
+    $ cena_hora(18)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["equipe"]
     $ renpy.dynamic("ne_relogio", "ne_rota", "ne_a", "ne_b")
     $ ne_relogio = show_clock
@@ -655,7 +679,7 @@ label namoro_equipe:
     else:
         scene bg compasso_escritorio_tarde_ocupado
         show co_mentora neutral at corp_pos(1180, 0.62)
-    with dissolve
+    with fade
     "{i}No fim do expediente, com as telas já desligando.{/i}"
     $ renpy.say({"saude": developer_requirements, "startup": st_mentora}.get(ne_rota, co_mentora), "[ne_a]", interact=False)
     # Pelo Python, a pergunta continua na caixa; a instrução menu a esconderia.
@@ -664,38 +688,40 @@ label namoro_equipe:
     call finais_pose_feliz(ne_rota) from _namoro_equipe_pose
     call finais_fala(ne_rota, ne_b) from _namoro_equipe_b
     scene black
-    with dissolve
+    with fade
     $ show_clock = ne_relogio
     return
 
 label namoro_apoio_entrega(mesma_noite=False):
+    if not mesma_noite:
+        $ cena_dia("sabado")
+        $ cena_hora(22, 40)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["entrega"]
     $ renpy.dynamic("na_relogio")
     $ na_relogio = show_clock
     $ show_clock = False
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     if mesma_noite:
         "{i}Meia hora depois, o sono ainda não veio.{/i}"
     "{i}Falta uma semana para a entrega. A tela do notebook está fechada, e você continua olhando para ela.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem
     show joice portrait at retrato_remoto
     menu (tipo="conversa"):
-        joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
+        joice "(mensagem) Oi, meu bem. Aposto que vc tá aí encarando o notebook fechado"
         "Como você sabe?":
             $ namoro_mensagem("chega:namoro_apoio", _("Como você sabe?"))
-            joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
+            joice "(mensagem) pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
         "Estou com medo de dar errado.":
             $ namoro_mensagem("chega:namoro_apoio", _("Estou com medo de dar errado."))
-            joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛"
+            joice "(mensagem) se der errado, vc conserta e me conta. E se der certo eu quero saber tb, viu? De qualquer jeito eu tô aqui com vc 💛"
     $ namoro_mensagem("namoro_apoio:2")
-    joice "(mensagem) Vc fez um monte de coisa nessas semanas. Dorme. Amanhã a tela ainda vai estar lá, msm sem vc vigiando"
+    joice "(mensagem) Vc fez um monte de coisa nessas semanas. Vai dormir um pouco. Amanhã a tela ainda vai estar lá, msm sem vc vigiando"
     $ namoro_mensagem("namoro_apoio:3")
     hide joice
-    with dissolve
     scene black
-    with dissolve
+    with fade
     $ show_clock = na_relogio
     return
 
@@ -705,7 +731,7 @@ label namoro_palmeiras:
     menu (tipo="conversa"):
         joice "Posso te dar a mão? Eu sei que posso, é que eu gosto de perguntar."
         "Dar a mão antes de responder":
-            joice "Isso foi um sim muito bem desenhado."
+            joice "Ah, então isso foi um sim! Nem deu tempo de você responder."
         "Pode. Eu gosto que você pergunte.":
             joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?"
     return

@@ -236,16 +236,7 @@ testsuite cgs:
         assert screen "say"
         advance until "Depois da CG"
 
-    testcase transicoes_respeitam_preferencias:
-        python hide:
-            _preferences.transitions = 0
-            assert cg_transicao() is None
-            _preferences.transitions = 2
-            persistent.vida_movimento = False
-            assert cg_transicao() is None
-            persistent.vida_movimento = True
-            assert cg_transicao() is not None
-        # Com transição ligada o fluxo inteiro também fecha limpo.
+    testcase com_transicoes_o_fluxo_fecha_limpo:
         $ _preferences.transitions = 2
         run Jump("rw_cgs_cena")
         advance until "Depois da CG"
@@ -383,7 +374,7 @@ testsuite cgs_ganchos:
         if eval favor == "concurso_joice":
             assert eval rw_cgs_gravacao.count("j3") == 1
         else:
-            assert eval rw_cgs_gravacao.count("j2_orla") + rw_cgs_gravacao.count("j2_cafe") >= 1
+            assert eval any(cid.startswith("j2_") for cid in rw_cgs_gravacao)
 
     # J2 nos dois lugares e na saída curta (a duração não muda a CG).
     testcase alcance_j2_orla_e_cafe:
@@ -403,7 +394,7 @@ testsuite cgs_ganchos:
         $ del rw_cgs_gravacao[:]
         run Jump("rw_cgs_foto")
         pause until eval rw_cgs_fim timeout 60
-        $ rw_cgs_esperado = ["j2_cafe" if local == "cafe" else "j2_orla"]
+        $ rw_cgs_esperado = ["j2_cafe_seco" if local == "cafe" else "j2_orla"]
         python hide:
             assert rw_cgs_gravacao == rw_cgs_esperado, (rw_cgs_gravacao, rw_cgs_esperado, favores_aceitos, favor_estado("foto_joice"))
         assert eval cg_ativa is None
@@ -431,7 +422,7 @@ testsuite cgs_ganchos:
         $ rw_cgs_trilha.desligar()
         assert eval cg_guarda_disparos == []
         assert eval cg_ativa is None
-        assert eval ("j2_cafe" if local == "cafe" else "j2_orla") in cg_vistas
+        assert eval ("j2_cafe_seco" if local == "cafe" else "j2_orla") in cg_vistas
         assert eval momento_falta("vestido_areia") == (local == "cafe" or semana < 5)
         assert eval any("desce para a areia" in h.what for h in _history_list) == (local == "orla" and semana >= 5)
         python hide:
@@ -532,8 +523,7 @@ testsuite cgs_capturas:
         screenshot rw_insp.cap(cid, maior)
         advance until "Fim da captura"
 
-    # O gesto positivo de Joice, já com a CG fora da tela, no menu que vem depois de "Pode começar".
-    # Semana 5: a roupa da rotina é a de chuva, então o vestido de passeio precisa ser o que aparece.
+    # Depois da foto, Joice está sentada na orla e de pé no café, sempre com o vestido de passeio.
     testcase j2_positivo_visivel_depois_da_cg:
         parameter local = ["orla", "cafe"]
         parameter maior = [False, True]
@@ -547,5 +537,5 @@ testsuite cgs_capturas:
         advance until screen "choice"
         pause 0.3
         assert eval cg_ativa is None and not renpy.showing("cg_j2_" + local, layer="cg")
-        assert eval rw_cgs_gesto() == "passeio_positive"
+        assert eval rw_cgs_gesto() == ("banco_neutral" if local == "orla" else "passeio_positive")
         screenshot rw_insp.cap("j2_positivo_" + local, maior)

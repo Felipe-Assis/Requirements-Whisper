@@ -5,6 +5,41 @@ default convivencia_assuntos = {}
 default convivencia_visitas = {}
 
 init python:
+    CONVIVENCIA_POR_TARDE = 2
+
+    def convivencia_pessoas(encontro):
+        return (encontro["cid"],) + encontro.get("junto", ())
+
+    def convivencia_conversados(semana, rota=None):
+        """Com quem já houve conversa ou opinião nesta tarde. Cada pessoa conta uma vez; o aceno não conta."""
+        reg = im_registro_bloco(semana, rota, criar=False) or {}
+        pessoas = set(reg.get("trocas", ()))
+        for _poi, acao, alvo in reg.get("acoes", ()):
+            if acao == "convivencia" and alvo in CONVIVENCIA_ENCONTROS:
+                pessoas.update(convivencia_pessoas(CONVIVENCIA_ENCONTROS[alvo]))
+        return pessoas
+
+    def convivencia_cabe(cids, semana=None, rota=None):
+        """Quem já conversou hoje não ocupa outra vaga."""
+        conversados = convivencia_conversados(store.im_semana_atual if semana is None else semana, rota)
+        return conversados.issuperset(cids) or len(conversados.union(cids)) <= CONVIVENCIA_POR_TARDE
+
+    def convivencia_limite(encontro_id, semana, rota=None):
+        """Por que este encontro não cabe mais na tarde, ou None."""
+        if convivencia_cabe(convivencia_pessoas(CONVIVENCIA_ENCONTROS[encontro_id]), semana, rota):
+            return None
+        if len(convivencia_conversados(semana, rota)) >= CONVIVENCIA_POR_TARDE:
+            return __("Você já parou para conversar com duas pessoas hoje")
+        return __("Hoje só dá para conversar com mais uma pessoa")
+
+    def convivencia_trocar(*cids):
+        """Anota a conversa na hora: quem pede uma opinião e depois acena também conversou."""
+        for encontro in convivencia_agenda().values():
+            if encontro["cid"] in cids:
+                cids += encontro.get("junto", ())
+        reg = im_registro_bloco(store.im_semana_atual)
+        reg["trocas"] = sorted(set(reg.get("trocas", ())).union(cids))
+
     def convivencia_primeira_semana(cid, favor_id):
         if cid == "co_supervisora":
             # A entrevista da segunda semana termina com a apresentação e o registro.
@@ -42,8 +77,8 @@ init python:
                 presentes.update(CONVIVENCIA_MENTORIAS.get(current_route(), {}).get(mentoria[0], ()))
         return presentes
 
-    def convivencia_ocupados(semana):
-        ocupados = set(favor_convivencia_ocupados(semana))
+    def convivencia_ocupados(semana, reservas_favores=None):
+        ocupados = set(favor_convivencia_ocupados(semana) if reservas_favores is None else reservas_favores)
         if current_route() == "corporativo":
             for pessoas in (im_dados(semana) or {}).get("agenda", {}).values():
                 ocupados.update(pessoas)
@@ -60,6 +95,11 @@ init python:
         """Visita feita sem fato a lembrar não gasta a lembrança que nasce depois.
         Só volta com fato novo, ainda não contado e em outro momento que a visita anterior."""
         memoria = getattr(store, "convivencia_memoria", {})
+        encontro = CONVIVENCIA_ENCONTROS.get(encontro_id, {})
+        if encontro.get("quando") and not encontro.get("gente"):
+            # Encontro com assunto próprio: volta noutra semana, enquanto houver assunto. Os de
+            # data/gente_cidade.rpy contam uma história e acontecem uma vez.
+            return memoria.get(encontro_id, 9) < getattr(store, "im_semana_atual", 0)
         if (encontro_id not in memoria or encontro_id in getattr(store, "convivencia_assuntos", {})
                 or convivencia_lembranca(encontro_id) is None):
             return False
@@ -73,6 +113,10 @@ init python:
     def convivencia_encerrado(encontro_id):
         return encontro_id in getattr(store, "convivencia_memoria", {}) and not convivencia_reabre(encontro_id)
 
+    def convivencia_local_aberto(poi, semana):
+        dados = im_poi(poi)
+        return bool(dados) and dados.get("abre", 1) <= semana and poi not in (im_dados(semana) or {}).get("fechados", {})
+
     def convivencia_agenda():
         semana = getattr(store, "im_semana_atual", 0)
         if not 1 <= semana <= 8 or getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
@@ -81,16 +125,21 @@ init python:
         ocupados = convivencia_ocupados(semana)
         agenda = {}
         presentes = set(ocupados)
+        agora = {"semana": semana, "bloco": store.im_bloco_atual}
+        visitas = getattr(store, "convivencia_visitas", {})
         # A conversa termina; o passeio não desaparece. A pessoa permanece
         # no mesmo endereço neste bloco e não se teletransporta para outro.
         for eid, feita_na_semana in memoria.items():
-            if feita_na_semana == semana and eid in CONVIVENCIA_ENCONTROS:
+            if (feita_na_semana == semana or visitas.get(eid) == agora) and eid in CONVIVENCIA_ENCONTROS:
                 encontro = CONVIVENCIA_ENCONTROS[eid]
                 if encontro["cid"] not in presentes:
                     agenda[eid] = encontro
-                    presentes.add(encontro["cid"])
-        for eid, encontro in CONVIVENCIA_ENCONTROS.items():
+                    presentes.update((encontro["cid"],) + encontro.get("junto", ()))
+        # Quem tem assunto ("quando": nome da função que diz se há) vem antes do passeio da mesma pessoa.
+        for eid, encontro in sorted(CONVIVENCIA_ENCONTROS.items(), key=lambda par: "quando" not in par[1]):
             cid = encontro["cid"]
+            if "quando" in encontro and not globals()[encontro["quando"]]():
+                continue
             if encontro.get("rota") and encontro["rota"] != current_route():
                 continue
             if (eid in memoria and not convivencia_reabre(eid)) or cid in presentes:
@@ -99,14 +148,31 @@ init python:
             if primeira is None:
                 continue
             inicio = max(encontro["semana_min"], primeira + 1)
-            fim = min(8, max(encontro["semana_max"], inicio))
-            if not inicio <= semana <= fim:
+            # Os encontros de data/gente_cidade.rpy dependem da semana certa: conhecer alguém tarde não os adia.
+            fim = encontro["semana_max"] if encontro.get("gente") else min(8, max(encontro["semana_max"], inicio))
+            if not inicio <= semana <= fim or not convivencia_local_aberto(encontro["poi"], semana):
                 continue
             etapa = encontro["etapa"]
             if etapa and etapa not in favor_estado(encontro["favor"])["etapas"]:
                 continue
+            if encontro.get("gente") and not gente_encontro_pode(encontro, presentes):
+                continue
             agenda[eid] = encontro
-            presentes.add(cid)
+            presentes.update((cid,) + encontro.get("junto", ()))
+        # Assunto que nasceu depois do último encontro: a pessoa volta ao lugar dele para uma conversa curta.
+        for eid in sorted((e for e in memoria if e in CONVIVENCIA_ENCONTROS), key=memoria.get, reverse=True):
+            encontro = CONVIVENCIA_ENCONTROS[eid]
+            pessoas = (encontro["cid"],) + encontro.get("junto", ())
+            if (encontro.get("rota") in ("", None, current_route()) and not presentes.intersection(pessoas)
+                    and convivencia_local_aberto(encontro["poi"], semana) and any(gente_assunto_pendente(c) for c in pessoas)):
+                agenda[eid] = dict(encontro, retomada=True, atividade=_("De volta ao mesmo lugar"))
+                presentes.update(pessoas)
+        # A mesma agenda alimenta os retratos, as ações e as retomadas.
+        # A luz que vale é a da chegada, mesmo ao sair antes do anoitecer.
+        for eid in CONVIVENCIA_DIURNA.intersection(agenda):
+            viagem = im_trajeto(store.im_local, agenda[eid]["poi"])["minutos"]
+            if time_period((_im_minutos_do_dia() + viagem) // 60) == "noite":
+                del agenda[eid]
         return agenda
 
     def celina_no_foyer():
@@ -118,7 +184,7 @@ init python:
 
     def convivencia_elegiveis(lugar_id):
         return [dict(e) for eid, e in convivencia_agenda().items()
-                if e["poi"] == lugar_id and not convivencia_encerrado(eid)]
+                if e["poi"] == lugar_id and (e.get("retomada") or not convivencia_encerrado(eid))]
 
     def convivencia_registrar(encontro_id):
         if convivencia_encerrado(encontro_id) or encontro_id not in convivencia_agenda():
@@ -126,10 +192,12 @@ init python:
         memoria = dict(getattr(store, "convivencia_memoria", {}))
         memoria[encontro_id] = store.im_semana_atual
         store.convivencia_memoria = memoria
-        visitas = dict(getattr(store, "convivencia_visitas", {}))
-        visitas[encontro_id] = {"semana": store.im_semana_atual, "bloco": store.im_bloco_atual}
-        store.convivencia_visitas = visitas
+        convivencia_anotar_visita(encontro_id)
         return True
+
+    def convivencia_anotar_visita(encontro_id):
+        store.convivencia_visitas = dict(getattr(store, "convivencia_visitas", {}),
+            **{encontro_id: {"semana": store.im_semana_atual, "bloco": store.im_bloco_atual}})
 
     def convivencia_nome(encontro_id):
         return im_nome(CONVIVENCIA_ENCONTROS[encontro_id]["cid"])
@@ -144,30 +212,35 @@ init python:
         if banco and " " not in banco:
             g2_bento_pose(banco, lugar, quem=cid)
         elif banco:
-            renpy.show(banco, at_list=[lugar])
+            config.show(banco, at_list=[lugar])
         elif cid.startswith("copa_"):
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
-            renpy.show(cid + " " + poses[cid], at_list=[lugar])
-        elif cid in ("favor_nina", "favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
-            renpy.show(cid + " alternativo_neutral", at_list=[lugar])
+            config.show(cid + " " + poses[cid], at_list=[lugar])
+        elif encontro_id in ("nina_cine", "nina_titulo"):
+            config.show("favor_nina cinema_neutral", at_list=[lugar])
+        elif cid == "favor_nina":
+            gente_nina("neutral", lugar)
+        elif cid in ("favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
+            config.show(cid + " alternativo_neutral", at_list=[lugar])
         elif cid == "npc_roommate":
-            renpy.show("npc_roommate retorno", at_list=[lugar])
+            config.show("npc_roommate retorno", at_list=[lugar])
         elif cid == "co_supervisora":
-            renpy.show("co_supervisora retorno", tag="favor_pessoa", at_list=[lugar])
+            config.show("co_supervisora retorno", tag="favor_pessoa", at_list=[lugar])
         elif cid.startswith(("saude_npc_", "st_npc_")):
-            renpy.show(npc_sprite(cid, "neutral"), at_list=[lugar])
+            config.show(npc_sprite(cid, "neutral"), at_list=[lugar])
         elif cid == "favor_celina":
             if encontro_id:
                 # celina_imagem já traz o zoom do cineclube; aqui o tamanho é o do lugar.
-                renpy.show("celina", what=rosto_vivo("images/favores/personagens/celina_sessao_acolher.png", "celina", "favor_celina"), at_list=[lugar])
+                config.show("celina", what=rosto_vivo("images/favores/personagens/celina_sessao_acolher.png", "celina", "favor_celina"), at_list=[lugar])
             else:
                 celina_mostrar("sessao", "acolher")
         else:
-            # Na orla António almoça sentado, no banco dele, que já tem lugar. No café fica em pé.
-            sentado = cid == "favor_malu" and encontro_id != "antonio_cafe"
-            favor_historia_pessoa(cid[len("favor_"):], "neutral" if encontro_id == "antonio_cafe" else "retorno_neutral")
+            # Na orla António almoça sentado, no banco dele, que já tem lugar. No resto da cidade fica em pé.
+            em_pe = cid == "favor_malu" and encontro_id not in (None, "antonio_orla")
+            sentado = cid == "favor_malu" and not em_pe
+            favor_historia_pessoa(cid[len("favor_"):], "neutral" if em_pe else "retorno_neutral")
             if encontro_id and not sentado:
-                g2_poe("favor_pessoa", [lugar])
+                g2_poe("favor_pessoa", [lugar], do_zero=True)
         g2_passeio_camera(encontro_id)
 
     # ---------------- lembranças do que a pessoa viveu num favor ----------------

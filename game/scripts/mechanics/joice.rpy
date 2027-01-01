@@ -5,7 +5,8 @@ screen joice_mensagem_abertura():
     frame:
         background Solid("#f9f4e9f8")
         padding (30, 18)
-        xalign 0.5 ypos (104 if texto_maior_ativo() else 170)
+        # À direita dos avisos da mochila e antes do notebook na mesa.
+        xpos 500 ypos (104 if texto_maior_ativo() else 170)
         xsize 1120
         vbox:
             spacing 12
@@ -29,18 +30,18 @@ screen joice_caderno():
     modal True
     zorder 130
     $ tam = 34 if texto_maior_ativo() else 28
-    key "game_menu" action Return()
-    add Solid("#000000b0")
+    $ tem_pagina = bool(pagina_etapas())
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1540 ysize 970
         vbox:
             spacing 18
-            text _("Caderno de Joice") style "nb_titulo"
+            use painel_cabecalho(_("Caderno da Joice"), Return(), "joice_caderno_fechar", _("Voltar à conversa (Esc)"), foco=True)
             viewport:
                 style_prefix "nb"
-                ysize 710
+                ysize (696 if tem_pagina else 800)
                 mousewheel True
                 draggable True
                 pagekeys True
@@ -65,13 +66,9 @@ screen joice_caderno():
                         if favor_estado("versoes_joice")["concluido"]:
                             text _("Num canto da página, uma lista a lápis: guardar o original, salvar o pequeno com outro nome, abrir a cópia de vez em quando para ver se ela volta.") style "nb_documento_texto" size tam xmaximum 1324
                         text _("Joice mantém os rascunhos juntos para contar o que quis mudar. São desenhos em estudo; experimentar a roupa é outra etapa do trabalho dela.") style "nb_documento_meta" size tam
-            if pagina_etapas():
+            if tem_pagina:
                 textbutton _("Ver a página dos desenhos"):
-                    style "nb_botao"
+                    style "painel_botao"
+                    text_size tam
                     id "joice_caderno_pagina"
                     action Return("pagina")
-            textbutton _("Voltar à conversa · Esc"):
-                style "nb_botao"
-                id "joice_caderno_fechar"
-                default_focus True
-                action Return()

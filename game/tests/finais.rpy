@@ -93,8 +93,6 @@ init 30 python in rw_finais:
                 store.inventario.append(a["inv"])
         joice_apresentar()
         store.amizade_joice = 4.0
-        # Sem isto, o chamado das tintas abre antes da despedida, que é o que se confere aqui.
-        store.tintas_feita = True
         store.cg_vistas = {"saude": ["t1", "s1", "s4", "s6"], "startup": ["t1", "u1", "u2", "u6", "u5"],
             "corporativo": ["t1", "c1", "c2", "c4", "c3"]}[rota] + ["j7_casual_preto", "j8_chuva", "j10_praia"]
 
@@ -137,6 +135,23 @@ init 30 python in rw_finais:
         assert finais_passeios("saude") == 1
         store.im_feitas["saude"][4]["acoes"].append(["orla", "visita_publica", "orla"])
         assert finais_passeios("saude") == 2
+
+    def teste_gente_da_cidade_sem_ponto(rota):
+        """69 pontos e o teto: conversa com a gente da cidade não muda a letra; passeio antigo muda, uma vez."""
+        def total(n, *acoes):
+            passeios(rota, n)
+            store.im_feitas[rota][4] = {"acoes": [["x", "convivencia", a] for a in acoes]}
+            r = finais_ranking(rota)
+            return r["total"], r["letra"], r["pontos"]["vida"]
+        partida(rota, "consistente", 6, 6, 1, True, 1, 2.5, 0, 0, 1)
+        n = 69 - total(0)[0]
+        assert 0 <= n < 10, n
+        novos = list(GENTE_ENCONTROS) + ["rafa_cozinha"]
+        assert total(n) == total(n, *novos) == (69, "B", float(n)), total(n, *novos)
+        assert finais_carreira(rota) == "renovado"
+        assert total(n, "rafa_praca", *novos) == total(n, "rafa_praca", "rafa_praca") == (70, "A", n + 1.0)
+        assert finais_carreira(rota) == "convite"
+        assert total(9, "rafa_praca")[2] == total(9, "rafa_praca", "nina_cafe")[2] == total(10, *novos)[2] == 10
 
     def teste_falha_critica_para_em_b(rota):
         r = partida(rota, "revisao", 12, 0, 8, True, 2, 10, 5, 5, 5)
@@ -206,6 +221,10 @@ testsuite finais:
 
     testcase mesma_praia_conta_uma_vez:
         $ rw_finais.teste_mesma_praia_conta_uma_vez()
+
+    testcase gente_da_cidade_sem_ponto:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_finais.teste_gente_da_cidade_sem_ponto(rota)
 
     testcase s_mais_pede_entrega_consistente:
         assert eval finais_faixa(100, "consistente") == "S+"

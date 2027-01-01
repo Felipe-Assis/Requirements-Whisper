@@ -92,7 +92,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         else:
             "{i}Vocês fotografam a sombra da palmeira e o reflexo do corredor. Conferem que não há pessoas identificáveis no vidro.{/i}"
             $ favor_escolher("campus_avesso", "quadros", ("janelas", "sombra", "reflexo"))
-        hide joice with Dissolve(0.3)
+        hide joice with dissolve
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.74)
         with corte_de_plano
         $ cam25_foco(0.52, 0.25, z=1.06, t=1.8)
@@ -106,7 +106,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "Pera, ainda falta o nosso segundo passeio. Não vou completar com foto que a gente não tirou."
             hide joice
             return False
-        $ g1_escurece("favor_campus_avesso")
         $ cg_mostrar("favor_campus_avesso")
         # Os três quadros feitos vão para a mesa, na ordem em que foram fotografados.
         show screen campus_mesa_quadros(fh_quadros)
@@ -114,11 +113,10 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora sim parece você falando."
         hide screen campus_mesa_quadros
-        joice "Põe as três na mesa. Mudou a ordem, muda a história."
+        joice "Põe as três na mesa. Olha como a história muda se a gente trocar a ordem."
         # A CG fica durante a montagem; só a ordem confirmada é gravada.
         call screen campus_mesa_montagem(fh_quadros)
         if _return is False:
-            $ g1_escurece()
             $ cg_retirar()
             hide joice
             return False
@@ -126,7 +124,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ fh_legenda = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in _return)
         # A pose troca antes de a CG sair, para a transição já chegar nela.
         show expression campus_joice_mesa("positive") as joice at campus_enquadramento()
-        $ g1_escurece()
         $ cg_retirar()
         $ renpy.dynamic("fh_abre", "fh_fecha")
         $ fh_abre, fh_fecha = CAMPUS_REACAO[_return[0]][0], CAMPUS_REACAO[_return[-1]][1]
@@ -177,7 +174,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Manter a série exposta até o fim da mostra":
                     $ favor_escolher("campus_avesso", "exposta", True)
-                    joice "Fica até o fim! Eu vou passar lá pra ver se a ordem aguenta."
+                    joice "Fica até o fim! Eu vou passar lá pra ver se ninguém mexeu na ordem."
                 "Retirar e conservar só o álbum privado autorizado":
                     $ favor_escolher("campus_avesso", "exposta", False)
                     $ favor_escolher("campus_avesso", "destino", "privado")
@@ -192,7 +189,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         if fh_dest == "privado":
             $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Como a série ficou no álbum privado, ele não leva as fotos: fica vazio, para desenhos seus.")
         elif fh_dest in ("concurso", "mural") and fh_titulos:
-            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.").format(titulos=fh_titulos)
+            $ fh_suporte = __("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.").format(titulos=fh_titulos)
         elif fh_dest in ("concurso", "mural"):
             $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta; as fotos ficam onde foram autorizadas.")
         else:
@@ -248,14 +245,14 @@ init python:
     # Joice comenta só a primeira e a última imagem da série confirmada. As frases não comparam ordens.
     CAMPUS_REACAO = {
         "banco": (_("Começa com alguém que já cuidou do lugar."), _("E termina sentado. Gostei!")),
-        "corrimao": (_("Começa pela mão de quem passa."), _("E termina num caminho que continua.")),
+        "corrimao": (_("Começa pela mão de quem passa."), _("E com esse corrimão no fim dá vontade de ver aonde esse caminho vai dar.")),
         "sala": (_("Já começa convidando!"), _("Com a porta aberta no fim, parece que ficou uma pergunta.")),
         "silencio": (_("Começar pela placa é quase uma piada!"), _("E termina pedindo silêncio. Quem olhar vai rir baixinho.")),
         "cadeiras": (_("Começa com uma plateia sem palco."), _("E termina olhando pra uma parede vazia. Corajoso!")),
         "cartaz": (_("Começa torto de propósito!"), _("Com o torto no fim, fica parecendo assinatura.")),
         "janelas": (_("Começa pela repetição."), _("Aí a persiana no fim quebra tudo, de um jeito bom.")),
         "sombra": (_("Começa pela hora do dia."), _("E termina quando a luz muda.")),
-        "reflexo": (_("Começa pelo lado de dentro do vidro."), _("E termina com o corredor olhando de volta.")),
+        "reflexo": (_("Começa pelo lado de dentro do vidro."), _("E olha o corredor aqui no fim, refletido no vidro! Parece que a gente tá lá de novo.")),
     }
     _CAMPUS_TINTA = "#293b43"
     _CAMPUS_LAPIS = "#8a9a9e"
@@ -438,7 +435,7 @@ screen campus_mesa_montagem(quadros):
                 selected_background Solid("#16232a")
                 selected_hover_background Solid("#ffd166")
                 selected na_mao
-                alt (_("Posição {vaga} de 3: {titulo}. {descricao}").format(vaga=vaga + 1, titulo=__(titulo), descricao=__(descricao))
+                alt (__("Posição {vaga} de 3: {titulo}. {descricao}").format(vaga=vaga + 1, titulo=__(titulo), descricao=__(descricao))
                      + (" " + _("Na mão; use as setas para mudar de vaga.") if na_mao else ""))
                 action (SetScreenVariable("mao", None) if na_mao else
                         SetScreenVariable("mao", quadro) if mao is None else
@@ -470,7 +467,7 @@ screen campus_mesa_montagem(quadros):
                     text_size tam_b
                     selected False
                     sensitive vaga > 0
-                    alt _("Mover {titulo} para antes").format(titulo=__(titulo))
+                    alt __("Mover {titulo} para antes").format(titulo=__(titulo))
                     action [SetScreenVariable("ordem", campus_mover(ordem, quadro, -1)), SetScreenVariable("mexeu", True)]
                 textbutton _("Depois →"):
                     id ("campus_depois_" + quadro)
@@ -479,7 +476,7 @@ screen campus_mesa_montagem(quadros):
                     text_size tam_b
                     selected False
                     sensitive vaga < 2
-                    alt _("Mover {titulo} para depois").format(titulo=__(titulo))
+                    alt __("Mover {titulo} para depois").format(titulo=__(titulo))
                     action [SetScreenVariable("ordem", campus_mover(ordem, quadro, 1)), SetScreenVariable("mexeu", True)]
 
     # Faixa de baixo: a série como está agora e as duas saídas.
@@ -498,7 +495,7 @@ screen campus_mesa_montagem(quadros):
                 spacing 4
                 text legenda id "campus_legenda" size tam_t color "#ffffff" bold True
                 if mao is not None:
-                    text _("{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.").format(titulo=__(FAVOR_CAMPUS_QUADROS[mao][0])) size (tam_d - 2) color "#d7dee0"
+                    text __("{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.").format(titulo=__(FAVOR_CAMPUS_QUADROS[mao][0])) size (tam_d - 2) color "#d7dee0"
                 else:
                     text _("Pegue um cartão ou use Antes e Depois. Nada é gravado até fechar.") size (tam_d - 2) color "#d7dee0"
             textbutton _("Fechar a série nesta ordem"):

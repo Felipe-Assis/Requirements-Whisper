@@ -8,18 +8,17 @@
 
 label co_18_implantacao_avaliacao:
     $ set_available("all")
-    $ set_time(21, 30)
+    $ time_at_least(21, 30)
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"
     call recado_chegando("co_s8_edson") from _recado_co_s8
 
     $ set_available()
     $ set_time(23, 30)
 
-    play music music_office_concentrated_2 fadein 1.0
     $ cidade_mostrar("fachada", "torre_vertice")
-    with cidade_corte()
+    with fade
     "{i}Por fora, a torre parece dormir. O vigia acha seu nome na lista da janela de mudança e libera a entrada.{/i}"
     $ telas_etapa = "janela_inicio"
     scene bg compasso_escritorio_noite_ocupado
@@ -31,15 +30,21 @@ label co_18_implantacao_avaliacao:
 
     show co_mentora neutral at corp_pos(640, 0.70)
     show co_qualidade neutral at corp_pos(1160, 0.56)
+    with dissolve
 
     if co_ensaio_reversao == "pausa":
         co_mentora "Boa noite, gente. Vamos por partes: são sete passos, um de cada vez, e ninguém pula nenhum."
     else:
         co_mentora "Boa noite, gente. Vamos por partes: são seis passos, um de cada vez, e ninguém pula nenhum."
     $ cg_retirar(animar=False)
-    with corp_corte
+    with corte_de_plano
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     $ corp_foco("co_qualidade", 1.12)
+    if ligacoes.get("ingrid_s8") == "perdida":
+        $ ligacao_explicar("ingrid_s8")
+        co_qualidade "Liguei para você ontem e ninguém atendeu. Ótimo."
+    elif ligacoes.get("ingrid_s8"):
+        co_qualidade "Você atendeu ontem. O [NOME_CO_DEV] atendeu no primeiro toque, então você não ficou em último."
     co_qualidade "Vou ler o roteiro. Um, backup verificado. Dois, publicar o Compasso desligado. Três, ativar a camada e a regra."
     co_qualidade "Quatro, carga do histórico. Cinco, testes de fumaça. Seis, ligar o Compasso para os usuários."
     if co_ensaio_reversao == "pausa":
@@ -48,9 +53,10 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone, e disse que vai dormir de headset."
     if energia_cansaco():
-        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não leve como castigo, é gestão de risco."
+        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. Vou deixar o terminal com quem conseguiu dormir. Você não fez nada de errado, só quero evitar um erro por cansaço."
 
     $ cam25_sai()
+    $ cena_dia("sabado")
     $ set_time(0, 5)
     scene bg sala_servidores_neide
     with fade
@@ -61,7 +67,7 @@ label co_18_implantacao_avaliacao:
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
     $ rw_gesto("bateu")
-    co_legado "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."
+    co_legado "Backup que ninguém testou não serve de nada. Ontem à tarde eu restaurei uma cópia e conferi. Bateu tudo."
     show co_legado apoiado at corp_pos(985, 0.62)
     $ corp_foco("co_legado", 1.18, desfoque=4.0)
     co_legado "Passo um, feito. A Tia Neide aprova. Ela não fala, mas eu sei."
@@ -83,7 +89,7 @@ label co_18_implantacao_avaliacao:
     $ set_time(2, 10)
     scene bg compasso_escritorio_telas_noite
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-    with corte_de_plano
+    with passa_o_tempo
     $ rw_audio_direct("problema")
     $ corp_foco("co_dev", 1.18, t=1.0)
     co_dev "Opa, a validação acusou registro com caractere quebrado."
@@ -100,6 +106,7 @@ label co_18_implantacao_avaliacao:
     else:
         co_dev "São 3,1\% dos registros! Tem acento quebrado, aspas coladas do Word, texto cortado no meio..."
         show co_legado serious at corp_pos(500, 0.62)
+        with dissolve
         $ corp_foco("co_legado", 1.14)
         co_legado "O ensaio foi feito tarde e pegou menos casos do que devia. Esses escaparam."
 
@@ -115,39 +122,43 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     call pista_lembrar("co_p_parada") from _pl_co18_janela
 
-    menu (tipo="trabalho", questao="co_ok_janela"):
+    hide co_dev
+    hide co_legado
+    show co_qualidade serious at corp_pos(1560, 0.58)
+    show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), (_("0,4% dos registros com acento quebrado.") if co_ok_risco else _("3,1% dos registros com acento quebrado.")), rotulo=_("Agora, 2h10"), largura=CO_PAPEL)
+    with corte_de_plano
+    menu (tipo="trabalho", questao="co_ok_janela", coluna=CO_OPCOES):
         "Faltam menos de duas horas de janela. O que fazer?"
-
-        "Corrigir os registros na mão direto no banco de produção.":
+        "Desfazer a carga e ir para o passo cinco." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
+            $ co_acerto("co_ok_janela")
+            hide co_qualidade
+            show co_mentora neutral at corp_pos(1560, 0.58)
+            with dissolve
+            $ corp_foco(0.52, 1.16)
+            co_mentora "Ainda bem que a gente combinou o critério de parada antes. Imagina ter que decidir isso agora, às 2h da manhã!"
+            $ cam25_sai(0)
+        "Desfazer tudo e marcar uma outra janela.":
+            $ co_erro("co_ok_janela")
+            hide co_qualidade
+            show co_legado thinking at corp_pos(1560, 0.62)
+            with dissolve
+            co_legado "O backup eu conferi. O [NOME_CO_DEV] testou a leitura. Pelo plano, só a carga volta."
+        "Corrigir a carga e ir para o passo cinco.":
             $ co_erro("co_ok_janela")
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, a gente não tem como explicar o que mudou."
-            co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
-
-        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
-            $ co_acerto("co_ok_janela")
-            show co_mentora neutral at corp_pos(745, 0.50)
+            hide co_qualidade
+            show co_dev serious at corp_pos(1560, 0.58)
             with dissolve
-            $ corp_foco("co_mentora", 1.16)
-            co_mentora "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
-
-        "Seguir assim. Quase ninguém consulta chamado antigo.":
-            $ co_erro("co_ok_janela")
-            play sound "audio/effects/phone_rining.ogg"
-            "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
-            co_supervisora "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."
+            co_dev "E às duas da manhã, com esse sono, quem vai errar o UPDATE sou eu."
 
     if not co_ok_janela:
-        show co_mentora thinking at corp_pos(745, 0.50)
-        $ corp_foco("co_mentora", 1.16, desfoque=4.0)
-        co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"
-        $ cam25_sai()
-        menu (tipo="trabalho", questao="co_ok_janela"):
-            "Como você reformula?"
-
-            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
-                show co_mentora neutral at corp_pos(745, 0.50)
-                co_mentora "Isso. A carga é um passo independente, então ela volta sozinha e o resto segue."
-                co_mentora "Ninguém precisa ser herói às 2h da manhã. A gente já decidiu isso no plano, quando estava todo mundo descansado."
+        call co_caso_janela from _co_caso_janela
+    hide screen leitura_papel
+    show co_mentora neutral at corp_pos(745, 0.50)
+    show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
+    show co_legado thinking at corp_pos(500, 0.62)
+    show co_qualidade serious at corp_pos(1290, 0.54)
+    with corte_de_plano
 
     $ co_conceder("co_conq_janela")
 
@@ -171,7 +182,7 @@ label co_18_implantacao_avaliacao:
     scene bg compasso_escritorio_noite_ocupado
     show co_dev serious at corp_pos(1130, 0.56)
     $ corp_foco("co_dev", 1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_dev", 1.18, t=3.0, desfoque=4.0)
     co_dev "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso."
     show co_dev serious at corp_vai(760, 0.64)
@@ -233,13 +244,14 @@ label co_18_implantacao_avaliacao:
     co_legado "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
 
-    play music music_office_motivated fadein 1.5
     $ cam25_sai()
+    # Já é a semana seguinte, e a conta do celular para na 8: "segunda, semana 8" voltaria do sábado.
+    $ cena_dia(None)
     $ set_time(15, 0)
     $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
-    "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
+    "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with fade
 
     show co_supervisora neutral at corp_pos(640, 0.70)
     show co_mentora neutral at corp_pos(930, 0.56)
@@ -258,9 +270,10 @@ label co_18_implantacao_avaliacao:
     else:
         co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias! Minha equipe percebeu antes do relatório."
+    co_supervisora "Já a noite ficou sem treino. São doze pessoas, e a VPN caiu bem na hora. Quero quinze minutos com eles, no horário deles."
     $ corp_foco("co_solicitante", 1.14)
-    co_solicitante "Agora é a minha vez. Sábado à tarde o notebook do Wellington perdeu a VPN de novo."
-    co_solicitante "O chamado dizia Resolvido, com a solução escrita e tudo, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
+    co_solicitante "Agora é a minha vez. É o 48213 de novo! No sábado à tarde o notebook do Wellington perdeu a VPN."
+    co_solicitante "Dessa vez a solução tava escrita, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
 
     # Cartão nativo: o PNG antigo mostrava o 48213 Resolvido e com outra solicitante.
     $ cam25_corta()
@@ -318,15 +331,15 @@ label co_18_implantacao_avaliacao:
         $ corp_foco("co_dev", 1.14)
         co_dev "E o WhatsApp a gente começa a investigar na próxima rodada, como a gente combinou. [NOME_CO_SOLICITANTE], a sua equipe ajuda a testar antes de a gente estimar data."
         $ corp_foco("co_solicitante", 1.12)
-        co_solicitante "Fechado. Prefiro uma data certa do que uma promessa bonita."
+        co_solicitante "Fechado. Quando tiver uma data certa mesmo, me avisa, que aí eu passo pro pessoal."
     $ corp_foco("co_dev", 1.12)
     co_dev "E a carga do histórico já tá com outra janela marcada, com o script corrigido e mais um ensaio."
 
     $ cam25_sai()
     if co_ensaio_reversao:
         "{i}[NOME_CO_QUALIDADE] e [NOME_CO_LEGADO] chegam com a lista do que ficou em aberto.{/i}"
-        show co_qualidade neutral at corp_pos(290, 0.70)
-        show co_legado neutral at corp_pos(1610, 0.70)
+        show co_qualidade neutral at corp_chega(290, 0.70)
+        show co_legado neutral at corp_chega(1610, 0.70)
         with dissolve
     call co_acompanhamento_cena from _co18_acompanhamento
     hide co_qualidade
@@ -342,7 +355,7 @@ label co_18_implantacao_avaliacao:
 
     $ set_time(19, 10)
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=rw_fachada(cenario_fachada("torre_vertice")))
     show co_mentora neutral at planos_pessoa(560, 1025, 0.40)
     show co_dev neutral at planos_pessoa(960, 1025, 0.40)
     show co_qualidade neutral at planos_pessoa(1330, 1025, 0.40)
@@ -351,9 +364,10 @@ label co_18_implantacao_avaliacao:
     "{i}Já passa das sete. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"
 
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(cenario_fachada("torre_vertice"), crop=(272, 306, 992, 558), xysize=(1920, 1080), blur=3.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(rw_fachada(cenario_fachada("torre_vertice"), (768, 585, 992)), blur=3.0))
     if co_conq_memoria:
         show co_legado neutral at planos_pessoa(920, 1620, 1.02)
+        with dissolve
         co_legado "Já gravei três Causos do SGC no wiki. O da Tia Neide tem doze visualizações, e dez são minhas."
         co_legado "Toma, a caneca de 2008. Guarda até março, e depois você decide se fica com ela ou passa para quem chegar."
         "{i}A caneca branca de faixa azul, lascada na borda, pesa mais do que parece.{/i}"
@@ -365,6 +379,7 @@ label co_18_implantacao_avaliacao:
     # Arco de mentoria concluído sem a homenagem do wiki: fala própria do Jorge.
     if mentoria_conq_corporativo and not co_conq_memoria:
         show co_legado neutral at planos_pessoa(920, 1620, 1.02)
+        with dissolve
         co_legado "O mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa. Março ficou menos assustador."
         hide co_legado
         with dissolve
@@ -376,9 +391,9 @@ label co_18_implantacao_avaliacao:
         show co_dev neutral at planos_pessoa(960, 1620, 1.02)
         show co_qualidade neutral at planos_pessoa(1570, 1620, 1.02)
         with dissolve
-        co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
+        co_mentora "A gente combinou uma coisa. No próximo café da equipe, você vem também. O [NOME_CO_DEV] vai avisar o dia."
         co_dev "Bora!"
-        co_qualidade "Convite registrado. Agora aconteceu."
+        co_qualidade "Vou registrar o convite. Senão ele toma o café e esquece de avisar."
         hide co_mentora
         hide co_dev
         hide co_qualidade
@@ -387,22 +402,19 @@ label co_18_implantacao_avaliacao:
     call co_18_foto from _jc_co_18_foto
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
     "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito.{/i}"
+    call vo_recado_s8 from _co18_vo
 
-    scene black
-    with fade
-    window hide
-    pause 1.0
-    window show
-
-    "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
+    call fecha_semana() from _fecha_co_18_implantacao_avaliacao
+    "{i}Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela.{/i}"
 
     return
 
 # Sábado, 4h15: o recorde da TIA NEIDE (23h10) e o registro do backup (23h12) são da mesma noite.
 # Só aqui o Jorge descobre de quem é o apelido. Quem já sabia por conversa ganha uma resposta a mais.
 label jogos_fim_tia_neide:
-    $ cam25_sai()
     show co_legado thinking at corp_pos(1080, 0.56)
+    with dissolve
+    $ cam25_sai()
     "{i}[NOME_CO_LEGADO] relê o registro dos backups e para numa noite de semanas atrás.{/i}"
     co_legado "Ué. Você estava aqui às onze e doze da noite?"
     co_qualidade "Estava. Fui conferir a cópia. Por quê?"
@@ -421,7 +433,9 @@ label jogos_fim_tia_neide:
         "Nessa hora você já estava dormindo." if "jorge" in jogos_conversas:
             co_legado "Estava! E ainda vieram me dar parabéns."
     show co_legado neutral at corp_pos(1080, 0.56)
+    with None
     show co_qualidade thinking at corp_pos(640, 0.68)
+    with dissolve
     co_qualidade "Tá. Sou eu. Eu jogo lá embaixo enquanto espero a cópia."
     co_legado "Você bate o recorde e vai registrar o backup?!"
     co_qualidade "A cópia tinha terminado. Eu ia deixar sem registro? Mas eu troco esse nome hoje."
@@ -443,7 +457,7 @@ label co_18_foto:
     co_mentora "A [NOME_CO_SUPERVISORA] e o [NOME_CO_SOLICITANTE] já estão descendo, que o Compasso é deles também."
 
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=rw_fachada(cenario_fachada("torre_vertice")))
     show co_mentora neutral at planos_pessoa(620, 1025, 0.40)
     show co_dev neutral at planos_pessoa(1250, 1025, 0.40)
     menu (tipo="conversa"):
@@ -466,3 +480,48 @@ label co_18_foto:
 
 init 11 python:
     SOMBRA_PLANOS["torre_vertice_exterior_noite"] = SOMBRA_PLANOS["pontes_calcada_noite"]
+
+
+label co_caso_janela:
+    $ leitura_enganos = []
+    hide co_qualidade
+    hide co_legado
+    hide co_dev
+    show co_mentora thinking at corp_pos(1560, 0.58)
+    with dissolve
+    # A mira mais central mantém o balão de pensamento à direita do papel.
+    $ corp_foco(0.52, 1.16, desfoque=4.0)
+    co_mentora "Calma. O que é que o plano aprovado manda fazer nesse caso?"
+    $ cam25_sai(0)
+    with None
+    show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), _("200 mil registros, 1 corrompido, de 2009."), rotulo=_("E se fosse um só?"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_janela.pergunta:
+    menu (tipo="trabalho", questao="co_ok_janela", coluna=CO_OPCOES):
+        co_mentora "E se tivesse sido só isto? O que a gente faria?"
+        "Seguir, e anotar o número dele na RFC.":
+            if leitura_errar("anota"):
+                jump co_caso_janela.outra_vez
+            co_mentora "Um já é mais que zero. Se a gente muda a conta de madrugada, para que combinou antes?"
+            jump co_caso_janela.pergunta
+        "Voltar a carga, e anotar o número dele." (ajuda=True, orientacao=_("O plano para com qualquer registro corrompido. Um registro já passa do limite, e a carga volta sem desfazer os outros passos.")):
+            $ leitura_certo()
+        "Seguir, que chamado de 2009 ninguém abre.":
+            if leitura_errar("antigo"):
+                jump co_caso_janela.outra_vez
+            play sound "audio/effects/phone_rining.ogg"
+            "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
+            co_supervisora "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."
+            jump co_caso_janela.pergunta
+    show co_mentora neutral at corp_pos(1560, 0.58)
+    co_mentora "Volta. O limite foi aprovado na quinta, com todo mundo descansado. Isso é um critério de parada."
+    co_mentora "Imagina se a gente tivesse que decidir isso agora, às 2h da manhã!"
+    return
+
+label co_caso_janela.outra_vez:
+    if leitura_dica():
+        co_mentora "Que limite está escrito no plano? Compara com o que apareceu."
+    else:
+        call leitura_lembrar from _co_caso_janela_lembrar
+    jump co_caso_janela.pergunta

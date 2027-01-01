@@ -41,7 +41,7 @@
       "lugar": "casarao",
       "sala": "Coworking",
       "texto": [
-        "Você desce do ônibus perto do metrô e encontra o casarão amarelo da GranaGo, um coworking de janelas em arco. Tainá, que cuida do produto, apresenta Otávio, Davi e Lorena. Davi mostra três celulares de teste enfileirados na mesa.",
+        "Você desce do ônibus perto do metrô e encontra o casarão amarelo da GranaGo, um coworking de janelas em arco. Tainá, que cuida do produto, apresenta Otávio, Davi e Lorena. Antes das apresentações, ela oferece um rascunho para você mexer, se quiser. Davi mostra três celulares de teste enfileirados na mesa.",
         "Na tela, duas avaliações de estudantes: o total saiu errado, e um almoço lançado duas vezes não dá para apagar. O beta tem 800 estudantes, a nota na loja é 3,4 e a retenção em 30 dias caiu de 40% para 22%. O semestre começa em 8 semanas, e você instala o beta para lançar R$ 5 de café da padaria."
       ],
       "quadros": [
@@ -166,7 +166,7 @@
       "sala": "Quarto e cozinha",
       "texto": [
         "Sábado, você resolve assuntos pessoais em Botafogo. Ao anoitecer, compra um pacote de biscoito de R$ 7 e pega o ônibus de volta, lançando o gasto no GranaGo. No túnel o sinal some, a tela congela e você toca duas vezes em Salvar.",
-        "Quando o sinal volta, o lanche aparece duas vezes e o total sobe R$ 14, sem nenhuma opção de excluir. Em casa você anota: sábado, 19h40, túnel, sem sinal. Tainá manda mensagem avisando que na segunda a equipe prepara a entrevista com Bia e Vinícius. Rafa, colega de república, diz que prefere uma planilha, porque nenhum app acerta."
+        "Quando o sinal volta, o lanche aparece duas vezes e o total sobe R$ 14, sem nenhuma opção de excluir. Você anota: sábado, 19h40, túnel, sem sinal. Tainá manda mensagem avisando que na segunda a equipe prepara a entrevista com Bia e Vinícius. Rafa, colega de república, diz que prefere uma planilha, porque nenhum app acerta."
       ],
       "quadros": [
         {
@@ -212,7 +212,7 @@
       "lugar": "casarao",
       "sala": "Coworking",
       "texto": [
-        "Segunda da semana 2, Lorena junta tudo o que o beta mandou, entre avaliações da loja e mensagens do suporte. São 37 queixas: 14 dizem que o total está errado, 9 que não dá para apagar, 6 pedem ligação com o banco e 3 pedem modo escuro. Seu caso do biscoito vira a número 15 do total errado.",
+        "Segunda da semana 2, Lorena junta tudo o que o beta mandou, entre avaliações da loja e mensagens do suporte. São 37 mensagens: 14 dizem que o total está errado, 9 que não dá para apagar, 6 pedem ligação com o banco, 3 pedem modo escuro e 5 são elogios. Seu caso do biscoito vira a número 15 do total errado.",
         "À tarde, a equipe entrevista Bia e Vinícius juntos, e os dois devem discordar. Cabe a você montar o roteiro. No fim da manhã, uma pergunta fica sublinhada duas vezes na folha: “Me conta a última vez em que isso aconteceu?”"
       ],
       "quadros": [
@@ -301,12 +301,12 @@
         "pergunta": "Como você conduz a discordância?",
         "opcoes": [
           {
-            "texto": "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar.",
+            "texto": "Pergunto o que cada um espera e proponho decidir pelo que têm em comum.",
             "efeito": "Os dois descobrem que querem a mesma coisa."
           },
           {
             "texto": "Fico com o Vinícius: ele decide o que vai para o demo day.",
-            "efeito": "Tainá avisa que, se a Bia sair sem ser ouvida, os 800 continuam desinstalando. Você recomeça."
+            "efeito": "Tainá pergunta quantos mais vão largar o app pelo mesmo motivo se ninguém ouvir a Bia. Você recomeça."
           },
           {
             "texto": "Fico com a Bia e descarto o Open Finance.",
@@ -405,16 +405,16 @@
         "pergunta": "Sobre o que você puxa conversa?",
         "opcoes": [
           {
-            "texto": "Como foi seu primeiro app, Davi?",
+            "texto": "Davi, lembra do primeiro app que você fez?",
             "efeito": "Davi conta da calculadora de nota com três usuários, que travava com uma prova de peso zero."
           },
           {
-            "texto": "Como foi sair da sala de aula para a tecnologia, Lorena?",
+            "texto": "Lorena, o que você fazia antes daqui?",
             "efeito": "Lorena conta que era professora de português em Campina Grande e corrigia cerca de 80 redações por semana."
           },
           {
             "texto": "Qual app de banco mais irrita vocês?",
-            "efeito": "Davi detesta o que pede atualização toda hora, e o da Lorena esconde o extrato atrás de três menus. Reclamação é requisito disfarçado."
+            "efeito": "Davi detesta o que pede atualização toda hora, e o da Lorena esconde o extrato atrás de três menus. Lorena repara que tudo aquilo daria para virar requisito."
           }
         ]
       }
@@ -431,7 +431,8 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00417", "legenda": "Em casa, você confere as anotações da semana."
+          "quadro": "startup/00417",
+          "legenda": "Em casa, você confere as anotações da semana."
         },
         {
           "quadro": "startup/00398",
@@ -504,19 +505,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Qual história vai para o cartão?",
+        "pergunta": "O que vai no meio da história \"Como estudante, quero... para voltar a confiar no total\"?",
         "opcoes": [
           {
-            "texto": "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"",
+            "texto": "Agrupar os gastos iguais numa linha só.",
+            "efeito": "Tainá diz que a lista fica mais arrumada, mas o total continua somando os dois almoços. Segue um segundo caso."
+          },
+          {
+            "texto": "Esconder da lista o gasto repetido.",
+            "efeito": "Ele some da lista e continua na soma: a Bia paga por um almoço que nem consegue mais achar. Segue um segundo caso."
+          },
+          {
+            "texto": "Confirmar qual gasto sai da conta.",
             "efeito": "Tem pessoa, ação e motivo, e dá para comparar pelo “para quê”."
-          },
-          {
-            "texto": "\"Como sistema, quero um botão Excluir na lista de gastos.\"",
-            "efeito": "Descreve uma tela, não uma pessoa. Segue uma reescrita guiada."
-          },
-          {
-            "texto": "\"Como usuário, quero um app fácil de usar.\"",
-            "efeito": "É um épico do tamanho do app inteiro e não dá para testar. Segue uma reescrita guiada."
           }
         ]
       }
@@ -529,7 +530,7 @@
       "sala": "Copa",
       "texto": [
         "Terça é dia de marmita coletiva na copa: cada pessoa traz um prato, e a mesa vira um bufê. Tem arroz de forno, farofa de banana e um bolo de cenoura que ninguém assume. Você escolhe com quem sentar.",
-        "Na mesa de um lado, Otávio conta que em 2004 ajudou a construir um internet banking por SMS em que o saldo chegava duas vezes. Na do outro, Tainá lembra de cinco anos em atendimento de banco, e Lorena cita uma avaliação de um total com “personalidade própria”. Vinícius passa só para pegar farofa, diz que saiu de uma reunião com um fundo e quer “tração”, e Otávio e Lorena concordam com a ordem: total certo, gente voltando e só depois o fundo."
+        "Na mesa de um lado, Otávio conta que em 2004 ajudou a construir um internet banking por SMS em que o saldo chegava duas vezes. Na do outro, Tainá lembra de cinco anos em atendimento de banco, e Lorena cita uma avaliação de um total com “personalidade própria”. Vinícius passa só para pegar farofa, diz que conseguiu uma reunião com um fundo na semana que vem e que eles querem ver “tração”, e Otávio e Lorena concordam com a ordem: total certo, gente voltando e só depois o fundo."
       ],
       "quadros": [
         {
@@ -615,7 +616,7 @@
             "efeito": "Tainá diz que não dá para corrigir sozinha, e quem decide é o Otávio."
           },
           {
-            "texto": "O RF08 é só ambíguo; falta dizer onde guarda.",
+            "texto": "O RF08 é só ambíguo. Falta dizer onde guarda.",
             "efeito": "Lorena mostra que um diz “para sempre” e o outro diz “apaga em 15 dias”."
           },
           {
@@ -632,12 +633,13 @@
       "lugar": "republica",
       "sala": "Quarto",
       "texto": [
-        "Sexta à noite, em casa, você lembra de um aviso da Lorena: dá para testar, passar e ainda mostrar o total errado. Você abre a especificação: dois requisitos corrigidos, um bloqueado à espera do Otávio e dois critérios com valores.",
-        "Você escreve um rascunho: corrigir o valor de um gasto exige um número maior que zero, e o critério muda R$ 20 para R$ 15. Surge uma dúvida: e corrigir um gasto de um mês já fechado? Você anota para perguntar à Bia na segunda, e Lorena cola o checklist no grupo."
+        "Sexta à noite, em casa, você volta ao RF05: dá para passar no teste de exclusão e deixar o total errado. Você abre a especificação: dois requisitos corrigidos, um bloqueado à espera do Otávio e dois critérios com valores.",
+        "No fim do documento está o pedido da Bia: corrigir o valor do bandejão, lançado como R$ 45 em vez de R$ 4,50. Você relê o seu rascunho ou, se ele ficou pendente, pode retomá-lo. Surge uma dúvida: e corrigir um gasto de um mês já fechado? Você anota para perguntar à Bia na segunda, e Lorena cola o checklist no grupo."
       ],
       "quadros": [
         {
-          "quadro": "startup/00662", "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
+          "quadro": "startup/00662",
+          "legenda": "Sexta à noite, uma dúvida sobre o RF05 volta à cabeça."
         },
         {
           "quadro": "startup/00664",
@@ -713,7 +715,7 @@
             "efeito": "Vinícius lembra que o documento não é contrato com o universo, e Tainá cita as 6 avaliações que pedem menos digitação. Você tenta de novo."
           },
           {
-            "texto": "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação.",
+            "texto": "Propor “base primeiro”: exclusão segura e duplicado na 1.0. A importação vira investigação.",
             "efeito": "No demo day, um protótipo de consentimento aparece sem dados reais e sem data prometida."
           },
           {
@@ -730,13 +732,13 @@
       "lugar": "casarao",
       "sala": "Terraço",
       "texto": [
-        "Sexta no fim da tarde, o beta passa de mil estudantes só no boca a boca. Vinícius pede pizza no terraço, com um fio de luzinhas e o Pão de Açúcar ao fundo. Lorena lembra que mil cadastros não são mil pessoas usando, e a retenção continua em 22%.",
-        "Vinícius pede que você, a pessoa mais nova da equipe, faça o brinde. Mais tarde, Otávio chega ao parapeito e sugere ir para casa cedo, sem heroísmo."
+        "Sexta à tarde, o beta passa de mil estudantes só no boca a boca. À noite, antes da escada, o telefone pode tocar: é a Lorena pedindo gelo. Vinícius pede pizza no terraço, com um fio de luzinhas e o Pão de Açúcar ao fundo. Lorena lembra que mil cadastros não são mil pessoas usando, e a retenção continua em 22%.",
+        "Vinícius pede que você, a pessoa mais nova da equipe, faça o brinde. Mais tarde, você vai até o guarda-corpo, e Otávio, que já está lá, sugere ir para casa cedo, sem heroísmo."
       ],
       "quadros": [
         {
           "quadro": "startup/00854",
-          "legenda": "A notícia dos mil estudantes chega ao grupo no fim da tarde."
+          "legenda": "A notícia dos mil estudantes correu pelo grupo às três da tarde."
         },
         {
           "quadro": "startup/00857",
@@ -752,7 +754,7 @@
         },
         {
           "quadro": "startup/00892",
-          "legenda": "Otávio fala da rotina de startup e chama você para a conversa."
+          "legenda": "No guarda-corpo, Otávio fala com você sobre a rotina de startup."
         }
       ],
       "escolha": {
@@ -764,7 +766,7 @@
           },
           {
             "texto": "“Ao time que me recebeu tão bem.”",
-            "efeito": "Tainá brinda forte demais e derruba guaraná no seu sapato."
+            "efeito": "Tainá brinda forte demais e derruba guaraná no seu tênis."
           },
           {
             "texto": "“Ao próximo bug que a gente vai achar antes do usuário.”",
@@ -780,7 +782,7 @@
       "lugar": "casarao",
       "sala": "Aquário",
       "texto": [
-        "Segunda da semana 5, o último ciclo antes do lançamento tem três semanas pela frente e capacidade para dois pedidos entre quatro. O plano mantém a confirmação de exclusão, com cancelar e recálculo do total, e deixa medalhas e compartilhamento social para depois da 1.0. Três riscos ganham dono, gatilho e plano: pico de cadastros e textos de privacidade com Otávio, revisão da loja com Davi.",
+        "Segunda da semana 5, o último ciclo antes do lançamento tem três semanas pela frente e capacidade para dois pedidos entre quatro. O plano mantém a confirmação de exclusão, com cancelar e recálculo do total, e deixa medalhas e compartilhamento social para depois da 1.0. Três riscos ganham dono, gatilho e plano: pico de cadastros e textos de privacidade com Otávio, revisão da loja com Davi. Com o plano fechado, chega um caso da Bia sobre corrigir o valor do bandejão, para comparar com a sua regra.",
         "Vinícius quer um número para o slide do demo day, e você escolhe qual. Lorena muda a definição de pronto: o teste do caso limite passa e o botão Excluir tem nome para leitor de tela, ideia que ela credita a Joana, do clube. À tarde, Tainá pergunta como você lida com a pressão e diz que prefere tirar um item do plano a perder alguém."
       ],
       "quadros": [
@@ -823,15 +825,15 @@
         "pergunta": "Que métrica Vinícius deve mostrar no demo day?",
         "opcoes": [
           {
-            "texto": "Total de downloads.",
+            "texto": "Quantos downloads o app já teve desde que chegou às lojas.",
             "efeito": "Lorena diz que o número sobe com anúncio e não mostra se o app ajudou. Você escolhe de novo."
           },
           {
-            "texto": "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido.",
+            "texto": "A retenção semanal e quantos estudantes fecharam o mês com o total conferido.",
             "efeito": "Vinícius vê que responde ao que todo fundo pergunta, e os downloads vão para um slide pequeno."
           },
           {
-            "texto": "Número de funcionalidades entregues.",
+            "texto": "Quantas funcionalidades a equipe conseguiu entregar no aplicativo.",
             "efeito": "Otávio diz que isso mede esforço, e a Bia poderia continuar no caderno dela. Você escolhe de novo."
           }
         ]
@@ -844,8 +846,8 @@
       "lugar": "casarao",
       "sala": "Coworking",
       "texto": [
-        "Terça da semana 6, o cartão “Excluir gasto com confirmação” sai de Pronto para desenvolver e entra em Fazendo: é o primeiro seu a virar código. Você escreve os testes antes da tela. Os dois ficam vermelhos, como esperado, e depois verdes, com valores em centavos: 10000 menos 2000 dá 8000. O PR fecha com quatro arquivos e menos de cem linhas.",
-        "À tarde, você revisa o PR de sincronização do Davi, o do id único que acaba com o almoço duplicado da Bia. Uma linha do log grava e-mail, descrição e valor do gasto, e falta um teste que envie o mesmo id duas vezes. No fim do dia, Lorena testa os dois PRs num Android de entrada com a tela trincada, com rede lenta, modo avião e cancelamento. Tudo passa, e o leitor de tela lê “Excluir Almoço, R$ 20”."
+        "Terça da semana 6, o cartão “Excluir gasto com confirmação” sai de Pronto para desenvolver e entra em Fazendo: é o primeiro seu a virar código. Você escreve os testes antes da tela. Os dois ficam vermelhos, como esperado. Você escolhe uma versão da exclusão e a testa numa bancada. Com a versão certa, os dois ficam verdes, com valores em centavos: 10000 menos 2000 dá 8000. O PR fecha com quatro arquivos e menos de cem linhas.",
+        "À tarde, você revisa o PR de sincronização do Davi, o do id único que acaba com o almoço duplicado da Bia. Uma linha do log grava e-mail, descrição e valor do gasto, e falta um teste que envie o mesmo id duas vezes. Depois, você confere num quadro qual requisito e qual teste cobrem cada critério. No fim do dia, Lorena testa os dois PRs num Android de entrada com a tela trincada, com rede lenta, modo avião e cancelamento. Com a versão certa, tudo passa, e o leitor de tela lê “Excluir Almoço, R$ 20”. Em casa, Rafa pede para dividir dois recibos numa cópia de teste do app, se você topar."
       ],
       "quadros": [
         {
@@ -891,16 +893,16 @@
         "pergunta": "Que comentário você deixa no PR do Davi?",
         "opcoes": [
           {
-            "texto": "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes.",
-            "efeito": "Davi nem tinha visto e corrige. Otávio elogia: problema, motivo e sugestão."
+            "texto": "No log, descrição e valor. No teste, dois gastos.",
+            "efeito": "Otávio lembra que, mesmo sem o e-mail, o log conta onde a Bia almoça, e que dois gastos de verdade o servidor já sabe guardar. Segue um segundo caso."
           },
           {
-            "texto": "Aprovo: o CI passou e o Davi tem mais experiência.",
-            "efeito": "Otávio lembra que o CI passou porque ninguém escreveu o teste que falharia, e o log iria para um monitoramento fora do banco. Segue uma reescrita guiada."
+            "texto": "No log, e-mail e estado. No teste, um envio que não chega.",
+            "efeito": "Davi diz que o e-mail entrega de quem é cada linha, e que no túnel da Bia os dois envios chegaram. Segue um segundo caso."
           },
           {
-            "texto": "Comento \"isso está estranho, refaz\".",
-            "efeito": "Davi pergunta “Estranho onde?” e pode refazer tudo mantendo o log. Segue uma reescrita guiada."
+            "texto": "No log, id e estado. No teste, um envio repetido.",
+            "efeito": "Otávio elogia: dá para saber o que tirar do log e o que testar. Davi corrige."
           }
         ]
       }
@@ -913,7 +915,7 @@
       "sala": "Coworking",
       "texto": [
         "Vinícius descreveu, a IA escreveu e ninguém leu o código. É o tal do vibe coding. Em duas noites nasceu o “Caiu?”, que avisa quando a bolsa entra na conta. O problema que ele achou é real: a bolsa atrasa, e ninguém na equipe sabia.",
-        "Só que a lista mostra o telefone de 212 pessoas para quem tiver o link. Você ajuda a fechar o que está aberto, encontra a falha numa cópia com nomes inventados e decide o que aproveitar do protótipo."
+        "Só que a lista mostra o telefone de 212 pessoas para quem tiver o link. Você ajuda a fechar o que está aberto, pode procurar a falha numa cópia com nomes inventados, decide o que aproveitar do protótipo e escolhe a primeira frase do aviso para essas pessoas."
       ],
       "quadros": [
         {
@@ -934,7 +936,7 @@
         },
         {
           "quadro": "startup/01226",
-          "legenda": "Com Tainá, Vinícius escolhe o que dizer às pessoas."
+          "legenda": "Você escolhe a primeira frase do aviso que Vinícius vai mandar."
         },
         {
           "quadro": "startup/01230",
@@ -967,7 +969,7 @@
       "sala": "Coworking",
       "texto": [
         "Quarta da semana 7, falta uma semana para o semestre. Lorena desenha um triângulo com muitos testes de unidade na base, alguns de integração no meio e poucos de ponta a ponta no topo, e pede o teste do pico. A simulação roda no horário do almoço, e às 10h40 o gráfico do banco encosta no teto: o limite de conexões. Otávio põe um limite nas funções para que elas esperem a vez.",
-        "Otávio explica que Bia nunca digita a senha do banco no app: ela autoriza no banco, e o app guarda só um token de validade curta. Às 11h05 a própria Bia pergunta se os gastos somem de verdade quando ela apaga a conta. No bandejão, ao meio-dia, você vê a fila do almoço de perto. À tarde, Lorena acha um bug em modo avião: o gasto entra na lista, mas o total continua o de antes."
+        "Otávio explica que Bia nunca digita a senha do banco no app: ela autoriza no banco, e o app guarda só um token de validade curta. Às 11h05 a própria Bia pergunta se os gastos somem de verdade quando ela apaga a conta. Ela também conta que ligaram para uma colega da lista do “Caiu?”, e você escolhe o que vem primeiro no segundo aviso. No bandejão, ao meio-dia, você vê a fila do almoço de perto. À tarde, Lorena acha um bug em modo avião: o gasto entra na lista, mas o total continua o de antes."
       ],
       "quadros": [
         {
@@ -1010,19 +1012,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Como testar o pico do início do semestre?",
+        "pergunta": "Como montar o teste de carga?",
         "opcoes": [
           {
-            "texto": "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos.",
+            "texto": "Trinta mil no dia, medindo o tempo.",
+            "efeito": "Otávio diz que, espalhado, o banco nem sente: o problema é todo mundo chegar na mesma hora. Segue um segundo caso."
+          },
+          {
+            "texto": "Trinta mil no almoço, medindo o tempo.",
             "efeito": "Lorena aprova: volume real, horário real e uma meta para comparar."
           },
           {
-            "texto": "Pedir para cinco colegas abrirem o app ao mesmo tempo.",
-            "efeito": "Lorena diz que cinco pessoas não são o pico de mil calouros. O teste passa e não diz nada."
-          },
-          {
-            "texto": "Não precisa: serverless escala sozinho.",
-            "efeito": "Otávio responde que as funções escalam, mas o banco não: mil conexões ao mesmo tempo o derrubam."
+            "texto": "Três mil por hora, contando os erros.",
+            "efeito": "Lorena diz que três mil o app já recebe num dia comum, e que uma lista lenta sem erro passaria sem ninguém notar. Segue um segundo caso."
           }
         ]
       }
@@ -1034,7 +1036,7 @@
       "lugar": "casarao",
       "sala": "Coworking",
       "texto": [
-        "Segunda da semana 8, a 1.0 já está em revisão nas lojas, e a equipe decide como liberá-la. Às 11h a Apple aprova, e às 11h20 o Google pede que o caminho para excluir a conta esteja dentro do app, o que já existe. A 1.0 chega a 10% dos estudantes, e na quarta, ao meio-dia, o painel mostra oito vezes mais cadastros numa hora, sem falha nova.",
+        "Segunda da semana 8, a 1.0 já está em revisão nas lojas, e a equipe decide como liberá-la. Às 11h a Apple aprova, e às 11h20 o Google pede que o caminho para excluir a conta esteja dentro do app, o que já existe. A 1.0 começa a sair com a exclusão nova ligada para 10% de quem atualiza, e na quarta, ao meio-dia, o painel mostra oito vezes mais cadastros numa hora, sem falha nova. Depois do pico, Bia liga por causa do botão de excluir: você repete os passos dela e decide o que fazer.",
         "Na quinta, a equipe vai de ônibus até a Aceleradora Maré para o demo day. Antes do pitch, você escolhe quem ajuda. No palco, Vinícius mostra que a retenção semanal subiu de 41% para 57%, e 312 estudantes fecharam o último mês com o total conferido. Bia sobe ao palco e conta o que aconteceu com o almoço de R$ 20."
       ],
       "quadros": [
@@ -1044,7 +1046,7 @@
         },
         {
           "quadro": "startup/01438",
-          "legenda": "Você escolhe como liberar a nova versão para os estudantes."
+          "legenda": "Você escolhe que sinal esperar antes de ligar a exclusão nova para mais gente."
         },
         {
           "quadro": "startup/01445",
@@ -1082,19 +1084,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Como liberar a 1.0?",
+        "pergunta": "Com a exclusão nova em 10% das pessoas, que sinal você espera para aumentar?",
         "opcoes": [
           {
-            "texto": "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%, 50%, 100%), e acompanhar falhas e tempo de abertura da lista.",
-            "efeito": "Otávio diz que, se der problema com 10%, atinge poucos e dá para desligar a novidade. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
+            "texto": "Os cadastros do dia começarem a subir.",
+            "efeito": "Otávio diz que, com calouro chegando, cadastro sobe de qualquer jeito e não mostra uma lista lenta. Segue um segundo caso."
           },
           {
-            "texto": "Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day.",
-            "efeito": "Otávio conta que em 2009 publicou tudo de uma vez numa sexta e o sistema caiu, e que hoje ninguém atende de madrugada. Você escolhe de novo."
+            "texto": "A terça inteira passar sem falhas.",
+            "efeito": "Terça ainda não tem calouro. Otávio lembra 2009: tudo calmo às seis da tarde, e às sete o sistema caiu. Segue um segundo caso."
           },
           {
-            "texto": "Esperar o demo day passar para lançar com calma.",
-            "efeito": "Tainá lembra que o semestre começa na quarta e perder a janela deixa Vinícius sem novidade no palco. Você escolhe de novo."
+            "texto": "O almoço de quarta passar sem lentidão.",
+            "efeito": "Otávio diz que, se der problema com 10%, pega pouca gente. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
           }
         ]
       }

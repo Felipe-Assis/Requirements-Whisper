@@ -29,7 +29,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             hide joice
             $ localidades_conteudo_limpar()
             return False
-        "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga de [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
+        "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga da [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
         # Três distâncias: Nina perto, a peça no meio e Joice mais ao fundo.
         $ atelie_corte("livre")
         $ concurso_objeto("peca_cadeira_original", 1010, 825, 0.38)
@@ -83,7 +83,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         with corte_de_plano
         joice "Tirei a linha! Testei, desmanchei, e só aceitei depois de dormir. Agora eu quero escolher como mostrar a versão mais simples."
         $ localidades_conteudo_mostrar("atelie", "confirmar")
-        call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
+        call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final da Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
         if _return is False:
             joice "Sem pressa, a gente decide isso outro dia."
             hide joice
@@ -110,11 +110,9 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
                 joice "Então fica com o desenho antigo na mão. Se eu travar, você levanta ele."
             "Respira primeiro":
                 joice "Nossa, isso eu tinha esquecido."
-        $ g1_escurece("j3")
         $ cg_mostrar("j3")
-        joice "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!"
+        joice "Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!"
         "{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}"
-        $ g1_escurece()
         $ cg_retirar()
         $ cam25_foco(0.62, 0.3, z=1.08, t=2.6)
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
@@ -218,7 +216,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "continuidade":
         # As duas do outro lado da mesa; o tecido vem até perto de você.
         $ atelie_corte("mesa")
-        show favor_nina alternativo_neutral at g1_pe(300, 0.74)
+        $ gente_nina("neutral", g1_pe(300, 0.74))
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.74)
         with corte_de_plano
         "{i}No ateliê, há uma mesa reservada para vocês três.{/i}"
@@ -227,7 +225,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ cam25_foco(0.62, 0.34, z=1.08, t=2.0)
         joice "Olha como a dobra muda quando a gente prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
-        show favor_nina alternativo_explicando at g1_pe(300, 0.74)
+        $ gente_nina("explicando", g1_pe(300, 0.74))
         $ cam25_foco(0.24, 0.3, z=1.08, t=1.6)
         favor_nina "Ah, assim dá pra comparar as dobras sem eu ter que vestir de novo."
         favor_nina "Você que tá segurando a ponta: qual das duas dobras puxa menos?"
@@ -237,7 +235,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             "A de baixo":
                 favor_nina "Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?"
         $ localidades_conteudo_mostrar("atelie", "continuidade")
-        show favor_nina alternativo_reacao at g1_pe(300, 0.74)
+        $ gente_nina("reacao", g1_pe(300, 0.74))
         favor_nina "Assim eu fico por perto e não vira prova outra vez."
         # Nina lembra como foi observada na primeira vez.
         if favor_historia_valor("concurso_joice", "observacao") == "repetir":

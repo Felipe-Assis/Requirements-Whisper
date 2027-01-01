@@ -16,6 +16,15 @@ label rw_cv_fala:
     "Fim do trajeto com fala."
     return
 
+label rw_cv_pausa(plano):
+    $ cidade_mostrar_plano(plano)
+    "Rua andando."
+    $ rw_pausa_comeca()
+    "Rua parada."
+    $ rw_pausa_termina()
+    "Rua seguindo."
+    return
+
 testsuite cidade_viva:
     before testcase:
         $ renpy._rw_cv_prefs = (_preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
@@ -106,6 +115,44 @@ testsuite cidade_viva:
         assert eval cidade_vistos == [] and cidade_viagens == {}
         $ del renpy._rw_cv_vistos
 
+    testcase pausa_segura_a_rua_e_ela_segue_de_onde_estava:
+        parameter plano = ["metro_entrada_manha", "metro_vagao_cheio"]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ rw_movimento_iniciar()
+        run Call("rw_cv_pausa", plano)
+        pause until "Rua andando."
+        python:
+            rw_cv_rua = rw_movimento_ativo()
+            assert isinstance(rw_cv_rua, RwRua) and rw_cv_rua.pid == plano
+        pause 0.6
+        $ rw_cv_t = rw_cv_rua.lido
+        pause 0.4
+        assert eval rw_cv_rua.lido > rw_cv_t
+        advance until "Rua parada."
+        pause 0.5
+        $ rw_cv_t = rw_cv_rua.lido
+        # Mais do que os nove segundos da câmera: a volta não pode cair no fim do movimento.
+        pause 10.0
+        assert eval rw_cv_rua.lido == rw_cv_t and rw_cv_t < 4
+        advance until "Rua seguindo."
+        pause 0.3
+        assert eval rw_cv_t < rw_cv_rua.lido < rw_cv_t + 1.5
+        pause 0.4
+        assert eval rw_cv_rua.lido > rw_cv_t + 0.3
+
+    testcase rua_comeca_de_novo_e_para_no_fim:
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ rw_movimento_iniciar()
+        run Call("rw_cv_pausa", "metro_entrada_manha")
+        pause until "Rua andando."
+        pause 9.5
+        assert eval rw_movimento_ativo().acabou and rw_movimento_ativo().onde(rw_movimento_ativo().lido)[0] == CIDADE_PLANOS["metro_entrada_manha"]["olhar"][5]
+        run Call("rw_cv_pausa", "metro_entrada_manha")
+        pause 0.5
+        assert eval rw_movimento_ativo().lido < 2
+
     testcase sem_plano_para_a_hora_usa_a_fachada_de_sempre:
         $ set_time(20, 0)
         $ cidade_mostrar("fachada", "aceleradora")
@@ -123,17 +170,26 @@ testsuite cidade_viva:
             assert all([CIDADE_PLANOS[p]["lugar"] == CIDADE_TRABALHO[rota] for p in rw_cv_quatro if p])
             assert cidade_cartao("quarto_manha") is None
 
-    testcase chuva_do_mapa_so_na_semana_de_joice:
+    # O trajeto usa o mesmo tempo que o alto do celular mostra.
+    testcase chuva_do_mapa_e_a_do_celular:
         python:
+            store.chosen_job = "startup"
             for rw_cv_s, rw_cv_para, rw_cv_chove in ((5, "casa_joice", True), (4, "casa_joice", False), (5, "casarao", False)):
                 store.im_semana_atual = rw_cv_s
-                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": rw_cv_para}) == rw_cv_chove, (rw_cv_s, rw_cv_para, store.im_semana_atual)
+                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": rw_cv_para, "hora_fim": 15 * 60}) == rw_cv_chove, (rw_cv_s, rw_cv_para, store.im_semana_atual)
                 assert cidade_do_mapa("metro", "tarde", chuva=True), cidade_opcoes("metro", luz="tarde", chuva=True)
                 rw_cv_m = im_trajeto_lugares("torre_vertice", rw_cv_para)[1]
                 rw_cv_d = {"meio": rw_cv_m, "hora_fim": 15 * 60, "de": "torre_vertice", "para": rw_cv_para, "imagem": None}
                 rw_cv_v = [im_preparar_variante(dict(rw_cv_d)) for _i in range(4)]
                 assert all(["chuva" in v for v in rw_cv_v]) == rw_cv_chove and any(["chuva" in v for v in rw_cv_v]) == rw_cv_chove, (rw_cv_s, rw_cv_para, rw_cv_v)
             store.im_semana_atual = 0
+            for rw_cv_rota, rw_cv_s, rw_cv_dia, rw_cv_h, rw_cv_chove in (
+                    ("corporativo", 2, "terca", 18, True), ("corporativo", 2, "sexta", 18, False),
+                    ("saude", 6, "terca", 19, True), ("saude", 6, "terca", 15, False), ("startup", 6, "terca", 19, False),
+                    ("startup", 1, "sexta", 19, True), ("startup", 1, None, 19, False)):
+                store.chosen_job, store.agenda_semana_atual = rw_cv_rota, rw_cv_s
+                rw_tempo_dia(rw_cv_dia)
+                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": "republica", "hora_fim": rw_cv_h * 60}) == rw_cv_chove, (rw_cv_rota, rw_cv_s, rw_cv_dia, rw_cv_h)
 
     # Cada passagem posta na história: a figura certa, e a cena seguinte sem sobra dela.
     testcase passagens_da_historia:
@@ -153,6 +209,8 @@ testsuite cidade_viva:
         $ _preferences.transitions = 2 if movimento else 0
         $ chosen_job = caso[0]
         $ set_time(*caso[2])
+        # Sem a ligação de Lorena, que toca na chegada à festa.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump(caso[1])
         advance until expression caso[4]
         assert eval cidade_vistos and cidade_vistos[-1] in caso[3] and len(cidade_vistos) <= 2
@@ -223,6 +281,14 @@ label rw_cv_cartao(semana):
     call im_ponto_parada(semana)
     return
 
+# A chegada à aceleradora, como em st_18_lancamento. Antes dela há bancadas que esperam resposta; as partidas do autopiloto passam por elas.
+label rw_cv_aceleradora:
+    $ cena_dia("quinta")
+    $ set_time(15, 0)
+    call cidade_passagem("fachada", "aceleradora")
+    "Depois da porta."
+    return
+
 testsuite cidade_viva_cenas:
     enabled False
     testcase cena:
@@ -258,6 +324,8 @@ testsuite cidade_viva_cenas:
         # Os menus antes do ponto escolhem sozinhos.
         $ config.auto_choice_delay = 0.3
         $ set_time(*caso[2])
+        # Sem a ligação de Lorena, que toca na chegada à festa.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump(caso[1])
         if eval len(caso[3]) > 0:
             advance until eval renpy.get_screen("say") and caso[3][0][0] in renpy.get_screen("say").scope["what"]
@@ -305,7 +373,7 @@ testsuite cidade_viva_cenas:
         $ persistent.im_pular = False
 
     testcase finais:
-        parameter caso = [("saude", "scene_21_avaliacao_final", "uma avó interrompe"), ("startup", "st_18_lancamento", "credenciamento")]
+        parameter caso = [("saude", "scene_21_avaliacao_final", "uma avó interrompe"), ("startup", "rw_cv_aceleradora", "credenciamento")]
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 60

@@ -1,6 +1,7 @@
 init python:
     # Entrar num label dispararia cg_guarda_de_label e apagaria a ilustração.
-    def abrir_camera(bloqueio):
+    def abrir_camera(bloqueio, pelo_app=False):
+        renpy.context().foto_pelo_app = pelo_app
         foto_limpar_temporarios()
         if bloqueio:
             local = (foto_fundo(), bloqueio)
@@ -15,31 +16,44 @@ init python:
             return
         imagem = foto_capturar()
         rostos = foto_rostos()
+        while True:
+            foto = foto_enquadrar(imagem, rostos)
+            if foto is None:
+                return
+            legenda = foto_tela("foto_legenda", foto)
+            if not isinstance(legenda, str):
+                continue
+            troca = None
+            if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                troca = foto_tela("foto_album", trocar=True)
+                if troca is True:
+                    continue
+            fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
+            return
+
+    def foto_enquadrar(imagem, rostos):
         aviso = False
         while True:
             acao = foto_tela("foto_visor", imagem, aviso)
             aviso = False
             if acao is True:
-                return
+                return None
             if acao == "album":
                 foto_tela("foto_album")
             elif acao == "codigo":
                 foto_tela("foto_leitor", foto_codigo)
             else:
                 foto = foto_revelar(imagem, *acao, rostos=rostos)
-                if not fotos_minhas.aceita_formato(foto):
-                    aviso = True
-                    continue
-                legenda = foto_tela("foto_legenda", foto)
-                if not isinstance(legenda, str):
-                    continue
-                troca = None
-                if len(fotos_minhas.fotos) == FOTO_LIMITE:
-                    troca = foto_tela("foto_album", trocar=True)
-                    if troca is True:
-                        continue
-                fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
-                return
+                if fotos_minhas.aceita_formato(foto):
+                    return foto
+                aviso = True
+
+    def foto_da_cena():
+        """A câmera aberta pela própria história: devolve a foto sem guardar, ou None se a pessoa voltou."""
+        def tirar():
+            foto_limpar_temporarios()
+            return foto_enquadrar(foto_capturar(), foto_rostos())
+        return foto_sem_interface(renpy.invoke_in_new_context, tirar)
 
     def foto_tela(tela, *args, **kwargs):
         renpy.shown_window()
@@ -59,11 +73,11 @@ init python:
             renpy.set_screen_variable("foco", -1, screen="foto_legenda")
             renpy.set_focus("foto_legenda", "foto_campo")
 
-    def foto_legenda_curta(legenda, tamanho, largura):
+    def foto_legenda_curta(legenda, tamanho, largura, fonte):
         if not legenda:
             return __("Sem legenda")
         def cabe(texto):
-            t = Text(chat_texto_literal(texto), style="foto_text", size=tamanho, substitute=False)
+            t = Text(chat_texto_literal(texto), style="foto_text", font=fonte, size=tamanho, substitute=False)
             return renpy.render(t, 3000, 100, 0, 0).width <= largura
         if cabe(legenda):
             return chat_texto_literal(legenda)
@@ -228,7 +242,6 @@ screen foto_legenda(foto):
     default foco = -1
     $ sugestoes = [__(s) for s in foto_sugestoes(foto)]
     $ tam = 32 if texto_maior_ativo() else 27
-    key "game_menu" action Return()
     add Solid("#071821c9")
     $ largura = 387 if foto["vertical"] else 610
     frame:
@@ -279,7 +292,8 @@ screen foto_legenda(foto):
                     textbutton _("Guardar") action Return(legenda) text_size tam background rw_placa("#ffd478") text_color "#132831"
                     textbutton _("Tirar outra") action Return() text_size tam
                 text _("Sem legenda também pode. A data e o lugar vão sozinhos.") size (tam-3)
-    # As teclas vêm depois do campo para que ele não consuma as setas primeiro.
+    # O campo de texto também pode consumir Esc quando a legenda está em edição.
+    key "game_menu" action Return()
     key ["K_TAB", "K_DOWN"] action foto_focar_legenda(foco+1 if foco+1 < len(sugestoes) else -1)
     if foco >= 0:
         key "K_UP" action foto_focar_legenda(-1)
@@ -289,18 +303,36 @@ screen foto_legenda(foto):
     else:
         key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
 
-screen foto_na_mao(foto):
+# No alto à esquerda, longe da foto e de quem fala.
+define FOTO_COLUNA = (420, 680)
+
+screen foto_na_mao(foto, voltar=True):
     zorder 5
-    textbutton _("Voltar para as fotos"):
-        style "foto_button"
-        text_style "foto_button_text"
-        text_size (32 if texto_maior_ativo() else 27)
-        pos (74, 74) action Jump("foto_retorno_fim")
+    $ tam = 25 if texto_maior_ativo() else 21
+    # Com rostos no canto direito, o papel desce até a caixa de fala. As medidas de foto_rostos são de 1280 por 720.
+    default baixo = any(x > 900 and y < 300 for x, y, *_ in foto_rostos().values())
+    $ largura = 236 if foto["vertical"] and not baixo else 416
+    # Entre os rostos e a caixa do texto maior sobra menos altura.
+    $ altura = (150 if texto_maior_ativo() else 234) if baixo else 420 if foto["vertical"] else 234
+    if voltar:
+        textbutton _("Voltar para as fotos"):
+            style "foto_button"
+            text_style "foto_button_text"
+            text_size (32 if texto_maior_ativo() else 27)
+            pos (74, 74) action Jump("foto_retorno_fim")
     frame:
-        xcenter 1600 ypos 74
+        xcenter 1600
+        ypos (config.screen_height - altura_caixa_fala(texto_maior_ativo()) - 66 if baixo else 74)
+        yanchor (1.0 if baixo else 0.0)
         at Transform(rotate=3, rotate_pad=False)
         padding (14,14) background Solid("#fffaf1")
-        add foto_imagem(foto, 297 if foto["vertical"] else 416, 528 if foto["vertical"] else 234)
+        vbox:
+            spacing 6
+            add foto_imagem(foto, largura, altura) xalign .5
+            # A pessoa lê aqui a legenda, o lugar e a hora que comenta.
+            if foto["legenda"]:
+                text chat_texto_literal(foto["legenda"]) substitute False color "#202a37" size tam bold True xmaximum largura
+            text (foto["lugar"] + " · " + foto["data"] + " · " + foto["hora"]) substitute False color "#49474a" size (tam-2) xmaximum largura
 
 screen foto_limite(motivo):
     modal True
@@ -316,30 +348,37 @@ screen foto_limite(motivo):
             hbox:
                 spacing 16
                 if renpy.has_screen("app_notas"):
-                    textbutton _("Escrever em Notas") action Return("notas")
-                textbutton _("Voltar à cena") action Return()
+                    textbutton _("Abrir Notas") action Return("notas") text_size menu_tam()
+                textbutton _("Voltar à cena") action Return() text_size menu_tam()
 
 screen foto_leitor(codigo):
     modal True
     zorder 200
     style_prefix "foto"
     default aberto = False
-    key "game_menu" action Return()
-    add Solid("#071821b7")
+    add PAINEL_VEU
     frame:
         background rw_placa("#122e37") padding (38,34)
         align (.5,.5) xsize 900
         vbox:
             spacing 24
-            text _("Ler código") size 44 bold True
+            key "game_menu" action Return()
+            fixed:
+                ysize 72
+                text _("Ler código") size 42 bold True yalign .5
+                textbutton _("Voltar (Esc)"):
+                    align (1., .5)
+                    text_size menu_tam()
+                    id "foto_leitor_voltar"
+                    default_focus aberto
+                    action Return()
             text FOTO_CODIGOS[codigo][0] size 36 color "#ffda8b"
             if aberto:
                 text __(FOTO_CODIGOS[codigo][1]) size (36 if texto_maior_ativo() else 30)
-            hbox:
-                spacing 18
-                if not aberto:
-                    textbutton _("Abrir") action SetScreenVariable("aberto", True)
-                textbutton _("Voltar") action Return()
+            else:
+                textbutton _("Abrir"):
+                    text_size menu_tam()
+                    action [SetScreenVariable("aberto", True), Function(renpy.set_focus, "foto_leitor", "foto_leitor_voltar")]
 
 screen app_fotos(aparelho="celular"):
     modal True
@@ -357,15 +396,15 @@ screen app_fotos(aparelho="celular"):
                 hbox:
                     xalign .5 spacing 14
                     add rw_icone("foto", "#ec9e38", 36) yalign .5
-                    text (_("Abrir a câmera") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])) style "foto_button_text" size tam xmaximum 450
+                    text (_("Abrir a câmera") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])) style "foto_button_text" font gui.aparelho_text_font size tam xmaximum 450
             hbox:
                 spacing 8
-                textbutton _("Suas fotos") selected not cenas action SetScreenVariable("cenas", False) text_size tam
-                textbutton _("Cenas") selected cenas action SetScreenVariable("cenas", True) text_size tam
+                textbutton _("Suas fotos") selected not cenas action SetScreenVariable("cenas", False) text_font gui.aparelho_text_font text_size tam
+                textbutton _("Cenas") selected cenas action SetScreenVariable("cenas", True) text_font gui.aparelho_text_font text_size tam
             if cenas:
                 $ vistas = [cid for cid in cg_vistas if cid in CGS and cg_disponivel(cid)]
                 if not vistas:
-                    text _("As ilustrações que você vir vão aparecer aqui.") size tam color "#25303f"
+                    text _("As ilustrações que você vir vão aparecer aqui.") font gui.aparelho_text_font size tam color "#25303f"
                 else:
                     vpgrid:
                         cols 2 spacing 10 mousewheel True draggable True ysize 614
@@ -378,13 +417,13 @@ screen app_fotos(aparelho="celular"):
                                 background rw_placa("#ffffff", "#c0c9cf")
                                 vbox:
                                     add Transform("cg_" + cid, xysize=(268,150), fit="cover")
-                                    text (dados[1] if dados else _("Cena ilustrada")) color "#142630" size (tam-4) xsize 268 layout "subtitle"
+                                    text (dados[1] if dados else _("Cena ilustrada")) font gui.aparelho_text_font color "#142630" size (tam-4) xsize 268 layout "subtitle"
             else:
-                text (__("%d de %d · Só nesta partida") % (len(fotos_minhas.fotos), FOTO_LIMITE)) color "#273443" size (tam-2)
+                text (__("%d de %d · Só nesta partida") % (len(fotos_minhas.fotos), FOTO_LIMITE)) font gui.aparelho_text_font color "#273443" size (tam-2)
                 if fotos_minhas.fotos:
-                    use foto_grade(2, 270, 550, False)
+                    use foto_grade(2, 270, 550, False, gui.aparelho_text_font)
                 else:
-                    text _("Abra a câmera para tirar a primeira foto.") color "#273443" size tam
+                    text _("Abra a câmera para tirar a primeira foto.") font gui.aparelho_text_font color "#273443" size tam
 
 screen foto_album(trocar=False):
     modal True
@@ -406,7 +445,7 @@ screen foto_album(trocar=False):
             use foto_grade(4, 414, 690, trocar)
             text _("O álbum nunca apaga sozinho. Você escolhe qual foto sai. As cenas ilustradas ficam na outra aba.") size (tam-2)
 
-screen foto_grade(colunas, largura, altura, trocar):
+screen foto_grade(colunas, largura, altura, trocar, fonte=gui.interface_text_font):
     $ tam = 28 if texto_maior_ativo() else 23
     $ h = (largura-24)*9//16
     vpgrid:
@@ -434,8 +473,8 @@ screen foto_grade(colunas, largura, altura, trocar):
                     fixed:
                         xysize (largura-24, h)
                         add foto_imagem(foto, largura-24, h) align (.5, .5)
-                    text foto_legenda_curta(foto["legenda"], tam, largura-24) substitute False color "#202a37" size tam xmaximum (largura-24)
-                    text (__("Semana %d") % foto["semana"]) color "#49474a" size (tam-3)
+                    text foto_legenda_curta(foto["legenda"], tam, largura-24, fonte) font fonte substitute False color "#202a37" size tam xmaximum (largura-24)
+                    text (__("Semana %d") % foto["semana"]) font fonte color "#49474a" size (tam-3)
 
 screen foto_cena(cid):
     modal True
@@ -446,8 +485,8 @@ screen foto_cena(cid):
     add Transform("cg_" + cid, xysize=(1664,936), fit="contain") xalign .5 ypos 12
     hbox:
         xalign .5 ypos 974 spacing 18
-        textbutton _("Voltar") action Hide("foto_cena")
-        textbutton _("Papel de parede") action [SetVariable("rw_papel_parede", cid), Hide("foto_cena")]
+        textbutton _("Voltar") action Hide("foto_cena") text_size menu_tam()
+        textbutton _("Papel de parede") action [SetVariable("rw_papel_parede", cid), Hide("foto_cena")] text_size menu_tam()
 
 screen foto_detalhes(indice):
     modal True
@@ -481,8 +520,13 @@ screen foto_detalhes(indice):
                             xsize 370 text_size tam
                             selected foto["filtro"] == chave
                             action Function(fotos_minhas.alterar, indice, filtro=chave)
-                for tag in foto_destinos(foto):
-                    textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) text_size tam action Function(foto_mostrar, indice, tag)
+                $ destinos = foto_destinos(foto)
+                if destinos:
+                    # No almoço cabem oito pessoas em cena.
+                    vpgrid:
+                        cols 2 spacing 12 allow_underfull True
+                        for tag in destinos:
+                            textbutton (__("Mostrar a %s") % foto_nome(tag)) xsize 370 text_size tam action Function(foto_mostrar, indice, tag)
                 textbutton _("Papel de parede") action Function(foto_usar_papel, indice) text_size tam selected (fotos_minhas.papel == indice and rw_papel_parede == "foto_camera")
                 hbox:
                     spacing 18
@@ -503,5 +547,5 @@ screen foto_substituir(indice):
             add foto_imagem(fotos_minhas.fotos[indice], 640, 480) xalign .5
             hbox:
                 spacing 14
-                textbutton _("Cancelar") action Hide("foto_substituir")
-                textbutton _("Substituir") action [Hide("foto_substituir"), Return(indice)]
+                textbutton _("Cancelar") action Hide("foto_substituir") text_size menu_tam()
+                textbutton _("Substituir") action [Hide("foto_substituir"), Return(indice)] text_size menu_tam()

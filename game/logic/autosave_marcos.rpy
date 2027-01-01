@@ -50,17 +50,6 @@ init 11 python:
     def autosave_prefixo():
         return config.autosave_prefix_callback() if config.autosave_prefix_callback else "auto-"
 
-    def autosave_slot(pagina, numero):
-        # A saída fica fora da rotação, no último botão da grade de automáticos.
-        if pagina != "auto":
-            return pagina + "-" + numero
-        prefixo = autosave_prefixo()
-        if numero == str(gui.file_slot_cols * gui.file_slot_rows) and renpy.can_load(prefixo + "saida"):
-            return prefixo + "saida"
-        return prefixo + numero
-
-    config.file_slotname_callback = autosave_slot
-
     def autosave_permitido():
         return config.save and config.has_autosave and store._autosave and not (main_menu or store._in_replay)
 
@@ -208,8 +197,8 @@ transform autosave_feedback_entrada:
 
 screen autosave_feedback():
     zorder 180
-    # A partida já foi salva. Só o aviso, com o tempo dele, espera a chegada ao lugar terminar.
-    if not renpy.get_screen("lugar_titulo") and not renpy.get_screen("ladeira_camera"):
+    # O jogo já foi salvo. A mensagem espera junto dos outros avisos, sem cobrir a leitura nem a faixa da viagem.
+    if not renpy.get_screen("ladeira_camera") and not renpy.get_screen("im_transicao") and not hud_avisos_esperam():
         timer 1.8 action Hide("autosave_feedback")
 
         if not main_menu and not _menu:
@@ -217,7 +206,11 @@ screen autosave_feedback():
             $ tamanho = 32 if maior or renpy.variant("small") else 25
             # Acima da caixa de fala quando há diálogo, ou da barra de atalhos.
             $ margem = altura_caixa_fala(maior) + 56 if renpy.get_screen("say") else 56
+            # No mapa, a conquista e os outros avisos usam este mesmo canto: o salvamento fica por cima deles.
+            if renpy.get_screen("im_mapa") and renpy.get_screen("hud_avisos"):
+                $ margem = max(margem, config.screen_height - HUD_MAPA_SLOT[1] + 12)
             frame:
+                id "autosave_feedback_caixa"
                 align (1.0, 1.0)
                 offset (-40, -margem)
                 background Solid("#101820f2")

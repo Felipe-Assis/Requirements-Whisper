@@ -5,7 +5,6 @@ label st_04_preparacao:
     $ set_available("st_techlead", "st_mobile")
     $ set_time(9, 30)
 
-    play music music_office_relaxed fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -17,7 +16,6 @@ label st_04_preparacao:
 
     # A parede de perto: os montinhos no tamanho de quem está na frente deles.
     hide st_qualidade
-    with dissolve
     $ cam25_corta()
     scene bg startup_coworking_parede
     $ st_montinhos()
@@ -34,13 +32,15 @@ label st_04_preparacao:
     $ cam25_foco(0.80, 0.40, 1.08, t=2.0)
     st_mentora "Bom dia, gente! Nossa, olha essa parede. Só de bater o olho já dá pra ver onde dói."
     st_mentora "Hoje à tarde tem a entrevista, e vai ser com os dois juntos: a [NOME_ST_ESTUDANTE], que usa o app todo dia, e o [NOME_ST_CEO], que decide o que vai pro demo day."
+    if im_ja_feita(1, "conversar", None, "st_mentora", "startup"):
+        "{i}Você abre o caderno no post-it de sexta. Ao lado da sua pergunta, agora cabem duas respostas.{/i}"
     show st_mentora serious at st_lugar("perto")
     st_mentora "E já te aviso que os dois vão discordar, faz parte. A gente não vai lá escolher um lado, vai entender do que cada um precisa."
 
     show st_mentora thinking at st_lugar("perto")
     st_mentora "Ah, e entrevista é só uma das técnicas. Essas avaliações também contam, o painel de métricas conta, ver alguém usando o app no bandejão conta."
     $ cam25_sai()
-    st_qualidade "Cada uma mostra um pedaço, né? A avaliação diz o que irritou, a métrica diz quantos foram embora, e a conversa é que diz por quê."
+    st_qualidade "Cada uma mostra um pedaço, né? Pelas avaliações eu sei o que irritou o pessoal. No painel eu vejo quantos foram embora. Agora, pra saber por que foram, eu preciso conversar com eles."
 
     if st_incidente_sabado:
         "{i}Você lembra do sábado no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}"
@@ -61,12 +61,11 @@ label st_04_preparacao:
     # À mesa: Tainá escreve ao lado, Lorena acompanha de pé.
     hide st_mentora
     hide st_qualidade
-    with dissolve
     $ advance_minutes(40)
     scene bg startup_coworking_chegada
     show st_qualidade thinking at st_lugar("atras")
     show st_mentora sentada at st_lugar("lado")
-    with corte_de_plano
+    with passa_o_tempo
     "{i}Vocês sentam na ponta da mesa comprida. [NOME_ST_MENTORA] abre o caderno numa página em branco e passa a caneta para você.{/i}"
 
     menu (tipo="trabalho", questao="st_d04_roteiro"):
@@ -103,7 +102,6 @@ label st_04_preparacao:
     play sound "audio/effects/xicara_cafe.ogg"
     hide st_mentora
     hide st_qualidade
-    with dissolve
     $ cam25_corta()
     scene bg startup_coworking_manha
     show st_qualidade neutral at planos_posicao(right_zoom)
@@ -114,11 +112,11 @@ label st_04_preparacao:
     menu (tipo="conversa"):
         "Na copa, o que você faz?"
 
-        "Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista.":
+        "Aceita um café antes da entrevista, [NOME_ST_MENTORA]?":
             $ add_friendship_point("st_mentora", 1)
             st_mentora "Ah, obrigada! Sem açúcar, por favor. Eu trabalhei em atendimento de banco, lá a gente aprende a tomar café de qualquer jeito."
 
-        "Pergunto à [NOME_ST_QUALIDADE] qual avaliação mais a marcou.":
+        "[NOME_ST_QUALIDADE], qual avaliação mais mexeu com você?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade thinking at planos_posicao(right_zoom)
             st_qualidade "A de uma estudante que desinstalou porque achou que tinha perdido dinheiro. E ela não tinha perdido nada, foi o app que mostrou o gasto duas vezes."

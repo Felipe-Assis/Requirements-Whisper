@@ -64,7 +64,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
     default chamado_id = "48213"
     $ tam = 34 if texto_maior_ativo() else 28
     $ registros = co_farol_registros if etapa == "reabertura" else co_farol_amostra
-    add Solid("#000000cc")
+    add PAINEL_VEU
     key "game_menu" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
     key "K_n" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
     frame:
@@ -289,7 +289,7 @@ label co_oficina_resolucao_bancada:
         call co_limite_convite from _co_oficina_limite_convite
         jump co_oficina_resolucao_bancada
     if co_farol_testes_prontos():
-        co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
+        co_dev "Os quatro casos dessa versão passaram. Só mudou o chamado que a gente escolheu e, quando a RN-07 rodou, apareceu o texto com “sistema” como autor. Vou mandar esse ensaio em anexo pra Ingrid."
     elif not co_farol_reproduzido:
         co_dev "Guardei os resultados. Falta rodar o fechamento antigo pra comparar. Vou anotar isso e os outros casos que faltam no anexo. Agora vamos pro PR."
     else:
@@ -301,7 +301,7 @@ label co_oficina_perfis:
     $ renpy.dynamic("rw_audio_activity_before")
     $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_iniciar()
-    co_qualidade "Agora tente a operação por fora da tela: Edson em chamado alheio, atendente em outro setor e atendente na trilha. Quero ver a recusa e quem tentou."
+    co_qualidade "Agora tente por fora da tela. O Edson consegue abrir o chamado de outra pessoa? E o atendente, consegue entrar em outro setor ou ver a trilha? Quero ver se recusa e se registra quem tentou."
     $ co_farol_perfis_abertos = True
     $ rw_audio_activity = True
     window hide
@@ -309,9 +309,9 @@ label co_oficina_perfis:
     window auto
     $ rw_audio_activity = rw_audio_activity_before
     if all(co_farol_testes.get(caso) == "passou" for caso, titulo in CO_FAROL_PERFIS):
-        co_qualidade "Barrado nas três, e as três ficaram no registro. Mas isso é aqui na bancada. A regressão da RFC ainda tem o roteiro dela."
+        co_qualidade "Aqui na bancada o sistema barrou as três tentativas e registrou cada uma. Para a regressão da RFC, ainda precisamos seguir o roteiro que foi preparado para ela."
     else:
-        co_qualidade "A bancada ainda tem uma permissão sem prova ou permitida indevidamente. Registrei isso no anexo. Vamos continuar a revisão da RFC."
+        co_qualidade "Ainda tem uma permissão que a gente não conferiu ou que deixou passar quem não devia. Anotei isso no anexo. Vamos continuar a revisão da RFC."
     return
 
 label co_oficina_reabertura:
@@ -327,7 +327,7 @@ label co_oficina_reabertura:
     $ rw_audio_activity = rw_audio_activity_before
     if co_farol_resumo()["reaberto"]:
         co_solicitante "Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar."
-        co_supervisora "É o retorno de uso que eu preciso. Guardar o relato não significa que alguém já corrigiu a VPN. A equipe vai conferir com você."
+        co_supervisora "Era disso que eu precisava, saber como foi quando você tentou usar. A gente anotou o que aconteceu, mas ainda precisa conferir com você se a VPN foi corrigida."
     else:
         co_supervisora "Dessa vez nenhum chamado foi reaberto. O que o [NOME_CO_SOLICITANTE] contou fica no roteiro, e no anexo a gente vê o que falta testar."
     return

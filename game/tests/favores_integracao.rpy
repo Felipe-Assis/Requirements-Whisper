@@ -73,7 +73,7 @@ testsuite favores_integracao:
             del renpy._rw_fi_prefs
 
     testcase mapa_so_oferece_etapas_abertas_na_semana:
-        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar", "copa_aterro:combinar", "pagina_joice:preparar"}
+        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar", "copa_aterro:combinar", "pagina_joice:preparar", "robo:preparar"}
         assert eval not [o for o in im_opcoes(3, todas=True) if o["acao"] == "favor" and o["alvo"] == "concurso_joice:preparar"]
         assert eval not favores_aceitos
 
@@ -83,7 +83,7 @@ testsuite favores_integracao:
         $ im_iniciar(2)
         assert eval not [o for o in im_opcoes(2, todas=True) if o["acao"] == "favor"]
         assert eval not [p for p in im_pois(2) if p["id"].startswith("favor_")]
-        assert eval len(MAPA_LUGARES) == 18
+        assert eval len(MAPA_LUGARES) == 19
         assert eval not im_validar_mapa()
         assert eval not im_validar_dados(rota)
 

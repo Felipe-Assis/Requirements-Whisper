@@ -115,7 +115,7 @@ testsuite evolucao_favores_01_05:
         assert eval not any("legenda" in (h.what or "") for h in _history_list)
 
     testcase mostra_continuidade_primeiro_cartão_segue_a_ordem:
-        parameter caso = [("problema", "nem precisa gritar"), ("tentativa", "cola uma frase embaixo"), ("resultado", "duas de quantas")]
+        parameter caso = [("problema", "já dá pra ler o primeiro cartão"), ("tentativa", "cola uma frase embaixo"), ("resultado", "duas de quantas")]
         $ rw_ef_preparar("mostra", "continuidade", 7, {"ordem": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -155,7 +155,7 @@ testsuite evolucao_favores_01_05:
         run Jump("rw_ef_chamar")
         advance until screen "favor_folha"
         click id "favor_voltar"
-        advance until "Não sobrou ponto pra completar"
+        advance until "Não tenho mais ponto pra te dar"
         assert eval not favor_historia_valor("prova", "nota_revisada")
         advance until screen "choice"
         assert eval rw_ef_menu_tem("Aceitar a lembrança")
@@ -247,6 +247,16 @@ testsuite evolucao_favores_01_05:
         advance until screen "choice"
         click "Fizeram, cada um no seu canto"
         advance until "continua aqui na mesa: Passe da edição da mostra"
+
+    testcase feira_receita_so_muda_quando_o_recado_chega_a_nair:
+        parameter contou = [False, True]
+        $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "receita"})
+        $ gente_marcar("receita_guto")
+        if eval contou:
+            $ gente_marcar("receita_nair")
+        run Jump("rw_ef_chamar")
+        advance until "mancha"
+        assert eval ("Escrevi os quarenta minutos" if contou else "ainda tô procurando") in rw_ef_fala()
 
     testcase feira_retorno_luminária_devolvida_risca_a_linha:
         $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "luminaria"})

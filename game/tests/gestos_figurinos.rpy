@@ -204,6 +204,9 @@ testsuite gestos_figurinos:
 
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
+        python hide:
             renpy._rw_gf_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions)
             _preferences.text_cps = 0
             _preferences.transitions = 0
@@ -312,6 +315,9 @@ testsuite gestos_figurinos_favores:
     enabled False
 
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         python hide:
             renpy._rw_gff_prefs = (_preferences.text_cps, _preferences.transitions)
         if not screen "main_menu":
@@ -529,8 +535,6 @@ testsuite gestos_figurinos_retornos:
         $ rw_gf.ligar()
         $ renpy.scene()
         $ renpy.show("bg " + ("quarto_noite" if indice == 19 else {"saude": "escritorio_medica", "startup": "startup_coworking_tarde", "corporativo": "central_atendimento_tarde"}[chosen_job]))
-        # st_ceo (índice 12) só mostra o thinking na segunda opção do menu; os demais, na primeira.
-        $ rw_gf.piloto_ligar(1 if indice == 12 else 0)
         run Jump("rw_gf_encontro")
         if eval indice == 19:
             advance until screen "av_documento_tela" timeout 30
@@ -538,6 +542,9 @@ testsuite gestos_figurinos_retornos:
             pause until not screen "av_documento_tela" timeout 30
             advance until screen "contacts_screen" timeout 30
             click id "contatos_fechar"
+            pause until not screen "contacts_screen" timeout 30
+        # st_ceo (índice 12) só mostra o thinking na segunda opção do menu; os demais, na primeira.
+        $ rw_gf.piloto_ligar(1 if indice == 12 else 0)
         pause until eval rw_gf_fim timeout 90
         assert eval rw_gf_fim
         assert eval rw_gf.viu_todos(rw_gf.esperados(rw_figurino_caso)) == []

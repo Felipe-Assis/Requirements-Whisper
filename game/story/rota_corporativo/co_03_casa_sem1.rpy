@@ -7,14 +7,13 @@ label co_03_casa_sem1:
     if im_retorno_apresentado(1):
         $ time_at_least(19, 10)
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Sexta à noite. Em casa, você pensa no primeiro dia: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"
     else:
         $ set_time(19, 30)
 
-        play music music_streets_focused fadein 1.5
         scene bg transito_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         play sound "audio/effects/bus.ogg"
         "{i}Sexta-feira. O ônibus anda devagar pela avenida, e você repassa a semana.{/i}"
@@ -26,7 +25,6 @@ label co_03_casa_sem1:
             call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada
 
 
-    play music music_home_reflecting fadein 2.0
     scene bg cozinha_noite
     with fade
 
@@ -35,22 +33,22 @@ label co_03_casa_sem1:
     show npc_roommate mesa at cozinha_mesa_rafa
     with corte_de_plano
     npc_roommate "E aí! Primeira semana em empresa grande, hein? Me conta, é só reunião mesmo?"
-    call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
     # Rafa se levanta para o café: volta o plano aberto, com ele de pé perto da geladeira.
     scene bg cozinha_noite
     show npc_roommate base_thinking at compasso_posicao(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     npc_roommate "De madrugada? Que horror!"
     "\"Uma mudança pequena no fechamento já zerou um relatório da diretoria. O formulário até parece pouco.\""
     show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
+    call escolher_nome_rafael from _co03_nome_rafael
+    call convivencia_trocar_contato("npc_roommate")
     hide npc_roommate
-    with dissolve
     $ advance_minutes(30)
 
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}No quarto, você abre o notebook e revisa as anotações da semana.{/i}"
     scene bg quarto_noite_mesa
@@ -105,16 +103,10 @@ label co_03_casa_sem1:
 
     stop music fadeout 1.5
     # A última imagem da semana: Resolvido, com a solução em branco.
-    scene black
-    show ultima_imagem co_1
-    with fade
 
-    window hide
-    pause 1.0
-    window show
-
-    "Fim da Semana 1"
-    scene black
+    call fecha_semana("co_1") from _fecha_co_03_casa_sem1
+    "{i}Fim da Semana 1{/i}"
+    hide ultima_imagem
     with dissolve
 
     return

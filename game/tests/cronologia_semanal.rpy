@@ -17,8 +17,9 @@ testsuite cronologia_semanal:
     testcase fase_saude_no_historico_apos_carregar:
         parameter caso = [(4, "_scene_13_retorno_casa_sem3", "Arquitetura", "desenhar a arquitetura"), (8, "_scene_19_testes_seguranca", "Implantação", "implantar o sistema")]
         $ chosen_job = "saude"
-        # O momento curto da semana tem suíte própria (temas_restantes).
-        $ momentos_vistos = ["pudim"]
+        # Os momentos curtos e as ligações têm suíte própria (temas_restantes, evo_ligacoes).
+        $ momentos_vistos = ["pudim", "outra_vaga"]
+        $ ligacoes = {lid: "atendida" for lid in LIGACOES}
         # O convite da semana 7 também (rede).
         $ rede_convite = "depois"
         run Jump(caso[1])
@@ -93,11 +94,13 @@ testsuite cronologia_semanal:
 
     testcase registros_do_tunel_repetem_o_dia_da_mensagem:
         parameter sabado = [True, False]
+        parameter ao_vivo = [True, False]
         $ chosen_job = "startup"
-        if eval sabado:
-            $ st_incidente_sabado = True
+        $ st_incidente_sabado = sabado
+        $ st_horario_ao_vivo = ao_vivo
         run Jump("im_startup_s3_conversar_st_techlead")
         advance until "lanche de R$ 7"
+        assert eval any(("bloquinho da conversa na escada" if ao_vivo else "sua mensagem da semana passada") in h.what for h in _history_list)
         assert eval ("Sábado, 19h40" if sabado else "Sexta, 19h40") in renpy.get_screen("say").scope["what"]
 
     testcase montagem_da_loja_e_onibus:
@@ -106,18 +109,33 @@ testsuite cronologia_semanal:
         $ st_d17_exclusao = conta
         run Jump("st_18_lancamento")
         advance until screen "choice"
-        click id "choice_opcao_0"
+        click id "choice_opcao_2"
         if eval conta:
             advance until "Às 16h, a loja do Google aprova"
         else:
             advance until "Davi termina o ajuste no fim da tarde"
         assert eval not show_clock
-        advance until "Quarta, às 8h, chega ao resto"
+        advance until "antes do almoço de quarta"
         assert eval not show_clock
         advance until "Quarta-feira, meio-dia"
-        assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_tarde")
+        assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_manha")
+        # O plantão, a frase de ajuda e o ponto de ônibus ficam antes da quinta.
+        advance until screen "choice"
+        click "Me conta passo a passo. Vou repetir aqui."
+        advance until screen "st_plantao_repetir"
+        click id "app_excluir_AL-18"
+        click id "app_cancelar"
+        click id "st_plantao_decidir"
+        advance until screen "choice"
+        click "Corrigir hoje e repetir os mesmos testes."
+        advance until screen "st_letra_monta"
+        click id "st_letra_mandar"
+        advance until screen "st_plantao_bia"
+        click id "st_plantao_devolver"
+        advance until screen "st_letra_bia"
+        click id "st_letra_ficar"
         advance until "Quinta-feira, 14h20"
-        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg transito_tarde")
+        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg onibus_dia")
         assert eval im_dados(8)["inicio"] == (13, 30) and im_fim == (17, 0)
 
     testcase revisao_de_sexta:

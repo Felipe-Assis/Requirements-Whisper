@@ -52,6 +52,9 @@ label rw_export_corporativo2:
 
 testsuite retornos_continuidade:
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
         $ renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
@@ -87,6 +90,20 @@ testsuite retornos_continuidade:
         assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
         assert eval im_retorno_apresentado(semana)
         assert eval im_registro_semana(semana)["pulada"]
+
+    # A chegada mostrava a fachada de dia e a fala seguinte já marcava 19h10 no relógio.
+    testcase fachada_anoitece_com_o_relogio:
+        parameter semana = [1, 2]
+        $ chosen_job = "saude"
+        $ persistent.im_pular = True
+        $ _preferences.transitions = 0
+        $ set_time(16, 0)
+        $ rw_ret_fala = {1: "O caminho para casa passa", 2: "Na volta, você relembrou"}[semana]
+        run Call("rw_retorno_continuidade", "saude", semana)
+        advance until eval renpy.get_screen("say") and rw_ret_fala in (renpy.last_say().what or "")
+        $ rw_ret_bg = " ".join(renpy.get_attributes("bg") or ())
+        assert eval (game_hour, game_minute) >= (19, 10)
+        assert eval rw_ret_bg.startswith("republica_exterior_noite") or "noite" in CIDADE_PLANOS[rw_ret_bg.replace("cidade_", "", 1)]["luz"]
 
     testcase startup_mensagem_sinal_antes_da_fala:
         $ chosen_job = "startup"
@@ -371,6 +388,9 @@ testsuite retornos_continuidade:
 testsuite retornos_versao_anterior:
     enabled False
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"

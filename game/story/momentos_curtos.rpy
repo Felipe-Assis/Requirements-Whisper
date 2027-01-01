@@ -3,8 +3,9 @@
 # de hoje (2), o pudim (3), a fórmula (passagem para a 5) e o aviso (caminho da 6). Entram em
 # im_ponto_parada, por onde as três rotas passam mesmo com o tempo livre pulado; mudei de número
 # entra na noite em casa da semana 2.
-# Nenhum tem resposta certa nem recompensa, e nenhum mexe no relógio. Só a louça volta depois: o
-# epílogo mostra o que ficou no papel (papel_louca). momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional).
+# Nenhum tem resposta certa nem recompensa, e o dia e a hora de cada um valem só na cena. Só a louça volta depois: o
+# epílogo mostra o que ficou no papel (papel_louca). momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional)
+# e as ligações de domingo (story/ligacoes.rpy, story/vo.rpy).
 
 default momentos_vistos = []
 default momento_pudim = {}
@@ -31,10 +32,18 @@ init python:
             (525, 320), letreiro_texto(noticia, 410, 230, 50, "#42382d"),
             (525, 580), letreiro_texto(recado, 410, 60, 44, "#77706a", uma_linha=True)))
 
+# Os dois de sábado vêm antes do encontro com Joice, que pode ser no domingo.
+label momentos_do_sabado(semana):
+    $ renpy.dynamic(show_clock=False)
+    if semana == 3 and momento_falta("pudim"):
+        call momento_o_pudim from _momento_o_pudim
+    elif semana == 5 and momento_falta("aviso"):
+        call momento_o_aviso from _momento_o_aviso
+    return
+
 label momentos_da_semana(semana):
     $ renpy.dynamic("momento_relogio")
     $ momento_relogio = show_clock
-    # A hora do jogo ainda é a do fim da cena anterior: o relógio só atrapalharia.
     $ show_clock = False
     if semana == 1 and momento_falta("lista"):
         call momento_a_lista from _momento_a_lista
@@ -42,21 +51,26 @@ label momentos_da_semana(semana):
         call momento_tres_mangas from _momento_tres_mangas
     elif semana == 2 and momento_falta("louca"):
         call momento_louca_de_hoje from _momento_louca_de_hoje
-    elif semana == 3 and momento_falta("pudim"):
-        call momento_o_pudim from _momento_o_pudim
+    elif semana == 3 and not ligacao_cede("vo_s3"):
+        call ligacao_vo_s3 from _momento_ligacao_vo
     elif semana == 4 and momento_falta("formula"):
         # O mar vira o mês mesmo quando a conversa de Rafa fica para o domingo seguinte.
         call mar_virada from _momento_mar_virada
         if recados_cabe(de="npc_roommate"):
             call momento_a_formula from _momento_a_formula
     elif semana == 5:
-        if momento_falta("aviso"):
-            call momento_o_aviso from _momento_o_aviso
+        if not ligacao_cede("rafa_s5"):
+            call ligacao_rafa_s5 from _momento_ligacao_rafa
         # Com a semana 4 cheia de conversa, Rafa escreve no domingo seguinte.
         if momento_falta("formula"):
             call momento_a_formula from _momento_a_formula_s5
-    elif semana == 6 and not cartaz_sopa_visto and joice_conhece():
-        call cartaz_sopa from _cartaz_sopa
+    elif semana == 6:
+        if current_route() == "saude" and not ligacao_cede("cesar_s6"):
+            call ligacao_cesar_s6 from _momento_ligacao_cesar
+        if not cartaz_sopa_visto and joice_conhece():
+            call cartaz_sopa from _cartaz_sopa
+    elif semana == 7 and current_route() == "startup" and not ligacao_cede("vinicius_s7"):
+        call ligacao_vinicius_s7 from _momento_ligacao_vinicius
     $ show_clock = momento_relogio
     return
 
@@ -65,11 +79,13 @@ label momentos_da_semana(semana):
 
 # Também é por aqui que quem foi direto ao currículo conhece os dois papéis.
 label momento_a_lista:
+    $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ momento_marcar("lista")
     $ cam25_corta()
     scene bg cozinha_noite
     $ geladeira_prende("noite")
-    with dissolve
+    with fade
     show screen geladeira_papeis(("lista", "escala"), cafe=True)
     with dissolve
     "{i}Domingo à noite, na cozinha. A lista de compras ganhou café e continua presa por cima da escala da louça.{/i}"
@@ -77,7 +93,7 @@ label momento_a_lista:
     hide screen geladeira_papeis
     $ geladeira_solta()
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -85,17 +101,19 @@ label momento_a_lista:
 
 # O nome do label e a marca "mangas" vêm da primeira versão da cena e continuam nos saves.
 label momento_tres_mangas:
+    $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 40))
     $ momento_marcar("mangas")
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
+    joice "(mensagem) oii, pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho"
     $ papo_guardar("joice", "chega:joice_blusa", foto="images/momentos/blusa_parada.webp")
-    joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
+    joice "(mensagem) parada eu sou uma modelo. Aí fui me mexer e pronto 😅"
     $ papo_guardar("joice", "joice_blusa:2", foto="images/momentos/blusa_braco.webp")
     window hide
     call screen momento_foto
@@ -104,18 +122,17 @@ label momento_tres_mangas:
         "O que você responde a Joice?"
         "O que mudou de uma pra outra?":
             $ papo_responder("joice", "joice_blusa:eu", _("O que mudou de uma pra outra?"))
-            joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+            joice "(mensagem) a velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto"
             $ papo_guardar("joice", "joice_blusa:3")
-        "Solta aí atrás e experimenta de novo.":
-            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo."))
-            joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+        "Solta aí atrás e experimenta de novo":
+            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo"))
+            joice "(mensagem) soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
             $ papo_guardar("joice", "joice_blusa:3")
-    joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
+    joice "(mensagem) vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado"
     $ papo_guardar("joice", "joice_blusa:4")
     hide joice
-    with dissolve
     scene black
-    with dissolve
+    with fade
     return
 
 # As duas fotos de Joice. Dá para responder sem achar o ponto que abriu.
@@ -255,6 +272,8 @@ screen momento_contatos():
 # ---------------- semana 2: a louça de hoje ----------------
 
 label momento_louca_de_hoje:
+    $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ momento_marcar("louca")
     $ renpy.dynamic("rw_audio_moment")
     $ rw_audio_direct("pia_louca")
@@ -262,7 +281,7 @@ label momento_louca_de_hoje:
     scene bg cozinha_noite
     $ geladeira_prende("noite")
     show npc_roommate base_positive at planos_pessoa(1010, 1230, 0.74)
-    with dissolve
+    with fade
     "{i}Domingo à noite. [NOME_NPC_ROOMMATE] está na pia, lavando a própria caneca, com espuma até o pulso. O resto da louça ainda não tem dono.{/i}"
     menu:
         "{i}Você olha a escala, embaixo da lista de compras. Desta vez, pergunta.{/i}"
@@ -307,7 +326,7 @@ label momento_louca_de_hoje:
     $ geladeira_solta()
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -333,11 +352,13 @@ init python:
             renpy.restart_interaction()
 
 label momento_o_pudim:
+    $ cena_dia("sabado")
+    $ cena_hora(12, 30)
     $ momento_marcar("pudim")
     $ momento_pudim = {"vez": 0, "quem": "", "mov": 0}
     $ cam25_corta()
     scene bg bandejao_universitario_tarde_ocupado
-    with dissolve
+    with fade
     "{i}No sábado, você almoça no bandejão com Ana, Beto e um colega de turma. Quando as bandejas já estão vazias, ele apoia o celular no copo, virado para a mesa.{/i}"
     "Colega" "Esse é o Rachaí, ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo pra uma IA."
     "Colega" "São quatro almoços de vinte reais e um pudim de oito. Fala pra ele quem comeu o pudim."
@@ -355,7 +376,7 @@ label momento_o_pudim:
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
     "Colega" "Pra dividir igual, entre nós quatro, ele serve. Mas pra passar pra outras pessoas eu ia ter que ler o que ele fez, e eu não li nada."
     scene black
-    with dissolve
+    with fade
     return
 
 screen momento_pudim_mesa():
@@ -438,10 +459,12 @@ screen momento_pudim_mesa():
 # ---------------- passagem para a semana 5: a fórmula ----------------
 
 label momento_a_formula:
+    $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 30))
     $ momento_marcar("formula")
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Domingo à noite. O celular vibra em cima da mesa.{/i}"
     call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem
     show npc_roommate portrait at retrato_remoto
@@ -462,17 +485,19 @@ label momento_a_formula:
             $ papo_guardar("npc_roommate", "rafa_formula:3")
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 
 # ---------------- caminho da semana 6: o aviso ----------------
 
 label momento_o_aviso:
+    $ cena_dia("sabado")
+    $ cena_hora(9, 30)
     $ momento_marcar("aviso")
     $ cam25_corta()
     scene bg campus_sala_dia
-    with dissolve
+    with fade
     "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
     $ foto_codigo = "rede"
     "Estudante" "Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!"
@@ -492,11 +517,11 @@ label momento_o_aviso:
         "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
     scene bg campus_sala_quadro
     $ momento_mural_novo(False)
-    with dissolve
+    with corte_de_plano
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
     scene black
-    with dissolve
+    with fade
     return
 
 # A primeira ida à faculdade depois que a mudança de horário da copa foi publicada de verdade.
@@ -505,7 +530,7 @@ label momento_mural_copa:
         return
     $ momento_marcar("mural_copa")
     $ cam25_corta()
-    scene expression ("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
+    $ cenario_mostrar("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
     $ momento_mural_novo(True)
     with dissolve
     if im_semana_atual == 6:

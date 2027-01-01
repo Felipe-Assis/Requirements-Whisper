@@ -79,10 +79,10 @@ init python:
         base = {"linhas_perdidas": 0, "chamados_abertos": 0, "pendencia": None}
         if reversao == "restauracao":
             base["linhas_perdidas"] = CO_JANELA_LINHAS_ROTINA
-            base["pendencia"] = ("co_legado", _("Reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir na trilha. Hoje eles estão fechados, mas sem a linha de quem fechou."))
+            base["pendencia"] = ("co_legado", _("Vou reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir a trilha. Eles estão fechados, mas falta a linha que diz quem fechou."))
         elif reversao == "pausa":
             base["chamados_abertos"] = CO_JANELA_CHAMADOS_PAUSA
-            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão, e dez esperaram a rodada das quatro. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
+            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão e dez esperaram a rodada das quatro. No próximo ensaio vamos testar a reversão pela marca para ver se ainda precisamos pausar."))
         elif reversao == "marca":
             base["pendencia"] = ("co_legado", _("A marca id_carga entra em toda carga futura. Ela só desfaz inserção: se a carga um dia atualizar linha antiga, a marca não basta."))
         return base
@@ -135,15 +135,15 @@ init python:
     def co_fila_fala_edson(ids):
         r = co_fila_simular_ordem(ids)
         if ids.index("48301") < ids.index("48303"):
-            return _("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
-        return _("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+            return __("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return __("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
         for c in CO_FILA_CHAMADOS:
             prazo = c["chegada"] + c["prazo"]
-            limite = (_("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else _("prazo no dia seguinte"))
-            linhas.append(_("{id} · {prio} · chegou {h} · {limite} · {titulo}").format(
+            limite = (__("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else __("prazo no dia seguinte"))
+            linhas.append(__("{id} · {prio} · chegou {h} · {limite} · {titulo}").format(
                 id=c["id"], prio=__(CO_FILA_PRIORIDADES[c["prioridade"]]), h=co_fila_hora(c["chegada"]),
                 limite=limite, titulo=__(c["titulo"])))
         return "\n".join(linhas)
@@ -152,9 +152,9 @@ init python:
         r = co_fila_simular(regra)
         ordem = ", ".join(c["id"] for c in r["ordem"])
         if not r["atrasados"]:
-            return _("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
+            return __("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
         c = next(c for c in CO_FILA_CHAMADOS if c["id"] == r["atrasados"][0])
-        return _("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
+        return __("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
             ordem=ordem, id=c["id"], titulo=__(c["titulo"]), m=r["atraso_max"])
 
     def co_triagem_comparar():
@@ -186,14 +186,14 @@ init python:
         if pri["atrasados"] and not prazo["atrasados"]:
             return __("Na amostra da fila de sábado, comparei dois desempates. Pela hora de chegada, o {id} terminou {m} min depois do prazo. Pelo prazo mais curto, todo mundo ficou a tempo.").format(
                 id=pri["atrasados"][0], m=pri["atraso_max"])
-        return _("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
+        return __("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
             a=", ".join(c["id"] for c in pri["ordem"]), b=", ".join(c["id"] for c in prazo["ordem"]))
 
     def co_triagem_observacoes(escolha):
         """Devolutiva da triagem por ideia da folha de IA: tipo_erro vale para qualquer escolha;
         conferencia só quando uma sugestão ordenou a fila."""
         t = co_triagem_comparar()
-        obs = {"tipo_erro": _("Na amostra de {n} chamados, as duas sugestões acertaram {k}. A A deixou passar {pa} urgentes sem alarme falso; a B achou os {u} urgentes e deu {fb} alarmes falsos.").format(
+        obs = {"tipo_erro": __("Na amostra de {n} chamados, as duas sugestões acertaram {k}. A A deixou passar {pa} urgentes sem alarme falso; a B achou os {u} urgentes e deu {fb} alarmes falsos.").format(
             n=t["total"], k=t["a"]["acertos"], pa=t["urgentes"] - t["a"]["urgentes_achados"],
             u=t["urgentes"], fb=t["b"]["alarmes_falsos"])}
         obs["tipo_erro"] += " " + {"a": _("Escolhi a A."), "b": _("Escolhi a B e conferi à mão os cinco que ela marcou."),
@@ -228,12 +228,12 @@ init python:
         if av["status"] == "consistente":
             texto = _("Os sete casos passaram numa cópia, não na produção inteira. Falta ver o relatório mensal da diretoria com a rotina nova. Eu confiro na primeira virada de mês.")
         elif av["status"] == "pendente":
-            texto = _("A bancada deixou casos sem comprovar: {casos}. Eu conferiria isso antes de pedir a próxima janela.").format(
+            texto = __("A bancada deixou casos sem comprovar: {casos}. Eu conferiria isso antes de pedir a próxima janela.").format(
                 casos="; ".join(__(p) for p in av["pendencias"][:2]))
         elif av["status"] == "revisao":
             texto = _("A bancada registrou uma falha crítica. A correção vem antes de qualquer pedido de nova janela.")
         else:
-            texto = _("A bancada não entrou na demonstração. Sem ela, o que vale é o relato da janela, e relato não prova o que a cópia faria.")
+            texto = _("A gente não mostrou a bancada na demonstração. Eu tenho o relato da janela, mas como é que eu vou comprovar o que aconteceria na cópia só com isso?")
         itens.append(("co_qualidade", texto))
         return itens
 
@@ -248,7 +248,7 @@ label co_ensaio_registro:
 
     if co_ensaio_papel == "descanso" or not co_ensaio_papel:
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Em casa, você recebe a mensagem de [NOME_CO_QUALIDADE]: \"Carga ok na segunda rodada. Testamos a reversão de dois jeitos. Restaurar a tabela apagou 14 linhas da rotina das 72 h, que grava na mesma tabela. Apagar pela marca da carga não apagou nenhuma. O roteiro da janela fica com a marca.\"{/i}"
         $ co_ensaio_reversao = "marca"
         $ co_ensaio_decidido_por = "equipe"
@@ -257,7 +257,7 @@ label co_ensaio_registro:
     if co_ensaio_papel == "rollback":
         scene bg compasso_escritorio_telas_noite
         show co_legado mesa_neutral at corp_mesa(980, 205, 0.46)
-        with corte_de_plano
+        with fade
         $ cam25_foco(0.51, y=0.34, z=1.14)
         "{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}"
         co_legado "Eu escrevi os dois e só confio em um. Não vou dizer qual, olha o registro e me fala."
@@ -281,7 +281,7 @@ label .abrir:
             if co_ensaio_papel == "rollback":
                 co_legado "Belém tinha servidor próprio em 2009, e eu devia ter lembrado de pedir a cópia."
             else:
-                co_qualidade "O ensaio não prova nada sobre o que ele não leu. Filial sem cobertura entra na RFC como risco aberto."
+                co_qualidade "Se os dados dessa filial não vieram na cópia, a gente não testou esse caso. Vou deixar o risco em aberto na RFC."
             jump .abrir
 
         "A reversão A: restaurar a tabela de antes da carga." if "restauracao" not in co_ensaio_dados_vistos:
@@ -346,7 +346,7 @@ label co_janela_reversao:
         co_legado "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
         "{i}A restauração levou seis minutos. Como a rotina estava parada, nenhum fechamento automático sumiu.{/i}"
-        co_qualidade "A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro."
+        co_qualidade "A pausa funcionou. Só que os chamados de senha vão se acumular na fila da central até a rotina rodar às quatro."
     else:
         "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
     return
@@ -362,7 +362,7 @@ label co_acompanhamento_cena:
         co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e os outros dez esperaram a rodada das quatro. Foi combinado, eu sei, mas tem custo."
 
     if co_ensaio_reversao:
-        co_qualidade "Isso aqui fica em aberto, e cada coisa tem dono."
+        co_qualidade "Vou deixar essas pendências em aberto e anotar quem ficou de resolver cada uma."
         $ _co_itens = co_acompanhamento()
         $ _co_i = 0
         while _co_i < len(_co_itens):
@@ -468,7 +468,7 @@ label .fim_fila:
     $ _co_tv = False
     if co_retro_aula_aplicada("fila"):
         co_supervisora "Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila."
-    co_supervisora "Com regra de fila você tá decidindo quem espera. Quando dois chamados empatam, alguém escolhe o desempate, mesmo sem saber que escolheu."
+    co_supervisora "Quando dois chamados empatam, qual deles fica esperando? Mesmo que você nem pense nisso, a regra que você escolheu pra fila já decide o desempate."
     $ _co_obs = co_fila_observacao()
     if _co_obs:
         $ _co_novo = co_retro_aplicar("fila", _co_obs, {"desempate": _co_obs}, {"retrospectiva": "fila", "regras": list(co_retro_fila_regras)})

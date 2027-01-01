@@ -1,26 +1,26 @@
 {
-  "versao": "1.8.0-trilhas",
-  "pasta": "X:\\Releases\\Requirements-Whisper\\1.8.0-trilhas",
+  "versao": "2.0.0",
+  "pasta": "X:\\Releases\\Requirements-Whisper\\2.0.0 (web: 2.0.0-1)",
   "pacotes": [
     {
-      "arquivo": "TheRequirementsWhisperer-1.8.0-trilhas-linux.tar.bz2",
-      "bytes": 1518990622,
-      "sha256": "926244cc94b32b2ddd07152a00b1e04d46aa676afc78c2733b18b2ae1ca329e3"
+      "arquivo": "TheRequirementsWhisperer-2.0.0-linux.tar.bz2",
+      "bytes": 2253079642,
+      "sha256": "e35531af4bbb3d3fb210e8d4031f39071771aedbaa8be6ffa82dbbe3a9e9ea34"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-1.8.0-trilhas-mac.zip",
-      "bytes": 1585418138,
-      "sha256": "dd84d5471f6150fc177f8ade9ee3a5a678c2b316ce4f2edd3c1e382121c007bf"
+      "arquivo": "TheRequirementsWhisperer-2.0.0-mac.zip",
+      "bytes": 2318871480,
+      "sha256": "1cdaad3bd195668e530d2371396ba3679c32d99995a98aadb7e2dac2ac1d16bd"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-1.8.0-trilhas-web.zip",
-      "bytes": 394765364,
-      "sha256": "faf90ee68953aa40690e360136ceda1b6713f10c207f19a0a1f87b4dbc58da34"
+      "arquivo": "TheRequirementsWhisperer-2.0.0-1-web.zip",
+      "bytes": 458459706,
+      "sha256": "9b2386bb78b31353bf63c55e741bb2838506dd716af32f61abfe408e434a24ce"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-1.8.0-trilhas-win.zip",
-      "bytes": 1576531086,
-      "sha256": "51ce13db33ad4169c8c260a11b9994fc15e7d710199a0b2d5e26e57f93204083"
+      "arquivo": "TheRequirementsWhisperer-2.0.0-win.zip",
+      "bytes": 2309677452,
+      "sha256": "baac63576d89cfd73d1079eb28017c5815217a02b134102412b3384a46ab720f"
     }
   ]
 }

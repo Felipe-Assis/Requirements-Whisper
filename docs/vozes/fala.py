@@ -59,7 +59,7 @@ def sinal(frase):
     return "q" if achou and len(final[achou.start():].split()) > 1 and set(final[:achou.start()].split()) <= ANTES else "?"
 
 
-def dirige(trechos, tags):
+def dirige(trechos, tags, sem_grito=False):
     """Uma entrada por frase, com o grupo de tags no começo dela. A tag vale só para a própria frase."""
     saida, gritou = [], False
     for emocao, texto in trechos:
@@ -68,7 +68,7 @@ def dirige(trechos, tags):
         for frase in frases(para_voz(re.sub(r"[,;:]\s*$", ".", texto))):
             tipo = sinal(frase)
             # Exclamação íntima: tem emoção, mas não projeta a voz. Dois gritos na mesma fala levam a voz ao falsete.
-            if tipo == "!" and (baixo or gritou or len(sem_marcas(frase).split()) > GRITO):
+            if tipo == "!" and (sem_grito or baixo or gritou or len(sem_marcas(frase).split()) > GRITO):
                 tipo = "i"
             gritou = gritou or tipo == "!"
             grupo = "" if emocao == NEUTRA else tags[tipo].format(emocao=emocao)

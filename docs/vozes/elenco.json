@@ -48,8 +48,8 @@
     "favor_guto": {
       "nome": "Guto",
       "matriz": "matrizes/favor_guto.flac",
-      "sha256": "ffb58037ebc35bc6eb5cec2a48ec9edc08f6c26eca4c86333813bb06f90bafed",
-      "texto_matriz": "Eu vim só ler um capítulo, aí um pombo começou a fiscalizar meu lanche. Tô tentando negociar sem abrir o pacote. Mandar um áudio pro grupo errado, torcer pra ninguém ouvir e receber uma resposta de seis minutos.",
+      "sha256": "fe204023705692421ceff42e24d6c8c9b4cec58a400283f2551e85e1e54bd954",
+      "texto_matriz": "Gente, vieram nove pessoas e eu fiz comida pra seis! Eu contei de novo ali na cozinha e continuou dando nove.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_guto/base_neutra.wav",
@@ -59,6 +59,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_guto/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 5004784710258047432
         }
       },
       "idade_aparente": 28,
@@ -73,8 +81,8 @@
     "joice": {
       "nome": "Joice",
       "matriz": "matrizes/joice.flac",
-      "sha256": "c1634f4302a7b0037fda99b90d8f52b204e0a91f2c93f44cf83b217e50912810",
-      "texto_matriz": "Lembra que eu tava tentando fazer tudo? Hoje eu trouxe uma lista menor. Não virei uma pessoa organizada de repente, só tirei duas coisas da semana. Minha cabeça é uma chefe bem inconveniente. Tô tentando negociar com ela.",
+      "sha256": "17fe34306432f4ce765d2e940d9c6c41fdb995fbc8173a706883bba4c997b752",
+      "texto_matriz": "Ai! Eu costurei a manga do lado errado, olha isso!! Tudo bem. Eu desmancho com calma e aproveito pra acertar o punho.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/joice/base_neutra.wav",
@@ -84,6 +92,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/joice/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 6105851774299191543
         }
       },
       "idade_aparente": 29,
@@ -100,8 +116,8 @@
     "npc_roommate": {
       "nome": "Rafa",
       "matriz": "matrizes/npc_roommate.flac",
-      "sha256": "6800750639bb3b18fc00b546c8541f64e55f9dca03cdde5c2726b129b0e22bbe",
-      "texto_matriz": "Cheguei com reforço! Sabe aquele cartaz da matrícula? Eu digitei a minha senha. Deixa ela aí mesmo! Com esse seu horário a coitada nunca mais voltava. E a minha panela, volta quando?",
+      "sha256": "8edc8cce35f25485a1714f44a72b115155ecedf5cbd7ae42089b3480b024baab",
+      "texto_matriz": "Ah! Então foi você que comeu o meu pão de queijo!! Tá bom, eu perdoo. Tem mais dois ali no forno, pega um.",
       "origem": {
         "descricao": "Rapaz brasileiro de 22 anos, brincalhão, voz jovem e clara, fala rindo, solto e rápido, zoando um amigo em casa",
         "modelo": "openbmb/VoxCPM2",
@@ -114,6 +130,14 @@
           "marcas": "",
           "referencia": "vozes/rodada-10/referencias/npc_roommate-1-1.flac",
           "texto_da_referencia": "Ih, olha quem chegou! Eu fiz macarrão, mas não me pergunta da panela. Senta aí que eu te conto, foi culpa minha e foi muito engraçado."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 3,
+          "semente": 3500778400207644030
         }
       },
       "idade_aparente": 26,
@@ -128,8 +152,8 @@
     "favor_lia": {
       "nome": "Lia",
       "matriz": "matrizes/favor_lia.flac",
-      "sha256": "03e5d412a558936dba7790bbf39779412d26a546c3938f5b2b2e8746a9e09551",
-      "texto_matriz": "E você, tá passeando ou só cortando caminho pra outra tarefa? Pode falar a verdade. O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros.",
+      "sha256": "3232b2b860c4ce41ffd6bbe0e22aa730376ed8937834693877f857829484a7eb",
+      "texto_matriz": "Ué! Quem foi que guardou a panela suja no armário? Deixa que eu lavo. Só me fala onde tá a esponja nova.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_lia/base_neutra.wav",
@@ -139,6 +163,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_lia/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 3,
+          "semente": 1408898629103088019
         }
       },
       "idade_aparente": 29,
@@ -153,8 +185,8 @@
     "saude_npc_recepcao": {
       "nome": "Sônia",
       "matriz": "matrizes/saude_npc_recepcao.flac",
-      "sha256": "563f2957713d1c0bece15c89f67b0fd8fbb141d90cb88dfee74e34a9d87b84f7",
-      "texto_matriz": "Ah, mas é quente! Eu deixo o caldo numa panelinha do lado, em fogo baixo. Faço isso de memória, nem botei no papel. Agora eu tô. Não vou sair de uma fila pra ficar resolvendo lista no intervalo.",
+      "sha256": "1ddf73dbf3fcf083cfebceaa1d89ed2ce53567da38352aa1f37ba44410a02815",
+      "texto_matriz": "Ai! Que bom que o senhor voltou, eu achei a sua receita!! Senta aqui um pouquinho que a doutora já chama o senhor.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/saude_npc_recepcao/base_neutra.wav",
@@ -164,6 +196,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/saude_npc_recepcao/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 6486125441848495148
         }
       },
       "idade_aparente": 42,
@@ -178,8 +218,8 @@
     "st_ceo": {
       "nome": "Vinícius",
       "matriz": "matrizes/st_ceo.flac",
-      "sha256": "701965c3961c04107fd77d492d3a98a04a0e7b8109b34804ac62222c1f234de1",
-      "texto_matriz": "E essa história é verdade, nem precisa enfeitar. A Tainá vive dizendo isso da Bia, acho que vale pra mim também. Meu caderno! Obrigado. Eu vi do palco, você ficou segurando com as duas mãos o tempo todo.",
+      "sha256": "4249b4f687ab70f0f7e4ea1e7270a44c7489a95c144ef772f1303ba060adfdff",
+      "texto_matriz": "Gente! Eles ligaram de volta e querem conversar com a gente na quinta! Desculpa, eu tô falando alto. É que eu esperei tanto por isso!",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
         "gravacao_casting": "vozes/rodada-8/t7k.mp3",
@@ -189,6 +229,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/t7k.mp3",
           "texto_da_referencia": "Vou abrir o jogo: a retenção de trinta dias tá em vinte e dois por cento. Era quarenta! Eu tô assustado, gente."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 2180280143008538137
         }
       },
       "idade_aparente": 36,
@@ -203,8 +251,8 @@
     "co_dev": {
       "nome": "Kauã",
       "matriz": "matrizes/co_dev.flac",
-      "sha256": "614aa7c878dfec77cc3e7ad129f6fe27343c443079b79803e8897439550325f5",
-      "texto_matriz": "Sua máquina nova chegou, né? Então bora montar o ambiente. A gente faz em pair: eu digito e você pergunta. Tô ensaiando a apresentação de terça, a dos microsserviços. Olha esse primeiro slide e fala que não arrepiou!",
+      "sha256": "f8f53d109c3c35126cbb2bd7d74174cd12a3348a11945f1dd274d82a6e2adb39",
+      "texto_matriz": "Caraca! Eu fiquei duas horas procurando e era uma vírgula!! Agora passou tudo. Vou tomar uma água e já volto pra te mostrar.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio claro e frontal, ritmo vivo, finais abertos",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_dev/base_neutra.wav",
@@ -214,6 +262,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_dev/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 1,
+          "tentativa": 5,
+          "semente": 8853068789095506667
         }
       },
       "idade_aparente": 24,
@@ -228,8 +284,8 @@
     "developer_requirements": {
       "nome": "Emily",
       "matriz": "matrizes/developer_requirements.flac",
-      "sha256": "81161affbb1baddc26c975640b3559296e5ab53cdb46584a973ab80cf4f9caa6",
-      "texto_matriz": "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa. Espera! A equipe inteira na recepção, no mesmo horário? Isso nunca aconteceu. Foto!",
+      "sha256": "9be59abefc103f3689c51d8e3da6acbacefbcedfd123bfa50e294df404262706",
+      "texto_matriz": "Nossa, então era isso que ela tava tentando dizer desde o começo! Vamos anotar do jeito que ela falou e depois a gente confere.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_requirements/base_neutra.wav",
@@ -239,6 +295,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_requirements/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 6245275759968141419
         }
       },
       "idade_aparente": 34,
@@ -253,8 +317,8 @@
     "st_mentora": {
       "nome": "Tainá",
       "matriz": "matrizes/st_mentora.flac",
-      "sha256": "8d990a56c108ae9529c298959b2fdfbd2d5be3345017d1c23b492e3c1ebe02d6",
-      "texto_matriz": "Só que até agora ninguém contou um caso que precisasse disso, e ainda depende de um parceiro autorizado. Se virar obrigatório, toma o lugar da exclusão segura. Bom dia! Bora transformar aquele post-it em trabalho de verdade?",
+      "sha256": "6183db172e0c1ddb5f90453208b7334828fb4b053c6eb509509660586d782553",
+      "texto_matriz": "Boa! Foi exatamente isso que eu quis te mostrar ontem!! Agora respira, toma um café, e depois me conta como você chegou aí.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio levemente granulado, quente, fala ágil e expressiva",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mentora/base_neutra.wav",
@@ -264,6 +328,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mentora/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 4294571080566704114
         }
       },
       "idade_aparente": 33,
@@ -278,8 +350,8 @@
     "co_mentora": {
       "nome": "Valéria",
       "matriz": "matrizes/co_mentora.flac",
-      "sha256": "426ad7c48a2401300b48097ebb938f191cdbc2f06e39c10a0064ddabf5b48bb4",
-      "texto_matriz": "Com uma ajuda, você chegou no episódio. Da próxima vez, já começa por ele. A história do Wellington rendeu mais do que qualquer opinião. Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?",
+      "sha256": "ed61eebd45e1cf75ba72ff9143dd1c7116883fdc888b889646936a779409b83a",
+      "texto_matriz": "Olha eu não esperava que a reunião fosse render tanto assim! Agora vamos organizar o que ficou decidido e avisar quem não pôde vir.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_mentora/base_neutra.wav",
@@ -289,6 +361,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_mentora/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 5781647742980342655
         }
       },
       "idade_aparente": 46,
@@ -303,8 +383,8 @@
     "developer_test": {
       "nome": "César",
       "matriz": "matrizes/developer_test.flac",
-      "sha256": "f58fc1ed90975b7fd7177feb3e05daa5e7bb7170237de0baf239ff4846f18b4b",
-      "texto_matriz": "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou. E os critérios de aceitação da arquitetura, já anotou? Fácil de integrar, coberta por teste, monitorada e com rollback automático.",
+      "sha256": "6ebf812f3ea8edb9493183b3ec90cb5619f9b9cce01e23f22d8a8482b58f2bd0",
+      "texto_matriz": "Opa! Peguei! Ele só dá erro quando a pessoa clica duas vezes! Será que acontece no celular também? Deixa eu tentar aqui do meu.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_test/base_neutra.wav",
@@ -314,6 +394,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_test/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 8057998750787805810
         }
       },
       "idade_aparente": 33,
@@ -328,8 +416,8 @@
     "st_estudante": {
       "nome": "Bia",
       "matriz": "matrizes/st_estudante.flac",
-      "sha256": "a75f8212e8556c37e688f4ab147c2afdc6199812b2895d1ce03ff8e4bda7e4cd",
-      "texto_matriz": "Sabia que eu sou monitora de Cálculo? Explico derivada pra calouro duas vezes por semana. Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar.",
+      "sha256": "68e2bae32fb14ae6aff610e746cf3650c0ea320ad4c15c52a2015c629fbbf64f",
+      "texto_matriz": "Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
         "gravacao_casting": "vozes/rodada-8/t2k.mp3",
@@ -339,6 +427,12 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/t2k.mp3",
           "texto_da_referencia": "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "pedido": "voto do dono, jeito 2"
         }
       },
       "idade_aparente": 20,
@@ -353,8 +447,8 @@
     "developer_quality": {
       "nome": "Daiana",
       "matriz": "matrizes/developer_quality.flac",
-      "sha256": "ac7bf64a1a272cb3eae1f1fa789352541112948aa90cb2fcd9285a7cf9cfc780",
-      "texto_matriz": "Da última vez você começou ouvindo as pessoas. Hoje dá pra aproveitar aquelas perguntas ou já testar um rascunho. Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade.",
+      "sha256": "a6bad4cefd376d8283add37a4cc1ba0612253cbd909088b16925268ee379d556",
+      "texto_matriz": "Ah! Achei a página que todo mundo tava procurando desde cedo!! Tava com o nome errado. Eu troco aqui e mando pra vocês.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio, foco frontal limpo, firmeza suave e terminações estáveis",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_quality/base_neutra.wav",
@@ -364,6 +458,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_quality/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 7802114540592233352
         }
       },
       "idade_aparente": 38,
@@ -378,8 +480,8 @@
     "favor_helena": {
       "nome": "Helena Duarte",
       "matriz": "matrizes/favor_helena.flac",
-      "sha256": "c90366b892fc6e901f34e3d90f44932f61b57ca4df3b59d495c0e5da5878139d",
-      "texto_matriz": "Consigo, até alguém começar uma história interessante na mesa do lado. Aí eu perco a concentração com muita dignidade. Trouxe o exemplo? Vamos ver de onde veio aquele horário. Quem podia confirmar isso pra gente?",
+      "sha256": "ff6e00fc37df9fda9995ca7689ad3d899491bfea931ad62fcd32c9b5df6a2dc1",
+      "texto_matriz": "Ih! Eu trouxe livro demais de novo, olha o peso dessa bolsa!! A gente começa por esse fininho e o resto fica pra depois.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_helena/base_neutra.wav",
@@ -389,6 +491,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_helena/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 6569467930536406376
         }
       },
       "idade_aparente": 48,
@@ -403,8 +513,8 @@
     "favor_nina": {
       "nome": "Nina",
       "matriz": "matrizes/favor_nina.flac",
-      "sha256": "a30d9746a345135b64d9e70a144ecade8d25d097fa9cd2135e05320483a8702b",
-      "texto_matriz": "E você, conseguiu descansar um pouco essa semana? Pode sentar aqui mesmo sem ter terminado nada. Já fui cobaia uma vez, levantando o braço devagar. Hoje eu só quero ser plateia, numa poltrona que não puxe costura nenhuma.",
+      "sha256": "5a41c150fa1a132f3d947cb4ec53bb128e87cdafd4ec5c22384583043c6e5249",
+      "texto_matriz": "Ai olha como essa saia ficou linda com o cinto! Eu ia deixar mais curta, mas agora gostei dela assim mesmo.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nina/base_neutra.wav",
@@ -414,6 +524,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nina/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 5353679819776469284
         }
       },
       "idade_aparente": 24,
@@ -428,8 +546,8 @@
     "favor_aline": {
       "nome": "Aline",
       "matriz": "matrizes/favor_aline.flac",
-      "sha256": "d00d8887f73fd5d008b085068ec6ff87e5a1622be8e75b6ffda9e388f4c11bac",
-      "texto_matriz": "Hoje o caderno só veio passear. Não vou anotar nada. No cartaz coube direitinho. Na sala, eu ainda tô investigando. Me ajuda uns quarenta e cinco minutos? E calma, que eu não tô te recrutando escondido pra sábado.",
+      "sha256": "38469ba9332a0514691b5941f4cb71c5a3d5560068cbf3aa8c62fdf353e276c3",
+      "texto_matriz": "Ah! A tesoura tava aqui embaixo esse tempo todo!! Pronto, agora dá pra cortar o papel antes do pessoal chegar.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_aline/base_neutra.wav",
@@ -439,6 +557,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_aline/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 6449555753976495213
         }
       },
       "idade_aparente": 28,
@@ -453,8 +579,8 @@
     "favor_ademar": {
       "nome": "Seu Ademar",
       "matriz": "matrizes/favor_ademar.flac",
-      "sha256": "bd5984fb5267ec26ba5af695d48733da2b095ecc47fa28de85565a494988863b",
-      "texto_matriz": "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como a impressão fica com aquela luz. O que eu contei você pode anotar no seu caderno. Só não precisa me fazer famoso!",
+      "sha256": "cc2892e6e0a2deb403daf28b62806dc52de755e7d0a87aefe8febb9dd5e4bd4e",
+      "texto_matriz": "Olha só! Eu lembro quando a entrada era do outro lado. Eu vinha com a minha mulher e a gente sentava sempre lá atrás.",
       "origem": {
         "descricao": "Elderly Brazilian man, 72 years old, retired, warm slightly hoarse aged voice, slow, tender and witty, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -466,6 +592,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/favor_ademar.wav",
           "texto_da_referencia": "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como a impressão fica com aquela luz. O que eu contei você pode anotar no seu caderno. Só não precisa me fazer famoso!"
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 7188435643987523508
         }
       },
       "idade_aparente": 71,
@@ -480,8 +614,8 @@
     "favor_malu": {
       "nome": "Antônio",
       "matriz": "matrizes/favor_malu.flac",
-      "sha256": "4a07d6293173e5aa805d1976e830fec4a7126d9be1b17344a38697bb5a704a89",
-      "texto_matriz": "A janela do ônibus vai conhecer minha carreira de cantor! Prometo cantar baixo no primeiro refrão. Lembrei da sua visita ao grupo. Você ficou só observando a montagem, sem atrapalhar quem passava. Foi um ótimo jeito de chegar.",
+      "sha256": "729fde7a63ebec74f2a02775ec722ddb2b1bcbe39d1d68e8f217f1a996d06b74",
+      "texto_matriz": "Opa! Hoje tem mais mochila do que gente nesse banco!! Pode pôr a sua ali no canto e vem, que a gente começa devagar.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_malu/base_neutra.wav",
@@ -491,6 +625,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_malu/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 7590965751568930185
         }
       },
       "idade_aparente": 34,
@@ -505,8 +647,8 @@
     "favor_sergio": {
       "nome": "Sérgio",
       "matriz": "matrizes/favor_sergio.flac",
-      "sha256": "e423b604255cf9a036d41a1ca21790defc110e33a690a360a479069b711dc627",
-      "texto_matriz": "Lembra da luminária verde? Já passei pro arquivo. A caixa continua lá na frente. A bancada tá reservada pra gente. Hoje é uma dobradiça de demonstração. Só as ferramentas é que não saem daqui.",
+      "sha256": "2824ce6c56a6e3d5e4b2f5799a1a1d8341b1ff2f54894cfe5820f8076b553162",
+      "texto_matriz": "Essa aqui eu consertei ontem, com calma. Quer ver? Pode ligar. Ainda dura bastante.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_sergio/base_neutra.wav",
@@ -516,6 +658,13 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_sergio/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "tomada": "mz_sergio_c",
+          "motivo": "a primeira expressiva tinha trechos agudos (419 Hz) e puxava as falas para o grito"
         }
       },
       "idade_aparente": 44,
@@ -530,8 +679,8 @@
     "favor_bento": {
       "nome": "Bento",
       "matriz": "matrizes/favor_bento.flac",
-      "sha256": "fafd6d298fc126ec4f8d3817db6fc216e1c252f409a56d602350946e1f6ce13c",
-      "texto_matriz": "Você veio mesmo, que maneiro! O cadarço é do meu tênis. A gente tá andando meio solto. Se fosse você que achasse o Pingo, o que é que tinha que tá escrito? Vou ligar, hein? Vou pedir desculpa antes, mas vou ligar!",
+      "sha256": "7fb35c41ad88f5fd43740257618971ab2c3aef32034f67f7c529d4a14b103a62",
+      "texto_matriz": "Pingo! Devolve o meu chinelo, rapaz. Eu acabei de comprar! Ele faz isso todo dia. Depois deita do meu lado e fica tudo bem.",
       "origem": {
         "descricao": "Young Brazilian man, 25 years old, from the outskirts of Rio de Janeiro, humble and sweet, light youthful medium voice, smiling, simple casual speech, natural everyday conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -544,6 +693,14 @@
           "marcas": "",
           "referencia": "vozes/rodada-10/referencias/favor_bento-0-4.flac",
           "texto_da_referencia": "Ó o tamanho da orelha desse aqui! Ele chegou todo desconfiado, agora não sai de perto. Pode fazer carinho que ele gosta, só vai devagar."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 9172761869360469006
         }
       },
       "idade_aparente": 28,
@@ -558,8 +715,8 @@
     "favor_nara": {
       "nome": "Nara",
       "matriz": "matrizes/favor_nara.flac",
-      "sha256": "9c119d7b83618062df615f51b63fddfdd388f541dabe4aae43b7b02601b2cadd",
-      "texto_matriz": "Aprovado! E o crédito fica assim: ilustrações e texto da Nara, revisão feita com você. Vou pôr a mesma abertura na plaquinha. Pronto, acrescentei. Agora a página avisa que tem continuação, e a última continua só no caderno.",
+      "sha256": "d279e43dc3ad8c2d5dad0390a7c2c0e343fe0d8acf9f88331b8806828c681f3e",
+      "texto_matriz": "Ai ficou igualzinho à luz que entra na minha janela! Eu quase não mostrei pra ninguém. Achei que tava muito simples.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nara/base_neutra.wav",
@@ -569,6 +726,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nara/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 7723963473937513729
         }
       },
       "idade_aparente": 30,
@@ -583,8 +748,8 @@
     "favor_dora": {
       "nome": "Dora",
       "matriz": "matrizes/favor_dora.flac",
-      "sha256": "158db7d70ae59d4ce210c482f29aca918d859f13513a4e7d2662f534ca27d0a8",
-      "texto_matriz": "Ela cabe bem na mão. Parece bobagem, até você ter uma linda que é quase impossível de segurar. Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada.",
+      "sha256": "492f0c0cdc1e2ea8008931bd98e88037f7e76b0840e1d9e3a940117d796e8dd4",
+      "texto_matriz": "Espera! Essa caixa tá molhada embaixo, põe ela na mesa!! Isso. A gente tira as peças uma por uma e deixa secar aqui.",
       "origem": {
         "descricao": "Brazilian woman, 60 years old, organizes a neighborhood art show, low compact textured mature voice, brisk, practical and composed, direct, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -596,6 +761,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/favor_dora.wav",
           "texto_da_referencia": "Ela cabe bem na mão. Parece bobagem, até você ter uma linda que é quase impossível de segurar. A etiqueta ficou junto da foto, que quem chega depois também precisa saber de quem é."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 8581479414985327612
         }
       },
       "idade_aparente": 58,
@@ -610,8 +783,8 @@
     "favor_iara": {
       "nome": "Iara",
       "matriz": "matrizes/favor_iara.flac",
-      "sha256": "465749242c36ec644ea52783fe7ed8780ae405e00122e7890cb0b7dd86e29849",
-      "texto_matriz": "Na luz das janelas. É uma distração bem específica. Às vezes eu preciso rever uma fala porque fiquei olhando a parede. Minha mãe só chega depois, pra mim o segundo grupo funciona. Eu só quero as três juntas.",
+      "sha256": "0873de2498cdd6aa2c5c80ae6707482a81ee2cefffe60f1d314532c37ea7df6a",
+      "texto_matriz": "Olha! O sol bateu bem no meio da parede agora!! Dura só uns dez minutos. Fica aqui do meu lado que dá pra ver melhor.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_iara/base_neutra.wav",
@@ -621,6 +794,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_iara/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 6811566088278283212
         }
       },
       "idade_aparente": 30,
@@ -635,8 +816,8 @@
     "favor_nair": {
       "nome": "Dona Nair",
       "matriz": "matrizes/favor_nair.flac",
-      "sha256": "9df508658cc88b04cd435801dbe18aaf78aede3b42dea99423f574bc74e5c5de",
-      "texto_matriz": "Ela continua emprestada, meu bem. Troca a gente não fez, ela ainda é minha! O que você trouxe foi pra uma pessoa que tava precisando. E a divisória e os botões, fizeram as pazes?",
+      "sha256": "b5637dc7e0f8562a4e1756b0d9f1c2050c1b0a2f402eba0fe8df22dc05e698cd",
+      "texto_matriz": "Ô meu bem entra, que eu acabei de passar um café! Só tira esse rádio da cadeira, que eu não consigo jogar fora.",
       "origem": {
         "descricao": "Elderly Brazilian woman from Bahia, 68 years old, warm husky voice, slow musical northeastern accent, chatty and kind, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -648,6 +829,14 @@
           "semente": 17,
           "referencia": "vozes/rodada-9/referencias/favor_nair.wav",
           "texto_da_referencia": "Você tem uma hora pra passear por aqui? Não precisa levar nada, não. Só de olhar eu já gosto. Eu ainda tô procurando o tempo do forno debaixo daquela mancha."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 348461576837979956
         }
       },
       "idade_aparente": 70,
@@ -662,8 +851,8 @@
     "favor_celina": {
       "nome": "Celina",
       "matriz": "matrizes/favor_celina.flac",
-      "sha256": "ee938e8a14561f200fd764a62cc74ac3e32504cee8089ab3d388af63e40ba5ea",
-      "texto_matriz": "Esse horário tá confirmado, pode entrar comigo. Só os arquivos pessoais da montadora ficam fechados. Ninguém levantou ainda! Com a luminária acesa na frente da tela, dá pra gente fazer um filme de sombras. Quer tentar?",
+      "sha256": "c3e5dd458cbfd892580f63cdb12abccf8b71cb804feb539a871b592996a4dea4",
+      "texto_matriz": "Ué! Cortaram dois minutos do final do filme!! Eu vou conferir com a outra cópia antes de abrir a sala.",
       "origem": {
         "descricao": "Brazilian woman, 61 years old, film projectionist, medium-pitched clear fine-grained mature voice, precise, measured, modest dry humor, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -675,6 +864,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/favor_celina.wav",
           "texto_da_referencia": "Se você ouvir um estalo, hoje é o banco da praça. Minha cabeça ainda quer saber de onde vem cada barulho. No programa, as duas partes ficaram bem separadas."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 4398898404293601732
         }
       },
       "idade_aparente": 58,
@@ -689,8 +886,8 @@
     "copa_tomas": {
       "nome": "Tomás Azevedo",
       "matriz": "matrizes/copa_tomas.flac",
-      "sha256": "2a94e9031eef648a8899b6b29904f566740e8fb5a49873bc31f4415d0c6d2b39",
-      "texto_matriz": "Eu preenchi a primeira linha e já copiei pra segunda! Só não narra quando eu chutar pra fora. E o time que não respondeu? Quem é que fala com eles? Pode acabar a bateria que sábado tem jogo.",
+      "sha256": "81e1c7039e3a31e1ea714a218f2bfc5fac5ab368040771d64b834b6fa3976572",
+      "texto_matriz": "Rapaz! Consegui o campo pro sábado inteiro, sem pagar nada a mais!! Tá foi o meu primo que conseguiu. Mas quem pediu fui eu.",
       "origem": {
         "descricao": "Brazilian man, 30 years old, medium-pitched open resonant voice, medium measured pace, friendly, apologetic organizer humor, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -703,6 +900,14 @@
           "marcas": "",
           "referencia": "a matriz anterior desta pessoa, no commit 07ff3c8e, em docs/evolucao-2026-12-28/vozes/blueprint/matrizes/copa_tomas..flac",
           "texto_da_referencia": "São três rodadas e quatro times. Não tem temporada, não tem aplicativo apitando impedimento. É uma página pra ninguém precisar adivinhar quando é pra vir. Hoje eu saí do trabalho jurando que não ia consertar mais nada."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 5544382779297379680
         }
       },
       "idade_aparente": 30,
@@ -717,8 +922,8 @@
     "copa_danilo": {
       "nome": "Danilo Moura",
       "matriz": "matrizes/copa_danilo.flac",
-      "sha256": "2c3cc7467c8c4afbc26540fd0280069bf463691d9f258df9cf6959c4466e7d37",
-      "texto_matriz": "Ué, a regra diz que não repete e já repetiu! E se o cara trocar de número no meio do ano, vira outra camisa? Você só me conhece de prancheta na mão. Hoje eu sou o cliente. É bem pior!",
+      "sha256": "adaf430d9df2c7132e4c60a26ca15c62acf89bf6467311c003617435ca6d4f44",
+      "texto_matriz": "Fala sério! O cara chegou atrasado e ainda esqueceu a chuteira!! Tranquilo, eu tenho uma sobrando no carro. Vê se serve em você.",
       "origem": {
         "descricao": "Young Brazilian man, 27 years old, from the outskirts of Rio de Janeiro, strong carioca street accent, low sandy voice, relaxed swing, friendly and direct, natural everyday conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -731,6 +936,14 @@
           "marcas": "",
           "referencia": "vozes/rodada-10/referencias/copa_danilo-0-2.flac",
           "texto_da_referencia": "Pô, chegou na hora boa! Tá todo mundo ali na beira do campo e ninguém resolve nada. Fica aqui comigo que daqui a pouco a gente começa."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 325189708246931802
         }
       },
       "idade_aparente": 30,
@@ -745,8 +958,8 @@
     "copa_renato": {
       "nome": "Renato Nakamura",
       "matriz": "matrizes/copa_renato.flac",
-      "sha256": "ac56c22d2f705c490d0fbaca5b58d1dc46b280d05d47d093471b22ad262a03a3",
-      "texto_matriz": "Calma, campeão! Qual dos dois sábados você reservou? O cartaz diz um dia e a página diz outro. Três responderam. O Palmeiras, nada! Eu não copio a mesma resposta dezoito vezes.",
+      "sha256": "4b0fcc83f3bf8972da540bf24959d90d0891c55ac1d33bd8917b135ba769a85b",
+      "texto_matriz": "Olha lá! O Tomás tropeçou na bola antes do jogo começar!! Eu não vou contar pra ninguém. Só pro grupo inteiro.",
       "origem": {
         "descricao": "Young Brazilian man, 26 years old, light clear tenor voice, soft-spoken and quick, deadpan humor, natural everyday conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -759,6 +972,14 @@
           "marcas": "",
           "referencia": "vozes/rodada-10/referencias/copa_renato-0-5.flac",
           "texto_da_referencia": "Calma que eu narro essa. Saiu a tabela, tem jogo cedo e ninguém confirmou o goleiro. Se der errado eu finjo que era parte do espetáculo!"
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 0,
+          "semente": 5724390447334588089
         }
       },
       "idade_aparente": 30,
@@ -773,8 +994,8 @@
     "saude_npc_ivo": {
       "nome": "Seu Ivo",
       "matriz": "matrizes/saude_npc_ivo.flac",
-      "sha256": "f97e5c5fb93a6e3062c12c7affe992a4416b6f0257d3d06cbd61642d5ed62dcb",
-      "texto_matriz": "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui. Só não vai botar minha vida num gráfico pra mostrar em palestra, hein? Eu deixei você ficar na consulta, não virei cartaz.",
+      "sha256": "626f2dc5a582d25ed132a778194eb5df273f17dadaf33a8aa042074522148b5e",
+      "texto_matriz": "Doutora! Hoje faz quinze dias que eu não compro um maço! De manhã ainda dá vontade. Aí eu vou lá fora e molho as plantas.",
       "origem": {
         "descricao": "Elderly Brazilian man, 70 years old, low soft woody aged voice, spaced pauses, gentle quiet humor, tender, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -786,6 +1007,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/saude_npc_ivo.wav",
           "texto_da_referencia": "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui. Só não vai botar minha vida num gráfico pra mostrar em palestra, hein? Eu deixei você ficar na consulta, não virei cartaz."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 0,
+          "semente": 8873671350137495190
         }
       },
       "idade_aparente": 69,
@@ -800,8 +1029,8 @@
     "saude_npc_celia": {
       "nome": "Dona Célia",
       "matriz": "matrizes/saude_npc_celia.flac",
-      "sha256": "238ec5b68681cd8f3b3ac6cacadda20838233b4fd56e403015b286407d47d071",
-      "texto_matriz": "Hoje eu já sei que esse negócio não morde! Posso olhar de novo? Mas sem pergunta de saúde, só os botões. Resolveu nada! A letra continua pequena, e eu continuo afastando e trazendo pra perto.",
+      "sha256": "fc6d890e35bf52841304876f44df8a8118d10f08a5587e50228ffeca2134e0c9",
+      "texto_matriz": "Ué! Cadê o botão que tava aqui ainda agora? Eu nem encostei nele. Deve ter ficado com vergonha de mim.",
       "origem": {
         "descricao": "Brazilian woman, 63 years old, medium-low aged voice with a focused bright edge, short pointed questions, ironic, playful and resolute, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -813,6 +1042,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/saude_npc_celia.wav",
           "texto_da_referencia": "Hoje eu já sei que esse negócio não morde! Posso olhar de novo? Mas sem pergunta de saúde, só os botões. Resolveu nada! A letra continua pequena, e eu continuo afastando e trazendo pra perto."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 5806848021255289057
         }
       },
       "idade_aparente": 62,
@@ -827,8 +1064,8 @@
     "st_npc_joana": {
       "nome": "Joana",
       "matriz": "matrizes/st_npc_joana.flac",
-      "sha256": "55cb4658988ce202fe3ab13bde5f26a768efc532913d1cfbcd794c29fec01e7d",
-      "texto_matriz": "Oi, eu sou a Joana, da Letras. Tenho baixa visão, então eu uso leitor de tela e fonte gigante. Imagem de quê? Se é a categoria, diz a categoria: alimentação, transporte. Não é segredo!",
+      "sha256": "5b2cf0bdd37d279d9201d2feb30f6d83bc67568d24f0e236ade3cb763b35ccf1",
+      "texto_matriz": "Ah não, ele leu botão, botão, botão, e não disse de quê! Põe um nome aí por favor. Pode ser curto, eu entendo.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave limpo e aveludado, ritmo estável e escuta presente",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_joana/base_neutra.wav",
@@ -838,6 +1075,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_joana/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 2438403306818007367
         }
       },
       "idade_aparente": 24,
@@ -852,8 +1097,8 @@
     "st_npc_rayane": {
       "nome": "Rayane",
       "matriz": "matrizes/st_npc_rayane.flac",
-      "sha256": "b36a495dff3d6adcd3863a73595ed4935fd4029a2d0f7c5c98d7be068283b14b",
-      "texto_matriz": "Gosto, se eu puder parar quando quiser. Agora mesmo achei uma paisagem ótima pra não fazer nada. Da próxima vez, pode perguntar de outra coisa além do celular. Eu tenho até história em que a bateria não acaba.",
+      "sha256": "200c29784e067b28bf9398bbc38700c6c930419180eec00054e405fb9cabc297",
+      "texto_matriz": "Gente! Vinte entregas! Vinte, num sábado de chuva!! Agora eu só quero tirar esse tênis molhado e ficar sentada um pouco.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_rayane/base_neutra.wav",
@@ -863,6 +1108,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_rayane/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 8420061237817966633
         }
       },
       "idade_aparente": 24,
@@ -877,8 +1130,8 @@
     "st_npc_italo": {
       "nome": "Ítalo",
       "matriz": "matrizes/st_npc_italo.flac",
-      "sha256": "70a228e7239ee16bf9b6a200e2de6e5382dfb0a070bba1625c493765d291794b",
-      "texto_matriz": "Saí da aula ainda pensando na discussão, aí bateu a fome. Vou comer antes de voltar a discutir sozinho. É pra lançar um almoço e dizer quanto eu gastei no mês, igual da outra vez?",
+      "sha256": "f8f50d62ae8f811da6948c5db34f9409c717254d031b18f6d08c18f94f0d0f67",
+      "texto_matriz": "Ah! Então era por isso que a minha conta não fechava!! Eu tava somando o ônibus duas vezes. Vou refazer com calma e te mostro.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_italo/base_neutra.wav",
@@ -888,6 +1141,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_italo/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 2167313871800100096
         }
       },
       "idade_aparente": 20,
@@ -902,8 +1163,8 @@
     "co_supervisora": {
       "nome": "Rosângela",
       "matriz": "matrizes/co_supervisora.flac",
-      "sha256": "29f0275c048af7e7cde5e99e6b954b368879ddc3e814a6ee858f417ae49b0842",
-      "texto_matriz": "Assim nada escapa. Em compensação são oito conferências, e a sugestão nem poupou trabalho. Com oito dá certo, com oitocentos não dá. Foi uma semana inteira cruzando e-mail, print e memória de atendente pra conseguir explicar chamado fechado.",
+      "sha256": "4d2bd71eba4311f966ab91829c4d600d29016a3ff287a9c46d8a780ab1895b0b",
+      "texto_matriz": "Olha a fila zerou antes do almoço e ninguém precisou correr! Quem quiser sair pra comer agora pode ir, que eu fico no telefone.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
         "gravacao_casting": "vozes/rodada-8/c2k.mp3",
@@ -913,6 +1174,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/c2k.mp3",
           "texto_da_referencia": "Isso é fila, é retrabalho... Olha, eu nunca tinha visto por esse lado."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 3,
+          "semente": 6392862837445050453
         }
       },
       "idade_aparente": 54,
@@ -927,8 +1196,8 @@
     "developer_coding": {
       "nome": "Joseph",
       "matriz": "matrizes/developer_coding.flac",
-      "sha256": "56716fec93cbfb6e986b2277cd8c5a4f0019a80281b57b0ac7500079a969d6a3",
-      "texto_matriz": "Cuidado com o relógio, que o prazo não perdoa! Três da manhã não tem ninguém mexendo em nada. Por que é que cai? Anota o gráfico, a rotina e o horário. Se não dá pra conferir, não tá pronto!",
+      "sha256": "1159b5a964632e529726cbb352b9694534ea2846c503d9b4581767dbef9ff2c4",
+      "texto_matriz": "De novo esse servidor caiu bem no meio da madrugada!! E a culpa foi minha. Eu mudei o horário da rotina e não avisei ninguém.",
       "origem": {
         "descricao": "Brazilian man, 58 years old, deep gravelly voice, low pitch, impatient, authoritative, speaks loud and clear, natural conversation at work, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -942,6 +1211,14 @@
           "referencia": "vozes/rodada-11/referencias/joseph-2-5.flac",
           "texto_da_referencia": "Para tudo! Ninguém mexe nesse código até a gente entender o que aconteceu. Quem rodou isso ontem? Anota a hora, guarda o registro e me mostra. Depois a gente conversa.",
           "observacao": "O texto enviado levava <|reset|>, que este modelo não conhece. O hig.py de hoje recusa essa tag; para refazer, tire-a."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 6859304897127242595
         }
       },
       "idade_aparente": 55,
@@ -956,8 +1233,8 @@
     "developer_ai": {
       "nome": "Lucas",
       "matriz": "matrizes/developer_ai.flac",
-      "sha256": "4307a86fddfe37a6934ea48d088a6018ca990ab1d2620426626b57ea24c8c641",
-      "texto_matriz": "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico. Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram do Instituto. Quem precisa saber disso?",
+      "sha256": "2df1076271d31297146a7c15e9514cfab941972930fa62d2e50adf277fecfebd",
+      "texto_matriz": "Cara, vem ver isso, ele acertou quase todas as anotações! Só essa aqui ele achou que era receita de bolo. Eu também ia errar.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_ai/base_neutra.wav",
@@ -967,6 +1244,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_ai/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 5574189598619407231
         }
       },
       "idade_aparente": 29,
@@ -981,8 +1266,8 @@
     "st_mobile": {
       "nome": "Davi",
       "matriz": "matrizes/st_mobile.flac",
-      "sha256": "630fbb03384e05d23745eb2652187f5da3a3a4ebee6c36989e8fcdb41895822c",
-      "texto_matriz": "Pô, melhor coisa já inventada! Deu problema com dez por cento, você para e respira. E se ela excluir sem internet? No ônibus, no túnel? Primeiro você roda o projeto no seu notebook, e nessa parte todo mundo sofre!",
+      "sha256": "b5953318295316b58bac8613372e42361879e5238a041c071d60d01f028844a0",
+      "texto_matriz": "Olha! Abriu! E no celular velho, com a tela toda trincada!! Agora eu vou tirar a internet dele e ver se continua funcionando.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mobile/base_neutra.wav",
@@ -993,6 +1278,14 @@
           "marcas": "",
           "referencia": "a matriz da rodada 9 (commit 07ff3c8e) tocada 1,18 vez mais rápido, com acelera10.py",
           "texto_da_referencia": "Tá lendo sobre liberação em etapas? Pô, melhor coisa já inventada! Deu problema com dez por cento, você para e respira. Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?"
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 5893630780029570860
         }
       },
       "idade_aparente": 24,
@@ -1008,8 +1301,8 @@
     "st_techlead": {
       "nome": "Otávio",
       "matriz": "matrizes/st_techlead.flac",
-      "sha256": "96a88af2d9ba918585aed978000f27d4601517108bd22efa5fa39990be9c3183",
-      "texto_matriz": "Exato! Guardar dinheiro em float é que nem medir farinha com régua. Centavo é inteiro. E se a sincronização chegar depois da exclusão? Isso você só pega testando de propósito. Clicando no celular de alguém, passa batido.",
+      "sha256": "c08f616abaeba159c0eb3c70de5ec66b009cd3d3fa462d503a0a089bd8adbb5d",
+      "texto_matriz": "Rapaz! Três horas da manhã e o telefone tocando sem parar!! Cheguei lá e era só o disco cheio. Apaguei uns arquivos e fui dormir.",
       "origem": {
         "descricao": "Brazilian man, 51 years old, veteran software engineer, low warm resonant voice, patient, ironic and precise, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -1021,6 +1314,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/st_techlead.wav",
           "texto_da_referencia": "Exato! Guardar dinheiro em float é que nem medir farinha com régua. Centavo é inteiro. E se a sincronização chegar depois da exclusão? Isso você só pega testando de propósito. Clicando no celular de alguém, passa batido."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 1,
+          "tentativa": 5,
+          "semente": 7726901835577107386
         }
       },
       "idade_aparente": 50,
@@ -1035,8 +1336,8 @@
     "st_qualidade": {
       "nome": "Lorena",
       "matriz": "matrizes/st_qualidade.flac",
-      "sha256": "7bf19b851ddec19a3f7040c554c3be49657a5e42a6ff676e21e2a1f46c73b33b",
-      "texto_matriz": "Oxe, aconteceu com você também? Então é mais uma evidência! E com horário e lugar, que quase nenhuma avaliação traz. O checklist é curtinho, são quatro perguntas. Primeira: falta alguma coisa? Segunda: dá pra entender de dois jeitos?",
+      "sha256": "a2c5eb38f932c68c0d93e99e8daaecf22ec3873f70be6c94a2c53d1f2b86f44f",
+      "texto_matriz": "Oxe! Você também viu isso acontecer? Então não era só comigo!! Senta aqui do meu lado e me mostra o que você fez, sem pressa.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio brilhante, consoantes definidas, cadência rápida e limpa",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_qualidade/base_neutra.wav",
@@ -1046,6 +1347,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_qualidade/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 2488579561864688164
         }
       },
       "idade_aparente": 30,
@@ -1060,8 +1369,8 @@
     "co_legado": {
       "nome": "Jorge",
       "matriz": "matrizes/co_legado.flac",
-      "sha256": "9f3769985d2e21dfaaa3c720b7f948d4ada7ea93e25794298360ee3c3b2ab150",
-      "texto_matriz": "A gente levou três semanas para descobrir. A dona Neide, da limpeza, desligava o ar-condicionado da sala às três, para economizar luz. Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu.",
+      "sha256": "91a774f74d265163bbc304292fbef9e90bdda8ce1b8f419129ad750a02b79cc0",
+      "texto_matriz": "Olha eu guardei essa fita por vinte anos e ela ainda funciona! A minha mulher queria jogar fora. Ainda bem que ela esqueceu.",
       "origem": {
         "descricao": "Brazilian man in his late sixties, deep gravelly aged voice, dry humor, calm and unhurried, quiet and close to the microphone, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -1073,6 +1382,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/referencias/jorge_mais_velho.wav",
           "texto_da_referencia": "Contei para eles, Neide. Março. Ficou todo mundo quieto, depois teve bolo. A senhora fica com quem, hein? O Kauã tem mão boa. Aperta tudo, mas tem mão boa."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 2,
+          "semente": 4655947015068254372
         }
       },
       "idade_aparente": 61,
@@ -1087,8 +1404,8 @@
     "co_solicitante": {
       "nome": "Edson",
       "matriz": "matrizes/co_solicitante.flac",
-      "sha256": "6a14806c04e814dc23b7284670cc24ff3b96633bece2ecd2e88503fa2c2aeb05",
-      "texto_matriz": "Fala, pessoal! Desculpa o colete, é que eu vim direto de uma subestação em Nova Iguaçu. Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular.",
+      "sha256": "bbc1b109777bb59f9d83ec5b599960fbdd3537efe38c92ea28fdc37a0d8e856a",
+      "texto_matriz": "Pô! Subi quatro andares de escada e o chamado já tava fechado!! Tudo bem, eu espero. Só me avisa antes de eu voltar pra estrada.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio levemente rouco e frontal, ritmo coloquial direto",
         "gravacao_casting": "vozes/rodada-8/c3k.mp3",
@@ -1098,6 +1415,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/c3k.mp3",
           "texto_da_referencia": "Então! Se a pessoa consegue ver o que foi feito, ela não precisa ligar. E a sua fila diminui, né?"
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 0,
+          "semente": 4863461596440859033
         }
       },
       "idade_aparente": 42,
@@ -1112,8 +1437,8 @@
     "co_qualidade": {
       "nome": "Ingrid",
       "matriz": "matrizes/co_qualidade.flac",
-      "sha256": "ae4499c4332723d2633404199a9834c54c148a9008d17ded9b6b7844d9716e25",
-      "texto_matriz": "Se entrar como funcional, ninguém planeja teste de carga, e a gente vai descobrir o problema às nove da manhã, em produção. Calma, primeiro escreve o que você viu: perfil, chamado, botão, endereço e resultado. Nessa ordem.",
+      "sha256": "dac277b6ad68e570c699828799227bd896fb5b67201ae9a0c4115cf5f2b3e56f",
+      "texto_matriz": "Agora sim, passou nos quatro perfis sem nenhum erro! Vou rodar mais uma vez com o usuário bloqueado e aí a gente pode almoçar.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_qualidade/base_neutra.wav",
@@ -1123,6 +1448,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_qualidade/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 4,
+          "semente": 5698905883259269060
         }
       },
       "idade_aparente": 34,
@@ -1137,8 +1470,8 @@
     "favor_colega": {
       "nome": "Colega da optativa",
       "matriz": "matrizes/favor_colega.flac",
-      "sha256": "f66bdb036c900413df2b29986b8b1a4b2ce120623f1c84a80f914198b9093e31",
-      "texto_matriz": "Eu não consegui vir no dia da explicação. Dá pra gente voltar do começo? Hoje nem eu tô entendendo a minha letra. Vamos fechar o caderno?",
+      "sha256": "b39123e73eaee0c98f0d0062ec20e2b91bdb0ff62074561092218afe6548b6b5",
+      "texto_matriz": "Ai eu escrevi isso ontem e já não consigo ler! Será que é um sete? Me empresta o seu caderno um minutinho.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio firme, ritmo calmo, “hum/certo”",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/colega_optativa/base_neutra.wav",
@@ -1148,6 +1481,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/colega_optativa/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 2,
+          "tentativa": 1,
+          "semente": 2036448904097809245
         }
       },
       "idade_aparente": 22,
@@ -1162,8 +1503,8 @@
     "developer_management": {
       "nome": "Robert",
       "matriz": "matrizes/developer_management.flac",
-      "sha256": "1bddde9687d9ccf36b6e22ec82e3d411d4e2b5d620c9876e03bb3bfdee245883",
-      "texto_matriz": "Pessoal, caprichem na apresentação! É a nossa chance de mostrar o trabalho pro Instituto. E o prazo? Alguém acha que o cronograma tá ficando apertado? Cada cartão tem começo e fim.",
+      "sha256": "0b9db72d3e3d9939535734128cfb9c4d477c0296dc7a21de22577463951c9ba0",
+      "texto_matriz": "Pessoal, a gente conseguiu entregar tudo dois dias antes do prazo! Descansem um pouco hoje. Amanhã às dez a gente vê o que vem depois.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_management/base_neutra.wav",
@@ -1174,6 +1515,14 @@
           "marcas": "",
           "referencia": "a matriz anterior desta pessoa, no commit 07ff3c8e, em docs/evolucao-2026-12-28/vozes/blueprint/matrizes/developer_management..flac",
           "texto_da_referencia": "Boa pergunta. Eu corro no domingo, e tenho uma colega de outra empresa que escuta as minhas reclamações. Recomendo as duas coisas. Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 8459690000990965546
         }
       },
       "idade_aparente": 43,
@@ -1188,8 +1537,8 @@
     "developer_project": {
       "nome": "Heitor",
       "matriz": "matrizes/developer_project.flac",
-      "sha256": "b0157fc97199ff400a79e6ab40fdfa3978043f45e8384dcda4dc53047d89dfd9",
-      "texto_matriz": "Prontuário a gente nunca sobrescreve. Mudou alguma coisa, vira uma versão nova, e a antiga continua lá. Falando em banco, eu começaria pelas tabelas principais: paciente, atendimento, exame, histórico clínico, tentativa de parada e escala tabágica.",
+      "sha256": "f1f3ca609c1121a0ceec78f5a0b2e6ac5098c69f895f5fed553b289dd009b7dd",
+      "texto_matriz": "Opa essa tabela tem o mesmo paciente cadastrado três vezes! Não apaga nada ainda. Primeiro eu vejo qual dos três tem consulta.",
       "origem": {
         "descricao": "Brazilian man, 40 years old, database architect, low dry monotone male voice, very calm, formal and brief, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -1201,6 +1550,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/developer_project.wav",
           "texto_da_referencia": "Prontuário a gente nunca sobrescreve. Mudou alguma coisa, vira uma versão nova, e a antiga continua lá. Falando em banco, eu começaria pelas tabelas principais: paciente, atendimento, exame, histórico clínico, tentativa de parada e escala tabágica."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 293725835945635536
         }
       },
       "idade_aparente": 38,
@@ -1215,8 +1572,8 @@
     "developer_security": {
       "nome": "Mateus",
       "matriz": "matrizes/developer_security.flac",
-      "sha256": "ccb931fa1175105e58168195b0d9766da9f94f1e2fac936b2e34b1485bbb0682",
-      "texto_matriz": "Se um dia você passar pela recepção do ambulatório, repara. Sem julgar ninguém, só repara. Funciona assim: cada teste de segurança de hoje vale dois pontos, no máximo seis. Depois vêm três perguntas sobre como o time trabalha.",
+      "sha256": "75efb04b0477dacd1093f5ebb9877c59046ef392a6b8e05b72f68bf910abe294",
+      "texto_matriz": "Ó alguém deixou a senha colada na tela da recepção. Eu tirei o papel e já troquei. Depois eu converso com a pessoa, sem problema!",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_security/base_neutra.wav",
@@ -1226,6 +1583,14 @@
           "semente": 7,
           "referencia": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_security/base_neutra.wav",
           "texto_da_referencia": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 3,
+          "semente": 6658435321056478933
         }
       },
       "idade_aparente": 38,
@@ -1240,8 +1605,8 @@
     "doutora_2": {
       "nome": "Dra. Nathalia",
       "matriz": "matrizes/doutora_2.flac",
-      "sha256": "d19c445fc7546bd7a19109f9fdfce2da2cf1c2308dd9af0318a683e502e80b6e",
-      "texto_matriz": "Hoje quem vai trabalhar é uma paciente, eu só olho. Relatório é importante, eu sei. Mas sem aviso eu deixo passar coisa urgente no plantão! Você já ficou com a sala de espera cheia e o sistema travado? Eu já.",
+      "sha256": "36a1e768b5fb609850b2bc83743978a6f3802a7a8153573bd2643f475b407cda",
+      "texto_matriz": "Ah ele conseguiu ficar a semana inteira sem fumar! Ele veio me contar no corredor, todo feliz. Eu até atrasei a consulta seguinte.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
         "gravacao_casting": "vozes/rodada-8/s1k.mp3",
@@ -1252,6 +1617,14 @@
           "marcas": "",
           "referencia": "a matriz anterior desta pessoa, no commit 07ff3c8e, em docs/evolucao-2026-12-28/vozes/blueprint/matrizes/doutora_2..flac",
           "texto_da_referencia": "Último encontro! Hoje quem vai trabalhar é uma paciente, eu só olho. Relatório é importante, doutora, eu sei. Mas sem aviso eu deixo passar coisa urgente no plantão! Exame, retorno, situação de risco, isso eu preciso saber rápido."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 1,
+          "semente": 7407642165718383109
         }
       },
       "idade_aparente": 38,
@@ -1266,8 +1639,8 @@
     "doutora_1": {
       "nome": "Dra. Michelle",
       "matriz": "matrizes/doutora_1.flac",
-      "sha256": "3ebab49deec96441149972f46bd9226f2f042b003f3410ed8220f73d6b8d8219",
-      "texto_matriz": "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria. Quem tinha mexido no registro? Ninguém conseguiu me dizer! Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa.",
+      "sha256": "cfd7a9b86871ac2e88bc6b70fee6cf085aef5b1e88cd95ea7fcb2a909b982f27",
+      "texto_matriz": "Que notícia boa, o exame dela veio muito melhor do que eu esperava! Mesmo assim, eu quero que ela volte daqui a um mês.",
       "origem": {
         "descricao": "Brazilian woman, 48 years old, senior physician and researcher, educated and articulate, calm, composed and reassuring, smooth low-pitched voice, clear diction, unhurried, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -1280,6 +1653,14 @@
           "marcas": "",
           "referencia": "a matriz anterior desta pessoa, no commit 07ff3c8e, em docs/evolucao-2026-12-28/vozes/blueprint/matrizes/doutora_1_b..flac",
           "texto_da_referencia": "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando. Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 337680148127190378
         }
       },
       "idade_aparente": 51,
@@ -1294,8 +1675,8 @@
     "vo": {
       "nome": "Vó",
       "matriz": "matrizes/vo.flac",
-      "sha256": "d899d444e3ecdc45fffd7232859ec18cec765ccc32e33fc1e451985e7b994871",
-      "texto_matriz": "Eu fui no posto, a moça escreveu tudo que eu contei, e a tela apagou. Aí eu contei de novo, desde a operação. Será que ela apertou alguma coisa? Coitada, ela também não tava vendo mais nada, né?",
+      "sha256": "d71263297b2f22f65064acaab407cf9e7da9771c5b229bf30b31799fbf0c04b8",
+      "texto_matriz": "Meu amor! O mamoeiro deu flor, você precisa ver!! Eu ia tirar uma foto, mas agora escureceu. Amanhã cedo eu tiro.",
       "origem": {
         "descricao": "An 82-year-old Brazilian great-grandmother. Frail, thin, raspy elderly voice with grainy texture and subtle breathy tremor. Slow, warm, amused. Speaks Brazilian Portuguese.",
         "modelo": "openbmb/VoxCPM2",
@@ -1307,6 +1688,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-8/referencias/vo_1.wav",
           "texto_da_referencia": "Oi, meu amor, é a vó. Ó, eu fui lá ver o mamoeiro, aquele que o vento quebrou, e não é que ele deu folha nova? Eu nem acreditei. Bom, depois você me liga, tá? Um beijo."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 3,
+          "semente": 5005205110109295565
         }
       },
       "idade_aparente": 72,
@@ -1321,8 +1710,8 @@
     "neusa": {
       "nome": "Neusa",
       "matriz": "matrizes/neusa.flac",
-      "sha256": "312305093ec1520ae8773e968c5345130c0afd875a6f02e967417d29977c3b29",
-      "texto_matriz": "Central, bom dia, é a Neusa. Deixa eu ver o seu chamado aqui. Olha, essa impressora já parou três vezes esse mês, então dessa vez eu vou mandar alguém aí.",
+      "sha256": "70f1af649fa7c878e8cb16e925294025b8e62a981a4d14dc05c6818b64886fc7",
+      "texto_matriz": "Senha impressora senha de novo... Será que hoje ninguém lembra de nada? Central bom dia é a Neusa. Pode falar que eu tô ouvindo.",
       "origem": {
         "descricao": "Brazilian woman, 60 years old, veteran call center attendant, slightly raspy mature voice, brisk, practical and good-humored, natural conversation, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
@@ -1334,6 +1723,14 @@
           "semente": 7,
           "referencia": "vozes/rodada-9/referencias/neusa.wav",
           "texto_da_referencia": "Central, bom dia, é a Neusa. Deixa eu ver o seu chamado aqui. Olha, essa impressora já parou três vezes esse mês, então dessa vez eu vou mandar alguém aí."
+        },
+        "expressiva": {
+          "motor": "Higgs Audio v3",
+          "partida": "matriz anterior, no commit 7714f2c6",
+          "data": "2026-12-31",
+          "rodada": 0,
+          "tentativa": 5,
+          "semente": 2593418935720911918
         }
       },
       "idade_aparente": 57,
@@ -1343,6 +1740,48 @@
       ],
       "semelhanca_min": 0.87,
       "direcao": "Enumera itens e corta a lista com uma pergunta. Evite: juventude genérica ou cansaço em todas as frases.",
+      "emocoes_evitar": []
+    },
+    "yasmin": {
+      "nome": "Yasmin",
+      "sem_grito": true,
+      "matriz": "matrizes/yasmin.flac",
+      "sha256": "5265e330ba1a62ecbc4901cf1525c1dc4989edbfbf15d9bada5fcf833c96e930",
+      "texto_matriz": "Ah, não vale, Samuca! Eu nem pisei na risca! Abaixa aqui pra tu ver, ó, tem um espacinho. Peraí, não encosta no meu pé que eu vou cair!",
+      "origem": {
+        "descricao": "Little girl, seven to eight years old, very high thin sweet child voice, playful whining and quick chatter, real child recorded at home, Brazilian Portuguese",
+        "modelo": "openbmb/VoxCPM2",
+        "semente": 2,
+        "registro": "Voz criada por texto, sem gravação de criança real. Tomada yasmin-1-2, votada pelo dono em 31/12/2026."
+      },
+      "idade_aparente": 8,
+      "tom_hz": [
+        270,
+        520
+      ],
+      "semelhanca_min": 0.8,
+      "direcao": "Fala rápido, provoca e ri no meio da frase. Fininha e solta. Evite: grito (shouting), frase de adulto e tristeza carregada.",
+      "emocoes_evitar": []
+    },
+    "samuel": {
+      "nome": "Samuel",
+      "sem_grito": true,
+      "matriz": "matrizes/samuel.flac",
+      "sha256": "2f25d9cf6a1150162cc5b2bc74c079cfcda44ee7974a6dc02761ac29e476dc92",
+      "texto_matriz": "Lá vai o Samuel, passou por um, passou por dois, bateu e... Ih, foi pra fora! Pô, tu mexeu no estojo! Teu gol tava maior que isso!",
+      "origem": {
+        "descricao": "A little Brazilian boy, 8 years old, high-pitched thin childish voice, loud and very excited, playing outside with friends, breathless. Brazilian Portuguese, carioca.",
+        "modelo": "openbmb/VoxCPM2",
+        "semente": 4,
+        "registro": "Voz criada por texto, sem gravação de criança real. Tomada samuel-0-4, votada pelo dono em 31/12/2026."
+      },
+      "idade_aparente": 8,
+      "tom_hz": [
+        250,
+        500
+      ],
+      "semelhanca_min": 0.8,
+      "direcao": "Narra o que está acontecendo, emenda uma ideia na outra e perde o fôlego. Evite: grito (shouting) e voz grossa.",
       "emocoes_evitar": []
     }
   },

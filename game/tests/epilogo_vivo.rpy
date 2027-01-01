@@ -89,6 +89,8 @@ testsuite epilogo_vivo:
     testcase mural_e_lembranca_so_com_ids_seguros:
         run Start()
         pause until screen "say"
+        # Cortiça vazia: as fotos de antes ficam, menores, ao lado da nova.
+        $ persistent.rw_mural_foto = None
         python hide:
             store.chosen_job = "startup"
             store.cg_vistas = []
@@ -148,6 +150,21 @@ testsuite epilogo_vivo:
         click id "resumo_continuar"
         pause until not screen "resumo_rota"
         assert screen "epilogo_quarto"
+        assert screen "epilogo_painel"
+        # O botão abre na Mesa mesmo para quem deixou o notebook em Documentos, e fechar volta ao painel.
+        click id "epi_mesa"
+        pause until screen "notebook_registros"
+        click id "notebook_aba_documentos"
+        pause 0.2
+        assert eval rw_notebook_lugar["aba"] == "documentos"
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        assert screen "epilogo_painel"
+        click id "epi_mesa"
+        pause until screen "notebook_registros"
+        assert eval renpy.get_screen("notebook_registros").scope["aba"] == "mesa"
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
         assert screen "epilogo_painel"
         click id "epi_demonstracao"
         pause until screen "projeto_painel"

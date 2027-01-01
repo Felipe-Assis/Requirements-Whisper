@@ -13,7 +13,6 @@ label scene_17b_resumos_ia:
     $ set_available("developer_requirements", "developer_management", "developer_quality", "developer_project", "developer_security", "developer_test")
     $ set_time(14, 10)
 
-    play music music_office_relaxed fadein 1.0
     $ cam25_corta()
     scene bg escritorio_interior_tarde_ocupado
     with fade
@@ -43,8 +42,8 @@ label scene_17b_resumos_ia:
     $ cam25_foco(0.38, 0.34, 1.14, t=2.0)
     developer_ai "Eu falei dessas ferramentas pra todo mundo aqui. Contei tudo que elas fazem, e não contei o que não dá pra colar nelas."
     developer_coding "Então são duas coisas. O texto saiu do Instituto com dado de saúde, e a resposta veio errada com cara de certa."
-    doutora_2 "(chamada) E enquanto vocês resolvem, eu volto pra noite inteira?"
-    developer_coding "Por enquanto, volta pra anotação, que tá certa. E a gente te devolve uma regra que dê pra testar."
+    doutora_2 "(chamada) E hoje eu faço como? Vou passar a noite inteira escrevendo os resumos de novo?"
+    developer_coding "Por enquanto, usa a sua anotação, que tá certa. A gente vai escrever uma regra pra isso e ver como testar."
     $ cam25_sai()
 
     doutora_2 "(chamada) E você? Já colou num chat desses uma coisa que não devia?"
@@ -75,7 +74,7 @@ label scene_17b_resumos_ia:
     scene bg escritorio_interior_tarde_ocupado
     show developer_ai positive at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with fade
+    with passa_o_tempo
     $ cam25_foco(0.40, 0.36, 1.10, t=2.4)
     developer_ai "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito."
     developer_coding "E dá pra testar. Foi o que eu pedi."
@@ -144,66 +143,81 @@ label scene_17b_hoje:
     "{i}A Dra. Nathalia continua na chamada.{/i}"
     doutora_2 "(chamada) Tá, e hoje? Eu tenho o grupo de segunda, às cinco."
 
-    menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
-        developer_ai "E aí, o que você diz pra ela fazer hoje?"
-        "Continuar usando, mas tirando o nome dos pacientes antes de colar.":
+    hide developer_coding
+    show developer_ai mesa serious at sa_leitura_perto
+    show screen leitura_papel(_("Já saíram do Instituto"), _("14 anotações, com idade, bairro, trabalho e dia do grupo."))
+    with corte_de_plano
+    menu (tipo="trabalho", questao="sa_ia_ok_hoje", coluna=LEITURA_OPCOES):
+        developer_ai "E aí, qual é a primeira coisa que ela faz hoje?"
+        "Continuar, sem o nome dos pacientes.":
             $ decisao("sa_ia_ok_hoje", False)
-            show developer_coding thinking at sa_lugar(right_zoom)
-            $ cam25_foco(0.66, 0.34, 1.14, t=1.8)
+            hide developer_ai
+            show developer_coding thinking at sa_lugar(right_zoom, 1590)
+            with dissolve
+            $ cam25_foco(0.83, 0.34, z=1.10, t=1.8)
             developer_coding "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade vai ser igual."
-            $ cam25_sai()
-        "Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
+            $ cam25_sai(0)
+        "Contar para a encarregada de dados." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
             $ sa_ia_ok_hoje = True
             $ decisao("sa_ia_ok_hoje", True)
-        "Instalar um modelo aberto numa máquina do Instituto e trocar hoje mesmo.":
+        "Trocar por um modelo do Instituto.":
             $ decisao("sa_ia_ok_hoje", False)
-            show developer_ai mesa concentrated at sa_lugar(left_zoom)
-            $ cam25_foco(0.38, 0.34, 1.14, t=1.8)
+            show developer_ai mesa concentrated at sa_leitura_perto
+            $ cam25_foco(0.82, 0.34, z=1.08, t=1.8)
             developer_ai "Dá vontade, porque o texto não ia mais sair de lá. Mas quem cuida dessa máquina na semana que vem? E quem pode entrar nela?"
             developer_ai "E o adesivo ia continuar errado. Rodar aqui dentro não faz a resposta ficar certa."
-            $ cam25_sai()
+            $ cam25_sai(0)
 
     if not sa_ia_ok_hoje:
-        show developer_ai mesa serious at sa_lugar(left_zoom)
-        developer_ai "Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram do Instituto. Quem precisa saber disso?"
-        menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
-            "O que você responde a Lucas?"
-            "Parar, contar à encarregada de dados o que já foi enviado e pedir à direção um ambiente aprovado." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
-                $ sa_ia_ok_hoje = True
+        call sa_caso_catorze from _sa_caso_catorze
+        $ sa_ia_ok_hoje = True
+    hide screen leitura_papel
+    show developer_ai mesa serious at sa_lugar(left_zoom)
+    show developer_coding neutral at sa_lugar(right_zoom)
+    with corte_de_plano
 
     doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"
     show developer_ai mesa positive at sa_lugar(left_zoom)
     developer_ai "E tem que querer mesmo! Uma noite inteira de resumo é muita coisa. Eu te ajudo a escrever o pedido."
+    developer_coding "E o grupo das cinco, enquanto isso?"
+    doutora_2 "(chamada) Enquanto isso eu faço à mão, né? Não colo mais nada em chat nenhum até alguém me dizer onde pode."
     return
 
 
 # Decisão 2: o requisito.
 label scene_17b_requisito:
     show developer_coding serious at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
     developer_coding "Agora a minha parte. \"O sistema sugere um resumo.\" O que é que eu testo aí?"
     $ cam25_sai()
 
-    menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
-        developer_coding "Escreve comigo. O que precisa ter no pedido?"
-        "Mostrar em cima do texto o aviso \"gerado por IA, pode conter erros\".":
+    hide developer_ai
+    show developer_coding serious at sa_lugar(right_zoom, 1590)
+    show screen leitura_papel(_("O pedido"), _("O sistema sugere um resumo."))
+    with corte_de_plano
+    menu (tipo="trabalho", questao="sa_ia_ok_requisito", coluna=LEITURA_OPCOES):
+        developer_coding "Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?"
+        "Cada resumo avisa que pode ter erros.":
             $ decisao("sa_ia_ok_requisito", False)
             doutora_2 "(chamada) Que pode ter erro eu já sei. O que eu não sei é onde ele tá. Com esse aviso eu ia ler do mesmo jeito, cansada."
-        "Exigir que 95%% dos resumos estejam certos.":
+        "Cada resumo acerta 95%% do que diz.":
             $ decisao("sa_ia_ok_requisito", False)
-            show developer_coding thinking at sa_lugar(right_zoom)
+            show developer_coding thinking at sa_lugar(right_zoom, 1590)
             developer_coding "95%% de quê? Se eu conto por frase, trocar uma vírgula pesa igual a trocar um remédio. E os outros cinco, quem confere?"
-        "O resumo é rascunho. Ao lado de cada frase, mostrar o trecho de onde ela saiu ou avisar se faltar. Só entra no prontuário com a assinatura da médica." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
+        "Cada frase mostra de onde ela saiu." (ajuda=True, orientacao=_("A médica precisa conferir o resumo na anotação. Com o trecho ao lado, ela vê de onde veio cada frase. Uma frase sem origem aparece marcada, e isso pode ser testado.")):
             $ sa_ia_ok_requisito = True
             $ decisao("sa_ia_ok_requisito", True)
 
     if not sa_ia_ok_requisito:
-        show developer_ai mesa concentrated at sa_lugar(left_zoom)
-        developer_ai "Como foi que a gente achou o erro do adesivo? Foi lendo a anotação ao lado do resumo. E se a tela já mostrasse os dois?"
-        menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
-            "O que você responde a Lucas?"
-            "Cada frase mostra de onde saiu. Se o trecho faltar, a tela avisa. E o resumo só entra no prontuário depois que a médica assinar." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
-                $ sa_ia_ok_requisito = True
+        call sa_caso_origem from _sa_caso_origem
+        $ sa_ia_ok_requisito = True
+    hide screen leitura_papel
+    show developer_ai mesa serious at sa_lugar(left_zoom)
+    show developer_coding neutral at sa_lugar(right_zoom)
+    with corte_de_plano
+    developer_ai "Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo."
+    doutora_2 "(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho."
 
     show developer_coding neutral at sa_lugar(right_zoom)
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
@@ -215,6 +229,70 @@ label scene_17b_requisito:
     with dissolve
     $ cam25_sai()
     return
+
+
+# Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
+label sa_caso_catorze:
+    $ leitura_enganos = []
+    hide developer_coding
+    show developer_ai mesa serious at sa_leitura_perto
+    show screen leitura_papel(_("Já saíram do Instituto"), _("14 anotações, com idade, bairro, trabalho e dia do grupo."))
+    with dissolve
+
+label sa_caso_catorze.pergunta:
+    menu (tipo="trabalho", questao="sa_ia_ok_hoje", coluna=LEITURA_OPCOES):
+        developer_ai "Faz de conta que ela trocou de ferramenta e apagou a conversa. Como a gente sabe se as catorze sumiram de lá também?"
+        "Pela ferramenta nova que ela usa.":
+            if leitura_errar("ferramenta"):
+                jump sa_caso_catorze.outra_vez
+            developer_ai "A troca muda pra onde vai o próximo texto. E o que já foi?"
+            jump sa_caso_catorze.pergunta
+        "Pela confirmação de quem guardou." (ajuda=True, orientacao=_("Trocar de ferramenta e limpar a tela não confirmam o que aconteceu com as cópias enviadas. Só quem guardou pode confirmar, e a encarregada de dados precisa saber do envio.")):
+            $ leitura_certo()
+        "Pela conversa, que sumiu da tela.":
+            if leitura_errar("tela"):
+                jump sa_caso_catorze.outra_vez
+            developer_ai "Ela viu a conversa sumir da tela. E o que ficou guardado do outro lado, ela viu?"
+            jump sa_caso_catorze.pergunta
+    developer_ai "Por isso a encarregada de dados tem que saber hoje. Quem decide o próximo passo é ela."
+    return
+
+label sa_caso_catorze.outra_vez:
+    if leitura_dica():
+        developer_ai "Pensa nas catorze que já foram, e deixa as próximas pra depois."
+    else:
+        call leitura_lembrar from _sa_caso_catorze_lembrar
+    jump sa_caso_catorze.pergunta
+
+label sa_caso_origem:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("Ficha de teste"), _("Resumo: \"Vem ao grupo de quarta. Mora sozinho.\"\nAnotação: \"Vem ao grupo de quarta.\""))
+    with dissolve
+
+label sa_caso_origem.pergunta:
+    menu (tipo="trabalho", questao="sa_ia_ok_requisito", coluna=LEITURA_OPCOES):
+        developer_coding "Qual frase a tela marca como sem origem?"
+        "A frase de que ele mora sozinho." (ajuda=True, orientacao=_("A tela procura cada frase na anotação. A do grupo está escrita lá. A de morar sozinho não está, então fica marcada.")):
+            $ leitura_certo()
+        "A frase do grupo de quarta-feira.":
+            if leitura_errar("grupo"):
+                jump sa_caso_origem.outra_vez
+            developer_coding "Essa tá na anotação, igualzinha."
+            jump sa_caso_origem.pergunta
+        "Nenhuma, porque as duas conferem.":
+            if leitura_errar("nenhuma"):
+                jump sa_caso_origem.outra_vez
+            developer_coding "Procura \"sozinho\" na anotação. Cadê?"
+            jump sa_caso_origem.pergunta
+    developer_coding "Essa a IA pôs por conta dela. E a tela mostrou na hora."
+    return
+
+label sa_caso_origem.outra_vez:
+    if leitura_dica():
+        developer_coding "Passa o dedo na anotação, uma frase de cada vez."
+    else:
+        call leitura_lembrar from _sa_caso_origem_lembrar
+    jump sa_caso_origem.pergunta
 
 
 # Uma pergunta por vez, com as duas respostas uma embaixo da outra.

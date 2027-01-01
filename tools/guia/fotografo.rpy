@@ -14,6 +14,7 @@ init 1001 python in rw_fotografo:
     import io
     import json
     import os
+    import re
     import store
     from store import autopiloto
 
@@ -60,7 +61,9 @@ init 1001 python in rw_fotografo:
         if v is None or isinstance(v, (int, float, bool)):
             return v
         if isinstance(v, str):
-            return renpy.translation.translate_string(v)
+            # [NOME_*] vira o nome do elenco; o Character dinâmico guarda só o nome da variável.
+            v = re.sub(r"\[(NOME_\w+)\]", lambda m: getattr(store, m.group(1), m.group(0)), renpy.translation.translate_string(v))
+            return getattr(store, v, v) if re.match(r"NOME_\w+$", v) else v
         return repr(v)
 
     def _mundo():

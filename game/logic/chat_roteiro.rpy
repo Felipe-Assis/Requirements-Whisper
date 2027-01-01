@@ -84,7 +84,7 @@ init python:
             return False
         if cid in CONTATOS_CIDADE:
             return CONTATOS_CIDADE[cid]["rota"] in ("", current_route())
-        return cid in route_contacts_order()
+        return cid == "vo" or cid in route_contacts_order()
 
     def _chat_roteiro_estado(cid):
         return store.chat_roteiro_progresso.get(cid, {"concluidos": set(), "atual": None})
@@ -183,9 +183,15 @@ init python:
                 estado["concluidos"].add(assunto_id)
             estado["atual"] = None
             store.chat_despediu = escolha_id == "encerrar"
-            mensagens = (opcao["texto"], opcao["resposta"])
+            mensagens = (opcao.get("envia") or opcao["texto"], opcao["resposta"])
+            if not mensagens[1]:
+                # Quem só viu a mensagem não escreve de volta.
+                store.chat_roteiro_progresso[cid] = estado
+                chat_guardar(cid, "user", __(mensagens[0]), _chat_roteiro_id({"assunto": assunto_id, "escolha": escolha_id}, "user"))
+                renpy.restart_interaction()
+                return True
         estado["pendente"] = {"assunto": assunto_id, "escolha": escolha_id,
-                              "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
+                              "resposta": __(mensagens[1]), "amizade": escolha_id is not None and assunto.get("amizade", True)}
         store.chat_roteiro_progresso[cid] = estado
         chat_guardar(cid, "user", __(mensagens[0]), _chat_roteiro_id(estado["pendente"], "user"))
         renpy.restart_interaction()

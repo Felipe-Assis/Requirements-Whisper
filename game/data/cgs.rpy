@@ -36,6 +36,8 @@ init -2 python:
         "j2_orla": {"noite": True, "momento": "favor_historia_foto_joice"},
         "j2_cafe": {"momento": "favor_historia_foto_joice"},
         "j2_cafe_noite": {"momento": "favor_historia_foto_joice"},
+        "j2_cafe_seco": {"momento": "favor_historia_foto_joice"},
+        "j2_cafe_seco_noite": {"momento": "favor_historia_foto_joice"},
         "j3": {"momento": "favor_historia_concurso_joice"},
         "j5_casa": {"noite": True, "momento": "joice_semana_8"},
         "j5_campus": {"noite": True, "momento": "joice_semana_8"},
@@ -205,6 +207,8 @@ image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
 image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])
 image cg_j2_cafe = cg_cobrir(CGS["j2_cafe"]["arquivo"])
 image cg_j2_cafe_noite = cg_cobrir(CGS["j2_cafe_noite"]["arquivo"])
+image cg_j2_cafe_seco = cg_cobrir(CGS["j2_cafe_seco"]["arquivo"])
+image cg_j2_cafe_seco_noite = cg_cobrir(CGS["j2_cafe_seco_noite"]["arquivo"])
 image cg_j3 = cg_cobrir(CGS["j3"]["arquivo"])
 image cg_j5_casa = cg_cobrir(CGS["j5_casa"]["arquivo"])
 image cg_j5_campus = cg_cobrir(CGS["j5_campus"]["arquivo"])

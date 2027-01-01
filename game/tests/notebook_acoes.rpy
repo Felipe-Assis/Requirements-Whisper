@@ -20,12 +20,16 @@ testsuite notebook_acoes:
         $ registrar("st_reg_mvp")
 
     after testcase:
+        $ persistent.texto_maior = False
         run Hide("notebook_registros")
 
     testcase registro_liga_a_evidencia_sem_efeitos:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
         pause until screen "notebook_registros"
+        click id "notebook_aba_registros"
         assert eval renpy.get_widget("notebook_registros", "notebook_evidencia_st_reg_mvp") is not None
         # Registro ainda pendente não oferece evidência.
         assert eval renpy.get_widget("notebook_registros", "notebook_evidencia_st_reg_criterio") is None
@@ -36,6 +40,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado() == rw_nb_antes
 
     testcase mensagem_com_anexo_oferece_a_proxima_acao:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ st_gastos_iniciar()
         $ st_gastos_ensaiar()
         $ rw_nb_antes = rw_nb_estado()
@@ -56,6 +62,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado()[:6] == rw_nb_antes[:6]
 
     testcase documento_com_acao_avisa_o_destino:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ st_gastos_iniciar()
         $ rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
@@ -70,6 +78,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado()[:6] == rw_nb_antes[:6]
 
     testcase ementa_abre_sem_entrar_na_aula:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ rw_nb_antes = (rw_nb_estado(), energia_semana, im_minutos)
         $ rw_nb_curso = (dict(universidade_caderno), dict(universidade_apoios), dict(universidade_atividade))
         run Show("notebook_registros")
@@ -187,8 +197,12 @@ testsuite notebook_leitura:
         # O notebook abre num contexto de menu: o save guarda a partida, não a janela.
         # Depois de carregar, nada fica preso e a leitura em dois painéis funciona de novo.
         # O save guarda o começo da interação: avança uma fala para a preparação do teste entrar nele.
+        $ renpy._rw_nb_fala = _last_say_what
         advance
-        pause until eval "buscar um estágio" in (_last_say_what or "") timeout 30
+        # Os testes contam como quem já viu a abertura, e ela começa com esta escolha.
+        pause until screen "choice"
+        click "Ir direto ao currículo"
+        pause until eval _last_say_what != renpy._rw_nb_fala timeout 30
         pause until screen "say"
         $ renpy._rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")

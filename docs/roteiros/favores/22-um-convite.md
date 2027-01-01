@@ -38,7 +38,7 @@ O piloto também vai aos encontros e aceita favores com ela. Antes das quatro fo
 
 ## A cor e a roupa
 
-Antes do convite, com 4 de afinidade ou mais, Joice chama para salvar as tintas dela na sala de estudo do campus (`story/joice_tintas.rpy`, jogo em `scripts/mechanics/joice_tintas.rpy`). A cena abre no fim da semana, antes da oferta do encontro, e também antes da última ocasião. No jogo, dois tubos por vez formam verde, laranja e rosa. “Deixar com Joice” ou Esc sai sem perda. Depois ela pergunta a sua cor e não diz para quê. Quem recusa o chamado recebe mais um; nada disso tranca o encontro.
+Antes do convite, com 4 de afinidade ou mais, Joice chama para salvar as tintas dela na sala de estudo do campus (`story/joice_tintas.rpy`, jogo em `scripts/mechanics/joice_tintas.rpy`). A cena abre no fim da semana, antes da oferta do encontro. No jogo, dois tubos por vez formam verde, laranja e rosa. “Deixar com Joice” ou Esc sai sem perda. Depois ela pergunta a sua cor e não diz para quê. Quem recusa o chamado recebe mais um noutra sexta, se ainda houver: na Saúde e na Startup, a da semana 7 é a última; nada disso tranca o encontro.
 
 Se você já disse a sua cor no ateliê dela, na história da página, ela lembra e não pergunta de novo, mas dá para dizer que mudou de ideia: é assim que quem respondeu lá chega ao marrom, que o ateliê não oferece. A última cor dita aqui é a que vale. O contrário também: a cor dita aqui já espera na tigela do ateliê.
 

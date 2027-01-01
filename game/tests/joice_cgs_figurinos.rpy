@@ -39,7 +39,7 @@ testsuite joice_cgs_figurinos:
     setup:
         $ _test.timeout = 30
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)

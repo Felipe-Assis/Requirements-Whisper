@@ -200,6 +200,10 @@ testsuite documentos:
         $ persistent.im_pular = True
         run Jump(caso[1])
         if eval caso[1] == "co_03_casa_sem1":
+            # Antes, a conversa sobre o nome dele.
+            advance until screen "choice"
+            click "Rafa"
+            pause until not screen "choice"
             advance until screen "choice"
             click "Deixar a troca de contato para outra ocasião"
         advance until screen "av_documento_tela" timeout 20
@@ -215,8 +219,11 @@ testsuite documentos:
         $ planejamentos["st_plano"] = {"selecionados": [0, 1]}
         $ st_plano_cobertura = len(ST_PLANO_NECESSARIOS)
         run Jump("st_15_gestao.feedback_plano")
+        # Sem o requisito da semana 3, a Bia pergunta antes dos riscos.
         advance until screen "choice"
-        click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+        click "Hoje não. Guarda o caso no notebook."
+        advance until screen "choice"
+        click "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora."
         advance until screen "av_documento_tela"
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_riscos"
         keysym "K_ESCAPE"
@@ -282,14 +289,14 @@ testsuite documentos:
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_rf01"
         keysym "K_ESCAPE"
         advance until screen "choice"
-        click "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
+        click "No paciente que para no meio da escala."
         advance until screen "choice"
-        click "Faltam a lista de substâncias e o que fazer com uma que não está na lista."
+        click "Ele manda ver o formulário."
         advance until screen "av_documento_tela"
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_rf08a"
         keysym "K_ESCAPE"
         advance until screen "choice"
-        click "Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras."
+        click "Pontuação 2, esperando muito baixa."
         advance until screen "av_documento_tela"
         keysym "K_ESCAPE"
         advance until screen "av_documento_tela"

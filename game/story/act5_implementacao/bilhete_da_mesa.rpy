@@ -46,48 +46,7 @@ screen sa_bastao_bilhete():
     modal True
     zorder 60
     $ escolhidos = sa_bastao_escolhidos
-    $ tam = 32 if texto_maior_ativo() else 27
-    add Solid("#05080bb8")
-    frame:
-        style "nb_painel"
-        pos (90, 110)
-        xysize (1080, 850)
-        padding (44, 34)
-        vbox:
-            spacing 16
-            text _("Para quem chegar na segunda") style "nb_titulo"
-            text _("Escolha dois avisos. O primeiro fica em cima.") style "nb_dica" size tam
-            for i, aviso in enumerate(SA_BASTAO_ORDEM):
-                textbutton SA_BASTAO[aviso]["aviso"]:
-                    id ("sa_bastao_" + aviso)
-                    style "painel_botao"
-                    xfill True
-                    text_size tam
-                    text_xmaximum 900
-                    selected (aviso in escolhidos)
-                    sensitive (aviso in escolhidos or len(escolhidos) < 2)
-                    default_focus (i == 0)
-                    action Function(ui_manter_tela, sa_bastao_marcar, aviso)
-    fixed:
-        pos (1250, 110)
-        xysize (580, 660)
-        at Transform(rotate=2.0, rotate_pad=False)
-        frame:
-            background pal_caixa("#fffcf4", "#5e5444", 3)
-            padding (34, 34)
-            xysize (580, 660)
-            vbox:
-                spacing 24
-                text _("Oi! Esta mesa era minha.") style "nb_documento_titulo" size (tam + 5)
-                for aviso in escolhidos:
-                    text SA_BASTAO[aviso]["aviso"] style "nb_documento_texto" size tam xmaximum 510
-    textbutton _("Colar no monitor"):
-        id "sa_bastao_colar"
-        style "painel_principal"
-        text_size (tam + 3)
-        pos (1250, 850)
-        sensitive (len(escolhidos) == 2)
-        action Return(list(escolhidos))
+    use bilhete_da_mesa("sa_bastao_", [(a, SA_BASTAO[a]["aviso"]) for a in SA_BASTAO_ORDEM], escolhidos, sa_bastao_marcar)
 
 label sa_bilhete_da_mesa:
     if rw_bastao_ler():
@@ -97,7 +56,7 @@ label sa_bilhete_da_mesa:
     scene bg escritorio_tarde_bancada
     # Com x, o lugar é o de quem está de pé atrás da bancada, e não o da cadeira.
     show developer_requirements neutral at sa_lugar(left_zoom, x=760)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.62, 0.42, 1.08, t=4.0)
     "{i}Vocês atravessam a praça para buscar o que ficou. Na sua mesa sobraram o monitor e um bloco de papel.{/i}"
     $ cam25_foco(0.32, 0.36, 1.14, t=2.0)

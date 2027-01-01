@@ -315,8 +315,8 @@ init python:
 
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,
-        # 1 por local; estudar, descansar e mentoria, 1 no total.
-        if acao in ("conversar", "ajudar", "favor"):
+        # 1 por local; estudar, descansar e mentoria, 1 no total. Conversa de passagem, 1 por encontro.
+        if acao in ("conversar", "ajudar", "favor", "convivencia"):
             return (acao, alvo)
         if acao in ("observar", "visita_publica"):
             return (acao, poi)
@@ -327,7 +327,7 @@ init python:
         if acao == "favor" and str(alvo).startswith(("copa_aterro:", "robo:")):
             favor_id, etapa = str(alvo).split(":")[:2]
             return etapa in _favor_ref(favor_id)["etapas"]
-        if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
+        if acao in CENARIOS_ACOES or acao == "convivencia" or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
             reg = im_registro_bloco(semana, rota, criar=False)
         else:
             reg = im_registro_semana(semana, rota, criar=False)
@@ -440,12 +440,12 @@ init python:
         "startup": {
             4: _("No fim da tarde, você volta ao casarão."),
             7: _("O almoço termina, e você volta para a bancada da janela."),
+            8: _("Você volta ao casarão. Ainda falta uma conversa antes de ir para o ponto de ônibus."),
         },
         "corporativo": {
             4: _("Pouco antes das quatro, você volta para a baia."),
             6: _("No fim da tarde, você volta à torre para fechar o dia."),
             7: _("No fim da tarde, você volta à torre para buscar a mochila."),
-            8: _("Antes das onze e meia, você está de volta à torre para a janela de mudança."),
         },
     }
 
@@ -543,6 +543,14 @@ init python:
                 return segundos
         return MAPA_TEMPO_TRANSICAO[-1][1]
 
+    # Quadros de sol alto que saem do sorteio no fim da tarde; os dos mesmos meios que ficam já bastam.
+    IM_VIAGEM_SOL_ALTO = ("images/evolucao/jogabilidade/transicoes/onibus_dia_azul.png", "images/evolucao/jogabilidade/transicoes/metro_dia_plataforma.png",
+        "images/cidade/casarao_escada_gente.webp")
+
+    def im_arte_dourada(arte):
+        """O nome do mesmo desenho com sol baixo. Nem toda arte tem."""
+        return arte if arte.endswith("_poente.webp") else arte.rsplit(".", 1)[0] + "_poente.webp"
+
     def im_preparar_variante(desl, disponivel=None):
         """Escolhe uma vez para o segmento, sem alterar tempo, destino ou som."""
         if desl.get("_variante_aplicada"):
@@ -562,6 +570,8 @@ init python:
             candidatas = [desl.get("imagem")] + cidade_do_mapa(meio, periodo, de, para)
         if (meio, False) in nomes and not chove:
             candidatas.insert(0, "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, periodo == "noite")] + ".png")
+        if sol_baixo(desl["hora_fim"]):
+            candidatas = [im_arte_dourada(p) if p and disponivel(im_arte_dourada(p)) else p for p in candidatas if p not in IM_VIAGEM_SOL_ALTO]
         candidatas = [p for p in candidatas if p and disponivel(p)]
         if candidatas:
             escolhida = cidade_mais_antiga(candidatas)
@@ -652,9 +662,9 @@ init python:
             "marcador": bool(t["de"]) and t["de"] != t["para"],
             "tela": t["meio"] is not None,
             "imagem": imagem, "fundo": meio.get("fundo"),
-            "som": som if som and renpy.loadable(som) else None,
+            "som": som if som and renpy.loadable(rw_audio_filename(som)) else None,
             "volume": meio.get("volume", 1.0),
-            "som_chegada": chegada if chegada and renpy.loadable(chegada) else None,
+            "som_chegada": chegada if chegada and renpy.loadable(rw_audio_filename(chegada)) else None,
             "hora_ini": ini, "hora_fim": fim, "relogio": cobra or bool(t["minutos"]),
             "duracao": _im_duracao_transicao(t["minutos"]),
         }
@@ -682,7 +692,7 @@ init python:
         novos = [__(p["nome"]) for p in im_mapa_dados(rota)["pois"] if p.get("abre", 1) == semana]
         for nome in novos:
             renpy.notify(__("Novo no mapa: {nome}").format(nome=nome))
-        if novos and renpy.loadable(MAPA_SOM_NOVO_LUGAR):
+        if novos and renpy.loadable(rw_audio_filename(MAPA_SOM_NOVO_LUGAR)):
             renpy.sound.play(MAPA_SOM_NOVO_LUGAR)
         return novos
 
@@ -751,6 +761,8 @@ init python:
             motivo = ladeira_motivo(alvo, _im_minutos_do_dia() + desl["minutos"])
         if feita:
             motivo = __("Já feito hoje")
+        elif acao == "convivencia" and convivencia_limite(alvo, semana, rota):
+            motivo = convivencia_limite(alvo, semana, rota)
         elif minutos > store.im_minutos:
             if desl["minutos"]:
                 motivo = __("Falta tempo (precisa de {n} min: {a} + {d} de trajeto)").format(
@@ -772,11 +784,14 @@ init python:
         if acao in IM_AMIZADE and acao != "observar" and alvo and _im_amizade_teto(alvo, semana, rota):
             aviso = __("Teto de amizade atingido")
         recomendado = acao == "descansar" and cansaco
+        rotulo = im_rotulo(acao, alvo, poi, rota)
+        if acao == "visita_publica" and poi == "favor_ladeira_largo":
+            rotulo, aviso, motivo = ladeira_cartao(rotulo, motivo, feita, _im_minutos_do_dia() + desl["minutos"])
         return {
             "poi": poi, "acao": acao, "alvo": alvo,
             "min_acao": base["min"], "min_desloc": desl["minutos"], "minutos": minutos,
             "meio": desl["meio"], "energia": e,
-            "rotulo": im_rotulo(acao, alvo, poi, rota) + ((" · " + __("Recomendado")) if recomendado else ""),
+            "rotulo": rotulo + ((" · " + __("Recomendado")) if recomendado else ""),
             "detalhe": " · ".join(partes),
             "ok": motivo is None, "motivo": motivo, "feita": feita,
             "recomendado": recomendado, "aviso": aviso,
@@ -983,6 +998,8 @@ init python:
             return "campus_" + acao
         if acao == "descansar" and op["poi"] == "campus_sala":
             return "campus_descansar"
+        if acao == "descansar" and jogos_pausa_pode(op):
+            return "jogos_pausa"
         if acao == "mentoria":
             cands = ["im_%s_mentoria_%d" % (rota, mentoria_proximo(rota) or 0)]
         else:
@@ -1016,7 +1033,7 @@ init python:
             return __("{{i}}Você se acomoda em {local} e estuda com calma o tema da semana.{{/i}}").format(local=local)
         if acao == "descansar":
             if energia_cansaco():
-                return __("{{i}}Você para um pouco em {local}. O corpo pede pausa, e desta vez você escuta.{{/i}}").format(local=local)
+                return __("{{i}}Você para um pouco em {local}. Dessa vez, quando percebe o cansaço, resolve descansar ali mesmo.{{/i}}").format(local=local)
             return __("{{i}}Você para um pouco em {local}. Respira, olha em volta e deixa a cabeça descansar.{{/i}}").format(local=local)
         if acao == "ajudar":
             return __("{{i}}Você passa uma hora e meia ajudando {nome}. Dá trabalho, mas vocês resolvem juntos.{{/i}}").format(nome=im_nome(alvo))
@@ -1036,6 +1053,10 @@ init python:
         semana = max(1, store.im_semana_atual)
         return (quem, falas[(semana - 1) % len(falas)])
 
+    def im_fundo_vivo(bg):
+        """A composição que se mexe, para quem está no lugar; None quando a própria imagem registrada já serve."""
+        return "vivo " + bg if bg and renpy.has_image("vivo " + bg, exact=True) else None
+
     def im_mostrar_local(op, rota=None):
         """Fundo do local da ação (a cena de conteúdo pode trocar)."""
         localidades_conteudo_limpar()
@@ -1043,7 +1064,7 @@ init python:
         bg = im_poi_bg(op["poi"], store.im_semana_atual, rota)
         if bg:
             renpy.scene()
-            renpy.show(("bg", bg))
+            renpy.show(("bg", bg), what=im_fundo_vivo(bg))
             cenario_servico_mostrar()
             if bg.startswith("startup_coworking_"):
                 etapa = "lancamento" if store.im_semana_atual == 8 else "kanban" if store.im_semana_atual >= 6 else "metricas"
@@ -1053,6 +1074,16 @@ init python:
                 localidades_conteudo_mostrar("foyer", etapa)
                 if celina_no_foyer():
                     celina_mostrar("preparo", "conferir")
+
+    def im_luz_do_local(op):
+        """O tempo da ação é cobrado no fim dela: se anoiteceu, o mesmo lugar passa à luz da hora, com quem está em cena."""
+        bg = im_poi_bg(op["poi"], store.im_semana_atual)
+        atual = " ".join(renpy.get_attributes("bg") or ())
+        sem_luz = lambda nome: [parte for parte in nome.split("_") if parte not in ("dia", "manha", "tarde", "dourada", "poente", "noite")]
+        if not bg or atual == bg or sem_luz(atual) != sem_luz(bg):
+            return False
+        renpy.show(("bg", bg), what=im_fundo_vivo(bg))
+        return True
 
     def im_tocar_musica(rota=None):
         store.rw_audio_context = None

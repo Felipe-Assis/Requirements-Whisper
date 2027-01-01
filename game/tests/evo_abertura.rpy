@@ -205,7 +205,7 @@ testsuite evo_abertura:
         run Start()
         pause until screen "choice"
         pause 0.3
-        screenshot rw_insp.cap("ab_20_segunda_partida", False)
+        screenshot rw_insp.cap("ab_20_segunda_partida_%s" % n, False)
         click id ("choice_opcao_%d" % n)
         if eval n == 0:
             advance until eval rw_ab_fala("O calor já chegou")
@@ -214,6 +214,57 @@ testsuite evo_abertura:
             assert eval item_notebook and item_celular and item_bloco_de_notas and item_caneta and game_hour == 7
             assert eval not rw_pausa_musica and show_clock and renpy.showing("bg quarto_manha")
             assert screen "inventory_button"
+
+    testcase da_mesa_ao_guia:
+        # Pedido de quem jogou a 2.0.0: o notebook fica na mesa enquanto se procura vaga, o cartão da Joice
+        # não cobre as respostas e o guia não tampa o celular.
+        parameter maior = [False, True]
+        python:
+            persistent.texto_maior = maior
+            persistent.vida_movimento = True
+            _preferences.transitions = 2
+        run Start()
+        pause until screen "choice"
+        click "Ir direto ao currículo"
+        advance until screen "curriculo_inicial"
+        click id "curriculo_continuar"
+        advance until eval rw_ab_fala("Você puxa a cadeira")
+        assert eval renpy.showing("notebook", layer="quarto")
+        pause 3.4
+        screenshot rw_insp.cap("201_mesa_camera", maior)
+        advance until screen "choice"
+        assert eval renpy.showing("notebook", layer="quarto")
+        pause 1.2
+        screenshot rw_insp.cap("201_mesa_menu", maior)
+        click "Ouvir a mensagem"
+        advance until screen "joice_mensagem_abertura"
+        pause 0.8
+        screenshot rw_insp.cap("201_joice_cartao", maior)
+        advance until screen "choice"
+        assert not screen "joice_mensagem_abertura"
+        pause 0.8
+        screenshot rw_insp.cap("201_joice_respostas", maior)
+        click "Mandar um coração"
+        advance until screen "portal_vagas"
+        pause 0.6
+        screenshot rw_insp.cap("201_portal", maior)
+        click id "portal_detalhes_startup"
+        click id "portal_candidatar"
+        click id "portal_motivo_curiosidade"
+        click id "portal_confirmar"
+        advance until screen "convite_resposta"
+        click id "convite_continuar"
+        advance until screen "tutorial_passo"
+        assert eval not renpy.showing("notebook", layer="quarto")
+        click id "tutorial_proximo"
+        click id "tutorial_proximo"
+        assert screen "celular_inicio"
+        pause 0.5
+        screenshot rw_insp.cap("201_guia_celular", maior)
+        click id "tutorial_proximo"
+        click id "tutorial_proximo"
+        pause 0.5
+        screenshot rw_insp.cap("201_guia_notebook", maior)
 
     testcase os_dois_caminhos_chegam_iguais:
         run Start()
@@ -241,7 +292,9 @@ testsuite evo_abertura:
         assert eval (game_hour, game_minute) == (7, 23) and item_notebook and item_celular and item_bloco_de_notas and item_caneta
         # O estado comparado tem de incluir o que importa, e não pode sobrar diferença.
         assert eval {"game_hour", "game_minute", "item_celular"} <= set(renpy._rw_ab_atalho)
-        assert eval not rw_ab_diferencas(renpy._rw_ab_atalho, rw_ab_estado())
+        python hide:
+            sobra = rw_ab_diferencas(renpy._rw_ab_atalho, rw_ab_estado())
+            assert not sobra, sobra
 
     testcase cada_motivo:
         parameter mid = ["casa", "medo", "usar", "curiosidade", "gente", "ajudar"]
@@ -395,7 +448,7 @@ testsuite evo_abertura:
         run Call("rw_ab_sub", "momentos_da_semana", 1)
         advance until eval rw_ab_fala("A lista de compras ganhou café")
         pause 0.4
-        screenshot rw_insp.cap("ab_30_semana_1", maior)
+        screenshot rw_insp.cap("ab_30_semana_1_%s" % rota, maior)
         advance until eval rw_ab_fala("Fim do trecho.")
         assert eval "lista" in momentos_vistos and not rw_ab_presa()
         assert not screen "geladeira_papeis"
@@ -413,25 +466,25 @@ testsuite evo_abertura:
         run Call("rw_ab_sub", "momentos_da_semana", 2)
         advance until screen "choice"
         pause 0.8
-        screenshot rw_insp.cap("ab_40_pia", persistent.texto_maior)
+        screenshot rw_insp.cap("ab_40_pia_%s_%s" % (rota, papel), persistent.texto_maior)
         click "Quando foi a última vez"
         advance until screen "choice"
         pause 0.4
-        screenshot rw_insp.cap("ab_41_estagio", persistent.texto_maior)
+        screenshot rw_insp.cap("ab_41_estagio_%s_%s" % (rota, papel), persistent.texto_maior)
         click id ("choice_opcao_%d" % n)
         advance until eval rw_ab_fala("Tem uma caneta em cima")
         assert eval papel_louca == "branco"
         pause 0.6
-        screenshot rw_insp.cap("ab_42_caneta", persistent.texto_maior)
+        screenshot rw_insp.cap("ab_42_caneta_%s_%s" % (rota, papel), persistent.texto_maior)
         click id ("choice_opcao_%d" % n)
         pause until eval rw_ab_fala(resposta)
         assert eval papel_louca == papel
         pause 0.4
-        screenshot rw_insp.cap("ab_43_resposta_" + papel, persistent.texto_maior)
+        screenshot rw_insp.cap("ab_43_resposta_%s_%s" % (rota, papel), persistent.texto_maior)
         advance
         pause 0.6
         assert eval rw_ab_presa()
-        screenshot rw_insp.cap("ab_44_geladeira_" + papel, persistent.texto_maior)
+        screenshot rw_insp.cap("ab_44_geladeira_%s_%s" % (rota, papel), persistent.texto_maior)
         advance until eval rw_ab_fala("Fim do trecho.")
         assert eval momentos_vistos == ["louca"] and (game_hour, game_minute) == (18, 5) and not rw_ab_presa()
         run Call("rw_ab_sub", "momentos_da_semana", 2)
@@ -578,7 +631,7 @@ testsuite evo_abertura:
                 assert eval show_clock and (game_hour, game_minute) == (20, 40) and time_period() == "noite"
             advance until eval rw_ab_fala("na planilha das contas, março")
             pause 0.5
-            screenshot rw_insp.cap("ab_61_marco", persistent.texto_maior)
+            screenshot rw_insp.cap("ab_61_marco_%s_%s_%s" % (rota, papel, ligou), persistent.texto_maior)
         else:
             advance until screen "choice"
             click "Agradecer e guardar o plano"

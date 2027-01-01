@@ -37,13 +37,13 @@ init python:
         cardapio = favor_historia_valor("jantar", "cardapio")
         g3_plano("favor_cozinha_mesa_g3")
         # Pessoas e tampo saíram do mesmo quadro: os braços apoiados ficam na frente do móvel.
-        renpy.show("favor_lia mesa", at_list=[planos_pessoa(322, 1556, 1.0)], zorder=NO_MEIO_ZORDER)
+        config.show("favor_lia mesa", at_list=[planos_pessoa(322, 1556, 1.0)], zorder=NO_MEIO_ZORDER)
         if cardapio == "turnos":
-            renpy.show("npc_roommate neutral", at_list=[planos_pessoa(930, 1120, 0.66)])
-            renpy.show("favor_guto neutral", at_list=[planos_pessoa(1430, 1150, 0.72)])
+            config.show("npc_roommate neutral", at_list=[planos_pessoa(930, 1120, 0.66)])
+            config.show("favor_guto neutral", at_list=[planos_pessoa(1430, 1150, 0.72)])
         else:
-            renpy.show("npc_roommate jantar", at_list=[planos_pessoa(912, 1646, 1.0)], zorder=NO_MEIO_ZORDER)
-            renpy.show("favor_guto mesa", at_list=[planos_pessoa(1492, 1626, 1.0)], zorder=NO_MEIO_ZORDER)
+            config.show("npc_roommate jantar", at_list=[planos_pessoa(912, 1646, 1.0)], zorder=NO_MEIO_ZORDER)
+            config.show("favor_guto mesa", at_list=[planos_pessoa(1492, 1626, 1.0)], zorder=NO_MEIO_ZORDER)
         if cardapio == "prato":
             g3_objeto("jantar_travessa_arroz", 1345, 722, 288, zorder=NO_MEIO_ZORDER)
         elif cardapio == "partes":
@@ -108,7 +108,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         show favor_lia neutral at jantar_lia_fogao
         show favor_guto reacao at jantar_guto(18)
         show npc_roommate neutral at favor_colega_cozinha
-        with g3_passagem
+        with corte_de_plano
         call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))
         if _return is False:
             favor_lia "Pode deixar que eu assumo daqui. Depois a gente te conta o que conseguiu combinar."
@@ -145,10 +145,13 @@ label favor_historia_jantar_cena(etapa="preparar"):
         else:
             "{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}"
         $ jantar_sentar()
-        with g3_passagem
+        with corte_de_plano
         "{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}"
         $ cam25_foco(0.3, 0.3, 1.07, t=2.2)
-        favor_lia "Eu tava quase com raiva de gente que nem sabia que era pra trazer pão."
+        if favor_historia_valor("jantar", "cardapio") == "partes":
+            favor_lia "Eu tava quase com raiva de gente que nem sabia que era pra trazer pão."
+        else:
+            favor_lia "Eu tava quase com raiva de gente que só fez uma coisa. Aceitou um convite pra jantar."
         $ cam25_foco(0.72, 0.3, 1.07, t=1.8)
         favor_guto "Pode ficar com um pouco de raiva de mim, fui eu que convidei."
         favor_lia "E se eu só te cobrar a tábua lavada?"
@@ -234,9 +237,9 @@ label favor_historia_jantar_cena(etapa="preparar"):
         if favor_historia_valor("jantar", "cardapio") == "turnos":
             favor_guto "Combinar o segundo grupo deu certo. Só que da próxima vez eu combino antes de convidar."
         elif favor_historia_valor("jantar", "cardapio") == "partes":
-            favor_guto "Confirmar o que cada um traz deu mais certo do que contar com promessa."
+            favor_guto "Ainda bem que a gente perguntou o que cada um ia trazer. Senão eu ia contar até com aquele ‘vejo o que consigo’."
         else:
-            favor_guto "Um prato só já deu um trabalhão. Na minha conta tem que entrar também quem cozinha."
+            favor_guto "Um prato só já deu um trabalhão! Eu contei direitinho quantas pessoas vinham comer e nem pensei em quem ia cozinhar."
         $ cam25_sai()
         show favor_lia alternativo_explicando at jantar_lia_perto
         favor_lia "O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros."
@@ -249,17 +252,18 @@ label favor_historia_jantar_cena(etapa="preparar"):
             "Etiqueta e caneta":
                 favor_lia "Etiqueta! Finalmente alguém falou em etiqueta."
         show favor_guto alternativo_reacao at jantar_guto_pia(14)
-        favor_guto "Combinando antes tem menos surpresa. Mas conversa ainda pode, né?"
+        favor_guto "É, se a gente combinar antes, pelo menos não tem aquele susto. Mas ainda dá pra vir aqui só pra conversar, né?"
         show favor_lia alternativo_reacao at jantar_lia_perto
         $ cam25_foco(0.25, 0.25, 1.12, t=2.0, desfoque=4)
-        favor_lia "Conversa pode. E planejar já ajuda, a comida a gente combina antes."
+        favor_lia "Claro que dá! Se ajudar a pensar no que a gente vai fazer, melhor ainda. Só me avisa antes se for pra cozinhar."
         $ cam25_sai()
         call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))
         $ favor_retornar("jantar", "retorno")
     elif etapa == "continuidade":
         show favor_lia alternativo_neutral at jantar_lia_fogao
+        with dissolve
         $ cam25_foco(0.32, 0.35, 1.16, t=2.4)
-        favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer o tamanho! Pra sete pessoas, qual você ia usar?"
+        favor_lia "Tô pensando na receita pro próximo jantar. Aqui diz ‘uma panela’. Custava dizer o tamanho? Pra sete pessoas, qual você ia usar?"
         menu (tipo="conversa"):
             "A funda":
                 favor_lia "A funda, é. E ainda vai respingar no fogão todo."

@@ -16,6 +16,8 @@
 # "limpo" (opcional): fundo sem o que o "meio" traz; entra só com a câmera 2.5D,
 # para o objeto não aparecer duas vezes quando os planos se separam. Fica até o
 # próximo "scene": não mostre artefato_tela depois da câmera nesse cenário.
+# "atras" (opcional): o mesmo, quando o fundo em cena não traz o objeto inteiro.
+# Os dois valem também em CENARIO_PLANOS.
 # O "meio" e a "frente" cobrem o que a cena mostra embaixo e nas laterais.
 # "chega" (opcional): (x, y, zoom) de onde o primeiro plano parte ao aparecer.
 init python:
@@ -63,8 +65,8 @@ transform frente_chega(x, y, z, t=3.2):
 
 init python:
 
-    def frente_cenario():
-        """Nome do cenário cuja camada deve estar à mostra, ou None."""
+    def nome_fundo_em_cena():
+        """Nome do fundo à mostra, ou vazio."""
         nome = " ".join(renpy.get_attributes("bg", layer="master") or ())
         if not nome:
             # scene expression "bg x" as bg: o nome só existe na referência à
@@ -75,6 +77,11 @@ init python:
             referencia = getattr(fundo, "name", None)
             if isinstance(referencia, tuple) and referencia[:1] == ("bg",):
                 nome = " ".join(referencia[1:])
+        return nome
+
+    def frente_cenario():
+        """Nome do cenário cuja camada deve estar à mostra, ou None."""
+        nome = nome_fundo_em_cena()
         if nome not in CENARIO_FRENTE or getattr(store, "cg_ativa", None):
             return None
         if CENARIO_FRENTE[nome].get("some_ao_olhar") and renpy.get_screen("cena_olhar"):
@@ -103,16 +110,20 @@ init python:
         renpy.scene(layer="frente")
         renpy.scene(layer="meio")
         if "meio" in dados:
-            renpy.show(("meio", nome), what=Image(dados["meio"]), layer="meio")
+            renpy.show(("meio", nome), what=rw_vivo(dados["meio"]), layer="meio")
         if "arquivo" in dados:
             chega = dados.get("chega")
             mexe = chega and persistent.vida_movimento and _preferences.transitions != 0
-            renpy.show(("frente", nome), what=Image(dados["arquivo"]), layer="frente",
+            renpy.show(("frente", nome), what=rw_vivo(dados["arquivo"]), layer="frente",
                        at_list=[frente_chega(*chega)] if mexe else [])
 
     def frente_fundo_limpo():
         """O fundo a usar com a câmera 2.5D, ou None para o próprio fundo."""
-        return CENARIO_FRENTE.get(frente_cenario(), {}).get("limpo")
+        nome = nome_fundo_em_cena()
+        dados = CENARIO_FRENTE.get(frente_cenario()) or cenario_plano()
+        limpo = dados.get("limpo") or dados.get("atras")
+        # Sem o móvel, mas com o mesmo movimento: a folha e a cortina não param quando a câmera liga.
+        return RwVivo(RW_VIVOS_FUNDOS[nome], limpo) if limpo and nome in RW_VIVOS_FUNDOS else limpo
 
     config.start_interact_callbacks.append(frente_sincroniza)
 

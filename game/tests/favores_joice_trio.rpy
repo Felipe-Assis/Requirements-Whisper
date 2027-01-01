@@ -167,9 +167,9 @@ testsuite favores_joice_trio:
             ("plaquinha", "preparar", 4, "Pingo, um telefone", "gravar", "minimo", "E atrás vai um código"),
             ("plaquinha", "preparar", 4, "Tudo o que está na lista", "gravar", "tudo", "E atrás vai um código"),
             ("plaquinha", "preparar", 4, "Só um código QR", "gravar", "qr", "E atrás vai um código"),
-            ("plaquinha", "retorno", 5, "Fixar um endereço", "endereco", "fixo", "Só o verso dá pra regravar"),
-            ("plaquinha", "retorno", 5, "Gravar outra plaquinha", "endereco", "regravar", "Só o verso dá pra regravar"),
-            ("plaquinha", "retorno", 5, "Combinar que ninguém", "endereco", "congelar", "Só o verso dá pra regravar"),
+            ("plaquinha", "retorno", 5, "Fixar um endereço", "endereco", "fixo", "Só o verso dá pra gravar"),
+            ("plaquinha", "retorno", 5, "Gravar outra plaquinha", "endereco", "regravar", "Só o verso dá pra gravar"),
+            ("plaquinha", "retorno", 5, "Combinar que ninguém", "endereco", "congelar", "Só o verso dá pra gravar"),
         ]
         $ rw_tr_texto, rw_tr_chave, rw_tr_valor, rw_tr_fala = caso[3:]
         $ rw_tr_montar(*caso[:3])
@@ -338,7 +338,11 @@ testsuite favores_joice_trio:
             assert eval renpy.showing("joice") and "republica_porta" in " ".join(renpy.get_attributes("bg"))
             pause 0.6
             screenshot rw_insp.cap("sopa_2_entrada_" + rw_tr_foto)
+        # Antes da mesa, ela pode já estar vindo, mas ninguém se apresentou.
+        advance until eval "liberei a planilha" in (_last_say_what or "")
+        assert eval sopa_joice_aqui == rw_tr_vem2 and not foto_casa_se_conhece()
         advance until eval "o que é que tem de errado" in (_last_say_what or "")
+        assert eval foto_casa_se_conhece() == rw_tr_vem2
         assert eval renpy.showing("favor_lia") and renpy.showing("npc_roommate") and bool(renpy.showing("joice")) == rw_tr_vem2
         pause 0.4
         screenshot rw_insp.cap("sopa_2_mesa_" + rw_tr_foto)

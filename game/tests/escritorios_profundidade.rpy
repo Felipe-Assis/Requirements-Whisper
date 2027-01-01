@@ -22,6 +22,8 @@ testsuite escritorios_profundidade:
         run Jump("st_01_chegada")
         advance until "Eu sou a Tainá"
         assert eval ep_plano("startup_coworking_aberto", False, 1) and set(renpy.get_showing_tags("frente")) == {"objeto_perto"}
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until "Agora me dão licença"
         assert eval ep_plano("startup_coworking_aberto", False, 2)
         advance until "três celulares de teste"
@@ -45,7 +47,7 @@ testsuite escritorios_profundidade:
             renpy.unlink_save("rw_planos_aberto")
             renpy.unlink_save("rw_planos_proximo")
         advance until "Na tela da esquerda"
-        assert eval not renpy.showing("cenario_meio")
+        assert eval renpy.showing("cenario_meio")
         advance until "Agora vem a parte menos"
         assert eval renpy.showing("cenario_meio")
         advance until "E agora o desafio"

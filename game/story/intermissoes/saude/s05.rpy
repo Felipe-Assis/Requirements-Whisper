@@ -40,13 +40,13 @@ label im_saude_ajudar_developer_coding:
     "{i}Ninguém sabe. Quem criou a rotina já saiu da empresa, e o wiki não fala dela.{/i}"
     developer_coding "Então ele fica lento à tarde, reinicia de madrugada e amanhece novinho. E todo mundo acha normal!"
     show developer_coding serious
-    developer_coding "Espera aí. Se reinicia todo dia, o que cresce devagar nunca passa de um dia."
+    developer_coding "Espera aí. Se ele reinicia todo dia, ninguém sabe como ele fica depois de dois, três dias ligado."
     developer_coding "Pode ter alguma coisa enchendo a memória aos poucos, e a gente nunca vê, porque o reinício limpa antes."
     menu (tipo="conversa"):
-        "Perguntar se não é melhor desligar a rotina agora":
+        "Não é melhor desligar essa rotina agora?":
             developer_coding "Com a entrega chegando, e sem saber o que essa rotina segura em pé? Não vou mexer no escuro."
             developer_coding "Se eu desligo hoje e amanhã o servidor cai no meio dos testes do [NOME_DEVELOPER_TEST], ninguém vai me agradecer pela descoberta."
-        "Perguntar o que ele vai fazer com isso":
+        "E o que você vai fazer com isso?":
             developer_coding "Anotar, com o gráfico, a rotina e o horário. Do jeito que a gente achou, porque daqui a um mês eu já vou lembrar errado."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Ele cria um cartão no quadro: 'Reinício das 3h: o que cresce durante o dia?'. Põe na coluna de depois do deploy.{/i}"
@@ -71,7 +71,7 @@ label .revisao:
     "{i}Ele corrige as duas coisas e escreve um teste para cada uma antes de subir de novo.{/i}"
     show developer_coding neutral
     $ cam25_sai()
-    developer_coding "Revisão boa é assim, com a pergunta que eu não tinha feito."
+    developer_coding "Era por isso que eu queria outra pessoa olhando. Eu não tinha nem pensado em perguntar isso."
     hide developer_coding
     with dissolve
     return
@@ -79,24 +79,25 @@ label .revisao:
 
 # Estudar na sala de reuniões: revisar o PR de outra equipe (extra saude_extra_revisao).
 label im_saude_s5_estudar_sala_reunioes:
-    show developer_requirements enthusiastic at sa_lugar(left_zoom)
+    "{i}[NOME_DEVELOPER_AI] aparece na porta da sala de reuniões com um café na mão.{/i}"
+    show developer_ai positive at sa_lugar(left_zoom)
     with dissolve
-    developer_requirements "Topa um desafio? A equipe da agenda pediu alguém de fora pra revisar um PR pequeno, e eu indiquei você!"
-    developer_requirements "É o lembrete por SMS na véspera da consulta. Tem um roteiro de revisão no wiki, começa por ele."
+    developer_ai "Bora olhar um PR comigo? O pessoal da agenda pediu alguém de fora pra revisar. Eu já arrumei dois!"
+    developer_ai "Eles automatizaram o lembrete por SMS na véspera da consulta. Abre o roteiro de revisão no wiki aí."
     "{i}O roteiro tem quatro linhas. Primeiro o comportamento: o código faz o que o requisito pede, inclusive nas exceções? Depois nomes, entradas validadas, dado sensível fora do log e testes junto da mudança.{/i}"
     "{i}Você resiste à vontade de comentar a indentação e lê o requisito: avisar o paciente um dia antes, a não ser que a consulta tenha sido cancelada.{/i}"
     "{i}O código manda o lembrete. Mas não confere se a consulta foi cancelada. E, quando o telefone está vazio, tenta enviar mesmo assim e grava no log o nome e o telefone do paciente.{/i}"
-    show developer_requirements thinking
-    developer_requirements "E aí, achou o quê?"
+    show developer_ai thinking
+    developer_ai "E aí, o que você achou? Começa pelo pior."
     "{i}Você mostra os três pontos, nessa ordem.{/i}"
-    developer_requirements "Paciente que cancelou recebendo lembrete... Depois a pessoa acha que o Instituto não sabe o que faz, e com razão."
+    developer_ai "Ih, imagina! Cancelei ontem, chega o SMS hoje. Primeira coisa que eu faço é ligar pra lá e cancelar de novo."
     "{i}Você escreve os comentários: o que acontece, em qual caso e uma sugestão. Nenhum começa com 'você esqueceu'.{/i}"
-    show developer_requirements enthusiastic
+    show developer_ai positive
     $ cam25_foco(0.5, 0.32, 1.18)
-    developer_requirements "É isso! Você comentou o código, sem cutucar a pessoa. E começou pelo que o paciente ia sentir."
+    developer_ai "Gostei! Você começou pelo que acontece com o paciente. Dá pra repetir o erro direitinho, e ninguém levou bronca."
     $ cam25_sai()
-    developer_requirements "O espaço sobrando depois do parêntese, deixa que o lint reclama. Ele não se ofende."
-    hide developer_requirements
+    developer_ai "E eu aqui com o cursor num espaço depois do parêntese... Vou deixar esse pro lint."
+    hide developer_ai
     with dissolve
     return
 
@@ -121,10 +122,10 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Até abrir histórico. Com senha de médica, abre o de qualquer um."
     developer_security "Ninguém empresta senha por maldade. Se emprestou, é sinal de que o perfil de alguém não deixa trabalhar."
     menu (tipo="conversa"):
-        "Perguntar se isso não é caso de advertência":
+        "Isso não é caso de advertência?":
             developer_security "Se eu brigo com a recepção, amanhã ela arruma outra senha. Se eu conserto o perfil, ela usa a dela."
-        "Perguntar o que ele vai fazer agora":
-            developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar pra alguém."
+        "E agora, o que você vai fazer?":
+            developer_security "Vou conferir o log mais uma vez. Quero ter certeza do que aconteceu antes de falar que foi alguém da recepção."
             developer_security "Primeiro eu anoto o que vi, do jeito que tava. Depois isso entra na revisão dos papéis de acesso."
     if pista_tem("saude_p_papeis"):
         "{i}Você conta, com cuidado, que já tinha visto a cena na recepção do ambulatório, ao lado da [NOME_DOUTORA_2].{/i}"
@@ -143,7 +144,7 @@ label im_saude_s5_ajudar_developer_security:
 
 # Observar no ambulatório: "A fila da tarde" (só cena, sem pista).
 label im_saude_s5_observar_ambulatorio:
-    "{i}Quatro da tarde no ambulatório. A sala de espera está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
+    "{i}A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
     "{i}Você se senta num canto, perto do balcão, de caderno aberto.{/i}"
     "{i}Colado no balcão, virado para dentro, há um cartão plastificado com quatro linhas escritas à mão: gestantes; recaída na última semana; primeira consulta; retorno.{/i}"
     "{i}Um senhor se levanta e vai até o balcão.{/i}"
@@ -172,6 +173,7 @@ label im_saude_s5_observar_ambulatorio:
     doutora_2 "Isso. Se o sistema ignorar o cartão, a Sônia imprime outra lista e ignora o sistema."
     "{i}Você lembra do plano da manhã: duas vagas na primeira entrega, e o critério veio antes da vontade de cada um. Aqui é igual, só que com gente esperando na cadeira.{/i}"
     hide doutora_2
+    with dissolve
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "E o cartão tem que continuar valendo quando eu saio, hein? Se forem botar na tela, lembrem disso."
     hide saude_npc_recepcao

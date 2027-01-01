@@ -24,7 +24,7 @@ label favor_historia_versoes_joice_cena(etapa="preparar"):
 label favor_versoes_joice_recuperar:
     $ campus_corte("quadro")
     show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] entra com o notebook aberto no braço, como quem equilibra uma bandeja cheia.{/i}"
     joice "Não me deixa fechar isso! Tô com a impressão de que, se eu fechar, piora."
     $ cam25_foco(0.48, 0.22, z=1.16, t=2.4)
@@ -40,13 +40,13 @@ label favor_versoes_joice_recuperar:
     # O laboratório de sempre, visto da porta; depois, a bancada de perto.
     $ joice_plano("laboratorio")
     show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
-    with corte_g1
+    with corte_de_plano
     "{i}O laboratório didático fica no mesmo prédio. A monitoria deixa vocês usarem uma máquina da bancada.{/i}"
     joice "Aqui a tela é grande. Vai dar pra ver todos os detalhes do estrago. Os do desenho é que não."
     $ joice_plano("laboratorio_monitor")
     $ versoes_mostrar("reduzida")
     show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.30, z=1.08, t=2.6, desfoque=0.0)
     joice "Olha isso! Mil e oitenta pontos de largura. A gráfica vai imprimir em A2 e pediu sete mil. E ontem tinha!"
     show joice lab_thinking
@@ -67,7 +67,7 @@ label favor_versoes_joice_recuperar:
             joice "O programa inventou o que faltava. E inventou com preguiça."
             "{i}Ampliar só mistura os pontos que sobraram. O detalhe que a redução jogou fora não está mais neles.{/i}"
             $ cam25_foco(0.40, 0.28, z=1.12, t=1.8)
-            joice "Então não adianta pedir pra esse arquivo lembrar. Eu tenho que achar um que ainda saiba."
+            joice "Ah, então eu posso aumentar isso aqui o quanto eu quiser que o detalhe não volta. Tenho que achar uma versão que ainda tenha o laço direito!"
             "{i}Vocês descartam o teste e voltam ao histórico da pasta.{/i}"
         "Copiar a pasta do pen drive por cima e trocar tudo de uma vez":
             $ favor_escolher("versoes_joice", "recuperar", "pendrive")
@@ -111,7 +111,7 @@ label favor_versoes_joice_conferir:
     $ joice_plano("cafe")
     $ joice_cafe_mesa()
     show joice hd_neutral at planos_pessoa(*JOICE_LUGARES["cafe"][3:6])
-    with corte_g1
+    with corte_de_plano
     "{i}No café da esquina, [NOME_JOICE] já escolheu a mesa. Quando vê você, ergue um HD pequeno como quem mostra um brinco novo.{/i}"
     $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     if favor_historia_valor("versoes_joice", "rotina") == "peca":
@@ -141,12 +141,12 @@ label favor_versoes_joice_conferir:
             $ cam25_foco(0.53, 0.54, z=1.38, t=1.8, desfoque=6.0)
             joice "Esse assinou a lista de presença e foi embora."
             "{i}O número bate mesmo com um arquivo vazio, e não conta o que ficou fora da lista: a pasta dos moldes nunca foi copiada.{/i}"
-            "{i}Vocês fazem o teste que faltava: trazem um desenho para uma pasta vazia e abrem em tamanho real no seu notebook.{/i}"
+            "{i}No notebook da [NOME_JOICE], o desenho original abre inteiro. Vocês copiam de novo para o HD, trazem essa cópia para uma pasta vazia no seu notebook e abrem. Agora dá até para ver o traço do lápis.{/i}"
     show joice hd_neutral
     "{i}Ela inclui a pasta dos moldes, refaz a cópia e repete o teste. Desta vez, o molde abre.{/i}"
     show joice hd_positive
     $ cam25_foco(0.52, 0.52, z=1.18, t=2.4)
-    joice "Então cópia só conta depois que volta. Vou anotar isso num lugar onde eu não consiga salvar por cima."
+    joice "Então não adianta só copiar, eu tenho que trazer de volta e abrir pra ter certeza. Vou anotar isso num lugar onde eu não consiga salvar por cima."
     $ favor_retornar("versoes_joice", "retorno")
     $ favor_concluir("versoes_joice", "copia_testada")
     call favor_historia_presente("versoes_joice", "versoes_etiqueta", _("Joice tira da bolsa uma etiqueta de algodão que bordou enquanto a cópia andava: ‘agora vai’. A linha solta no fim ficou de propósito.")) from _favor_versoes_joice_presente
@@ -159,13 +159,13 @@ label favor_versoes_joice_recados:
     # A sala que você já conhece; só depois a mesa, vista da ponta do sofá.
     $ joice_plano("casa")
     show joice casa_positive at g1_pe(1330, 0.66)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] recebe você de cardigã e chinelo e aponta a mesa, lá no canto da sala.{/i}"
     joice "Entra! Hoje a cadeira tá livre. Levei os planos pra parede."
     $ joice_plano("joice_escrivaninha")
     $ versoes_mostrar("recados")
     show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.55, 0.34, z=1.08, t=2.6)
     "{i}As versões estão em fila na tela do notebook. Ao lado de cada data, há um espaço em branco.{/i}"
     joice "Agora dá pra voltar pra qualquer uma. Só não sei por que eu ia querer. ‘Final’, ‘final 2’, ‘final agora vai’... Nenhum desses nomes me conta nada!"
@@ -192,7 +192,9 @@ label favor_versoes_joice_recados:
     $ cam25_foco(0.60, 0.32, z=1.10, t=2.2)
     joice "E lá no seu estágio, vocês fazem isso também?"
     if current_route() == "saude":
-        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quando uma pergunta do cadastro muda, quem chega depois lê o motivo antes de mexer.{/i}"
+        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quem chega depois lê o motivo antes de mexer. E lembra de duas mensagens do [NOME_DEVELOPER_PROJECT].{/i}"
+        developer_project "Se eu escrever ‘corrigi a busca’, amanhã nem eu lembro o que fiz."
+        developer_project "Vou escrever ‘Mostrar fichas inativas na busca pra poder restaurar um cadastro’."
     elif current_route() == "startup":
         "{i}Você conta que cada mudança no aplicativo leva um recado desses, a mensagem de commit. Se um total passa a aparecer de outro jeito, dá para achar quando mudou e qual era a intenção.{/i}"
     else:

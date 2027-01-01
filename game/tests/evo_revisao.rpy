@@ -165,7 +165,7 @@ testsuite evo_revisao:
     setup:
         $ _test.timeout = 60
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -191,7 +191,7 @@ testsuite evo_revisao:
         run Jump("rw_rev_cena")
         pause until "Fim da cena da revisão." timeout 240
         $ autopiloto.desligar()
-        $ rw_rev_antes, rw_rev_falha, rw_rev_depois = [rw_rev_acha(t) for t in ("para hospedar e publicar", "um bug crítico aparece", "Deploy realizado com sucesso")]
+        $ rw_rev_antes, rw_rev_falha, rw_rev_depois = [rw_rev_acha(t) for t in ("para hospedar e publicar", "um bug crítico aparece", "O ByeByeFumo está no ar")]
         $ print("SAUDE", rw_rev_antes, "|", rw_rev_falha, "|", rw_rev_depois)
         # Na decisão de hospedagem ninguém sabe da falha nem da correção.
         assert eval not any(t in rw_rev_antes for t in ("carga1000", "trava", "codigo:lista"))

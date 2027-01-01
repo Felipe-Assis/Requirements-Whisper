@@ -50,7 +50,7 @@ init -1 python:
         "concurso_joice": ("retorno", [
             ("preparar", _("Observar a peça em movimento"), 4, 5, "mercado", 45, -1),
             ("confirmar", _("Combinar a apresentação após a revisão"), 6, 6, "predio_projeto", 15, 0),
-            ("evento", _("Acompanhar a apresentação de Joice"), 7, 7, "mercado", 60, -1),
+            ("evento", _("Acompanhar a apresentação da Joice"), 7, 7, "mercado", 60, -1),
             ("retorno", _("O que fica na pasta"), 8, 8, "predio_projeto", 15, 0),
             ("continuidade", _("Experimentar um retalho com Joice"), 8, 8, "mercado", 30, -1)]),
         "feira": ("preparar", [
@@ -143,7 +143,7 @@ init python:
         "cartoes_mostra": {"nome": _("Três cartões da mostra"), "tipo": "proprio", "asset": "cartoes_mostra"},
         "passe_colaborador": {"nome": _("Passe da edição da mostra"), "tipo": "proprio", "asset": "passe_colaborador"},
         "folha_prova": {"nome": _("Folha corrigida da optativa"), "tipo": "documento", "asset": "folha_prova", "pasta": "artefatos"},
-        "amostra_tecido": {"nome": _("Amostra da peça de Joice"), "tipo": "proprio", "asset": "amostra_tecido"},
+        "amostra_tecido": {"nome": _("Amostra da peça da Joice"), "tipo": "proprio", "asset": "amostra_tecido"},
         "feira_luminaria": {"nome": _("Luminária de Nair"), "tipo": "emprestimo", "asset": "feira_luminaria"},
         "feira_caixa_costura": {"nome": _("Caixa de costura trocada na feira"), "tipo": "proprio", "asset": "feira_caixa_costura"},
         "feira_porta_retrato": {"nome": _("Porta-retrato restaurado"), "tipo": "proprio", "asset": "feira_porta_retrato"},
@@ -157,7 +157,7 @@ init python:
         "campus_camera": {"nome": _("Câmera da oficina do campus"), "tipo": "emprestimo", "asset": "campus_camera"},
         "convite_desenho": {"nome": _("Desenho que Joice fez de vocês"), "tipo": "proprio", "asset": "convite_desenho"},
         "foto_joice_moldura": {"nome": _("Moldura com retrato privado autorizado"), "tipo": "proprio", "asset": "foto_joice_moldura"},
-        "foto_joice_bilhete": {"nome": _("Bilhete de Joice sobre o passeio"), "tipo": "proprio", "asset": "foto_joice_bilhete"},
+        "foto_joice_bilhete": {"nome": _("Bilhete da Joice sobre o passeio"), "tipo": "proprio", "asset": "foto_joice_bilhete"},
         "jardim_tigela": {"nome": _("Tigela para entregar no jardim"), "tipo": "transferencia", "asset": "jardim_tigela"},
         "nara_zine": {"nome": _("As casas acordadas · exemplar de Nara"), "tipo": "proprio", "asset": "nara_zine"},
         "sergio_folha_catalogo": {"nome": _("Catálogo anotado de Sérgio"), "tipo": "documento", "asset": "sergio_folha_catalogo", "pasta": "artefatos"},
@@ -166,7 +166,7 @@ init python:
         "pontes_caderno": {"nome": _("Caderno feito no Centro Pontes"), "tipo": "proprio", "asset": "pontes_caderno_amarelo"},
         "bento_caderno_campo": {"nome": _("Caderno de campo do Pátio Animal"), "tipo": "proprio", "asset": "bento_caderno_campo"},
         "versoes_etiqueta": {"nome": _("Etiqueta bordada por Joice"), "tipo": "proprio", "asset": "versoes_etiqueta"},
-        "pagina_peca": {"nome": _("Peça que você coloriu no ateliê de Joice"), "tipo": "proprio", "asset": None},
+        "pagina_peca": {"nome": _("Peça que você coloriu no ateliê da Joice"), "tipo": "proprio", "asset": None},
         "guto_conta_lapis": {"nome": _("Conta a lápis da sopa"), "tipo": "proprio", "asset": "guto_conta_lapis"},
         "danilo_etiqueta_a0": {"nome": _("Etiqueta A0 do time"), "tipo": "proprio", "asset": "danilo_etiqueta_a0"},
         "bento_plaquinha_teste": {"nome": _("Chaveiro da primeira plaquinha"), "tipo": "proprio", "asset": "bento_plaquinha_teste"},
@@ -203,7 +203,7 @@ init python:
         caminho = "images/characters/{}/{}.png".format(nome, expressao)
         if lugar:
             # A cena escolheu onde a pessoa está (planos_pessoa) e cuida dos objetos em volta.
-            renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[lugar])
+            config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[lugar])
             return
         renpy.hide("favor_pessoa")
         renpy.hide("favor_banco")
@@ -211,12 +211,12 @@ init python:
             banco = "images/favores/objetos/academia_banco.png"
             if renpy.loadable(caminho) and renpy.loadable(banco):
                 renpy.show("favor_banco", what=Image(banco), at_list=[favor_banco_pose], zorder=0)
-                renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[favor_malu_sentado], zorder=1)
+                config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[favor_malu_sentado], zorder=1)
                 return
             caminho = "images/characters/malu/neutral.png"
         if renpy.loadable(caminho):
             posicao = left_zoom if nome == "helena" and renpy.showing("bg mostra_auditorio") else right_zoom
-            renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[posicao])
+            config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[posicao])
 
     def favor_nome_gato_validar(texto):
         return " ".join(str(texto).split())[:24].strip()
@@ -231,19 +231,19 @@ init python:
         escolhas = favor_estado(favor_id).get("escolhas", {})
         if favor_id == "mostra":
             formato = {"mesa": _("o semicírculo em volta da mesa"), "seta": _("a seta grande"), "dupla": _("os dois lugares de fala")}.get(escolhas.get("formato"), _("a composição apresentada"))
-            return _("No mural da Maré, a lembrança conserva {formato} e os créditos do grupo. A devolução em outra sala continua sendo uma pergunta.").format(formato=formato)
+            return __("No mural da Maré dá para ver {formato} e os créditos do grupo. Ainda falta decidir se dá para fazer a devolução em outra sala.").format(formato=__(formato))
         if favor_id == "prova":
             return _("Helena conservou sua primeira resposta ao lado dos comentários. A optativa terminou sem substituir a avaliação do estágio.")
         if favor_id == "concurso_joice":
             if escolhas.get("modalidade") == "aberta":
                 return _("Joice guardou os dois desenhos e a ficha da mostra aberta, sem classificação de júri. A peça continua dela.")
-            return _("Joice guardou os comentários e a peça simplificada. Não houve prêmio; houve uma sequência de estudos que ela quis comemorar.")
+            return _("Joice guardou os comentários e a peça simplificada. Mesmo sem ganhar um prêmio, quis comemorar os estudos que fez até chegar àquela versão.")
         if favor_id == "feira":
             if escolhas.get("escolha") == "luminaria" and not escolhas.get("luminaria_devolvida"):
                 return _("A visita à feira terminou, mas a luminária continua sendo empréstimo de Nair. A entrega ainda está pendente.")
             if escolhas.get("luminaria_devolvida"):
                 return _("A luminária voltou à mesa de Nair. A lembrança do canto iluminado ficou com você.")
-            return _("A feira ficou lembrada pela escolha que você fez: uma troca combinada ou uma ideia que coube no papel. Olhar não trouxe o resto da mesa para casa.")
+            return _("Da feira você trouxe o que combinou na troca ou a ideia que anotou no papel. As outras peças que você parou para olhar ficaram lá na mesa da feira.")
         if favor_id == "jantar":
             if escolhas.get("panela") == "emprestada":
                 return _("A refeição aconteceu e Lia sentou com o grupo. A panela do colega ainda tem devolução pendente.")
@@ -257,7 +257,7 @@ init python:
             return _("O programa do cineclube conserva a duração e os créditos da sessão que vocês realmente fizeram.")
         if favor_id == "varal_chuva":
             if escolhas.get("composicao") == "segunda_etapa":
-                return _("O abrigo conservou a montagem possível daquele dia. A segunda etapa das três janelas não ganhou uma data inventada.")
+                return _("No abrigo, vocês montaram o que dava para mostrar naquele dia. Ainda não ficou marcada a segunda etapa da série das três janelas.")
             return _("O abrigo ficou com passagem livre e a composição combinada com as autoras. Iara continuou decidindo como mostrar suas janelas.")
         if favor_id == "campus_avesso":
             if escolhas.get("destino") == "descartado":
@@ -267,7 +267,7 @@ init python:
             return _("A série do campus teve a ordem e os créditos escolhidos. Participar não trouxe um prêmio automático.")
         if favor_id == "foto_joice":
             if escolhas.get("versao") == "descartada":
-                return _("A moldura de Joice ficou vazia por escolha dela. O passeio continuou sendo uma boa tarde, sem retrato guardado.")
+                return _("A moldura da Joice ficou vazia por escolha dela. O passeio continuou sendo uma boa tarde, sem retrato guardado.")
             if not escolhas.get("copia"):
                 return _("Joice ficou com o retrato que escolheu. Você conservou a lembrança do passeio, sem uma cópia da fotografia.")
             return _("O retrato escolhido por Joice permaneceu privado, como vocês combinaram. A fotografia não precisou virar apresentação de trabalho.")
@@ -276,17 +276,17 @@ init python:
         if favor_id == "portfolio":
             return (_("Na galeria, a janela apresenta as histórias de Nara antes da seção de encomendas.") if escolhas.get("abertura") == "tema" else _("Na galeria, as duas impressões abrem a conversa sobre o processo de Nara. A primeira tentativa continua tendo lugar."))
         if favor_id == "catalogo":
-            return _("Sérgio atualizou a saída da luminária sozinho. O espaço vazio no balcão e o estado escrito contam a mesma história.")
+            return _("Sérgio atualizou o catálogo sozinho quando a luminária saiu. Quem consulta a página agora vê que a peça já não está no balcão.")
         if favor_id == "academia":
             if escolhas.get("visita"):
                 return _("Antônio reconhece sua visita ao grupo. O cartão só ganhou marca depois de você comparecer, se aceitou guardá-lo.")
             return _("Quadro e página da academia dizem que a chegada precisa de confirmação. Um pedido recebido continua diferente de uma vaga.")
         if favor_id == "voluntariado":
-            return _("Aline contou o que houve no sábado. O mural preserva a manhã realizada e o que ficou para combinar; ouvir o relato não criou uma presença sua na oficina.")
+            return _("Aline contou como foi o sábado. No mural dá para ver o que a turma fez de manhã e o que ficou para combinar. Você ouviu o relato, mas não participou da oficina.")
         if favor_id == "animais":
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
         if favor_id == "pagina_joice":
-            return _("A página de Joice continua no ar, com o nome dela em cada desenho. Os pedidos chegam pelo painel, o robô responde o que é fácil, e ela voltou a ter tempo para pintar.")
+            return _("A página da Joice continua no ar, com o nome dela em cada desenho. Os pedidos chegam pelo painel, o robô responde o que é fácil, e ela voltou a ter tempo para pintar.")
         if favor_id == "versoes_joice":
             return _("Joice guardou o desenho inteiro, o pequeno e o primeiro de todos. A cópia de segurança passou no teste de voltar, e agora ela repete o teste sem esperar um susto.")
         if favor_id == "conta_sopa":
@@ -296,6 +296,11 @@ init python:
         if favor_id == "plaquinha":
             return _("Pingo continua com a plaquinha virada para fora. Na geladeira de Bento há três nomes, e um deles é o seu.")
         if favor_id == "robo":
+            troca = ladeira_lembranca(4).get("troca")
+            if troca == "peças":
+                return _("No jogo da Yasmin e do Samuel, é só cair na estrela que as tampinhas trocam de mão.")
+            if troca == "lugares":
+                return _("No jogo da Yasmin e do Samuel, quem cai na estrela muda de lugar e deixa a tampinha onde estava.")
             return _("A tira da Yasmin já roda sem você. Outra pessoa fica no xis, e o cartão que não funciona ela mesma troca.")
         if favor_id == "convite_joice":
             return (_("Você e Joice começaram a namorar. O desenho que ela fez de vocês ainda tem uma linha torta, e ela não deixa consertar.") if namorando()

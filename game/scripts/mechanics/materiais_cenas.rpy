@@ -60,7 +60,7 @@ init python:
             (0, 0), localidade_material_projetado(folha, ((890, 553), (1026, 516), (1154, 553), (1015, 592)), (1672, 941)))
 
     def campus_aula_material():
-        quadro = Text(_("Aula aberta\n\nComparar · experimentar · escolher\n\nMensagem ≠ estado\nExemplos fictícios"), size=42, color="#465454", xmaximum=720)
+        quadro = Text(_("Aula aberta\n\nComparar · experimentar · escolher\n\nMensagem ≠ estado\nExemplos fictícios"), font="DejaVuSans.ttf", size=42, color="#465454", xmaximum=720)
         if campus_na_mesa():
             return localidade_material_projetado(quadro, ((1300, 150), (1440, 113), (1440, 335), (1300, 335)), (1672, 941))
         partes = [(0, 0), localidade_material_projetado(quadro, ((1003, 64), (1428, 56), (1428, 263), (1003, 271)), (1672, 941))]
@@ -141,9 +141,9 @@ init python:
             return None
         nomes = {"manha": _("manhã · a cortina"), "tarde": _("tarde · a sombra"), "noite": _("noite · o reflexo dela no vidro fechado")}
         if len(periodos) == len(VARAL_PERIODOS):
-            periodo_texto = _("Na linha: {a}; {b}; {c}.").format(a=__(nomes["manha"]), b=__(nomes["tarde"]), c=__(nomes["noite"]))
+            periodo_texto = __("Na linha: {a}; {b}; {c}.").format(a=__(nomes["manha"]), b=__(nomes["tarde"]), c=__(nomes["noite"]))
         else:
-            periodo_texto = _("Na linha: {a}. As outras duas janelas ficam protegidas com Iara.").format(a=__(nomes["tarde"]))
+            periodo_texto = __("Na linha: {a}. As outras duas janelas ficam protegidas com Iara.").format(a=__(nomes["tarde"]))
         return {"titulo": _("Janela de Iara · três horários"),
                 "origem": _("Fotografias de Iara no varal do abrigo"),
                 "cartoes": [(_("Autoria"), _("Fotografias de Iara. Cada impressão continua sendo dela; Dora cuida da montagem e da identificação.")),

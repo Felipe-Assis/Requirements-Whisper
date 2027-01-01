@@ -25,6 +25,13 @@ init python in rw_msg:
             if cid not in store.CEL_GRUPOS:
                 assuntos = set()
                 for m in mensagens:
+                    # Ficam fora a chamada perdida, o recado deixado logo depois de ligar, o áudio que já se
+                    # ouviu na abertura e o bilhete do epílogo. Os outros áudios da Vó e o Davi da semana 7 contam.
+                    if m["id"].split(":")[0] in ("vo_perdida", "lig_davi_s6", "lig_vinicius_s7", "lig_cesar_s6", "vo_gaveta", "bastao"):
+                        continue
+                    # Quem joga conta do erro, e Davi responde. Mesmo assim, a conversa ocupa um lugar da semana.
+                    if m["id"] == "st_s7_davi:eu":
+                        continue
                     partes = m["id"].replace("chega:", "").split(":")
                     # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
                     assunto = "presenca" if partes[0].startswith("presenca_") else ":".join(partes[:2]) if partes[0] == "roteiro" else partes[0]
@@ -131,9 +138,11 @@ testsuite evo_mensagens:
             assert recados_entregar() is None
             # Um convite de jogo por semana, e com três conversas ninguém mais começa outra.
             agenda_entrar_semana(4)
-            for n, cid in enumerate(("joice", "st_mentora", "st_techlead")):
-                assert recados_cabe() == (n < 3)
+            # Na 4, a foto do sábado de Rafa guarda um dos três lugares: sobram dois.
+            for n, cid in enumerate(("joice", "st_mentora")):
+                assert recados_cabe()
                 conversa_entregar(cid, "chega:teste%d" % n, cid, "Oi")
+            assert recados_reservas() == {"sabado": "npc_roommate"} and recados_cabe("sabado")
             assert not recados_cabe() and recado_proximo() is None
             agenda_entrar_semana(5)
             assert recados_entregar() == "st_ceo" and recados_entregar() is None
@@ -181,6 +190,30 @@ testsuite evo_mensagens:
                 store.amizade_joice = pontos
                 assert recados_cabe() == cabe, (store.namoro_estado, pontos)
                 assert (recado_proximo() is not None) == cabe
+
+    # Joice escreve no almoço da semana 2 e completa as três com a Vó e a Bia: Otávio pergunta ao vivo.
+    testcase semana_2_e_7_da_startup:
+        run Start()
+        pause until screen "say"
+        python hide:
+            store.joice_conhecida, store.joice_projetos = True, {}
+            rw_msg.preparar("startup", 2)
+            assert recados_cabe("horario")
+            conversa_entregar("joice", "chega:joice_st_s2", "joice", "Oi")
+            assert not recados_cabe("horario")
+            store.st_horario_ao_vivo = True
+            assert set(recados_reservas()) == {"vo", "caderno"} and recados_cabe("caderno") and recados_cabe("vo")
+            # Na 7, com Bia, Davi e o apoio, a loja também vira conversa ao vivo. Sem ter perguntado do total, Davi não guarda lugar.
+            rw_msg.preparar("startup", 7)
+            store.namoro_estado = "namoro"
+            conversa_entregar("st_estudante", "chega:st_s7_conta", "st_estudante", "Oi")
+            assert recados_cabe("loja")
+            store.ligacoes = {"davi_s6": "total"}
+            assert not recados_cabe("loja")
+            conversa_entregar("st_mobile", "chega:st_s7_davi", "st_mobile", "pô")
+            assert not recados_cabe("loja")
+            store.st_loja_ao_vivo = True
+            assert set(recados_reservas()) == {"apoio"} and recados_cabe("apoio")
 
     # O sonho de César vem depois do pombo de Joseph, se o apoio e o risoto deixarem lugar.
     testcase cesar_quando_sobra_lugar:
@@ -362,7 +395,7 @@ testsuite evo_mensagens:
         pause until screen "say"
         python hide:
             rw_msg.preparar("startup", 4)
-            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Eu jogo Frescobol com você")
+            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Bora! Se a gente chegar na quarta já tá valendo")
             conversa_entregar("npc_roommate", "roteiro:recado_louca:baixar:user", "user", "Baixei")
             assert jogos_tem == {"louca", "frescobol"} and jogo_mandado_por() == im_nome("st_ceo")
 
@@ -578,6 +611,7 @@ testsuite evo_mensagens:
         assert eval momento_falta("formula")
         $ agenda_entrar_semana(5)
         $ momentos_vistos = ["aviso"]
+        $ ligacoes["rafa_s5"] = "perdida"
         run Call("rw_msg_cena", "momentos_da_semana", 5)
         advance until screen "choice"
         assert eval not momento_falta("formula") and conversa_mensagens("npc_roommate")[0]["semana"] == 5
@@ -642,7 +676,8 @@ testsuite evo_mensagens:
             $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você.", "Tento resolver por conta própria"], mapa="favores", favores=["jardim_joice:" + e for e in FAVORES_JARDIM] + autopiloto.alvos_de(FAVORES_COM_JOICE), joice=True)
             $ autopiloto.ap.celular_joice = 1
         elif eval jeito == "cheio":
-            $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria"], joice=True)
+            # Perguntar do total na ligação de Davi faz com que ele escreva na semana 7, a mais cheia da Startup.
+            $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria", "E o total, mudou?"], joice=True)
         else:
             $ autopiloto.ligar(rota, "ultima", forcar=["Responder depois", "Deixar"], mapa="pular")
         run Start()
@@ -650,8 +685,8 @@ testsuite evo_mensagens:
         $ rw_msg.anotar(rota + "_" + jeito)
         assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
         assert eval all(len(v) <= 3 for v in rw_msg.por_semana().values())
-        # Só Joice começa duas na mesma semana: na abertura e, para quem está com ela, na 7.
-        assert eval all(len({c for c, _i in v}) == len(v) for s, v in rw_msg.por_semana().items() if s != 1 and jeito != "namoro")
+        # Só Joice começa duas na mesma semana: na abertura, na 7 para quem está com ela, e com o convite do frescobol.
+        assert eval all(len({c for c, i in v if i != "chega:jogos_joice"}) == len([i for _c, i in v if i != "chega:jogos_joice"]) for s, v in rw_msg.por_semana().items() if s != 1 and jeito != "namoro")
         assert eval rw_msg.fora_da_conta() == []
         assert eval jeito != "namoro" or namorando()
         # Quem namora recebe o bom-dia e o apoio nas três rotas, cada um na sua semana.
@@ -662,7 +697,12 @@ testsuite evo_mensagens:
             assert eval ("developer_test", "chega:sa_s7_cesar") in rw_msg.por_semana()[7]
         if eval rota == "corporativo":
             assert eval ("co_solicitante", "chega:co_s8_edson") in rw_msg.por_semana()[8] and "wiki" in rw_apps("celular", rota, 8)
+        assert eval ("vo", "chega:vo_s2") in rw_msg.por_semana()[2] and ("vo", "chega:vo_s8") in rw_msg.por_semana()[8]
         if eval rota == "startup":
+            # O que não coube no celular aconteceu ao vivo, e uma vez só.
+            assert eval papo_entregue("st_techlead", "chega:st_s2_horario") != st_horario_ao_vivo
+            assert eval papo_entregue("st_ceo", "chega:st_s7_loja") != st_loja_ao_vivo
+            assert eval jeito != "cheio" or (st_horario_ao_vivo and ("st_mobile", "chega:st_s7_davi") in rw_msg.por_semana()[7])
             assert eval ("st_qualidade", "chega:st_s8_lorena") in rw_msg.por_semana()[8]
             assert eval conversa_mensagens("st_estudante") and papo_entregue("st_estudante", "st_s7_conta:2") and papo_entregue("grupo_startup", "st_s3_checklist:foto")
         assert eval any(m["foto"] and renpy.loadable(m["foto"]) for m in rw_conversas["grupo_" + rota])

@@ -8,7 +8,6 @@ label st_10_almoco:
     $ set_available("st_estudante")
     $ set_time(12, 30)
 
-    play music music_coffee_break_friendly fadein 1.0
     scene bg copa_casarao_almoco
     with fade
 
@@ -23,6 +22,8 @@ label st_10_almoco:
     show st_mobile neutral at st_lugar("perto")
     with dissolve
     st_mobile "Segunda! É a segunda vez. E eu tô em fase de crescimento."
+    if not st_pareou_confirmacao:
+        st_mobile "E aí, revisou os critérios? Depois do almoço a gente liga a confirmação na lista. Falei que eu ia cobrar!"
     hide st_mentora
     hide st_mobile
     with dissolve
@@ -80,7 +81,7 @@ label st_10_almoco:
             show st_mobile sentado at st_lugar("fundo_direita")
             show st_mentora sentada at st_lugar("esquerda")
             show st_qualidade sentada at st_lugar("direita")
-            with corte_com_gente
+            with corte_de_plano
             st_qualidade "Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\"."
             st_mentora "Pelo menos essa é engraçada. As reclamações do banco não eram."
             $ cam25_foco(0.28, 0.34, 1.12, t=3.2)
@@ -93,15 +94,15 @@ label st_10_almoco:
             $ cam25_sai(1.0)
             menu (tipo="conversa"):
                 "O que você pergunta?"
-                "O que você aprendeu no atendimento do banco?":
+                "E o que você sacou depois de ouvir tanta reclamação?":
                     $ add_friendship_point("st_mentora", 1)
                     st_mentora "Que ninguém liga pra reclamar de botão. A pessoa liga porque ficou com medo."
                     st_mentora "Por isso eu sempre pergunto: o que essa pessoa tava tentando fazer quando ficou com medo?"
-                "Como é um teste de usabilidade na prática?":
+                "E na hora de testar, você mostra onde a pessoa tem que tocar?":
                     $ add_friendship_point("st_qualidade", 1)
                     show st_qualidade sentada at st_lugar("direita")
-                    st_qualidade "Primeiro você dá uma tarefa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Segundo, fica em silêncio, só olhando. Terceiro, anota onde a pessoa travou."
-                    st_qualidade "O mais difícil é o segundo. Dá uma vontade de apontar o botão! Mas, oxe, aí você estraga o teste."
+                    st_qualidade "Eu peço pra pessoa fazer uma coisa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Aí fico quietinha, só olhando, e vou anotando onde ela trava."
+                    st_qualidade "O difícil é ficar quieta. Dá uma vontade de apontar o botão! Mas, oxe, se eu fizer isso eu estrago o teste."
 
             if get_friendship_point("st_mentora") >= 4:
                 show st_mentora sentada at st_lugar("esquerda")
@@ -120,7 +121,6 @@ label st_10_almoco:
     $ cam25_sai(2.0)
     "{i}Ele enche o prato, acena com o garfo e sai falando ao telefone antes que alguém responda.{/i}"
     hide st_ceo
-    with dissolve
 
     # As duas rodas viram uma: Tainá e Davi no fundo, Lorena e Otávio perto da gente.
     $ cam25_sai(0)
@@ -129,13 +129,13 @@ label st_10_almoco:
     show st_mobile sentado at st_lugar("fundo_direita")
     show st_qualidade sentada at st_lugar("esquerda")
     show st_techlead sentado at st_lugar("direita")
-    with corte_com_gente
+    with corte_de_plano
     "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
 
     st_qualidade "Tração, ele diz! E cadê a evidência de que alguém volta a usar o app depois da primeira semana?"
     st_techlead "Calma. Ele vai perguntar isso pra gente antes de o fundo perguntar pra ele. Dá tempo de ter a resposta."
     show st_qualidade sentada at st_lugar("esquerda")
-    st_qualidade "Primeiro a gente acerta o total, depois o pessoal volta a usar. Aí sim, o fundo."
+    st_qualidade "Vamos acertar esse total primeiro e ver se o pessoal volta a usar o app. Aí sim a gente tem o que mostrar pro fundo."
     $ cam25_foco(0.80, 0.36, 1.08, t=2.0)
     st_techlead "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido."
     $ cam25_foco(0.60, 0.40, 1.12, t=2.0)
@@ -151,5 +151,7 @@ label st_10_almoco:
     $ advance_minutes(20)
     $ set_time(13, 30)
     "{i}Uma e meia. Os pratos voltam para as mochilas, e a equipe volta para a mesa longa do andar de cima.{/i}"
+    if not st_pareou_confirmacao:
+        "{i}[NOME_ST_MOBILE] leva o café para a mesa. Você lê os critérios no cartão e ele mexe no protótipo até a confirmação aparecer na lista.{/i}"
 
     return

@@ -24,7 +24,7 @@ class FavoresNucleoTests(unittest.TestCase):
         self.pagos = []
         self.trajeto = 0
         self.periodo = "tarde"
-        self.ns = {
+        self.ns = {"gente_item_nome": lambda i: self.ns["FAVORES_HISTORIAS_ITENS"][i]["nome"],
             "store": self.store, "_": lambda t: t, "__": lambda t: t,
             "current_route": lambda: "saude",
             "route_contact_ids": lambda: ["a", "b"],

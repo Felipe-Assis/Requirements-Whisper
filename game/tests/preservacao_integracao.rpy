@@ -83,7 +83,9 @@ testsuite preservacao_integracao:
         $ caneta_emprestada_para = "st_mentora"
         $ caneta_gestos = {"st_mentora"}
         run FileLoad("original_before", page="rwqa", confirm=False)
-        pause until "BIP BIP BIP..."
+        # No comando test, rw_ab_partida substitui a abertura antes do despertador.
+        pause until "Partida de teste."
+        assert eval "_scene_1_quarto" in renpy.get_return_stack()
         assert eval player_name == "" and chosen_job in (None, "")
         assert eval not item_notebook and not item_celular
         assert eval notebook_mensagens_lidas == set() and interior_inspecoes == set()

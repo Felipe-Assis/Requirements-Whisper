@@ -24,10 +24,17 @@ init python:
         # do computador; sem o max, ligar a opção diminuiria o texto.
         return max(maior, base + 5)
 
-    def altura_caixa_fala(maior):
+    def altura_dialogo(maior):
         if not maior:
             return gui.textbox_height
         return 440 if renpy.variant("small") else 390
+
+    def altura_rodape():
+        return 112 if renpy.variant("touch") else 42
+
+    def altura_caixa_fala(maior):
+        # As telas da história já reservam 42 px abaixo da caixa.
+        return altura_dialogo(maior) + altura_rodape() - 42
 
 
 ################################################################################
@@ -127,6 +134,7 @@ screen say(who, what):
     $ inicio_texto = 340 if retrato else 180
     $ so_texto = fala_so_texto()
     $ borda = fala_borda()
+    $ altura = altura_dialogo(maior)
 
     if so_texto and what:
         add fala_sombra(altura_caixa_fala(maior))
@@ -135,9 +143,9 @@ screen say(who, what):
         id "window"
         xfill False
         xsize 1840
-        yoffset -42
-        ysize altura_caixa_fala(maior)
-        background (None if so_texto else moldura_dialogo(altura_caixa_fala(maior)))
+        yoffset (-altura_rodape())
+        ysize altura
+        background (None if so_texto else moldura_dialogo(altura))
 
         if retrato:
             add fala_retrato(retrato):
@@ -153,7 +161,21 @@ screen say(who, what):
                 ypos (26 - borda)
                 background None
                 padding (0, 0)
-                text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
+                text fala_nome(who) id "who" bold True size (40 if maior else 34) outlines fala_contorno()
+
+            $ gravacao = rw_voz_arquivo(renpy.get_translation_identifier())
+            if gravacao:
+                key "K_r" action Play("voice", gravacao)
+                textbutton _("Repetir fala  R"):
+                    id "voz_repetir"
+                    style "painel_botao"
+                    text_size (32 if maior else 27)
+                    padding (20, 10)
+                    xalign 1.0
+                    xoffset -32
+                    ypos 18
+                    alt _("Repetir fala. Tecla R.")
+                    action Play("voice", gravacao)
 
         texto_fala what:
             id "what"
@@ -163,11 +185,8 @@ screen say(who, what):
             ypos ((92 if who is not None else 48) - borda)
             xsize ((1320 if retrato else 1480) + 2 * borda)
             size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
+            line_spacing 6
             color "#f5f0e7"
-
-    ## No toque, a barra de botões não tem fundo próprio.
-    if so_texto and renpy.variant("touch"):
-        add Solid("#142b30ed") yalign 1.0 ysize 42
 
 
     ## If there's a side image, display it above the text. Do not display on the
@@ -314,13 +333,13 @@ screen choice_selo(t, maior=False):
     $ selo = MENU_TIPOS[t]
     frame:
         style "choice_selo"
-        xsize CHOICE_SELO_LARGURA[maior]
+        xsize (316 if renpy.variant("touch") else CHOICE_SELO_LARGURA[maior])
         yalign 0.5
         hbox:
             spacing 8
             add Solid(selo["cor"]) xsize 5 ysize (34 if maior else 28) yalign 0.5
-            text selo["icone"] style "choice_selo_text" color selo["cor"] size (30 if maior else 24) yalign 0.5
-            text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
+            text selo["icone"] style "choice_selo_text" font "DejaVuSans.ttf" prefer_emoji False color selo["cor"] size (30 if maior else 24) yalign 0.5
+            text selo["rotulo"] style "choice_selo_text" color selo["cor"] size ((34 if maior else 31) if renpy.variant("touch") else (24 if maior else 20)) yalign 0.5
 
 screen choice_orientacao(items, maior, largura, estreita_maior=False):
     # estreita_maior: Texto maior numa coluna estreita, com letra entre a comum e a maior.
@@ -344,7 +363,16 @@ screen choice(items, tipo=None, questao=None, coluna=None):
 
     $ maior = texto_maior_ativo()
     $ altura_fala = altura_caixa_fala(maior) + 42
-    $ base = config.screen_height - (altura_fala + 10 if renpy.get_screen("say") else 60)
+    $ toque = renpy.variant("touch")
+    $ base = config.screen_height - (altura_fala + 10 if renpy.get_screen("say") else altura_rodape() + 18)
+    $ largura = min(gui.choice_button_width, 1380) if toque and menu_ajudas(items) else gui.choice_button_width
+    $ topo = 30
+    if toque and coluna in (LEITURA_OPCOES, CO_OPCOES):
+        # O papel e as opções usam a mesma coluna. Só a lista pode rolar.
+        $ folha = renpy.get_widget("leitura_papel", "leitura_folha")
+        if folha is not None:
+            # Em ymaximum, um número decimal seria uma fração da tela.
+            $ topo = 24 + int(renpy.render(folha, config.screen_width, config.screen_height, 0, 0).height) + 10
     default orientacao_visivel = False
     default orientacao_menu = None
     # Usa o identificador da instrução, não seu tipo ("menu"/"say").
@@ -361,6 +389,8 @@ screen choice(items, tipo=None, questao=None, coluna=None):
     ## coluna=(centro, largura): lista estreita no vão sem rostos. O selo do tipo sai uma vez,
     ## no alto, para o texto caber sem rolar.
     $ lados = {"xsize": coluna[1], "left_padding": 24, "right_padding": 24, "top_padding": 2, "bottom_padding": 2} if coluna else {}
+    if toque and not coluna:
+        $ lados = {"xsize": largura}
 
     viewport:
         id "choice_scroll"
@@ -372,7 +402,7 @@ screen choice(items, tipo=None, questao=None, coluna=None):
         # Encostada na caixa de fala, ou no pé da tela quando não há fala: no meio, cobria os rostos.
         ypos base
         yanchor 1.0
-        ymaximum (base - 30)
+        ymaximum (max(112, base - topo) if toque else base - 30)
         mousewheel True
         draggable True
         pagekeys True
@@ -382,7 +412,7 @@ screen choice(items, tipo=None, questao=None, coluna=None):
         vbox:
             ypos 0
             yanchor 0.0
-            spacing (6 if coluna else gui.choice_spacing)
+            spacing (6 if coluna else 10 if toque else gui.choice_spacing)
             if coluna and menu_tipo(items[0], tipo):
                 fixed:
                     xsize coluna[1]
@@ -402,14 +432,17 @@ screen choice(items, tipo=None, questao=None, coluna=None):
                         id ("choice_opcao_%d" % indice)
                         left_padding 24
                         right_padding 110
+                        properties lados
                         action [Function(aprendizagem_submeter, questao), i.action]
                         alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else ""))
                         selected orientada and i in menu_ajudas(items)
                         hbox:
+                            if toque:
+                                yalign 0.5
                             spacing 12
                             use choice_selo(t, maior)
                             fixed:
-                                xsize CHOICE_TEXTO_LARGURA[maior]
+                                xsize (largura - 24 - 316 - 12 - 110 if toque else CHOICE_TEXTO_LARGURA[maior])
                                 fit_first "height"
                                 yalign 0.5
                                 text menu_legenda(i, recomendada, tipo):
@@ -431,6 +464,8 @@ screen choice(items, tipo=None, questao=None, coluna=None):
                             style "choice_button_text"
                             size ((36 if coluna else tamanho_texto_maior(gui.choice_button_text_size, 42)) if maior else gui.choice_button_text_size)
                             xalign 0.5
+                            if toque:
+                                yalign 0.5
                             text_align 0.5
             if orientada and menu_ajudas(items) and not coluna:
                 use choice_orientacao(items, maior, 1300)
@@ -450,11 +485,14 @@ screen choice(items, tipo=None, questao=None, coluna=None):
     if menu_ajudas(items):
         textbutton _("Ver uma orientação"):
             style "doc_botao"
-            text_size (34 if maior else 28)
+            text_size (34 if maior else 31 if toque else 28)
+            if toque:
+                yminimum 112
+                text_yalign 0.5
             xsize 410
             xpos (config.screen_width - 30)
             xanchor 1.0
-            ypos (config.screen_height - altura_fala - 90)
+            ypos (config.screen_height - altura_fala - (122 if toque else 90))
             id "choice_resolver"
             alt _("Revela uma solução possível e explica o motivo, sem escolher por você.")
             # Mantém o foco aqui: Enter segurado só repete a revelação.
@@ -474,6 +512,10 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+
+style choice_button:
+    variant "touch"
+    yminimum 112
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -537,7 +579,7 @@ screen quick_menu():
                 key "K_c" action Function(foto_abrir)
                 textbutton (_("Câmera  C") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])) action Function(foto_abrir)
                 if foto_bloqueio() and renpy.has_screen("app_notas"):
-                    textbutton _("Escrever em Notas") action Call("celular_abrir", "notas")
+                    textbutton _("Abrir Notas") action Call("celular_abrir", "notas")
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -721,183 +763,61 @@ style main_menu_version:
     properties gui.text_properties("version")
 
 
-## Game Menu screen ############################################################
-##
-## This lays out the basic common structure of a game menu screen. It's called
-## with the screen title, and displays the background, title, and navigation.
-##
-## The scroll parameter can be None, or one of "viewport" or "vpgrid".
-## This screen is intended to be used with one or more children, which are
-## transcluded (placed) inside it.
-
-screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-
-    style_prefix "game_menu"
-
-    if main_menu:
-        add gui.main_menu_background
-    else:
-        add gui.game_menu_background
-
-    frame:
-        style "game_menu_outer_frame"
-
-        hbox:
-
-            ## Reserve space for the navigation section.
-            frame:
-                style "game_menu_navigation_frame"
-
-            frame:
-                style "game_menu_content_frame"
-
-                if scroll == "viewport":
-
-                    viewport:
-                        yinitial yinitial
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-
-                        side_yfill True
-
-                        vbox:
-                            spacing spacing
-
-                            transclude
-
-                elif scroll == "vpgrid":
-
-                    vpgrid:
-                        cols 1
-                        yinitial yinitial
-
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-
-                        side_yfill True
-
-                        spacing spacing
-
-                        transclude
-
-                else:
-
-                    transclude
-
-    use navigation
-
-    textbutton _("Voltar"):
-        style "return_button"
-        id "menu_voltar"
-
-        action Return()
-
-    label title
-
-    if main_menu:
-        key "game_menu" action ShowMenu("main_menu")
+# Sobre e Ajuda dividem a moldura e a rolagem. O Histórico reserva espaço
+# no mesmo painel para abrir as frases guardadas fora da lista.
+screen game_menu(title):
+    use menu_painel(title):
+        viewport:
+            style_prefix "nb"
+            ysize 820
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            transclude
 
 
-style game_menu_outer_frame is empty
-style game_menu_navigation_frame is empty
-style game_menu_content_frame is empty
-style game_menu_viewport is gui_viewport
-style game_menu_side is gui_side
-style game_menu_scrollbar is gui_vscrollbar
-
-style game_menu_label is gui_label
-style game_menu_label_text is gui_label_text
-
-style return_button is navigation_button
-style return_button_text is navigation_button_text
-
-style game_menu_outer_frame:
-    bottom_padding 45
-    top_padding 180
-
-    background "gui/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    xsize 420
-    yfill True
-
-style game_menu_content_frame:
-    left_margin 60
-    right_margin 30
-    top_margin 15
-
-style game_menu_viewport:
-    xsize 1380
-
-style game_menu_vscrollbar:
-    unscrollable gui.unscrollable
-
-style game_menu_side:
-    spacing 15
-
-style game_menu_label:
-    xpos 75
-    ysize 180
-
-style game_menu_label_text:
-    size gui.title_text_size
-    color gui.accent_color
-    yalign 0.5
-
-# Voltar com contorno: a saída dos menus se reconhece sem ler a lista inteira.
-style return_button:
-    xpos gui.navigation_xpos
-    yalign 1.0
-    yoffset -45
-    background pal_caixa("#0f1a1e", PAL["contorno_voltar"], 2)
-    hover_background pal_caixa("#0f1a1e", PAL["latao"], 4)
-    padding (24, 8, 24, 8)
-
-style return_button_text:
-    color PAL["papel_texto"]
-    hover_color PAL["latao_claro"]
-
-
-## About screen ################################################################
-##
-## This screen gives credit and copyright information about the game and Ren'Py.
-##
-## There's nothing special about this screen, and hence it also serves as an
-## example of how to make a custom screen.
+## Sobre. O conteúdo está em data/creditos.rpy.
 
 screen about():
-
     tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("About"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
-
-style about_label is gui_label
-style about_label_text is gui_label_text
-style about_text is gui_text
-
-style about_label_text:
-    size gui.label_text_size
+    default pagina = "jogo"
+    $ tam = menu_tam()
+    use menu_painel(_("Sobre")):
+        hbox:
+            spacing 8
+            for chave, nome, _linhas in CREDITOS:
+                textbutton nome:
+                    style "painel_botao"
+                    text_size tam
+                    id ("sobre_" + chave)
+                    selected pagina == chave
+                    action SetScreenVariable("pagina", chave)
+                    alt (__(nome) + ((__(", escolhido") + ". " + creditos_alt(chave)) if pagina == chave else ""))
+        fixed:
+            yfill False
+            ysize 752
+            vbox:
+                id "sobre_conteudo"
+                ypos 12
+                spacing (18 if texto_maior_ativo() else 26)
+                if pagina == "jogo":
+                    text ("[config.name!t] [config.version] · " + (__("versão leve, no navegador") if renpy.variant("web") else __("versão completa"))) style "nb_secao" size (tam + 4)
+                if pagina in ("jogo", "vozes"):
+                    frame:
+                        style "nb_cartao"
+                        foreground Solid(gui.accent_color, xsize=8)
+                        vbox:
+                            spacing 6
+                            text CREDITOS_BOSON[0] style "nb_texto" size (tam + 2) bold True
+                            text CREDITOS_BOSON[1] style "nb_texto" size tam
+                            if pagina == "vozes":
+                                text CREDITOS_BOSON[2] style "nb_dica" size tam
+                for rotulo, texto in creditos_linhas(pagina):
+                    hbox:
+                        spacing 30
+                        text rotulo style "nb_texto" size tam bold True xsize 380 min_width 380
+                        text texto style "nb_texto" size tam xsize 1250
 
 
 ## Salvar e Carregar ficam em scripts/mechanics/partidas.rpy.
@@ -906,266 +826,155 @@ style about_label_text:
 ## A tela de Preferências fica em scripts/mechanics/menus.rpy.
 
 
-## History screen ##############################################################
-##
-## This is a screen that displays the dialogue history to the player. While
-## there isn't anything special about this screen, it does have to access the
-## dialogue history stored in _history_list.
-##
-## https://www.renpy.org/doc/html/history.html
-
-screen history():
-
-    tag menu
-
-    ## Avoid predicting this screen, as it can be very large.
-    predict False
-
-    ## Texto maior: cada fala ocupa a altura que precisar (viewport em vez de
-    ## vpgrid com altura fixa).
-    $ maior = texto_maior_ativo()
-
-    use game_menu(_("Histórico"), scroll=("vpgrid" if gui.history_height and not maior else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
-
-        style_prefix "history"
-
-        for h in _history_list:
-
-            window:
-                ysize (None if maior else gui.history_height)
-
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
-
-                if h.who:
-
-                    label h.who:
-                        style "history_name"
-                        substitute False
-                        text_size (tamanho_texto_maior(gui.label_text_size, 44) if maior else gui.label_text_size)
-
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
-
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                texto_destaque what:
-                    substitute False
-                    size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
-
-        if not _history_list:
-            label _("Nenhuma fala ainda.")
-
-
-## This determines what tags are allowed to be displayed on the history screen.
-
 define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
 
+screen history():
+    tag menu
+    predict False
 
-style history_window is empty
+    $ tam = menu_tam()
+    use menu_painel(_("Histórico")):
+        viewport:
+            id "historico_lista"
+            style_prefix "nb"
+            ysize 730
+            yinitial 1.0
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vbox:
+                spacing 12
+                if not _history_list:
+                    text _("Nenhuma fala ainda.") style "nb_texto" size tam
+                for i, h in enumerate(_history_list):
+                    frame:
+                        style "nb_cartao"
+                        xsize 1632
+                        padding (22, 18)
+                        hbox:
+                            id ("historico_linha_%d" % i)
+                            spacing 22
+                            if h.who:
+                                text h.who:
+                                    style "nb_texto"
+                                    size tam
+                                    bold True
+                                    substitute False
+                                    color destaque_cor(h.who_args.get("color") or gui.accent_color, "#1f2730")
+                                    xsize 244
+                                    min_width 244
+                                    yalign 0.5
+                            else:
+                                null width 244
 
-style history_name is gui_label
-style history_name_text is gui_label_text
-style history_text is gui_text
+                            $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                            texto_destaque what:
+                                style "nb_texto"
+                                fundo "#1f2730"
+                                substitute False
+                                size tam
+                                xsize (842 if h.who else 1322)
+                                min_width 842
+                                yalign 0.5
 
-style history_label is gui_label
-style history_label_text is gui_label_text
+                            if h.who:
+                                use livro_marca(h, tam)
+                                $ gravacao = rw_voz_arquivo(h.voice.tlid, pedido=True) if h.voice else None
+                                if gravacao:
+                                    textbutton _("Repetir"):
+                                        id ("historico_repetir_%d" % i)
+                                        style "painel_botao"
+                                        text_size tam
+                                        padding (20, 8)
+                                        yalign 0.5
+                                        alt (__("Repetir fala") + ". " + renpy.filter_text_tags(h.who, allow=[]) + ": " + livro_trecho(_livro_texto(h)))
+                                        action Play("voice", gravacao)
 
-style history_window:
-    xfill True
-    ysize gui.history_height
-
-style history_name:
-    xpos gui.history_name_xpos
-    xanchor gui.history_name_xalign
-    ypos gui.history_name_ypos
-    xsize gui.history_name_width
-
-style history_name_text:
-    min_width gui.history_name_width
-    textalign gui.history_name_xalign
-
-style history_text:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
-    xanchor gui.history_text_xalign
-    xsize gui.history_text_width
-    min_width gui.history_text_width
-    textalign gui.history_text_xalign
-    layout ("subtitle" if gui.history_text_xalign else "tex")
-
-style history_label:
-    xfill True
-
-style history_label_text:
-    xalign 0.5
+        if rw_falas_marcadas:
+            textbutton _("Ver minhas frases"):
+                style "painel_principal"
+                text_size tam
+                id "historico_frases"
+                action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
 
 
-## Help screen #################################################################
-##
-## A screen that gives information about key and mouse bindings. It uses other
-## screens (keyboard_help, mouse_help, and gamepad_help) to display the actual
-## help.
+## Ajuda
 
 screen help():
-
     tag menu
-
     default device = "keyboard"
+    $ tam = menu_tam()
+    use menu_painel(_("Ajuda")):
+        hbox:
+            spacing 8
+            for chave, nome in (("keyboard", _("Teclado")), ("mouse", _("Mouse")), ("gamepad", _("Controle"))):
+                if chave != "gamepad" or GamepadExists():
+                    textbutton nome:
+                        style "painel_botao"
+                        text_size tam
+                        id ("ajuda_" + chave)
+                        selected device == chave
+                        action SetScreenVariable("device", chave)
+        viewport:
+            style_prefix "nb"
+            ysize 720
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vscrollbar_keyboard_focus True
+            vbox:
+                spacing 16
+                if device == "keyboard":
+                    use keyboard_help
+                elif device == "mouse":
+                    use mouse_help
+                elif device == "gamepad":
+                    use gamepad_help
 
-    use game_menu(_("Help"), scroll="viewport"):
 
-        style_prefix "help"
-
-        vbox:
-            spacing 23
-
-            hbox:
-
-                textbutton _("Keyboard") action SetScreenVariable("device", "keyboard")
-                textbutton _("Mouse") action SetScreenVariable("device", "mouse")
-
-                if GamepadExists():
-                    textbutton _("Gamepad") action SetScreenVariable("device", "gamepad")
-
-            if device == "keyboard":
-                use keyboard_help
-            elif device == "mouse":
-                use mouse_help
-            elif device == "gamepad":
-                use gamepad_help
+screen ajuda_linha(tecla, descricao):
+    hbox:
+        spacing 28
+        text tecla style "nb_secao" size menu_tam() xsize 480 min_width 480 textalign 1.0
+        text descricao style "nb_texto" size menu_tam() xmaximum 1100
 
 
 screen keyboard_help():
-
-    hbox:
-        label _("Enter")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Space")
-        text _("Advances dialogue without selecting choices.")
-
-    hbox:
-        label _("Arrow Keys")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Escape")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Ctrl")
-        text _("Skips dialogue while held down.")
-
-    hbox:
-        label _("Tab")
-        text _("Toggles dialogue skipping.")
-
-    hbox:
-        label _("Page Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Page Down")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label "H"
-        text _("Hides the user interface.")
-
-    hbox:
-        label "S"
-        text _("Takes a screenshot.")
-
-    hbox:
-        label "V"
-        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
-
-    hbox:
-        label "Shift+A"
-        text _("Opens the accessibility menu.")
+    use ajuda_linha(_("Enter"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Espaço"), _("Avança a fala sem escolher uma opção."))
+    use ajuda_linha(_("Setas"), _("Movem o foco entre os controles."))
+    use ajuda_linha(_("Esc"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Ctrl"), _("Pula as falas enquanto você segura a tecla."))
+    use ajuda_linha(_("Tab"), _("Liga ou desliga o avanço rápido das falas."))
+    use ajuda_linha(_("Page Up"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Page Down"), _("Avança pelas falas já vistas."))
+    use ajuda_linha("H", _("Oculta ou mostra a interface."))
+    use ajuda_linha("S", _("Faz uma captura de tela."))
+    use ajuda_linha("V", _("Liga ou desliga a {a=https://www.renpy.org/l/voicing}leitura em voz alta{/a}."))
+    use ajuda_linha("Shift+A", _("Abre o menu de acessibilidade."))
 
 
 screen mouse_help():
-
-    hbox:
-        label _("Left Click")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Middle Click")
-        text _("Hides the user interface.")
-
-    hbox:
-        label _("Right Click")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Mouse Wheel Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Mouse Wheel Down")
-        text _("Rolls forward to later dialogue.")
+    use ajuda_linha(_("Botão esquerdo"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Botão do meio"), _("Oculta ou mostra a interface."))
+    use ajuda_linha(_("Botão direito"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Roda para cima"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Roda para baixo"), _("Avança pelas falas já vistas."))
 
 
 screen gamepad_help():
+    use ajuda_linha(_("Gatilho direito\nA ou botão inferior"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Gatilho ou botão\nsuperior esquerdo"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Botão superior direito"), _("Avança pelas falas já vistas."))
+    use ajuda_linha(_("Direcional e analógicos"), _("Movem o foco entre os controles."))
+    use ajuda_linha(_("Start, Guia, B ou botão direito"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Y ou botão superior"), _("Oculta ou mostra a interface."))
 
-    hbox:
-        label _("Right Trigger\nA/Bottom Button")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Left Trigger\nLeft Shoulder")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Right Shoulder")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label _("D-Pad, Sticks")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Start, Guide, B/Right Button")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Y/Top Button")
-        text _("Hides the user interface.")
-
-    textbutton _("Calibrate") action GamepadCalibrate()
+    textbutton _("Calibrar") style "painel_botao" text_size menu_tam() action GamepadCalibrate()
 
 
-style help_button is gui_button
-style help_button_text is gui_button_text
-style help_label is gui_label
-style help_label_text is gui_label_text
-style help_text is gui_text
-
-style help_button:
-    properties gui.button_properties("help_button")
-    xmargin 12
-
-style help_button_text:
-    properties gui.text_properties("help_button")
-
-style help_label:
-    xsize 375
-    right_padding 30
-
-style help_label_text:
-    size gui.text_size
-    xalign 1.0
-    textalign 1.0
-
-
-
-################################################################################
 ## Additional screens
 ################################################################################
 
@@ -1195,53 +1004,27 @@ screen confirm(message, yes_action, no_action):
 
     zorder 200
 
-    style_prefix "confirm"
-
-    add "gui/overlay/confirm.png"
-
+    add PAINEL_VEU
     frame:
-
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 760
         vbox:
-            xalign .5
-            yalign .5
-            spacing 45
-
-            label _(CONFIRMACOES_PT.get(message, message)):
-                style "confirm_prompt"
+            xfill True
+            spacing 32
+            text _(CONFIRMACOES_PT.get(message, message)):
+                style "nb_texto"
+                size menu_tam()
+                textalign 0.5
                 xalign 0.5
-
+                layout "subtitle"
             hbox:
                 xalign 0.5
-                spacing 150
+                spacing 24
+                textbutton _("Sim") style "painel_botao" text_size menu_tam() xminimum 220 text_xalign 0.5 action yes_action
+                textbutton _("Não") style "painel_botao" text_size menu_tam() xminimum 220 text_xalign 0.5 default_focus True action no_action
 
-                textbutton _("Sim") action yes_action
-                textbutton _("Não") action no_action
-
-    ## Right-click and escape answer "no".
     key "game_menu" action no_action
-
-
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
-
-style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
-    xalign .5
-    yalign .5
-
-style confirm_prompt_text:
-    textalign 0.5
-    layout "subtitle"
-
-style confirm_button:
-    properties gui.button_properties("confirm_button")
-
-style confirm_button_text:
-    properties gui.text_properties("confirm_button")
 
 
 ## Skip indicator screen #######################################################
@@ -1564,12 +1347,11 @@ screen quick_menu():
 
     zorder 100
 
-    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento"):
+    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento") and not sala_modal_por_cima(ignorar=()):
 
         $ com_camera = foto_disponivel()
         $ motivo = foto_bloqueio() if com_camera else None
-        if motivo:
-            add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize 42
+        add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize altura_rodape()
 
         hbox:
             style_prefix "quick"
@@ -1585,8 +1367,18 @@ screen quick_menu():
                 key "K_c" action Function(foto_abrir)
                 textbutton (_("Câmera  C") if not motivo else __(FOTO_MOTIVOS[motivo])) action Function(foto_abrir)
                 if motivo and renpy.has_screen("app_notas"):
-                    textbutton _("Escrever em Notas") action Call("celular_abrir", "notas")
+                    textbutton _("Abrir Notas") action Call("celular_abrir", "notas")
 
+
+style quick_button:
+    variant "touch"
+    padding (32, 0)
+    yminimum 112
+
+style quick_button_text:
+    variant "touch"
+    size 34
+    yalign 0.5
 
 style window:
     variant "small"
@@ -1599,18 +1391,6 @@ style nvl_window:
 style main_menu_frame:
     variant "small"
     background "gui/phone/overlay/main_menu.png"
-
-style game_menu_outer_frame:
-    variant "small"
-    background "gui/phone/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    variant "small"
-    xsize 510
-
-style game_menu_content_frame:
-    variant "small"
-    top_margin 0
 
 style bar:
     variant "small"

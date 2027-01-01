@@ -7,7 +7,6 @@ label co_14_comemoracao:
     $ set_available("co_supervisora", "co_solicitante")
     $ time_at_least(17, 0)
 
-    play music music_office_relaxed fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
@@ -37,7 +36,7 @@ label co_14_comemoracao:
         "Ajudar a [NOME_CO_MENTORA] com a vaquinha para uma caneca nova.":
             $ add_friendship_point("co_mentora", 1)
             $ co_contribuicao_festa = "vaquinha"
-            co_mentora "Vamos por partes: você passa nas mesas e eu desço para comprar. A loja do térreo grava nome em caneca."
+            co_mentora "Você consegue passar nas mesas para a vaquinha? Enquanto isso eu desço para comprar a caneca. Na loja do térreo eles gravam o nome."
             "{i}Em 40 minutos o andar inteiro contribui. A caneca nova é branca com uma faixa azul, igual à de 2008, só que sem lascas.{/i}"
         "Ajudar a [NOME_CO_QUALIDADE] a circular um cartão coletivo pela central.":
             $ add_friendship_point("co_qualidade", 1)
@@ -48,11 +47,10 @@ label co_14_comemoracao:
     hide co_mentora
     hide co_dev
     hide co_qualidade
-    with dissolve
 
     $ set_time(18, 30)
     scene bg compasso_escritorio_festa
-    with fade
+    with passa_o_tempo
     $ cg_mostrar("c2")
 
     "{i}Bandeirinhas no teto, luz apagada, todo mundo escondido atrás das divisórias. Quando [NOME_CO_LEGADO] abre a porta, o andar inteiro grita parabéns.{/i}"
@@ -63,7 +61,7 @@ label co_14_comemoracao:
     scene bg compasso_escritorio_festa_bolo
     show co_legado neutral at corp_pos(700, 0.66)
     $ corp_foco(0.60, 1.12, t=0, desfoque=0)
-    with corp_corte
+    with corte_de_plano
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     $ corp_foco("co_legado", 1.10, t=3.5)
     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
@@ -140,45 +138,34 @@ label co_14_comemoracao:
     elif co_contribuicao_festa == "cartao":
         "{i}[NOME_CO_QUALIDADE] entrega o cartão da central. [NOME_CO_LEGADO] lê as assinaturas uma por uma.{/i}"
     show co_dev neutral at corp_chega(1560, 0.58) behind co_mentora, co_legado, co_qualidade
+    with dissolve
     $ rw_audio_direct("celebracao")
     $ corp_foco("co_dev", 1.12)
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que aquilo é patrimônio!"
     $ advance_minutes(30)
-
-    hide co_legado
-    hide co_mentora
-    hide co_dev
-    hide co_qualidade
-    with dissolve
-    $ cam25_sai()
+    $ cam25_corta()
 
     # Casa: toda a rota fica disponível para mensagens.
     $ set_available("all")
     $ set_time(21, 0)
-    play music music_home_dreamy fadein 1.0
     scene bg quarto_noite
     with fade
 
     $ corp_foco(0.40, 1.10, t=7.0, y=0.4, desfoque=0)
     "{i}Em casa, você deixa a mochila na cadeira e pensa na sala em silêncio depois do anúncio.{/i}"
-    $ conversa_entregar("grupo_corporativo", "co_s4_foto", "co_dev", __("deixei o celular em cima do armário com timer. olha a cara do Jorge kkk"), foto="images/cgs/c2.png")
-    $ conversa_entregar("grupo_corporativo", "co_s4_foto:2", "co_legado", __("Saí de olho aberto. Já é uma vitória."))
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto", "co_dev", __("Deixei o celular em cima do armário com o timer ligado. Olhem a cara do Jorge!"), foto="images/cgs/c2.png")
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto:2", "co_legado", __("Saí de olho aberto. Já é uma vitória."), audio="audio/voz/co_legado/papo_co_s4_foto_2.ogg")
     $ recados_entregar()
-    "{i}O SGC tem 16 anos de código, mas também tem 16 anos de gente. A greve de 2013, o servidor com nome de tia, o comentário de sexta à noite.{/i}"
-    "{i}Um sistema legado guarda as decisões de quem o manteve. Quando essas pessoas saem sem contar o porquê, a regra fica e o motivo some.{/i}"
+    "{i}Você pensa em quanta gente já passou pelo código do SGC nesses 16 anos. Na greve de 2013, no servidor com nome de tia, no comentário escrito numa sexta à noite.{/i}"
+    "{i}Depois de março, quem vai saber explicar por que fizeram as coisas daquele jeito? Só de ler as regras no código do SGC, nem sempre dá para descobrir.{/i}"
     $ cam25_sai()
     "Talvez valha mandar uma mensagem para alguém antes de dormir."
+    call ligacao_jorge_s4 from _co14_ligacao_jorge
 
     call screen contacts_screen
 
-    scene black
-    show ultima_imagem co_4
-    with fade
-    window hide
-    pause 1.1
-    window show
-
-    "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
+    call fecha_semana("co_4") from _fecha_co_14_comemoracao
+    "{i}Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum.{/i}"
     hide ultima_imagem
     with dissolve
 

@@ -55,6 +55,12 @@ init python:
         # Espaço que não quebra: "R$" e o número ficam na mesma linha.
         return texto.replace("R$ ", "R$\u00a0")
 
+    def chat_audio_parar():
+        # Ao sair, o áudio do balão para mesmo com a sustentação da voz ligada. Outra voz continua.
+        tocando = renpy.music.get_playing("voice")
+        if tocando and any(tocando == m["audio"] for m in conversa_mensagens(chat_contato_ativo)):
+            renpy.music.stop(channel="voice", fadeout=0)
+
     def chat_status():
         cid = store.chat_contato_ativo
         if cid in CEL_GRUPOS:
@@ -72,10 +78,59 @@ init python:
     def chat_balao_meu():
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
-# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
-screen chat_balao(mensagem, indice, mensagens, tam):
+transform chat_curtida_entrada:
+    on show:
+        alpha 0.0
+        yoffset 5
+        easeout 0.14 alpha 1.0 yoffset 0
+
+screen chat_curtida(cid, mensagem, indice, mensagens, quem):
+    $ entrega = mensagem["id"]
+    $ grupo = cid in CEL_GRUPOS
+    $ polegar = grupo or cid in PAPO_POLEGAR
+    $ icone = "polegar" if polegar else "coracao"
+    $ cor = "#28569c" if polegar else "#bf3159"
+    if mensagem["autor"] == "user":
+        $ pessoa = papo_curtiu(cid, entrega, mensagens)
+        if pessoa:
+            frame:
+                style "empty"
+                id ("chat_curtiu_" + str(indice))
+                at (chat_curtida_entrada if hud_movimento() else Transform())
+                background rw_placa("#ffffff", "#c0c7d2")
+                padding (7, 5)
+                yalign 1.0
+                xoffset 28
+                alt __("{nome} curtiu sua mensagem").format(nome=im_nome(pessoa))
+                hbox:
+                    spacing 4
+                    if grupo:
+                        add contato_redondo(pessoa, 32)
+                    add rw_icone(icone + "_cheio", cor, 30) yalign 0.5
+    else:
+        $ curti = (cid, entrega) in papo_curtidas
+        button:
+            style "cel_folha_botao"
+            id ("chat_curtir_" + str(indice))
+            alt (_("Você curtiu. Desfazer curtida") if curti else __("Curtir mensagem de {nome}").format(nome=quem))
+            action Function(papo_curtir, cid, entrega)
+            background (rw_placa("#ffffff", "#c0c7d2") if curti else None)
+            hover_background rw_placa("#ffffff", "#17141f", foco=True)
+            xysize (44, 44)
+            yalign 1.0
+            xoffset -18
+            padding (0, 0)
+            if curti:
+                add rw_icone(icone + "_cheio", cor, 30) align (0.5, 0.5) at (chat_curtida_entrada if hud_movimento() else Transform())
+            else:
+                add rw_icone(icone, "#606978", 27) align (0.5, 0.5)
+
+# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
+# largura: o máximo do balão. Sem ela, vale a medida do celular.
+# Nas cenas de conversa ao lado do celular, o remetente identifica o contato.
+screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
-    $ grupo = chat_contato_ativo in CEL_GRUPOS
+    $ grupo = cid in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
@@ -83,7 +138,10 @@ screen chat_balao(mensagem, indice, mensagens, tam):
     $ primeira = indice == 0 or mensagens[indice - 1]["autor"] != mensagem["autor"]
     hbox:
         xalign (1.0 if meu else 0.0)
+        order_reverse meu
         spacing 8
+        if meu:
+            use chat_curtida(cid, mensagem, indice, mensagens, quem)
         if grupo and not meu:
             if primeira:
                 add contato_redondo(mensagem["autor"], 52)
@@ -93,7 +151,8 @@ screen chat_balao(mensagem, indice, mensagens, tam):
             style "empty"
             background rw_placa(fundo)
             padding (18, 10)
-            xmaximum (460 if grupo else 510)
+            bottom_margin 12
+            xmaximum (largura or (460 if grupo else 510))
             vbox:
                 spacing 4
                 if primeira or not grupo:
@@ -104,22 +163,25 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
-                if isinstance(mensagem["foto"], dict):
-                    add foto_imagem(mensagem["foto"], 420, 260) alt mensagem["texto"]
+                if mensagem["foto"] in ("print:antes", "print:depois"):
+                    add print_imagem(mensagem["foto"], 420, 302 if mensagem["foto"] == "print:antes" else 160) alt mensagem["texto"]
+                elif isinstance(mensagem["foto"], dict):
+                    add foto_imagem(mensagem["foto"], 420, 420) alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
-                    add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
-                if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
+                    add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
+                if mensagem["audio"] and _preferences.language is None and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"
                         id ("chat_audio_" + str(indice))
-                        action Play("sound", mensagem["audio"])
+                        action Play("voice", mensagem["audio"])
                 texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
                 if chat_quando(mensagem):
                     hbox:
                         xalign 1.0
                         spacing 6
                         # Um tique: enviada. Dois: alguém já respondeu.
-                        $ lida = meu and any(m["autor"] != "user" for m in mensagens[indice + 1:])
+                        # A Vó vê na hora, mesmo quando não escreve de volta.
+                        $ lida = meu and (chat_contato_ativo == "vo" or any(m["autor"] != "user" for m in mensagens[indice + 1:]))
                         text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
                             alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
                         if meu:
@@ -129,6 +191,8 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                                 add rw_icone("visto", "#4b5160", 22) id ("chat_tique_" + str(indice))
                                 if lida:
                                     add rw_icone("visto", "#4b5160", 22) xpos 9 id ("chat_tique_lida_" + str(indice))
+        if not meu:
+            use chat_curtida(cid or mensagem["autor"], mensagem, indice, mensagens, quem)
 
 screen chat_opcao(rotulo, acao, wid, tam):
     button:
@@ -136,6 +200,8 @@ screen chat_opcao(rotulo, acao, wid, tam):
         background rw_placa("#ffffff", cel_cor())
         padding (18, 11)
         xsize 560
+        if renpy.variant("touch"):
+            yminimum 112
         id wid
         action acao
         text chat_valor_junto(rotulo) style "cel_folha_botao_text" size tam xalign 0.0 text_align 0.0 substitute False
@@ -147,7 +213,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
-    $ tam = 28 if maior else 23
+    $ toque = renpy.variant("touch")
+    $ tam = (34 if maior else 31) if toque else (28 if maior else 23)
     $ grupo = chat_contato_ativo in CEL_GRUPOS
     # Saves com o chat aberto podem conservar o caminho antigo no argumento.
     $ retrato_atual = AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait", char_image)
@@ -164,14 +231,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     key "game_menu" action Return()
     use celular_corpo(papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid(cel_cor(), ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
-        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+        if not papo_sem_hora:
+            use celular_hora()
         hbox:
-            pos (12, 42)
+            pos ((0, 38) if toque else (12, 42))
             spacing 12
             button:
-                style "cel_botao"
-                background None
-                padding (8, 24)
+                style "cel_voltar"
+                padding ((36, 36) if toque else (8, 24))
                 yalign 0.5
                 id "chat_fechar"
                 alt _("Fechar a conversa")
@@ -192,7 +259,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 null width 10
             vbox:
                 yalign 0.5
-                xmaximum 398
+                xmaximum ((516 if grupo else 398) - (44 if toque else 0))
                 text "[char_name]" style "cel_texto" size (34 if maior else 30) bold True
                 text chat_status() style "cel_texto" size (24 if maior else 20) id "chat_status_contato" substitute False
 
@@ -236,7 +303,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         if not mensagens and contato_disponivel:
                             text _("Escolha um assunto abaixo para começar a conversa.") style "cel_escuro" size tam
                         for indice, mensagem in enumerate(mensagens):
-                            use chat_balao(mensagem, indice, mensagens, tam)
+                            use chat_balao(mensagem, indice, mensagens, tam, cid=chat_contato_ativo)
                         if pendente_local:
                             text _("[char_name] está digitando...") style "cel_escuro" size tam - 2 italic True color "#3c4452" id "chat_digitando_local"
                         null height 6
@@ -245,8 +312,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 id "chat_respostas"
                 background chat_fundo_respostas()
                 xsize 612
-                ymaximum 430
-                padding (22, 14, 14, 28)
+                ymaximum (514 if toque else 430)
+                padding (22, 8 if toque else 14, 14, 28)
                 vbox:
                     spacing 10
                     if grupo:
@@ -254,6 +321,10 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     elif not contato_disponivel:
                         text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "cel_escuro" size tam
                     elif not pendente_local:
+                        if chat_contato_ativo == "vo" and vo_pode_ligar():
+                            use chat_opcao(__("Ligar de volta"), Return(("ligar", "vo_s3")), "chat_ligar", tam)
+                        elif chat_contato_ativo == "vo" and vo_espera():
+                            text _("Hoje não é um bom dia para ligar. Dá para falar com ela depois.") style "cel_escuro" size tam - 2 color "#3c4452" id "chat_outro_dia"
                         if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "cel_escuro" size tam - 2 color "#3c4452"
                             viewport:
@@ -307,6 +378,7 @@ label chat_amigo:
     $ amigo_selecionado = chat_cid = globals().get("chat_cid") or amigo_selecionado
     $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
+    $ chat_audio_parar()
     $ chat_fechar()
     "Você fecha o app de conversas."
     return

@@ -128,6 +128,8 @@ def valida_elenco(dados, pasta):
         }, f"vozes.{quem}", erros)
         if not isinstance(voz, dict) or not texto(voz.get("matriz")):
             continue
+        if "sem_grito" in voz and not isinstance(voz["sem_grito"], bool):
+            erros.append(f"vozes.{quem}.sem_grito: use true ou false.")
         relativo = Path(voz["matriz"])
         matriz = (pasta / relativo).resolve()
         if relativo.anchor or matriz.suffix.lower() != ".flac" or not matriz.is_relative_to(pasta.resolve()):

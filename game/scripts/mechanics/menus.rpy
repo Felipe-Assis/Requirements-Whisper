@@ -9,7 +9,7 @@ default persistent.rw_reacoes_curtas = True
 default persistent.rw_toque_celular = False
 
 # Espaço entre as linhas de cada página: o maior que cabe sem rolagem, no texto normal e no maior.
-define PREF_RESPIRO = {"texto": (12, 6), "som": (18, 11), "imagem": (28, 24), "salvar": (36, 34)}
+define PREF_RESPIRO = {"texto": (12, 6), "som": (18, 11), "imagem": (28, 24), "imagem_celular": (16, 12), "salvar": (36, 34)}
 
 init python:
     def menu_tam():
@@ -46,6 +46,27 @@ style menu_navegacao_button_text is text:
 style pref_barra is slider:
     xsize 620
     yalign 0.5
+
+define PAINEL_VEU = Solid("#080b12b8")
+
+# A saída não rola com o conteúdo. A agenda põe a troca de semana junto do título.
+screen painel_cabecalho(titulo, voltar, ident, rotulo=None, foco=False):
+    fixed:
+        ysize 72
+        hbox:
+            yalign 0.5
+            spacing 40
+            text titulo style "nb_titulo" yalign 0.5
+            transclude
+        textbutton (rotulo or _("Voltar (Esc)")):
+            style "painel_botao"
+            text_size menu_tam()
+            align (1.0, 0.5)
+            id ident
+            default_focus foco
+            action voltar
+    key "game_menu" action voltar
+
 
 # Fundo da tela em que a pessoa estava, escurecido, com o painel por cima e os outros menus embaixo.
 screen menu_painel(titulo):
@@ -129,7 +150,8 @@ screen preferences(pagina="texto"):
             ysize 700
             vbox:
                 id "pref_conteudo"
-                spacing PREF_RESPIRO[aberta][texto_maior_ativo()]
+                # No celular, a página Imagem tem uma linha a mais.
+                spacing PREF_RESPIRO["imagem_celular" if aberta == "imagem" and celular_pe_tem() else aberta][texto_maior_ativo()]
                 if aberta == "texto":
                     use pref_pagina_texto
                 elif aberta == "som":
@@ -172,9 +194,9 @@ screen pref_pagina_texto():
     use pref_linha(_("Palavras pontilhadas"), _("Toque na palavra para ler o que ela quer dizer.")):
         use pref_par("pref_glossario", persistent.rw_glossario_ativo, SetField(persistent, "rw_glossario_ativo", True),
                      SetField(persistent, "rw_glossario_ativo", False), rotulo=_("Palavras pontilhadas"))
-    use pref_linha(_("Idioma"), _("As três rotas ainda não foram revisadas em inglês.")):
+    use pref_linha(_("Idioma"), _("As vozes são em português.")):
         textbutton _("Português") style "painel_botao" text_size tam action Language(None) id "pref_idioma_pt"
-        textbutton _("English (parcial)") style "painel_botao" text_size tam action Language("english") id "pref_idioma_en"
+        textbutton _("English") style "painel_botao" text_size tam action Language("english") id "pref_idioma_en"
 
 screen pref_pagina_som():
     $ tam = menu_tam()
@@ -185,10 +207,11 @@ screen pref_pagina_som():
             bar value Preference(nome) style "pref_barra" alt rotulo
             if amostra:
                 textbutton _("Testar") style "painel_botao" text_size tam action amostra alt (__("Testar") + ": " + __(rotulo))
-    use pref_linha(_("Voz das cenas"), _("Ainda não há cenas gravadas nesta versão. Quando houver, será voz sintética, e o texto continua na tela.")):
+    use pref_linha(_("Voz das cenas"), _("Algumas falas têm voz sintética em português. O texto continua na tela.")):
         use pref_par("pref_voz_cenas", persistent.rw_voz_cenas, SetField(persistent, "rw_voz_cenas", True),
                      SetField(persistent, "rw_voz_cenas", False), rotulo=_("Voz das cenas"))
-        textbutton _("Testar") style "painel_botao" text_size tam id "pref_voz_cenas_testar" action Play("voice", config.sample_voice) alt _("Testar: voz das cenas")
+        $ exemplo = rw_voz_amostra()
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_voz_cenas_testar" action (Play("voice", exemplo) if exemplo else None) alt _("Testar: voz das cenas")
     use pref_linha(_("Reações curtas"), _("Um riso, um “hã?”, um suspiro.")):
         use pref_par("pref_reacoes", persistent.rw_reacoes_curtas, SetField(persistent, "rw_reacoes_curtas", True),
                      SetField(persistent, "rw_reacoes_curtas", False), rotulo=_("Reações curtas"))
@@ -207,6 +230,16 @@ screen pref_pagina_imagem():
         use pref_linha(_("Tela")):
             textbutton _("Janela") style "painel_botao" text_size tam action Preference("display", "window") id "pref_janela"
             textbutton _("Tela cheia") style "painel_botao" text_size tam action Preference("display", "fullscreen") id "pref_tela_cheia"
+    if celular_pe_tem():
+        use pref_linha(_("Smartphone do jogo em pé"), _("Ele cresce quando o seu está em pé.")):
+            for modo, nome in (("auto", _("Automático")), ("pedir", _("Quando eu pedir")), ("nao", _("Desligado"))):
+                textbutton nome:
+                    style "painel_botao"
+                    text_size tam
+                    id ("pref_celular_pe_" + modo)
+                    selected persistent.rw_celular_pe == modo
+                    action SetField(persistent, "rw_celular_pe", modo)
+                    alt (__("Smartphone do jogo em pé") + ": " + __(nome) + (__(", escolhido") if persistent.rw_celular_pe == modo else ""))
     use pref_linha(_("Movimento na tela"), _("Cenário, chuva, câmera e personagens. Desligado, tudo aparece parado e no mesmo tempo. Nos personagens, vale para quem entrar em cena depois.")):
         use pref_par("pref_vida_movimento", persistent.vida_movimento, SetField(persistent, "vida_movimento", True),
                      SetField(persistent, "vida_movimento", False), rotulo=_("Movimento na tela"))

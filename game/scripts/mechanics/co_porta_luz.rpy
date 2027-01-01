@@ -11,7 +11,7 @@ label co_minijogo_porta_luz:
     $ set_time(7, 15)
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha
-    with corp_corte
+    with corte_de_plano
     window hide
     call screen co_porta_tela
     window auto
@@ -25,6 +25,12 @@ label co_minijogo_porta_luz:
 define CO_PORTA_FUNDOS = {
     "agenda": "bg compasso_escritorio_manha", "senhas": "bg central_atendimento_manha",
     "registro": "bg sala_arquivo_tarde", "telefone": "bg torre_cab_dia", "chave": "bg sala_servidores"}
+
+# A Chave geral com o invasor dentro. Aqui a luz pulsa com a tela aberta: é dela que a tela fala.
+init 920 python:
+    _co_porta_alerta = RwVivo("sala_servidores_alerta", bg_cobrir("images/bg/sala_servidores.png"))
+    _co_porta_alerta.alerta_segue = True
+    renpy.image("co_porta_sala_alerta", _co_porta_alerta)
 
 # Cantos dos lugares na área de jogo e das peças em espera. Peça de 128 px.
 define CO_PORTA_CANTOS = {"agenda": (0, 0), "senhas": (420, 0), "registro": (840, 0), "telefone": (0, 312), "chave": (420, 312)}
@@ -50,7 +56,7 @@ transform co_porta_respira:
     repeat
 
 transform co_porta_chegou:
-    alpha 0.2
+    alpha 0.35
     ease 0.35 alpha 1.0
 
 init python:
@@ -170,7 +176,7 @@ screen co_porta_tela():
                         alt (nome + ". " + tarefa + ". " + dito)
                         action Function(ui_manter_tela, co_porta_tocar, k)
                         fixed:
-                            add Transform(CO_PORTA_FUNDOS[k], crop=(227, 0, 1466, 1080), xysize=(410, 302), matrixcolor=(IdentityMatrix() if s["luz"] else SaturationMatrix(0.0) * BrightnessMatrix(-0.45)))
+                            add Transform("co_porta_sala_alerta" if k == "chave" and s["dentro"] else CO_PORTA_FUNDOS[k], crop=(227, 0, 1466, 1080), xysize=(410, 302), matrixcolor=(IdentityMatrix() if s["luz"] else SaturationMatrix(0.0) * BrightnessMatrix(-0.45)))
                             if (k == "agenda" and s["dentro"]) or (k == "senhas" and not s["dentro"] and not s["senha"] and s["luz"]):
                                 add "images/artifacts/co_porta_invasor.png" zoom 0.42 pos (24, 92) at (co_porta_respira if hud_movimento() else transform_parada_porta)
                             frame:
@@ -202,7 +208,11 @@ screen co_porta_tela():
                         xysize (128, 128)
                         add Solid("#ffffff" if focada == p else "#f0785a" if s["mao"] == p else "#ffe2a0")
                         add Solid("#1a403c") xysize (120, 120) pos (4, 4)
-                        add Transform(CO_PORTA_GENTE[p] + " serious", crop=(292, 10, 440, 440), xysize=(120, 120)) pos (4, 4)
+                        $ rosto_peca = Transform(CO_PORTA_GENTE[p] + " serious", crop=(292, 10, 440, 440), xysize=(120, 120))
+                        if p in s["pos"] and hud_movimento():
+                            add rosto_peca pos (4, 4) at co_porta_chegou
+                        else:
+                            add rosto_peca pos (4, 4)
                         # Só para leitura em voz alta.
                         null alt (co_porta_nome(p) + ". " + (co_porta_lugar(s, s["pos"][p])[0] if p in s["pos"] else __("esperando ordem")))
         if focada:

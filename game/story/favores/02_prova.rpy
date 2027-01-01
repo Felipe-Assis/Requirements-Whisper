@@ -111,7 +111,6 @@ label favor_historia_prova_cena(etapa="preparar"):
         "{i}Alguns dias depois, [NOME_FAVOR_HELENA] está com as folhas corrigidas na mão e separa a sua.{/i}"
         if biblioteca_nota:
             favor_helena "Naquela sua anotação da biblioteca você separou o que é fonte, o que é interpretação e o que é pergunta. Usa ela pra reler os meus comentários. A nota da prova continua saindo só do que você entregou."
-        $ g1_escurece("favor_prova")
         $ cg_mostrar("favor_prova")
         $ favor_pose("helena", "folhas_thinking", 1500, 0.5, 765)
         favor_helena "Aqui eu escrevi ‘faltou contexto no enunciado’. Isso é bronca em mim, não em você. O enunciado é meu."
@@ -125,14 +124,13 @@ label favor_historia_prova_cena(etapa="preparar"):
             favor_helena "Na segunda você propôs um caminho e disse o que ainda precisava confirmar. Gostei."
         else:
             favor_helena "Na segunda, a sua pergunta foi direto no que faltava."
-        $ g1_escurece()
         $ cg_retirar()
         # Plano inteiro: a folha revista entra à esquerda dela.
         $ cam25_sai(1.4)
         call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"), tema="prova")
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
-            favor_helena "Nota cheia! Não sobrou ponto pra completar. Você já disse o que conferir e o que falta confirmar."
+            favor_helena "Nota cheia! Você já explicou como vai conferir se deu certo e até o que ainda precisa perguntar. Não tenho mais ponto pra te dar."
         else:
             menu (tipo="conversa"):
                 "Completar a resposta com verificação e pergunta explícita":

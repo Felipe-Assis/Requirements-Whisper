@@ -15,7 +15,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve agora as quatro colunas no vidro; não sonorizar os post-its só por serem citados.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:20"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:19"
   },
   {
     "character": null,
@@ -24,16 +24,16 @@
     "sfx": "paper_handle",
     "volume": 0.3,
     "reason": "Entrega física do primeiro post-it, antes da pergunta de classificação.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:37"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:36"
   },
   {
     "character": null,
     "actor": "st_qualidade",
-    "text": "Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.",
+    "text": "Depois do almoço, a luz entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.",
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Lorena puxa a cadeira ao lado do jogador, ação presente antes da revisão.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:149"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:143"
   },
   {
     "character": null,
@@ -51,7 +51,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Puxa a cadeira para o jogador e abre a consulta no monitor.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:84"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:82"
   },
   {
     "character": null,
@@ -60,7 +60,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve as colunas no quadro durante a classificação.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:50"
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:49"
   },
   {
     "character": null,
@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:201"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:191"
   },
   {
     "character": null,
@@ -78,34 +78,34 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:35"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:34"
   },
   {
     "character": null,
     "actor": "jogador",
-    "text": "Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.",
+    "text": "Você fecha o notebook, mas deixa o caderno aberto na página do diagrama. Ao lado daquela seta, você escreveu “perguntar de novo amanhã”.",
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:237"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:244"
   },
   {
     "character": null,
     "actor": "st_estudante",
-    "text": "Você confessa que derivada nunca entrou direito na sua cabeça. Ela fecha a apostila.",
+    "text": "Ela fecha a apostila e puxa uma folha em branco.",
     "sfx": "document_close",
     "volume": 0.28,
-    "reason": "Bia fecha a apostila para explicar a dúvida do jogador.",
-    "source": "game/story/intermissoes/startup/s03.rpy:121"
+    "reason": "Bia fecha a apostila para explicar derivada.",
+    "source": "game/story/intermissoes/startup/s03.rpy:167"
   },
   {
     "character": null,
     "actor": "atendente_cafe",
-    "text": "Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.",
+    "text": "No balcão, o atendente pousa uma xícara no pires. O barulho acorda você. Na vitrine, as canecas brancas continuam esperando.",
     "sfx": "cup_place",
     "volume": 0.3,
-    "reason": "O atendente deixa agora um copo de água ao lado, apenas no ramo de cansaço.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:199"
+    "reason": "No ramo de cansaço, o toque da xícara no pires acorda quem joga.",
+    "source": "game/story/intermissoes/corporativo/s03.rpy:197"
   },
   {
     "character": null,
@@ -114,7 +114,7 @@
     "sfx": "object_place",
     "volume": 0.28,
     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
-    "source": "game/story/joice.rpy:209"
+    "source": "game/story/joice.rpy:211"
   },
   {
     "character": null,
@@ -132,7 +132,7 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:117"
+    "source": "game/story/favores/01_mostra.rpy:115"
   },
   {
     "character": null,
@@ -141,7 +141,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
-    "source": "game/story/favores/04_feira.rpy:17"
+    "source": "game/story/favores/04_feira.rpy:18"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:121"
+    "source": "game/story/favores/04_feira.rpy:122"
   },
   {
     "character": null,
@@ -177,7 +177,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
-    "source": "game/story/favores/07_varal.rpy:18"
+    "source": "game/story/favores/07_varal.rpy:19"
   },
   {
     "character": null,
@@ -195,7 +195,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
-    "source": "game/story/favores/09_foto_joice.rpy:86"
+    "source": "game/story/favores/09_foto_joice.rpy:100"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:141"
+    "source": "game/story/favores/13_voluntariado.rpy:144"
   },
   {
     "character": null,
@@ -258,6 +258,6 @@
     "sfx": "door_enter",
     "volume": 0.38,
     "reason": "Joice abre a porta de casa antes da campainha.",
-    "source": "game/story/favores/22_um_convite.rpy:284"
+    "source": "game/story/favores/22_um_convite.rpy:304"
   }
 ]

@@ -28,7 +28,7 @@ init python:
         ("medo", _("Medo de me formar sem experiência"),
          _("Tenho medo de me formar sem nunca ter trabalhado na área."),
          _("Você troca “medo” por “preocupação”. Lê de novo e volta para “medo”."),
-         _("Esse medo eu conheço. O seu já pode mudar de assunto: na área, você trabalhou.")),
+         _("Eu também já tive esse medo. Mas olha, se alguém perguntar se você já trabalhou na área, agora você tem o que contar.")),
         ("usar", _("Fazer uma coisa que alguém use"),
          _("Quero fazer uma coisa que alguém use de verdade."),
          _("Você conta da escala da louça. Com a nota e com a lista de compras."),

@@ -1,48 +1,6 @@
 [
   {
     "character": null,
-    "text": "Por agora, é hora de descansar.",
-    "source": "game/story/act1_descoberta/scene_4_retorno_casa.rpy:77",
-    "event": "day_end",
-    "reason": "Já na cama e depois dos contatos; encerra a atividade antes do avanço de dez minutos e do fade para preto. Não implica ronco nem novo avanço do relógio."
-  },
-  {
-    "character": null,
-    "text": "Contente com o progresso, você fecha o notebook, prepara tudo para o dia seguinte e se permite finalmente descansar.",
-    "source": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:51",
-    "event": "day_end",
-    "reason": "Descanso realmente escolhido depois da revisão e da tela de contatos; o próximo trecho já é o fade de fechamento."
-  },
-  {
-    "character": null,
-    "text": "Fecha o notebook ainda lembrando das risadas.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:146",
-    "event": "day_end",
-    "reason": "Fechamento em casa, depois da reflexão e imediatamente antes do preto; não confundir a despedida anterior no escritório com sono."
-  },
-  {
-    "character": null,
-    "text": "Você apaga a luz pensando em quantas regras um sistema junta em dezesseis anos, e em quantas delas ninguém lembra.",
-    "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy:80",
-    "event": "day_end",
-    "reason": "Luz apagada de fato depois dos contatos e do set_time(22, 0); encerra o dia, sem usar a vibração da mensagem como encerramento."
-  },
-  {
-    "character": null,
-    "text": "Você fecha o notebook e apaga a luz.",
-    "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy:75",
-    "event": "day_end",
-    "reason": "Ação explícita de fechamento após contatos; o roteiro fixa 22h na instrução seguinte. O som não cobra tempo nem recupera energia."
-  },
-  {
-    "character": null,
-    "text": "Você fecha o notebook. Na última página, uma frase escrita à mão: \"Perguntar pela última vez em que aconteceu.\"",
-    "source": "game/story/rota_startup/st_08_casa_sem2.rpy:58",
-    "event": "day_end",
-    "reason": "Última atividade da noite em casa, depois dos contatos e dos 35 minutos finais; em seguida só há preto e resumo. Marca fechamento narrativo, sem afirmar que já dormiu."
-  },
-  {
-    "character": null,
     "text": "Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.",
     "source": "game/story/act1_descoberta/scene_2_escritorio.rpy:11",
     "event": "scene_arrive",

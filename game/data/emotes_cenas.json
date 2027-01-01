@@ -2,17 +2,17 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:73",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "chuvinha",
-   "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
+   "text": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!",
    "reason": "Nathalia lamenta ter feito o paciente repetir a entrevista e se cala.",
    "id": 1,
    "ler": true
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:217",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "pensamento",
@@ -21,7 +21,7 @@
    "id": 2
   },
   {
-   "source": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:43",
+   "source": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:42",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "interrogacao",
@@ -39,7 +39,7 @@
    "id": 4
   },
   {
-   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
+   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:60",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "gota",
@@ -49,7 +49,7 @@
    "ler": true
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:202",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:210",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "foguinho",
@@ -58,7 +58,7 @@
    "id": 6
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:225",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:256",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -68,7 +68,7 @@
    "olhar": "esquerda"
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:31",
+   "source": "game/story/intermissoes/saude/s04.rpy:27",
    "speaker": "developer_security",
    "character": "developer_security",
    "emote": "sono",
@@ -77,7 +77,7 @@
    "id": 8
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:94",
+   "source": "game/story/intermissoes/saude/s04.rpy:90",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "exclamacao",
@@ -87,7 +87,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:116",
+   "source": "game/story/intermissoes/saude/s04.rpy:112",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "interrogacao",
@@ -96,7 +96,7 @@
    "id": 10
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:153",
+   "source": "game/story/intermissoes/saude/s04.rpy:149",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reticencias",
@@ -105,7 +105,7 @@
    "id": 11
   },
   {
-   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
+   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:225",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "pensamento",
@@ -115,17 +115,17 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_05_entrevista.rpy:88",
+   "source": "game/story/rota_startup/st_05_entrevista.rpy:86",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "rabisco",
-   "text": "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar.",
+   "text": "Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!",
    "reason": "Bia não encontra como desfazer o gasto duplicado.",
    "id": 13,
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_09_historias.rpy:45",
+   "source": "game/story/rota_startup/st_09_historias.rpy:44",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "gota",
@@ -135,7 +135,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:85",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:86",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reticencias",
@@ -153,7 +153,7 @@
    "id": 16
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:81",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:95",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "interrogacao",
@@ -162,7 +162,7 @@
    "id": 17
   },
   {
-   "source": "game/story/rota_startup/st_16_codificacao.rpy:229",
+   "source": "game/story/rota_startup/st_16_codificacao.rpy:239",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "exclamacao",
@@ -172,7 +172,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:64",
+   "source": "game/story/intermissoes/startup/s04.rpy:70",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "confete",
@@ -181,7 +181,7 @@
    "id": 19
   },
   {
-   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:82",
+   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:80",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "chuvinha",
@@ -190,7 +190,7 @@
    "id": 20
   },
   {
-   "source": "game/story/rota_corporativo/co_07_cafe.rpy:33",
+   "source": "game/story/rota_corporativo/co_07_cafe.rpy:32",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -209,7 +209,7 @@
    "id": 22
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "maos_juntas",
@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:69",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:292",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:142",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:494",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:176",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:187",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -246,7 +246,7 @@
    "id": 26
   },
   {
-   "source": "game/story/joice.rpy:76",
+   "source": "game/story/joice.rpy:77",
    "speaker": "joice",
    "character": "joice",
    "emote": "pensamento",
@@ -264,7 +264,7 @@
    "id": 28
   },
   {
-   "source": "game/story/joice.rpy:487",
+   "source": "game/story/joice.rpy:483",
    "speaker": "joice",
    "character": "joice",
    "emote": "pensamento",
@@ -283,7 +283,7 @@
    "ler": true
   },
   {
-   "source": "game/story/favores/01_mostra.rpy:113",
+   "source": "game/story/favores/01_mostra.rpy:111",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "exclamacao",
@@ -323,7 +323,7 @@
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "rabisco",
-   "text": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas.",
+   "text": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea! Também, olha a página... Até parece que eu tenho duas!",
    "reason": "A página dá a entender que Sérgio tem duas luminárias.",
    "id": 35
   },
@@ -337,7 +337,7 @@
    "id": 36
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:47",
+   "source": "game/story/intermissoes/convivencia.rpy:64",
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "pensamento",
@@ -348,7 +348,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:151",
+   "source": "game/story/intermissoes/convivencia.rpy:168",
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "lampada",
@@ -358,7 +358,7 @@
    "id": 38
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:210",
+   "source": "game/story/intermissoes/convivencia.rpy:227",
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "nota",
@@ -368,7 +368,7 @@
    "id": 39
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:516",
+   "source": "game/story/intermissoes/convivencia.rpy:534",
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "pensamento",
@@ -378,16 +378,16 @@
    "id": 40
   },
   {
-   "source": "game/story/joice.rpy:444",
+   "source": "game/story/joice.rpy:442",
    "speaker": "joice",
    "character": "joice",
    "emote": "lampada",
-   "text": "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento.",
+   "text": "A costura puxava aqui, ó. No papel eu só via o formato da peça. Foi só quando a pessoa se mexeu que eu reparei.",
    "reason": "Joice descobre o problema da costura ao ver a roupa em movimento.",
    "id": 41
   },
   {
-   "source": "game/story/rota_startup/st_04_preparacao.rpy:119",
+   "source": "game/story/rota_startup/st_04_preparacao.rpy:117",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "pensamento",
@@ -396,7 +396,7 @@
    "id": 42
   },
   {
-   "source": "game/story/rota_startup/st_07_social.rpy:125",
+   "source": "game/story/rota_startup/st_07_social.rpy:143",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "maos_juntas",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:292",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:303",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
@@ -415,7 +415,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:216",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:223",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "exclamacao",
@@ -424,7 +424,7 @@
    "id": 45
   },
   {
-   "source": "game/story/rota_corporativo/co_04_preparacao.rpy:69",
+   "source": "game/story/rota_corporativo/co_04_preparacao.rpy:70",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "tensao",
@@ -435,7 +435,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:95",
+   "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:94",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "gota",
@@ -445,7 +445,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:23",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:22",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -454,7 +454,7 @@
    "id": 48
   },
   {
-   "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:49",
+   "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:48",
    "speaker": "developer_requirements",
    "character": "developer_requirements",
    "emote": "interrogacao",
@@ -463,17 +463,17 @@
    "id": 49
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:84",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:95",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "bufando",
-   "text": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias.",
+   "text": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!",
    "reason": "Michelle repete “Dois dias” ao lembrar quanto tempo perdeu conferindo as fichas de papel.",
    "id": 50,
    "ler": true
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:83",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:84",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "forca",
@@ -482,7 +482,7 @@
    "id": 51
   },
   {
-   "source": "game/story/intermissoes/startup/s01.rpy:103",
+   "source": "game/story/intermissoes/startup/s01.rpy:137",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "nota",
@@ -491,7 +491,7 @@
    "id": 52
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:42",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:40",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -500,7 +500,7 @@
    "id": 53
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:79",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:77",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "gota",
@@ -510,7 +510,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s01.rpy:38",
+   "source": "game/story/intermissoes/saude/s01.rpy:40",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "rabisco",
@@ -519,11 +519,11 @@
    "id": 55
   },
   {
-   "source": "game/story/rota_startup/st_01_chegada.rpy:86",
+   "source": "game/story/rota_startup/st_01_chegada.rpy:92",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "interrogacao",
-   "text": "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”.",
+   "text": "Eu leio todas, junto as que falam da mesma coisa e levo pra equipe. E já vou avisando que eu vivo perguntando “cadê a evidência?”",
    "reason": "A pergunta resume o jeito de Lorena trabalhar.",
    "id": 56
   },
@@ -537,16 +537,16 @@
    "id": 57
   },
   {
-   "source": "game/story/rota_startup/st_11_inspecao.rpy:93",
+   "source": "game/story/rota_startup/st_11_inspecao.rpy:90",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "exclamacao",
-   "text": "Dá pra testar, sim, e passa com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
-   "reason": "Com o dedo levantado, Lorena chama a atenção para o total errado que passaria no teste.",
+   "text": "O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais.",
+   "reason": "Com o dedo levantado, Lorena mostra que a regra completa já dá para testar.",
    "id": 58
   },
   {
-   "source": "game/story/rota_corporativo/co_01_chegada.rpy:160",
+   "source": "game/story/rota_corporativo/co_01_chegada.rpy:158",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "reticencias",
@@ -556,7 +556,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_02_ciclo_legado.rpy:111",
+   "source": "game/story/rota_corporativo/co_02_ciclo_legado.rpy:110",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -575,7 +575,7 @@
    "id": 61
   },
   {
-   "source": "game/story/rota_corporativo/co_10_almoco.rpy:70",
+   "source": "game/story/rota_corporativo/co_10_almoco.rpy:69",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao_partido",
@@ -584,7 +584,7 @@
    "id": 62
   },
   {
-   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:155",
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:159",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "reticencias",
@@ -593,7 +593,7 @@
    "id": 63
   },
   {
-   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:77",
+   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:92",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -612,7 +612,7 @@
    "id": 65
   },
   {
-   "source": "game/story/intermissoes/startup/s02.rpy:44",
+   "source": "game/story/intermissoes/startup/s02.rpy:48",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "interrogacao",
@@ -621,7 +621,7 @@
    "id": 66
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:27",
+   "source": "game/story/intermissoes/startup/s03.rpy:25",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "gota",
@@ -630,7 +630,7 @@
    "id": 67
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:149",
+   "source": "game/story/intermissoes/startup/s04.rpy:176",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "tensao",
@@ -640,7 +640,7 @@
    "olhar": "direita"
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:44",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:42",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -649,7 +649,7 @@
    "id": 69
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:261",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:265",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao",
@@ -658,7 +658,7 @@
    "id": 70
   },
   {
-   "source": "game/story/intermissoes/corporativo/s03.rpy:280",
+   "source": "game/story/intermissoes/corporativo/s03.rpy:278",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -668,7 +668,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s03.rpy:92",
+   "source": "game/story/intermissoes/saude/s03.rpy:100",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "reticencias",
@@ -677,7 +677,7 @@
    "id": 72
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:62",
+   "source": "game/story/intermissoes/saude/s04.rpy:58",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "pensamento",
@@ -686,7 +686,7 @@
    "id": 73
   },
   {
-   "source": "game/story/intermissoes/saude/s02.rpy:52",
+   "source": "game/story/intermissoes/saude/s02.rpy:53",
    "speaker": "developer_coding",
    "character": "developer_coding",
    "emote": "gota",
@@ -696,7 +696,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s02.rpy:136",
+   "source": "game/story/intermissoes/saude/s02.rpy:142",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reticencias",
@@ -705,7 +705,7 @@
    "id": 75
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:76",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:74",
    "speaker": "co_supervisora",
    "character": "co_supervisora",
    "emote": "brilho",
@@ -714,7 +714,7 @@
    "id": 76
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:198",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:196",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "pensamento",
@@ -723,16 +723,16 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:76",
+   "source": "game/story/intermissoes/startup/s03.rpy:101",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",
-   "text": "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas.",
+   "text": "E obrigado por anotar a hora, viu? Senão eu ainda tava procurando esse lanche em três semanas de registro.",
    "reason": "Otávio agradece a pista que encurtou a busca nos registros.",
    "id": 78
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:163",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:165",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "irritado",
@@ -742,7 +742,7 @@
    "ler": true
   },
   {
-   "source": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy:33",
+   "source": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy:32",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "exclamacao",
@@ -769,7 +769,7 @@
    "id": 82
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:47",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:52",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "tensao",
@@ -780,16 +780,16 @@
    "ler": true
   },
   {
-   "source": "game/story/favores/19_camisas.rpy:330",
+   "source": "game/story/favores/19_camisas.rpy:331",
    "speaker": "joice",
    "character": "joice",
    "emote": "brilho",
-   "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
+   "text": "A3, grande, número 17. Serviu! Olha só, agora esse João tem uma linha só pra ele!",
    "reason": "Joice se encanta com o resultado do desenho.",
    "id": 84
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:632",
+   "source": "game/story/favores/22_um_convite.rpy:653",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "exclamacao",
@@ -798,7 +798,7 @@
    "id": 85
   },
   {
-   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:84",
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:88",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
@@ -807,7 +807,7 @@
    "id": 86
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:105",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:126",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
@@ -816,7 +816,7 @@
    "id": 87
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:250",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:290",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confete",
@@ -825,7 +825,7 @@
    "id": 88
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:140",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:151",
    "speaker": "co_dev",
    "character": "co_dev",
    "text": "Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?",

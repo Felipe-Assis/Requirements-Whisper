@@ -45,6 +45,11 @@ define PLANOS_STARTUP = {
         "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
         "pos": {"esquerda": (650, 0.62), "centro": (870, 0.50), "direita": (1500, 0.58)},
     },
+    "startup_terraco_poente": {
+        "fundo": "images/evolucao/interiores/startup_terraco_poente.webp", "piso": (510, 1080),
+        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "pos": {"esquerda": (650, 0.62), "centro": (870, 0.50), "direita": (1500, 0.58)},
+    },
     "startup_sala_vidro_dia": {
         "fundo": "images/evolucao/interiores/trocado_entrevista_dia.png", "meio": "images/planos/sala_vidro_dia_meio.webp",
         "piso": (480, 1080),
@@ -160,7 +165,7 @@ define PLANOS_STARTUP = {
     },
     # Coxia do Demo Day, com a plateia e o púlpito.
     "demo_day_coxia": {
-        "fundo": "images/planos/demoday_coxia_fundo.webp",
+        "fundo": "images/planos/demoday_coxia_fundo_dia.png",
         "piso": (520, 1100),
         "lugares": {"perto": (1500, 0.9), "lado": (960, 0.8), "longe": (700, 0.52), "pulpito": (1180, 0.56)},
         "pos": {"esquerda": (960, 0.8), "centro": (1180, 0.6), "direita": (1500, 0.9)},
@@ -182,7 +187,7 @@ image bg cafe_casarao_mesinha = "images/planos/cafe_mesinha_fundo.webp"
 image bg cafe_casarao_mesinha_noite = "images/planos/cafe_mesinha_noite_fundo.webp"
 image bg copa_casarao_mesa = "images/planos/copa_mesa_fundo.webp"
 image bg startup_terraco_mureta = "images/planos/terraco_mureta_fundo.webp"
-image bg demo_day_coxia = "images/planos/demoday_coxia_fundo.webp"
+image bg demo_day_coxia = ConditionSwitch("sol_baixo() or time_period() == 'noite'", "images/planos/demoday_coxia_fundo.webp", "True", "images/planos/demoday_coxia_fundo_dia.png")
 
 # Poses para estes planos. As sentadas acabam na coxa: só servem atrás de uma mesa.
 image st_mentora sentada = "images/characters/st_mentora/sentada.png"
@@ -203,6 +208,11 @@ init 2 python:
         CENARIO_FRENTE["startup_coworking_mesa_" + _hora] = {
             "arquivo": "images/planos/startup_mesa_%s_frente.webp" % _hora, "perto": 420.0, "desfoque": 2.0, "some_ao_olhar": True}
 
+    # O fundo destes planos já traz o móvel: com a câmera, entra o mesmo lugar sem ele (tools/cenarios/atras_moveis.py).
+    for _plano, _arquivo in (("copa_casarao_almoco", "copa_almoco"), ("startup_sala_vidro_dia", "sala_vidro_dia"), ("startup_sala_vidro_noite", "sala_vidro_noite")):
+        CENARIO_PLANOS[_plano]["limpo"] = bg_cobrir("images/planos/%s_limpo.webp" % _arquivo, largura=1672, altura=941)
+    CENARIO_PLANOS["casarao_reuniao_quadro"]["atras"] = Image("images/planos/casarao_quadro_atras.webp")
+
     def st_lugar(nome):
         """Posição de um lugar do plano em cena."""
         dados = cenario_plano()
@@ -221,11 +231,11 @@ init 2 python:
     # A mesa da chegada (escritorios_profundidade.rpy) ganha os mesmos lugares da tarde e da noite.
     CENARIO_PLANOS["startup_coworking_chegada"]["lugares"] = PLANOS_STARTUP["startup_coworking_mesa_tarde"]["lugares"]
 
-    def st_anda(de, para, t=1.1):
+    def st_anda(de, para):
         """Entrada andando entre dois lugares do mesmo plano."""
         ponto = lambda n: st_lugar(n).context.context  # noqa: E731
         a, b = ponto(de), ponto(para)
-        return st_passo(a["x"], a["y"], a["z"], b["x"], b["y"], b["z"], t if im_animacoes_ligadas() else 0)
+        return pessoa_chega((a["x"], a["y"], a["z"]), (b["x"], b["y"], b["z"]))
 
     # Telão visto da coxia (demoday_telao, informacoes_cenarios.rpy): na câmera 2.5D, recua com a parede.
     CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("demoday_slide",)
@@ -236,7 +246,7 @@ init 2 python:
         renpy.show(("bg",) + tuple(renpy.get_attributes("bg", layer="master") or ()), at_list=[demoday_luz(luz)])
         meio = cenario_meio()
         if meio:
-            renpy.show("cenario_meio", what=Image(meio), at_list=[demoday_luz(luz)], zorder=MEIO_ZORDER)
+            renpy.show("cenario_meio", what=rw_vivo(meio), at_list=[demoday_luz(luz)], zorder=MEIO_ZORDER)
 
     # ---- Parede de vidro, vista de lado (startup_coworking_parede) ----
     # As duas folhas de vidro mais próximas: distância de cada ponta ao ponto de fuga.
@@ -314,12 +324,6 @@ init 2 python:
         # A última caixa precisa ficar acima da fala mesmo com Texto maior.
         renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.34, 0.17), (1920, 1080)),
                    behind=[t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")])
-
-transform st_passo(x0, y0, z0, x1, y1, z1, t):
-    subpixel True
-    xanchor 0.5 yanchor 1.0
-    pos (x0, y0) zoom z0
-    ease t pos (x1, y1) zoom z1
 
 # Depois de audio_local.rpy, que lê RW_AUDIO do JSON.
 init 25 python:

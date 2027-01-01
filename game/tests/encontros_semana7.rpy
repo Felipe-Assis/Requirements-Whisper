@@ -69,6 +69,10 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv_rota == "saude":
+            # A ligação para a Sônia tem suíte própria (evo_ligacoes).
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until eval renpy.showing(rw_jv_quem) and not getattr(store, "disponivel_" + rw_jv_quem)
         # Joice só está na cozinha; na startup e no corporativo quem conversa é o jogador.
         assert eval bool(renpy.showing("joice")) == (rw_jv_rota == "saude") and disponivel_joice == (rw_jv_rota != "saude")
@@ -157,14 +161,14 @@ testsuite encontros_semana7:
         assert eval len(LOJA_FRASES["acao"]) == 67 and len(LOJA_FRASES["acao"]) <= LOJA_LIMITE < len(LOJA_FRASES["xampu"])
 
     testcase extensoes_cada_escolha:
-        parameter caso = [("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("Com os passos", "diga o que gostou"), {"joseph_relato": "passos", "joseph_recado": "gostou"}),
-                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("favor corrigir", "só com o próprio nome"), {"joseph_relato": "curto", "joseph_recado": "nome"}),
-                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("correção pronta", "diga o que gostou"), {"joseph_relato": "correcao", "joseph_recado": "gostou"}),
+        parameter caso = [("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("Com os passos", "o que você gostou"), {"joseph_relato": "passos", "joseph_recado": "gostou"}),
+                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("favor corrigir", "só com o seu nome"), {"joseph_relato": "curto", "joseph_recado": "nome"}),
+                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("correção pronta", "o que você gostou"), {"joseph_relato": "correcao", "joseph_recado": "gostou"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("O problema, quem volta",), {"st_pitch_corte": "essencial"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("falando mais rápido",), {"st_pitch_corte": "rapido"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("O mercado e os próximos",), {"st_pitch_corte": "mercado"}),
                           ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("já viu o app",), {}),
-                          ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("quanto deu a pizza",), {}),
+                          ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("deu quanto",), {}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Guarda uma cópia",), {"co_kaua_agenda": "cuidado"}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Reescreve tudo",), {"co_kaua_agenda": "reescrever"}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Tira a linha",), {"co_kaua_agenda": "apagar"})]
@@ -189,7 +193,7 @@ testsuite encontros_semana7:
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar pra visitar", "Meu caderno"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "teve um lápis no meio", "loja de aplicativos"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão tá de pé", "toca até hoje"),
-                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "o legado de alguém", "seis pessoas")]
+                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "vai virar legado um dia", "seis pessoas")]
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "visitas": caso[4], "semana": 8, "valores": caso[3]}
         $ rw_jv_frases, rw_jv_lido = [caso[5], caso[6]], []
         run Jump("rw_jv_cena")
@@ -217,6 +221,9 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv["rota"] == "saude":
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until screen "choice"
         click expression rw_jv_b
         advance until eval rw_jv_fala in (_last_say_what or "")
@@ -239,6 +246,9 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv["rota"] == "saude":
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until screen "choice"
         click expression rw_jv_b
         advance until screen "choice"

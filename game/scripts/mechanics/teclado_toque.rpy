@@ -51,7 +51,7 @@ style teclado_tecla is button:
     padding (0, 0)
 
 style teclado_tecla_text is default:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
     size 40
     color "#ffffff"
     xalign 0.5

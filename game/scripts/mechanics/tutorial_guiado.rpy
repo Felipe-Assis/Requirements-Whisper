@@ -3,7 +3,7 @@
 # GUIA DE USO NAS TELAS REAIS (abertura e "Rever guia")
 # -------------------------------
 # Só apresentação. Cada etapa tem uma frase e um alvo: a tela real
-# (Mochila, contatos, notebook) fica visível por baixo, e uma camada modal
+# (Mochila, celular, notebook) fica visível por baixo, e uma camada modal
 # por cima recebe os botões. Por isso nada do guia entrega item, amizade,
 # contato nem minutos: os cliques não chegam às telas reais.
 # - "Pular guia" fica sempre visível; Esc também pula.
@@ -20,20 +20,20 @@ init 2 python:
         {"id": "kit", "tela": "inventory_screen", "alvo": (410, 165, 1110, 235),
          "titulo": _("O seu kit"),
          "texto": _("Aqui aparecem os objetos que você já tem, como notebook, celular e caneta.")},
-        {"id": "celular", "tela": "contacts_screen", "alvo": None,
+        {"id": "celular", "tela": "celular_inicio", "alvo": None,
          "titulo": _("O celular"),
-         "texto": _("O celular abre os contatos: as pessoas que você for conhecendo aparecem aqui, com a barra de amizade.")},
+         "texto": _("O celular abre na tela de início: ali ficam as conversas, o mapa, a agenda, as notas e as pessoas que você for conhecendo.")},
         {"id": "disponibilidade", "tela": None, "alvo": None,
          "titulo": _("Quem está disponível"),
-         "texto": _("Você só manda mensagem a quem está longe: quem está na mesma sala aparece em cinza.")},
+         "texto": _("Você só manda mensagem a quem está longe: quem está na mesma sala aparece como indisponível.")},
         {"id": "notebook", "tela": "notebook_registros", "alvo": None,
          "titulo": _("O notebook"),
          "texto": _("O notebook guarda registros, documentos e mensagens do seu projeto.")},
         {"id": "retorno", "tela": None, "alvo": (16, 10, 80, 80),
          "titulo": _("Voltar à história"),
-         "texto": _("Na Mochila, nos Contatos ou no notebook, Esc fecha a tela atual; para rever este guia, vá às Preferências.")},
+         "texto": _("Na Mochila, no celular ou no notebook, Esc fecha a tela atual; para rever este guia, vá às Preferências.")},
     ]
-    TUTORIAL_TELAS_REAIS = ("inventory_screen", "contacts_screen", "notebook_registros")
+    TUTORIAL_TELAS_REAIS = ("inventory_screen", "celular_inicio", "notebook_registros")
 
     def tutorial_preparar(indice):
         # Mostra só a tela real da etapa; as outras saem.
@@ -114,17 +114,20 @@ screen tutorial_passo(i, rever=False):
 
     frame:
         style "nb_painel"
-        align (0.5, 0.98)
-        xsize 1400
-        padding (36, 24)
+        # O painel não cobre o que explica: fica ao lado do celular e à direita da coluna do notebook.
+        xpos {"celular": 22, "notebook": 368}.get(passo["id"], 260)
+        yalign (0.5 if passo["id"] == "celular" else 0.98)
+        xsize {"celular": 600, "notebook": 1380}.get(passo["id"], 1400)
+        padding ((26, 24) if passo["id"] == "celular" else (36, 24))
         vbox:
             spacing 10
             hbox:
                 xfill True
-                text (_("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (_(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5
+                text (__("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (__(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5 xmaximum (345 if passo["id"] == "celular" else 900)
                 textbutton _("Pular guia"):
                     style "nb_botao"
                     text_size (tam - 4)
+                    text_layout "nobreak"
                     xalign 1.0
                     id "tutorial_pular"
                     action Return("pular")

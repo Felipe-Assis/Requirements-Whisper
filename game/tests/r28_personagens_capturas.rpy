@@ -100,6 +100,8 @@ testsuite r28_personagens_capturas:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         advance until screen "choice"
         click "Monto a playlist com o Davi."
@@ -123,10 +125,12 @@ testsuite r28_personagens_capturas:
         $ chosen_job = "corporativo"
         run Jump("co_18_implantacao_avaliacao")
         advance until screen "choice"
-        click "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga."
+        click "Desfazer a carga e ir para o passo cinco."
         advance until screen "co_ensaio_monitor"
         click id "co_monitor_seguir"
         advance until screen "choice"
         click "\"Seguimos o roteiro. Foi para isso que ensaiamos.\""
-        advance until "Agora é a minha vez. Sábado à tarde"
+        advance until screen "choice"
+        click "São dois minutos de diferença."
+        advance until "Agora é a minha vez. É o 48213 de novo! No sábado à tarde"
         screenshot rw_insp.cap("r28_cena_co18", maior)

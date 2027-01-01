@@ -146,7 +146,7 @@ init python:
                     "id": "sa_doc_acesso", "titulo": _("ByeByeFumo · início do projeto"),
                     "origem": AMIGOS_DATA["developer_requirements"]["name"],
                     "estado": _("Material de acompanhamento"),
-                    "corpo": _("{instituto} / ByeByeFumo\n\nO trabalho acompanha o sistema de apoio ao tratamento do tabagismo. A equipe clínica participa do levantamento e da validação.\n\nPercurso do projeto\nElicitação, especificação, design e arquitetura, codificação, testes e implantação. Os registros da reunião continuam na aba Registros.\n\nPróximo passo\nOuvir as profissionais antes de definir os detalhes do cadastro. Este documento não representa um cadastro implementado nem uma entrega aprovada.").format(instituto=__(NOME_INSTITUTO_SAUDE)),
+                    "corpo": __("{instituto} / ByeByeFumo\n\nO trabalho acompanha o sistema de apoio ao tratamento do tabagismo. A equipe clínica participa do levantamento e da validação.\n\nPercurso do projeto\nElicitação, especificação, design e arquitetura, codificação, testes e implantação. Os registros da reunião continuam na aba Registros.\n\nPróximo passo\nOuvir as profissionais antes de definir os detalhes do cadastro. Este documento não representa um cadastro implementado nem uma entrega aprovada.").format(instituto=__(NOME_INSTITUTO_SAUDE)),
                 })
             elif rota == "startup":
                 documentos.append({
@@ -231,6 +231,8 @@ init python:
         documentos.extend(joice_previa_documentos(rota))
         documentos.extend(jc_documentos(rota))
         documentos.extend(favores_documentos(rota))
+        documentos.extend(gente_documentos(rota))
+        documentos.extend(vaga_documentos(rota))
         if _notebook_recebimento(rota):
             documentos.extend(projeto_documentos(rota))
         return documentos
@@ -286,7 +288,7 @@ init python:
         if rota == "startup":
             return [{"id": "st_msg_beta", "remetente": AMIGOS_DATA["st_mentora"]["name"],
                 "assunto": _("O beta também é nosso caderno de campo"),
-                "corpo": _("Separei a orientação do beta em anexo. Usa o app e anota quando alguma coisa não fizer sentido. Depois a gente compara com as avaliações e com o que os estudantes contarem. Primeiro entender, depois construir."),
+                "corpo": _("Mandei a orientação do beta em anexo. Usa o app e anota o que não fizer sentido. Antes de mexer nele, vamos comparar suas notas com as avaliações e com o que os estudantes contarem, pra entender o que aconteceu."),
                 "anexo_id": "st_doc_beta"}] + oficinas
         return [{"id": "co_msg_acesso", "remetente": AMIGOS_DATA["co_mentora"]["name"],
             "assunto": _("Referências para começar no Compasso"),

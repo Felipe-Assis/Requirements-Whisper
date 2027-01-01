@@ -11,7 +11,7 @@ label evolucao_joseph_renan:
     $ cam25_sai(0)
     scene bg escritorio_tarde_quadro
     show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
-    with dissolve
+    with fade
     "{i}A sala esvazia. [NOME_DEVELOPER_CODING] continua na frente do quadro, com um e-mail aberto e nenhuma palavra escrita.{/i}"
     developer_coding "Você tem dez minutos? Eu preciso escrever uma coisa e tô enrolando. Já organizei até os cabos."
     $ joseph_quadro(1)
@@ -38,7 +38,7 @@ label evolucao_joseph_renan:
             $ joseph_relato = "correcao"
             developer_coding "Mas a correção eu já tenho, são quatro linhas. Mando e pronto."
             "{i}Você pergunta se ela funciona em Manaus, uma hora atrás do Rio. Ele abre a boca e fecha.{/i}"
-            developer_coding "Se eu mando só a resposta, ele nem tem como ver que eu respondi a pergunta errada."
+            developer_coding "É... Eu ia mandar as quatro linhas e ele nem ia saber que eu só pensei no horário daqui."
             "{i}A correção pode ir junto, mas depois. Primeiro entram os passos, o esperado e o obtido.{/i}"
     $ joseph_quadro(3)
     # O quadro é o assunto: a câmera desliza até ele.
@@ -47,11 +47,11 @@ label evolucao_joseph_renan:
     $ cam25_foco(0.50, 0.30, 1.16, t=1.6)
     developer_coding "Falta a parte que não cabe no modelo."
     menu (tipo="conversa"):
-        "Sugerir que ele diga o que gostou na biblioteca":
+        "Fala pra ele o que você gostou na biblioteca":
             $ joseph_recado = "gostou"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
             developer_coding "Os nomes das funções são ótimos, dá pra ler sem manual. Eu passei dois meses sem dizer uma coisa dessas pra ele. Vou escrever agora."
-        "Sugerir que ele assine só com o próprio nome":
+        "Assina só com o seu nome, sem cargo":
             $ joseph_recado = "nome"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
             developer_coding "Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder pra mim, eu tô ali. Se quiser falar só do defeito, também serve."
@@ -77,21 +77,21 @@ label evolucao_joseph_risoto:
     if encontro_feito("saude"):
         call mensagem_recebida_entrada("joice") from _s20_joice_risoto
         show joice portrait at retrato_remoto
-        joice "(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais."
+        joice "(mensagem) me contaram que o sistema foi ao ar! E que tem risoto tb. Adivinha qual das duas notícias me interessa mais kkk"
         $ papo_guardar("joice", "chega:sa_s8_risoto")
-        joice "(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz."
+        joice "(mensagem) pergunta pro seu colega se na receita dele tá escrito que o caldo é quente, pq a da [NOME_SAUDE_NPC_RECEPCAO] agora diz"
         $ papo_guardar("joice", "sa_s8_risoto:2")
-        joice "(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família."
+        joice "(mensagem) guarda um pote pra mim! E parabéns, de verdade. Vc passou oito semanas falando desse povo como quem fala de gente da família"
         $ papo_guardar("joice", "sa_s8_risoto:3")
         menu (tipo="conversa"):
             "O que você responde a [NOME_JOICE]?"
             "Vou guardar. O pote é seu":
                 $ papo_responder("joice", "sa_s8_risoto:eu", _("Vou guardar. O pote é seu"))
-                joice "(mensagem) Oba! Devolvo lavado, prometo 😅"
+                joice "(mensagem) oba! Devolvo lavado, prometo 😅"
                 $ papo_guardar("joice", "sa_s8_risoto:4")
             "Falei tanto assim deles?":
                 $ papo_responder("joice", "sa_s8_risoto:eu", _("Falei tanto assim deles?"))
-                joice "(mensagem) Falou! E eu gostei de ouvir"
+                joice "(mensagem) falou! E eu gostei de ouvir"
                 $ papo_guardar("joice", "sa_s8_risoto:4")
             "Responder depois":
                 "{i}Você guarda o celular. O risoto não espera.{/i}"

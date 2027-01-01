@@ -9,8 +9,6 @@
 # Descansar tem label por semana (im_corporativo_s6_descansar_*).
 
 label im_corporativo_abertura_6:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, três da tarde. No quadro da equipe, a coluna Implementação está quase vazia. A próxima se chama Testes, e já tem cartão com o seu nome.{/i}"
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
@@ -41,7 +39,7 @@ label im_corporativo_s6_conversar_co_dev:
     co_dev "Ele roda semana que vem, de madrugada. Se eu rodar no expediente, a [NOME_CO_SUPERVISORA] me demite antes da [NOME_CO_QUALIDADE]."
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)
     if co_ok_review:
-        co_dev "E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta."
+        co_dev "E valeu de novo pela revisão de segunda! Eu tava tão preocupado com o botão da tela que nem olhei a API."
         co_dev "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto pro Compasso. Imagina isso na frente do CAB!"
     else:
         co_dev "E segunda, hein? A gente demorou, mas chegou lá junto. Eu também não vi a API na primeira olhada."
@@ -78,7 +76,7 @@ label im_corporativo_s6_ajudar_co_dev:
     $ cam25_sai()
     menu (tipo="conversa"):
         "Não abre. Vamos registrar o que a gente viu.":
-            co_dev "É, tem razão. Se eu abrir, a história vira \"o [NOME_CO_DEV] viu a senha\". Se eu registrar, vira trabalho da equipe."
+            co_dev "É, tem razão. Se eu abrir, só vão lembrar que o [NOME_CO_DEV] viu a senha. Melhor registrar o que a gente achou e chamar a equipe pra ver junto."
         "E se você abrir, o que acontece?":
             co_dev "Eu viro o cara que viu a senha. Não, melhor registrar, que aí é trabalho da equipe."
     "{i}Ele abre um registro novo: \"Verificar segredo em arquivo da integração\". Escreve o caminho do arquivo, a linha do script e o comentário, sem copiar mais nada.{/i}"
@@ -102,7 +100,7 @@ label im_corporativo_s6_conversar_co_mentora:
     show co_mentora neutral at corp_pos(1010, 0.62)
     with dissolve
     $ corp_foco(0.52, 1.12)
-    co_mentora "O [NOME_CO_LEGADO] me contou da revisão de segunda: dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008."
+    co_mentora "O [NOME_CO_LEGADO] me contou que fez dois comentários na sua revisão de segunda. Aposto que no meio ainda contou um causo! Ele faz isso desde 2008 e nunca dá nota."
     $ cam25_sai()
     menu (tipo="conversa"):
         co_mentora "E para você, como foi receber a revisão?" id im_corporativo_s6_conversar_co_mentora_8aa79b03
@@ -166,13 +164,13 @@ label im_corporativo_s6_observar_central:
     co_supervisora "Paulo, quantos?"
     "{i}Ele mostra o post-it colado no monitor: onze risquinhos.{/i}"
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
-    co_supervisora "Onze desde o almoço! Todo mundo voltou a funcionar, e ninguém sabe por que caiu."
-    "{i}Você lembra da apostila de ITIL. Cada queda da VPN é um incidente. O trabalho da central é fazer o acesso voltar.{/i}"
+    co_supervisora "Onze desde o almoço! O pessoal todo conseguiu se conectar de novo, mas até agora ninguém sabe por que a VPN caiu."
+    "{i}Você anota um exemplo de incidente, como se diz em ITIL. A VPN cai. O trabalho da central é fazer o acesso voltar.{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_paulo
     $ cam25_sai()
     menu (tipo="conversa"):
         "Será que é o mesmo motivo nas onze?":
-            co_supervisora "Pra mim, é. Sempre sexta, sempre à tarde."
+            co_supervisora "Desconfio que sim. Quando vem essa enxurrada de ligações, é sempre sexta à tarde. Vou mandar os horários juntos, pra conferirem."
         "Quem descobre por que ela cai?":
             co_supervisora "Alguém com mais tempo do que eu."
     co_supervisora "Fazer voltar, a minha equipe faz até de olho fechado."
@@ -247,6 +245,7 @@ label im_corporativo_s6_conversar_co_legado:
         co_legado "Abri o registro do problema e anexei o teste que mostra o erro, junto com a reclamação de 2015. Agora dá para ver desde quando o fuso do Norte dá problema e quem cuida disso."
     else:
         co_legado "Abri o registro do problema com o teste que mostra o erro, e vou anexar esta folha de 2015. Assim dá para ver o histórico do fuso do Norte e quem cuida disso."
+    call jogos_papo_jorge from _jogos_papo_jorge
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -259,7 +258,7 @@ label im_corporativo_s6_estudar_arquivo:
     "{i}Um: escolher uma entrada real, de um chamado que existiu. Dois: rodar o código como está, sem mexer.{/i}"
     "{i}Três: copiar a saída para a verificação, mesmo que pareça errada. Quatro: dar ao teste o nome do comportamento, não um número.{/i}"
     "{i}Cinco: se o comportamento for um defeito, o teste continua igual, e um registro de problema guarda a correção para depois.{/i}"
-    "{i}Você olha a lista e entende o que o [NOME_CO_LEGADO] quis dizer: primeiro uma rede, depois a mudança.{/i}"
+    "{i}Você olha a lista e entende o que o [NOME_CO_LEGADO] quis dizer: primeiro os testes para segurar o que já funciona, depois a mudança.{/i}"
     return
 
 
@@ -353,9 +352,9 @@ label im_corporativo_s6_descansar_cafe:
 label im_corporativo_s6_descansar_refeitorio:
     "{i}O refeitório tem só você e a máquina de chá. Pela janela, a baía e um navio parado no meio dela.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Você fecha os olhos por dez minutos. Ao abrir, procura o navio. Continua no mesmo lugar.{/i}"
     else:
-        "{i}Você não abre o notebook. Tenta adivinhar para onde o navio vai, e não chega a conclusão nenhuma.{/i}"
+        "{i}O notebook fica fechado. Você tenta adivinhar o destino do navio pelo rumo da proa. Daqui, tanto pode ser Niterói quanto o resto do mundo.{/i}"
     return
 
 label im_corporativo_s6_descansar_aterro:
@@ -364,5 +363,6 @@ label im_corporativo_s6_descansar_aterro:
     if energia_cansaco():
         "{i}Você senta na grama, encosta numa árvore e deixa o vento da baía fazer o trabalho.{/i}"
     else:
+        $ rw_bondinho_sobe()
         "{i}Você anda pelo calçadão até a mureta. O Pão de Açúcar está nítido hoje, e o bondinho sobe devagar.{/i}"
     return

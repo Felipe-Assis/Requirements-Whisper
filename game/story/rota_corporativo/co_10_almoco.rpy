@@ -7,9 +7,8 @@ label co_10_almoco:
     $ set_available("co_supervisora", "co_solicitante")
     $ set_time(12, 30)
 
-    play music music_coffee_break_friendly fadein 1.0
     $ cidade_mostrar("interno", "torre_vertice")
-    with cidade_corte()
+    with fade
     "{i}Na hora do almoço, o elevador para em todos os andares. Alguém segura a porta para quem vem correndo pelo corredor.{/i}"
     scene bg refeitorio_torre_tarde_ocupado
     $ cenario_servico_mostrar()
@@ -43,7 +42,7 @@ label co_10_almoco:
         show co_legado mesa_neutral at corp_mesa(1390, 185, 0.36)
         show co_qualidade mesa_neutral at corp_mesa(700, 215, 0.36)
         $ corp_foco(0.42, 1.14, t=0)
-        with corp_corte
+        with corte_de_plano
         $ corp_foco("co_legado", 1.12, t=2.4)
         co_legado "Senta aí! Esta é a mesa dos veteranos e dos desconfiados."
         $ corp_foco("co_qualidade", 1.14)
@@ -69,7 +68,7 @@ label co_10_almoco:
                 $ corp_foco("co_legado", 1.20, t=2.6, desfoque=4.0)
                 co_legado "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria."
                 $ cam25_sai()
-            "O que é um post-mortem sem culpados?":
+            "Já ouvi falar de post-mortem. O que é isso?":
                 co_qualidade "É a reunião que a gente faz depois de um incidente. Conta o que aconteceu, hora a hora, e procura o que falhou no processo, em vez de procurar um culpado."
                 co_qualidade "Se a pessoa tem medo de ser punida, ela esconde o erro, e a gente nunca fica sabendo o que consertar."
 
@@ -78,7 +77,7 @@ label co_10_almoco:
         scene bg refeitorio_torre_mesa_meio
         show co_mentora mesa_neutral at corp_mesa(560, 195, 0.34)
         show co_dev mesa_neutral at corp_mesa(1180, 200, 0.37)
-        with corp_corte
+        with corte_de_plano
         co_mentora "Chega mais! O [NOME_CO_DEV] está me mostrando o pico das nove como se fosse novidade."
         $ corp_foco("co_dev", 1.16)
         co_dev "É novidade em gráfico! Olha essa curva, segunda depois de feriado parece uma montanha."
@@ -86,14 +85,14 @@ label co_10_almoco:
         $ cam25_sai()
         menu (tipo="conversa"):
             "Que assunto você puxa?"
-            "[NOME_CO_MENTORA], como você saiu da central para a TI?":
+            "[NOME_CO_MENTORA], como foi que te chamaram pra TI?":
                 $ add_friendship_point("co_mentora", 1)
                 co_mentora "Em 2004 eu atendia telefone ao lado da [NOME_CO_SUPERVISORA]. A gente dividia baia, fone e reclamação."
                 $ corp_foco("co_mentora", 1.16, t=2.2)
                 co_mentora "Eu anotava num caderno tudo que o sistema da época fazia de errado. Quando o SGC chegou, a TI precisou de alguém que conhecesse as filas."
                 co_mentora "Eu era a chata que sempre perguntava \"e o atendente, como faz?\". Em 2009 isso virou profissão."
                 $ cam25_sai()
-            "[NOME_CO_DEV], o que você estuda fora do trabalho?":
+            "[NOME_CO_DEV], tá estudando o quê pra entender esse pico aí?":
                 $ add_friendship_point("co_dev", 1)
                 show co_dev mesa_thinking at corp_mesa(1180, 200, 0.37)
                 $ corp_foco("co_dev", 1.14)
@@ -103,7 +102,7 @@ label co_10_almoco:
                 co_dev "É por isso que eu já tô montando a planilha! Aprendi com ela que número sem fonte nem entra na reunião."
                 $ cam25_sai()
             "Como vocês decidem o que entra numa versão?":
-                co_mentora "Primeiro a gente olha o que resolve o problema de quem sofre com ele. Depois, o que cabe no tempo que a equipe tem de verdade."
+                co_mentora "A gente começa vendo quais pedidos vão ajudar mesmo quem está tendo o problema. Aí a equipe olha quanto tempo tem e o que consegue entregar."
                 co_mentora "Daqui a duas semanas a gente senta para decidir isso junto. Você vai ver que sempre sobra pedido e falta gente."
 
     $ advance_minutes(50)
@@ -111,7 +110,6 @@ label co_10_almoco:
     hide co_qualidade
     hide co_mentora
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg compasso_escritorio_tarde_ocupado
@@ -132,7 +130,7 @@ label co_10_almoco:
     if get_friendship_point("co_qualidade") >= 4:
         co_qualidade "Quinta de manhã tem CAB. Se você quiser assistir, eu ponho o seu nome na lista de ouvintes. Leva caneta, porque sempre aparece pergunta difícil."
     else:
-        co_qualidade "De volta ao plano de testes. Ele não se revisa sozinho."
+        co_qualidade "Vou voltar para o plano de testes, que ele não vai se revisar sozinho."
 
     $ set_time(13, 30)
     hide co_legado

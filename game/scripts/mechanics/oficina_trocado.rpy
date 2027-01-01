@@ -36,7 +36,7 @@ screen st_interface_cartao(modulo, tam, linhas=None):
                 use produto_linha("startup", st_gastos_icone(linha["id"])):
                     text linha["id"] style "st_app_texto" size (tam - 4) min_width 320 yalign 0.5
                     text st_gastos_dinheiro(linha["valor"]) style "st_app_texto" size (tam - 4) bold True yalign 0.5
-            text (_("{n} lançamentos na amostra").format(n=len(linhas))) style "miudo_meta" size (tam - 6)
+            text (__("{n} lançamentos na amostra").format(n=len(linhas))) style "miudo_meta" size (tam - 6)
         else:
             text _("Organizar meus gastos") style "st_app_titulo" size tam
             hbox:
@@ -69,7 +69,7 @@ screen st_interface_previa(tam, editavel=False, selecionado="total", entrega=Fal
                         padding (22, 14)
                         xfill True
                         action Function(ui_manter_tela, st_interface_colocar, selecionado, posicao)
-                        alt (_("Posição {n}: {nome}. Colocar o módulo selecionado aqui.").format(n=posicao + 1, nome=ST_INTERFACE_MODULOS[modulo]))
+                        alt (__("Posição {n}: {nome}. Colocar o módulo selecionado aqui.").format(n=posicao + 1, nome=__(ST_INTERFACE_MODULOS[modulo])))
                         use st_interface_cartao(modulo, tam, linhas)
                 else:
                     frame:
@@ -82,7 +82,7 @@ screen st_produto_previa():
     modal True
     zorder 130
     key "game_menu" action Return()
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
@@ -172,7 +172,7 @@ screen st_gastos_tela(em_cena=True):
     key "K_s" action ShowMenu("save")
     key "game_menu" action (Function(ui_manter_tela, st_gastos_acao, "cancelar") if estado["pendente"] else fechar)
     key "K_n" action (Function(ui_manter_tela, st_gastos_acao, "cancelar") if estado["pendente"] else fechar)
-    add Solid("#000000c0")
+    add PAINEL_VEU
 
     if estado["pendente"]:
         frame:
@@ -186,10 +186,10 @@ screen st_gastos_tela(em_cena=True):
                     style "miudo_documento"
                     vbox:
                         spacing 18
-                        text (_("Excluir o lançamento {id}?").format(id=estado["pendente"])) style "st_app_titulo" size (tam + 4)
-                        text (_("Total agora: {total}").format(total=st_gastos_dinheiro(st_gastos_total()))) style "st_app_texto" size tam
+                        text (__("Excluir o lançamento {id}?").format(id=estado["pendente"])) style "st_app_titulo" size (tam + 4)
+                        text (__("Total agora: {total}").format(total=st_gastos_dinheiro(st_gastos_total()))) style "st_app_texto" size tam
                         use st_gastos_efeito(tam)
-                        text (_("IDs presentes: {ids}").format(ids=", ".join(l["id"] for l in estado["linhas"]))) style "st_app_texto" size tam
+                        text (__("IDs presentes: {ids}").format(ids=", ".join(l["id"] for l in estado["linhas"]))) style "st_app_texto" size tam
                         text estado["feedback"] style "st_app_texto" size tam
                 hbox:
                     spacing 24
@@ -267,7 +267,7 @@ screen st_gastos_tela(em_cena=True):
                         vbox:
                             xsize 860
                             spacing 12
-                            text (_("Revisão {rev} · escolha onde remover").format(rev=estado["revisao"])) style "nb_secao" size tam
+                            text (__("Revisão {rev} · escolha onde remover").format(rev=estado["revisao"])) style "nb_secao" size tam
                             for patch, titulo in (("abrir", _("Ao abrir a pergunta · versão anterior")), ("confirmar", _("Só ao confirmar · candidato"))):
                                 textbutton titulo:
                                     style "painel_botao"
@@ -369,7 +369,7 @@ screen st_interface_tela():
     key "K_2" action Function(ui_manter_tela, st_interface_colocar, selecionado, 1)
     key "K_3" action Function(ui_manter_tela, st_interface_colocar, selecionado, 2)
     key "K_s" action ShowMenu("save")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
@@ -419,7 +419,7 @@ screen st_interface_sugestao():
     modal True
     zorder 150
     key "game_menu" action Hide("st_interface_sugestao")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)

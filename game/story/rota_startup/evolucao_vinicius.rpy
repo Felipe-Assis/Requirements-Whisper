@@ -13,10 +13,10 @@ label evolucao_vinicius_lata:
     st_ceo "Ih, me pegou no flagra! Eu guardo toda nota, e nem é pra contabilidade. É mania de família."
     st_ceo "Minha mãe contava as moedas na mesa da cozinha, no fim do mês, e as notas ficavam numa lata de biscoito. Eu achava que toda casa tinha uma."
     menu (tipo="conversa"):
-        "Perguntar se ela já viu o app":
+        "E ela já viu o app?":
             $ add_friendship_point("st_ceo", 1)
             st_ceo "Instalou no primeiro dia! E me ligou pra dizer que faltava um lugar pra anotar o que pode esperar. Eu ri, mas hoje acho que ela tava certa."
-        "Perguntar quanto deu a pizza":
+        "E essa pizza aí, deu quanto?":
             $ add_friendship_point("st_ceo", 1)
             st_ceo "Mais do que eu queria e menos do que eu ia te dizer. Minha mãe ia gostar dessa pergunta, é a primeira coisa que ela pergunta sobre tudo."
     show st_ceo neutral at st_lugar("caixa")
@@ -47,7 +47,7 @@ label evolucao_vinicius_caderno:
         "O que cabe em três minutos?"
         "O problema, quem volta a usar e a Bia com o app na mão":
             $ st_pitch_corte = "essencial"
-            st_ceo "O problema, a prova e a pessoa. O resto é ‘se der’, e não vai dar."
+            st_ceo "Tá, eu conto o problema, mostro quantos voltaram e chamo a Bia. O resto vai pro ‘se der’. E não vai dar."
         "Os oito slides, só que falando mais rápido":
             $ st_pitch_corte = "rapido"
             "{i}Você liga o cronômetro. Aos três minutos, ele está no quinto slide, sem fôlego, e a Bia ainda não entrou.{/i}"
@@ -98,6 +98,12 @@ label evolucao_vinicius_despedida:
         show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.76, 0.34, 1.12, t=2.4, desfoque=3.0)
+    if ligacoes.get("vinicius_s7") in ("atendida", "avisou"):
+        "{i}Na primeira fila, no corredor, uma senhora filma tudo com um pote de bolo no colo.{/i}"
+        if ligacoes["vinicius_s7"] == "avisou":
+            st_ceo "Olha lá o bolo no colo dela! Eu liguei de novo, falei que ia ter comida. Adiantou muito, né?"
+        else:
+            st_ceo "Olha o bolo no colo dela! E o celular em pé! Eu liguei de novo, expliquei as duas coisas direitinho. Tá vendo como ela me escuta?"
     if st_pitch_corte:
         st_ceo "Meu caderno! Obrigado. Eu vi do palco, você ficou segurando com as duas mãos o tempo todo."
         st_ceo "Vieram me perguntar quem cortou o pitch. Eu falei que foi a equipe, e a minha mãe acha que foi ela. Tá todo mundo certo."

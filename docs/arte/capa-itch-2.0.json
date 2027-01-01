@@ -1,0 +1,105 @@
+{
+  "data": "2027-01-01",
+  "ferramenta": "image_gen integrada ao Codex (skill imagegen), sem chave de API",
+  "origem": "Ilustrações geradas a partir da arte do próprio jogo para a página do itch.io.",
+  "titulo": "The Requirements Whisperer",
+  "subtitulo": "Oito semanas para se virar no Rio",
+  "capa_escolhida": {
+    "opcao": "B",
+    "mestre": "docs/itch/capa-2.0-mestre.png",
+    "final": "docs/itch/capa-2.0.png",
+    "acabamento": "Pintura sem texto da opção B, sem nova geração. Título e traço dourado extraídos da opção A por máscara e redimensionados com Lanczos. Subtítulo em Quicksand Bold com inclinação à direita e sombra verde-petróleo. Conferido a 315 × 250 px.",
+    "fonte": "game/fonts/letreiros/Quicksand-Bold.ttf"
+  },
+  "varanda_joice": {
+    "arquivo": "docs/arte/capa-joice-2027.png",
+    "referencias": [
+      "Arte da opção B antes do letreiro",
+      "game/gui/main_menu_cidade_2026.png"
+    ],
+    "prompt": "Use case: identity-preserve. Recompose and extend IMAGE 1 (our approved cover) into a polished 1920x1080 16:9 full-bleed wide visual novel main menu background painting. Image 1 is the definitive scene, character identity, palette, style, moment, pose and story. Image 2 is ONLY an example of layout: borrow from image 2 just its quiet dark teal plaster wall on the left and its clear open tabletop in the lower right. Do NOT include the people, cat, bridge or desk clutter from image 2.\nPreserve all of the first image as a natural widescreen painting, never stretch or crop it. Widen the veranda to the LEFT with an unbroken calm petrol teal shaded wall occupying 27% of the width from top to bottom for future game menu buttons. A few trailing leaves on top, potted greenery in far lower left, subtle mottled sunlight at edge of wall. No graphic panels. To right of wall, show the same open luminous late afternoon sky (replace the teal title haze in image 1 with beautiful sunset sky), wooden overhead beam with thin vines and pink bougainvillea fringe, exactly the same colorful hillside houses, tiny Christ far away on separate ridge, one unmistakable Sugarloaf and its cable car, one ferry on gorgeous blue bay, a single grey pigeon on the parapet. \nExactly one person: Joice from image 1, age 29, keep her exact adult face, confident smile at viewer, caramel skin, long very thick black curls swept over one shoulder, silver hoops, heart necklace, short dark charcoal denim jacket over brown top, jeans. She sits sideways on the stone parapet on the right third with the same inviting open palm gesturing at Rio, other hand resting on the ledge by her hip, five fingers per hand, exact same proportions. Hair top 10 percent down. No other person anywhere. \nForeground takes bottom third, same wooden table, keep the same ochre backpack on chair at edge of wall, spiral sketchbook with sketched wireframes, yellow pencil, reusable olive bottle, smartphone with green chat bubbles and open plain laptop. Group these objects in the middle-left of tabletop, leaving bottom RIGHT rectangle (rightmost 40% of width by bottom 21% height) absolutely empty softly shadowed dark wood receding into petrol teal shade for future title, no objects there. Keep her hands above tabletop. Warm vibrant golden light, rich contrast and fine clean illustrated lines exactly as in image 1. Seamless immersive single scene. ZERO text, lettering, logos, menu buttons, graphics, watermarks or borders.",
+    "acabamento": "Composição panorâmica gerada em 1672 × 941 px e ampliada com Lanczos para 1920 × 1080 px. Sem texto."
+  },
+  "estudos_de_titulo": [
+    {
+      "estudo": "Após Startup",
+      "referencias": [
+        "game/gui/main_menu_conceitual_2026.png",
+        "game/images/brands/granago_icon.png",
+        "game/images/cgs/final_equipe_startup.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only the tabletop in image 1, a 16:9 wide hand-drawn visual novel menu background. This is exactly the same place and moment after one completed internship. Preserve image 1 down to the pixel except for two sweet subtle souvenirs. Keep the exact framing, warm late-afternoon light, cityscape with bridge, sea and sunset, plants, sleeping black cat, backpack, map, books, bottle, pencil and illustrated style. Preserve the quiet left wall and the dark bare lower right corner. Nothing floating.\n1. Turn the laptop around on the tabletop so we see its outer charcoal-silver lid at a slight angle in the same spot, open and with a natural base. On the outside lid attach a single small bright die-cut white edged sticker of the EXACT purple wallet with lime green clasp and purple right arrow from reference 2, about one quarter the width of the laptop. Let the phone lie face-up on the table right beside the laptop. \n2. A SMALL keepsake landscape instant snapshot, white border, paperclipped to the top of the right page of the open spiral sketchbook, lying flat and in perspective, occupying about two-thirds the WIDTH of ONE page. It shows a tiny simplified impression of the four coworkers together in the celebration scene of image 3, same silhouettes, hair and clothing colors as the four people in order, faces indistinct. The people only exist inside this tiny memento. Keep arrows and sketchbook visible, same table arrangement. Fine linework, convincing perspective and contact shadows. No other changes whatsoever. NO people outside the tiny photo. NO text anywhere, no lettering, no menu or interface, no writing on photo, no extra objects."
+    },
+    {
+      "estudo": "Após as três rotas",
+      "referencias": [
+        "game/gui/main_menu_conceitual_2026.png",
+        "Estudo após Startup",
+        "game/images/brands/byebyefumo_icon.png",
+        "game/images/brands/compasso_icon.png"
+      ],
+      "prompt": "Use case: lighting-weather and object edit. Edit IMAGE 1, our hand-painted 16:9 widescreen game background, into a cozy, quietly celebratory blue-hour evening after all three internships. Keep precisely the same place, camera, layout, perspective, lines of hills and shoreline, campus buildings, island bridge and boats. Preserve the left quarter quiet dark teal wall and the bare dark tabletop corner at lower right for future game interface. Same plants and pink flowers, same backpack, city map, pencil, open spiral sketchbook with colored arrows, three little paper app mockups, green bottle, stacked books and phone. No person anywhere. \nThe sun just set. A band of coral and apricot light on horizon under luminous periwinkle-indigo evening sky. Little warm lights glowing in houses, campus and on bridge reflected on deep blue water. A single beautiful strand of warmly glowing practical bulb lights gently draped between the beams across the top edge of veranda among the flowers, golden pools of light on wooden table. The SAME black cat in same place on the ledge has woken and is now sitting upright with tail curled, back to us, looking out at the water, ears outlined in gold. Intimate and soft with beautiful rich painterly colors and crisp pencil linework.\nShow three distinct tangible internship mementos, modest sized but very readable. 1. On the LEFT page of the unfolded map near the backpack, lay a white plastic hospital ID badge with blue fabric lanyard, and the blue heart no-smoking symbol from image 3 printed neatly on the badge instead of writing or portrait. 2. Turn the laptop so its outer lid faces the viewer with the SAME purple and green wallet sticker on it as image 2. Use image 2 for that laptop arrangement only. 3. Lying on the right hand page of the open notebook, a silver split keyring with a short chain attached to a charming small ivory enamel corporate key fob carrying exactly the stepped dark plum line with two white and one copper dots from image 4. Clearly show the metallic ring and emblem, with contact shadows. No photo this time, only these three souvenirs. No extra decorative badges. No text, no captions, no legible writing, no UI, no border. Full bleed detailed 16:9 illustration."
+    }
+  ],
+  "subtitulo_das_opcoes_iniciais": "Escolhas, amizades e software",
+  "localizacao": "Caminhos relativos à raiz do projeto. As duas referências de estilo do grupo 3 foram lidas na cópia principal e não estão neste worktree.",
+  "referencias": [
+    [
+      "docs/itch/capa-1.8.0.png"
+    ],
+    [
+      "game/images/characters/joice/campus_positive.png",
+      "game/images/characters/joice/portrait.png",
+      "game/images/characters/joice/mesa_laugh.png",
+      "game/images/characters/joice/campus_laugh.png"
+    ],
+    [
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    [
+      "game/images/mapa/cidade_base.png",
+      "game/images/planos_g2/ladeira/laje/barco_dourada.webp",
+      "game/images/planos_g2/ladeira/casas_dourada.webp",
+      "game/images/planos_g2/ladeira/laje/cidade_dourada.webp"
+    ],
+    [
+      "game/images/evolucao/figurinos/emily_campo_positive.png"
+    ]
+  ],
+  "apoio": [
+    "game/images/bg/aterro_parque_tarde.png",
+    "game/images/favores/bg/orla_tarde.png",
+    "docs/arte/README.md",
+    "tools/arte/estilo_padrao.py"
+  ],
+  "preparo": "Cada grupo de referências corresponde a uma imagem, na ordem do prompt. Os grupos 2 a 4 foram reunidos em pranchas com Pillow. O grupo 5 só entra em A. Juntar o prompt comum, o da opção e o do letreiro com quebras de linha.",
+  "prompt_comum": "Use case: identity-preserve. Edit the first reference, our existing game cover, into a NEW polished full-bleed 63:50 landscape key illustration, 1408 x 1120. Keep the same game and the beauty, warmth, confident edges and vibrant depth of the first picture. Preserve the upper-left quiet DARK PETROL TEAL area (top 34% of height, left 65% of width) feathering into the scenery, just as on our original, framed by a thin fringe of sunlit leaves and hot pink bougainvillea at the top margin. This is a single continuous painting.\nReference 2 shows our Joice, match her exact adult face, almond brown eyes, strong brows, warm caramel complexion, very long dense black ringlets swept over one shoulder, loose curl along her cheek, silver hoops, heart pendant, short washed charcoal denim jacket, brown high neck top and blue jeans. She is 29. Reference 3 is for drawing style ONLY, don't copy those people. Hand drawn visual novel illustration, clean softly textured dark pencil outlines, proportionate adult figures, simple warm expressive faces with single catchlights and subtle cel shadows. No chibi, no generic anime, no realism. Reference 4 shows the game's Rio city map and hillside neighborhood and ferry (use as visual inspiration only, no map lines or collage). \nGolden hour from a lush Rio hillside veranda, dazzling late afternoon peach and gold clouds, sunlit emerald trees and colorful little stucco houses tumbling down to the curved waterfront, turquoise Guanabara Bay reflecting the bright sky, a single blue and white passenger ferry with a trailing wake, ONE unmistakable Sugarloaf with a small visible cable car actually hanging from its cables going to the lower Urca hill, and the tiny silhouette of Christ the Redeemer far away atop a SEPARATE distant Corcovado ridge. No repeated peaks, no bridge. A single charming grey pigeon on the parapet. \nBottom quarter: beautiful golden slanting shadows of leaves over a wooden tabletop in correct perspective. Only one of each item: a clearly visible smartphone face up with alternate green and white empty chat bubbles, an open slim laptop in three quarter view, an open spiral sketchbook with simple hand drawn mobile screen wireframes connected by arrows, yellow pencil and olive reusable water bottle. Ochre canvas backpack on the near chair lower left. These are the only trace of the player, never depict the player, no extra hands. Keep it uncluttered, natural, readable at small size. No loose papers or cat.",
+  "letreiros": {
+    "gerado": "Typeset the beautiful original title in the same place as image 1 in large creamy bold italic vintage serif lettering with a golden brush underline, subtle deep teal shadow. First line \"The Requirements\", bigger second line \"Whisperer\", smaller subtitle \"Escolhas, amizades e software\". Spell precisely, no other text.",
+    "sem_texto": "Very important: REMOVE ALL THE LETTERING OF THE ORIGINAL, leaving that beautiful dark teal zone blank for our typesetter. No marks there, no underline, absolutely NO TEXT anywhere, no logos or watermarks."
+  },
+  "exportacao": "Pillow 11.0.0, RGB, PNG otimizado. Mestre de 1386 × 1100 px e redução Lanczos para 630 × 500 px. Conferência também a 315 × 250 px.",
+  "opcoes": [
+    {
+      "id": "A",
+      "prompt": "Exactly TWO people: Joice, the main focus, is now STANDING prominently on the right third with her hair rising well into the warm sky, smiling directly at us with friendly open eyes, turned three quarters toward us, her right hand lifted near her shoulder in a casual welcoming little wave, five anatomically correct fingers, her other hand tucked inside her jeans pocket. She holds NOTHING. Emily (reference 5: dark straight high ponytail, tan skin, open sage shirt over cream tee) sits smaller at the table on the left BELOW the blank title space, looking up and smiling at Joice, resting her arms naturally behind her laptop. Leave the center view open between them for the bay, landmarks and ferry. Capture a moment of friendship, welcoming us into their conversation.",
+      "letreiro": "gerado",
+      "acabamento": "A prova sem texto recebeu o mesmo tratamento tipográfico de B. Na comparação, o letreiro gerado ficou mais próximo da capa de 1.8.0 e ganhou em legibilidade na miniatura.",
+      "mestre": "docs/itch/capa-2.0-a-mestre.png",
+      "final": "docs/itch/capa-2.0-a.png"
+    },
+    {
+      "id": "B",
+      "prompt": "Exactly ONE human in the whole scene: Joice. A fresh sweeping panoramic composition in which RIO is the star. Put Joice entirely at far right, sitting sideways half perched on the low wide stone parapet, cropped at the thighs, top of her curls 20% down, turning around to smile straight at us with warmth and lively open eyes. She gestures with a relaxed upturned open palm inviting us to join her and take in the panorama, her other hand braced naturally on the parapet by her hip. Anatomically accurate hands, five fingers. She holds NOTHING. No one else. Unobstructed broad luminous seascape with prominent sugarloaf, cable car, faraway Christ, ferry and colorful neighborhood all across left and middle between the blank title area and the tabletop. Flowers at the edges, golden rim light in curls, relaxed and inviting.",
+      "letreiro": "sem_texto",
+      "acabamento": "Recorte de 19 px à esquerda antes de ajustar ao mestre. Letras em creme com inclinação à direita e sombra verde-petróleo. Título em duas linhas com traço dourado sob Whisperer. Subtítulo acima do Corcovado para deixar a vista livre.",
+      "fontes": [
+        "game/fonts/lugares/YoungSerif-Regular.ttf",
+        "game/fonts/letreiros/Quicksand-Bold.ttf"
+      ],
+      "mestre": "docs/itch/capa-2.0-b-mestre.png",
+      "final": "docs/itch/capa-2.0-b.png"
+    }
+  ]
+}

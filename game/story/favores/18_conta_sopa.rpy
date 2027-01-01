@@ -35,7 +35,7 @@ init python:
     SOPA_PECAS = (
         ("sessenta", _("sessenta"), _("Recusado: aqui só entra número."), "ajuda",
          (_("Por extenso ela não quer nem saber."), _("Nem por extenso? Que exigente.")), "palavra"),
-        ("reais", _("60 reais"), _("Recusado: só o número, sem a palavra."), "guto", _("Essa é a do Rafa. Agora ela não engole."), "misturado"),
+        ("reais", _("60 reais"), _("Recusado: só o número, sem a palavra."), "guto", _("Essa é a do [NOME_NPC_ROOMMATE]. Agora ela não engole."), "misturado"),
         ("caro", _("caro"), _("Recusado: aqui só entra número."), "guto", _("Caro está mesmo. Mas ela quer saber quanto."), "palavra"),
         ("gas", _("nota do gás: 80"), _("Aceito: 80 é número. Mas a contagem avisou: 4 contas esperadas, 3 somadas. Falta: gás."), "ajuda",
          (_("A célula caiu nessa. Aí a contagem deu falta do gás."), _("A célula caiu direitinho! Quem te pegou foi a contagem.")), "contagem"),
@@ -100,7 +100,7 @@ init python:
 
     def sopa_segue_mouse(st, at, texto, tam):
         x, y = renpy.get_mouse_pos()
-        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
+        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, font=gui.interface_text_font, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
         return Transform(etiqueta, pos=(x + 14, y + 10)), 0
 
     # Lugares à mesa: sem Joice e com ela. Todos ficam atrás do móvel, que esconde a cadeira e a borda da pose.
@@ -113,22 +113,22 @@ init python:
         return planos_pessoa(*SOPA_LUGARES[bool(store.sopa_joice_aqui)][quem])
 
     def sopa_mesa(guto, lia=None, joice=None, rafa=False):
-        """Corta para a mesa. A transição é corte_g1: as mesmas pessoas mudam de pose."""
+        """Corta para a mesa. A transição é corte_de_plano: as mesmas pessoas mudam de pose."""
         trio_tela()
         g2_some()
         g3_plano("favor_cozinha_mesa_g3")
         if rafa:
-            renpy.show("npc_roommate neutral", at_list=[sopa_lugar("rafa")])
+            config.show("npc_roommate neutral", at_list=[sopa_lugar("rafa")])
         sopa_mesa_pose(guto, lia, joice)
 
     def sopa_mesa_pose(guto=None, lia=None, joice=None):
         """Troca só as poses pedidas. A de Joice é ignorada quando ela não veio."""
         if lia:
-            renpy.show("favor_lia " + lia, at_list=[sopa_lugar("lia")], zorder=1)
+            config.show("favor_lia " + lia, at_list=[sopa_lugar("lia")], zorder=1)
         if joice and store.sopa_joice_aqui:
-            renpy.show("joice " + joice, at_list=[sopa_lugar("joice")], zorder=2)
+            config.show("joice " + joice, at_list=[sopa_lugar("joice")], zorder=2)
         if guto:
-            renpy.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=3)
+            config.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=3)
 
     def sopa_fundo(nome):
         """Troca só o fundo: o da cozinha volta como o chamador deixou."""
@@ -359,7 +359,7 @@ label favor_conta_sopa_procurar:
 
     # Corta para a mesa. A cadeira da esquerda fica vazia: é o lugar da planilha.
     $ sopa_mesa("mesa_thinking")
-    with corte_g1
+    with corte_de_plano
     $ trio_tela("planilha_sopa", "erro")
     $ cam25_foco(0.62, 0.34, z=1.06, t=2.6)
     favor_guto "Olha só: mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50."
@@ -451,7 +451,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Olha aí, eu faço igualzinho à minha avó. Copiei a conta errada dela também."
     $ cg_retirar(animar=False)
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.50, 0.32, z=1.14, t=2.4)
     if sopa_joice_aqui:
         "{i}[NOME_FAVOR_LIA] passa a folha para [NOME_JOICE] conferir a soma e deixa o lápis do seu lado.{/i}"
@@ -466,7 +466,7 @@ label favor_conta_sopa_procurar:
             favor_guto "Escreve comigo! Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa."
     $ trio_tela("planilha_sopa", "certa")
     $ cam25_foco(0.55, 0.34, z=1.06, t=2.0)
-    "{i}Você mostra onde a soma termina, e ele puxa a fórmula até pegar a coluna inteira. O total vira 480 e dá 60 para cada um, igual ao papel.{/i}"
+    "{i}Você mostra onde a soma termina. [NOME_FAVOR_GUTO] estende a seleção até a quarta linha, a do gás. O total vira 480 e dá 60 para cada um, igual ao papel.{/i}"
     $ sopa_mesa_pose("mesa_positive", "mesa_conta_positive", "mesa_conta_positive")
     favor_guto "Vou deixar uma linha vazia dentro da soma, pra próxima coisa que eu esquecer."
     if sopa_joice_aqui:
@@ -478,6 +478,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Esse papel eu vou guardar. Ninguém nunca tinha sentado pra fazer conta comigo. Obrigado, de verdade."
     call convivencia_trocar_contato("favor_lia") from _favor_conta_sopa_contato_lia
     $ favor_retornar("conta_sopa", "preparar")
+    $ rw_app_apresentar("conta_sopa", cel_rota(), cel_semana())
     return True
 
 
@@ -498,14 +499,14 @@ label favor_conta_sopa_chamar:
             $ favor_escolher("conta_sopa", "chamou", "voce_conta")
             favor_guto "Combinado. Se eu começar a falar de queijo, me cutuca."
     show favor_lia neutral at sopa_lugar("rafa")
-    with g2_entra
+    with dissolve
     $ cam25_foco(0.60, 0.32, z=1.08, t=2.0)
     favor_lia "Se for pra cozinhar, ninguém me avisou. Se for pra ouvir, tem pão no armário."
     "{i}[NOME_FAVOR_LIA] fecha o armário, põe o pão na mesa, pega a folha da conta e puxa a cadeira do seu lado.{/i}"
     hide favor_lia
-    with g2_entra
+    with dissolve
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     if chat_pessoa_conhecida("favor_lia"):
         # O que quem joga fez no jantar dela.
@@ -524,7 +525,7 @@ label favor_conta_sopa_chamar:
                 favor_guto "Ouvir e não me deixar pedir desculpa. Só isso!"
             "Para fazer conta. A faca pode ficar na gaveta.":
                 $ favor_escolher("conta_sopa", "apresentou", "conta")
-                favor_guto "A conta a gente já fez. Falta eu conseguir contar."
+                favor_guto "A conta a gente já fez. Agora falta eu criar coragem de contar."
     if joice_conhece():
         call favor_conta_sopa_chamar_joice from _favor_conta_sopa_chamar_joice
     if sopa_joice_aqui:
@@ -545,32 +546,32 @@ label favor_conta_sopa_chamar_joice:
             $ papo_responder("joice", "joice_conta_sopa:eu", _("Corre aqui na cozinha, é urgente"))
             call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem_vago
             show joice portrait at retrato_remoto
-            joice "(mensagem) O que houve?? Alguém se machucou?"
+            joice "(mensagem) o que houve?? Alguém se machucou?"
             $ papo_guardar("joice", "joice_conta_sopa:2")
             "{i}Você responde que não, que é a conta da sopa.{/i}"
-            $ papo_responder("joice", "joice_conta_sopa:eu2", _("Não! É a conta da sopa"))
-            joice "(mensagem) Que susto! Tô entrando na aula agora. Depois vc me conta"
+            $ papo_responder("joice", "joice_conta_sopa:eu2", _("não! É a conta da sopa"))
+            joice "(mensagem) que susto! Tô entrando na aula agora. Depois vc me conta"
             $ papo_guardar("joice", "joice_conta_sopa:3")
             hide joice
             favor_lia "Urgente é incêndio. Vamos nós três mesmo."
             return
         "Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero":
             $ favor_escolher("conta_sopa", "convite_joice", "claro")
-            $ papo_responder("joice", "joice_conta_sopa:eu", _("O Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem?"))
+            $ papo_responder("joice", "joice_conta_sopa:eu", _("o Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem ajudar a gente?"))
         "Ficar só vocês três":
             $ favor_escolher("conta_sopa", "convite_joice", "nenhum")
             favor_guto "Nós três, então. Menos gente pra me ver gaguejar."
             return
     call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Sinceridade é comigo mesmo kkk Tô na padaria aqui da rua. Levo pão?"
+    joice "(mensagem) sinceridade é cmg mesmo kkk tô na padaria aqui da rua. Levo pão?"
     $ papo_guardar("joice", "joice_conta_sopa:2")
     hide joice
     favor_guto "Diz que sim! Pão é sempre sim."
     favor_lia "O do armário é de ontem. Deixa ela trazer."
     $ sopa_chega_joice("preparar")
     $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     "{i}Dez minutos depois, [NOME_JOICE] deixa um saco de pão na pia. [NOME_FAVOR_LIA] passa a folha da conta para ela e abre espaço na mesa.{/i}"
     if guto_conhece_joice():
@@ -620,13 +621,13 @@ label favor_conta_sopa_caminho:
             $ favor_escolher("conta_sopa", "encontro_joice", "claro")
             show joice campus_laugh at planos_pessoa(1130, 1240, 0.78)
             joice "Olhar de fora e dar palpite? Vamos! O pão eu já tenho."
-            $ sopa_chega_joice("retorno")
+            $ sopa_joice_aqui = True
         "Vou ali na cozinha e já volto. Boa aula!":
             $ favor_escolher("conta_sopa", "encontro_joice", "nenhum")
             joice "Boa cozinha! Se sobrar sopa, eu passo na volta."
     $ cam25_sai(0)
     hide joice
-    with g2_entra
+    with dissolve
     $ sopa_fundo(" ".join(("bg",) + (fh_cena_antes["bg"] or ("favor_republica_cozinha",))))
     return
 
@@ -639,7 +640,7 @@ label favor_conta_sopa_conferir:
     with corte_de_plano
     $ cam25_foco(0.38, 0.28, z=1.08, t=2.6)
     favor_guto "Entra, entra! A planilha aprontou de novo. Te chamei porque você já conhece a peça."
-    favor_guto "A parte boa é que todo mundo pagou os trinta! O Rafa pagou com uma figurinha chorando, mas pagou."
+    favor_guto "A parte boa é que todo mundo pagou os trinta! O [NOME_NPC_ROOMMATE] pagou com uma figurinha chorando, mas pagou."
     # A resposta de quem joga sobre já ter pagado por todo mundo.
     if favor_historia_valor("conta_sopa", "pagou") == "cobro":
         favor_guto "E eu cobrei com a sua figurinha! Funcionou melhor que o meu texto."
@@ -653,7 +654,7 @@ label favor_conta_sopa_conferir:
 
     # Rafa fica de pé, atrás das cadeiras, com cara de inocente.
     $ sopa_mesa("mesa_thinking", "mesa_conta_neutral", "mesa_conta_neutral", rafa=True)
-    with corte_g1
+    with corte_de_plano
     if sopa_joice_aqui:
         "{i}[NOME_JOICE] veio com você e põe o pão na mesa. [NOME_FAVOR_LIA] já está lá e entrega a ela a conta do papel.{/i}"
         if not guto_conhece_joice():
@@ -661,6 +662,8 @@ label favor_conta_sopa_conferir:
             favor_guto "Prazer, Joice! Tem, e olha que a sopa dá menos trabalho."
             $ guto_joice_apresentados = True
         call sopa_apresenta_lia from _favor_conta_sopa_apresenta_lia_retorno
+        # Só agora ela e o colega de casa se conhecem.
+        $ sopa_chega_joice("retorno")
         if sopa_com_joice("preparar"):
             favor_lia "Igual da outra vez, então. Quem entende de planilha senta aqui na frente."
     else:
@@ -688,7 +691,7 @@ label favor_conta_sopa_conferir:
         "Pedir no grupo que todo mundo digite com cuidado":
             $ favor_escolher("conta_sopa", "trava", "aviso")
             $ trio_tela("planilha_sopa", "celular")
-            "{i}O aviso vai para o grupo. Rafa responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}"
+            "{i}O aviso vai para o grupo. [NOME_NPC_ROOMMATE] responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}"
             npc_roommate "Eu digitei com muito cuidado."
             favor_guto "O pior é que digitou mesmo."
             $ trio_tela("planilha_sopa", "trava")
@@ -740,7 +743,7 @@ label favor_conta_sopa_conferir:
     $ trio_tela("planilha_sopa", "trava")
     "{i}Antes de fechar, você pede para refazer aquele primeiro mês do papel. Se a mudança estragou alguma coisa que já funcionava, é ali que aparece. Dá 60.{/i}"
     $ sopa_mesa_pose("mesa_thinking", "mesa_conta_neutral", "mesa_conta_neutral")
-    favor_guto "Ah, então o papel não era só pra achar o erro? Mexeu na planilha, tem que fazer a conta dele de novo."
+    favor_guto "Ah, pera, então eu guardo aquele papel? Toda vez que eu mexer na planilha eu faço de novo a conta daquele mês pra comparar?"
     $ rw_audio_direct("calma")
     $ sopa_mesa_pose("mesa_positive")
     $ cam25_foco(0.50, 0.30, z=1.14, t=2.2)
@@ -754,7 +757,7 @@ label favor_conta_sopa_conferir:
         "Abóbora com gengibre.":
             $ favor_escolher("conta_sopa", "sopa", "abobora")
             npc_roommate "Gengibre na sopa? Eu voto contra!"
-            favor_guto "Você paga com figurinha, Rafa, você não vota. Vai ser abóbora com gengibre!"
+            favor_guto "Você paga com figurinha, [NOME_NPC_ROOMMATE], você não vota. Vai ser abóbora com gengibre!"
         "A do queijo que você cortou.":
             $ favor_escolher("conta_sopa", "sopa", "queijo")
             favor_guto "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa."
@@ -786,7 +789,7 @@ label favor_conta_sopa_regras:
     if favor_historia_valor("conta_sopa", "sopa") == "ervilha":
         favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua ervilha acabou antes do gás, e o povo ficou discutindo quem paga."
     elif favor_historia_valor("conta_sopa", "sopa") == "abobora":
-        favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o Rafa até repetiu, e o povo ficou discutindo quem paga."
+        favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o [NOME_NPC_ROOMMATE] até repetiu, e o povo ficou discutindo quem paga."
     elif favor_historia_valor("conta_sopa", "sopa") == "queijo":
         favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua sopa acabou, o queijo foi primeiro, e o povo ficou discutindo quem paga."
     else:
@@ -813,7 +816,7 @@ label favor_conta_sopa_regras:
                 $ cam25_foco(0.74, 0.24, z=1.08, t=1.8)
                 favor_lia "Li tudo. Aprendi o sinal de igual. Agora, quem paga, que é bom, nada."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
+            "{i}Vocês deixam a fórmula na planilha. Na primeira aba, escrevem que quem avisa até terça não paga. Se duas pessoas avisarem a tempo, as outras seis dividem os 480. Dá 80 para cada uma.{/i}"
         "‘Em caso de dúvida, falar com o Guto’":
             $ favor_escolher("conta_sopa", "regra", "perguntar")
             $ trio_tela("planilha_sopa", "perguntar")
@@ -821,7 +824,7 @@ label favor_conta_sopa_regras:
             $ cam25_foco(0.56, 0.26, z=1.08, t=1.8)
             favor_guto "Uma vez meu telefone tocou onze vezes enquanto eu fazia a janta! Eu atendi todas. Queimei o alho."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
+            "{i}No lugar do telefone, entra a regra. Quem avisa até terça não paga. Se os dois avisos chegarem até lá, ficam seis pessoas para dividir os 480, a 80 por pessoa.{/i}"
     show favor_lia alternativo_explicando at g1_pe(1640, 0.58)
     favor_lia "Se tá escrito, ninguém vem me perguntar. Gostei!"
     $ trio_tela()
@@ -837,7 +840,7 @@ label favor_conta_sopa_regras:
             favor_guto "Falou de uma vez, sem gaguejar! Você fala isso todo dia, né?"
         "Tem, um nome comprido. Mas é isso aí: combinar antes como a gente vai saber se deu certo.":
             $ favor_escolher("conta_sopa", "nome", "explicado")
-            favor_guto "Fala o nome comprido! Eu gosto de impressionar o Rafa."
+            favor_guto "Fala o nome comprido! Eu gosto de impressionar o [NOME_NPC_ROOMMATE]."
             "{i}Você diz: critério de aceitação.{/i}"
     show favor_guto alternativo_explicando at g1_pe(1270, 0.62)
     favor_guto "Critério de aceitação... Vou usar quando alguém disser que lavou a panela."

@@ -42,7 +42,6 @@ init python:
 label almoco_sonia:
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("saude_npc_recepcao"), renpy.music.get_playing()
-    play music music_coffee_break_friendly fadein 1.0
     $ cam25_sai(0)
     $ set_time(12, 55)
     scene bg refeitorio_tarde_perto
@@ -54,7 +53,7 @@ label almoco_sonia:
     $ cam25_sai(0)
     scene bg refeitorio_almoco_sonia
     show saude_npc_recepcao neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     "{i}[NOME_DEVELOPER_REQUIREMENTS] mal pousa a bandeja e sai para atender uma ligação. Ficam você, [NOME_SAUDE_NPC_RECEPCAO] e o arroz.{/i}"
     show saude_npc_recepcao thinking
     saude_npc_recepcao "Esse arroz tá bom, mas é só arroz. No domingo eu faço risoto lá em casa, e ninguém deixa nem um grão na panela."
@@ -98,25 +97,24 @@ label encontro_sonia:
         return
     call mensagem_recebida_entrada("joice") from _encontro_sonia_msg
     show joice portrait at retrato_remoto
-    joice "(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc"
+    joice "(mensagem) meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc"
     $ papo_guardar("joice", "chega:joice_risoto")
-    joice "(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você."
+    joice "(mensagem) quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra vc"
     $ papo_guardar("joice", "joice_risoto:2")
     hide joice
     menu (tipo="conversa"):
         "Dizer que pode e ir para lá":
-            $ papo_responder("joice", "joice_risoto:eu", _("Pode! Tô indo pra lá"))
+            $ papo_responder("joice", "joice_risoto:eu", _("pode! Tô indo pra lá"))
         "Dizer que hoje não dá":
-            $ papo_responder("joice", "joice_risoto:eu", _("Hoje não dá"))
+            $ papo_responder("joice", "joice_risoto:eu", _("hoje não dá"))
             show joice portrait at retrato_remoto
-            joice "(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão"
+            joice "(mensagem) tranquilo, vou de pão hj. Amanhã eu resolvo o fogão"
             $ papo_guardar("joice", "joice_risoto:3")
             hide joice
             return
 
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("joice", "saude_npc_recepcao"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     # Ela ao fundo, junto do fogão; Sônia entra por perto da câmera.
     scene bg favor_republica_cozinha_noite
@@ -124,7 +122,12 @@ label encontro_sonia:
     with fade
     joice "Eu segui tudo e virou parede! A colher fica em pé no meio da panela. Sozinha!"
     "{i}A receita está presa na geladeira, em letra de forma, num papel de rascunho do ambulatório. No verso, Sônia deixou o telefone: ‘Se der errado, me chama.’{/i}"
-    "{i}Você manda uma foto da panela. A resposta vem logo: ‘Estou saindo do balcão. Passo aí.’{/i}"
+    menu (tipo="conversa"):
+        "O número está no verso da receita."
+        "Ligar e deixar no viva-voz":
+            call ligacao_sonia_s7 from _encontro_sonia_ligacao
+        "Mandar uma foto da panela":
+            "{i}Você manda uma foto da panela. A resposta vem logo: ‘Estou saindo do balcão. Passo aí.’{/i}"
     show saude_npc_recepcao retorno_neutral at visita_entra(1390, 1395, 0.86)
     "{i}[NOME_SAUDE_NPC_RECEPCAO] chega ainda de crachá.{/i}"
     saude_npc_recepcao "Boa noite. Cadê a panela?"
@@ -181,7 +184,7 @@ label encontro_sonia:
     scene bg cozinha_risoto_noite
     show joice casa_thinking at planos_pessoa(640, 1235, 0.78)
     show saude_npc_recepcao retorno_positive at planos_pessoa(1290, 1235, 0.78)
-    with corte_com_gente
+    with corte_de_plano
     saude_npc_recepcao "Agora sim! A colher caiu."
     show joice casa_positive
     joice "Hum... Tá. Agora eu entendi por que você quis passar isso adiante."
@@ -196,7 +199,7 @@ label encontro_sonia:
         "O que entra na primeira linha da receita nova?"
         "‘Antes de começar, confira se você tem’, com o arroz, o caldo quente e a medida":
             saude_npc_recepcao "Isso. É que nem documento, melhor saber antes de entrar na fila."
-        "‘Testada por alguém que nunca tinha feito’, com o nome de [NOME_JOICE]":
+        "‘Testada por alguém que nunca tinha feito’, com o nome da [NOME_JOICE]":
             show joice casa_positive
             joice "Meu nome numa receita! Minha avó vai pedir pra ver a panela antes de acreditar."
             saude_npc_recepcao "E embaixo bota o que precisa ter em mãos, que nome não esquenta caldo."
@@ -211,14 +214,36 @@ label encontro_sonia:
 # -------------------------------
 # STARTUP: oitenta letras, com Vinícius
 # -------------------------------
+# Ele chamou pessoalmente, porque o celular já tinha três conversas na semana.
+default st_loja_ao_vivo = False
+
 label encontro_vinicius:
     $ time_at_least(18, 50)
+    if not recados_cabe("loja"):
+        $ st_loja_ao_vivo = True
+        if game_hour >= 20:
+            "{i}Você ainda está na escada do casarão, de mochila nas costas, quando [NOME_ST_CEO] chama lá de cima.{/i}"
+        else:
+            "{i}Você já está com a mochila nas costas quando [NOME_ST_CEO] aparece do lado da mesa.{/i}"
+        show st_ceo neutral at st_lugar("perto")
+        with dissolve
+        st_ceo "Ainda bem que eu te peguei! Dá um pulo aqui no fundo? Tô brigando pra fazer o texto caber em 80 caracteres."
+        menu (tipo="conversa"):
+            "Voltar e ver a briga de perto":
+                "{i}Ele volta pro fundo do coworking, já ensaiando em voz alta. Você larga a mochila e vai atrás.{/i}"
+                hide st_ceo
+                jump encontro_vinicius_briga
+            "Dizer que hoje não dá":
+                st_ceo "Tranquilo! Amanhã eu tento cortar mais umas letras desse texto. Descansa."
+                hide st_ceo
+                with dissolve
+                return
     # Num dos caminhos a cena já disse que você foi embora: o recado chega na escada.
     if game_hour >= 20:
         "{i}Você ainda está na escada do casarão, de mochila nas costas, quando o celular vibra outra vez.{/i}"
     call mensagem_recebida_entrada("st_ceo") from _encontro_vinicius_msg
     show st_ceo portrait at retrato_remoto
-    st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres."
+    st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô aqui brigando pra fazer o texto caber em 80 caracteres"
     $ papo_guardar("st_ceo", "chega:st_s7_loja")
     hide st_ceo
     menu (tipo="conversa"):
@@ -227,14 +252,14 @@ label encontro_vinicius:
         "Dizer que hoje não dá":
             show st_ceo portrait at retrato_remoto
             $ papo_responder("st_ceo", "st_s7_loja:eu", _("Hoje não dá, já tô indo pra casa"))
-            st_ceo "(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa."
+            st_ceo "(mensagem) Tranquilo! Amanhã eu tento cortar mais umas letras desse texto. Descansa"
             $ papo_guardar("st_ceo", "st_s7_loja:2")
             hide st_ceo
             return
 
+label encontro_vinicius_briga:
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("st_ceo"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     # Ele fala sozinho lá no fundo; a câmera só chega perto quando ele percebe você.
     $ time_at_least(19, 10)
@@ -247,13 +272,17 @@ label encontro_vinicius:
     "{i}Da porta, você pergunta se isso é um xampu.{/i}"
     show st_ceo neutral at st_lugar("longe")
     $ cam25_foco(0.34, 0.40, 1.20, t=2.2)
-    st_ceo "Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
+    if st_loja_ao_vivo:
+        # Ele acabou de chamar você: não cumprimenta de novo.
+        st_ceo "É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
+    else:
+        st_ceo "Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu!"
     "{i}Você trabalha no GranaGo há sete semanas. Só por esse texto, não saberia dizer o que ele faz.{/i}"
     st_ceo "Se você, que conhece o app, não entendeu, imagina quem nunca viu! Senta aí. Quer água? Só tem água."
     $ cam25_sai(0)
     scene bg startup_mesa_visita_noite
     show st_ceo mesa at st_lugar("sentada")
-    with corte_com_gente
+    with corte_de_plano
     st_ceo "E ainda passou do limite. São oitenta e nove caracteres pra não dizer nada."
     hide screen loja_frase
     "{i}Você olha a etiqueta da mochila. Ninguém escreveu ali ‘peça que potencializa a sua jornada’. Está escrito ‘algodão’.{/i}"
@@ -306,23 +335,22 @@ label encontro_kaua:
     $ time_at_least(18, 50)
     call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg
     show co_dev portrait at retrato_remoto
-    co_dev "(mensagem) Já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião"
+    co_dev "(mensagem) vc já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião kkk"
     $ papo_guardar("co_dev", "chega:co_s7_pato")
     hide co_dev
     menu (tipo="conversa"):
         "Descer para o café":
-            $ papo_responder("co_dev", "co_s7_pato:eu", _("Tô descendo"))
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("tô descendo"))
         "Mandar um abraço para o pato e ir para casa":
             show co_dev portrait at retrato_remoto
-            $ papo_responder("co_dev", "co_s7_pato:eu", _("Já tô indo pra casa. Abraço pro pato"))
-            co_dev "(mensagem) O pato agradece. Descansa."
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("já tô indo pra casa. Abraço pro pato"))
+            co_dev "(mensagem) o pato agradece! Vai descansar"
             $ papo_guardar("co_dev", "co_s7_pato:2")
             hide co_dev
             return
 
     $ renpy.dynamic("enc_antes", "enc_musica")
     $ enc_antes, enc_musica = encontro_comecar("co_dev"), renpy.music.get_playing()
-    play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     $ time_at_least(19, 10)
     scene bg cafe_torre_terreo_noite

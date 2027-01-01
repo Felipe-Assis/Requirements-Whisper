@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ConvivenciaTests(unittest.TestCase):
     def setUp(self):
-        self.store = SimpleNamespace(im_semana_atual=6, im_bloco_atual="principal",
+        self.store = SimpleNamespace(im_semana_atual=6, im_bloco_atual="principal", im_local="mesa",
                                      convivencia_memoria={}, convivencia_assuntos={}, convivencia_visitas={}, favores_itens={}, chat_conhecidos_semana={},
                                      chat_conhecidos=set(), contacts=set(), npc_encontros={}, registros=set())
         self.favores = {}
@@ -22,8 +22,12 @@ class ConvivenciaTests(unittest.TestCase):
                    "favor_convivencia_ocupados": lambda semana: self.ocupados,
                    "chat_pessoa_conhecida": lambda cid: cid in self.store.chat_conhecidos or cid in self.store.contacts,
                    "current_route": lambda: "saude",
+                   "_im_minutos_do_dia": lambda: 16 * 60, "im_trajeto": lambda de, para: {"minutos": 15},
+                   # Todo lugar aberto e nenhum assunto pendente: a retomada é provada em game/tests/evo_gente.rpy.
+                   "im_poi": lambda poi: {"id": poi}, "im_dados": lambda semana: {}, "gente_assunto_pendente": lambda cid: False,
                    "FAVORES_PESSOAS": {"favor_nina": {"etapas": ("preparar", "continuidade")}},
                    "FAVORES_BLOCOS": ("principal", "legado")}
+        load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/data/convivencia.rpy", self.ns)
         load_init("game/logic/convivencia.rpy", self.ns)
 
@@ -187,7 +191,7 @@ class ConvivenciaTests(unittest.TestCase):
         self.ns.update({
             'localidades_conteudo_limpar': lambda: None,
             'im_poi_bg': lambda *args: 'favor_cine_foyer',
-            'renpy': SimpleNamespace(scene=lambda: None, show=lambda *args: None),
+            'renpy': SimpleNamespace(scene=lambda: None, show=lambda *args, **k: None, has_image=lambda *args, **k: False),
             'cenario_servico_mostrar': lambda: None,
             'favor_locais': lambda semana: {},
             'localidades_conteudo_mostrar': lambda *args: mostrados.append(('conteudo', args)),
@@ -729,9 +733,9 @@ class ConvivenciaTests(unittest.TestCase):
             "guto_cine": ("Hoje quem escolheu a sessão", "Mandar um áudio pro grupo errado"),
             "lia_praca": ("Saí da cozinha e passei uma hora inteira", "E você, tá passeando ou só cortando caminho"),
             "celina_praca": ("Se você ouvir um estalo, hoje é o banco da", "Vou ficar mais um pouco aqui."),
-            "nara_aterro": ("A sombra muda mais rápido do que eu desenho.", "Eu gosto de desenhar uma coisa que não vai pra vitrine"),
+            "nara_aterro": ("A sombra anda mais rápido do que a minha mão.", "Eu gosto de desenhar uma coisa que não vai pra vitrine"),
             "antonio_orla": ("Se você veio pedir uma série de exercícios", "Uma sobra muito bem tratada"),
-            "antonio_cafe": ("Tô montando uma lista de músicas", "Uma música calma para desacelerar"),
+            "antonio_cafe": ("Tô montando uma lista de músicas", "Põe uma bem calma no fim, pra ir relaxando"),
             "bento_aterro": ("Hoje eu saí de bobeira", "É o pedaço que não tem rua pra atravessar"),
         }
         for eid, fragmentos in esperado.items():

@@ -304,15 +304,16 @@ init 20 python:
                 continue
             if text != renpy.substitute(cue["text"]):
                 continue
-            if cue["event"] == "day_end":
-                rw_audio_feedback("fim_dia")
-                rw_player_pause(end_day=True)
-                for channel in ("rw_ambience", "rw_atmosphere"):
-                    renpy.music.stop(channel=channel, fadeout=1.)
-            else:
-                rw_audio_ui("travel_arrive")
+            rw_audio_ui("travel_arrive")
             rw_audio_log("transition", cue["event"])
             return
+
+    def rw_audio_fim_do_dia():
+        """A semana fecha: o toque de fim do dia, e a música e o lugar silenciam."""
+        rw_audio_feedback("fim_dia")
+        rw_player_pause(end_day=True)
+        for channel in ("rw_ambience", "rw_atmosphere"):
+            renpy.music.stop(channel=channel, fadeout=1.)
 
     def rw_audio_character(event, interact=True, what=None, rw_audio_character=None, **kwargs):
         if event != "begin" or not interact or not rw_audio_allowed():
@@ -320,13 +321,19 @@ init 20 python:
         cid = rw_audio_character
         text = _rw_audio_re.sub(r"\{[^}]*\}", "", what or "").strip()
         key = (renpy.get_filename_line(), cid, text)
+        # Ao fechar Objetos desta sala, a mesma fala volta por from_current.
         if store.rw_audio_last_voice == key:
+            store._rw_voz_repetida = renpy.get_translation_identifier()
             return
+        store._rw_voz_repetida = None
         store.rw_audio_last_voice = key
         store.rw_audio_line += 1
         # Efeitos narrados têm ação e fonte explícitas; não saem de getters/UI.
         rw_audio_scene_sfx(cid, text, renpy.get_filename_line()[0])
         rw_audio_scene_transition(cid, text, renpy.get_filename_line()[0])
+        # Uma reação explícita no canal de voz teria prioridade sobre auto_voice.
+        if _preferences.language is not None or rw_voz_auto(renpy.get_translation_identifier()):
+            return
         reaction = rw_audio_reaction(text) if cid else None
         if cid == "st_mentora" and text.startswith("Ah, assim não vale"):
             reaction = "risada_contida"
@@ -546,11 +553,20 @@ init 20 python:
         # O plano próximo da festa é a mesma sala.
         bg = {"bg compasso_escritorio_festa_bolo": "bg compasso_escritorio_festa"}.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
-        alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+        alias = {"bg torre_vertice_exterior_manha": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_tarde": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+                 "bg republica_exterior_tarde": "bg republica_exterior_manha",
+                 "bg startup_terraco_poente": "bg startup_terraco_dia",
+                 "bg casarao_exterior_manha": "bg republica_exterior_manha",
+                 "bg casarao_exterior_tarde": "bg republica_exterior_manha",
+                 "bg casarao_exterior_noite": "bg republica_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",
                  "bg fachada_instituto_noite": "bg fachada_instituto_tarde",
                  "bg empresa_cafe_tarde_balcao": "bg empresa_cafe_tarde",
                  "bg refeitorio_tarde_perto": "bg refeitorio_tarde_ocupado",
+                 "bg onibus_noite_vermelho": "bg cidade_onibus_janela_chuva",
+                 "bg transicao_onibus_noite": "bg cidade_onibus_janela_chuva",
                  "bg torre_reuniao_mesa": "bg torre_reuniao_dia"}.get(bg, bg)
         binding = RW_AUDIO["bindings"].get(alias)
         if not binding:
@@ -621,6 +637,50 @@ init 20 python:
     def rw_audio_ambiente_local(path):
         return path in (RW_AUDIO_ASSETS["ambience"][k] for k in
                         ("ladeira", "sala_robo", "padaria", "campo_sabado", "pia_louca"))
+
+    def rw_audio_telas(tags, foto_pelo_app=False):
+        # A troca de página ou de fase não fecha e reabre o mesmo aparelho ou jogo.
+        grupos = set()
+        # foto_capturar faz uma interação sem telas antes de desenhar o visor.
+        if foto_pelo_app:
+            grupos.add("celular")
+        for tag in tags:
+            if tag == "joguinhos":
+                grupos.add("celular" if hasattr(store, "cel_direto") else "atividade")
+            elif tag in ("celular_inicio", "contacts", "chat_with_backend", "app_notas", "app_fotos"):
+                # A câmera também abre Notas diretamente, fora de celular_abrir.
+                grupos.add("celular")
+            elif tag.startswith("app_"):
+                grupos.add("celular" if hasattr(store, "cel_direto") else "notebook")
+            elif tag in ("agenda_semanal", "joice_caderno", "av_documento_tela", "artefatos_vivos_tela",
+                         "aprendizagem_oficina_orientacao", "escrita_evidencias_tela", "joice_previa_projeto"):
+                grupos.add("papel")
+            elif tag.startswith(("jl_", "jc_", "robo_")) or tag in (
+                    "mj_tela", "sa_oficina_cadastro_tela", "co_oficina_farol", "co_limite_tela",
+                    "st_gastos_tela", "st_interface_tela", "projeto_painel", "planejamento_quadro",
+                    "escrita_input", "escrita_revisao", "escrita_exemplo"):
+                grupos.add("atividade")
+            else:
+                grupos.add(tag)
+
+        sons = (("objeto_uso", "item_inspect", "ui_back"), ("papel", "document_open", "document_close"),
+                ("atividade", "ui_tab", "ui_back"), ("celular", "ui_tab", "ui_back"),
+                ("notebook", "notebook_open", "notebook_close"), ("inventory", "bag_open", "bag_close"),
+                ("im_mapa", "map_open", "map_close"))
+        anterior = store.rw_audio_screens
+        atual = tuple(nome for nome, _, _ in sons if nome in grupos)
+        if atual == anterior:
+            return
+        store.rw_audio_screens = atual
+        if anterior is None or not rw_audio_allowed():
+            return
+        # Um gesto, um som. Se uma tela substitui outra, prevalece a que entrou.
+        for nome, abrir, _ in sons:
+            if nome in atual and nome not in anterior:
+                return rw_audio_ui(abrir)
+        for nome, _, fechar in sons:
+            if nome in anterior and nome not in atual:
+                return rw_audio_ui(fechar)
 
     def rw_audio_tick():
         if not hasattr(store, "rw_audio_context"):
@@ -703,13 +763,7 @@ init 20 python:
                 elif renpy.music.get_playing(channel="rw_atmosphere"):
                     renpy.music.stop(channel="rw_atmosphere", fadeout=.6)
             store.rw_audio_context = context
-        screens = tuple(name for name in ("inventory_screen", "notebook_registros", "im_mapa", "objeto_uso") if renpy.get_screen(name))
-        previous = store.rw_audio_screens
-        store.rw_audio_screens = screens
-        if previous is not None and rw_audio_allowed():
-            for screen, opening, closing in (("inventory_screen", "bag_open", "bag_close"), ("notebook_registros", "notebook_open", "notebook_close"), ("im_mapa", "map_open", "map_close"), ("objeto_uso", "item_inspect", "ui_back")):
-                if (screen in screens) != (screen in previous):
-                    rw_audio_ui(opening if screen in screens else closing)
+        rw_audio_telas(renpy.get_showing_tags("screens", sort=True), getattr(renpy.context(), "foto_pelo_app", False))
         achievements = set(getattr(store, "hud_conquistas_vistas", None) or ())
         if store.rw_audio_achievements is not None and achievements - store.rw_audio_achievements:
             rw_audio_ui("achievement_unlocked", 3)
@@ -730,12 +784,12 @@ init 20 python:
             return
         _rw_audio_mix = mix
         _rw_audio_duck = speaking
-        renpy.music.set_volume(.55 if speaking else 1., delay=.18 if speaking else .6, channel="rw_gesto")
         if parado:
             rw_audio_music_volume(0, delay=.15)
-            for channel in ("rw_ambience", "rw_atmosphere"):
+            for channel in ("rw_ambience", "rw_atmosphere", "rw_gesto"):
                 renpy.music.set_volume(0, delay=.15, channel=channel)
             return
+        renpy.music.set_volume(.55 if speaking else 1., delay=.18 if speaking else .6, channel="rw_gesto")
         rw_audio_music_volume(gain * .44 if speaking else gain, delay=.18 if speaking else .6)
         renpy.music.set_volume(.30 if speaking else .55, delay=.18 if speaking else .6, channel="rw_ambience")
         renpy.music.set_volume(.15 if speaking else .3, delay=.18 if speaking else .6, channel="rw_atmosphere")

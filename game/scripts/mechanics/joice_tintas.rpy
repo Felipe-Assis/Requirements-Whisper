@@ -24,7 +24,7 @@ init 1 python:
     TINTAS_MISTURAS = {
         frozenset(("amarelo", "azul")): ("verde", _("“Verde de folha nova. Na loja, um desse custa um almoço.”")),
         frozenset(("amarelo", "vermelho")): ("laranja", _("“Laranja! Olha isso. Dá vontade de comer, mas não pode.”")),
-        frozenset(("vermelho", "branco")): ("rosa", _("“Rosa. O vermelho fica tímido perto do branco.”")),
+        frozenset(("vermelho", "branco")): ("rosa", _("“Rosa! Olha como o vermelho clareou quando a gente pôs o branco.”")),
         frozenset(("vermelho", "azul")): ("roxo", _("“Roxo! Ninguém pediu, e eu já amei.”")),
         frozenset(("azul", "branco")): ("azul_claro", _("“Esse é o céu de dez da manhã.”")),
         frozenset(("amarelo", "branco")): ("amarelo_claro", _("“Parece manteiga. Agora fiquei com fome.”")),
@@ -35,9 +35,24 @@ init 1 python:
     }
 
     def tintas_pode():
-        """A tarde das tintas só cabe antes do convite. Quem recusa recebe mais um chamado."""
+        """A tarde das tintas só cabe antes do convite. Quem recusa recebe mais um chamado, noutra semana."""
+        if any(entrega.startswith("chega:joice_tintas") for _cid, entrega in recados_da_semana()):
+            return False
         return (store.joice_conhecida and not store.tintas_feita and store.tintas_convites < 2 and not store.encontros_feitos
                 and encontro_situacao() in ("fechado", "pode") and get_friendship_point("joice") >= TINTAS_AFINIDADE)
+
+    # Na sexta à noite, em casa, estas conversas chegam sem reservar lugar (recados_reservas).
+    TINTAS_ANTES_DE = {("saude", 2): 1, ("saude", 3): 1, ("startup", 3): 1, ("startup", 4): 1,
+                       ("corporativo", 2): 1, ("corporativo", 3): 1, ("corporativo", 8): 1}
+
+    def tintas_na_sexta(semana):
+        """Se as tintas cabem no tempo livre desta sexta. Quando ele acaba antes das cinco e dez, o dia segue com a
+        equipe, e elas esperam a sexta seguinte."""
+        if RW_TEMPO_DIA_LIVRE[current_route()][semana - 1] != "sexta" or store.im_fim < (17, 10):
+            return False
+        joice_pontos_acertar()
+        depois = TINTAS_ANTES_DE.get((current_route(), semana), 0)
+        return tintas_pode() and recados_cabe() and len(recados_da_semana()) + len(recados_reservas()) + depois < RECADOS_POR_SEMANA
 
     def tintas_nova():
         return {"gotas": [], "feitas": [], "repetiu": False}

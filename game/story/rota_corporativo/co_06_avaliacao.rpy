@@ -8,7 +8,6 @@ label co_06_avaliacao:
     $ set_available("co_legado", "co_dev", "co_supervisora", "co_solicitante")
     $ set_time(14, 0)
 
-    play music music_office_focused fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
@@ -19,7 +18,7 @@ label co_06_avaliacao:
     $ corp_foco(0.68, 1.12, t=0)
     with corte_de_plano
     $ corp_foco("co_mentora", 1.12, t=3.0)
-    co_mentora "Vamos por partes. Antes do que a gente ouviu ontem, eu quero falar do que você fez."
+    co_mentora "Vamos por partes. Antes de olhar o que eles contaram ontem, eu queria conversar um pouco sobre como você conduziu a entrevista."
 
     if co_ok_episodio:
         co_mentora "Você começou pedindo um episódio, e foi por isso que o Wellington e o dia perdido apareceram na conversa."
@@ -34,7 +33,7 @@ label co_06_avaliacao:
     if co_ok_conflito:
         co_mentora "E no conflito você foi atrás do que os dois queriam evitar. Foi dali que saíram os 18\%."
     else:
-        co_mentora "No conflito eu dei uma força, e você chegou no que os dois queriam evitar. Guarda essa: quando os dois aceitam o mesmo dado, a briga acalma."
+        co_mentora "Na hora em que eles discordaram, eu dei uma ajuda e você perguntou o que eles queriam evitar. Reparou que a conversa mudou quando os dois viram o mesmo número?"
 
     show co_qualidade mesa_neutral at corp_mesa(1200, 232, 0.44)
     with dissolve
@@ -45,7 +44,7 @@ label co_06_avaliacao:
     show quadro_corp colunas_0 at corp_tela
     show co_mentora neutral at corp_pos(1480, 0.50)
     show co_qualidade quadro at corp_pos(1010, 0.62)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco(0.30, 1.16, t=2.0, y=0.42, desfoque=0)
     "{i}Ela desenha quatro colunas no quadro: Funcional, Não funcional, Restrição, Desejo.{/i}"
     co_qualidade "O primeiro eu dou de graça: \"a consulta mostra estado, atendente e solução\". Isso é uma coisa que o sistema faz, então é funcional."
@@ -102,7 +101,7 @@ label co_06_avaliacao:
         "Restrição: limita a solução e vem do ambiente e da gestão de mudanças." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
             $ co_acerto("co_ok_class_restricao")
             show co_qualidade neutral at corp_pos(1010, 0.62)
-            co_qualidade "Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir."
+            co_qualidade "Exato. Quem está na tela não vai clicar nisso. A regra limita o que a nossa equipe pode fazer quando for construir o Compasso."
 
         "Requisito funcional do Compasso.":
             $ co_erro("co_ok_class_restricao")
@@ -168,7 +167,7 @@ label co_06_avaliacao:
     $ set_time(19, 10)
     $ cam25_corta()
     scene bg compasso_escritorio_noite
-    with fade
+    with passa_o_tempo
     $ corp_foco(0.62, 1.12, t=7.0, y=0.36, desfoque=0)
     "{i}Já passa das sete. O quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.{/i}"
     "{i}Lá fora, as luzes da cidade acendem. Pela primeira vez, o pedido de [NOME_CO_SOLICITANTE] e o de [NOME_CO_SUPERVISORA] cabem no mesmo papel.{/i}"

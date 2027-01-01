@@ -17,7 +17,7 @@ testsuite terraco_diurno:
         run Hide("quarto_ambiente")
 
     testcase luz_por_horario:
-        parameter caso = [(1, 15, "dia"), (1, 17, "dia"), (1, 18, "dia"), (1, 19, "noite"), (1, 5, "noite"), (1, 6, "dia"), (6, 18, "dia"), (6, 19, "noite"), (6, 15, "dia")]
+        parameter caso = [(1, 15, "dia"), (1, 17, "dia"), (1, 18, "poente"), (1, 19, "noite"), (1, 5, "noite"), (1, 6, "dia"), (6, 18, "poente"), (6, 19, "noite"), (6, 15, "dia")]
         $ semana, hora, luz = caso
         $ im_iniciar(semana)
         $ set_time(hora, 0)
@@ -31,6 +31,8 @@ testsuite terraco_diurno:
 
     testcase festa_preserva_fundo_noturno:
         $ set_time(15, 0)
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         advance until "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui!"
         assert eval renpy.showing("bg startup_terraco_noite")

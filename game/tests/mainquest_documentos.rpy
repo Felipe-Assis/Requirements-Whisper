@@ -36,16 +36,16 @@ testsuite mainquest_documentos:
         click id "av_documento_voltar"
         pause until screen "say"
         advance until screen "choice"
-        click "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
+        click "No paciente que para no meio da escala."
         advance until screen "choice"
-        click "Faltam a lista de substâncias e o que fazer com uma que não está na lista."
+        click "Ele manda ver o formulário."
         advance until screen "av_documento_tela"
         click id "av_documento_voltar"
         pause until screen "say"
         advance until screen "choice"
-        click "Tiraria a tabela do requisito. A equipe consulta a escala depois."
+        click "Pontuação 1, esperando muito baixa."
         advance until screen "choice"
-        click "Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras."
+        click "O 5 aparecer como elevada."
         advance until screen "av_documento_tela"
         assert eval aprendizagem["saude_d12_fagerstrom"] is False
         assert eval notebook_documento("sa_doc_fagerstrom") is None
@@ -68,13 +68,16 @@ testsuite mainquest_documentos:
         click id "planejamento_conferir"
         pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         click id "planejamento_concluir"
+        # Sem o requisito da semana 3, a Bia pergunta antes dos riscos.
         advance until screen "choice"
-        click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+        click "Hoje não. Guarda o caso no notebook."
+        advance until screen "choice"
+        click "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora."
         advance until screen "av_documento_tela"
         click id "av_documento_voltar"
         pause until screen "say"
         advance until screen "choice"
-        click "Total de downloads."
+        click "Quantos downloads o app já teve desde que chegou às lojas."
         advance until screen "choice"
         click "Escolho um número que mostre se o estudante voltou e confiou no total."
         advance until screen "av_documento_tela"
@@ -83,6 +86,9 @@ testsuite mainquest_documentos:
         assert eval "57%" not in str(av_documentos_didaticos())
         screenshot rw_insp.cap("consumidor_startup_acordo", False)
         click id "av_documento_voltar"
+        # O áudio da Claire também pede uma resposta.
+        advance until screen "choice"
+        click "Estranhei, mas não falei nada."
         advance until screen "artefatos_vivos_tela"
         assert eval len(artefato_vivo()["no_ciclo"]) == 2 and len(artefato_vivo()["adiados"]) == 2
         assert eval renpy.get_widget("artefatos_vivos_tela", "av_definicao_pronto") is not None

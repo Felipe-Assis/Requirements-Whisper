@@ -2,6 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+import json
 import re
 import unittest
 
@@ -10,7 +11,7 @@ from tools.test_world_routine import load_init, ROOT
 
 class RoteiroTests(unittest.TestCase):
     def setUp(self):
-        self.store = SimpleNamespace(amigo_selecionado='', chat_history=[], chat_historicos={},
+        self.store = SimpleNamespace(amigo_selecionado='', papo_sem_hora=False, chat_history=[], chat_historicos={},
             chat_contato_ativo='', chat_request_token='', chat_mode_status='', chat_offline_idx={},
             user_input='', is_waiting=False, pending_response=None, server_response='',
             user_id='test', current_assistant_id=None, registros=set(), im_semana_atual=1,
@@ -346,6 +347,17 @@ class RoteiroTests(unittest.TestCase):
                 self.assertTrue(self.choose(cid, 'despedida', 'continuar'))
         self.assertEqual({}, self.store.favores_estado)
         self.assertEqual(set(), self.store.registros)
+
+    def test_nenhum_percurso_do_papo_perde_palavra(self):
+        # chat_percursos.json: palavras lidas por quem continua e por quem encerra, antes da reescrita de 31/12/2026.
+        # A soma das seis falas esconde a perda, porque cada pessoa só lê quatro.
+        piso = json.loads((ROOT / 'tools/chat_percursos.json').read_text(encoding='utf-8'))
+        for cid, topics in self.ns['CHAT_ROTEIROS'].items():
+            for topic in topics:
+                for opcao, minimo in zip(topic['opcoes'], piso[cid].get(topic['id'], ())):
+                    with self.subTest(cid=cid, assunto=topic['id'], opcao=opcao['id']):
+                        lido = ' '.join((topic['pergunta'], topic['resposta'], opcao['texto'], opcao['resposta']))
+                        self.assertGreaterEqual(len(lido.split()), minimo)
 
     def test_continue_and_goodbye_have_their_own_lines_for_everyone(self):
         restos = []

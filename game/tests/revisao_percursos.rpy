@@ -96,6 +96,12 @@ init 999 python in rw_percursos:
     def escolher_mapa():
         if ativo and grupo == "visitas":
             return escolher_visita()
+        if ativo and grupo == "K" and store.ladeira_proxima_volta():
+            for op in store.im_opcoes(store.im_semana_atual):
+                if (op["acao"] == "visita_publica" and op["poi"] == "favor_ladeira_largo"
+                        and store.ladeira_com_aline(store._im_minutos_do_dia() + op["min_desloc"])):
+                    piloto.ap.mapa_escolhas.append([store.im_semana_atual, op["poi"], op["acao"], op["alvo"]])
+                    return op["valor"]
         valor = _mapa_original()
         if ativo and valor == "encerrar" and "favor_quarto" not in visitas:
             # Só entra se a própria partida já tornou o quarto com objetos acessível.
@@ -125,6 +131,11 @@ init 999 python in rw_percursos:
     def tick():
         if not ativo or not piloto.ap.ativo or piloto.ap.fim or piloto.ap.pausado:
             return _tick_original()
+        if grupo == "K" and renpy.get_screen("ladeira_chao"):
+            tela = renpy.get_screen("ladeira_chao").scope
+            opcoes = store.ladeira_jogada(tela["tipo"], tela["escolha"], tela["passo"])[2]
+            renpy.end_interaction(opcoes[0][0])
+            return
         if renpy.get_screen("copa_site"):
             acao = comando_copa()
             comandos.append([store.im_semana_atual, list(acao)])

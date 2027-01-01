@@ -52,6 +52,9 @@ init 998 python in rw_fh_piloto:
     def passo():
         if not estado.ativo or renpy.context()._menu:
             return
+        # O teste para aqui e confere a etapa; quem avança é ele.
+        if store._last_say_what == "Depois da cena.":
+            return
         estado.passos += 1
         if estado.passos > 1200:
             estado.ativo = False
@@ -64,6 +67,10 @@ init 998 python in rw_fh_piloto:
             renpy.end_interaction(valor)
         elif renpy.get_screen("cinema_quadro") or renpy.get_screen("ladeira_camera") or renpy.get_screen("versoes_comparar"):
             renpy.end_interaction(True)
+        elif renpy.get_screen("sa_balcao_digitar"):
+            renpy.end_interaction("sem_cpf")
+        elif renpy.get_screen("sa_apontar"):
+            renpy.end_interaction(renpy.get_screen("sa_apontar").scope["pontos"][0])
         elif store.rw_jogos.piloto():
             renpy.end_interaction(store.rw_jogos.piloto()[1])
         elif any(renpy.get_screen(t) for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "pagina_joice")):

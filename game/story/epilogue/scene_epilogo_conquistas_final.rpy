@@ -8,7 +8,7 @@ label scene_epilogo_conquistas_final:
     hide screen epilogo_titulo
 
     $ projeto_registrar_resultado_historico(current_route())
-    $ autosave_solicitar(_("Semana {n} concluída").format(n=8))
+    $ autosave_solicitar(__("Semana {n} concluída").format(n=8))
     # A demonstração completa (projeto_painel) é consulta no notebook do quarto.
 
     call favores_epilogo_oferecer from _epilogo_favores_oferecer
@@ -91,10 +91,12 @@ label scene_epilogo_conquistas_final:
     elif "numero" in momentos_vistos:
         "{i}Quando você chega em casa, [NOME_NPC_ROOMMATE] está na cozinha, ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
     call papel_no_epilogo from _papel_no_epilogo
+    call jogos_fim_rafa from _epilogo_jogos_fim_rafa
     $ show_clock = epi_relogio
 
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
     call epilogo_quarto from _epilogo_quarto
+    call bastao_dias_depois from _epilogo_bastao_dias_depois
 
     # No escuro, a vaga que ficou para trás. Recomeçar é uma candidatura nova.
     $ epi_vaga = epi_outra_vaga()
@@ -113,6 +115,14 @@ label epilogo_menu_final:
             $ renpy.full_restart()
         "Ver os créditos":
             call creditos_finais from _epilogo_creditos
+            if epi_mural_cg:
+                # Com foto na parede, o quarto volta aceso. Se ela foi mandada, o coração já está lá.
+                $ curta_voltou = True
+                scene bg quarto_noite
+                with fade
+                window hide
+                call epilogo_quarto_ficar from _epilogo_quarto_volta
+                jump epilogo_menu_final
             scene bg quarto_noite
             show epi_escuro
             with fade
@@ -124,8 +134,43 @@ label creditos_finais:
     scene bg creditos
     with fade
     "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
-    "Roteiro: Felipe Assis| Arte: IA | Programação: Felipe Assis | Personagens e história inspirados em vivências reais."
+    "Roteiro e programação: Felipe Assis | Arte, vozes e parte da música com IA | Personagens e história inspirados em vivências reais." id creditos_finais_26529eda
     "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
     "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
     "Obrigado por jogar!"
+    return
+
+# O Rafa enfim faz os pontos que passou o estágio dizendo que fazia. Só para quem baixou o jogo da louça
+# ou soube do primo; a tabela do celular, no quarto, já mostra 730.
+label jogos_fim_rafa:
+    if not louca_sabe_leo and "louca" not in jogos_tem:
+        return
+    $ cozinha_no_epilogo_hora()
+    scene bg favor_republica_cozinha_noite
+    show npc_roommate base_positive at planos_pessoa(1180, 1180, 0.76)
+    with fade
+    "{i}A pia está vazia. [NOME_NPC_ROOMMATE] mostra o celular e guarda no bolso de novo.{/i}"
+    npc_roommate "Setecentos e trinta. Viu a hora? Foi agora, e fui eu."
+    if louca_sabe_leo:
+        npc_roommate "Eu passei o seu estágio inteiro falando que fazia isso. Hoje eu fiz."
+    else:
+        npc_roommate "O outro era do meu primo, tá? Esse é meu."
+    if jogos_recorde.get("louca", 0) > 730:
+        npc_roommate "O seu eu ainda não alcancei. Agora me explica como é que você equilibra aquele copo?"
+    elif jogos_recorde.get("louca") == 730:
+        npc_roommate "Empate! Agora a gente vai ter que decidir isso na pia."
+    elif "louca" in jogos_recorde:
+        npc_roommate "Passei o seu! Não vai jogar agora, não. Me dá pelo menos um minuto pra curtir isso!"
+    menu (tipo="conversa"):
+        "Já contou para o Léo?" if louca_sabe_leo:
+            npc_roommate "Contei. Ele falou parabéns e perguntou se foi no modo sem pressa."
+            npc_roommate "Foi. E daí?"
+        "Já contou para o seu primo?" if not louca_sabe_leo:
+            npc_roommate "Contei. Ele falou parabéns e perguntou se foi no modo sem pressa."
+            npc_roommate "Foi. E daí?"
+        "Faz de novo, que eu quero ver":
+            "{i}Ele faz. Cai tudo na sexta peça, por causa de um copo.{/i}"
+            npc_roommate "Puts! Tudo bem, a foto eu já tirei."
+    scene black
+    with fade
     return

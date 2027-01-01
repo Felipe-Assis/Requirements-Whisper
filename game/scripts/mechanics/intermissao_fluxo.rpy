@@ -29,21 +29,33 @@ label im_intermissao(semana):
     if not im_dados(semana):
         $ renpy.log("im_intermissao: rota %s sem dados da semana %s" % (current_route(), semana))
         return
+    if semana == 2:
+        call vo_audio_s2 from _im_vo_audio
+    elif semana == 6:
+        $ print_voltar()
     $ renpy.dynamic("im_musica_antes")
     $ im_musica_antes = renpy.music.get_playing()
     if im_bloco_concluido(semana, "principal"):
         return
     $ im_iniciar(semana)
+    # Depois do tempo livre, a cena segue no dia dele.
+    $ rw_tempo_dia(RW_TEMPO_DIA_LIVRE[current_route()][semana - 1])
+    $ jogos_convite_adiado(semana)
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
+        call tintas_da_sexta(semana, saindo=True) from _im_tintas_pulado_preferencia
         $ im_pular(semana)
         if semana in (1, 2):
             call im_ir_para_casa from _im_ir_para_casa_pulado_preferencia
         $ im_encerrar(semana)
         return
     $ im_tocar_musica()
+    # O painel abre e fecha sobre um lugar, nunca no preto: aqui, o de onde a pessoa sai.
+    call im_fundo_do_lugar from _im_fundo_abertura
+    with fade
     call screen im_abertura_cartao(semana)
     if _return == "pular":
+        call tintas_da_sexta(semana, saindo=True) from _im_tintas_pulado_cartao
         $ im_pular(semana)
         if semana in (1, 2):
             call im_ir_para_casa from _im_ir_para_casa_pulado_cartao
@@ -53,13 +65,16 @@ label im_intermissao(semana):
     call joice_convite_legado(semana) from _joice_convite_legado
     call expression im_label_abertura(semana) from _im_abertura_conteudo
     $ im_avisar_novos(semana)
+    call gente_copa_pedido(semana) from _im_gente_copa_pedido
 
 label .mapa:
+    call tintas_da_sexta(semana) from _im_tintas_no_caminho
     $ im_escolhendo = renpy.call_stack_depth()
     call screen im_mapa(semana)
     $ im_escolhendo = 0
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
+        call tintas_da_sexta(semana, saindo=True) from _im_tintas_saindo
         if im_volta_ao_trabalho(semana):
             call im_voltar_ao_trabalho(semana) from _im_voltar_ao_trabalho
         else:
@@ -74,6 +89,8 @@ label .mapa:
 label .local:
     # Chegar pode gastar o último minuto. O lugar continua visível e as
     # saídas permanecem disponíveis mesmo sem outra atividade que caiba.
+    if im_luz_do_local({"poi": im_local}):
+        with dissolve
     $ im_escolhendo = renpy.call_stack_depth()
     call screen im_interior(semana)
     $ im_escolhendo = 0
@@ -81,6 +98,7 @@ label .local:
         jump .mapa
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
+        call tintas_da_sexta(semana, saindo=True) from _im_tintas_saindo_local
         if im_volta_ao_trabalho(semana):
             call im_voltar_ao_trabalho(semana) from _im_voltar_ao_trabalho_local
         else:
@@ -127,16 +145,22 @@ label im_executar(semana, valor):
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
         $ cenario_exibir(im_cenario_clinico)
+    call jogos_depois(im_op) from _im_jogos_depois
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ renpy.dynamic("im_valeu")
-    $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
+    # Quem só acenou não conversou: o encontro continua disponível e não conta no limite da tarde.
+    $ im_valeu = (im_op["acao"], _return) != ("convivencia", "passou") and (im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return))
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
+    if im_op["acao"] == "conversar":
+        call gente_assuntos(im_op["alvo"], opiniao=False) from _im_gente_assuntos
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
     if im_valeu:
         $ im_aplicar_recompensa(im_op)
+        if im_luz_do_local(im_op):
+            with dissolve
     if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
         call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
     return
@@ -166,6 +190,7 @@ label im_deslocar(op):
     if im_desl is None:
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
+    call gente_caminho(im_desl) from _im_gente_caminho
     $ im_pagar_deslocamento(op, im_desl)
     $ chat_equipe_do_bloco()
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
@@ -187,18 +212,32 @@ label im_viagem_inicial(destino, hora, minuto):
     return
 
 
+label im_fundo_do_lugar:
+    $ cam25_sai(0)
+    $ im_mostrar_local({"poi": im_local})
+    $ localidades_conteudo_limpar()
+    return
+
+
 label im_ir_para_casa:
     # "Encerrar o tempo livre" = ir para casa: mesma sequência, com a porta no
     # fim. O relógio anda; os minutos do tempo livre, não.
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_casa_info()
     if im_desl is None:
+        # Sem trajeto, a última cena pode ter terminado no preto.
+        call im_fundo_do_lugar from _im_fundo_em_casa
+        with dissolve
         if im_lugar_do_poi(im_local) == MAPA_CASA:
             $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
     $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
     $ im_local = ""
+    # A chegada só mostra a fachada na primeira vez em cada luz.
+    if ("republica", time_period()) in cenarios_fachadas_vistas:
+        $ cidade_mostrar("fachada", "republica")
+        with fade
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
     $ im_registro_bloco()["retorno_apresentado"] = True
@@ -214,11 +253,12 @@ label im_voltar_ao_trabalho(semana):
         $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
         # A narração da volta aparece sobre o prédio da equipe.
         $ cidade_mostrar("fachada", im_desl["para"])
-        with cidade_corte()
+        with fade
+    else:
+        call im_fundo_do_lugar from _im_fundo_no_trabalho
+        with dissolve
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
-    scene black
-    with fade
     $ im_local = ""
     return
 
@@ -246,9 +286,34 @@ label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
-    # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
-    call encontro_do_fim_de_semana(semana) from _im_parada_encontro
+    # Sexta, sábado e domingo, nesta ordem. Cada cena diz o seu dia e a sua hora, que valem só nela.
+    $ cena_dia(None)
+    $ renpy.dynamic("im_joice_passou")
+    # Na semana 4 da Startup, o convite e o encontro já couberam no sábado (st_sabado_semana4).
+    $ im_joice_passou = semana == 4 and current_route() == "startup" and bool(st_sabado)
+    # O convite vem antes de tudo: o dia do encontro decide o dia das ligações (ligacao_cede).
+    if not im_joice_passou:
+        call encontro_da_sexta(tintas=RW_TEMPO_DIA_LIVRE[current_route()][semana - 1] != "sexta") from _im_parada_sexta
+    if semana == 7:
+        # Na véspera do encontro: a volta dele pode chegar às onze da noite.
+        call cozinha_da_semana from _im_parada_cozinha
+    if semana == 6 and current_route() == "startup" and not ligacao_cede("davi_s6"):
+        # Sábado de manhã cedo, antes do resto do fim de semana.
+        call ligacao_davi_s6 from _im_parada_ligacao_davi
+    call jogos_fim_de_semana(semana, manha=True) from _im_parada_jogos_manha
+    call momentos_do_sabado(semana) from _im_parada_momento_sabado
+    # O jogo do Aterro é sábado à tarde, antes de qualquer encontro da mesma noite.
+    call gente_campeonato(semana) from _im_parada_campeonato
+    if not im_joice_passou:
+        call encontro_do_fim_de_semana(semana, sexta=False) from _im_parada_encontro
+    if semana == 6 and current_route() == "startup":
+        # Cedeu o sábado ao encontro: toca no domingo cedo.
+        call ligacao_davi_s6 from _im_parada_ligacao_davi_domingo
     call momentos_da_semana(semana) from _im_parada_momento
+    call jogos_fim_de_semana(semana, manha=False) from _im_parada_jogos
+    # Daqui até a semana seguinte é domingo à noite, depois de tudo.
+    $ cena_dia("domingo")
+    $ set_time(*domingo_a_noite(21, 20))
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.
         call rede_convite_semana7 from _rede_convite_semana7
@@ -257,8 +322,12 @@ label im_ponto_parada(semana):
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
-    $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
+    $ autosave_solicitar(__("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
+    call ligacao_de_segunda(semana) from _im_parada_ligacao_segunda
+    if semana == 7 and current_route() == "corporativo":
+        # Quinta da semana 8: a próxima cena já é na sexta.
+        call ligacao_ingrid_s8 from _im_parada_ligacao_ingrid
     $ renpy.dynamic("im_proxima_cena")
     $ im_proxima_cena = im_cena_semana_seguinte(current_route(), semana)
     if im_proxima_cena:
@@ -326,10 +395,10 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=N
     else:
         add Solid("#15212b55")
     if dia is None:
-        $ titulo = _("Semana {n} · {fase}").format(n=semana, fase=fase)
+        $ titulo = __("Semana {n} · {fase}").format(n=semana, fase=__(fase))
     else:
         $ nome_dia = {"segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "quinta": _("Quinta-feira"), "sexta": _("Sexta-feira"), "sabado": _("Sábado"), "domingo": _("Domingo")}[dia]
-        $ titulo = nome_dia + " · " + _("Semana {n}").format(n=semana)
+        $ titulo = __(nome_dia) + " · " + __("Semana {n}").format(n=semana)
     frame:
         style "nb_painel"
         xalign 0.5
@@ -376,8 +445,8 @@ label pista_lembrar(pid):
 # -------------------------------
 label im_generico_abertura:
     if im_semana_atual == 1:
-        "{i}Tempo livre. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o tempo não cobre tudo: escolher também é deixar algo de fora.{/i}"
-        "{i}Ajudar, observar e estudar cansam; descansar recupera. Nada aqui é obrigatório para aprender: é o seu tempo.{/i}"
+        "{i}Agora você tem um tempo livre. No mapa dá para ver quem está em cada lugar e o que dá para fazer por lá. Confira quantos minutos leva cada atividade, porque não dá tempo de fazer tudo.{/i}"
+        "{i}Você gasta energia quando ajuda alguém, observa ou estuda. Se precisar recuperar energia, pode descansar. Dá para aprender o que o estágio exige mesmo sem fazer nenhuma dessas atividades.{/i}"
     elif energia_cansaco():
         "{i}A semana pesou. Hoje o tempo livre é mais curto.{/i}"
     return

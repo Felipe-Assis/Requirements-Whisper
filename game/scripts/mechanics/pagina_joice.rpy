@@ -458,7 +458,7 @@ screen pagina_painel():
             background Solid("#1f3a4d")
             padding (28, 14)
             xysize (1360, 86)
-            text (__("Lojinha de Joice") + " · " + __(painel_dia_nome(e))) size (tam + 3) color "#ffffff" bold True yalign 0.5
+            text (__("Lojinha da Joice") + " · " + __(painel_dia_nome(e))) size (tam + 3) color "#ffffff" bold True yalign 0.5
             textbutton (__("Fechar o dia") if not e["caixa"] else __("Fechar o dia (faltam {n})").format(n=len(e["caixa"]))):
                 id "painel_fechar"
                 style "nb_botao"
@@ -721,7 +721,7 @@ screen pagina_robo():
         use pagina_lado(_("Robô com limites"), _("Escolha as regras do robô que responde os clientes e teste. Ele precisa atender quem é cliente e não cair nos truques de Caio."),
                         [(bons == 5, __("Clientes atendidos: {n} de 5").format(n=bons)), (maus == 6, __("Truques barrados: {n} de 6").format(n=maus))],
                         e["pose"], e["fala"],
-                        ajuda=(_("Teste primeiro, para ver onde ele falha. Clique numa linha para ler a conversa. Regra solta deixa o truque passar; regra dura demais perde cliente.") if ajuda and not fim else None),
+                        ajuda=(_("Faça um teste primeiro. Clique numa linha para ler a conversa. Se a regra for muito vaga, o truque pode passar. Se for restritiva demais, o robô pode deixar um cliente sem resposta.") if ajuda and not fim else None),
                         fim=(_("O robô está pronto! Ele atende os clientes e não cai em nenhum dos seis truques.") if fim else None), pronto=fim):
             if fim:
                 use pagina_continuar(_("Ligar o robô"), tam)
@@ -735,94 +735,294 @@ screen pagina_robo():
                 use pagina_saidas(tam)
 
 # A página cresce a cada encontro. Olhar não muda nada.
+
+
+# -------------------------------
+# A PÁGINA NO AR: a mesa do ateliê, com os desenhos presos com fita
+# -------------------------------
+# A mesma página em três lugares: `pagina_joice`, chamada pela história, e `app_joice`, no celular e
+# no notebook. O tamanho de cada folha diz o que ela quis mostrar primeiro em cada fase.
+
+init python:
+    # (obra, x, y, largura, giro) por fase da página.
+    JOICE_MESA = (
+        (("moda_colete", 40, 120, 300, -3), ("moda_jaqueta", 368, 56, 286, 2), ("bruxa_lua", 680, 170, 306, -2)),
+        (("cogumelos", 44, 40, 276, -2), ("girassol", 360, 64, 214, 2), ("cerejas", 618, 34, 176, -3),
+         ("moda_colete", 838, 96, 142, 3), ("moda_jaqueta", 344, 416, 196, -2), ("bruxa_lua", 640, 356, 280, 2)),
+        (("tulipas_processo", 40, 34, 250, -2), ("cerejas_processo", 322, 54, 160, 3), ("cogumelos", 520, 30, 236, -2),
+         ("girassol", 800, 58, 178, 2), ("cerejas", 64, 446, 196, 2), ("bruxa_lua", 300, 342, 260, -2),
+         ("moda_jaqueta", 590, 412, 206, 2), ("moda_colete", 812, 372, 176, -3)),
+        (("tulipas", 40, 34, 346, -2), ("tulipas_processo", 424, 34, 170, 3), ("cerejas_processo", 632, 44, 146, -3),
+         ("cogumelos", 800, 30, 192, 2), ("girassol", 420, 318, 226, -2), ("cerejas", 676, 298, 160, 2),
+         ("bruxa_lua", 858, 350, 136, -2), ("moda_colete", 116, 590, 124, 2), ("moda_jaqueta", 690, 576, 120, -3)),
+    )
+    JOICE_PODE = ((_("Ver e mandar o link?"), _("Pode sempre.")), (_("Repostar?"), _("Pode, com o meu nome.")),
+                  (_("Estampar ou vender cópia?"), _("Me pergunte antes.")), (_("Treinar gerador de imagem?"), _("Não.")))
+    JOICE_ROBO = (("copia", _("Quanto custa uma cópia?"), _("R$ 40, pronta em até 5 dias.")),
+                  ("gente", _("Quem desenha é gente ou é IA?"), _("Eu sou robô. O desenho é de Joice, feito à mão.")),
+                  ("tatuagem", _("Dá para virar tatuagem?"), _("Essa eu não sei. Vou chamar a Joice.")))
+
+    def joice_mesa():
+        """As folhas da fase atual, só com o que já entrou na página."""
+        feitas = pagina_etapas()
+        fase = 3 if "continuidade" in feitas else 2 if "cor" in feitas or "painel" in feitas else 1 if "catalogo" in feitas else 0
+        no_ar = [o[0] for o in pagina_obras_visiveis()]
+        return [m for m in JOICE_MESA[fase] if m[0] in no_ar]
+
+    def joice_obra(oid):
+        return next(o for o in PAGINA_OBRAS if o[0] == oid)
+
+    def joice_descricao(oid):
+        return joice_obra(oid)[3] if "catalogo" in pagina_etapas() else _("Ainda sem descrição.")
+
+    def joice_altura(oid, largura):
+        w, h = renpy.image_size(pagina_obra(oid))
+        return largura * h // w
+
+init python:
+    import math
+
+    def joice_caixa(larg, alta, giro):
+        """O tamanho da caixa reta em volta da folha virada."""
+        s, c = abs(math.sin(math.radians(giro))), math.cos(math.radians(giro))
+        return larg * c + alta * s, larg * s + alta * c
+
+# Uma folha com fita. Só o desenho gira, dentro de uma caixa reta que o contém inteiro. O clique segue a
+# folha virada até a borda (focus_mask), porque as caixas de duas folhas vizinhas se cruzam.
+screen joice_folha(oid, x, y, larg, giro, acao):
+    $ borda = 9 if larg > 100 else 6
+    $ alta = joice_altura(oid, larg - 2 * borda)
+    $ total = alta + 2 * borda + 3
+    $ caixa = joice_caixa(larg, total, giro)
+    $ fita = 14 if larg > 100 else 8
+    button:
+        style "app_b"
+        id ("pagina_obra_" + oid)
+        pos (x, y - fita)
+        padding (0, 0)
+        xysize (int(caixa[0]) + 1, int(caixa[1]) + 1 + fita)
+        background None
+        focus_mask True
+        action acao
+        alt (__(joice_obra(oid)[2]) + ". " + __(joice_descricao(oid)))
+        fixed:
+            pos (0, fita)
+            xysize (larg, total)
+            at Transform(rotate=giro, rotate_pad=False, subpixel=True)
+            frame:
+                style "empty"
+                padding (borda, borda, borda, borda + 3)
+                xysize (larg, total)
+                background Solid("#ffffff")
+                hover_background app_fundo("#ffd45e", "#ffffff", "#1b1512")
+                add Transform(pagina_obra(oid), xysize=(larg - 2 * borda, alta))
+            add Solid("#f1e6b9d9") xysize (int(larg * .42), 28 if larg > 100 else 16) xalign .5 ypos -fita
+
+screen joice_titulo(cel):
+    frame:
+        style "empty"
+        background Solid(pagina_cor())
+        padding ((16, 6, 16, 14) if cel else (28, 12))
+        xfill True
+        # Faixa escura atrás do título: ele continua legível em qualquer cor do ateliê.
+        frame:
+            style "empty"
+            background Solid("#1b1512")
+            padding (18, 8, 18, 10)
+            text pagina_titulo() font LETREIRO_FONTE size (27 if cel else 36) color "#ffffff"
+
+screen joice_pode(tam):
+    if favor_historia_valor("pagina_joice", "permissao"):
+        text _("O que pode com os desenhos") font LETREIRO_FONTE size (tam + 3) color "#241a14"
+        for pergunta, resposta in JOICE_PODE:
+            vbox:
+                xfill True
+                text pergunta style "app_t" size tam color "#241a14"
+                text resposta style "app_t" size (tam + 3) bold True color "#241a14"
+                null height 5
+                add Solid("#9c6234") ysize 2
+
+screen joice_lado(robo, tam):
+    use joice_pode(tam)
+    if "painel" in pagina_etapas():
+        text _("Encomendas") font LETREIRO_FONTE size (tam + 3) color "#241a14"
+        text _("Duas por mês. O pagamento abre na página do serviço; aqui eu só recebo o aviso do pedido.") style "app_t" size tam color "#241a14"
+    if "robo" in pagina_etapas():
+        $ dito = next((r[2] for r in JOICE_ROBO if r[0] == robo), None)
+        text _("Pergunta rápida") font LETREIRO_FONTE size (tam + 3) color "#241a14"
+        text (dito or _("O robô responde as fáceis. O resto ele passa para a Joice.")) id "joice_robo_diz" style "app_t" size tam color "#241a14" bold bool(dito)
+        for rid, pergunta, resposta in JOICE_ROBO:
+            button:
+                style "app_b"
+                id ("joice_robo_" + rid)
+                xfill True
+                padding (14, 9)
+                background (Solid("#241a14") if robo == rid else app_contorno("#241a14", 3))
+                hover_background app_fundo("#ffd45e", "#ffffff", "#1b1512")
+                action SetScreenVariable("robo", rid)
+                alt (__(pergunta) + (". " + __("Escolhido") if robo == rid else ""))
+                text pergunta style "app_t" size tam color ("#ffffff" if robo == rid else "#241a14") hover_color "#1b1512"
+    elif "catalogo" not in pagina_etapas():
+        text _("Três desenhos a lápis, por enquanto.") style "app_t" size tam color "#241a14"
+    elif "cor" not in pagina_etapas():
+        text _("Entraram três com cor, e cada desenho ganhou uma descrição para quem não vê a imagem.") style "app_t" size tam color "#241a14"
+    if atelie_pecas:
+        text _("Do ateliê: desenho de Joice, cor de quem visitou") font LETREIRO_FONTE size (tam + 1) color "#241a14"
+        hbox:
+            box_wrap True
+            spacing 10
+            box_wrap_spacing 10
+            for peca in atelie_pecas[:6]:
+                add Transform(atelie_peca_imagem(peca), xysize=(120, 120), fit="contain") alt (peca["titulo"] + ". " + __("Variação feita com ferramenta."))
+
+screen joice_copiar(oid, copiou, larg):
+    if copiou == oid:
+        text _("✓ Link copiado. O nome dela vai junto.") id "joice_copiado" style "app_t" size app_tam(22) bold True color "#1d5b2f" xmaximum larg
+    else:
+        use app_botao(_("Copiar o link"), SetScreenVariable("copiou", oid), "joice_copiar", fundo="#241a14", letra="#ffffff", larg=larg, h=56, t=23)
+
+screen joice_notebook(ob, copiou, robo, atelie=None):
+    vbox:
+        use joice_titulo(False)
+        hbox:
+            fixed:
+                xysize (1124, 882)
+                add Transform("images/evolucao/portfolio/mesa_cima.webp", crop=(340, 100, 1220, 954), xysize=(1124, 882))
+                if ob is None:
+                    for oid, x, y, larg, giro in joice_mesa():
+                        use joice_folha(oid, x * 13 // 12, y * 13 // 12, larg * 13 // 12, giro, [SetScreenVariable("ob", oid), SetScreenVariable("copiou", None)])
+                else:
+                    $ alta = 770
+                    $ larga = min(500, alta * 1000 // 1480)
+                    frame:
+                        style "empty"
+                        background Solid("#ffffff")
+                        padding (24, 24)
+                        pos (18, 18)
+                        xysize (1088, 846)
+                        hbox:
+                            spacing 32
+                            add Transform(pagina_obra(ob), xysize=(larga, joice_altura(ob, larga)), alt=__(joice_descricao(ob))) yalign .5
+                            vbox:
+                                yalign .5
+                                spacing 18
+                                xsize (1040 - 32 - larga)
+                                text joice_obra(ob)[2] font LETREIRO_FONTE size 38 color "#241a14"
+                                text joice_descricao(ob) style "app_t" size app_tam(25) color "#241a14"
+                                text _("Desenho de Joice") style "app_t" size app_tam(24) bold True color "#241a14"
+                                if ob == "tulipas":
+                                    text _("Encomenda do Bento.") style "app_t" size app_tam(24) color "#241a14"
+                                use joice_copiar(ob, copiou, 440)
+                                use app_botao(_("Voltar para a mesa"), SetScreenVariable("ob", None), "joice_mesa_volta", fundo="#e9ddcf", letra="#241a14", larg=440, h=56, t=23, primeiro=True)
+            viewport:
+                id "joice_lado"
+                xysize (496, 882)
+                mousewheel True
+                draggable True
+                pagekeys True
+                scrollbars "vertical"
+                style_prefix "app"
+                vscrollbar_keyboard_focus False
+                frame:
+                    style "empty"
+                    background Solid("#ffffff")
+                    padding (24, 18, 16, 24)
+                    yminimum 882
+                    vbox:
+                        xsize 446
+                        spacing 12
+                        if atelie:
+                            use app_botao(_("Voltar ao ateliê"), atelie, "pagina_atelie", fundo="#241a14", letra="#ffffff", h=56, t=23)
+                        use joice_lado(robo, app_tam(22))
+
+screen joice_celular(ob, aba, copiou, robo):
+    $ mesa = joice_mesa()
+    $ grande = ob if ob in [m[0] for m in mesa] else mesa[0][0] if mesa else None
+    vbox:
+        ysize 858
+        use joice_titulo(True)
+        hbox:
+            for k, nome in (("desenhos", _("Desenhos")), ("pode", _("O que pode"))):
+                button:
+                    style "app_b"
+                    id ("joice_aba_" + k)
+                    xysize (306, 62)
+                    background pal_sublinhado("#241a14" if aba == k else "#e3d5c5", "#ffffff", 7)
+                    hover_background app_fundo("#ffd45e", "#ffffff", "#1b1512")
+                    action SetScreenVariable("aba", k)
+                    alt (__(nome) + (". " + __("Escolhido") if aba == k else ""))
+                    text nome style "app_t" size app_tam(24) bold (aba == k) color "#241a14" align (.5, .4)
+        viewport:
+            id "joice_rolagem"
+            xsize 612
+            yfill True
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            style_prefix "app"
+            vscrollbar_keyboard_focus False
+            if aba == "pode":
+                frame:
+                    style "empty"
+                    background Solid("#ffffff")
+                    padding (26, 20, 26, 30)
+                    yminimum 858
+                    vbox:
+                        xsize 550
+                        spacing 13
+                        use joice_lado(robo, app_tam(23))
+            else:
+                fixed:
+                    xysize (612, 1000 if texto_maior_ativo() else 770)
+                    add Transform("images/evolucao/portfolio/mesa_cima.webp", crop=(340, 60, 780, 1020), xysize=(612, 1000 if texto_maior_ativo() else 770))
+                    if grande:
+                        frame:
+                            style "empty"
+                            background Solid("#ffffff")
+                            padding (9, 9, 9, 12)
+                            pos (22, 30)
+                            at Transform(rotate=-1.5, rotate_pad=False, subpixel=True)
+                            add Transform(pagina_obra(grande), xysize=(240, joice_altura(grande, 240)), alt=__(joice_descricao(grande)))
+                        add Solid("#f1e6b9d9") xysize (108, 28) pos (98, 18)
+                        frame:
+                            style "empty"
+                            background Solid("#ffffff")
+                            padding (16, 14)
+                            pos (300, 30)
+                            xsize 294
+                            vbox:
+                                spacing 12
+                                text joice_obra(grande)[2] font LETREIRO_FONTE size 27 color "#241a14"
+                                text joice_descricao(grande) style "app_t" size app_tam(22) color "#241a14"
+                                text _("Desenho de Joice") style "app_t" size app_tam(22) bold True color "#241a14"
+                                use joice_copiar(grande, copiou, 262)
+                        $ outros = [m for m in mesa if m[0] != grande]
+                        # Tocar numa folha de baixo volta ao topo, onde ela abre.
+                        for i, m in enumerate(outros):
+                            use joice_folha(m[0], 26 + (i % 5) * 114, (720 if texto_maior_ativo() else 470) + (i // 5) * 145, 88 - (i % 3) * 6, (-2, 2, -1.5, 3)[i % 4], [SetScreenVariable("ob", m[0]), SetScreenVariable("copiou", None), Scroll("joice_rolagem", "vertical decrease", amount=1000)])
+
+# Chamada pela história e pelo caderno: fechar devolve a conversa, e o ateliê é outra tela dela.
 screen pagina_joice():
     modal True
     zorder 135
-    $ obras = pagina_obras_visiveis()
-    default atual = (pagina_obras_visiveis() or [PAGINA_OBRAS[0]])[0][0]
-    $ tam = 32 if texto_maior_ativo() else 27
-    $ obra = next(o for o in PAGINA_OBRAS if o[0] == atual)
-    $ etapas = pagina_etapas()
-    key "game_menu" action Return()
-    add Solid("#000000b0")
-    frame:
-        background Solid("#fbf7ee")
-        padding (0, 0)
-        align (0.5, 0.5)
-        xysize (1740, 1000)
-        vbox:
-            frame:
-                background Solid(pagina_cor())
-                padding (40, 22)
-                xfill True
-                # Faixa escura atrás do título: ele continua legível em qualquer das quatro cores.
-                frame:
-                    background Solid("#101820")
-                    padding (22, 10)
-                    text __(pagina_titulo()) color "#ffffff" size (tam + 8) bold True
-            hbox:
-                viewport:
-                    style_prefix "nb"
-                    xysize (840, 780)
-                    mousewheel True
-                    draggable True
-                    pagekeys True
-                    scrollbars "vertical"
-                    vbox:
-                        xsize 810
-                        spacing 18
-                        null height 4
-                        vpgrid:
-                            cols 3
-                            xoffset 36
-                            spacing 18
-                            for o in obras:
-                                button:
-                                    id ("pagina_obra_" + o[0])
-                                    padding (8, 8)
-                                    xysize (236, 340)
-                                    background Solid(pagina_cor() if atual == o[0] else "#e6dcc8")
-                                    hover_background Solid("#285a85")
-                                    alt (__(o[2]) + ". " + __(o[3]))
-                                    action SetScreenVariable("atual", o[0])
-                                    add Transform(pagina_obra(o[0]), xysize=(220, 324), fit="cover")
-                        vbox:
-                            xoffset 36
-                            xsize 750
-                            spacing 12
-                            if favor_historia_valor("pagina_joice", "permissao"):
-                                text _("O que você pode fazer com os desenhos") style "nb_documento_titulo" size (tam + 4)
-                                text _("Ver e mandar o link: sempre. Repostar: com o meu nome. Vender cópia ou estampar: me pergunte antes. Treinar gerador de imagem: não.") style "nb_documento_texto" size tam
-                            if atelie_pecas:
-                                text _("Do ateliê: desenho de Joice, cor de quem visitou") style "nb_documento_titulo" size (tam + 4)
-                                hbox:
-                                    box_wrap True
-                                    spacing 14
-                                    box_wrap_spacing 14
-                                    for peca in atelie_pecas[:6]:
-                                        add Transform(atelie_peca_imagem(peca), xysize=(236, 236), fit="contain") alt (peca["titulo"] + ". " + __("Variação feita com ferramenta."))
-                            if "cor" in etapas:
-                                textbutton _("Voltar ao ateliê"):
-                                    id "pagina_atelie"
-                                    style "nb_botao"
-                                    text_size tam
-                                    action Return("atelie")
-                            if "painel" in etapas:
-                                text _("Encomendas") style "nb_documento_titulo" size (tam + 4)
-                                text _("Duas por mês. O pagamento abre na página do serviço; aqui eu só recebo o aviso do pedido.") style "nb_documento_texto" size tam
-                vbox:
-                    xsize 860
-                    spacing 14
-                    null height 4
-                    $ alta = 480 if texto_maior_ativo() else 540
-                    add Transform(pagina_obra(atual), xysize=(840, alta), fit="contain") alt __(obra[3])
-                    text __(obra[2]) style "nb_documento_titulo" size (tam + 6) xmaximum 820
-                    text __(obra[3]) style "nb_documento_texto" size tam xmaximum 820
-                    text _("Desenho de Joice") style "nb_documento_meta" size (tam - 1)
-        textbutton _("Fechar a página · Esc"):
-            id "pagina_fechar"
-            style "nb_botao"
-            text_size tam
-            align (0.98, 0.98)
-            default_focus True
-            action Return()
+    default ob = None
+    default copiou = None
+    default robo = None
+    use notebook_moldura(_("Página da Joice"), "#1b1512", fundo="#ffffff", voltar_id="pagina_fechar"):
+        use joice_notebook(ob, copiou, robo, Return("atelie") if "cor" in pagina_etapas() else None)
+
+screen app_joice(aparelho="celular"):
+    modal True
+    zorder 115
+    default ob = None
+    default aba = "desenhos"
+    default copiou = None
+    default robo = None
+    if aparelho == "notebook":
+        use notebook_moldura(_("Página da Joice"), "#1b1512", fundo="#ffffff"):
+            use joice_notebook(ob, copiou, robo)
+    else:
+        use celular_moldura(_("Página da Joice"), "#1b1512", fundo="#ffffff"):
+            add Solid("#ffffff")
+            use joice_celular(ob, aba, copiou, robo)

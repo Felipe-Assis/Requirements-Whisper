@@ -9,7 +9,7 @@
 
 # Avisos que já passaram pelo quadro de novidades. Ler é outra coisa: só abrindo o aplicativo.
 default cel_avisos_vistos = set()
-# (semana, dia) quando a cena sabe o dia. Fora do tempo livre, sem isto, o alto mostra só a semana.
+# (semana, dia) da cena, por RW_TEMPO_CENAS e cena_dia (data/tempo.rpy). Sem isto, fora do tempo livre, o alto mostra só a semana.
 default cel_dia = None
 
 define CEL_DIAS = {
@@ -51,12 +51,12 @@ define CEL_AVISOS = {
     ("granago", "copia"): _("Cópia de teste instalada"),
     ("byebyefumo", "copia"): _("Cópia com ficha fictícia"),
     ("compasso", "reaberto"): _("Edson reabriu o 48213"),
-    ("wiki", "novo"): _("Valéria criou a página das 72 horas"),
+    ("wiki", "novo"): _("A página das 72 horas está na wiki"),
     ("agenda", "reuniao"): _("Reunião na terça, às 10h"),
     ("joguinhos", "novo"): _("Tem jogo novo no celular"),
     ("copa", "novo"): _("O botão virou “Enviar pedido”"),
     ("copa", "sabado"): _("Sábado, às 14h e às 14h30"),
-    ("copa", "horario"): _("Sábado passou para as 16h"),
+    ("copa", "horario"): _("Sábado, jogos às 16h e às 16h30"),
     ("copa", "fim"): _("As três rodadas terminaram"),
     ("joice", "novo"): _("A página está no ar"),
     ("joice", "encomendas"): _("Encomendas: duas por mês"),
@@ -95,11 +95,11 @@ init python:
         return agenda_semana_visivel()
 
     def cel_dia_atual():
-        semana = cel_semana()
+        # O dia que a cena diz vale mais que o do bloco livre.
+        if store.cel_dia and store.cel_dia[0] == cel_semana():
+            return store.cel_dia[1]
         if store.im_semana_atual:
             return store.im_bloco_atual if store.im_bloco_atual in ("terca", "quinta") else "livre"
-        if store.cel_dia and store.cel_dia[0] == semana:
-            return store.cel_dia[1]
         return None
 
     def cel_tempo():
@@ -311,7 +311,7 @@ init python:
         return (22 + (i % colunas) * passo + (passo - 140) // 2, 336 + (i // colunas) * (120 if colunas == 3 else 110))
 
 style cel_texto is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     size 23
     color "#ffffff"
 
@@ -370,8 +370,10 @@ style cel_app is button:
     padding (0, 6)
 
 # O aparelho: corpo, tela e nada mais. O conteúdo tem 612 por 1008.
-screen celular_corpo(centro=0.5, papel=None):
-    add Solid("#080b12b8")
+# veu=False deixa a cena clara em volta, quando alguém fala ao lado do aparelho.
+screen celular_corpo(centro=0.5, papel=None, veu=True):
+    if veu:
+        add PAINEL_VEU
     fixed:
         xysize (646, 1042)
         xpos centro
@@ -385,18 +387,25 @@ screen celular_corpo(centro=0.5, papel=None):
             transclude
 
 # Aplicativo aberto dentro do aparelho. Volta com Return(), pelo botão ou por Esc.
-screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar"):
+screen celular_hora():
+    text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+
+# A seta é uma imagem branca. O fundo de foco comum dos demais botões a esconderia.
+style cel_voltar is cel_botao:
+    background None
+    hover_background rw_placa("#101820", "#ffffff", foco=True)
+
+screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar", veu=True):
     $ maior = texto_maior_ativo()
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
-    use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
-        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+    use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png"), veu=veu):
+        use celular_hora()
         hbox:
             pos (16, 48)
             spacing 10
             button:
-                style "cel_botao"
-                background None
+                style "cel_voltar"
                 padding (10, 8)
                 yalign 0.5
                 id voltar_id
@@ -405,7 +414,7 @@ screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=No
                 hbox:
                     spacing 4
                     add rw_icone("volta", "#ffffff", 34) yalign 0.5
-                    text (voltar or _("Início")) style "cel_botao_text" size (26 if maior else 22)
+                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (26 if maior else 22)
             vbox:
                 yalign 0.5
                 xmaximum 430
@@ -488,6 +497,8 @@ screen celular_inicio():
         key "game_menu" action SetScreenVariable("folha", None)
     else:
         key "game_menu" action [Function(cel_ver_novidades), Return("guardar")]
+        # Em pé, o botão de guardar é da página (logic/celular_pe.rpy).
+        key "celular_guardar" action [Function(cel_ver_novidades), Return("guardar")]
 
     use celular_corpo(centro=(445 if arr else 0.5)):
         text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 54 bold True pos (30, 10) outlines [(2, "#00000060", 0, 2)] id "celular_hora"
@@ -549,7 +560,9 @@ screen celular_inicio():
     else:
         textbutton _("Guardar o celular"):
             style "nb_botao"
-            align (0.985, 0.03)
+            # Abaixo do relógio, que continua à vista.
+            xalign 0.985
+            ypos 104
             id "celular_guardar"
             action [Function(cel_ver_novidades), Return("guardar")]
 
@@ -792,7 +805,7 @@ screen celular_arrumar_painel(arr):
         pos (800, 60)
         xysize (1070, 960)
         mousewheel True
-        draggable False
+        draggable "touch"
         scrollbars "vertical"
         vscrollbar_unscrollable "hide"
         style_prefix "nb"
@@ -854,6 +867,84 @@ screen celular_arrumar_painel(arr):
                                     text nome style "cel_texto" size (23 if maior else 20) xmaximum 146
                 text _("São cenas que você já viu nesta partida.") style "cel_texto" size (25 if maior else 21) color "#d5d8e0"
 
+# ---------------- do menu para a história ----------------
+
+# A mochila e os aplicativos do notebook abrem num contexto de menu, sem voltar nem salvar no meio. O que é
+# cena (ligar, riscar o print) espera o menu fechar e começa na história, por cima da fala que estava na tela.
+init python:
+    class HistoriaPedido(NoRollback):
+        label, args = None, ()
+
+    historia_pedido = HistoriaPedido()
+
+    def historia_pedir(label, *args):
+        """True: o menu tem de fechar, e o label começa em seguida. False: já é a história, pode chamar daqui."""
+        if renpy.context_nesting_level() == 0:
+            return False
+        historia_pedido.label, historia_pedido.args = label, args
+        return True
+
+    def historia_desistir():
+        historia_pedido.label, historia_pedido.args = None, ()
+
+    def historia_pergunta(no):
+        """A pergunta que ficou na tela por cima deste menu; sozinho, ele voltaria sem ela."""
+        if not isinstance(no, renpy.ast.Menu) or renpy.game.log.current is None:
+            return None
+        anterior, achou = renpy.game.script.namemap.get(renpy.game.log.current.context.current), None
+        for _passo in range(200):
+            if anterior is None or anterior is no:
+                return achou if anterior is no else None
+            if isinstance(anterior, renpy.ast.Say) and not anterior.interact:
+                achou = anterior
+            elif isinstance(anterior, renpy.ast.Python) and "interact=False" in (anterior.code.source or ""):
+                achou = anterior
+            elif not isinstance(anterior, (renpy.ast.Translate, renpy.ast.EndTranslate, renpy.ast.Pass)):
+                achou = None
+            anterior = anterior.next
+        return None
+
+    def historia_retomar():
+        """Roda a cada interação. De volta à história, faz o que o menu pediu e depois repete a mesma instrução.
+        Por isso uma cena não põe duas falas no mesmo bloco python: a primeira se repetiria."""
+        label, args = historia_pedido.label, historia_pedido.args
+        if label is None or renpy.context_nesting_level() > 0:
+            return
+        no = None if main_menu else renpy.game.script.namemap.get(renpy.game.context().current)
+        fonte = (no.code.source or "").strip() if isinstance(no, renpy.ast.Python) else ""
+        historia_desistir()
+        if no is None:
+            return
+        pergunta = historia_pergunta(no)
+        # A fala volta à tela e entra de novo no Histórico: a primeira entrada dela sai.
+        falou = (pergunta or isinstance(no, renpy.ast.Say) or "renpy.say" in fonte
+                 or isinstance(no, renpy.ast.Menu) and any(item[2] is None for item in no.items))
+        if falou and store._history_list and store._history_list[-1].rollback_identifier == renpy.game.log.current.identifier:
+            store._history_list.pop()
+        volta = (getattr(pergunta, "statement_start", None) or pergunta).name if pergunta else None
+        renpy.call("historia_continua", label, args, volta, from_current=True)
+
+    def historia_marcar():
+        """O jogo salvo com o aplicativo aberto retoma na linha seguinte a esta. ui_manter_tela guarda o que mudou, e
+        sem a marca o motor voltaria ao começo do label, que já perdeu os parâmetros. Não cria parada para o Voltar."""
+        if renpy.context_nesting_level() == 0:
+            renpy.game.log.did_interaction = True
+
+    def historia_voltar(volta):
+        if renpy.has_label(volta):
+            renpy.pop_call()
+            renpy.jump(volta)
+
+    config.interact_callbacks.append(historia_retomar)
+    # O pedido não volta no tempo nem entra no jogo salvo: carregar de dentro do menu desiste dele.
+    config.after_load_callbacks.append(historia_desistir)
+
+label historia_continua(o_que, args, volta=None):
+    call expression o_que pass (*args) from historia_continua_volta
+    if volta:
+        $ historia_voltar(volta)
+    return
+
 # ---------------- abrir e fechar ----------------
 
 label celular_abrir(cel_app=None):
@@ -868,10 +959,19 @@ label celular_abrir(cel_app=None):
         if cel_app == "joguinhos":
             call joguinhos_abrir from celular_joguinhos
         else:
+            $ historia_marcar()
             $ _return = renpy.call_screen(cel_app_screen(cel_app), aparelho="celular")
+        if historia_pedido.label:
+            return
         if isinstance(_return, tuple) and _return[0] == "conversa":
             # Fechada a conversa, volta para a lista de onde ela saiu.
             call chat_no_aparelho(_return[1]) from celular_conversa
+            if historia_pedido.label:
+                return
+        elif isinstance(_return, tuple) and _return[0] == "ligar":
+            if historia_pedir("ligacao_de_volta", _return[1]):
+                return
+            call ligacao_de_volta(_return[1]) from celular_ligar
         elif cel_direto:
             return
         else:
@@ -885,5 +985,11 @@ label chat_no_aparelho(cid):
     $ joice_pontos_acertar()
     $ chat_abrir(cid)
     call screen chat_with_backend(char_name=papo_nome(cid), char_image=AMIGOS_DATA.get(cid, {}).get("portrait"))
+    $ chat_audio_parar()
     $ chat_fechar()
+    if isinstance(_return, tuple) and _return[0] == "ligar":
+        if not historia_pedir("ligacao_de_volta", _return[1]):
+            call ligacao_de_volta(_return[1]) from chat_ligar
+    else:
+        call jogos_papo_partida(cid) from _chat_no_aparelho_partida
     return

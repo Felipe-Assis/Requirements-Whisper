@@ -14,6 +14,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         # Plano aberto: Dora agachada, perto, recolhendo o que molhou; Iara mais atrás, com o envelope.
         show favor_iara envelope at planos_pessoa(1330, 1012, 0.56)
         show favor_dora agachada at planos_pessoa(600, 935, 0.37)
+        with dissolve
         $ objeto_foco("pregador", 0.5, 0.42, 1.07, t=3.0)
         "{i}A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.{/i}"
         $ renpy.hide("objeto_perto", layer="frente")
@@ -43,7 +44,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show varal_exposicao corda behind favor_dora, favor_iara
         show favor_dora reacao at planos_pessoa(1580, 1118, 0.72)
         show favor_iara neutral at planos_pessoa(1240, 1025, 0.60)
-        with g2_entra
+        with corte_de_plano
         $ cam25_foco(0.80, 0.34, 1.08, t=2.0)
         favor_dora "As molhadas vão pra secagem. Eu não vou pendurar peça pingando só pra parecer que coube tudo."
         # Ensaio opcional na corda: aberto por um botão durante estas falas, sem pausar o roteiro
@@ -99,7 +100,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show varal_exposicao corda behind favor_dora, favor_iara
         show favor_dora alternativo_neutral at planos_pessoa(1145, 1048, 0.62)
         show favor_iara alternativo_neutral at planos_pessoa(1520, 1165, 0.72)
-        with g2_entra
+        with corte_de_plano
         favor_dora "Que bom que você voltou! Vamos conferir o que ficou combinado?"
         call convivencia_trocar_contato("favor_dora")
         $ cam25_foco(0.76, 0.30, 1.08, t=1.8)
@@ -141,7 +142,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
                     favor_dora "Fica ‘data em confirmação’ mesmo. Quando liberarem o abrigo, eu aviso a Iara primeiro."
                 "Encerrar meu lembrete, sem marcar a etapa como realizada":
                     $ favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")
-                    favor_dora "Tá, eu tiro o seu lembrete. As fotos continuam protegidas, e a segunda etapa ninguém marcou como feita."
+                    favor_dora "Tá, eu tiro o seu lembrete. As fotos ficam bem guardadas. E pode olhar aqui, a segunda etapa ainda tá em aberto."
         show favor_iara alternativo_reacao at planos_pessoa(1520, 1165, 0.72)
         $ cam25_foco(0.78, 0.30, 1.10, t=2.0)
         favor_iara "Mandei fazer umas cópias. Essa aqui é da janela da tarde, e os originais continuam comigo."
@@ -154,6 +155,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
     elif etapa == "continuidade":
         # Só Iara, perto, com o abrigo aberto atrás dela.
         show favor_iara alternativo_neutral at planos_pessoa(1540, 1330, 0.84)
+        with dissolve
         $ cam25_foco(0.68, 0.34, 1.05, t=2.6)
         if favor_historia_valor("varal_chuva", "presente_varal_impressao"):
             favor_iara "Achou um canto pra janela da tarde? Na minha parede ela faz companhia pra janela de verdade."

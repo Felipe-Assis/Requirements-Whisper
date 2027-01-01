@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import textwrap
 import time
+from types import SimpleNamespace
 
 RAIZ = Path(__file__).resolve().parents[2]
 GAME = RAIZ / "game"
@@ -33,7 +34,10 @@ def previsao():
     # A mesma função pura usada pelo celular e pela suíte evo_tempo.
     texto = (GAME / "data/tempo.rpy").read_text(encoding="utf-8")
     dados, codigo = texto.split("init python:\n", 1)
-    ns = {"_": str}
+    # O módulo também se liga aos labels do motor, e os dias válidos moram noutro arquivo.
+    celular = (GAME / "scripts/mechanics/celular_home.rpy").read_text(encoding="utf-8")
+    dias = re.search(r"^define CEL_DIAS = (\{.*?^\})", celular, re.M | re.S)
+    ns = {"_": str, "config": SimpleNamespace(label_callbacks=[]), "CEL_DIAS": eval(dias[1], {"_": str})}
     exec(dados.replace("define ", "") + textwrap.dedent(codigo), ns)
     return ns["rw_tempo"]
 
@@ -180,11 +184,10 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
             noite = hora < FATOS["horario"]["dia"][0] or instante >= CEU["fim_anoitecer"]
             local, _, periodo = m[1].rpartition("_")
             luz = FATOS["horario"]["luz"]
-            # O roteiro pode usar tarde desde o meio-dia (time_period).
-            # Até as 16 h o mapa ainda usa a primeira arte diurna.
+            # A arte da tarde desses lugares mostra o sol baixo (sol_baixo).
+            sol_baixo = instante >= minutos(luz["tarde"])
             troca = local in luz["locais"] and (
-                (periodo in ("manha", "dia") and hora >= luz["tarde"])
-                or (periodo == "tarde" and hora < 12))
+                sol_baixo if periodo in ("manha", "dia") else periodo == "tarde" and not sol_baixo)
             if (ceu_incompativel(m[1], instante) or (periodo in ("manha", "tarde", "dia") and noite)
                     or troca):
                 yield i, "hora", f"{hora:02}h{minuto:02} com {m[1]}"
@@ -242,6 +245,8 @@ def main():
         fontes[arq] = p.read_text(encoding="utf-8-sig")
     tudo = "\n".join(fontes.values())
     fundos = set(re.findall(r'^image bg (\w+)', tudo, re.M))
+    # Estes são registrados por Python. A suíte conferir_fundos garante que cada nome tem imagem no jogo.
+    fundos.update(json.loads((GAME / "data/vida_lugares.json").read_text(encoding="utf-8")))
     if 'renpy.image("bg laboratorio_" + _cn_luz + "_ativo"' in tudo:
         fundos.update(("laboratorio_dia_ativo", "laboratorio_noite_ativo"))
     sons = set(re.findall(r'^define (?:audio\.)?(\w+)', tudo, re.M))

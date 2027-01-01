@@ -35,8 +35,8 @@ image favor_animal pingo_deitado = "images/favores/animais/pingo_deitado.png"
 image favor_animal pingo_guia = "images/favores/animais/pingo_guia.png"
 image favor_animal pingo_sentado = "images/favores/animais/pingo_sentado.png"
 
-# Dia nublado do jardim: o mesmo fundo, mais frio e escuro, como o mapa faz à noite (sem arte nova).
-image bg favor_jardim_joice_chuva = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#c4d2dc") * SaturationMatrix(0.7) * BrightnessMatrix(-0.1))
+# Dia nublado do jardim: o mesmo desenho, frio e escuro, sem sol no chão (tools/movimento/mascaras.py jardim).
+image bg favor_jardim_joice_chuva = Transform("images/favores/bg/jardim_joice_chuva.webp", xysize=(1920, 1080), fit="cover")
 
 # x do centro e y do pé em 1920x1080; zoom sobre o arquivo (1536 de largura). Não cobre texto nem portas.
 # Animais pequenos e no piso, sempre no mesmo chão (não sobem nem descem com o tamanho do texto: parte do
@@ -77,8 +77,9 @@ image bg favor_praca_noite = Transform("images/favores/bg/praca_noite.png", xysi
 image bg favor_republica_cozinha_noite = bg_cobrir("images/favores/bg/republica_cozinha_noite.png")
 image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta_noite.png", xysize=(1920, 1080), fit="cover")
 
-# Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os dois (favor_sala_bg).
+# Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os três (favor_sala_bg).
 image bg copa_aterro_dia = Transform("images/favores/bg/copa_aterro_dia.png", xysize=(1920, 1080), fit="cover")
+image bg copa_aterro_poente = Transform("images/favores/bg/copa_aterro_poente.webp", xysize=(1920, 1080), fit="cover")
 image bg copa_aterro_noite = Transform("images/favores/bg/copa_aterro_noite.png", xysize=(1920, 1080), fit="cover")
 
 init 5 python:
@@ -223,7 +224,7 @@ init 5 python:
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
-        ("concurso_joice", "relato"): {"titulo": _("Receber o relato de Joice"), "semana_min": 8, "semana_max": 8,
+        ("concurso_joice", "relato"): {"titulo": _("Receber o relato da Joice"), "semana_min": 8, "semana_max": 8,
                                       "lugar": "predio_projeto", "minutos": 15, "energia": 0},
     }
     # Sessões independentes: a missão e a visita da cabine continuam únicas.
@@ -340,7 +341,7 @@ init 5 python:
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {
-        "npc_roommate": {"nome": NOME_NPC_ROOMMATE, "arquivo": "images/characters/amigo/neutral.png", "favores": ("jantar",)},
+        "npc_roommate": {"nome": _("Rafa"), "arquivo": "images/characters/amigo/neutral.png", "favores": ("jantar",)},
         "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
         "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro", "camisas")},
         "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},
@@ -380,4 +381,5 @@ init 5 python:
     # Quando o passeio da foto foi combinado no café, as versões são as do café.
     FAVORES_ASSET_COMPOSTOS_CAFE = {
         "foto_joice_versoes": ("artefatos", ["foto_joice_cafe_cadeira_riso", "foto_joice_cafe_reflexo_tranquila"]),
+        "foto_joice_versoes_seco": ("artefatos", ["foto_joice_cafe_cadeira_riso_seco", "foto_joice_cafe_reflexo_tranquila_seco"]),
     }

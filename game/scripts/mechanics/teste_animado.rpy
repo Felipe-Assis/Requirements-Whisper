@@ -32,7 +32,7 @@ screen ta_botao(rotulo, acao, wid, tam, principal=False, marcado=False, ligado=T
     textbutton rotulo:
         id wid
         style "painel_botao"
-        padding (30, 11, 18, 11)
+        padding ((48 if marcado else 30), 11, 18, 11)
         background (rw_placa(cor) if cheio else rw_placa("#2c2b3d", "#8d8ba0"))
         hover_background rw_placa(cor if cheio else "#454459", "#ffffff", foco=True)
         insensitive_background rw_placa("#23222f")
@@ -45,14 +45,14 @@ screen ta_botao(rotulo, acao, wid, tam, principal=False, marcado=False, ligado=T
         action acao
 
 # Resultado de um lado: sinal, cor e texto.
-screen ta_resultado(etiqueta, tam):
+screen ta_resultado(etiqueta, tam, fonte=gui.interface_text_font):
     if etiqueta:
         $ certo, texto = etiqueta
         $ sinal, fundo, tinta = {True: ("✓", "#e3f6dc", "#1d5a1f"), False: ("✕", "#fde4de", "#8f1d0c"), None: ("•", "#e9e6ee", "#3a3546")}[certo]
         frame:
             background pal_caixa(fundo, tinta, 3)
             padding (14, 6)
-            text "[sinal] [texto!t]" style "nb_texto" size (tam - 2) color tinta bold True
+            text "[sinal] [texto!t]" style "nb_texto" font fonte size (tam - 2) color tinta bold True
 
 screen ta_app_gastos(app, lado, tam, vivo):
     $ dedo, etiqueta = (None, None) if vivo else (ta_dedo(lado), ta_etiqueta(lado))
@@ -183,13 +183,14 @@ screen ta_app_ficha(app, lado, tam, vivo):
 screen ta_app_chamado(app, lado, tam, vivo):
     $ dedo, etiqueta = (None, None) if vivo else (ta_dedo(lado), ta_etiqueta(lado))
     $ antigo = app["lado"] == "sgc"
+    $ fonte = gui.sgc_text_font if antigo else gui.interface_text_font
     vbox:
         if antigo:
             frame:
                 background Solid("#6a6f78")
                 padding (16, 18)
                 xfill True
-                text _("SGC · regra de hoje") style "produto_subtitulo" size tam bold True
+                text _("SGC · regra de hoje") style "produto_subtitulo" font fonte size tam bold True
         else:
             use produto_assinatura("corporativo", _("Cópia de teste"), tam - 2)
         frame:
@@ -198,22 +199,22 @@ screen ta_app_chamado(app, lado, tam, vivo):
             vbox:
                 spacing 12
                 vbox:
-                    text _("Chamado 48213") style "compasso_titulo" size (tam + 2)
-                    text _("VPN do Wellington, aberto por [NOME_CO_SOLICITANTE]") style "compasso_meta" size (tam - 6)
+                    text _("Chamado 48213") style "compasso_titulo" font fonte size (tam + 2)
+                    text _("VPN do Wellington, aberto por [NOME_CO_SOLICITANTE]") style "compasso_meta" font fonte size (tam - 6)
                 frame:
                     background Solid("#c9c9c4" if antigo else "#e7dbe5")
                     padding (16, 10)
                     xfill True
                     vbox:
-                        text _("Situação") style "compasso_meta" size (tam - 6)
-                        text (_("✓ Resolvido") if app["resolvido"] else _("Em atendimento")) style "compasso_texto" size (tam + 2) bold True
+                        text _("Situação") style "compasso_meta" font fonte size (tam - 6)
+                        text (_("✓ Resolvido") if app["resolvido"] else _("Em atendimento")) style "compasso_texto" font fonte size (tam + 2) bold True
                 if app.get("motivo"):
                     $ motivo = app["motivo"]
-                    text _("Motivo da reabertura") style "compasso_meta" size (tam - 6)
-                    text motivo style "compasso_texto" size (tam - 2)
+                    text _("Motivo da reabertura") style "compasso_meta" font fonte size (tam - 6)
+                    text motivo style "compasso_texto" font fonte size (tam - 2)
                 vbox:
                     spacing 4
-                    text _("O que foi feito") style "compasso_meta" size (tam - 6)
+                    text _("O que foi feito") style "compasso_meta" font fonte size (tam - 6)
                     fixed:
                         fit_first True
                         frame:
@@ -222,20 +223,21 @@ screen ta_app_chamado(app, lado, tam, vivo):
                             xfill True
                             yminimum 100
                             if app["texto"].strip():
-                                text app["texto"] style "compasso_texto" size (tam - 2)
+                                text app["texto"] style "compasso_texto" font fonte size (tam - 2)
                             elif app["texto"]:
-                                text _("␣␣␣ (três espaços)") style "compasso_texto" size (tam - 2)
+                                text _("␣␣␣ (três espaços)") style "compasso_texto" font fonte size (tam - 2)
                             else:
-                                text _("em branco") style "compasso_meta" size (tam - 2)
+                                text _("em branco") style "compasso_meta" font fonte size (tam - 2)
                         if dedo == "texto":
                             use ta_dedo_marca
                     if app["recusado"]:
-                        text _("Descreva o que foi feito. Se quiser, use um modelo.") style "compasso_texto" size (tam - 4) color "#8f1d0c" bold True
+                        text _("Descreva o que foi feito. Se quiser, use um modelo.") style "compasso_texto" font fonte size (tam - 4) color "#8f1d0c" bold True
                 fixed:
                     fit_first True
                     if vivo:
                         textbutton _("Resolver"):
                             style "compasso_principal"
+                            text_font fonte
                             id "ta_resolver"
                             text_size (tam - 2)
                             xfill True
@@ -245,19 +247,19 @@ screen ta_app_chamado(app, lado, tam, vivo):
                     elif app.get("historico"):
                         vbox:
                             spacing 4
-                            text _("Histórico") style "compasso_meta" size (tam - 6)
+                            text _("Histórico") style "compasso_meta" font fonte size (tam - 6)
                             for passo in app["historico"]:
-                                text passo style "compasso_texto" size (tam - 4)
+                                text passo style "compasso_texto" font fonte size (tam - 4)
                     else:
                         # Quem abriu o chamado reabre; quem atende resolve.
                         frame:
                             background Solid("#8e8e8c" if app["resolvido"] and not app.get("reabrir") else "#42283f")
                             padding (20, 14)
                             xfill True
-                            text (_("Reabrir") if app.get("reabrir") else _("Resolver")) style "compasso_principal_text" size (tam - 2) id ("ta_acao_%d" % lado)
+                            text (_("Reabrir") if app.get("reabrir") else _("Resolver")) style "compasso_principal_text" font fonte size (tam - 2) id ("ta_acao_%d" % lado)
                     if dedo == ("reabrir" if app.get("reabrir") else "resolver"):
                         use ta_dedo_marca
-                use ta_resultado(etiqueta, tam)
+                use ta_resultado(etiqueta, tam, fonte)
 
 # Um lado do teste, com moldura de aparelho.
 screen ta_aparelho(app, lado, tam, vivo=False):

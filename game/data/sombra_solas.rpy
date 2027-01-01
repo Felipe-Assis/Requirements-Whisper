@@ -1,5 +1,5 @@
 # Gerado por python tools/sombra_solas.py
-# Imagens de origem: 3a9c5a3c5dfb6d05
+# Imagens de origem: 4cf9bb0c8999d612
 define SOMBRA_SOLAS = {
     'images/characters/aline/faixa.png': ((366.0, 1515, 63.7, 0), (577.0, 1517, 79.9, 0)),
     'images/characters/aline/neutral.png': ((383.0, 1522, 63.7, 0), (619.0, 1516, 99.4, 0)),
@@ -150,6 +150,9 @@ define SOMBRA_SOLAS = {
     'images/characters/helena/retorno_positive.png': ((415.0, 1508, 60.5, 0), (618.0, 1502, 96.1, 0)),
     'images/characters/helena/retorno_thinking.png': ((356.5, 1508, 61.0, 0), (559.5, 1501, 95.6, 0)),
     'images/characters/helena/thinking.png': ((369.5, 1508, 58.9, 0), (569.5, 1501, 95.6, 0)),
+    'images/characters/joaos/atrasado.png': ((575, 1524, 66, 14), (575, 1524, 66, 14)),
+    'images/characters/joaos/goleiro.png': ((495, 1524, 65, -45), (495, 1524, 65, -45)),
+    'images/characters/joaos/goleiro_vinho.png': ((495, 1524, 65, -45), (495, 1524, 65, -45)),
     'images/characters/joice/abraco_neutral.png': ((392.0, 1518, 62.6, 4.0), (606.5, 1520, 57.8, -23.0)),
     'images/characters/joice/campus_caring.png': ((392.0, 1518, 62.6, 4.5), (606.5, 1519, 57.8, -22.5)),
     'images/characters/joice/campus_laugh.png': ((392.5, 1519, 63.2, 4.0), (606.0, 1521, 58.3, -21.0)),

@@ -89,7 +89,7 @@ testsuite profundidade_capturas:
             advance until "Prazer! Eu sou meio chato"
             pause 1.2
             $ ev_foto("escritorio-04-joseph")
-            advance until "Olá! Dúvida de prazo"
+            advance until "Olá! Se tiver dúvida de prazo"
             pause 1.2
             $ ev_foto("escritorio-05-gerente")
             advance until "Oi! É verdade, eu adoro"

@@ -20,6 +20,22 @@ init python:
         nome = "foto.png" if foto["img"].startswith(b"\x89PNG") else "foto.jpg"
         return pg.image.load(io.BytesIO(foto["img"]), nome).get_size()
 
+    def evo_camera_com_escolhas():
+        # A câmera entra em outro contexto. O menu no overlay pode reaparecer
+        # na interação que fotografa a cena, mesmo sem a tela choice original.
+        def escolhas():
+            ui.menu([("Ficar", 1), ("Voltar", 2)])
+        janela = store._window
+        mostrar = _preferences.show_empty_window
+        try:
+            store._window = _preferences.show_empty_window = True
+            config.overlay_functions.append(escolhas)
+            foto_abrir()
+        finally:
+            config.overlay_functions.remove(escolhas)
+            store._window = janela
+            _preferences.show_empty_window = mostrar
+
     def evo_camera_falha(etapa, imagem):
         import os, tempfile
         import renpy.pygame as pg
@@ -83,6 +99,12 @@ label evo_camera_palco:
     "Hora de voltar."
     return
 
+label evo_camera_ilustracao:
+    $ cg_mostrar("s4")
+    "A luz mudou."
+    "Hora de voltar."
+    return
+
 label evo_camera_tempo_livre:
     # co_02_ciclo_legado mantém a caixa de fala aberta na semana 1.
     $ chosen_job = "corporativo"
@@ -110,11 +132,30 @@ testsuite evo_camera:
         $ _preferences.text_cps = 0
         run Start()
         pause until screen "say"
+        $ evo_fotos_conhecer()
         run Jump("evo_camera_palco")
         advance until "A luz mudou."
 
     after testcase:
         $ _preferences.text_cps, persistent.vida_movimento, persistent.texto_maior, persistent.im_pular, config.variants = renpy._foto_prefs
+
+    testcase foto_sem_caixa_nem_escolhas:
+        $ persistent.vida_movimento = False
+        $ renpy.hide("joice")
+        $ _window = False
+        pause 0.3
+        assert screen "say"
+        keysym "K_c"
+        pause until screen "foto_visor"
+        $ sem_interface = renpy.get_screen_variable("imagem", screen="foto_visor")
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        run Function(evo_camera_com_escolhas)
+        pause until screen "foto_visor"
+        $ com_interface = renpy.get_screen_variable("imagem", screen="foto_visor")
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        assert eval com_interface == sem_interface
 
     testcase caixa_aberta:
         $ persistent.im_pular = False
@@ -303,6 +344,18 @@ testsuite evo_camera:
         pause until "A luz mudou."
         assert eval foto_papel() is not None
 
+    testcase escape_na_legenda_volta_ao_visor_sem_guardar:
+        keysym "K_c"
+        pause until screen "foto_visor"
+        keysym "K_RETURN"
+        pause until screen "foto_legenda"
+        type "Orla"
+        keysym "K_ESCAPE"
+        pause until screen "foto_visor"
+        assert eval not fotos_minhas.fotos
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+
     testcase digitar_legenda:
         parameter mouse = [False, True]
         keysym "K_c"
@@ -381,7 +434,8 @@ testsuite evo_camera:
         assert eval "joice" in f["corpo"] and not f["rosto"]
         $ fotos_minhas.guardar(f)
         run Function(foto_mostrar, 0, "joice")
-        advance until "Cadê minha cabeça?"
+        advance until screen "choice"
+        assert eval "Cadê a minha cara?" in _history_list[-1].what
         click "Voltar para as fotos"
         pause until "A luz mudou."
 
@@ -400,11 +454,14 @@ testsuite evo_camera:
         $ fotos_minhas.guardar(f)
         run Function(foto_mostrar, 0, ator)
         if eval ator == "st_mobile":
-            advance until "Só veio metade de mim."
+            advance until screen "choice"
+            assert eval "Pô, cadê a minha cara?" in _history_list[-1].what
         elif eval ator == "developer_coding":
-            advance until "Sem a cabeça."
+            advance until screen "choice"
+            assert eval "E a minha cara?" in _history_list[-1].what
         else:
-            advance until "Pra crachá essa não serve"
+            advance until screen "choice"
+            assert eval "Pra crachá essa não serve" in _history_list[-1].what
         pause 0.2
         $ evo_camera_cap(ator + "-" + filtro)
         if eval ator == "st_mobile":
@@ -535,7 +592,11 @@ testsuite evo_camera:
         assert eval renpy.get_screen_variable("aberto", screen="foto_leitor") == False
         click "Abrir"
         assert eval renpy.get_screen_variable("aberto", screen="foto_leitor")
-        keysym "K_ESCAPE"
+        if eval codigo == "pingo":
+            # Abrir já sumiu. Enter precisa acionar a saída sem navegar até ela.
+            keysym "K_RETURN"
+        else:
+            keysym "K_ESCAPE"
         pause until screen "foto_visor"
         keysym "K_ESCAPE"
         pause until "A luz mudou."
@@ -544,11 +605,14 @@ testsuite evo_camera:
     testcase app:
         $ persistent.texto_maior = True
         $ persistent.vida_movimento = False
+        # A abertura só chega à cena t1 depois; aqui ela entra direto na aba Cenas.
+        $ cg_vistas.append("t1")
         run Show("app_fotos")
         pause until screen "app_fotos"
         click "Abrir a câmera"
         pause until screen "foto_visor"
         pause 0.2
+        assert eval "celular" in rw_audio_screens
         $ evo_camera_cap("visor-maior")
         keysym "K_RETURN"
         pause until screen "foto_legenda"
@@ -560,7 +624,8 @@ testsuite evo_camera:
         $ evo_camera_cap("7-fotos")
         click id "foto_0"
         click "Mostrar a Joice"
-        advance until "Eu tava rindo"
+        advance until screen "choice"
+        assert eval "Gostei dessa" in _history_list[-1].what
         pause 0.2
         $ evo_camera_cap("5-mostrar")
         advance until screen "choice"
@@ -590,8 +655,8 @@ testsuite evo_camera:
         assert eval ator not in foto_destinos(f)
 
     testcase ilustracao:
-        $ cg_mostrar("s4")
-        assert eval cg_ativa == "s4"
+        run Jump("evo_camera_ilustracao")
+        pause until eval cg_ativa == "s4" and renpy.get_screen("say") is not None
         run Function(foto_abrir)
         pause until screen "foto_visor"
         assert eval not foto_rostos()

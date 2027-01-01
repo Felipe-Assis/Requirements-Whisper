@@ -9,8 +9,6 @@
 # A mentoria com o Jorge fica em mentoria.rpy. Descansar tem label por semana.
 
 label im_corporativo_abertura_7:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Quinta, duas da tarde. A RFC aprovada está presa no quadro da baia, com um visto vermelho no canto.{/i}"
     "{i}Tem novidade no mapa: a sala de servidores, no subsolo, abriu para os ensaios. A [NOME_CO_QUALIDADE] desceu para lá depois do almoço.{/i}"
     if energia_exaustao():
@@ -89,7 +87,7 @@ label im_corporativo_s7_conversar_co_supervisora:
         "Quer ajuda para montar a sessão?":
             co_supervisora "Montada ela tá. Eu preciso é da VPN. Se a noite ficar sem treino, eu falo disso na segunda."
     if energia_cansaco():
-        co_supervisora "E você, vai pra casa cedo hoje. Gente com sono erra tecla, na central e na TI."
+        co_supervisora "E você, vai pra casa cedo hoje. Já cansei de ver gente com sono apertar a tecla errada aqui na central. Na TI também acontece, né?"
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -164,7 +162,7 @@ label im_corporativo_s7_descansar_cafe:
     "{i}Quinta à tarde, o café do térreo está quase vazio. Você pega um coado e senta na banqueta perto da porta giratória.{/i}"
     "{i}Lá fora, o Centro passa apressado.{/i}"
     if energia_cansaco():
-        "{i}Você fecha os olhos por um instante e quase escorrega da banqueta. O atendente deixa um copo d'água ao lado da xícara, sem perguntar nada.{/i}"
+        "{i}Você fecha os olhos por um instante e quase escorrega da banqueta. Você firma um pé no chão, o outro na barra de metal. Agora sim.{/i}"
     else:
         "{i}Você termina o café devagar e, pela primeira vez na semana, não pensa no sábado.{/i}"
     return
@@ -186,7 +184,7 @@ label im_corporativo_s7_conversar_co_solicitante:
     co_solicitante "E o notebook do Wellington ainda falha de vez em quando. Ontem perdeu a VPN duas vezes."
     co_solicitante "O chamado tá lá, Resolvido, com a solução escrita. Só que o notebook não leu a solução!"
     show co_solicitante thinking at corp_pos(760, 0.58)
-    co_solicitante "Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir."
+    co_solicitante "Com esse notebook eu já nem sei mais. Se acontecer de novo, eu quero poder reabrir o chamado."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
     show co_solicitante neutral at corp_pos(760, 0.58)
     $ cam25_sai()
@@ -198,6 +196,7 @@ label im_corporativo_s7_conversar_co_solicitante:
             co_solicitante "Ih, não fala isso que eu ligo!"
     $ corp_foco("co_solicitante", 1.16, t=2.0)
     co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua mesmo. Valeu!"
+    call jogos_papo_edson from _jogos_papo_edson
     hide co_solicitante
     with dissolve
     $ cam25_sai()
@@ -207,7 +206,7 @@ label im_corporativo_s7_descansar_refeitorio:
     "{i}Depois das duas, o refeitório esvazia.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara, e o chá esfria sem pressa.{/i}"
+        "{i}Você fecha os olhos por dez minutos. Quando abre, alguém já limpou a mesa em volta dos seus braços.{/i}"
     else:
         "{i}Você não abre o notebook. Um barco atravessa a baía devagar, e você acompanha até ele sumir atrás do morro.{/i}"
     return
@@ -234,7 +233,7 @@ label im_corporativo_s7_conversar_co_legado:
     show co_legado thinking at corp_pos(800, 0.62)
     $ cam25_sai()
     menu (tipo="conversa"):
-        co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos." id im_corporativo_s7_conversar_co_legado_be6b8135
+        co_legado "Aqui no Grupo Vértice, quando me falam que uma coisa é provisória, eu já pergunto se é por três dias ou por dezesseis anos." id im_corporativo_s7_conversar_co_legado_be6b8135
         "Em doze anos, ninguém percebeu?":
             co_legado "Eu percebi, umas três vezes. Sempre numa sexta."
         "O que mais aqui é provisório?":
@@ -280,6 +279,7 @@ label im_corporativo_s7_conversar_co_qualidade:
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.50)
         co_qualidade "E você nem pensa em ficar aqui comigo. Com essa cara, quem precisa de backup é você."
+    call jogos_papo_ingrid from _jogos_papo_ingrid
     hide co_qualidade
     with dissolve
     $ cam25_sai()

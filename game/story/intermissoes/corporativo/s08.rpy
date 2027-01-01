@@ -9,8 +9,6 @@
 # decisão da co_18.
 
 label im_corporativo_abertura_8:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Esta semana foi de conferir e reconferir o roteiro.{/i}"
     "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
     "{i}Até as nove, o tempo é seu. A equipe se reúne às onze e meia. A janela abre à meia-noite.{/i}"
@@ -77,7 +75,7 @@ label im_corporativo_s8_conversar_co_qualidade:
         "Zero, em duzentas mil?":
             co_qualidade "Zero. Foi o que o CAB aprovou, e foi o que eu assinei."
     $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-    co_qualidade "Hoje à noite ninguém inventa nada. A gente lê, executa e registra."
+    co_qualidade "Hoje à noite ninguém inventa nada. A gente segue o roteiro como está escrito e registra cada passo assim que terminar."
     show co_qualidade thinking at corp_pos(700, 0.66)
     co_qualidade "Agora me ajuda a grampear o resto. São cinco cópias. Aliás, seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
     "{i}Vocês grampeiam as seis cópias sem conversar.{/i}"
@@ -123,7 +121,7 @@ label im_corporativo_s8_conversar_co_mentora:
     co_mentora "E se der, cochila uma hora no sofá da sala de reunião. Mas põe alarme no celular."
     show co_mentora thinking at corp_pos(1010, 0.58)
     co_mentora "Tem uma coisa que eu levei anos para entender."
-    co_mentora "Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido."
+    co_mentora "Pode ter alguém lá digitando rapidinho, mas sabe quem mais me ajuda na hora da mudança? Quem senta do meu lado e lê o roteiro com calma."
     $ corp_foco("co_mentora", 1.18, t=1.8)
     $ cam25_sai()
     menu (tipo="conversa"):
@@ -144,7 +142,7 @@ label im_corporativo_s8_conversar_co_mentora:
 
 label im_corporativo_s8_descansar_cafe:
     "{i}O café do térreo está fechando. O atendente vira as banquetas, mas deixa a sua no chão.{/i}"
-    "{i}Pela porta giratória, o Centro troca o paletó pelo bar da esquina.{/i}"
+    "{i}Pela porta giratória, você vê o pessoal de paletó saindo do trabalho e entrando no bar da esquina.{/i}"
     if energia_cansaco():
         "{i}Você encosta a cabeça na parede e cochila de verdade. Quando abre os olhos, tem um pão de queijo embrulhado ao lado da xícara.{/i}"
     else:
@@ -162,7 +160,7 @@ label im_corporativo_s8_conversar_co_legado:
     if mentoria_conq_corporativo:
         "{i}Ele aponta a estante. Preso com fita crepe entre dois fichários de 2009, está o mapa dos causos que vocês imprimiram. Embaixo, a assinatura dele.{/i}"
         co_legado "Pus aqui porque é onde o próximo curioso vai procurar primeiro. Quem acabou de chegar ainda não sabe o que procurar no wiki."
-        co_legado "Cada causo tem uma segunda pessoa. Se eu sumir amanhã, o SGC ainda tem com quem conversar."
+        co_legado "Agora cada causo tem uma segunda pessoa. Se amanhã eu não estiver aqui e precisarem saber alguma coisa do SGC, já sabem para quem ligar."
     elif mentoria_feitos() > 0:
         co_legado "Os nossos causos ainda estão pela metade, mas até março dá tempo."
         co_legado "Eu trago o café, você traz o caderno."

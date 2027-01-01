@@ -53,12 +53,26 @@ init python:
             erros.append("reserva")
         return erros
 
+    # A proposta que Tomás trouxe para a segunda rodada. Vale até alguém mexer na régua.
+    COPA_PROPOSTA = [960, 990]
+
+    def copa_segunda_rodada():
+        """Os dois horários da segunda rodada na v2: o que foi publicado ou o que está na mesa."""
+        site = copa_estado()
+        for registro in site["historico"]:
+            if registro["versao"] == 2:
+                return [j["inicio"] for j in registro["jogos"] if j["rodada"] == 2]
+        # Passada a semana 6, a organização publicou sozinha a proposta de Tomás.
+        semana = max(store.im_semana_atual, getattr(store, "agenda_semana_atual", 0))
+        return list(COPA_PROPOSTA) if site["externa"] or semana > 6 else copa_regua(2)
+
     def copa_jogos(versao):
+        segunda = copa_segunda_rodada() if versao == 2 else [840, 870]
         jogos = []
         for rodada, pares in enumerate((("AB", "CD"), ("AC", "BD"), ("AD", "BC")), 1):
             for i, par in enumerate(pares):
                 jogos.append({"rodada": rodada, "semana": rodada + 4, "times": tuple(par),
-                              "inicio": (960 if versao == 2 and rodada == 2 else 840) + 30 * i})
+                              "inicio": segunda[i] if rodada == 2 else 840 + 30 * i})
         return jogos
 
     def copa_classificar(linhas):
@@ -119,14 +133,29 @@ init python:
         site = copa_estado()
         if store.im_semana_atual != 6 or site["publica"] != 1 or site["revisao"]:
             return False
-        site.update(revisao=True, campo=True, recebimentos={"A": "Renato", "B": "Renato", "C": "Renato", "D": "pendente"})
+        site.update(revisao=True, campo=True, recebimentos={"A": "Renato", "B": "Renato", "C": "Renato", "D": "pendente"},
+                    ciencia={t: list(COPA_PROPOSTA) for t in "ABC"})
         return copa_gravar(site)
+
+    def copa_recebimentos(site):
+        """Quem confirmou, confirmou estes dois horários. Mudou um deles, volta a faltar."""
+        tabela = site.get("regua") or COPA_PROPOSTA
+        ciencia = site.get("ciencia") or {t: list(COPA_PROPOSTA) for t, r in site["recebimentos"].items() if r != "pendente"}
+        site["ciencia"] = ciencia
+        site["recebimentos"] = {t: "Renato" if ciencia.get(t) == tabela else "pendente" for t in "ABCD"}
 
     def copa_confirmar_recebimento(time, autor):
         site = copa_estado()
         if store.im_semana_atual != 6 or not site["revisao"] or time not in "ABCD" or autor != "Renato":
             return False
-        site["recebimentos"][time] = autor
+        copa_recebimentos(site)
+        # Com a régua errada, Renato só leu ao telefone a proposta de Tomás.
+        lida = list(COPA_PROPOSTA) if copa_regua_erros(2) else copa_regua(2)
+        # Se a hora mudou, ele liga também para quem já tinha confirmado a outra.
+        for t in "ABCD":
+            if t == time or t in site["ciencia"]:
+                site["ciencia"][t] = list(lida)
+        copa_recebimentos(site)
         site["esperando"] = False
         return copa_gravar(site)
 
@@ -148,9 +177,14 @@ init python:
         erros = []
         if site["publica"] != 1 or not site["revisao"] or not site["campo"]:
             erros.append(_("Falta a versão anterior ou a reserva confirmada por Tomás."))
+        horarios = copa_regua_erros(2)
+        if "juntos" in horarios:
+            erros.append(_("Os dois jogos estão na mesma hora, e o campo é um só."))
+        if "reserva" in horarios:
+            erros.append(_("Tem jogo fora da reserva do Tomás, que vai das 16h às 17h."))
         for time in "ABCD":
             if site["recebimentos"].get(time, "pendente") == "pendente":
-                erros.append(_("Falta confirmação de {time}; versão pública não alterada.").format(time=__(COPA_TIMES[time])))
+                erros.append(__("Falta confirmação de {time}; versão pública não alterada.").format(time=__(COPA_TIMES[time])))
         if not site["formato"]:
             erros.append(_("Escolha como explicar o antigo e o novo horário."))
         return erros
@@ -171,26 +205,26 @@ init python:
 
     def copa_documento():
         site = copa_estado()
-        linhas = [__(COPA_REGULAMENTO), _("Política: {p}").format(p=_("ordem dos pedidos completos") if site["politica"] == "ordem_completos" else _("janela de recebimento e sorteio registrado") if site["politica"] == "janela_sorteio" else _("a combinar")),
-                  _("Versão pública: {v}. Consulta não altera publicação.").format(v=site["publica"]),
-                  _("Casos efetivamente conferidos:")]
+        linhas = [__(COPA_REGULAMENTO), __("Política: {p}").format(p=__("ordem dos pedidos completos") if site["politica"] == "ordem_completos" else __("janela de recebimento e sorteio registrado") if site["politica"] == "janela_sorteio" else __("a combinar")),
+                  __("Versão pública: {v}. Consulta não altera publicação.").format(v=site["publica"]),
+                  __("Casos efetivamente conferidos:")]
         for caso, resultado in site["casos"].items():
             linhas.append("%s — %s: %s" % (__(COPA_CASOS[caso]), resultado["autor"], __(resultado["resultado"])))
         for registro in site["historico"]:
-            linhas.append(_("v{v} · {estado} · semana {s} · {autor} · {motivo}").format(
-                v=registro["versao"], estado=registro["estado"], s=registro["quando"]["semana"],
-                autor=registro["autor"], motivo=registro["motivo"]))
+            linhas.append(__("v{v} · {estado} · semana {s} · {autor} · {motivo}").format(
+                v=registro["versao"], estado=__(registro["estado"]), s=registro["quando"]["semana"],
+                autor=registro["autor"], motivo=__(registro["motivo"])))
         for tentativa in site["tentativas"]:
-            linhas.append(_("Horário de teste: {h} · {estado} · conferência: {autor}").format(
+            linhas.append(__("Horário de teste: {h} · {estado} · conferência: {autor}").format(
                 h="%02d:%02d" % divmod(tentativa["horario"], 60),
-                estado=_("pendente: conflito ou fora da reserva") if tentativa["erros"] else _("dentro da reserva"), autor=tentativa["autor"]))
+                estado=__("pendente: conflito ou fora da reserva") if tentativa["erros"] else __("dentro da reserva"), autor=tentativa["autor"]))
         for pedido in site["pedidos_historico"]:
-            linhas.append(_("Pedido de teste {time}: {n} adultos · {canal} · {estado} · {autor}").format(
-                time=__(COPA_TIMES[pedido["time"]]), n=pedido["quantidade"], canal=pedido["canal"], estado=pedido["estado"], autor=pedido["autor"]))
-        linhas.append(_("Campo da revisão: {c}.").format(c=_("confirmado por Tomás") if site["campo"] else _("não solicitado")))
+            linhas.append(__("Pedido de teste {time}: {n} adultos · {canal} · {estado} · {autor}").format(
+                time=__(COPA_TIMES[pedido["time"]]), n=pedido["quantidade"], canal=__(pedido["canal"]), estado=__(pedido["estado"]), autor=pedido["autor"]))
+        linhas.append(__("Campo da revisão: {c}.").format(c=__("confirmado por Tomás") if site["campo"] else __("não solicitado")))
         for time, recebido in site["recebimentos"].items():
             linhas.append(__(COPA_TIMES[time]) + ": " + (_("aguardando resposta") if recebido == "pendente" else _("ciência confirmada por Renato")))
-        linhas.append(_("Ajuda: {a}. Crédito: {c}.").format(a=", ".join(site["ajudas"]) or _("nenhuma solicitada"), c=site["credito"] or _("não autorizado")))
+        linhas.append(__("Ajuda: {a}. Crédito: {c}.").format(a=", ".join(__(ajuda) for ajuda in site["ajudas"]) or __("nenhuma solicitada"), c=__(site["credito"]) if site["credito"] else __("não autorizado")))
         if site["externa"]:
             linhas.append(_("Relato posterior: a organização publicou v2 fora do seu encontro. Isso não conclui sua etapa nem acrescenta testes ao seu nome."))
         linhas.append(_("Resultados esportivos não registrados aqui. Recebimento de aviso não comprova presença na partida."))
@@ -283,3 +317,78 @@ init python:
         pedido = site["pedidos"][time]
         site["pedidos_historico"].append({"time": time, "quantidade": len(pedido["elenco"]),
             "canal": pedido["canal"], "estado": pedido["estado"], "autor": autor})
+
+# O aplicativo da Copa: lê o que a história já guardou. Publicar continua sendo dos três, à mesa.
+init python:
+    def copa_app_versao(semana):
+        """A tabela que vale nesta semana. Sem você, a organização publica nas mesmas datas da história."""
+        site = copa_estado()
+        versao = max(site["publica"], (site["externa"] or {}).get("versao", 0))
+        return max(versao, 2 if semana >= 7 else 1 if semana == 6 else 0)
+
+    def copa_app_aberta(semana):
+        """A proposta das 16h está na mesa e ainda não foi publicada."""
+        return semana == 6 and copa_app_versao(semana) == 1 and copa_estado()["revisao"]
+
+    def copa_hora(minutos):
+        h, m = divmod(minutos, 60)
+        return "%dh%s" % (h, "%02d" % m if m else "")
+
+    def copa_nomes(jogo):
+        return [__(COPA_TIMES[t]) for t in jogo["times"]]
+
+    def copa_regua(rodada):
+        """Os dois horários do rascunho, em minutos."""
+        site = copa_estado()
+        if rodada == 1:
+            return [840, site["segundo_horario"]]
+        return list(site.get("regua") or COPA_PROPOSTA)
+
+    def copa_regua_poe(rodada, qual, minutos):
+        if rodada == 1:
+            return copa_horario(minutos)
+        site = copa_estado()
+        regua = copa_regua(2)
+        regua[qual] = minutos
+        site["regua"] = regua
+        copa_recebimentos(site)
+        return copa_gravar(site)
+
+    def copa_regua_volta():
+        """Volta para os horários que Tomás conseguiu."""
+        site = copa_estado()
+        site["regua"] = list(COPA_PROPOSTA)
+        copa_recebimentos(site)
+        copa_gravar(site)
+
+    def copa_faltam():
+        """Os times que ainda não confirmaram a tabela da mesa."""
+        return [t for t in "ABCD" if copa_estado()["recebimentos"].get(t, "pendente") == "pendente"]
+
+    def copa_regua_erros(rodada):
+        a, b = copa_regua(rodada)
+        comeco = 960 if rodada == 2 else 840
+        erros = []
+        if abs(a - b) < 30:
+            erros.append("juntos")
+        if any(h < comeco or h + 30 > comeco + 60 for h in (a, b)):
+            erros.append("reserva")
+        return erros
+
+    def copa_regua_fala(rodada):
+        """Quem comenta o rascunho, e o quê."""
+        a, b = copa_regua(rodada)
+        erros = copa_regua_erros(rodada)
+        if "juntos" in erros:
+            return "copa_danilo", _("Os dois jogos estão na mesma hora, e o campo é um só.")
+        if rodada == 2 and a < 960 and b < 960:
+            return "copa_tomas", _("A manutenção pediu a faixa das duas horas. Tenho o campo às quatro e às quatro e meia.")
+        if rodada == 2 and erros:
+            return "copa_tomas", _("Cabe um. Falta mudar o outro jogo também.")
+        if erros:
+            return "copa_tomas", _("Aí já passou da nossa reserva. Ela vai das 14h às 15h.")
+        if rodada == 2 and len(copa_faltam()) == 4:
+            return "copa_renato", _("Os horários cabem, mas ninguém confirmou essa ordem. Eu ligo para os quatro de novo.")
+        if rodada == 2 and copa_faltam():
+            return "copa_renato", _("Os horários cabem. Três times responderam. O Palmeiras continua em silêncio.")
+        return "copa_tomas", _("Cabe. São vinte minutos de jogo e dez de troca.")

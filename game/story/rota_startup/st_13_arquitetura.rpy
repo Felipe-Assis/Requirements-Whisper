@@ -7,7 +7,6 @@ label st_13_arquitetura:
     $ set_available("st_qualidade", "st_estudante")
     $ set_time(10, 0)
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg startup_coworking_parede
     $ st_vidro_desenho(1)
     $ cam25_foco(0.24, 0.45, 1.14, t=0)
@@ -28,6 +27,9 @@ label st_13_arquitetura:
     show st_mentora neutral at st_lugar("meio")
     with dissolve
     st_mentora "Eu vim só pra ouvir. Quero entender a causa antes de prometer qualquer coisa pra Bia."
+    if st_escrita_concluida:
+        "{i}Você mostra à [NOME_ST_MENTORA] a pergunta do mês fechado. Ela manda a pergunta para [NOME_ST_ESTUDANTE]. A resposta chega antes de o café esfriar.{/i}"
+        st_mentora "Olha aí! Ela quer que mude o total do mês em que gastou, não o de agora."
 
     hide st_mentora
     hide st_mobile
@@ -53,23 +55,32 @@ label st_13_arquitetura:
     show st_mobile thinking at st_lugar("perto")
     with dissolve
 
-    st_techlead "Agora, o bug. Lembra do horário que você me mandou na sua segunda semana?"
+    if st_horario_ao_vivo:
+        st_techlead "Agora, o bug. Lembra do horário que você me passou na sua segunda semana?"
+    else:
+        st_techlead "Agora, o bug. Lembra do horário que você me mandou na sua segunda semana?"
     if st_viu_duplicado:
         "{i}Você lembra do túnel, do lanche de R$ 7 e do total que subiu R$ 14 de uma vez.{/i}"
     else:
         "{i}Você lembra das anotações sobre o ônibus e o sinal que some no túnel.{/i}"
+    # O túnel, mostrado: o mesmo café com o sinal firme e com a resposta perdida na volta.
+    if not renpy.is_skipping():
+        st_mobile "Olha. Vou lançar o mesmo café nos dois celulares e cortar a rede só na volta."
+        call teste_animado("st_duplicado") from _st13_teste_animado
+        show st_techlead serious at st_lugar("vidro")
+        show st_mobile thinking at st_lugar("perto")
     # Bancada no notebook (st_fluxo_duplicado.rpy). Skip, autopiloto ou saída
     # sem ver o corte na volta seguem pela narração e pelo menu de sempre.
     $ renpy.dynamic("_st13_bancada")
     $ _st13_bancada = False
     if not renpy.is_skipping():
-        st_mobile "Deixa eu reproduzir aqui. Ou melhor, escolhe você onde o sinal cai."
+        st_mobile "Agora escolhe você onde o sinal cai."
         call st_fluxo_bancada("rastro") from _st13_fluxo_rastro
         $ _st13_bancada = (_return == "visto")
     if not _st13_bancada:
-        st_techlead "Fui olhar o registro daquele minuto e tinha dois pedidos iguais, com poucos segundos de diferença. O mesmo valor, a mesma descrição, o mesmo celular."
         "{i}Davi corta a rede na volta, igual no túnel: o banco recebe o café, a resposta se perde, o app reenvia e o banco recebe o café outra vez. O total salta de R$ 5 para R$ 10.{/i}"
     $ cam25_foco(0.40, 0.34, 1.12, t=2.2)
+    st_techlead "Fui olhar o registro daquele minuto e tinha dois pedidos iguais, com poucos segundos de diferença. O mesmo valor, a mesma descrição, o mesmo celular."
     st_techlead "É isso aqui. O app enviou, a resposta se perdeu no caminho, e ele não tem como saber se o servidor recebeu. Na dúvida, manda de novo."
     st_techlead "Só que o servidor acha que cada envio é um gasto novo. É como pedir uma pizza, a ligação cair e você ligar de novo: se a pizzaria não perguntar o número do pedido, chegam duas."
     $ cam25_foco(0.76, 0.34, 1.10, t=1.6)
@@ -100,7 +111,7 @@ label st_13_arquitetura:
                     "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                         st_techlead "Isso! Agora, quando o pedido chega repetido, o servidor reconhece."
 
-            "O celular gera um identificador único no momento do lançamento. O servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
+            "O celular cria um id único por gasto já no lançamento e o servidor ignora reenvios com esse id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                 $ st_decidir("st_d13_idempotencia", True)
                 show st_techlead neutral at st_lugar("vidro")
                 st_techlead "Isso tem nome, é idempotência. Pode repetir à vontade, que o resultado é o mesmo."
@@ -154,7 +165,7 @@ label st_13_arquitetura:
         "Número inteiro em centavos: R$ 20,00 vira 2000." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
             $ st_decidir("st_d13_valor", True)
             show st_techlead neutral at st_lugar("vidro")
-            st_techlead "Exato! Guardar dinheiro em float é que nem medir farinha com régua. Centavo é inteiro."
+            st_techlead "Exato! Guardar dinheiro em float é que nem medir farinha com régua, sempre sobra um pouquinho. Em centavos é tudo número inteiro, e a conta fecha."
             st_mobile "E a vírgula só aparece na tela. Fechou."
 
     show st_techlead serious at st_lugar("vidro")
@@ -163,7 +174,7 @@ label st_13_arquitetura:
     st_techlead "O outro é o Consentimento: qual é a instituição, o que a pessoa autorizou, até quando vale e quando ela revogou. Só vai existir se um dia tiver importação."
     st_mobile "Mas precisa desse cuidado todo? A lei nem põe dado financeiro na lista de dado sensível."
     st_techlead "Não põe, não. Mas, se vaza, dá pra ver quanto a pessoa ganha, onde ela come e quando atrasa o aluguel. É dado pessoal e é sério, então guarda só o necessário."
-    st_techlead "Se a gente não guarda, não tem como vazar."
+    st_techlead "Se a gente nem precisa de um dado, pra que correr o risco de guardar e depois ele vazar?"
 
     hide st_techlead
     hide st_mobile
@@ -174,7 +185,7 @@ label st_13_arquitetura:
     call joice_cel_st_s4 from _jc_gancho_st_s4
     # Tarde: o pedido do Vinícius e a negociação.
     $ set_time(14, 30)
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}Depois do almoço, a porta da escada bate. Vinícius entra com o celular ainda na orelha, encerra a ligação e abre os braços.{/i}"
@@ -188,9 +199,8 @@ label st_13_arquitetura:
 
     # A conversa se junta na mesa.
     hide st_ceo
-    with dissolve
     $ cam25_corta()
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     show st_mentora thinking at st_lugar("entre")
     show st_mobile sentado at st_lugar("lado")
     show st_ceo mesa at st_lugar("apoio")
@@ -224,7 +234,7 @@ label st_13_negociacao:
         "Recusar o pedido, porque a especificação já está fechada.":
             $ st_acordo_ruins += 1
             show st_ceo thinking at st_lugar("ponta")
-            st_ceo "Ué, o documento virou contrato com o universo? O fundo vai perguntar de novo."
+            st_ceo "Ué, o documento virou contrato com o universo agora? Não dá mais nem pra conversar? O pessoal do fundo vai perguntar de novo!"
             show st_mentora serious at st_lugar("entre")
             st_mentora "Mas a necessidade continua aí, gente. Tem seis avaliações pedindo pra digitar menos. O que a gente precisa decidir é quando investigar."
             jump st_13_negociacao
@@ -275,31 +285,32 @@ label st_13_negociacao:
 
     hide st_mentora
     hide st_mobile
-    with dissolve
 
     $ set_time(17, 40)
+    scene bg startup_coworking_mesa_tarde
+    show st_mobile sentado at st_lugar("lado")
+    with passa_o_tempo
     "{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}"
 
     show st_techlead sentado at st_lugar("sentada")
-    show st_mobile sentado at st_lugar("lado")
     with dissolve
 
     menu (tipo="conversa"):
         "Antes de ir embora, você..."
 
-        "Agradeço ao Otávio pela paciência em reproduzir o bug.":
+        "Valeu pela paciência com aquele bug, [NOME_ST_TECHLEAD].":
             $ add_friendship_point("st_techlead", 1)
             st_techlead "Eu que agradeço, você anotou o horário! Sem isso eu tava procurando até agora."
             st_techlead "Já te contaram do internet banking por SMS que eu ajudei a fazer em 2004? A mensagem chegava duas vezes, e o saldo também."
             st_techlead "A versão certa da história é a seguinte: a gente apanhou três meses, até que cada SMS ganhou um número. Se chegasse de novo, o sistema respondia “já feito”. Igual ao que a gente desenhou hoje de manhã."
 
-        "Pergunto ao Davi como ele vai montar a fila de sincronização.":
+        "[NOME_ST_MOBILE], como vai ser essa fila de sincronização?":
             $ add_friendship_point("st_mobile", 1)
             show st_mobile sentado at st_lugar("lado")
             st_mobile "Cada lançamento entra na fila com o id dele, e o app tenta enviar. Se falhar, ele vai esperando um pouco mais a cada tentativa."
             st_mobile "E só sai da fila quando o servidor confirma. Amanhã a gente pareia nisso, bora?"
 
-        "Vou direto registrar a decisão no documento.":
+        "Vou registrar a decisão antes que eu esqueça.":
             show st_mentora neutral at st_lugar("atras")
             with dissolve
             st_mentora "Já tá registrando? Daqui a seis meses isso vai valer ouro."
@@ -310,7 +321,6 @@ label st_13_negociacao:
 
     hide st_techlead
     hide st_mobile
-    with dissolve
 
     scene bg startup_coworking_parede_tarde
     $ st_vidro_desenho(1)
@@ -320,3 +330,23 @@ label st_13_negociacao:
     $ cam25_sai()
 
     return
+
+
+# C07 da semana 4: por que o café vira dois. Só mostra; a resposta é a pergunta que o Otávio faz em seguida.
+init 1 python:
+    _st_cafe = lambda id: {"id": id, "nome": _("Café · da esquina"), "valor": 500, "icone": "cafe"}
+    TESTES_ANIMADOS["st_duplicado"] = {
+        "rota": "startup", "titulo": _("Um café no túnel"), "lugar": _("Sala de reuniões"),
+        "sala": ("st_mobile", "st_techlead"), "app": "gastos",
+        "lados": (("firme", _("Sinal firme")), ("tunel", _("Sinal cai na volta"))),
+        "palpite": ("st_mobile", _("O pedido vai chegar nos dois. A resposta só volta em um. Quanto vai dar o total no túnel?"),
+            [_("R$ 0, o café se perde"), _("R$ 5, um café"), _("R$ 10, dois cafés")]),
+        "quadros": [
+            {"t": _("Antes do café"), "a": {"linhas": []}, "b": {"linhas": []}, "fala": ("st_mobile", _("Lista vazia nos dois. Vou lançar um café de cinco."))},
+            {"t": _("Lançar o café"), "a": {"linhas": [_st_cafe("CF-01")]}, "b": {"linhas": [_st_cafe("CF-01")]},
+                "ea": (True, _("Guardado e confirmado")), "eb": (None, _("Guardado, sem resposta")),
+                "fala": ("st_techlead", _("O servidor guardou os dois. Só que o da direita não ficou sabendo."))},
+            {"t": _("O app tenta de novo"), "b": {"linhas": [_st_cafe("CF-01"), _st_cafe("CF-02")]},
+                "ea": (True, _("Um café, R$ 5")), "eb": (False, _("Dois cafés, R$ 10")),
+                "fala": ("st_mobile", _("Pra ele, não chegou. Aí ele manda outra vez, e o servidor guarda outra vez."))}],
+    }

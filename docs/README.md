@@ -6,7 +6,7 @@
 
 ## Ler o jogo
 
-O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. O [guia completo](catalogo/integral.html) reúne as regras e as cenas; o [guia visual](catalogo/guia.html) conta a história em imagens.
+O guia descreve a versão **2.0.0**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. O [guia completo](catalogo/integral.html) reúne as regras e as cenas; o [guia visual](catalogo/guia.html) conta a história em imagens.
 
 | Quero entender… | Onde começar |
 | --- | --- |

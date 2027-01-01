@@ -118,6 +118,8 @@ init 3 python:
             FALA_TAGS.add(_fala_obj.image_tag)
             _fala_obj.predict_function = fala_prever
     del _fala_nome, _fala_obj
+    # Têm figura em cena, mas a fala deles não traz a imagem. Os dois Joões não falam.
+    FALA_TAGS.update(("celina", "co_paulo", "co_neusa", "joao_atrasado", "joao_goleiro"))
 
 transform fala_foco(tag):
     function FalaFoco(tag)

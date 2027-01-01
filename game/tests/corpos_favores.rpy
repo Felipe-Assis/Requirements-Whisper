@@ -51,6 +51,9 @@ testsuite corpos_favores:
                 rw_pv_poi = "favor_cine_sala"
             corpo_tag = "favor_" + cid
             corpo_prefixo = "alternativo_" if alternativa else ""
+            # Na volta ao ateliê, o concurso de Nina já terminou.
+            if alternativa and cid == "nina":
+                corpo_prefixo = "passeio_"
             # Na roda do cineclube Ademar conta a história sentado na primeira fileira.
             corpo_relato = "poltrona" if alternativa and cid == "ademar" else corpo_prefixo + "explicando"
             # No abrigo as duas abrem a cena com um objeto na mão, em poses próprias.

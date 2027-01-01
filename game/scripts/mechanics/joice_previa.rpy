@@ -53,7 +53,7 @@ screen joice_previa_farol(dados, tam):
                         padding (18, 14)
                         xfill True
                         text (_("Descrição registrada · texto omitido nesta cópia") if chamado["tem_solucao"] else _("Ainda sem descrição de solução.")) style "compasso_texto" size tam
-                    text (_("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else _("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "compasso_meta" size (tam - 2)
+                    text (__("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else __("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "compasso_meta" size (tam - 2)
 
 screen joice_previa_projeto(previa=None):
     modal True
@@ -64,19 +64,19 @@ screen joice_previa_projeto(previa=None):
     key "game_menu" action Return(False)
     key "K_n" action Return(False)
     key "K_s" action ShowMenu("save")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1760
         ysize 1000
         align (0.5, 0.5)
-        padding (32, 26)
+        padding (40, 28)
         vbox:
             spacing 16
             text _("Mostrar a interface") style "nb_titulo"
             if valida:
                 $ origem = _("Rascunho da bancada") if recorte["origem"] == "bancada" else _("Cópia demonstrada")
-                text (_("{produto} · {origem} · revisão {revisao}").format(produto=__(route_data(recorte["rota"])["produto"]), origem=origem, revisao=recorte["revisao"])) style "nb_texto" size tam id "joice_previa_origem"
+                text (__("{produto} · {origem} · revisão {revisao}").format(produto=__(route_data(recorte["rota"])["produto"]), origem=__(origem), revisao=recorte["revisao"])) style "nb_texto" size tam id "joice_previa_origem"
                 hbox:
                     spacing 26
                     viewport:
@@ -134,18 +134,18 @@ screen joice_previa_projeto(previa=None):
                 null height 620
             hbox:
                 spacing 22
-                textbutton _("Mostrar a {nome}").format(nome=NOME_JOICE):
+                textbutton __("Mostrar a {nome}").format(nome=NOME_JOICE):
                     id "joice_previa_mostrar"
-                    style "nb_botao"
+                    style "painel_principal"
                     text_size tam
                     sensitive _joice_previa_pode_mostrar(recorte)
                     action [Function(ui_manter_tela, joice_previa_confirmar, recorte), Return(True)]
                 textbutton _("Voltar sem mostrar"):
                     id "joice_previa_voltar"
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     action Return(False)
                 textbutton _("Salvar jogo"):
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     action ShowMenu("save")

@@ -77,6 +77,8 @@ testsuite temas_restantes:
         pause until screen "say"
         $ rw_tr.rota("saude")
         $ store.player_name = "Ravi"
+        # As ligações têm suíte própria (evo_ligacoes); aqui elas não tocam no meio dos momentos.
+        $ ligacoes = {lid: "atendida" for lid in LIGACOES}
 
     testcase regras_do_fio:
         $ rw_s = rw_tr.nova("fio")
@@ -127,6 +129,14 @@ testsuite temas_restantes:
         assert eval not mj_pronta("celular")
         $ rw_tr.cel_testa(*rw_tr.CEL_BOA)
         assert eval mj_pronta("celular") and not MJ["celular"]["fim"](rw_s)["ok"]
+
+    testcase texto_do_cartaz:
+        # Uma peça fora das caixas de colisão não pode encobrir as letras.
+        python hide:
+            papel = cart_papel(CART_TINTAS[0][0])
+            for alvo, linha in zip(("titulo", "dia"), papel.children[1:]):
+                largura, altura = renpy.render(linha, CART_L, CART_A, 0, 0).get_size()
+                assert largura <= CART_TEXTO[alvo][2] and altura <= CART_TEXTO[alvo][3]
 
     testcase regras_do_cartaz:
         $ rw_s = rw_tr.nova("cartaz")
@@ -387,7 +397,7 @@ testsuite temas_restantes:
         assert eval not sa_fio_feito and "sa_ia_conferir" not in aprendizagem
 
     testcase catorze_resumos:
-        parameter (hoje, pedido) = [("Parar por enquanto", "O resumo é rascunho"), ("Continuar usando", "Mostrar em cima"), ("Instalar um modelo", "Exigir que 95%")]
+        parameter (hoje, pedido) = [("Contar para a encarregada", "Cada frase mostra"), ("Continuar, sem o nome", "Cada resumo avisa"), ("Trocar por um modelo", "Cada resumo acerta")]
         $ rw_antes = registros_contagem()
         run Call("rw_tr_sub", "scene_17b_resumos_ia")
         advance until "Senta aqui com a gente"
@@ -399,7 +409,7 @@ testsuite temas_restantes:
         run Rollback()
         pause until screen "say"
         advance until screen "choice"
-        if eval hoje == "Parar por enquanto":
+        if eval hoje == "Contar para a encarregada":
             click "Já. Só fui"
         else:
             click "Ainda não"
@@ -416,29 +426,29 @@ testsuite temas_restantes:
         advance until screen "choice"
         pause 0.3
         screenshot rw_insp.cap("saude_4_decisao")
-        if eval hoje == "Parar por enquanto":
-            click "Parar por enquanto"
-        elif eval hoje == "Continuar usando":
-            click "Continuar usando"
-        elif eval hoje == "Instalar um modelo":
-            click "Instalar um modelo"
-        if eval hoje != "Parar por enquanto":
+        if eval hoje == "Contar para a encarregada":
+            click "Contar para a encarregada"
+        elif eval hoje == "Continuar, sem o nome":
+            click "Continuar, sem o nome"
+        elif eval hoje == "Trocar por um modelo":
+            click "Trocar por um modelo"
+        if eval hoje != "Contar para a encarregada":
             advance until screen "choice"
-            click "Parar, contar à encarregada"
+            click "Pela confirmação de quem"
         advance until "Agora a minha parte"
-        assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Parar por enquanto")
+        assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Contar para a encarregada")
         advance until screen "choice"
-        if eval pedido == "O resumo é rascunho":
-            click "O resumo é rascunho"
-        elif eval pedido == "Mostrar em cima":
-            click "Mostrar em cima"
-        elif eval pedido == "Exigir que 95%":
-            click "Exigir que"
-        if eval pedido != "O resumo é rascunho":
-            advance until screen "choice"
+        if eval pedido == "Cada frase mostra":
             click "Cada frase mostra"
+        elif eval pedido == "Cada resumo avisa":
+            click "Cada resumo avisa"
+        elif eval pedido == "Cada resumo acerta":
+            click "Cada resumo acerta"
+        if eval pedido != "Cada frase mostra":
+            advance until screen "choice"
+            click "A frase de que ele mora"
         advance until "São dois testes"
-        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é rascunho")
+        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "Cada frase mostra")
         advance until "Na próxima vez que eu recomendar"
         pause 0.8
         screenshot rw_insp.cap("saude_5_fim")
@@ -495,6 +505,12 @@ testsuite temas_restantes:
         pause 0.8
         screenshot rw_insp.cap("startup_5_taina")
         assert eval aprendizagem["st_vc_ok_codigo"] == (codigo == "A ideia.")
+        # O aviso às 212 pessoas: escolher a primeira frase e ler como ficou.
+        advance until screen "choice"
+        pause 0.5
+        click id "choice_opcao_0"
+        advance until screen "av_documento_tela"
+        click id "av_documento_voltar"
         advance until "Fim do trecho."
         assert eval "st_extra_prototipo" in registros and registros_contagem() == rw_antes
 
@@ -539,7 +555,7 @@ testsuite temas_restantes:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
                     advance until eval ("Hoje não tem planilha" if conhece else "Sabe quando eu falei") in _last_say_what
-                advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
+                advance until eval ("[NOME_NPC_ROOMMATE] puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
                 screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))
@@ -569,8 +585,8 @@ testsuite temas_restantes:
         parameter (convite, recado, tarefa, guto, mensagem, lia) = [
             ("vago", "Chamar Joice", "lavar", "Aquela do ‘é urgente’", "dessa vez vc explicou", "No jantar você lavou a louça"),
             ("vago", "Mandar uma foto", "mesa", "Aquela do ‘é urgente’", "hoje nem legenda tem", "No jantar você pôs a mesa"),
-            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "Ué. Essa folha é minha??", "No jantar você pôs a mesa"),
-            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "Ué. Essa folha é minha??", "No jantar você lavou a louça")]
+            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "ué, essa folha é minha??", "No jantar você pôs a mesa"),
+            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "ué, essa folha é minha??", "No jantar você lavou a louça")]
         $ contato_favor_guto = True
         $ rw_tr.rota("saude")
         $ rw_tr.vinculos(True, True, tarefa)
@@ -657,7 +673,7 @@ testsuite temas_restantes:
         screenshot rw_insp.cap("momento_2_ligacao", maior)
         advance until "Fim do trecho."
         $ im_semana_atual = 3
-        run Call("rw_tr_sub", "momentos_da_semana", 3)
+        run Call("rw_tr_sub", "momentos_do_sabado", 3)
         advance until screen "momento_pudim_mesa"
         pause 0.4
         screenshot rw_insp.cap("momento_3_pudim_a", maior)
@@ -688,7 +704,7 @@ testsuite temas_restantes:
             click "Valeu por"
         advance until "Fim do trecho."
         $ im_semana_atual = 5
-        run Call("rw_tr_sub", "momentos_da_semana", 5)
+        run Call("rw_tr_sub", "momentos_do_sabado", 5)
         advance until screen "momento_aviso_papel"
         click id "aviso_endereco"
         pause 0.3
@@ -702,7 +718,7 @@ testsuite temas_restantes:
         assert eval momentos_vistos == ["lista", "mangas", "numero", "pudim", "formula", "aviso"]
         assert eval (game_hour, game_minute) == (18, 5) and not aprendizagem
         $ im_semana_atual = 3
-        run Call("rw_tr_sub", "momentos_da_semana", 3)
+        run Call("rw_tr_sub", "momentos_do_sabado", 3)
         advance until "Fim do trecho."
 
     testcase conversas_opcionais:

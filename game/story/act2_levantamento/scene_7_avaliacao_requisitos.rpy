@@ -8,7 +8,6 @@ label scene_7_avaliacao_requisitos:
     $ disponivel_developer_quality = False
 #     $ disponivel_developer_security = True
 #     $ disponivel_developer_test = True
-    play music music_office_focused fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
     with fade
 
@@ -31,7 +30,7 @@ label scene_7_avaliacao_requisitos:
     if decisao_adequada("saude_d6_abertura") and decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "Você começou pedindo um caso concreto, e quando ela falou \"prático\" você quis saber o que era isso. Foi daí que veio o melhor da entrevista."
     elif decisao_adequada("saude_d6_abertura"):
-        developer_requirements "Começar pedindo um caso concreto foi o melhor da entrevista. No \"prático\" você precisou de um empurrão, mas chegou em tarefas que dá pra conferir."
+        developer_requirements "Foi ótimo você ter pedido um exemplo logo de cara. Quando ela falou em cadastro \"prático\", precisei te dar uma dica, mas olha quanta coisa já dá pra conferir."
     elif decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "O \"prático\" você destrinchou muito bem. Pra abrir a conversa, precisou de uma ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."
     elif "saude_d6_abertura" in aprendizagem:
@@ -57,7 +56,7 @@ label scene_7_avaliacao_requisitos:
     scene bg escritorio_tarde_quadro
     show developer_requirements enthusiastic at sa_lugar(left_zoom)
     show developer_quality positive at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.26, 0.34, 1.14)
     developer_requirements "Antes de documentar, a gente tem que separar o que é requisito funcional, o que é não funcional e o que é só opinião ou desejo."
     developer_requirements "Separei três itens. Dois saíram da entrevista. O do tempo é meta nossa, e eu ainda vou conferir com as doutoras. Você me diz o que é cada um."
@@ -94,29 +93,31 @@ label scene_7_avaliacao_requisitos:
     show developer_requirements neutral at sa_lugar(left_zoom, 420)
     call vn_reacao_saude from _vn_saude_classificacao
 
-    show developer_requirements neutral at sa_lugar(left_zoom)
-    # ITEM 2: não funcional
+    # ITEM 2: não funcional. Só Daiana fica no quadro enquanto a folha está aberta.
+    hide developer_requirements
+    show screen leitura_papel(_("Item 2"), _("Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema."))
+    with dissolve
     "Item 2: \"Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.\""
-    menu (tipo="trabalho", questao="saude_d7_desempenho"):
+    menu (tipo="trabalho", questao="saude_d7_desempenho", coluna=LEITURA_OPCOES):
         "2 de 3 · Como você classifica esse item?"
-        "Desejo da equipe clínica.":
+        "Não funcional: diz em quanto tempo abre." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
+            $ decisao("saude_d7_desempenho", True)
+            show developer_quality positive at sa_lugar(right_zoom)
+            developer_quality "Certo! Dá pra medir o desempenho. A gente sabe quantas pessoas vão usar o sistema juntas e quanto tempo o prontuário pode levar pra abrir."
+        "Funcional: o sistema abre o prontuário.":
+            $ decisao("saude_d7_desempenho", False)
+            show developer_quality thinking at sa_lugar(right_zoom)
+            developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
+        "Desejo: a equipe prefere que abra depressa.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
-        "Requisito funcional.":
-            $ decisao("saude_d7_desempenho", False)
-            show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Abrir o prontuário é a função. O que esse item põe a mais é o tempo e a carga, e isso é qualidade de desempenho."
-        "Requisito não funcional." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
-            $ decisao("saude_d7_desempenho", True)
-            show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Certo! Fala de desempenho e já vem com o número e a carga. Dá pra medir."
 
     if not decisao_adequada("saude_d7_desempenho"):
-        menu (tipo="trabalho", questao="saude_d7_desempenho"):
-            "Reveja a classificação:"
-            "É não funcional: diz como o sistema precisa se comportar, com uma medida." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
-                developer_quality "Isso. E esse já nasce pronto pra testar."
+        call sa_caso_espera from _sa_caso_espera
+    hide screen leitura_papel
+    show developer_requirements neutral at sa_lugar(left_zoom)
+    with dissolve
 
     # ITEM 3: desejo
     "Item 3, o comentário da [NOME_DOUTORA_2] na saída: \"Deixar a tela inicial verdinha, porque combina com saúde.\""
@@ -153,16 +154,18 @@ label scene_7_avaliacao_requisitos:
 
     scene bg escritorio_tarde_bancada
     show developer_requirements mesa serious at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.35, 0.34, 1.12, t=5.0)
     developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
 
     show developer_quality thinking at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_sai()
     developer_quality "Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar."
     $ advance_minutes(2)
 
     hide developer_quality
+    with dissolve
     show developer_requirements mesa enthusiastic
     developer_requirements "Bom trabalho! Agora vai tomar um café, que parte do pessoal tá lá na copa."
 
@@ -173,3 +176,34 @@ label scene_7_avaliacao_requisitos:
     call joice_cel_sa_s2 from _jc_gancho_sa_s2
 
     return
+
+# Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
+label sa_caso_espera:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("Item de outra lista"), _("Mostrar quantas pessoas esperam há mais de 30 minutos."))
+    with dissolve
+
+label sa_caso_espera.pergunta:
+    menu (tipo="trabalho", questao="saude_d7_desempenho", coluna=LEITURA_OPCOES):
+        developer_quality "Esse também tem número e tempo. É do mesmo tipo que o outro?"
+        "Outro. Ele serve pra contar quem espera." (ajuda=True, orientacao=_("Os trinta minutos são de quem espera. O item descreve o que o sistema mostra, e não em quanto tempo ele responde. Por isso é funcional.")):
+            $ leitura_certo()
+        "O mesmo. Trinta minutos é o limite dele.":
+            if leitura_errar("limite"):
+                jump sa_caso_espera.outra_vez
+            developer_quality "Limite de quê? Se a conta demorar um segundo ou dez, os trinta minutos continuam lá."
+            jump sa_caso_espera.pergunta
+        "Outro. Saber da fila é gosto da recepção.":
+            if leitura_errar("gosto"):
+                jump sa_caso_espera.outra_vez
+            developer_quality "Gosto nada! Sem isso, alguém fica esquecido na sala de espera."
+            jump sa_caso_espera.pergunta
+    developer_quality "O sistema conta quantas pessoas estão esperando e mostra o total. Isso é uma função, mesmo com os trinta minutos ali no pedido."
+    return
+
+label sa_caso_espera.outra_vez:
+    if leitura_dica():
+        developer_quality "Esses trinta minutos são de quem? Do sistema ou de quem tá esperando?"
+    else:
+        call leitura_lembrar from _sa_caso_espera_lembrar
+    jump sa_caso_espera.pergunta

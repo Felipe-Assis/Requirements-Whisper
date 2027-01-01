@@ -5,7 +5,6 @@ default s14_acordo_escopo = ""
 label scene_14_discussao_arquitetura:
     $ set_available("developer_management", "developer_requirements", "developer_quality", "developer_security")
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     $ quadro_cena_mostrar("s14", "inicio")
     with fade
@@ -27,9 +26,10 @@ label scene_14_discussao_arquitetura:
     $ advance_minutes(2)
 
     show developer_coding neutral at sa_lugar(right_zoom)
-    developer_coding "Eu sempre digo: sistema bom é o que a equipe consegue manter. Moda a gente vê depois. Primeiro ele tem que ficar de pé e dar pra entender." id scene_14_discussao_arquitetura_cdbef196
+    developer_coding "O que me preocupa é a gente abrir esse código daqui a um ano e não conseguir mexer sem derrubar tudo. Se tá na moda, pra mim tanto faz. Tem que ficar de pé e dar pra entender." id scene_14_discussao_arquitetura_cdbef196
 
     show developer_test enthusiastic at sa_lugar(center_zoom)
+    with dissolve
     developer_test "Pra testar, quanto mais modular e desacoplado, melhor! Eu automatizo cada pedaço e acho o bug mais rápido." id scene_14_discussao_arquitetura_cd9d83ae
     play sound "audio/effects/feedback_positive.ogg"
     if energia_cansaco():
@@ -52,15 +52,17 @@ label scene_14_discussao_arquitetura:
     show developer_test confident at sa_lugar(center_zoom)
     developer_test "Cada registro de evolução pode apontar pra um exame ou pra uma tentativa de parada. Ah, e log de alteração tem que ter tabela própria! Senão, como é que eu rastreio quem mexeu?" id scene_14_discussao_arquitetura_82143ab0
     show developer_ai concentrated at sa_lugar(right_zoom2)
+    with dissolve
     developer_ai "E se depois a gente quiser fazer análise preditiva? Já bota timestamp nas tabelas principais, que ajuda muito na mineração de dados!" id scene_14_discussao_arquitetura_96ada3b7
     hide developer_ai
+    with dissolve
 
     $ advance_minutes(5)
     show developer_project thinking at sa_lugar(left_zoom)
     show developer_coding serious at sa_lugar(right_zoom)
     developer_project "Agora, o que vocês preferem? Monolito, que é mais simples e mais fácil de entender, ou microsserviços, já pensando em crescer depois?" id scene_14_discussao_arquitetura_83caf8fe
 
-    developer_coding "Monolito é mais fácil de implantar e de debugar. Menos dependência, menos dor de cabeça no começo." id scene_14_discussao_arquitetura_e98255a6
+    developer_coding "Com o monolito eu tenho menos dependências pra resolver no começo. Fica mais fácil implantar e debugar também." id scene_14_discussao_arquitetura_e98255a6
     show developer_test thinking at sa_lugar(center_zoom)
     developer_test "Mas com microsserviços eu testo cada um separado! E dá pra escalar só a parte crítica, sem mexer no sistema todo." id scene_14_discussao_arquitetura_d2c9aa86
 
@@ -75,21 +77,21 @@ label scene_14_discussao_arquitetura:
     # Player input: decisão arquitetural (flag para próximas cenas)
     menu (tipo="trabalho"):
         "Qual abordagem você sugere?"
-        "Defendo o monolito, priorizando simplicidade e entrega rápida.":
+        "Eu começaria com um monolito. É mais simples e dá pra entregar logo.":
             $ flag_arquitetura = "monolito"
             show developer_project serious at sa_lugar(left_zoom)
             developer_project "Vai ser mais fácil pra quem entrar no projeto depois. Mas a documentação tem que ser clara." id scene_14_discussao_arquitetura_6c3116ae
             show developer_coding thinking at sa_lugar(right_zoom)
             developer_coding "Menos armadilha no caminho. Gostei." id scene_14_discussao_arquitetura_80d98bd0
             play sound "audio/effects/feedback_positive.ogg"
-        "Sugiro microsserviços, pensando na escalabilidade futura.":
+        "Eu iria de microsserviços, pensando em como o sistema vai crescer depois.":
             $ flag_arquitetura = "microsservicos"
             show developer_test enthusiastic at sa_lugar(center_zoom)
             developer_test "Adoro! Vai dar pra brincar com teste automatizado em cada serviço. Só que a integração entre eles tem que ficar caprichada." id scene_14_discussao_arquitetura_7cb01b1e
             show developer_ai positive at sa_lugar(right_zoom2)
             developer_ai "Com a nuvem bem configurada, cada módulo cresce conforme o uso. A gente só precisa bolar um jeito bom de monitorar isso tudo." id scene_14_discussao_arquitetura_f6b3c5c0
             play sound "audio/effects/feedback_positive.ogg"
-        "Proponho uma abordagem híbrida, com base em modularização progressiva.":
+        "Eu tentaria um híbrido: começa junto e vai separando os módulos aos poucos.":
             $ flag_arquitetura = "hibrido"
             show developer_project thinking at sa_lugar(left_zoom)
             developer_project "Interessante. A gente começa simples e vai separando os módulos críticos aos poucos." id scene_14_discussao_arquitetura_c345e317
@@ -108,7 +110,7 @@ label scene_14_discussao_arquitetura:
     developer_coding "Qualquer uma tem seu lado ruim. Eu quero saber onde vai doer e deixar anotado por que a gente escolheu." id scene_14_discussao_arquitetura_764ef1cc
 
     show developer_test confident at sa_lugar(center_zoom)
-    developer_test "E os critérios de aceitação da arquitetura, já anotou? Fácil de integrar, coberta por teste, monitorada e com rollback automático." id scene_14_discussao_arquitetura_92509559
+    developer_test "Já anotou os critérios de aceitação da arquitetura? A gente precisa conseguir integrar sem dificuldade, cobrir com testes, monitorar e fazer o rollback automático." id scene_14_discussao_arquitetura_92509559
 
     show developer_project thinking at sa_lugar(left_zoom)
     developer_project "No banco, eu quero índice pra CPF e pra data de exame, e um campo ativo, pra busca ficar rápida. E versão em cada registro, porque em histórico clínico a gente não apaga nada por cima." id scene_14_discussao_arquitetura_90132057
@@ -119,12 +121,13 @@ label scene_14_discussao_arquitetura:
     hide developer_coding
     hide developer_test
     hide developer_ai
+    call sa_equipe_apaga from _s14_apaga
 
     scene bg escritorio_interior_tarde_ocupado
     $ quadro_cena_mostrar("s14", "escolha")
-    with dissolve
+    with passa_o_tempo
     $ set_time(14, 0)
-    "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
+    "{i}Duas da tarde. No quadro, uma caixa já mudou de lugar quatro vezes e tem uma seta que ninguém assume. O café acabou.{/i}" id scene_14_discussao_arquitetura_08a9054f
 
     # Pequena interrupção casual
     $ rw_audio_sfx("cell_vibration_message", 1.0)
@@ -137,14 +140,19 @@ label scene_14_discussao_arquitetura:
     # Feedback de acordo com flag escolhida
     if flag_arquitetura == "monolito":
         show developer_coding positive at sa_lugar(right_zoom)
+        with dissolve
         developer_coding "É simples, direto, e dá pra evoluir. Só não me esqueçam do versionamento." id scene_14_discussao_arquitetura_adcb16a7
         hide developer_coding
+        with dissolve
     elif flag_arquitetura == "microsservicos":
         show developer_ai enthusiastic at sa_lugar(right_zoom2)
+        with dissolve
         developer_ai "Bora testar as integrações automatizadas desde já! Eu até já tenho um template pronto pra deploy." id scene_14_discussao_arquitetura_c89fcc0f
         hide developer_ai
+        with dissolve
     elif flag_arquitetura == "hibrido":
         show developer_project confident at sa_lugar(left_zoom)
+        with dissolve
         developer_project "É um pouco dos dois, e funciona se a equipe combinar direito. Vamos documentar o plano de migração." id scene_14_discussao_arquitetura_cd6b6e2d
         hide developer_project
 
@@ -185,7 +193,7 @@ label scene_14_discussao_arquitetura:
                 doutora_1 "A especificação é da semana passada. E eu continuo copiando número por número na mão. Isso não some só porque ninguém anotou."
                 show developer_coding thinking
                 developer_coding "Ela tem razão. Requisito muda. O que a gente precisa é mostrar o que essa mudança custa e combinar o que vem primeiro."
-                "{i}Recusar sem conversa fecha a porta para uma necessidade real. Vale pensar de novo.{/i}"
+                "{i}A médica ainda vai passar horas copiando os números. O que vocês poderiam combinar com ela?{/i}"
             "Entregar primeiro o autosave e as escalas. Investigar a integração na próxima rodada." (ajuda=True, orientacao=_("Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.")):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação."
@@ -230,10 +238,9 @@ label scene_14_discussao_arquitetura:
     "{i}A reunião termina, e cada um volta para a mesa com uma tarefa.{/i}" id scene_14_discussao_arquitetura_08fa9309
     call evolucao_joseph_renan from _s14_joseph_renan
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     $ set_time(19, 10)
-    "{i}Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.{/i}"
+    "{i}Você fecha o notebook, mas deixa o caderno aberto na página do diagrama. Ao lado daquela seta, você escreveu “perguntar de novo amanhã”.{/i}"
 
     return

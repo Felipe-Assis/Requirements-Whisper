@@ -10,9 +10,9 @@ default st_vc_ok_codigo = False
 
 label st_16b_duas_noites:
     $ set_available("st_mentora", "st_qualidade", "st_estudante")
+    $ cena_dia("sexta")
     $ set_time(14, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     $ cam25_corta()
     scene bg startup_coworking_manha
     with fade
@@ -80,6 +80,7 @@ label st_16b_duas_noites:
     $ rw_audio_direct("recuperacao")
     $ set_time(14, 20)
     show st_mobile sentado at st_lugar("digitando")
+    with dissolve
     st_mobile "O app de verdade já saiu do ar, e eu fiz uma cópia só com nome inventado. Quer achar o que deu errado?"
     call minijogo("celular") from _st_16b_celular
     if _return == "equipe":
@@ -98,12 +99,14 @@ label st_16b_lista:
             $ decisao("st_vc_ok_lista", False)
             "{i}A IA põe a senha em um minuto. A página inicial agora pede senha.{/i}"
             show st_mobile digitando at st_lugar("digitando")
+            with dissolve
             $ cam25_foco(0.42, 0.36, 1.14, t=1.8)
             st_mobile "Botei o endereço da lista direto no navegador, e ela abriu. E até segunda são três dias."
             $ cam25_sai()
         "Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois.":
             $ decisao("st_vc_ok_lista", False)
             show st_ceo notebook_serio at st_lugar("atras")
+            with dissolve
             $ cam25_foco(0.62, 0.34, 1.14, t=1.8)
             st_ceo "Mas, se eu apagar, como é que eu aviso essas pessoas? O contato delas só tá ali."
             st_techlead "E, se alguém copiou a lista ontem, apagar a nossa não adianta nada."
@@ -114,7 +117,8 @@ label st_16b_lista:
 
     if not st_vc_ok_lista:
         show st_techlead neutral at st_lugar("bancada")
-        st_techlead "Já me aconteceu parecido, com uma planilha. O que ajudou foi separar o que a gente fecha agora, o que a gente guarda pra entender e quem precisa saber."
+        with dissolve
+        st_techlead "Já passei por isso com uma planilha. Primeiro eu vi como cortar o acesso. Depois fui ver o que guardar pra entender o que tinha acontecido e quem eu precisava avisar."
         menu (tipo="trabalho", questao="st_vc_ok_lista"):
             "O que você responde a Otávio?"
             "Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá." (ajuda=True, orientacao=_("Primeiro, a lista para de ficar exposta. Depois é preciso saber o que aconteceu enquanto ela esteve aberta, sem apagar o que ajuda a descobrir. E quem decide sobre os dados das pessoas precisa estar na conversa.")):
@@ -150,7 +154,7 @@ label st_16b_codigo:
     show st_mobile sentado at st_lugar("digitando")
     show st_ceo notebook_serio at st_lugar("atras")
     show st_techlead neutral at st_lugar("bancada")
-    with corte_de_plano
+    with passa_o_tempo
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     st_ceo "Tá, a lista já fechou. E o resto? Foram duas noites... Dá pra aproveitar alguma coisa?"
     $ cam25_sai()
@@ -196,11 +200,11 @@ label st_16b_fim:
     scene bg startup_coworking_manha
     show st_mentora neutral at st_lugar("meio")
     show st_ceo thinking at st_lugar("passagem")
-    with corte_de_plano
+    with passa_o_tempo
     $ cam25_foco(0.40, 0.34, 1.10, t=2.2)
-    st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis. O que elas precisam saber?"
-    st_ceo "Que o telefone delas ficou aberto desde quarta à noite e que já fechou. E que, se alguém ligar falando da bolsa, não sou eu."
-    st_mentora "Bom. Põe também o que ainda falta descobrir. O Otávio tá olhando os acessos."
+    st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis."
+    st_mentora "E conta também o que ainda falta descobrir. O Otávio tá olhando os acessos."
+    call st_aviso_escreve from _st_16b_aviso
     show st_ceo neutral at st_lugar("passagem")
     $ cam25_foco(0.52, 0.34, 1.12, t=2.0)
     st_ceo "Eu assino. Fui eu que pedi o telefone delas."
@@ -208,8 +212,15 @@ label st_16b_fim:
     st_mentora "E o aviso da bolsa eu ponho na lista de pedidos. Na 1.0 não entra, mas uma hora alguém ia pedir isso."
     $ cam25_sai()
     "{i}Na lista de pedidos, você lê: \"Aviso da bolsa. 212 inscrições no protótipo\".{/i}"
+    $ st_aviso_enviado = True
     "{i}Antes das seis, a mensagem sai para as 212 pessoas. O resto da sexta é só responder.{/i}"
     hide st_mentora
     hide st_ceo
+    with dissolve
+    call mensagem_recebida_entrada("st_techlead") from _st_16b_acessos
+    show st_techlead portrait at retrato_remoto
+    with dissolve
+    st_techlead "(mensagem) Onze acessos. Nove são nossos."
+    hide st_techlead
     with dissolve
     return

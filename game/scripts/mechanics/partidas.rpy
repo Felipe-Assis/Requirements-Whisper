@@ -341,6 +341,9 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
 style painel_nome_pagina is painel_botao:
     padding (28, 15, 6, 15)
     background None
+    # Durante a edição, o cursor já mostra o estado; o ✓ cobriria o nome.
+    selected_foreground None
+    selected_hover_foreground None
 
 screen partidas_pagina(nome, marcada, acao):
     textbutton nome:

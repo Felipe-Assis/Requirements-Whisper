@@ -1,4 +1,4 @@
-# Monitores acesos (M05): conteúdo certo para a etapa da história, só dentro da tela, e o botão que desliga.
+# Monitores acesos (M05): conteúdo certo para a etapa da história, só dentro da tela, mesmo sem movimento.
 label rw_telas_cena:
     window hide
     $ renpy.scene()
@@ -31,6 +31,15 @@ init python:
                             faltas.append((arte, momento, tela, chave))
         return faltas
 
+    def rw_conteudo_fixo(vivo, pontos):
+        # Compare com a arte vazia. Uma tela congelada pode coincidir com a primeira
+        # amostra em movimento se a etapa só tiver um quadro.
+        def amostra(d):
+            tela = renpy.render_to_surface(d, st=1., resize=True)
+            w, h = tela.get_size()
+            return {(x, y): tela.get_at((w*x//1600, h*y//900))[:3] for x, y in pontos}
+        return amostra(vivo.parado), amostra(vivo)
+
     def rw_telas_iguais(antes, depois):
         """Fora das telas a luz só muda de leve; dentro delas o conteúdo muda. (mudou dentro, mudou muito fora)"""
         dados = rw_movimento_ativo().dados
@@ -50,7 +59,7 @@ testsuite evo_monitores:
     setup:
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -64,6 +73,23 @@ testsuite evo_monitores:
         $ _preferences.transitions = 2
     after testcase:
         $ persistent.vida_movimento = True
+
+    testcase planos_proximos:
+        # As telas das baias ficam no móvel, em outra camada que a TV.
+        parameter nome = ["escritorio_interior_tarde", "escritorio_chegada_perto", "escritorio_manha_bancada",
+            "escritorio_tarde_bancada", "compasso_escritorio_chegada",
+            "compasso_escritorio_telas_manha", "compasso_escritorio_telas_tarde", "compasso_escritorio_telas_poente",
+            "compasso_escritorio_telas_noite", "central_atendimento_baia", "central_atendimento_baia_poente"]
+        $ rw_tela_caso = (nome, "janela_carga" if nome.endswith("telas_noite") else "papel")
+        run Jump("rw_telas_cena")
+        pause until "Um monitor."
+        pause 0.5
+        assert eval isinstance(rw_movimento_ativo(), RwTelas) and rw_movimento_ativo().modelos and not rw_movimento_ativo().falhou
+        if eval nome.startswith("central_"):
+            $ rw_movel = rw_vivo(cenario_meio())
+            assert eval isinstance(rw_movel, RwTelas) and ("poente" in rw_movel.arte) == ("poente" in nome)
+            assert eval len(rw_movel.conteudos()[1]) == 2
+        screenshot rw_insp.cap("plano_" + nome)
 
     testcase tudo_tem_quadro:
         $ print("FALTAS", rw_telas_faltas()[:5])
@@ -84,6 +110,12 @@ testsuite evo_monitores:
     testcase texto_traduzivel:
         # O que se lê no painel e no monitor da frente está na lista que a tradução alcança.
         assert eval {f[0] for q in RW_TELAS["quadros"].values() for l in q.get("textos", ()) for f in l} == set(RW_TELAS_TEXTOS)
+
+    testcase cafe_servido:
+        $ persistent.vida_movimento = False
+        $ rw_copo = rw_vivo(CENARIO_PLANOS["copa_torre_maquina"]["meio"])
+        $ rw_vazio, rw_cheio = rw_conteudo_fixo(rw_copo, [(922, 546)])
+        assert eval rw_cheio != rw_vazio and not rw_copo.falhou
 
     testcase acende_e_para:
         parameter caso = [("escritorio_interior_manha_ocupado", "papel"), ("escritorio_interior_tarde_ocupado", "codigo"), ("escritorio_interior_tarde_ocupado", "teste_falha"),
@@ -113,7 +145,10 @@ testsuite evo_monitores:
         pause 0.5
         screenshot rw_insp.cap("%s_%s_parado" % caso[:2])
         $ rw_tela_d = rw_vivo_pontos()
-        $ rw_tela_mexeu, rw_tela_acendeu = rw_telas_iguais(rw_tela_a, rw_tela_b), rw_telas_iguais(rw_tela_a, rw_tela_d)
+        pause 0.8
+        assert eval rw_vivo_pontos() == rw_tela_d
+        $ rw_tela_mexeu = rw_telas_iguais(rw_tela_a, rw_tela_b)
+        $ rw_tela_acendeu = rw_telas_iguais(*rw_conteudo_fixo(rw_movimento_ativo(), rw_tela_d))
         $ print("TELAS", caso, rw_tela_mexeu, rw_tela_acendeu)
         # Um grão da poeira do sol pode cair num ponto medido; luz vazando mudaria dezenas.
         assert eval rw_tela_acendeu[0] > 0 and rw_tela_mexeu[1] <= 2

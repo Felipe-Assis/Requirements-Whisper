@@ -6,8 +6,6 @@
 # Observar na central não dá pista nesta semana (só cena).
 
 label im_corporativo_abertura_3:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
@@ -37,7 +35,7 @@ label im_corporativo_s3_conversar_co_mentora:
     "{i}[NOME_CO_MENTORA] está relendo o documento da inspeção, com o caderno vinho aberto ao lado.{/i}"
     $ cam25_sai()
     menu (tipo="conversa"):
-        co_mentora "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?" id im_corporativo_s3_conversar_co_mentora_44ab6d00
+        co_mentora "Senta aqui. Ontem foram cinco horas de inspeção! Como você saiu de lá?" id im_corporativo_s3_conversar_co_mentora_44ab6d00
         "Com vontade de reescrever tudo.":
             co_mentora "Tudo, não. Só o que marcaram, que já dá trabalho."
         "Achei que iam marcar mais.":
@@ -94,8 +92,8 @@ label im_corporativo_s3_conversar_co_solicitante:
     $ corp_plano("central_atendimento_baia")
     with corte_de_plano
     show co_solicitante retorno at corp_pos(1060, 0.58)
-    "{i}Hoje [NOME_CO_SOLICITANTE] veio de camisa clara sob o colete refletivo.{/i}"
     with dissolve
+    "{i}Hoje [NOME_CO_SOLICITANTE] veio de camisa clara sob o colete refletivo.{/i}"
     $ corp_foco(0.58, 1.12)
     "{i}[NOME_CO_SOLICITANTE] está em pé perto da mesa da supervisora, com o celular na mão e o capacete debaixo do braço.{/i}"
     co_solicitante "Fala! O [NOME_CO_DEV] me mandou um print da tela nova, e eu mandei na hora pro Wellington."
@@ -126,9 +124,9 @@ label im_corporativo_s3_observar_central:
     with dissolve
     $ corp_foco(0.50, 1.08)
     "{i}Hoje [NOME_CO_SOLICITANTE] também veio observar. Pediu para sentar na central, ao lado da [NOME_CO_SUPERVISORA].{/i}"
-    co_supervisora "É a primeira vez que alguém de campo pede pra ver isso aqui. Senta. Headset no ouvido e boca fechada."
+    co_supervisora "É a primeira vez que alguém de campo pede pra ver isso aqui. Senta aqui e põe o headset. Só escuta, tá? Não fala nada."
     $ corp_foco("co_solicitante", 1.10)
-    co_solicitante "Fechada. Prometo."
+    co_solicitante "Eu fico quietinho, prometo."
     "{i}Vocês três ouvem um atendente na fileira da frente. Um técnico do interior está sem VPN.{/i}"
     "{i}O atendente explica a correção passo a passo: desconectar, apagar o perfil, reconectar, testar. Com paciência.{/i}"
     "{i}Outro técnico. Outra VPN. A mesma explicação, palavra por palavra.{/i}"
@@ -151,7 +149,7 @@ label im_corporativo_s3_observar_central:
     co_solicitante "Vamos fazer o seguinte: quando a VPN cair, meu técnico escreve no chamado o que já tentou, antes de ligar."
     show co_supervisora neutral at corp_pos(900, 0.58)
     co_supervisora "E quando a gente resolver, escreve o que fez. Aí ninguém precisa ligar de novo pra perguntar."
-    co_solicitante "Ligar menos, escrever mais."
+    co_solicitante "Então é isso, ó: escreve mais pra ligar menos!"
     co_supervisora "Gostei. Vou colar isso no painel!"
     if energia_cansaco():
         "{i}Você anota a frase e sai da central com a cabeça pesada.{/i}"
@@ -181,7 +179,7 @@ label im_corporativo_s3_conversar_co_dev:
     menu (tipo="conversa"):
         co_dev "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]." id im_corporativo_s3_conversar_co_dev_ed769007
         "Mostra para ele antes de terça.":
-            co_dev "Antes? Aí ele chega com a resposta pronta, e eu sem o susto."
+            co_dev "Antes? Ah, é... Aí ele já vem com a resposta na terça e eu não levo um susto na hora."
         "Prefiro ouvir os dois na terça.":
             co_dev "Ih, que diplomacia! Você anda tempo demais com a [NOME_CO_MENTORA]."
     show co_dev neutral at corp_pos(690, 0.60)
@@ -196,7 +194,7 @@ label im_corporativo_s3_descansar_cafe:
     "{i}Você pega um café coado no balcão e senta perto da porta giratória. Na vitrine da lojinha ao lado, uma fileira de canecas brancas espera alguém com motivo para comprar.{/i}"
     "{i}Ninguém pergunta se o requisito dá para testar.{/i}"
     if energia_cansaco():
-        "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
+        "{i}No balcão, o atendente pousa uma xícara no pires. O barulho acorda você. Na vitrine, as canecas brancas continuam esperando.{/i}"
     else:
         "{i}Você toma o café inteiro ainda quente, coisa rara nesta semana.{/i}"
     return
@@ -220,10 +218,10 @@ label im_corporativo_s3_conversar_co_qualidade:
         co_qualidade "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar." id im_corporativo_s3_conversar_co_qualidade_23e94cf9
         "De onde veio a fama de \"chata do CAB\"?":
             $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-            co_qualidade "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."
+            co_qualidade "De uma sexta de 2019. Uma mudança pequena zerou o relatório da diretoria. Agora eu pergunto na quinta quem vai conferir os números antes de ir pra casa."
         "E com você, alguém teima?":
             $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-            co_qualidade "Toda quinta, no CAB. Sou a chata de lá desde 2019, quando uma mudança de sexta zerou o relatório da diretoria."
+            co_qualidade "Toda quinta, no CAB. Basta alguém dizer que a mudança é pequena e eu perguntar se testaram com o relatório da diretoria. Já tem gente que traz o relatório aberto."
     show co_qualidade mesa_neutral at corp_mesa(700, 215, 0.36)
     co_qualidade "Quando a mudança é mal planejada, quem perde a madrugada é outra pessoa. Geralmente alguém que nem opinou."
     $ cam25_corta()
@@ -235,7 +233,7 @@ label im_corporativo_s3_descansar_refeitorio:
     "{i}O refeitório da tarde de sexta tem três pessoas e um rádio baixo tocando samba antigo.{/i}"
     "{i}Você pega um chá de máquina e senta de frente para a janela. A baía está cheia de veleiros.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Você encosta a cabeça nos braços. Quando acorda, dez minutos depois, ainda sabe cantar o fim do refrão.{/i}"
     else:
         "{i}Você não abre o notebook. O documento da inspeção pode esperar até segunda.{/i}"
     return

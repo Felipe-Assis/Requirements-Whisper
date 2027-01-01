@@ -7,12 +7,12 @@ default rw_notas = []
 define CEL_AGENDA_AVISOS = {
     ("agenda", "reuniao"): (_("Terça, 10h"), _("Reunião")),
     ("copa", "sabado"): (_("Sábado, 14h e 14h30"), _("Copa do Aterro")),
-    ("copa", "horario"): (_("Sábado, 16h"), _("Copa do Aterro, no horário novo")),
+    ("copa", "horario"): (_("Sábado, 16h e 16h30"), _("Copa do Aterro, segunda rodada")),
 }
 
 init 8 python:
     def rw_nota_guardar(titulo, corpo):
-        """Para cenas e aplicativos: "Escrever em Notas". Repetir o título troca o texto."""
+        """Para cenas e aplicativos. Repetir o título troca o texto."""
         store.rw_notas = [n for n in store.rw_notas if n["titulo"] != titulo]
         store.rw_notas.insert(0, {"titulo": titulo, "corpo": corpo, "semana": cel_semana()})
 
@@ -25,6 +25,10 @@ init 8 python:
             if "encontro_sonia" in store.cg_vistas:
                 linhas.append(__("Do lado, a lápis: o arroz certo, caldo quente e uma concha por vez."))
             saida.append({"titulo": __("Risoto da {nome}").format(nome=im_nome("saude_npc_recepcao")), "corpo": "\n".join(linhas), "semana": 5})
+        # A lista da geladeira, com o café que o Rafa pediu: os itens são os de papel_lista (geladeira.rpy).
+        if "lista" in store.momentos_vistos:
+            saida.append({"titulo": __("Lista de compras"), "semana": 1,
+                          "corpo": "\n".join([__("detergente"), __("esponja"), __("pão"), __("café")])})
         itens = _favor_itens()
         for item_id in ("feira_receita", "jantar_receita"):
             if itens.get(item_id, {}).get("estado") == "documento":

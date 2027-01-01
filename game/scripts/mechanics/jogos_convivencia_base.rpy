@@ -14,29 +14,11 @@ init 5 python:
 style jc_painel is frame:
     background Solid("#0b2522f2")
     padding (20, 14)
-style jc_texto is text:
-    color "#f4f0e2"
-    size 26
-style jc_botao is nb_botao:
-    background Solid("#24504a")
-    hover_background Solid("#ffe2a0")
-    selected_background Solid("#1f6b4a")
-    selected_hover_background Solid("#ffe2a0")
-    insensitive_background Solid("#132f2b")
-    padding (16, 12)
-style jc_botao_text is nb_botao_text:
-    hover_color "#0b2522"
-    selected_hover_color "#0b2522"
-    insensitive_color "#7f9a94"
-    xalign 0.5
-    text_align 0.5
-style jc_principal is jc_botao:
-    background Solid("#f3c14b")
-    insensitive_background Solid("#132f2b")
-style jc_principal_text is jc_botao_text:
-    color "#0b2522"
-    insensitive_color "#7f9a94"
-    bold True
+style jc_texto is jl_texto
+style jc_botao is jl_botao
+style jc_botao_text is jl_botao_text
+style jc_principal is jl_principal
+style jc_principal_text is jl_principal_text
 
 screen jc_missao(titulo, missao):
     frame:
@@ -91,30 +73,5 @@ screen jc_voz(fala, largura):
                 text jc_nome(JC["retratos"][quem]["quem"]) style "jc_texto" size (jc_tam() - 2) bold True color "#ffe2a0"
                 text dito style "jc_texto" size (jc_tam() + 1) id "jc_fala" substitute False
 
-screen jc_fim_painel(titulo, linhas, imagem=None, alto=False):
-    # Fim inconfundível: o jogo escurece e só resta um botão.
-    $ t = jc_tam() + 3
-    # alto: painel no topo e véu leve, quando o que mudou está na parte de baixo da cena.
-    add Solid("#06100e40" if alto else "#06100ec8")
-    frame:
-        style "jc_painel"
-        align (0.5, 0.07 if alto else 0.5)
-        xsize 1240
-        padding (56, 34)
-        vbox:
-            spacing 16
-            text titulo style "jc_texto" size 50 bold True color "#ffe2a0" id "jc_fim_titulo"
-            if imagem:
-                frame:
-                    background Solid("#fbf7ee")
-                    padding (12, 12)
-                    xalign 0.5
-                    add imagem
-            for linha in linhas:
-                text linha style "jc_texto" size t substitute False
-            textbutton _("Voltar à história"):
-                style "jc_principal"
-                text_size t
-                id "jc_continuar"
-                default_focus True
-                action Return("continuar")
+screen jc_fim_painel(titulo, linhas, imagem=None, alto=False, borda=None):
+    use jl_fim_painel(titulo, linhas, imagem, alto, borda, prefixo="jc")

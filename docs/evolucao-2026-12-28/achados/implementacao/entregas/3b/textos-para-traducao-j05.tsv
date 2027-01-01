@@ -1,0 +1,208 @@
+arquivo	texto
+game/story/act1_descoberta/scene_2_telefone.rpy	É da recepção do Instituto. Atende no viva-voz pra mim? [NOME_DEVELOPER_PROJECT], abre aquela foto do cadastro.
+game/story/act1_descoberta/scene_2_telefone.rpy	Olha a foto. Me mostra onde sumiu.
+game/story/act1_descoberta/scene_2_telefone.rpy	{i}Você aponta na foto e pergunta a ela se foi ali.{/i}
+game/story/act1_descoberta/scene_2_telefone.rpy	E o Salvar, você chegou a apertar?
+game/story/act1_descoberta/scene_2_telefone.rpy	Então foi antes do Salvar. Chegou a aparecer um número de ficha?
+game/story/act1_descoberta/scene_2_telefone.rpy	Nem deu pra ver direito.
+game/story/act1_descoberta/scene_2_telefone.rpy	E antes do aviso, deu pra salvar?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Enquanto as doutoras separam as fichas da pilha, [NOME_DEVELOPER_REQUIREMENTS] se inclina para perto de você.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Falta descobrir
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Onde o sistema atrapalha.\nCom quem acontece.\nO que se perde.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Olha essas três coisas que a gente precisa descobrir. O que você perguntaria primeiro?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	O que mais atrapalha vocês no sistema?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Nossa, por onde eu começo? Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Você anota \"trava e pede login\". Mas em que parte do atendimento? E o que ela perdeu?{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Que função ajudaria mais no atendimento?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Exportar o relatório em PDF. Eu uso nas reuniões com a diretoria.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Você anota o pedido, que já veio com a solução. O problema por trás dele ela não contou.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Como foi o último atendimento que ele atrapalhou?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	\"Um cadastro mais prático.\"
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	O que você pergunta agora?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	O que mais toma tempo nesse cadastro?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Com menos campos na tela já resolveria?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Qual você tiraria? O telefone eu uso quando alguém falta.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Você ainda não sabe quais campos ela usa em cada atendimento.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Prático como? Mais moderno, mais bonito?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Bonito é sempre bom, né? Mas não é a cor da tela que me atrasa.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}No caderno agora tem três palavras: prático, moderno, bonito. Cada pessoa da equipe vai entender de um jeito.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}As duas se voltam para a pilha de fichas. [NOME_DEVELOPER_REQUIREMENTS] se inclina de novo e propõe um exemplo.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Faz de conta que responderam assim
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	\"Ah, esse sistema vive travando. Um tormento, viu?\"
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) O que dá pra escrever no caderno só com isso?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	A hora da consulta em que ele trava.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Tem aí em que hora aconteceu? Eu só ouvi que vive travando.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	O pedaço da ficha que se perde.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Pode ser que se perca. Só que ninguém contou.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	A resposta só diz que o sistema trava e incomoda. A hora, a pessoa e o campo perdido ninguém contou ainda, e é isso que a próxima pergunta precisa trazer.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Quanto o travamento incomoda.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Pois é. Pergunta como foi da última vez que travou. Vamos ver se ela conta em que momento foi, com quem e o que se perdeu.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Você pergunta pelo último atendimento que o sistema atrapalhou.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Procura no papel uma hora, uma pessoa ou um campo da ficha. Achou algum?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}A [NOME_DOUTORA_1] mostra uma ficha à colega, e [NOME_DEVELOPER_REQUIREMENTS] aproveita.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Dois jeitos de ler \"prático\"
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Quem desenha: tirou o telefone da ficha.\nQuem programa: pôs o endereço pelo CEP.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Faz de conta que a equipe já saiu fazendo. Como a gente descobre se alguém acertou?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Perguntando qual dos dois ela prefere.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Aí ela escolhe entre dois palpites nossos. E se for uma terceira coisa?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	As duas mudanças são palpites da equipe. Ver onde a médica perde tempo na ficha mostra o que ela queria dizer com essa palavra.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Vendo onde ela perde tempo na ficha.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Juntando as duas mudanças na tela.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) E lá se vai o telefone, sem ninguém ter pedido.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Então pergunta isso pra ela.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	{i}Você pergunta o que mais toma tempo no cadastro.{/i}
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	(baixinho) Foi a gente que pensou nessas duas mudanças, lembra? Quem é que pode contar o que atrasa o cadastro?
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Item 2
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Não funcional: diz em quanto tempo abre.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Funcional: o sistema abre o prontuário.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Desejo: a equipe prefere abrir depressa.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Item de outra lista
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Mostrar quantas pessoas esperam há mais de 30 minutos.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Esse também tem número e tempo. É do mesmo tipo que o outro?
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Os trinta minutos são de quem espera. O item descreve o que o sistema mostra, e não em quanto tempo ele responde. Por isso é funcional.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Outro. Ele serve pra contar quem espera.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	O mesmo. Trinta minutos é o limite dele.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Limite de quê? Se a conta demorar um segundo ou dez, os trinta minutos continuam lá.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Outro. Saber da fila é gosto da recepção.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Gosto nada! Sem isso, alguém fica esquecido na sala de espera.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	O sistema conta quantas pessoas estão esperando e mostra o total. Isso é uma função, mesmo com os trinta minutos ali no pedido.
+game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy	Esses trinta minutos são de quem? Do sistema ou de quem tá esperando?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	{i}[NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] voltam juntos do refeitório e puxam duas cadeiras para a bancada.{/i}
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	RF05A · 1 de 4
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Duas pessoas vão programar isso, cada uma no seu canto. Em que ponto a conta delas pode sair diferente?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	No nome da escala que aparece na tela.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O nome tá escrito aí, HAD. Nisso as duas acertam.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	No paciente que para no meio da escala.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	No dia em que a escala é preenchida.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O dia não entra na soma. O que entra são as respostas.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Lembra do UC5? A gente combinou que dá pra salvar pela metade. E o escore, sai quando? O que aparece se faltar resposta? É essa a informação que falta.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	RF06 · 2 de 4
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Peraí. E se o paciente usa uma substância que não tá no formulário? O que o texto manda fazer nesse caso?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Ele pede um campo \"outra\".
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Gostei, bora usar! Agora me mostra onde tá escrito que vai ter esse campo, porque eu ainda não achei.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Ele manda deixar de fora.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Isso não tá escrito, não. E a história dele ia ficar pela metade.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O texto manda usar o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Ele manda ver o formulário.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Isso! Eu ia pôr um campo \"outra\". E se quem for programar só deixar marcar o que tá na lista?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	RF08A · 3 de 4
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	E se quem programou trocou \"até 2\" por \"antes de 2\"? Qual teste pega isso?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Cada faixa começa e termina num número. Um engano na conta aparece primeiro nesses números, e não no meio da faixa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pontuação 2, esperando muito baixa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Esse pega! É nas bordas que o cálculo costuma errar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pontuação 1, esperando muito baixa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 1 vem antes do 2 dos dois jeitos. O teste passa, e o engano continua lá.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pontuação 4, esperando baixa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 4 continua em baixa. Ninguém mexeu nessa ponta.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	No critério de aceitação entram os valores de fronteira: 2 e 3, 4 e 5, 5 e 6, 7 e 8. E um valor inválido, como 11, que o sistema tem que recusar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Vou deixar a revisão anotada na ficha. Quando a gente for testar, eu confiro esses casos. Por enquanto só escrevemos o critério. Ninguém rodou o teste ainda.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Já chegaram no tempo de resposta? Posso ver com vocês?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Deixa eu dar uma olhada! Se tiver algum requisito estranho ou fora do padrão, ainda dá tempo de tirar antes de dar trabalho pra equipe.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	DR01 · 4 de 4
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Cadastro e prontuário devem abrir em menos de 2 segundos em pelo menos 95% dos pedidos, com até 100 pessoas ao mesmo tempo.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Faz de conta que pra mim deu 1,4 segundo. Pra [NOME_DEVELOPER_REQUIREMENTS], 2,6. O que esse texto deixou a gente escolher na hora de medir?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Quanto tempo a tela pode levar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O limite tá escrito, né? 2 segundos, nas duas telas.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O tempo, a porcentagem e o máximo de pessoas estão escritos. Falta o que essas pessoas fazem durante a medição, e isso muda o resultado.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O que cada pessoa faz no sistema.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Isso! Eu meço de um jeito, ela mede de outro, e não dá pra comparar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Qual o máximo de pessoas juntas.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Esse número também tá no papel: até 100.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	E o que é \"carga normal\" eu pergunto no Instituto. Quero saber como é lá no horário de pico, pra gente medir do jeito que elas usam.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	{i}[NOME_DEVELOPER_TEST] vira a folha e desenha duas telas.{/i}
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Escala inventada, só para testar
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Na tela A, o branco vale zero. Na B, só sai a soma com tudo respondido. O que aparece em cada uma?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A tela A espera, a B mostra 3.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Aí você trocou as telas. É a A que põe zero no branco, então a soma dela já saiu.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A tela A mostra 3, a B também.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Na A, sim, porque o branco virou zero. E a B, que ainda tá esperando uma resposta?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A regra do branco muda o resultado. A tela A soma 2, 0 e 1. A tela B espera todas as respostas e ainda não mostra nada.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A tela A mostra 3, a B espera.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Faz uma tela de cada vez. Na A, põe zero no lugar do branco e soma.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Bora testar com aquele relatório que eu queria montar?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Duas fichas de teste
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Ficha 03. Substância: álcool\nFicha 08. Substância: outra, \"cerveja\"
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Faz de conta que a ficha já tem a lista e o campo \"outra\". No relatório de álcool só saiu a 03. Cadê a cerveja? O que a gente muda no requisito?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Tirar o campo \"outra\" da ficha.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Aí quem usa uma coisa fora da lista some de novo.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A cerveja é álcool, mas quem preencheu não reconheceu o nome da lista. Exemplos ao lado do nome ajudam a achar o lugar certo, e o campo aberto continua para o resto.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pôr exemplos ao lado de cada nome.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Trocar a lista por um campo aberto.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Eu ia escrever de um jeito, você de outro, e a conta nunca ia fechar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	E se do lado de álcool a gente escrever cerveja, vinho, cachaça? Aí quem preenche já sabe onde marcar.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	A cerveja tinha lugar na lista. Então por que quem preencheu não achou?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	RF08A · plano para 2, 3, 7 e 8
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O plano é testar esses quatro números. Se só um resultado sair errado, qual erro passa batido?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Confira quais pontuações estão no plano. Se só o 5 sair errado, nenhum desses quatro testes acusa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 5 aparecer como elevada.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 3 aparecer como muito baixa.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 3 tá na lista de testes. Esse ia acusar na hora.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 8 aparecer como elevada.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O 8 tá no plano. Ia dar vermelho.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	E o 5? Ele fica sozinho nessa faixa. É o começo e o fim dela, e ficou de fora do plano. Vou pôr ele também.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Risca da tabela os quatro números do plano. Quem sobrou?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Resultado da medição
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Uma pessoa abriu o prontuário 100 vezes.\nAs 100 levaram 1 segundo.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	São 95%% em menos de 2 segundos, e eu quero conferir no limite, com cem pessoas juntas. Aqui deu 1 segundo toda vez. Dá pra aprovar?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Aprovado: as 100 ficaram no prazo.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	As cem vezes, sim. Só que era uma pessoa, uma vez atrás da outra. No limite são cem pessoas juntas.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Reprovado: passou dos 95%% pedidos.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Passar de 95%% é bom! Esse é o mínimo.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	O requisito vale até 100 pessoas ao mesmo tempo. A medição teve uma pessoa só, então ainda não mostra o que acontece no limite.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Em aberto: havia uma pessoa usando.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Pois é, uma pessoa só. E se entrarem cem de uma vez? Vamos combinar o que cada uma faz e qual ferramenta a gente usa pra medir.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	Olha o 100 do papel e o 100 do requisito. São cem do quê?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Já saíram do Instituto
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	14 anotações, com idade, bairro, trabalho e dia do grupo.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	E aí, qual é a primeira coisa que ela faz hoje?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Continuar, sem o nome dos pacientes.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Contar para a encarregada de dados.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Trocar por um modelo do Instituto.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	E o grupo das cinco, enquanto isso?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	(chamada) Enquanto isso eu faço à mão, né? Não colo mais nada em chat nenhum até alguém me dizer onde pode.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	O pedido
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	O sistema sugere um resumo.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Cada resumo avisa que pode ter erros.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Cada resumo acerta 95%% do que diz.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	A médica precisa conferir o resumo na anotação. Com o trecho ao lado, ela vê de onde veio cada frase. Uma frase sem origem aparece marcada, e isso pode ser testado.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Cada frase mostra de onde ela saiu.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Faz de conta que ela trocou de ferramenta e apagou a conversa. Como a gente sabe se as catorze sumiram de lá também?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Pela ferramenta nova que ela usa.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	A troca muda pra onde vai o próximo texto. E o que já foi?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Trocar de ferramenta e limpar a tela não confirmam o que aconteceu com as cópias enviadas. Só quem guardou pode confirmar, e a encarregada de dados precisa saber do envio.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Pela confirmação de quem guardou.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Pela conversa, que sumiu da tela.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Ela viu a conversa sumir da tela. E o que ficou guardado do outro lado, ela viu?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Por isso a encarregada de dados tem que saber hoje. Quem decide o próximo passo é ela.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Pensa nas catorze que já foram, e deixa as próximas pra depois.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Ficha de teste
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Resumo: \"Vem ao grupo de quarta. Mora sozinho.\"\nAnotação: \"Vem ao grupo de quarta.\"
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Qual frase a tela marca como sem origem?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	A tela procura cada frase na anotação. A do grupo está escrita lá. A de morar sozinho não está, então fica marcada.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	A frase de que ele mora sozinho.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	A frase do grupo de quarta-feira.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Essa tá na anotação, igualzinha.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Nenhuma, porque as duas conferem.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Procura \"sozinho\" na anotação. Cadê?
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Essa a IA pôs por conta dela. E a tela mostrou na hora.
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	Passa o dedo na anotação, uma frase de cada vez.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Lembra dos quatro pares e da recusa do 11 que a gente anotou na inspeção? A ficha diz o que a gente tem que testar. Só que estar escrito ali ainda não quer dizer que passou, né?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Gente, um de cada vez. O que a gente já viu acontecer?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Certo, isso a gente sabe. E o que ainda falta descobrir?
+game/story/favores/17_versoes_joice.rpy	{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quem chega depois lê o motivo antes de mexer. E lembra de duas mensagens do [NOME_DEVELOPER_PROJECT].{/i}
+game/story/favores/17_versoes_joice.rpy	Se eu escrever ‘corrigi a busca’, amanhã nem eu lembro o que fiz.
+game/story/favores/17_versoes_joice.rpy	Vou escrever ‘Mostrar fichas inativas na busca pra poder restaurar um cadastro’.

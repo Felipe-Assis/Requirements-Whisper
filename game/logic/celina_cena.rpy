@@ -13,9 +13,10 @@ init python:
             xanchor=0.5, yanchor=1.0, xpos=680 if foyer else 1650, ypos=980 if foyer else 1040)
 
     def celina_mostrar(roupa, gesto, lugar=None):
-        if lugar:
-            # A cena escolheu onde ela está (planos_pessoa); a posição padrão do saguão e da sala não entra.
-            arquivo = "images/favores/personagens/celina_%s_%s.png" % (roupa, gesto)
-            renpy.show("celina", what=rosto_vivo(arquivo, "celina", "favor_celina"), at_list=[lugar])
-        else:
-            renpy.show("celina", what=celina_imagem(roupa, gesto))
+        if not lugar:
+            # A mesma posição de celina_imagem, fora da pose: a sombra no piso precisa dela.
+            padrao = celina_imagem(roupa, gesto)
+            lugar = Transform(zoom=padrao.zoom, xanchor=0.5, yanchor=1.0, xpos=padrao.xpos, ypos=padrao.ypos,
+                yoffset=(1536 - padrao.crop[3]) * padrao.zoom)
+        arquivo = "images/favores/personagens/celina_%s_%s.png" % (roupa, gesto)
+        config.show("celina", what=rosto_vivo(arquivo, "celina", "favor_celina"), at_list=[lugar])
