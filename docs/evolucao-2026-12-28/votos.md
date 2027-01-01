@@ -855,3 +855,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Entao, deve revisar os changelogs, aprendizados, htmls aprovados, etc e procurar referencia se algo de repente sumiu. mas siga implementando e orquestrando. Parece q na outra cena nao tinha as luzes né, entao um problema de inconsistencia, justamente o q eu mandei ter atencao na revisao.
 
 **Fixado.** Dois auditores que não implementaram nada conferem, item por item, as páginas aprovadas, os votos, as decisões, o plano, o changelog e os aprendizados contra o jogo rodando. O que sumiu volta. Todos os planos do mesmo lugar têm os mesmos efeitos: as luzes da sala dos servidores estavam só no plano aberto, e a cena passa quase toda no da Neide. A auditoria se repete na versão final, antes de publicar.
+
+### Pequenos cuidados nas cenas (31/12, 22h)
+
+> Varal balançando ocasionalemnte com o vento, etc, seja criativo nesses pequenos ajustes que passam um cuidado e carinho com a composicao das cenas, mantendo a essencia mais tornando mais detalhada e cuidada
+
+**Fixado.** Além do movimento de fundo, cada lugar importante ganha de um a três acontecimentos pequenos e raros, próprios dele, sem virar ciclo. A essência e a composição ficam.
