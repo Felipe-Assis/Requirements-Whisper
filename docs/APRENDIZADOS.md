@@ -361,3 +361,5 @@ Em 31/12/2026, o aviso "Jogo salvo" cobria a dica de pular durante o trajeto no 
 ## Trocar a letra do jogo não troca só a letra do jogo
 
 Em 31/12/2026, a letra nova das falas entrou também em botões do celular, do notebook e do sistema antigo, porque os estilos herdam uns dos outros. A busca por nome de fonte não via isso. A guarda `tools/test_regra_de_tela.py` agora segue a herança; ela achou 50 casos na versão que parecia pronta.
+- 31/12/2026 | Movimento de cena | A câmera 2.5D trocava o móvel e o fundo por `Image(...)` e apagava luz, vapor e folha; o teste só media sem câmera, e as partidas automáticas rodam com as transições desligadas | Fundo, móvel e frente entram com `rw_vivo(...)`. Efeito só conta como pronto depois de medido com a câmera ligada (`evo_cenas::a_camera_nao_apaga_o_movimento`) e com a foto conferida: uma medição feita no lugar errado dá zero e parece defeito
+- 31/12/2026 | Publicação de vozes | Os áudios do Papo têm o caminho no roteiro, não no `voz_cena.json`, e o `publica.py` os ignorava sem erro | Quem leva arquivo ao jogo conta também o que o roteiro cita e ainda não existe
