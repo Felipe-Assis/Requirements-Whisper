@@ -132,5 +132,5 @@ testsuite r28_personagens_capturas:
         click "\"Seguimos o roteiro. Foi para isso que ensaiamos.\""
         advance until screen "choice"
         click "São dois minutos de diferença."
-        advance until "Agora é a minha vez. Sábado à tarde"
+        advance until "Agora é a minha vez. É o 48213 de novo! No sábado à tarde"
         screenshot rw_insp.cap("r28_cena_co18", maior)
