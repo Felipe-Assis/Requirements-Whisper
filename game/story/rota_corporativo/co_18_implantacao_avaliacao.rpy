@@ -352,7 +352,7 @@ label co_18_implantacao_avaliacao:
 
     $ set_time(19, 10)
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=rw_fachada(cenario_fachada("torre_vertice")))
     show co_mentora neutral at planos_pessoa(560, 1025, 0.40)
     show co_dev neutral at planos_pessoa(960, 1025, 0.40)
     show co_qualidade neutral at planos_pessoa(1330, 1025, 0.40)
@@ -361,7 +361,7 @@ label co_18_implantacao_avaliacao:
     "{i}Já passa das sete. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"
 
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(cenario_fachada("torre_vertice"), crop=(272, 306, 992, 558), xysize=(1920, 1080), blur=3.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(rw_fachada(cenario_fachada("torre_vertice"), (768, 585, 992)), blur=3.0))
     if co_conq_memoria:
         show co_legado neutral at planos_pessoa(920, 1620, 1.02)
         with dissolve
@@ -454,7 +454,7 @@ label co_18_foto:
     co_mentora "A [NOME_CO_SUPERVISORA] e o [NOME_CO_SOLICITANTE] já estão descendo, que o Compasso é deles também."
 
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=rw_fachada(cenario_fachada("torre_vertice")))
     show co_mentora neutral at planos_pessoa(620, 1025, 0.40)
     show co_dev neutral at planos_pessoa(1250, 1025, 0.40)
     menu (tipo="conversa"):

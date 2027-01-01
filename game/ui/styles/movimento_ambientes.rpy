@@ -2,8 +2,8 @@
 # -------------------------------
 # LUGARES QUE SE MEXEM: vento, nuvem, sombra, folhas soltas e a chegada
 # -------------------------------
-# Uso: renpy.show("bg nome", what=rw_ambiente(arquivo)). Sem entrada em RW_AMBIENTES_ARTE,
-# com o movimento desligado ou se algo falhar, aparece a ilustração de sempre.
+# Uso: renpy.show("bg nome", what=rw_ambiente(arquivo)) na chegada e rw_fachada(arquivo, quadro) numa cena da
+# história. Os nomes de RW_AMBIENTES_FUNDOS já são vivos. Sem entrada em RW_AMBIENTES_ARTE, com o movimento desligado ou se algo falhar, aparece a ilustração de sempre.
 #
 # A arte não é redesenhada nem esticada: parede, telhado, poste e letreiro são lidos
 # sempre no mesmo ponto. Só o que a máscara marca muda de lugar, e atrás dele há fundo pintado.
@@ -28,12 +28,14 @@ default persistent.rw_chegadas = set()
 
 init python:
     import math
+    from copy import copy as _rw_copy
     # Sorteio próprio: o global tem semente nas partidas automáticas.
     from random import Random as _RwSorteio
 
     class RwRelogio(python_object):
-        """Último instante desenhado. Fica fora do save."""
+        """Último instante desenhado e o último lugar de fora. Fica fora do save."""
         agora = quando = 0.0
+        lugar = None
 
         def desenha(self, instante):
             self.agora, self.quando = instante, renpy.display.core.get_time()
@@ -200,34 +202,61 @@ init python:
         quem.folga = max(0, folga - 1)
         renpy.redraw(quem, max(cada, 0.04) if folga else cada)
 
-    def rw_chuva(rv, tempo):
+    def rw_chuva(rv, tempo, altura=1080):
         """As duas cortinas de gotas, no mesmo relógio do vento: param junto com ele."""
         for nome, dura in (("longe", .95), ("perto", .55)):
             gotas = renpy.render(Image("images/cidade/chuva_%s.webp" % nome), 1920, 1080, 0, 0)
             y = tempo / dura % 1 * 1080
             rv.subpixel_blit(gotas, (0, y - 1080))
             rv.subpixel_blit(gotas, (0, y))
+            if altura > 1080:
+                rv.subpixel_blit(gotas, (0, y + 1080))
 
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto", "folga", "pulou"]
-        lido = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto", "folga", "pulou", "visto"]
+        lido = visto = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
         falhou = chegando = vista = primeiro = pulou = chuva = False
         atraso = proximo_bando = salto = 0.0
+        quadro, tamanho = None, (1920, 1080)
 
-        def __init__(self, lugar, noite, arquivo, chuva=False, **properties):
+        def __init__(self, lugar, noite, arquivo, chuva=False, quadro=None, parado=None, **properties):
+            """quadro: o enquadramento fixo de uma cena, em pixels da arte. "inteiro" é a arte toda, mais alta que a tela,
+            como nos fundos com fit="cover": quem a mostra escolhe a faixa."""
             super(RwAmbiente, self).__init__(**properties)
             self.lugar, self.noite, self.arquivo, self.chuva = lugar, noite, arquivo, chuva
+            if quadro:
+                self.tamanho = (1920, 1280) if quadro == "inteiro" else (1920, 1080)
+                self.quadro = (768.0, 512.0, 1536.0) if quadro == "inteiro" else rw_dentro(*quadro)
             # Sem movimento vale o mesmo corte em que a chegada termina.
-            x, y, largura = rw_dentro(*RW_AMBIENTES[lugar]["fim"])
-            self.parado = Transform(arquivo, crop=tuple(int(round(n)) for n in (x - largura / 2, y - largura * .28125, largura, largura * .5625)),
+            x, y, largura = self.quadro or rw_dentro(*RW_AMBIENTES[lugar]["fim"])
+            self.pedido = quadro
+            self.parado = parado or Transform(arquivo, crop=tuple(int(round(n)) for n in (x - largura / 2, y - largura * .28125, largura, largura * .5625)),
                 xysize=(1920, 1080))
             # Fora do save: quem carrega ou volta a fala encontra o lugar já no enquadramento final.
-            self.chegando = bool(im_animacoes_ligadas()) and not (
+            self.chegando = not quadro and bool(im_animacoes_ligadas()) and not (
                 renpy.in_rollback() or renpy.is_skipping() or _preferences.self_voicing)
             self.vista = lugar in persistent.rw_chegadas
-            self.pulou = renpy.is_skipping()
+            self.pulou = not quadro and renpy.is_skipping()
+
+        def _duplicate(self, args):
+            # Um fundo com nome é um só para o jogo inteiro: cada vez que aparece precisa das suas folhas e do seu relógio.
+            if args and args.args:
+                args.extraneous()
+            return RwAmbiente(self.lugar, self.noite, self.arquivo, quadro=self.pedido, parado=self.parado) if self.pedido else self
+
+        def continua(self, tempo):
+            """O clique, a cena seguinte no mesmo lugar e a câmera 2.5D refazem o fundo: nuvem, folha e aves seguem de onde
+            estavam, e a chuva não para."""
+            antes = RW_RELOGIO.lugar
+            if antes and antes.lido is not None and not self.chegando and (antes.lugar, antes.noite) == (self.lugar, self.noite):
+                self.salto = tempo - (antes.lido - antes.salto)
+                if antes is not self:
+                    for nome in ("ultimo", "proximo_bando", "sorteio", "primeiro"):
+                        setattr(self, nome, getattr(antes, nome))
+                    self.bando, self.soltas = _rw_copy(antes.bando), [_rw_copy(s) for s in antes.soltas or ()]
+            self.lido = tempo
 
         def para_camera(self, inteira=False):
             if self.chegando:
@@ -247,11 +276,11 @@ init python:
                 # A tarde tem máscaras próprias; só as luzes do prédio são as mesmas.
                 tarde = self.arquivo.endswith("_tarde.png")
                 def arquivo(nome):
-                    if nome == "nuvens" or nome in RW_AMBIENTES_SEM.get(self.lugar, ()) or (tarde and nome == "longe"):
-                        return "images/movimento/mov_%s.webp" % ("nuvens" if nome == "nuvens" else "sem_" + nome)
                     # Quando o desenho da tarde é o mesmo da manhã, as máscaras também são.
                     if tarde and renpy.loadable(pasta + "tarde_" + nome + ".webp"):
                         return pasta + "tarde_" + nome + ".webp"
+                    if nome == "nuvens" or nome in RW_AMBIENTES_SEM.get(self.lugar, ()) or (tarde and nome == "longe"):
+                        return "images/movimento/mov_%s.webp" % ("nuvens" if nome == "nuvens" else "sem_" + nome)
                     return pasta + nome + ("_" + hora if nome in horas else "") + ".webp"
                 # Oito, o que todo WebGL garante. A ordem é a do shader.
                 self.imagens = [Image(self.arquivo)] + [Image(arquivo(nome))
@@ -273,6 +302,9 @@ init python:
                 persistent.rw_chegadas = persistent.rw_chegadas | {self.lugar}
             if renpy.get_mode() != "with":
                 self.vez = vez
+            if self.quadro:
+                # Com nome, a mesma regra da chegada, que só vale no tempo livre.
+                self.chuva = rw_chove_aqui(self.noite)
             # Sem isto, ligar o movimento em Preferências só valeria no lugar seguinte.
             if self.ligado != bool(im_animacoes_ligadas()):
                 renpy.redraw(self, 0)
@@ -291,6 +323,9 @@ init python:
                 self.falhou = True
             if self.ligado and not self.falhou:
                 try:
+                    if self.lido is None or st < self.visto:
+                        self.continua(tempo)
+                    self.visto, RW_RELOGIO.lugar = st, self
                     # Aba escondida ou travada: tudo segue de onde estava, no mesmo tempo.
                     if self.lido is not None and tempo - self.lido > .25:
                         self.salto += tempo - self.lido - .05
@@ -316,8 +351,8 @@ init python:
 
         def anima(self, tempo):
             dados = RW_AMBIENTES[self.lugar]
-            largura, altura = config.screen_width, config.screen_height
-            cam, junto = rw_chegada(dados, min(1.0, tempo / dados["chega"]) if self.chegando else 1.0)
+            largura, altura = self.tamanho
+            cam, junto = (self.quadro,) * 2 if self.quadro else rw_chegada(dados, min(1.0, tempo / dados["chega"]) if self.chegando else 1.0)
             rajada = .55 * (1 - rw_liso((tempo - .6) / 2.6))
             self.passa_tempo(dados, tempo, rajada, cam[0] - cam[2] / 2.0)
 
@@ -325,7 +360,7 @@ init python:
                 self.modelo = Model(size=(largura, altura)).shader(self.programa())
                 for imagem in self.camadas()[:8]:
                     self.modelo.texture(imagem)
-                for nome, valor in (("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0),
+                for nome, valor in (("sombra", dados["sombra"]), ("razao", altura / float(largura)), ("noite", 1.0 if self.noite else 0.0),
                         ("nuvem", dados.get("nuvem_tarde", (1.0, 1.0, 1.0)) if self.arquivo.endswith("_tarde.png") else (1.0, 1.0, 1.0))):
                     self.modelo.uniform("u_rw_" + nome, valor)
             self.modelo.uniform("u_rw_junto", junto)
@@ -340,7 +375,7 @@ init python:
                 self.desenha_bando(rv, tempo, zoom, tela)
             self.desenha_soltas(rv, dados, tempo, zoom, tela)
             if self.chuva:
-                rw_chuva(rv, tempo)
+                rw_chuva(rv, tempo, altura)
             return rv
 
         def passa_tempo(self, dados, tempo, rajada, borda):
@@ -435,15 +470,25 @@ init python:
 
     config.predict_callbacks.append(rw_movimento_adiantar)
 
+    def rw_chove_aqui(noite, dia="livre", lugar=None):
+        # As artes de dia são de sol: nelas não chove.
+        return bool(noite and 1 <= im_semana_atual <= 8 and rw_tempo(current_route(), im_semana_atual, dia, lugar=lugar)["chove"])
+
+    def rw_fachada(arquivo, quadro=(768, 592, 1536)):
+        """Um lugar de fora numa cena da história: o mesmo vento da chegada, no enquadramento que a cena pede."""
+        if arquivo in RW_AMBIENTES_ARTE:
+            nome, noite = RW_AMBIENTES_ARTE[arquivo]
+            return RwAmbiente(nome, noite, arquivo, quadro=quadro)
+        x, y, largura = quadro
+        return Transform(arquivo, crop=(x - largura // 2, y - largura * 9 // 32, largura, largura * 9 // 16), xysize=(1920, 1080))
+
     def rw_ambiente(arquivo, dia="livre", lugar=None):
         """O fundo de um lugar: vivo, se ele tiver camadas; senão, a ilustração de sempre."""
         if arquivo not in RW_AMBIENTES_ARTE:
             return cenario_cobrir(arquivo)
         rw_movimento_iniciar()
         nome, noite = RW_AMBIENTES_ARTE[arquivo]
-        # As artes de dia são de sol: nelas não chove.
-        return RwAmbiente(nome, noite, arquivo, noite and 1 <= im_semana_atual <= 8
-            and rw_tempo(current_route(), im_semana_atual, dia, lugar=lugar)["chove"])
+        return RwAmbiente(nome, noite, arquivo, rw_chove_aqui(noite, dia, lugar))
 
     # Uma sala acesa que apaga por um trecho do período. O período é o ciclo inteiro dividido por vezes.
     RW_MOVIMENTO_ACESA = """
@@ -573,7 +618,7 @@ init python:
             return texture2D(tex0, q).rgb * (1.0 + (1.0 - 0.4 * u_rw_noite) * min(w.x * 2.2, 1.0) * rw_rajada(p.x)
                 * (0.11 * sin(p.x * 0.034 - u_rw_tempo * 2.3 + p.y * 0.019) + 0.05 * sin(p.x * 0.11 + p.y * 0.09 - u_rw_tempo * 3.7)));
         }
-        vec2 rw_olhar(vec2 v, vec3 k) { return k.xy + (v - 0.5) * vec2(k.z, k.z * 0.5625); }
+        vec2 rw_olhar(vec2 v, vec3 k) { return k.xy + (v - 0.5) * vec2(k.z, k.z * u_rw_razao); }
     """
 
 init 1 python:
@@ -591,6 +636,7 @@ init 1 python:
             uniform float u_rw_rajada;
             uniform float u_rw_noite;
             uniform float u_rw_sombra;
+            uniform float u_rw_razao;
             uniform vec3 u_rw_nuvem;
             uniform vec3 u_rw_cam;
             uniform vec3 u_rw_junto;
@@ -601,7 +647,7 @@ init 1 python:
         """, vertex_200="""
             v_tex_coord = a_tex_coord;
         """, fragment_functions=RW_MOVIMENTO_FORA + RW_MOVIMENTO_LUZ[_rw_luz], fragment_300="""
-            // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_nuvem u_rw_perto u_rw_alto
+            // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_razao u_rw_nuvem u_rw_perto u_rw_alto
             vec2 p = rw_olhar(v_tex_coord, u_rw_cam);
             vec2 z = rw_olhar(v_tex_coord, u_rw_junto);
             vec2 u = rw_uv(p);
@@ -639,3 +685,10 @@ init 1 python:
         gl_FragColor = texture2D(tex0, vec2((u_rw_celula + v_tex_coord.x) / 11.0, (2.0 + v_tex_coord.y) / 3.0))
             * 0.86 * m.g * (1.0 - max(m.r, m.b));
     """)
+
+# Depois de todas as imagens do jogo: o nome e o enquadramento continuam os mesmos, e nenhuma cena muda.
+init 900 python:
+    for _rw_nome, (_rw_arquivo, _rw_quadro) in RW_AMBIENTES_FUNDOS.items():
+        _rw_lugar, _rw_noite = RW_AMBIENTES_ARTE[_rw_arquivo]
+        renpy.image("bg " + _rw_nome, RwAmbiente(_rw_lugar, _rw_noite, _rw_arquivo, quadro=_rw_quadro,
+            parado=renpy.get_registered_image("bg " + _rw_nome)))

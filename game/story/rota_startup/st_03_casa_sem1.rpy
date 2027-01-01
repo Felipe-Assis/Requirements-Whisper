@@ -134,7 +134,7 @@ label st_03_casa_sem1.sabado:
         call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado
         "{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}"
         $ set_time(19, 0)
-        scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
+        scene expression rw_fachada(cenario_fachada("casarao")) as bg
         with fade
         "{i}Ao anoitecer, você compra um pacote de biscoito perto do metrô e vai para o ponto de ônibus.{/i}"
         $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")

@@ -201,6 +201,15 @@ define RW_AMBIENTES_ARTE = {
     "images/favores/bg/pontes_exterior_noite.png": ("pontes", True),
 }
 
+# Os fundos com nome que usam essas artes: continuam vivos depois da chegada, na conversa, na visita seguinte e ao carregar.
+# "inteiro" é a arte toda, para os fundos com fit="cover"; o outro é o corte de bg_cobrir.
+define RW_AMBIENTES_FUNDOS = dict(
+    [("favor_%s_%s" % (l, h), ("images/favores/bg/%s_%s.png" % (l, h), "inteiro")) for l in ("praca", "orla") for h in ("manha", "tarde", "noite")]
+    + [("favor_pontes_entrada" + h, ("images/favores/bg/pontes_exterior%s.png" % h, "inteiro")) for h in ("", "_noite")]
+    + [(nome, ("images/bg/%s.png" % nome, (768, 512, 1536))) for nome in ("aterro_parque_dia", "aterro_parque_tarde", "aterro_parque_noite",
+        "fachada_instituto_manha", "fachada_instituto_tarde", "fachada_instituto_noite", "empresa_exterior_manha", "empresa_exterior_noite",
+        "cafe_esquina_exterior_dia")])
+
 init -1 python:
     def rw_vapor_casarao(cor):
         """As cinco saídas de vapor do balcão; a cor vem da luz da hora."""
@@ -288,7 +297,6 @@ define RW_VIVOS = {
     "images/bg/empresa_cafe_tarde.png": [("vapor", (490, 300, 160, 142), (), {"boca": (571.0, 436.0, 17.0, 112.0), "vapor": (0.72, 3.3, 0.00), "cor": (1.0, 0.98, 0.94)})],
     "images/planos/compasso_janela_poente_fundo.webp": [("vidraca", (0, 0, 1600, 900), ("images/movimento/gesto_vidro_compasso.webp",), {})],
     "images/bg/demo_day_auditorio.png": [("sol", (0, 0, 1600, 900), ("images/bg/demo_day_auditorio.png", "images/movimento/gesto_auditorio_sol.webp"), {"corte": (0.078125, 0.84375)})],
-    "images/favores/bg/praca_tarde.png": [("sol", (0, 0, 1600, 1066.67), ("images/favores/bg/praca_tarde.png", "images/movimento/gesto_praca_sol.webp"), {"corte": (0.0, 0.84375)})],
 }
 # Fundos que passam a ser desenhados por rw_vivo. O móvel da frente entra por ui/styles/cenario_frente.rpy.
 define RW_VIVOS_FUNDOS = {
@@ -308,7 +316,6 @@ define RW_VIVOS_FUNDOS = {
     "empresa_cafe_tarde": "images/bg/empresa_cafe_tarde.png",
     "compasso_escritorio_janela_poente": "images/planos/compasso_janela_poente_fundo.webp",
     "demo_day_auditorio": "images/bg/demo_day_auditorio.png",
-    "favor_praca_tarde": "images/favores/bg/praca_tarde.png",
     "quarto_manha": "images/bg/planos/quarto_manha.webp",
     "quarto_noite": "images/evolucao/quarto/quarto_noite_base.png",
 }

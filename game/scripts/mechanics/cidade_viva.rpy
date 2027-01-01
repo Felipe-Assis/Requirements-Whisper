@@ -68,7 +68,7 @@ init python:
         if fachada:
             cam25_sai(0)
             renpy.scene()
-            renpy.show("bg " + fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(fachada))
+            renpy.show("bg " + fachada.rsplit("/", 1)[-1][:-4], what=rw_fachada(fachada))
             return None
         return cidade_mostrar_plano(pid)
 
