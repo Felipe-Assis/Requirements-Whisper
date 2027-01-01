@@ -80,7 +80,7 @@ init python:
                     luzes = Transform(arquivo, crop=(0, 78, 1536, 864), zoom=1.25)
                     if animar and base != "pontes":
                         luzes = RwAr(arquivo, LADEIRA_AR + "laje_luz_noite", (0, 200, 1536, 540),
-                            (0, 78, 1536), noite=True, parado=luzes, lugar=lugar)
+                            (0, 78, 1536), noite=True, parado=luzes, lugar=lugar, cada=.1)
                     camada = Fixed(camada, luzes)
             camadas.append(ladeira_recuo(camada, z))
 

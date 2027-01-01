@@ -341,6 +341,8 @@ init 1 python:
         arte parada), "casco" (popa e linha d'água, a partir do canto), "vel", "some" e "volta" (o x em que some e o x,
         escondido por alguma coisa, em que volta)."""
         programa = "rw.ar_baia"
+        nosave = RwCamada.nosave + ["imagem_barco"]
+        imagem_barco = None
 
         def __init__(self, arquivo, dados, **properties):
             super(RwBaia, self).__init__(arquivo, **properties)
@@ -371,9 +373,11 @@ init 1 python:
         def anima(self, rv, tempo):
             super(RwBaia, self).anima(rv, tempo)
             if "barco" in self.dados:
+                if self.imagem_barco is None:
+                    self.imagem_barco = Image(self.dados["barco"]["arquivo"])
                 x, y = self.barco(tempo)
                 e = self.zoom
-                rv.subpixel_blit(ar_gira(renpy.render(Image(self.dados["barco"]["arquivo"]), 400, 400, 0, 0), (0, 0), e, 0, 0, e),
+                rv.subpixel_blit(ar_gira(renpy.render(self.imagem_barco, 400, 400, 0, 0), (0, 0), e, 0, 0, e),
                     ((x - self.quadro[0]) * e, (y - self.quadro[1]) * e))
 
     class RwBrilho(RwCamada):
