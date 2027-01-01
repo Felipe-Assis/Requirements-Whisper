@@ -1,0 +1,48 @@
+[
+  {
+    "id": "escritorio_interior_festa__homem",
+    "prompt": "Precise object edit. Image 1 is a 300x320 crop of a visual novel background. Reproduce this exact framing right to the edges. Images 2 and 3 are style references only, do not copy those people. Redraw ONLY the seated bald Black man in muted deep green polo and his navy swivel chair. SWIVEL THE ENTIRE CHAIR WITH HIS BODY TO FACE SCREEN LEFT, as a unit, in a natural seated LEFT-FACING SIDE VIEW. His knees and white sneakers must now point LEFT, his chair back must now be on the RIGHT of him, his chest faces LEFT. He is having coffee, looking horizontally to the left at a seated colleague off frame. Keep his head in the same place and same size, bald and warm brown, with a friendly smile. Natural left-facing profile, just ONE small dark profile eye seen from the side looking left, with the neck relaxed above the polo collar and shoulders aligned with hips. One simple small cylindrical ivory coffee mug on the LEFT of his body, held naturally at chest level by his bent near arm, thumb and fingers neatly clasping the mug. Other hand resting on lap. Keep the chair base and wheels centered at exactly the same place. Same adult proportions, same apparent size as original. Subtle dark pencil contours, flat simple shading, restrained warm light from upper right, muted palette and soft paper texture like the original. Preserve all surroundings exactly including the two monitors, desk, drawer unit, floor and empty foreground chair on the right. No new people, no new objects, no zoom, no crop.",
+    "refs": [
+      "homem.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "origem": "Codex imagegen, edição local em 2027-01-01 sobre game/images/bg/escritorio_interior_festa.png de 7b17ae9fc",
+    "recorte_xywh": [
+      565,
+      354,
+      300,
+      320
+    ],
+    "composicao_xywh": [
+      565,
+      354,
+      300,
+      320
+    ],
+    "saida": "game/images/bg/escritorio_interior_festa.png"
+  },
+  {
+    "id": "escritorio_interior_festa__caneca",
+    "prompt": "Precise local edit for a visual novel. Reproduce Image 1 EXACTLY as framed, same square crop, same woman, same pose and office. Images 2 and 3 are style references only, do not copy those people. Change ONLY the small coffee cup and the fingers of the woman's right hand holding it. Replace the pointed object with one small straight-sided cylindrical ivory ceramic mug, horizontal oval rim with coffee, parallel sides and a flat gently rounded base visible below her fingers. Anatomically correct right hand, natural grip, thumb and fingers curl around the cup. Same wrist position, same size and location of cup near the mouth. Preserve the navy sleeve, face, hair, monitors and everything else precisely. Match original soft paper grain, fine dark pencil lines and restrained warm lighting. No added objects, no zoom, no reframing.",
+    "refs": [
+      "caneca.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "origem": "Codex imagegen, edição local em 2027-01-01 sobre game/images/bg/escritorio_interior_festa.png de 7b17ae9fc",
+    "recorte_xywh": [
+      953,
+      426,
+      200,
+      200
+    ],
+    "composicao_xywh": [
+      956,
+      410,
+      200,
+      235
+    ],
+    "saida": "game/images/bg/escritorio_interior_festa.png"
+  }
+]

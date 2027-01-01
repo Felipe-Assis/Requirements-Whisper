@@ -16,4 +16,6 @@
 ### Também mudou
 
 - As folhas atrás das janelas balançam com o vento sem puxar a cor da moldura.
+- Na festa da Saúde, um colega que olhava para dois lados ao mesmo tempo foi redesenhado.
+- No banco da praça, a mão da Joice agora segura o caderno onde o braço alcança.
 - A capa do jogo é nova.
