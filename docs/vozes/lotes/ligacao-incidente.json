@@ -22,7 +22,7 @@
  {"id": "co_16b_incidente_224ce483", "quem": "co_legado", "trechos": [["affection", "Depois arrumou menino!"], ["pride", "Agora você sabe a ordem certa."]], "telefone": false},
  {"id": "co_16b_incidente_2fff2c20", "quem": "co_dev", "trechos": [["shame", "De manhã eu queria ser rápido."], ["amusement", "Eu ia desligar tudo e me sentir ótimo!"]], "telefone": false},
  {"id": "co_16b_incidente_08e9a293", "quem": "co_legado", "trechos": [["affection", "E foi rápido menino!"], ["amusement", "Só que na ordem certa."]], "telefone": false},
- {"id": "co_16b_incidente_9d4c3317", "quem": "co_dev", "trechos": [["surprise", "Ó! O Edson mandou uma foto!"], ["amusement", "É o sanduíche, com a legenda: esse sou eu mesmo!"]], "telefone": false},
+ {"id": "co_16b_incidente_9d4c3317", "quem": "co_dev", "trechos": [["amusement", "Ó, o Edson mandou uma foto!"], ["amusement", "É o sanduíche, com a legenda: esse sou eu mesmo!"]], "telefone": false},
  {"id": "co_16b_contencao_bc4445aa", "quem": "co_dev", "trechos": [["fear", "São sete e quinze e só tem a gente aqui!"], ["determination", "Primeiro a luz! Você copia o registro da noite antes que ele se apague sozinho."]], "telefone": false},
  {"id": "co_16b_contencao_4c687c25", "quem": "co_dev", "trechos": [["determination", "Agora a porta! Troquei a senha..."], ["surprise", "E a lista continua descendo!!"], ["confusion", "Como assim?"]], "telefone": false},
  {"id": "co_16b_contencao_3eddb9dc", "quem": "co_dev", "trechos": [["surprise", "Ah! Quem já entrou não precisa da senha de novo!"], ["determination", "Tem que encerrar a sessão também."]], "telefone": false},
