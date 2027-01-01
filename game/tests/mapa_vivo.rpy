@@ -22,16 +22,16 @@ init python:
                         achados.append((rota, semana, p["id"], bg))
         return achados
 
-    def mapa_historia(bg):
+    def mapa_historia(bg, lugar):
         """Como a história e a chegada mostram este lugar, quando não usam a imagem registrada."""
         if bg.startswith("favor_ladeira_largo"):
             return ladeira_fundo("favor_ladeira_largo", bg[len("favor_ladeira_largo"):])
         if bg.startswith("praia_areia_"):
             return mar_vivo(time_period())
         nome = bg.replace("favor_pontes_entrada", "pontes_exterior").replace("favor_", "")
-        for arquivo in RW_AMBIENTES_ARTE:
-            if arquivo.endswith("/" + nome + ".png"):
-                return rw_ambiente(arquivo)
+        fachada = cenario_fachada(lugar) or "images/favores/bg/%s.png" % nome
+        if fachada in RW_AMBIENTES_ARTE and fachada.endswith("/" + nome + ".png"):
+            return rw_ambiente(fachada)
 
     def mapa_mexe():
         """Quantos pontos da tela mudam. A luz pode estar no ponto de virada: espera mais antes de dizer que parou.
@@ -59,7 +59,7 @@ label mapa_vivo_mede(hora):
             im_iniciar(im_semana_atual)
             set_time(*hora)
             renpy.scene()
-            renpy.show("bg " + mapa_vivo_bg, what=mapa_historia(mapa_vivo_bg))
+            renpy.show("bg " + mapa_vivo_bg, what=mapa_historia(mapa_vivo_bg, im_lugar_do_poi(im_local)))
             mapa_vivo_conta = [mapa_mexe()]
             im_mostrar_local({"poi": im_local})
             mapa_vivo_conta.append(mapa_mexe())

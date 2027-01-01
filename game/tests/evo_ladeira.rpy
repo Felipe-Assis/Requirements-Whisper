@@ -413,7 +413,9 @@ testsuite evo_ladeira:
         pause until screen "say" timeout 10
         assert "Entrou pela porta."
         assert eval ladeira_chegou and lugar_titulos.vistos == ("ladeira",) and renpy.showing("bg favor_ladeira_largo")
-        # Depois da descida e no painel, o largo continua se mexendo.
+        # Depois da descida e no painel, o largo continua se mexendo. A suíte desliga as transições, e sem elas ele para.
+        $ _preferences.transitions, persistent.vida_movimento = 2, True
+        pause 0.3
         $ rw_ld_largo = rw_vivo_pontos()
         pause 0.8
         assert eval len([p for p in ar_pecas() if p.ligado]) >= 7 and rw_mede_plano("largo", rw_ld_largo, "porta")
@@ -423,6 +425,7 @@ testsuite evo_ladeira:
         pause 0.8
         assert eval renpy.get_screen("im_interior") and rw_mede_plano("largo", rw_ld_largo, "painel")
         run Hide("im_interior")
+        $ _preferences.transitions = 0
         $ rw_ld.ligar(("Eu espero",))
         pause until eval rw_ld_fim timeout 60
         assert eval lugar_titulos.vistos == ("ladeira",) and _fetapa("robo", "retorno")
