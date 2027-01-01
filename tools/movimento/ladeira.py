@@ -538,6 +538,44 @@ def nuvens_da_arte(nome, ceu, altura, corte, miolo=(480, 1160)):
     grava(nome + "_ceu", r, g, b, perda=92)
 
 
+def continua_atras():
+    """Atrás da mureta e da casa de telhado havia outra pintura, que aparecia em tira quando a câmera andava: cerca e telhas
+    na casa, sombra azul no chão. Só muda o que está coberto com a câmera parada, e rodar de novo não muda nada."""
+    def salva(nome, nova):
+        (ARTE / ("ladeira/laje/" + nome + ".webp")).write_bytes(cv2.imencode(".webp", nova, [cv2.IMWRITE_WEBP_QUALITY, 101])[1].tobytes())
+
+    for luz in (DIA, TARDE):
+        mureta = le("ladeira/laje/mureta" + luz)[..., 3] == 255
+        casa = le("ladeira/laje/pontes" + luz)
+        # A casa e as plantas continuam espelhadas por baixo da mureta.
+        nova = casa.copy()
+        for x in range(casa.shape[1]):
+            topo = int(np.argmax(mureta[:, x]))
+            if casa[topo - 3, x, 3] == 255:
+                nova[topo:topo + 30, x] = casa[topo - 33:topo - 3, x][::-1]
+        if not (nova != casa)[nova[..., 3] > 0].any():
+            # Já foi feito: o chão também.
+            continue
+        salva("pontes" + luz, nova)
+        # O chão já continua certo; só a cor acompanha a da beira.
+        chao = le("ladeira/laje/curva" + luz)
+        coberto = mureta | (casa[..., 3] == 255)
+        cheio = chao[..., 3] == 255
+        visto = cheio & ~cv2.dilate(coberto.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        longe = cv2.distanceTransform((~visto).astype(np.uint8), cv2.DIST_L2, 5)
+        faixa = coberto & cheio & (longe <= 34)
+        cor = chao[..., :3].astype(np.float32)
+
+        def media(m):
+            m = m.astype(np.float32)
+            return cv2.GaussianBlur(cor * m[..., None], (0, 0), 9) / (cv2.GaussianBlur(m, (0, 0), 9)[..., None] + 1e-4)
+
+        ganho = np.clip(media(visto & (longe == 0)) / (media(faixa) + 1e-4), .5, 2.2)
+        nova = chao.copy()
+        nova[faixa, :3] = np.clip(cor * ganho, 0, 255)[faixa]
+        salva("curva" + luz, nova)
+
+
 def laje(luzes=(DIA, TARDE)):
     for luz in luzes:
         arte = lambda nome: le("ladeira/laje/" + nome + luz)
@@ -862,6 +900,8 @@ if __name__ == "__main__":
     nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente", "sala")
     if "janela" in nomes:
         junta_renda()
+    if "laje" in nomes:
+        continua_atras()
     if "largo" in nomes:
         tapa_cobogo()
         solta_atras_das_flores()
