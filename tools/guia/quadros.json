@@ -973,7 +973,7 @@
  "corporativo-co_04_preparacao-5": {
   "arquivo": "game/story/rota_corporativo/co_04_preparacao.rpy",
   "linha": 137,
-  "hora": "16:00",
+  "hora": "14:30",
   "quem": "Jorge",
   "fala": "Não é gente mesmo. É uma rotina do banco, a TRG_FECHA_SENHA_72H.",
   "cena": {
@@ -987,7 +987,7 @@
  "corporativo-co_04_preparacao-6": {
   "arquivo": "game/story/rota_corporativo/co_04_preparacao.rpy",
   "linha": 145,
-  "hora": "16:00",
+  "hora": "14:30",
   "quem": null,
   "fala": "O que você faz?",
   "cena": {
@@ -1741,7 +1741,7 @@
  "corporativo-co_14_comemoracao-4": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
   "linha": 90,
-  "hora": "17:30",
+  "hora": "18:30",
   "quem": "Jorge",
   "fala": "Eu sei. Está tudo aqui na minha cabeça, e isso é um risco. Eu já devia ter resolvido.",
   "cena": {
@@ -1755,8 +1755,8 @@
  },
  "corporativo-co_14_comemoracao-5": {
   "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
-  "linha": 99,
-  "hora": "17:30",
+  "linha": 101,
+  "hora": "18:30",
   "quem": null,
   "fala": "Que homenagem você propõe?",
   "cena": {
@@ -2221,14 +2221,12 @@
  },
  "corporativo-co_18_implantacao_avaliacao-4": {
   "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
-  "linha": 99,
+  "linha": 130,
   "hora": "02:10",
   "quem": null,
   "fala": "Faltam menos de duas horas de janela. O que fazer?",
   "cena": {
    "bg": "compasso_escritorio_telas_noite",
-   "co_dev": "mesa_serious",
-   "co_legado": "serious",
    "cenario_meio": "",
    "co_qualidade": "serious"
   },
