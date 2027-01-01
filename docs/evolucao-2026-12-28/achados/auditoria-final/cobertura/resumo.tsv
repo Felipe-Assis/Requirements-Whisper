@@ -11,10 +11,11 @@ evolucao_corporativo	0	8383	25	8358	0	evolucao_corporativo.1.txt
 favores_joice_trio	0	8383	121	8262	0	favores_joice_trio.1.txt
 evo_abertura	1	8388	47	8327	0	evo_abertura.1.txt
 evo_abertura	0	8472	61	8411	0	evo_abertura.2.txt
+evo_abertura	0	8703	61	8642	0	evo_abertura.3.txt
 preservacao_integracao	1	8388	2	8385	0	preservacao_integracao.1.txt
 preservacao_integracao	1	8472	2	8469	0	preservacao_integracao.2.txt
 preservacao_integracao	127	8480	2	8477	0	preservacao_integracao.3.txt
-preservacao_integracao	None					preservacao_integracao.4.txt
+preservacao_integracao	0	8480	3	8477	0	preservacao_integracao.4.txt
 evo_defeitos	0	8388	11	8377	0	evo_defeitos.1.txt
 cgs_favores_sete	0	8388	96	8292	0	cgs_favores_sete.1.txt
 evo_ladeira	0	8388	55	8333	0	evo_ladeira.1.txt
@@ -201,9 +202,11 @@ objetos_sala_portal_real	0	8388	4	8384	0	objetos_sala_portal_real.1.txt
 paletas_interface	0	8388	10	8378	0	paletas_interface.1.txt
 quadros_cena	0	8388	6	8382	0	quadros_cena.1.txt
 r28_personagens_capturas	1	8388	40	8346	0	r28_personagens_capturas.1.txt
+r28_personagens_capturas	0	8704	42	8662	0	r28_personagens_capturas.2.txt
 reacoes_visuais	0	8388	6	8382	0	reacoes_visuais.1.txt
 rede_centro	1	8388	32	8354	0	rede_centro.1.txt
 rede_centro	1	8480	33	8446	0	rede_centro.2.txt
+rede_centro	0	8704	35	8669	0	rede_centro.3.txt
 revisao_apoio_novo_processo	0	8388	2	8386	0	revisao_apoio_novo_processo.1.txt
 revisao_apoio_salvar	0	8388	1	8387	0	revisao_apoio_salvar.1.txt
 revisao_arte_nov10	0	8388	3	8385	0	revisao_arte_nov10.1.txt
@@ -211,12 +214,15 @@ rostos_vivos	0	8388	6	8382	0	rostos_vivos.1.txt
 seis_pontos_espaciais	0	8388	18	8370	0	seis_pontos_espaciais.1.txt
 temas_ataque	0	8388	13	8375	0	temas_ataque.1.txt
 terraco_diurno	1	8388	8	8378	0	terraco_diurno.1.txt
+terraco_diurno	0	8480	10	8470	0	terraco_diurno.2.txt
 transferencia_reserva	0	8388	23	8365	0	transferencia_reserva.1.txt
 transicoes_r24_inspecao	0	8388	6	8382	0	transicoes_r24_inspecao.1.txt
 tutorial_preferencias	0	8388	2	8386	0	tutorial_preferencias.1.txt
-ultima_imagem	None					ultima_imagem.1.txt
+ultima_imagem	0	8388	70	8318	0	ultima_imagem.1.txt
 varal_ensaio	0	8388	2	8386	0	varal_ensaio.1.txt
-varal_serie	None					varal_serie.1.txt
+varal_serie	0	8388	44	8344	0	varal_serie.1.txt
 voz_cena	1	8388	18	8367	0	voz_cena.1.txt
+voz_cena	1	8480	18	8459	0	voz_cena.2.txt
+voz_cena	0	8704	21	8683	0	voz_cena.3.txt
 evo_camera	0	8388	79	8309	0	evo_camera.1.txt
 evo_camera_sinal	0	8388	1	8387	0	evo_camera_sinal.1.txt

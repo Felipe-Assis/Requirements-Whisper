@@ -6,3 +6,5 @@ Powered by Stability AI
 This Stability AI Model is licensed under the Stability AI Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.
 
 Parte dos ambientes e efeitos deste jogo foi gerada com o Stable Audio 3 Small-SFX. O modelo não acompanha o jogo. A licença está em https://stability.ai/community-license-agreement.
+
+As quatro mensagens da Claire foram geradas com Maya1, da Maya Research (Apache 2.0), e decodificadas com SNAC 24 kHz, de Hubert Siuzdak (snac 1.2.1, MIT). Os modelos e o decodificador não acompanham o jogo.
