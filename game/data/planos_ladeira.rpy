@@ -36,19 +36,31 @@ init python:
         quadro = ladeira_quadro(dourada=luz == "_dourada", topo=160, animar=True, giz=giz)
         return Fixed(Transform(quadro, crop=(537, 445, 1130, 635), xysize=(1920, 1080)))
 
-    def ladeira_janela(luz="", aceno=False):
+    def ladeira_janela(luz="", aceno=False, animar=True):
         fundo = "images/planos_g2/ladeira_janela_fundo" + luz + ".webp"
-        if luz == "_noite":
-            return Image(fundo)
-        pasta = "images/planos_g2/ladeira/"
-        pano = Image(pasta + "cortina" + luz + ".webp")
-        if not aceno:
-            return Fixed(fundo, pano)
-        mao = Image(pasta + "mao" + luz + ".webp")
-        if persistent.vida_movimento and _preferences.transitions:
-            mao = ladeira_aceno(mao)
-            pano = ladeira_brisa(3, 0, 2.2)(pano)
-        return Fixed(fundo, mao, pano)
+        pasta, noite = "images/planos_g2/ladeira/", luz == "_noite"
+        k = {"quadro": (0, 0, 1920), "tam": (1920, 1080), "lugar": ("ladeira_janela" + luz, LADEIRA_PERTO_NOITE if noite else LADEIRA_PERTO)}
+        itens = [RwAr(fundo, LADEIRA_AR + "janela" + luz, (0, 0, 1920, 1080), noite=noite, solta=1, sombra=1.5, **k) if animar else fundo]
+        if noite:
+            return itens[0] if animar else Image(fundo)
+        if aceno:
+            mao = Image(pasta + "mao" + luz + ".webp")
+            itens.append(ladeira_aceno(mao) if persistent.vida_movimento and _preferences.transitions else mao)
+        pano = pasta + "cortina" + luz + ".webp"
+        itens.append(RwAr(pano, LADEIRA_AR + "cortina" + luz, (480, 60, 760, 920), solta=2, **k) if animar else Image(pano))
+        return Fixed(*itens)
+
+    def ladeira_balcao(luz=""):
+        noite = luz == "_noite"
+        k = {"quadro": (0, 0, 1920), "tam": (1920, 1080), "lugar": ("ladeira_balcao" + luz, LADEIRA_PERTO_NOITE if noite else
+            dict(LADEIRA_PERTO, petalas=9.0))}
+        itens = [RwAr("images/planos_g2/ladeira_balcao_fundo%s.webp" % luz, LADEIRA_AR + "balcao" + luz, (0, 0, 1920, 1080),
+            noite=noite, solta=1, sombra=1.5, **k)]
+        if not noite:
+            itens.append(RwBrilho(LADEIRA_AR + "balcao_vidro.webp", (1.0, .86, .66, .22) if luz else (1.0, .98, .90, .26), caixa=(580, 380, 1630, 580), **k))
+        itens.append(RwSoltas({"luzinhas": [(794, 208, 34), (1084, 206, 30), (1394, 198, 34)]} if noite else
+            {"petalas": (1760, 20, 1900, 150, 980), "tamanho": 1.9}, noite, **k))
+        return Fixed(*itens)
 
     LADEIRA_AR = "images/planos_g2/ladeira/ar/"
     # Nuvens atrás do morro: as da arte, tiradas de lá, e as de trás mais devagar.
@@ -65,6 +77,9 @@ init python:
     # O que acontece de vez em quando, e quantos segundos dura.
     LADEIRA_ACASOS = {"rajada": 5.5, "petalas": 9.0, "mergulho": 8.0}
     LADEIRA_ACASOS_NOITE = {"rajada": 5.5, "lampada": 1.0}
+    # Janela e balcão.
+    LADEIRA_PERTO = {"rajada": 5.5}
+    LADEIRA_PERTO_NOITE = {"rajada": 5.5, "lampada": 1.0}
     LADEIRA_SOLTAS_NOITE = {"luzinhas": [(1160, 566, 22), (609, 556, 15), (1480, 212, 20)]}
 
     def ladeira_vivo(nome, luz, quadro, parado, lugar):
@@ -141,11 +156,13 @@ init python:
     renpy.image("bg ladeira_b2_noite", ladeira_quadro(noite=True))
 
     for _ladeira_luz in ("", "_dourada", "_noite"):
-        renpy.image("bg ladeira_janela" + _ladeira_luz, ladeira_janela(_ladeira_luz))
+        renpy.image("bg ladeira_janela" + _ladeira_luz, ladeira_janela(_ladeira_luz, animar=False))
         renpy.image("bg ladeira_balcao" + _ladeira_luz,
             "images/planos_g2/ladeira_balcao_fundo%s.webp" % _ladeira_luz)
 
 init 2 python:
+    # A tela da chegada só segura os avisos: nuvem e pipa seguem enquanto a câmera desce.
+    RW_MOVIMENTO_SEGUE.add("ladeira_camera")
     for _ladeira_luz in ("", "_dourada", "_noite"):
         CENARIO_PLANOS["ladeira_b2" + _ladeira_luz] = {"piso": (415, 1460), "pos": {}}
 

@@ -10,6 +10,9 @@
 #   RwAr(arte, "nome", ...)  folha, pano, sombra de folha, sombra de nuvem e janela acesa, pelas máscaras de
 #                            tools/movimento/ladeira.py
 #   RwCeu(arte, dados)       céu limpo com nuvens em duas alturas
+#   RwNuvens(arte, dados)    o céu da própria arte, com as nuvens dela andando (máscaras: nuvens_da_arte)
+#   RwBaia(arte, dados)      água distante: ondulação, brilho do sol e barco com esteira
+#   RwBrilho(mascara, caixa) o sol que escorrega no vidro
 #   RwPipa(dados)            pipa no ar, com linha, rabiola e quem a segura
 #   RwSoltas(dados)          folhas que caem, aves e insetos em volta das lâmpadas
 #
@@ -158,13 +161,11 @@ init 1 python:
         nosave = RwVivo.nosave + ["modelo", "acaso"]
         modelo = None
         ate = 1e9
-        tam = (1536.0, 1024.0)
-
         acaso = (None, 0.0)
 
-        def __init__(self, arquivo, quadro=(0, 0, 1536), parado=None, caixa=None, lugar=(None, {}), **properties):
-            """lugar: (nome, eventos) de ar_acontece."""
-            self.sorteado = lugar
+        def __init__(self, arquivo, quadro=(0, 0, 1536), parado=None, caixa=None, lugar=(None, {}), tam=(1536, 1024), **properties):
+            """lugar: (nome, eventos) de ar_acontece. tam: o tamanho da arte."""
+            self.sorteado, self.tam = lugar, tuple(float(n) for n in tam)
             x, y, largura = quadro
             self.quadro, self.zoom = quadro, config.screen_width / float(largura)
             super(RwCamada, self).__init__(arquivo, parado=parado or Transform(arquivo,
@@ -222,6 +223,9 @@ init 1 python:
             self.passo(self.modelo, tempo)
             rv.blit(self.modelo.render(w, h, 0, 0), (x, y))
 
+        def figuras(self):
+            return [self.arquivo]
+
         def prepara(self, modelo):
             pass
 
@@ -277,6 +281,73 @@ init 1 python:
 
         def passo(self, modelo, tempo):
             rw_nuvens_posicao(modelo, self.dados, tempo)
+
+    class RwNuvens(RwCamada):
+        """dados: "ceu" e "nuvens" (arquivos), "volta" (largura da tira) e "vel" (pixels por segundo, em cima e embaixo)."""
+        programa = "rw.ar_nuvens"
+
+        def __init__(self, arquivo, dados, **properties):
+            super(RwNuvens, self).__init__(arquivo, **properties)
+            self.dados = dados
+
+        def figuras(self):
+            return [self.dados["ceu"], self.dados["nuvens"]]
+
+        def passo(self, modelo, tempo):
+            volta = float(self.dados["volta"])
+            modelo.uniform("u_ar_faixas", tuple(v * tempo % volta for v in self.dados["vel"]) + (volta,))
+
+    class RwBaia(RwCamada):
+        """Água vista de longe. dados: "agua" (r = onde é água, g = onde o sol brilha) com o "onde" dela na arte, "horizonte"
+        (y), "sol" (cor) e, se houver, "reflexo" (a esteira de sol pintada) e "barco": arquivo, "lugar" (o canto dele na
+        arte parada), "casco" (popa e linha d'água, a partir do canto), "vel", "some" e "volta" (o x em que some e o x,
+        escondido por alguma coisa, em que volta)."""
+        programa = "rw.ar_baia"
+
+        def __init__(self, arquivo, dados, **properties):
+            super(RwBaia, self).__init__(arquivo, **properties)
+            self.dados = dados
+            if "reflexo" in dados:
+                self.programa = "rw.ar_baia_sol"
+
+        def figuras(self):
+            return [self.arquivo, self.dados["agua"]] + ([self.dados["reflexo"]] if "reflexo" in self.dados else [])
+
+        def prepara(self, modelo):
+            x0, y0, x1, y1 = self.dados["onde"]
+            modelo.uniform("u_ar_agua", (float(x0), float(y0), float(x1 - x0), float(y1 - y0)))
+            modelo.uniform("u_ar_sol", self.dados["sol"]).uniform("u_ar_horizonte", float(self.dados["horizonte"]))
+
+        def barco(self, tempo):
+            b = self.dados["barco"]
+            x = b["lugar"][0] + b["vel"] * tempo
+            if x > b["some"]:
+                x = b["volta"] + (x - b["some"]) % (b["some"] - b["volta"])
+            return x, b["lugar"][1] + .55 * math.sin(tempo * .9)
+
+        def passo(self, modelo, tempo):
+            b = self.dados.get("barco")
+            x, y = self.barco(tempo) if b else (-999.0, 0.0)
+            modelo.uniform("u_ar_barco", (x + b["casco"][0], b["lugar"][1] + b["casco"][1]) if b else (x, y))
+
+        def anima(self, rv, tempo):
+            super(RwBaia, self).anima(rv, tempo)
+            if "barco" in self.dados:
+                x, y = self.barco(tempo)
+                e = self.zoom
+                rv.subpixel_blit(ar_gira(renpy.render(Image(self.dados["barco"]["arquivo"]), 400, 400, 0, 0), (0, 0), e, 0, 0, e),
+                    ((x - self.quadro[0]) * e, (y - self.quadro[1]) * e))
+
+    class RwBrilho(RwCamada):
+        """O reflexo no vidro anda um pouco, conforme a copa deixa passar o sol. O arquivo diz onde há vidro na caixa."""
+        programa = "rw.ar_brilho"
+
+        def __init__(self, arquivo, cor, **properties):
+            super(RwBrilho, self).__init__(arquivo, parado=Null(config.screen_width, config.screen_height), **properties)
+            self.cor = cor
+
+        def prepara(self, modelo):
+            modelo.uniform("u_ar_cor", self.cor)
 
     def ar_pipa_puxao(acaso):
         """(a mão que puxa, a pipa que sobe, a pipa que cai), de 0 a 1. No mergulho ela embica, leva o puxão e sobe."""
@@ -403,7 +474,7 @@ init 1 python:
                 cai = min(1.0, v / 3.6)
                 giro, vira = 1.2 * i + 2.4 * min(v, 3.6), .35 + .65 * abs(math.cos(2.1 * min(v, 3.6) + i))
                 onde = (x0 + (x1 - x0) * f - 46 * cai + 15 * math.sin(2.6 * min(v, 3.6) + i), alto + (piso - alto) * cai)
-                peca = ar_gira(figuras.subsurface((i % 3 * 64, 0, 64, 64)), (32, 32), *[n * self.zoom * 9 / 27.0 for n in (
+                peca = ar_gira(figuras.subsurface((i % 3 * 64, 0, 64, 64)), (32, 32), *[n * self.zoom * self.dados.get("tamanho", 1) / 3.0 for n in (
                     math.cos(giro), -math.sin(giro) * vira, math.sin(giro), math.cos(giro) * vira)])
                 peca.add_shader("renpy.alpha")
                 peca.add_uniform("u_renpy_alpha", min(1.0, v / .3) * (1 - rw_liso((v - 4.6) / 1.2)))
@@ -479,7 +550,8 @@ init 1 python:
         if (v.r > 0.004) {
             vec2 q = p - ar_balanca(p, v.rg);
             vec4 f = texture2D(tex0, q / u_ar_tam);
-            if (v.g < 0.94) f.rgb *= 1.0 + (1.0 - 0.4 * u_rw_noite) * min(v.r * 2.2, 1.0) * ar_rajada(p.x)
+            if (v.g > 0.94) f.rgb *= 1.0 + min(v.r * 1.6, 0.5) * ar_rajada(p.x) * 0.22 * sin(p.x * 0.085 - u_rw_tempo * 1.9 + p.y * 0.012);
+            else f.rgb *= 1.0 + (1.0 - 0.4 * u_rw_noite) * min(v.r * 2.2, 1.0) * ar_rajada(p.x)
                 * (0.11 * sin(p.x * 0.034 - u_rw_tempo * 2.3 + p.y * 0.019) + 0.05 * sin(p.x * 0.11 + p.y * 0.09 - u_rw_tempo * 3.7));
             vec3 s = texture2D(tex2, (q - u_ar_caixa.xy) / u_ar_caixa.zw).rgb;
             c = u_ar_modo.x > 2.5 ? f * (1.0 - s.g) : mix(c, f, u_ar_modo.x > 0.5 ? s.r : 1.0);
@@ -492,6 +564,17 @@ init 1 python:
         gl_FragColor = vec4(min(c.rgb, vec3(c.a)), c.a);
         """)
 
+    renpy.register_shader("rw.ar_brilho", variables=AR_VARIAVEIS, vertex_200="v_tex_coord = a_tex_coord;",
+        fragment_functions=AR_FUNCOES, fragment_300=AR_COMECO + """
+        // O motor só declara o que aparece aqui: u_ar_acaso
+        float m = texture2D(tex0, (p - u_ar_caixa.xy) / u_ar_caixa.zw).r;
+        float d = p.x + (p.y - u_ar_caixa.y) * 0.55 + 34.0 * sin(u_rw_tempo * 0.42) + 26.0 * ar_rajada(p.x);
+        float a = mod(d, 212.0) - 106.0;
+        float f = smoothstep(26.0, 14.0, abs(a)) + 0.55 * smoothstep(8.0, 3.0, abs(a - 42.0));
+        float k = m * f * (0.55 + 0.45 * sin(u_rw_tempo * 0.8 + p.x * 0.004));
+        gl_FragColor = vec4(u_ar_cor.rgb * u_ar_cor.a * k, 0.0);
+        """)
+
     renpy.register_shader("rw.ar_ceu", variables=AR_VARIAVEIS, vertex_200="v_tex_coord = a_tex_coord;",
         fragment_functions=RW_VIVO_PRECISAO + RW_NUVENS, fragment_300=AR_COMECO + """
             // O motor só declara o que aparece aqui: u_rw_nuvem u_rw_perto u_rw_alto
@@ -499,6 +582,67 @@ init 1 python:
             // Estrela pisca; o azul em volta não.
             s *= 1.0 + u_rw_noite * 0.45 * smoothstep(0.35, 0.7, s.r + s.g) * sin(u_rw_tempo * 1.7 + floor(p.x * 0.11) * 2.3 + floor(p.y * 0.13));
             gl_FragColor = vec4(rw_ceu(p, s, tex1), 1.0);
+        """)
+
+    renpy.register_shader("rw.ar_nuvens", variables=AR_VARIAVEIS + """
+        uniform vec3 u_ar_faixas;
+    """, vertex_200="v_tex_coord = a_tex_coord;", fragment_functions=RW_VIVO_PRECISAO, fragment_300=AR_COMECO + """
+        vec2 u = (p - u_ar_caixa.xy) / u_ar_caixa.zw;
+        vec3 c = texture2D(tex0, u).rgb;
+        // As duas faixas estão uma embaixo da outra no mesmo arquivo. Sem mipmap, por causa da volta.
+        float y = clamp(u.y, 0.003, 0.997) * 0.5;
+        vec4 b = texture2D(tex1, vec2(fract((p.x - u_ar_faixas.y) / u_ar_faixas.z), y + 0.5), -12.0);
+        vec4 a = texture2D(tex1, vec2(fract((p.x - u_ar_faixas.x) / u_ar_faixas.z), y), -12.0);
+        c = c * (1.0 - b.a) + b.rgb;
+        gl_FragColor = vec4(c * (1.0 - a.a) + a.rgb, 1.0);
+    """)
+
+    for _ar_nome, _ar_reflexo in (("rw.ar_baia", ""), ("rw.ar_baia_sol", """
+        // A esteira que a arte pintou falha aqui e ali.
+        vec4 e = texture2D(tex2, p / u_ar_tam);
+        c = mix(c, c * (1.0 - e.a) + e, 0.35 + 0.65 * smoothstep(0.25, 0.75, ar_ruido(vec2(p.x * 0.045 - u_rw_tempo * 0.25, p.y * 0.35 + u_rw_tempo * 0.5))));
+    """)):
+        renpy.register_shader(_ar_nome, variables=AR_VARIAVEIS + """
+            uniform vec4 u_ar_agua;
+            uniform vec3 u_ar_sol;
+            uniform float u_ar_horizonte;
+            uniform vec2 u_ar_barco;
+        """, vertex_200="v_tex_coord = a_tex_coord;", fragment_functions=RW_VIVO_PRECISAO + """
+            float ar_sorte(vec2 n) { return fract(sin(dot(mod(n, 289.0), vec2(12.9898, 78.233))) * 43758.5453); }
+            float ar_ruido(vec2 p) {
+                vec2 i = floor(p), f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(ar_sorte(i), ar_sorte(i + vec2(1.0, 0.0)), f.x), mix(ar_sorte(i + vec2(0.0, 1.0)), ar_sorte(i + vec2(1.0, 1.0)), f.x), f.y);
+            }
+        """, fragment_300=AR_COMECO + """
+            vec2 m = texture2D(tex1, (p - u_ar_agua.xy) / u_ar_agua.zw).rg;
+            if (p.y < u_ar_agua.y + 1.0) m = vec2(0.0);
+            // Perto do horizonte tudo é mais miúdo e mais lento.
+            float longe = clamp((p.y - u_ar_horizonte) / 130.0, 0.0, 1.0), z = mix(0.35, 1.0, longe);
+            vec2 o = vec2(sin(p.y * 0.9 / z + u_rw_tempo * 1.3) * 1.1, sin(p.x * 0.05 / z + p.y * 0.35 / z + u_rw_tempo * 1.1) * 0.9) * z * m.x;
+            vec4 c = texture2D(tex0, (p + o) / u_ar_tam);
+            """ + _ar_reflexo + """
+            if (m.x > 0.01) {
+                vec2 q = vec2(p.x / (26.0 * z), (p.y - u_ar_horizonte) / (2.6 * z));
+                float n = ar_ruido(q + vec2(u_rw_tempo * 0.30, -u_rw_tempo * 0.34)) - ar_ruido(q * vec2(0.63, 0.8) + vec2(-u_rw_tempo * 0.22, 7.0 - u_rw_tempo * 0.25));
+                c.rgb *= 1.0 + 0.16 * m.x * n * (0.5 + 0.5 * z);
+                // Manchas largas de vento correm pela água.
+                c.rgb *= 1.0 + 0.07 * m.x * (ar_ruido(vec2(p.x * 0.006 - u_rw_tempo * 0.07, p.y * 0.03)) - 0.5);
+                // Faísca: um traço deitado que acende e some, cada um na sua hora.
+                vec2 g = vec2(p.x / (11.0 * z), (p.y - u_ar_horizonte) / (3.4 * z)), i = floor(g), f = fract(g) - 0.5;
+                f.x += (ar_sorte(i + 3.0) - 0.5) * 0.5;
+                float s = ar_sorte(i), pisca = pow(max(0.0, sin(u_rw_tempo * (0.7 + 1.1 * ar_sorte(i + 11.0)) + s * 44.0)), 18.0);
+                c.rgb += u_ar_sol * m.x * step(1.0 - 0.75 * m.y, s) * pisca * (1.0 - smoothstep(0.10, 0.44, length(f * vec2(1.0, 1.7)))) * (0.35 + 0.65 * m.y);
+                // Esteira: espuma que abre e se desfaz atrás do casco.
+                vec2 w = vec2(u_ar_barco.x - p.x, p.y - u_ar_barco.y);
+                float k = w.x / 120.0;
+                if (k > -0.05 && k < 1.0) {
+                    float abre = 0.9 + 5.5 * max(k, 0.0), cai = (1.0 - max(k, 0.0)) * smoothstep(-0.05, 0.02, k);
+                    float risco = exp(-pow((abs(w.y) - abre * 0.75) / (0.55 + k), 2.0)) + 0.8 * exp(-pow(w.y / (0.6 + 1.2 * k), 2.0)) * (1.0 - k);
+                    c.rgb += u_ar_sol * risco * cai * cai * (0.35 + 0.65 * ar_ruido(vec2(p.x * 0.35 + u_rw_tempo * 1.2, p.y * 0.9))) * 0.75;
+                }
+            }
+            gl_FragColor = vec4(min(c.rgb, vec3(c.a)), c.a);
         """)
 
     # A linha é uma curva só, da mão ao nó. Sem textura, a malha não traz a_tex_coord.

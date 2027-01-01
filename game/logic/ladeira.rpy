@@ -45,7 +45,7 @@ init python:
             # A curva já no quadro, para quem joga sem a câmera.
             return Fixed(Transform(ladeira_laje(luz, **k), crop=(805, 453, 1115, 627), xysize=(1920, 1080)))
         monta = {"ladeira_escada": ladeira_escada, "ladeira_janela": ladeira_janela, "ladeira_rente": ladeira_rente,
-                 "ladeira_laje": ladeira_laje}.get(plano)
+                 "ladeira_laje": ladeira_laje, "ladeira_balcao": ladeira_balcao}.get(plano)
         return monta(luz, **k) if monta else None
 
     def ladeira_motivo(alvo, chegada):

@@ -18,13 +18,17 @@ init python:
         "janela_dia": ("ladeira_janela", "", {"aceno": True}, None, None, None),
         "janela_dourada": ("ladeira_janela", "_dourada", {"aceno": True}, None, None, None),
         "balcao_dia": ("ladeira_balcao", "", {}, None, None, None),
+        "janela_noite": ("ladeira_janela", "_noite", {}, None, None, None),
+        "balcao_dourada": ("ladeira_balcao", "_dourada", {}, None, None, None),
         "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
         "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
         "rente_dourada": ("ladeira_rente", "_dourada", {"pingo": True}, None, None, None),
     }
 
     # O acontecimento que cada filme mostra.
-    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho"}
+    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
+                "laje_dia": "aves", "laje_dourada": "rajada", "laje_perto": "aves", "janela_dia": "rajada", "janela_dourada": "rajada", "balcao_dia": "petalas",
+                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada"}
 
     class ArGravador(object):
         """Cada foto adianta o jogo 1/15 de segundo: o filme não depende da velocidade da máquina."""
@@ -132,6 +136,14 @@ init python:
             fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
         return achadas
 
+    def ar_prova_hora(peca):
+        """O instante do último quadro desenhado pela peça."""
+        return peca.modelo.uniforms["u_rw_tempo"] if peca.modelo is not None else 0.0
+
+screen ar_prova_tapa():
+    frame:
+        text "Tela de prova"
+
 label ar_prova_cena(nome):
     $ ar_prova_monta(nome)
     "Cena montada."
@@ -152,25 +164,34 @@ testsuite ar_ladeira:
         assert eval {f[0] for f in feitos} == {"a", "b", "c"}
         assert eval len({round(b[1] - a[2]) for a, b in zip(feitos, feitos[1:])}) > 12
     testcase acontecimento:
+        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Jump("ar_prova_largo")
+        run Call("ar_prova_cena", lugar)
         pause until "Cena montada."
         pause 0.5
         $ pecas = ar_pecas()
-        assert eval len(pecas) >= 10
+        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1}[lugar[:2]]
         assert eval not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
         $ ar_dispara("rajada")
         pause 0.4
         assert eval AR_ACASO.nome == "rajada"
+        # Uma tela aberta segura todas as peças; fechada, todas voltam a andar, e nada repete.
+        run Show("ar_prova_tapa")
+        pause 1.0
+        $ quando = [ar_prova_hora(p) for p in pecas]
+        pause 0.5
+        assert eval [ar_prova_hora(p) for p in pecas] == quando
+        run Hide("ar_prova_tapa")
+        pause 0.8
+        assert eval all(ar_prova_hora(p) > q for p, q in zip(pecas, quando) if p.modelo is not None)
         # Com o movimento desligado nada é sorteado.
         $ persistent.vida_movimento = False
         assert eval ar_acontece("ladeira_largo_0", LADEIRA_ACASOS) == (None, 0.0)
         $ persistent.vida_movimento = True
-
-label ar_prova_largo:
-    call ar_prova_cena("largo_dia") from _ar_prova_largo
-    return
 
 testsuite ar_ladeira_capturas:
     enabled False
