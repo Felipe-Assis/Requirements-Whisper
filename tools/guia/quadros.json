@@ -1,7 +1,7 @@
 {
  "abertura-scene_1_quarto-1": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "07:03",
+  "hora": "07:00",
   "quem": null,
   "fala": null,
   "cena": {}
@@ -15,7 +15,7 @@
  },
  "abertura-scene_1_quarto-3": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "07:05",
+  "hora": "07:15",
   "quem": null,
   "fala": null,
   "cena": {}

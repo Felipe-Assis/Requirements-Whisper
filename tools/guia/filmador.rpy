@@ -131,13 +131,37 @@ label guia_cinema:
     call cinema_sessao("ponte_nuvens")
     return
 
-label guia_largo:
-    $ favor_cena_limpar()
-    $ cam25_corta()
-    $ renpy.show("bg favor_ladeira_largo", what=ladeira_quadro(animar=True))
+# Entra num lugar sem nada da cena anterior. A meia pausa deixa o primeiro quadro já pronto.
+label guia_chegar(fundo, arte=None):
     window hide
+    hide screen quarto_ambiente
+    $ cam25_corta()
+    $ renpy.scene()
+    $ renpy.show("bg " + fundo, what=arte)
+    $ renpy.pause(0.5, hard=True)
+    return
+
+screen guia_pronto():
+    null
+
+label guia_largo:
+    call guia_chegar("favor_ladeira_largo", ladeira_quadro(animar=True))
+    show screen guia_pronto
     $ renpy.pause(60, hard=True)
     return
+
+label guia_letreiro:
+    call guia_chegar("fachada_instituto_manha")
+    $ lugar_titulos.vistos = ()
+    $ lugar_titulo_chegar("instituto")
+    $ renpy.pause(60, hard=True)
+    return
+
+# A cena do almoço usa o fundo de quem a chamou.
+label guia_sinal:
+    call guia_chegar("escritorio_interior_tarde")
+    window auto
+    jump im_saude_s4_conversar_developer_security
 
 label guia_mapa:
     call im_intermissao(1)

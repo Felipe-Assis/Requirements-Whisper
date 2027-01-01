@@ -619,11 +619,11 @@
       ],
       "quadros": [
         {
-          "quadro": "capturas-interacoes/notebook_registros.png",
-          "legenda": "Oito registros por história. Os que faltam aparecem como pendentes."
+          "quadro": "suites/notebook_registros.png",
+          "legenda": "Oito registros por história. Os que faltam aparecem como “Ainda não encontrado”."
         },
         {
-          "quadro": "capturas-interacoes/agenda_disponivel.jpg",
+          "quadro": "suites/agenda_disponivel.png",
           "legenda": "Na agenda, duas noites no campus para usar como quiser."
         },
         {
@@ -766,19 +766,19 @@
       ],
       "quadros": [
         {
-          "quadro": "capturas-interacoes-extras/cinema_quadro_primeiro.jpg",
+          "quadro": "suites/cinema_quadro_primeiro.png",
           "legenda": "No cineclube, uma nave atravessa o silêncio."
         },
         {
-          "quadro": "capturas-interacoes-extras/universidade_interacao_saude.jpg",
+          "quadro": "suites/universidade_interacao_saude.png",
           "legenda": "Na aula aberta, uma tela para mexer e uma ideia para levar."
         },
         {
-          "quadro": "capturas-interacoes-extras/prova_questao_1_entrada.jpg",
+          "quadro": "suites/prova_questao_1_entrada.png",
           "legenda": "A prova de consulta propõe um caso com guarda-chuvas."
         },
         {
-          "quadro": "capturas-interacoes-extras/campeonato_formulario_entrada.jpg",
+          "quadro": "suites/campeonato_formulario_entrada.png",
           "legenda": "O formulário da Copa do Aterro, com times de demonstração."
         }
       ]
