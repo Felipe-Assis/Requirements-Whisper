@@ -16,8 +16,8 @@ salas=[("sala_servidores_neide","Sala dos servidores","As luzes dos equipamentos
 ("cozinha_noite","Cozinha à noite","Um fio de vapor no fogão e o brilho da luz no inox.",(22,60,2.6)),
 ("bandejao_universitario_tarde_ocupado","Bandejão","As folhas se mexem lá fora, e a sombra delas se mexe no piso.",(38,30,2)),
 ("campus_sala_dia","Sala do campus","A folhagem atrás do vidro e a luz que entra por ela.",(22,25,2.2)),
-("casarao_reuniao_dia","Reunião no casarão","Céu, copa e cortina se mexem com o mesmo vento.",(92,22,2.2)),
-("torre_reuniao_ilha","Reunião na torre","Nuvens sobre a cidade, árvore na janela e a tela ligada.",(80,28,2)),
+("casarao_reuniao_dia","Reunião no casarão","O sol passa no piso e as nuvens andam devagar. A árvore ainda está quase parada: é uma das 63 janelas que estou corrigindo agora.",(92,22,2.2)),
+("torre_reuniao_ilha","Reunião na torre","Nuvens sobre a cidade, a copa das árvores na janela e o sol que passa no carpete.",(80,28,2)),
 ("sala_reunioes_mesa_noite","Sala de reunião à noite","Luzes dos prédios vizinhos acendem e apagam, e a cortina se mexe.",(17,38,2.6))]
 lad=[("chegada","Chegada","Nuvens, pipa puxada pela linha, roupa no varal e toldo no mesmo vento."),
 ("largo_dourada","Largo no fim da tarde","A sombra das folhas passa no muro, e o morro ganha vida ao fundo."),
