@@ -52,7 +52,36 @@ def confete(rota, gente, mesa):
     return a, livre
 
 
+# A mureta do terraço não veio de esboço: água aberta entre os pilares, a que aparece por trás da grade, e as plantas.
+def mureta():
+    a = cv2.imread(os.path.join(RAIZ, "game/images/planos/terraco_mureta_fundo.webp"))
+    h, s, v = cv2.split(cv2.cvtColor(a, cv2.COLOR_BGR2HSV))
+    b, g, r = (c.astype(int) for c in cv2.split(a))
+
+    def areas(*contornos):
+        m = np.zeros(a.shape[:2], np.uint8)
+        for pontos in contornos:
+            cv2.fillPoly(m, [np.round(np.array(pontos) * 4 / 3).astype(np.int32)], 255)  # medidas de 1440x810
+        return m
+
+    larga = areas([(254, 339), (733, 339), (733, 378), (500, 398), (254, 416)], [(822, 339), (876, 339), (876, 374), (822, 377)],
+        [(921, 341), (945, 341), (945, 366), (921, 370)], [(1030, 341), (1175, 341), (1175, 356), (1030, 357)])
+    grade = areas([(232, 452), (774, 388), (774, 560), (560, 690), (400, 810), (232, 810)], [(822, 384), (876, 378), (876, 478), (822, 520)])
+    plantas = areas([(1111, 160), (1228, 160), (1256, 215), (1247, 262), (1236, 398), (1172, 384), (1111, 328)],
+        [(1298, 160), (1440, 94), (1440, 262), (1298, 253)], [(1364, 262), (1440, 262), (1440, 398), (1364, 398)],
+        [(281, 810), (412, 665), (769, 525), (769, 572), (525, 810)], [(1144, 398), (1186, 398), (1186, 427), (1144, 427)])
+    azul = (h > 98) & (h < 116) & (s > 120) & (b > g + 18) & (b > r + 38)
+    reflexo = (r > b + 20) & (g > 60) & (v > 85)
+    so = lambda m: np.where(m, 255, 0).astype(np.uint8)
+    agua = so(azul | reflexo) & larga | so(azul) & grade
+    folha = (h > 24) & (h < 88) & (s > 70) & (g > b + 10) | ((h > 150) | (h < 4)) & (s > 70) & (r > g + 35) & (v > 90)
+    folha = cv2.morphologyEx(so(folha) & plantas, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    m = cv2.merge([np.zeros_like(agua), cv2.GaussianBlur(agua, (0, 0), 1.2), cv2.GaussianBlur(folha, (0, 0), 2.5)])
+    cv2.imwrite(os.path.join(RAIZ, "game/images/movimento/vivo_mureta.webp"), cv2.resize(m, (800, 450), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 92])
+
+
 if __name__ == "__main__":
+    mureta()
     confete("saude", [
         (0, 30, 385, 500, [(110, 60), (190, 60), (215, 150), (180, 200), (290, 270), (200, 330), (150, 480), (60, 480), (20, 420), (20, 240), (110, 200)]),
         (270, 40, 480, 440, [(345, 65), (405, 65), (405, 150), (455, 230), (455, 400), (310, 400), (300, 180), (320, 120), (345, 140)]),
