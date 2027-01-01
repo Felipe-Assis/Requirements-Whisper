@@ -236,7 +236,7 @@ testsuite joice_tintas:
         advance until "Fim do teste das tintas." timeout 30
         assert eval joice_cor() == caso[1] and favor_historia_valor("pagina_joice", "cor_sua") == "rosa"
 
-    # Recusar uma vez deixa mais um chamado; duas encerram, sem tirar nada.
+    # Recusar uma vez deixa mais um chamado, noutra sexta; duas encerram, sem tirar nada.
     testcase recusar_nao_tranca:
         $ rw_tintas.base()
         $ renpy.pop_call()
@@ -244,12 +244,27 @@ testsuite joice_tintas:
         advance until screen "choice" timeout 30
         click "Dizer que hoje não dá"
         advance until "Fim do teste da semana 4." timeout 30
-        assert eval tintas_pode() and tintas_convites == 1 and amizade_joice == 6.0
+        assert eval not tintas_pode() and tintas_convites == 1 and amizade_joice == 6.0
+        $ im_semana_atual = 5
+        assert eval tintas_pode()
         run Jump("rw_tintas_semana")
         advance until screen "choice" timeout 30
         click "Dizer que hoje não dá"
         advance until "Fim do teste da semana 4." timeout 30
         assert eval not tintas_pode() and encontro_look() == "preto"
+
+    # A última semana já passou da sexta: o epílogo não volta a ela para oferecer as tintas.
+    testcase epilogo_nao_volta_para_sexta:
+        parameter caso = [("saude", None, (14, 0)), ("startup", "quinta", (22, 0)), ("corporativo", None, (19, 10))]
+        $ rw_tintas.base()
+        $ chosen_job, im_semana_atual = caso[0], 8
+        $ rw_tempo_dia(caso[1])
+        $ set_time(*caso[2])
+        assert eval tintas_pode()
+        $ renpy.pop_call()
+        run Jump("rw_namoro_fim")
+        advance until "Fim do teste da última ocasião." timeout 30
+        assert eval tintas_convites == 0 and not papo_entregue("joice", "chega:joice_tintas1")
 
 # Cada cor em um programa, da chegada ao beijo; sem resposta, casual preto.
 testsuite looks_do_encontro:

@@ -35,7 +35,9 @@ init 1 python:
     }
 
     def tintas_pode():
-        """A tarde das tintas só cabe antes do convite. Quem recusa recebe mais um chamado."""
+        """A tarde das tintas só cabe antes do convite. Quem recusa recebe mais um chamado, noutra semana."""
+        if any(entrega.startswith("chega:joice_tintas") for _cid, entrega in recados_da_semana()):
+            return False
         return (store.joice_conhecida and not store.tintas_feita and store.tintas_convites < 2 and not store.encontros_feitos
                 and encontro_situacao() in ("fechado", "pode") and get_friendship_point("joice") >= TINTAS_AFINIDADE)
 
