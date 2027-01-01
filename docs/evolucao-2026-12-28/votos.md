@@ -879,3 +879,10 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > outro exemplo, o leve movimento de nuvens ou arvore atraves da janela, coisas bem sutis, luzes dos outros predios ou casas, acho q em parte ja tem mas é bom verificar
 
 **Fixado.** Toda janela do jogo é conferida: de dia, nuvem e árvore se mexem de leve; de noite, as luzes dos outros prédios e casas acendem e apagam de vez em quando. Bem sutil: quem olha percebe, quem lê não se distrai.
+
+### O bondinho no Aterro e as cenas que perderam alguma coisa (31/12, 22h15)
+
+> No aterro por exemplo, poderia te ro bondinho se mexendo, etc. De uma atencao especial as cenas, por favor. veja o que se perdeu. tente adaptar para se integrar a versao atual sem regredir nada.
+> Acredito que pode ter mais cenas com regressoes e coisas q se perderam na parte dos multi planos, paralax, reflexos, iluminacoes, efeitos, animacoes, transicoes, pequenos itens q se mexem onde convem, mar, vendo, folhas, passaros, nuvens, sol, arvores, luzes de predios na janela q mudam, filtros, iluminacoes,  2.5hd, etc. novamente, nao eh para refazer do zero, apenas corrigir onde convem e faz sentido.
+
+**Fixado.** O bondinho sobe e desce no Pão de Açúcar, onde ele aparece. Cada cena é comparada com a melhor versão que já teve: o que se perdeu volta, adaptado à versão atual, sem refazer nem tirar o que entrou depois.

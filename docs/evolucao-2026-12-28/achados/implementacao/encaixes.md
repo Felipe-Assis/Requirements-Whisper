@@ -415,3 +415,5 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **Mesmo lugar, mesmos efeitos em todos os planos:** na sala dos servidores, no plano da Neide, só a máquina antiga pisca e os racks do corredor ficam parados. Com `evo/acabamento`, com guarda em teste.
 - [ ] **Piso de acabamento em todas as cenas** (voto de 31/12, 22h05): tabela por fundo do que a arte mostra e do que se mexe, com teste que reprova a cena abaixo do piso. Com `evo/acabamento`; a ladeira segue em `evo/ar-ladeira`.
 - [ ] **Partida com os efeitos ligados:** os pilotos desligam as transições e, com elas, todo movimento de cena. Na prova final, uma partida por rota com tudo ligado, medindo se cada fundo se mexe.
+- [ ] **Lugares abertos inteiros** (voto de 31/12, 22h15), com `evo/abertos`: Aterro com mar, barca, nuvens, folhas e aves na mesma cena, e o bondinho; depois orla, praia, praça, ruas e terraço.
+- [ ] **Cada cena contra a melhor versão que já teve:** planos, paralaxe, reflexo, luz, filtro, transição e pequenos movimentos. Com a auditoria visual.

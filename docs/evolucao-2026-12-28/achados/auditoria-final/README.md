@@ -33,3 +33,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 31/12, 22h05 | O primeiro lote de luz quase não se percebia | devolvido |
 | 31/12, 22h09 | **Perdido de verdade:** ao ligar, a câmera 2.5D trocava o móvel da frente por uma imagem parada. Sumiam as luzes da máquina da Neide e o vapor da copa, nas cenas principais. O mesmo no quarto de manhã, com a folha e a cortina. Entrou em `8d4ba76b`, e os testes só mediam sem câmera | corrigido em `evo/junta`, com teste que mede com a câmera ligada |
 | 31/12, 22h07 | Os 16 áudios do Papo estavam na fila de gravação, mas o `publica.py` não os levava ao jogo, sem avisar | corrigido; dois já entraram, catorze por gravar |
+| 31/12, 22h20 | Aterro em duas metades: `RW_AMBIENTES` traz nuvens, folhas e aves, sem mar; `mar_aterro()` traz mar e barca e apaga o resto ("a luz da 1A não é composta por cima", `mar.rpy`). O bondinho só existe na narração (`s06.rpy`) | com `evo/abertos` |
