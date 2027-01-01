@@ -22,7 +22,10 @@ BASH = r"C:\Program Files\Git\bin\bash.exe"  # o bash do PATH pode ser o do WSL
 
 # suíte ou suíte::caso: prints que ela grava. "nome" quando é igual no guia; "guia=arquivo" quando muda.
 SUITES = {
-    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo idioma_ingles",
+    "guia_titulo": "titulo titulo_foco titulo_album",
+    "guia_celular": "celular_pe celular_texto",
+    "celular_pe::preferencia": "prefs_celular=pe_preferencias",
+    "guia_fotos": "quarto_contraplano sair_confirmar ladeira_largo idioma_ingles equipe_tira equipe_junta equipe_escolhida equipe_mural",
     "temas_restantes": "cartaz_2_inicio cartaz_3_montado cartaz_5_cozinha celular_2_vinicius celular_3_davi_ve_tudo celular_5_pronto "
                        "fio_3_tapada fio_6_ligado fio_8_resumo momento_1_mangas momento_2_rafa momento_3_pudim_b momento_5_aviso",
     "temas_ataque": "porta_1_ordem=porta_2_inicio",
@@ -51,7 +54,7 @@ SUITES = {
     "evo_final.noite::h05_do_filme_ao_coracao": "final_curta=h05_saude_2filme final_mural=h05_saude_6parede",
     "evo_final.noite::h08_caneca_e_bilhete": "final_bilhete=h08_saude_bilhete",
     "evo_final.noite::j14_dias_depois": "final_mesa=j14_saude_1conversa",
-    "evo_partidas": "salvos_automaticos=carregar_auto partida_parei=parei partida_carregar=carregar partida_salvar=salvar",
+    "evo_partidas": "salvos_automaticos=carregar_auto partida_parei=parei partida_carregar=carregar partida_salvar=salvar partida_tres_dias=parei_72h_st_mentora",
     "evo_preferencias::paginas_cabem_sem_rolagem": "prefs_texto prefs_som prefs_imagem",
     "evo_telas::palavra_abre_guarda_e_nao_avanca": "palavra_fala=termo_fala palavra_aberta=termo_aberto",
     "evo_caixa": "so_texto=caixa_so_texto",
@@ -83,7 +86,7 @@ SUITES = {
     "evo_aplicativos::wiki_cresce_com_a_historia": "app_wiki=wiki_historico_notebook",
     "evo_produtos_capturas::doze": "produto_granago=startup1 produto_byebyefumo=saude1 produto_compasso=corporativo1",
     "evo_produtos_capturas::outras": "produto_sgc=sgc_semana2",
-    "evo_jogos_capturas_frescobol": "jogo_app=app jogo_frescobol=frescobol-sol jogo_recordes=frescobol-recordes",
+    "evo_jogos_capturas_frescobol": "jogo_app=app jogo_frescobol=frescobol-sol jogo_bola=frescobol-9s jogo_recordes=frescobol-recordes",
     "evo_jogos_capturas_pombo": "jogo_pombo=pombo-6s",
     "evo_jogos_capturas_louca": "jogo_louca=louca-7",
     "evo_robo::capturas": "robo_sala=sala_abre robo_escolhe=sala_escolhe robo_largo=largo_amarelinha robo_fim=largo_fim",
@@ -133,6 +136,8 @@ def rodar(suite, projeto, base, destino, vez, limite):
                     **{v: trabalho.as_posix() for v in PASTAS}, **{v: "1" for v in LIGAR})
     if suite in SEM_AVISOS:
         ambiente["RW_GUIA_SEM_AVISOS"] = "1"
+    if suite in ("guia_celular", "celular_pe::preferencia"):
+        ambiente.update(RW_CELULAR="1", RENPY_VARIANT="phone small touch mobile web")
     comando = [str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"), str(projeto), "test", suite,
                "--savedir", str(perfil), "--overwrite-screenshots"]
     if vez:

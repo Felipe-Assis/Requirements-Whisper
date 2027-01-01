@@ -336,7 +336,8 @@
       "titulo": "Usar o celular por dentro",
       "texto": [
         "O celular tem uma tela inicial de verdade. Os aplicativos chegam com a história: primeiro as vagas, depois o da empresa, a wiki, a copa, a página de Joice. Um aviso mostra o que é novo.",
-        "Em Arrumar, você muda os ícones de lugar ou põe em Guardados o que não usa. O papel de parede pode ser uma foto sua."
+        "Em Arrumar, você muda os ícones de lugar ou põe em Guardados o que não usa. O papel de parede pode ser uma foto sua.",
+        "Se você joga no navegador do celular, vire o aparelho em pé. O Papo e outros aplicativos crescem para ocupar a tela."
       ],
       "quadros": [
         {
@@ -362,6 +363,10 @@
         {
           "quadro": "suites/celular_notas.png",
           "legenda": "As notas, da lista de compras ao que ficou do trabalho."
+        },
+        {
+          "quadro": "suites/celular_pe.png",
+          "legenda": "No Papo, você lê as conversas com o celular em pé."
         }
       ],
       "fica": "A arrumação e o papel de parede seguem com você até o fim."
@@ -597,7 +602,7 @@
         },
         {
           "quadro": "suites/jogo_frescobol.png",
-          "legenda": "Frescobol: a bola volta, e o sol atrapalha."
+          "legenda": "No Frescobol, as devoluções valem o dobro ao pôr do sol."
         },
         {
           "quadro": "suites/jogo_pombo.png",
@@ -606,6 +611,10 @@
         {
           "quadro": "suites/jogo_recordes.png",
           "legenda": "Nos recordes, os números de quem você conhece."
+        },
+        {
+          "quadro": "suites/jogo_bola.png",
+          "legenda": "No Frescobol, mire o meio da raquete para ganhar mais pontos."
         }
       ],
       "fica": "Os recordes. Rafa acompanha o seu até a última noite."
@@ -646,7 +655,7 @@
       "texto": [
         "Fechou a janela no meio de uma cena? A partida fica guardada num espaço só dela, antes mesmo de o jogo perguntar se você quer sair.",
         "O jogo também salva sozinho quando você termina uma semana, conclui um favor ou ganha uma conquista. Um “Jogo salvo” aparece no canto. Quem não quiser desliga o salvamento automático em Preferências.",
-        "Ao voltar, um cartão conta o que aconteceu por último, o que ficou no meio e o que vem agora. Depois de três dias sem jogar, quem orienta você também diz uma palavra. Dá para desligar o cartão ali mesmo."
+        "Ao carregar a partida, você vê o resumo Onde eu parei. Ele mostra o que você fez por último, o que ficou no meio e o que vem agora. Depois de três dias sem jogar, quem orienta você também diz uma palavra. Dá para desligar o resumo ali mesmo."
       ],
       "fica": "Em Carregar, na página Automáticos, cada espaço mostra a cena, a data e o momento da história.",
       "quadros": [
@@ -669,6 +678,10 @@
         {
           "quadro": "suites/partida_salvar.png",
           "legenda": "Seis espaços por página, e a página pode ter o nome que você quiser."
+        },
+        {
+          "quadro": "suites/partida_tres_dias.png",
+          "legenda": "Depois de três dias, Tainá lembra onde você pode consultar as anotações."
         }
       ]
     },
@@ -715,6 +728,14 @@
         {
           "quadro": "suites/so_texto.png",
           "legenda": "Só o texto, sem a caixa. Dá para ver a cena inteira."
+        },
+        {
+          "quadro": "suites/celular_texto.png",
+          "legenda": "No celular, você ajusta o ritmo das falas à esquerda e escolhe o idioma à direita."
+        },
+        {
+          "quadro": "suites/prefs_celular.png",
+          "legenda": "Em Imagem, você escolhe quando ampliar o celular do jogo."
         }
       ],
       "fica": "As preferências valem para todas as partidas."
@@ -1174,16 +1195,25 @@
       "id": "atividade-foto",
       "titulo": "Escolher a foto da equipe",
       "texto": [
-        "Uma pisca, outro chega correndo, um terceiro acena. Você corre a tira de 24 fotos e fica com uma. Não existe escolha errada."
+        "Uma pisca, outro chega correndo, um terceiro acena. Você percorre a tira de 24 fotos e fica com uma. Não existe escolha errada.",
+        "De volta ao quarto, abra o mural e escolha a foto da equipe. Se quiser, você pode deixá-la lá para a próxima partida."
       ],
       "quadros": [
         {
-          "quadro": "saude/01742",
-          "legenda": "Vinte e quatro tentativas de uma foto só."
+          "quadro": "suites/equipe_tira.png",
+          "legenda": "Na sexta foto, Joseph ainda corre para entrar no quadro."
         },
         {
-          "quadro": "saude/01743",
-          "legenda": "A escolhida pode ir para o mural do quarto."
+          "quadro": "suites/equipe_junta.png",
+          "legenda": "Na foto 15, todo mundo olha para a câmera."
+        },
+        {
+          "quadro": "suites/equipe_escolhida.png",
+          "legenda": "Você confere a foto com a equipe."
+        },
+        {
+          "quadro": "suites/equipe_mural.png",
+          "legenda": "No mural do quarto, a foto escolhida fica ao lado das outras lembranças."
         }
       ],
       "onde": [

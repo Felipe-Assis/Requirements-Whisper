@@ -416,6 +416,21 @@
               "game_hour": 16
             }
           }
+        },
+        {
+          "titulo": "Na varanda, antes de começar",
+          "texto": "Enquanto você escolhe no menu, as folhas balançam e a barca atravessa a baía.",
+          "onde": "Na tela de título",
+          "cena": "titulo",
+          "alt": "A mesa na varanda com vista para os barcos na baía",
+          "gravar": {
+            "rota": "saude",
+            "cena": "main_menu",
+            "quando": {
+              "tela": "main_menu"
+            },
+            "segundos": 6
+          }
         }
       ]
     }

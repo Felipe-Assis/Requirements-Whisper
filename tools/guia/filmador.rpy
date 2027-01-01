@@ -95,7 +95,9 @@ init 1002 python in rw_filmador:
                 self.avancar()
 
         def tick(self):
-            if not self.clipe or renpy.get_screen("main_menu") or renpy.context()._menu:
+            if not self.clipe:
+                return
+            if self.clipe["cena"] != "main_menu" and (renpy.get_screen("main_menu") or renpy.context()._menu):
                 return
             if self.fase == "gravando":
                 self.gravar()
@@ -204,20 +206,30 @@ testsuite guia_clipes:
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
-        run Start()
-        pause until screen "say"
-        python:
-            guia_clipe = rw_filmador.CLIPES[clipe]
-            chosen_job = guia_clipe["rota"]
-            player_name = "Ana"
-            show_clock = True
-            inventory_enabled = True
-            for guia_nome, guia_valor in guia_clipe.get("estado", {}).items():
-                setattr(store, guia_nome, guia_valor)
-            renpy.set_return_stack([])
-            cg_retirar(animar=False, restaurar=False)
-            renpy._rw_filmador.procurar(clipe)
-            renpy.show_screen("guia_trava")
-        run Jump(guia_clipe["cena"])
+        if eval rw_filmador.CLIPES[clipe]["cena"] == "main_menu":
+            $ _preferences.transitions = 2
+            $ persistent.vida_movimento = True
+            $ titulo_vida.recomeca()
+            run ShowMenu("main_menu")
+            move pos (1000, 30)
+            pause 1.5
+            assert eval titulo_varanda.anda
+            $ renpy._rw_filmador.procurar(clipe)
+        else:
+            run Start()
+            pause until screen "say"
+            python:
+                guia_clipe = rw_filmador.CLIPES[clipe]
+                chosen_job = guia_clipe["rota"]
+                player_name = "Ana"
+                show_clock = True
+                inventory_enabled = True
+                for guia_nome, guia_valor in guia_clipe.get("estado", {}).items():
+                    setattr(store, guia_nome, guia_valor)
+                renpy.set_return_stack([])
+                cg_retirar(animar=False, restaurar=False)
+                renpy._rw_filmador.procurar(clipe)
+                renpy.show_screen("guia_trava")
+            run Jump(guia_clipe["cena"])
         pause until eval renpy._rw_filmador.fase == "pronto"
         $ renpy._rw_filmador.terminar()

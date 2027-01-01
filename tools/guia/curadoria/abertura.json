@@ -18,6 +18,31 @@
   },
   "cenas": [
     {
+      "id": "titulo",
+      "titulo": "Uma mesa com vista para a baía",
+      "sala": "Menu principal",
+      "luz": "manha",
+      "texto": [
+        "Antes de acordar com o alarme, passe pelas opções do menu. Cada uma acende um objeto na varanda.",
+        "Depois que você chega ao primeiro final neste aparelho, aparece a opção “Finais vistos”. Abra o álbum para rever o que já encontrou e ler pistas sobre o que falta."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/titulo.png",
+          "legenda": "O mapa, o caderno e a mochila esperam por você.",
+          "roteiro": "game/screens.rpy"
+        },
+        {
+          "quadro": "suites/titulo_foco.png",
+          "legenda": "Quando você passa por “Finais vistos”, os cartões à direita se iluminam."
+        },
+        {
+          "quadro": "suites/titulo_album.png",
+          "legenda": "Dois espaços do álbum já têm uma lembrança."
+        }
+      ]
+    },
+    {
       "id": "abertura-scene_1_quarto",
       "semana": 1,
       "titulo": "Antes de sair",
@@ -49,7 +74,7 @@
         },
         {
           "quadro": "suites/portal_lista.png",
-          "legenda": "As três vagas lado a lado. Dá para ler tudo antes de decidir.",
+          "legenda": "As três vagas têm o mesmo destaque. Você pode abrir cada uma antes de decidir.",
           "roteiro": "game/story/act1_descoberta/scene_1_quarto.rpy"
         },
         {

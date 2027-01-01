@@ -1,4 +1,25 @@
 {
+ "titulo-1": {
+  "arquivo": "game/screens.rpy",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "titulo-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "titulo-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "abertura-scene_1_quarto-1": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
   "hora": "07:00",
@@ -473,6 +494,13 @@
   "fala": null,
   "cena": {}
  },
+ "atividade-telefone-7": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "atividade-recados-1": {
   "arquivo": "",
   "hora": "",
@@ -669,6 +697,13 @@
   "fala": null,
   "cena": {}
  },
+ "atividade-joguinhos-6": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "atividade-notebook-1": {
   "arquivo": "",
   "hora": "",
@@ -739,6 +774,13 @@
   "fala": null,
   "cena": {}
  },
+ "atividade-salvar-6": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "atividade-semana-1": {
   "arquivo": "",
   "hora": "",
@@ -768,6 +810,20 @@
   "cena": {}
  },
  "atividade-preferencias-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-preferencias-5": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-preferencias-6": {
   "arquivo": "",
   "hora": "",
   "quem": null,
@@ -1139,26 +1195,32 @@
   "cena": {}
  },
  "atividade-foto-1": {
-  "arquivo": "game/scripts/mechanics/jogo_foto.rpy",
-  "linha": 82,
-  "hora": "14:00",
+  "arquivo": "",
+  "hora": "",
   "quem": null,
   "fala": null,
-  "cena": {
-   "bg": "saude_recepcao_dia"
-  },
-  "percurso": "saude"
+  "cena": {}
  },
  "atividade-foto-2": {
-  "arquivo": "game/scripts/mechanics/jogo_foto.rpy",
-  "linha": 85,
-  "hora": "14:00",
+  "arquivo": "",
+  "hora": "",
   "quem": null,
   "fala": null,
-  "cena": {
-   "bg": "saude_recepcao_dia"
-  },
-  "percurso": "saude"
+  "cena": {}
+ },
+ "atividade-foto-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-foto-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
  },
  "atividade-rede-1": {
   "arquivo": "game/story/interiores/rede.rpy",
