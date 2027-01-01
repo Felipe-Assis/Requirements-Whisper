@@ -209,23 +209,23 @@ init python:
             renpy.show(banco, at_list=[lugar])
         elif cid.startswith("copa_"):
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
-            renpy.show(cid + " " + poses[cid], at_list=[lugar])
+            config.show(cid + " " + poses[cid], at_list=[lugar])
         elif encontro_id in ("nina_cine", "nina_titulo"):
-            renpy.show("favor_nina cinema_neutral", at_list=[lugar])
+            config.show("favor_nina cinema_neutral", at_list=[lugar])
         elif cid == "favor_nina":
             gente_nina("neutral", lugar)
         elif cid in ("favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
-            renpy.show(cid + " alternativo_neutral", at_list=[lugar])
+            config.show(cid + " alternativo_neutral", at_list=[lugar])
         elif cid == "npc_roommate":
-            renpy.show("npc_roommate retorno", at_list=[lugar])
+            config.show("npc_roommate retorno", at_list=[lugar])
         elif cid == "co_supervisora":
-            renpy.show("co_supervisora retorno", tag="favor_pessoa", at_list=[lugar])
+            config.show("co_supervisora retorno", tag="favor_pessoa", at_list=[lugar])
         elif cid.startswith(("saude_npc_", "st_npc_")):
-            renpy.show(npc_sprite(cid, "neutral"), at_list=[lugar])
+            config.show(npc_sprite(cid, "neutral"), at_list=[lugar])
         elif cid == "favor_celina":
             if encontro_id:
                 # celina_imagem já traz o zoom do cineclube; aqui o tamanho é o do lugar.
-                renpy.show("celina", what=rosto_vivo("images/favores/personagens/celina_sessao_acolher.png", "celina", "favor_celina"), at_list=[lugar])
+                config.show("celina", what=rosto_vivo("images/favores/personagens/celina_sessao_acolher.png", "celina", "favor_celina"), at_list=[lugar])
             else:
                 celina_mostrar("sessao", "acolher")
         else:

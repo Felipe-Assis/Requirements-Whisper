@@ -147,10 +147,16 @@ init python:
             desenho = sombra_assento(arquivo, piso)
         else:
             raio, cor, forca = piso
-            caixa = (1024, 1536)
-            desenho = Transform(arquivo, shader="rw.sombra_piso", mesh=True,
+            caixa = renpy.image_size(arquivo)
+            # O recorte menor é medido e projetado na altura das outras poses, centrado na folha.
+            escala = 1536. / caixa[1]
+            folha = arquivo if caixa == (1024, 1536) else Composite(
+                (1024, 1536), (int(512 - caixa[0] * escala / 2), 0), Transform(arquivo, zoom=escala))
+            desenho = Transform(folha, shader="rw.sombra_piso", mesh=True,
                 pos=(-512, 1340), xysize=(2048, 420), u_pe_a=solas[0], u_pe_b=solas[1],
                 u_raio=raio, u_piso=tuple(c / 255. for c in cor) + (forca,))
+            if folha is not arquivo:
+                desenho = Transform(Fixed(desenho, xysize=(1024, 1536)), zoom=1 / escala, xpos=int(caixa[0] / 2 - 512 / escala))
         # A mesma caixa e o mesmo movimento da pessoa.
         sombra = lugar(child=Fixed(desenho, xysize=caixa))
         # Quem já estava andando não volta à porta quando entra outra pessoa.
@@ -165,7 +171,8 @@ init python:
             for tag in sorted(renpy.get_showing_tags("master")):
                 arquivo, lugar = sombra_pose(tag)
                 arquivo = arquivo if isinstance(arquivo, str) else None
-                if lugar is None or getattr(lugar, "atl", None) is retrato_remoto.atl:
+                # No telefone e atrás do balcão os pés não aparecem.
+                if lugar is None or getattr(lugar, "atl", None) in (retrato_remoto.atl, sa_balcao_perto.atl, recepcao_balcao.atl):
                     continue
                 pos = getattr(getattr(lugar, "context", None), "context", {})
                 antigo = mancha and set(pos) == {"x", "y", "z"}

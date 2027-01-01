@@ -125,7 +125,7 @@ label ladeira_encontro_npc_roommate:
 
 label ladeira_encontro_st_npc_rayane:
     $ ladeira_corte("ladeira_balcao")
-    $ renpy.show(npc_sprite("st_npc_rayane", "neutral"), at_list=[LADEIRA_BALCAO])
+    $ config.show(npc_sprite("st_npc_rayane", "neutral"), at_list=[LADEIRA_BALCAO])
     with dissolve
     "{i}Uma bicicleta está encostada no muro. A dona dela bebe água direto da garrafa, sem pressa.{/i}"
     ladeira_rayane "Subi sem parar até aqui. Agora eu paro o quanto eu quiser."
