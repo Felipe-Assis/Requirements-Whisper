@@ -52,7 +52,7 @@ screen bilhete_da_mesa(prefixo, avisos, escolhidos, marcar, sem_papel=False):
             style "painel_principal"
             text_size (tam + 3)
             sensitive (len(escolhidos) == 2)
-            action Return(list(escolhidos))
+            action Return(True if sem_papel else list(escolhidos))
         if sem_papel:
             textbutton _("Sem papel"):
                 id (prefixo + "sem")
