@@ -1,0 +1,67 @@
+{
+  "data": "2027-01-01",
+  "ferramenta": "image_gen integrada ao Codex (skill imagegen), sem chave de API",
+  "origem": "Ilustrações geradas a partir da arte do próprio jogo para a página do itch.io.",
+  "titulo": "The Requirements Whisperer",
+  "subtitulo": "Escolhas, amizades e software",
+  "localizacao": "Caminhos relativos à raiz do projeto. As duas referências de estilo do grupo 3 foram lidas na cópia principal e não estão neste worktree.",
+  "referencias": [
+    [
+      "docs/itch/capa-1.8.0.png"
+    ],
+    [
+      "game/images/characters/joice/campus_positive.png",
+      "game/images/characters/joice/portrait.png",
+      "game/images/characters/joice/mesa_laugh.png",
+      "game/images/characters/joice/campus_laugh.png"
+    ],
+    [
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    [
+      "game/images/mapa/cidade_base.png",
+      "game/images/planos_g2/ladeira/laje/barco_dourada.webp",
+      "game/images/planos_g2/ladeira/casas_dourada.webp",
+      "game/images/planos_g2/ladeira/laje/cidade_dourada.webp"
+    ],
+    [
+      "game/images/evolucao/figurinos/emily_campo_positive.png"
+    ]
+  ],
+  "apoio": [
+    "game/images/bg/aterro_parque_tarde.png",
+    "game/images/favores/bg/orla_tarde.png",
+    "docs/arte/README.md",
+    "tools/arte/estilo_padrao.py"
+  ],
+  "preparo": "Cada grupo de referências corresponde a uma imagem, na ordem do prompt. Os grupos 2 a 4 foram reunidos em pranchas com Pillow. O grupo 5 só entra em A. Juntar o prompt comum, o da opção e o do letreiro com quebras de linha.",
+  "prompt_comum": "Use case: identity-preserve. Edit the first reference, our existing game cover, into a NEW polished full-bleed 63:50 landscape key illustration, 1408 x 1120. Keep the same game and the beauty, warmth, confident edges and vibrant depth of the first picture. Preserve the upper-left quiet DARK PETROL TEAL area (top 34% of height, left 65% of width) feathering into the scenery, just as on our original, framed by a thin fringe of sunlit leaves and hot pink bougainvillea at the top margin. This is a single continuous painting.\nReference 2 shows our Joice, match her exact adult face, almond brown eyes, strong brows, warm caramel complexion, very long dense black ringlets swept over one shoulder, loose curl along her cheek, silver hoops, heart pendant, short washed charcoal denim jacket, brown high neck top and blue jeans. She is 29. Reference 3 is for drawing style ONLY, don't copy those people. Hand drawn visual novel illustration, clean softly textured dark pencil outlines, proportionate adult figures, simple warm expressive faces with single catchlights and subtle cel shadows. No chibi, no generic anime, no realism. Reference 4 shows the game's Rio city map and hillside neighborhood and ferry (use as visual inspiration only, no map lines or collage). \nGolden hour from a lush Rio hillside veranda, dazzling late afternoon peach and gold clouds, sunlit emerald trees and colorful little stucco houses tumbling down to the curved waterfront, turquoise Guanabara Bay reflecting the bright sky, a single blue and white passenger ferry with a trailing wake, ONE unmistakable Sugarloaf with a small visible cable car actually hanging from its cables going to the lower Urca hill, and the tiny silhouette of Christ the Redeemer far away atop a SEPARATE distant Corcovado ridge. No repeated peaks, no bridge. A single charming grey pigeon on the parapet. \nBottom quarter: beautiful golden slanting shadows of leaves over a wooden tabletop in correct perspective. Only one of each item: a clearly visible smartphone face up with alternate green and white empty chat bubbles, an open slim laptop in three quarter view, an open spiral sketchbook with simple hand drawn mobile screen wireframes connected by arrows, yellow pencil and olive reusable water bottle. Ochre canvas backpack on the near chair lower left. These are the only trace of the player, never depict the player, no extra hands. Keep it uncluttered, natural, readable at small size. No loose papers or cat.",
+  "letreiros": {
+    "gerado": "Typeset the beautiful original title in the same place as image 1 in large creamy bold italic vintage serif lettering with a golden brush underline, subtle deep teal shadow. First line \"The Requirements\", bigger second line \"Whisperer\", smaller subtitle \"Escolhas, amizades e software\". Spell precisely, no other text.",
+    "sem_texto": "Very important: REMOVE ALL THE LETTERING OF THE ORIGINAL, leaving that beautiful dark teal zone blank for our typesetter. No marks there, no underline, absolutely NO TEXT anywhere, no logos or watermarks."
+  },
+  "exportacao": "Pillow 11.0.0, RGB, PNG otimizado. Mestre de 1386 × 1100 px e redução Lanczos para 630 × 500 px. Conferência também a 315 × 250 px.",
+  "opcoes": [
+    {
+      "id": "A",
+      "prompt": "Exactly TWO people: Joice, the main focus, is now STANDING prominently on the right third with her hair rising well into the warm sky, smiling directly at us with friendly open eyes, turned three quarters toward us, her right hand lifted near her shoulder in a casual welcoming little wave, five anatomically correct fingers, her other hand tucked inside her jeans pocket. She holds NOTHING. Emily (reference 5: dark straight high ponytail, tan skin, open sage shirt over cream tee) sits smaller at the table on the left BELOW the blank title space, looking up and smiling at Joice, resting her arms naturally behind her laptop. Leave the center view open between them for the bay, landmarks and ferry. Capture a moment of friendship, welcoming us into their conversation.",
+      "letreiro": "gerado",
+      "acabamento": "A prova sem texto recebeu o mesmo tratamento tipográfico de B. Na comparação, o letreiro gerado ficou mais próximo da capa de 1.8.0 e ganhou em legibilidade na miniatura.",
+      "mestre": "docs/itch/capa-2.0-a-mestre.png",
+      "final": "docs/itch/capa-2.0-a.png"
+    },
+    {
+      "id": "B",
+      "prompt": "Exactly ONE human in the whole scene: Joice. A fresh sweeping panoramic composition in which RIO is the star. Put Joice entirely at far right, sitting sideways half perched on the low wide stone parapet, cropped at the thighs, top of her curls 20% down, turning around to smile straight at us with warmth and lively open eyes. She gestures with a relaxed upturned open palm inviting us to join her and take in the panorama, her other hand braced naturally on the parapet by her hip. Anatomically accurate hands, five fingers. She holds NOTHING. No one else. Unobstructed broad luminous seascape with prominent sugarloaf, cable car, faraway Christ, ferry and colorful neighborhood all across left and middle between the blank title area and the tabletop. Flowers at the edges, golden rim light in curls, relaxed and inviting.",
+      "letreiro": "sem_texto",
+      "acabamento": "Recorte de 19 px à esquerda antes de ajustar ao mestre. Letras em creme com inclinação à direita e sombra verde-petróleo. Título em duas linhas com traço dourado sob Whisperer. Subtítulo acima do Corcovado para deixar a vista livre.",
+      "fontes": [
+        "game/fonts/lugares/YoungSerif-Regular.ttf",
+        "game/fonts/letreiros/Quicksand-Bold.ttf"
+      ],
+      "mestre": "docs/itch/capa-2.0-b-mestre.png",
+      "final": "docs/itch/capa-2.0-b.png"
+    }
+  ]
+}
