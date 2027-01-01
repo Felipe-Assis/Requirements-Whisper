@@ -610,7 +610,7 @@ testsuite jogos_ludicos:
         click "Ao time que me recebeu"
         advance until "as notas ficavam numa lata de biscoito" timeout 30
         advance until screen "choice" timeout 30
-        click "Perguntar quanto deu a pizza"
+        click "E essa pizza aí, deu quanto?"
         advance until "queimada na mesa, ao lado do notebook" timeout 30
         run Jump("rw_epi_quarto")
         advance until screen "epilogo_quarto" timeout 30

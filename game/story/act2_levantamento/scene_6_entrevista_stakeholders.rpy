@@ -129,16 +129,16 @@ label scene_6_entrevista_stakeholders:
 
     menu (tipo="negociacao"):
         "Sua opinião pode influenciar o foco dos requisitos."
-        "Priorizar notificações, mas sem esquecer relatórios.":
+        "Eu começava pelos avisos, sem esquecer os relatórios.":
             $ add_friendship_point("doutora_2", 1)
             $ add_friendship_point("doutora_1", 1)
             show developer_requirements entrevista enthusiastic
             developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
-        "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais.":
+        "Eu concordo com a [NOME_DOUTORA_1]. Sem relatório não dá.":
             $ add_friendship_point("doutora_1", 1)
             doutora_1 "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa." id scene_6_entrevista_stakeholders_98166f72
             doutora_2 "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!" id scene_6_entrevista_stakeholders_e1520e86
-        "Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia.":
+        "Eu concordo com a [NOME_DOUTORA_2]. Aviso faz falta todo dia.":
             $ add_friendship_point("doutora_2", 1)
             doutora_2 "Obrigada! Sem aviso a rotina não anda. Eu esqueço retorno, esqueço exame pendente..." id scene_6_entrevista_stakeholders_7868c7d4
             doutora_1 "Tudo bem, mas eu continuo precisando dos relatórios para validar os dados. Principalmente nas pesquisas." id scene_6_entrevista_stakeholders_397d37e4
@@ -187,10 +187,10 @@ label scene_6_entrevista_stakeholders:
 
     menu (tipo="trabalho"):
         "O que mais você quer entender?"
-        "Como lidam com histórico de saúde, comorbidades e psiquiatria?":
+        "E o histórico dos pacientes, como vocês mantêm em dia?":
             doutora_1 "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão."
             doutora_2 "É, muita coisa a gente ainda anota no papel, e depois eu tenho que digitar. Ia ser ótimo poder anexar arquivo e ver a data da última atualização do histórico."
-        "E quando vocês perguntam sobre álcool, cigarro e outras substâncias, o que costuma dar problema?":
+        "E com álcool, cigarro e outras drogas, tem alguma coisa dando problema?":
             doutora_2 "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar."
             doutora_1 "E para mim seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir e quem já parou de fumar."
 

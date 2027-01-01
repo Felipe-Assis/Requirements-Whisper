@@ -91,13 +91,13 @@ label scene_10_criacao_casos_uso:
     show developer_requirements mesa neutral
     menu (tipo="conversa"):
         "Durante a pausa, sobre o que você quer conversar com [NOME_DEVELOPER_REQUIREMENTS]?"
-        "Pergunto sobre desafios enfrentados em projetos antigos.":
+        "Você já viu um sistema travar por bobagem?":
             show developer_requirements mesa serious
             developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso." id scene_10_criacao_casos_uso_25410a8c
-        "Pergunto como manter o time motivado em tarefas repetitivas.":
+        "E quando a tarefa é chata, como você anima o time?":
             show developer_requirements mesa thinking
             developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais." id scene_10_criacao_casos_uso_9827dded
-        "Falo sobre como a universidade está ajudando no trabalho.":
+        "Sabe que a faculdade tá me ajudando aqui?":
             show developer_requirements mesa positive
             developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa." id scene_10_criacao_casos_uso_5ac71608
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):

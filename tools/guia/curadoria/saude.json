@@ -45,9 +45,9 @@
       "escolha": {
         "pergunta": "Você deseja perguntar algo?",
         "opcoes": [
-          {"texto": "Qual a importância de cada fase para o sucesso do projeto?", "efeito": "Emily explica cada etapa, e Daiana completa: envolver o time em todas e consultar o roteiro de entrevista e o formulário dos stakeholders."},
-          {"texto": "E se uma etapa não for bem feita, o que pode acontecer?", "efeito": "Daiana conta que projetos que pularam testes e documentação só tiveram problemas depois."},
-          {"texto": "Vocês usam métodos ágeis ou tradicionais?", "efeito": "Robert responde que o time adapta: princípios ágeis com boa documentação e sprints de duas semanas."}
+          {"texto": "Precisa passar por todas essas fases mesmo?", "efeito": "Emily explica cada etapa, e Daiana completa: envolver o time em todas e consultar o roteiro de entrevista e o formulário dos stakeholders."},
+          {"texto": "Já deu muito problema por pularem uma etapa?", "efeito": "Daiana conta que projetos que pularam testes e documentação só tiveram problemas depois."},
+          {"texto": "Vocês trabalham com sprint ou é tudo de uma vez?", "efeito": "Robert responde que o time adapta: princípios ágeis com boa documentação e sprints de duas semanas."}
         ]
       },
       "cobre": []
@@ -217,9 +217,9 @@
       "escolha": {
         "pergunta": "Durante a pausa, sobre o que você quer conversar com Emily?",
         "opcoes": [
-          {"texto": "Pergunto sobre desafios enfrentados em projetos antigos.", "efeito": "Emily conta de sistemas que ignoravam fluxos alternativos, como o paciente que esqueceu o CPF e travou o cadastro."},
-          {"texto": "Pergunto como manter o time motivado em tarefas repetitivas.", "efeito": "A conversa fica mais leve e Emily dá dicas de rotina."},
-          {"texto": "Falo sobre como a universidade está ajudando no trabalho.", "efeito": "Vocês comparam o que se aprende na aula com o que aparece no projeto."},
+          {"texto": "Você já viu um sistema travar por bobagem?", "efeito": "Emily conta de sistemas que ignoravam fluxos alternativos, como o paciente que esqueceu o CPF e travou o cadastro."},
+          {"texto": "E quando a tarefa é chata, como você anima o time?", "efeito": "A conversa fica mais leve e Emily dá dicas de rotina."},
+          {"texto": "Sabe que a faculdade tá me ajudando aqui?", "efeito": "Vocês comparam o que se aprende na aula com o que aparece no projeto."},
           {"texto": "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel", "efeito": "Só aparece se você viu os papéis da Sônia. O caso de uso ganha um fluxo alternativo para paciente sem documento, com cadastro provisório."}
         ]
       },
@@ -339,9 +339,9 @@
       "escolha": {
         "pergunta": "Como você contribui para o aniversário surpresa?",
         "opcoes": [
-          {"texto": "Fico responsável por comprar o bolo na padaria.", "efeito": "Você ganha o bolo para a festa e a amizade com parte do time sobe."},
-          {"texto": "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.", "efeito": "Você ganha docinhos e salgadinhos para a festa."},
-          {"texto": "Sugiro fazer cartões de parabéns assinados por toda a equipe.", "efeito": "Você ganha um cartão assinado pelo grupo."}
+          {"texto": "Deixa o bolo comigo, eu vou na padaria.", "efeito": "Você ganha o bolo para a festa e a amizade com parte do time sobe."},
+          {"texto": "Bora fazer uma vaquinha? Eu compro os salgadinhos.", "efeito": "Você ganha docinhos e salgadinhos para a festa."},
+          {"texto": "E se todo mundo assinar um cartão pra ele?", "efeito": "Você ganha um cartão assinado pelo grupo."}
         ]
       },
       "cobre": []
@@ -365,9 +365,9 @@
       "escolha": {
         "pergunta": "Como você avalia o progresso do time?",
         "opcoes": [
-          {"texto": "Acho que estamos no ritmo certo, entregando com qualidade.", "efeito": "Robert aceita e pede atenção ao que ainda falta."},
-          {"texto": "Acredito que estamos ficando um pouco para trás no cronograma.", "efeito": "Robert abre a conversa sobre o que pode ser revisto."},
-          {"texto": "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar.", "efeito": "A discussão volta ao que realmente importa agora."}
+          {"texto": "Pra mim tá indo bem, e sem correr demais.", "efeito": "Robert aceita e pede atenção ao que ainda falta."},
+          {"texto": "Acho que a gente tá ficando pra trás.", "efeito": "Robert abre a conversa sobre o que pode ser revisto."},
+          {"texto": "Tô sentindo que a gente refaz muita coisa.", "efeito": "A discussão volta ao que realmente importa agora."}
         ]
       },
       "cobre": []

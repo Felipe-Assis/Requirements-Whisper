@@ -12,10 +12,10 @@ label im_saude_retorno_ivo:
     "{i}Ele ri e aponta o caderno fechado no seu colo.{/i}"
     saude_npc_ivo "E aquela história das fichas? Você entendeu por que a doutora espalhou tudo na mesa?"
     menu (tipo="conversa"):
-        "Dizer que uma consulta não substitui as anteriores":
+        "Porque uma consulta não apaga as outras":
             show saude_npc_ivo retorno_neutral
             saude_npc_ivo "Isso. O que eu contei naquele dia continua valendo. E como eu tô hoje, ninguém adivinha olhando um número antigo."
-        "Perguntar o que ele gostaria de não ter que repetir":
+        "E o que o senhor não aguenta mais repetir?":
             show saude_npc_ivo retorno_thinking
             saude_npc_ivo "O que eu já contei e ficou na outra folha. Agora, o que mudou, isso eu quero contar."
     show saude_npc_ivo retorno_thinking
@@ -54,10 +54,10 @@ label im_saude_retorno_celia:
     $ cam25_sai()
     saude_npc_celia "Achei! Também, depois da vergonha que eu passei procurando da outra vez..."
     menu (tipo="conversa"):
-        "Perguntar o que alguém usando pela primeira vez precisaria ver":
+        "E quem abre isso pela primeira vez, precisava ver o quê?":
             show saude_npc_celia retorno_thinking
             saude_npc_celia "Um botão que apareça, ué! Do jeito que tá, só acha quem já sabe o segredo."
-        "Perguntar se conhecer o caminho resolveu a letra pequena":
+        "Saber o caminho resolveu o problema da letra?":
             show saude_npc_celia retorno_thinking
             saude_npc_celia "Resolveu nada! A letra continua pequena, e eu continuo afastando e trazendo pra perto."
     show saude_npc_celia retorno_neutral

@@ -21,7 +21,7 @@ label scene_15_aniversario_surpresa:
     "{i}Você decide ajudar com a surpresa.{/i}"
     menu (tipo="conversa"):
         "Como você contribui para o aniversário surpresa?"
-        "Fico responsável por comprar o bolo na padaria.":
+        "Deixa o bolo comigo, eu vou na padaria.":
             $ add_friendship_point("developer_security", 2)
             $ add_friendship_point("developer_requirements", 1)
             play sound "audio/effects/cell_vibration.ogg"
@@ -38,7 +38,7 @@ label scene_15_aniversario_surpresa:
             show developer_requirements thinking at sa_lugar(left_zoom)
             show developer_ai positive at sa_lugar(right_zoom)
             with fade
-        "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.":
+        "Bora fazer uma vaquinha? Eu compro os salgadinhos.":
             $ add_friendship_point("developer_security", 1)
             $ add_friendship_point("developer_ai", 1)
             show developer_ai enthusiastic at sa_lugar(right_zoom)
@@ -53,7 +53,7 @@ label scene_15_aniversario_surpresa:
             scene bg escritorio_interior_tarde_ocupado
             show developer_requirements thinking at sa_lugar(left_zoom)
             with fade
-        "Sugiro fazer cartões de parabéns assinados por toda a equipe.":
+        "E se todo mundo assinar um cartão pra ele?":
             $ add_friendship_point("developer_security", 2)
             $ add_friendship_point("developer_project", 1)
             show developer_project confident at sa_lugar(center_zoom)
@@ -148,20 +148,20 @@ label scene_15_aniversario_surpresa:
 
     menu (tipo="conversa"):
         "Como você deseja parabenizar [NOME_DEVELOPER_SECURITY]?"
-        "Desejo sucesso e agradeço pela parceria no projeto.":
+        "Parabéns! Você me ajudou muito aqui.":
             $ add_friendship_point("developer_security", 1)
             show developer_security enthusiastic at sa_lugar(center_zoom)
             developer_security "Valeu, de verdade. É muito bom trabalhar com você." id scene_15_aniversario_surpresa_71fa9fc7
             hide developer_security
             with dissolve
-        "Brinco sobre 'testar o bolo' para garantir qualidade.":
+        "Alguém tem que testar esse bolo. Pode ser eu.":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality positive at sa_lugar(right_zoom)
             with dissolve
             developer_quality "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério." id scene_15_aniversario_surpresa_9a810cff
             hide developer_quality
             with dissolve
-        "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe.":
+        "Parabéns! Invadiram a sua festa e nem ficou no log.":
             $ add_friendship_point("developer_ai", 1)
             show developer_ai positive at sa_lugar(left_zoom)
             with dissolve

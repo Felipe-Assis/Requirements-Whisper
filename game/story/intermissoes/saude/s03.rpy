@@ -24,9 +24,9 @@ label im_saude_s3_ajudar_developer_management:
     show developer_management thinking
     developer_management "Pega esse cartão aqui, 'Fazer o cadastro'. Quanto tempo você acha que leva?"
     menu:
-        "Arriscar: uma semana":
+        "Uma semana?":
             developer_management "Pode ser. Ou três. Ninguém sabe, porque ninguém sabe o que tem dentro dele."
-        "Dizer que não dá para saber do jeito que está":
+        "Do jeito que tá, não dá pra saber":
             developer_management "Exato. Quando ninguém consegue estimar, é porque o cartão tá grande demais."
     developer_management "E como é que você dividiria?"
     "{i}Você abre o caso de uso ao lado e percebe que ele já vem dividido. Só falta passar para o quadro.{/i}"

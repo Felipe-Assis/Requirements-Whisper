@@ -61,10 +61,10 @@ label im_startup_s4_conversar_st_ceo:
         st_ceo "Você viu? Mil! Bateu às três em ponto, e eu ainda não parei de olhar o contador."
         st_ceo "O post sai daqui a pouco. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     menu (tipo="conversa"):
-        "Ajudo a deixar o texto mais simples.":
+        "Deixa eu simplificar esse texto com você?":
             "{i}Você corta a parte da confiança e deixa “mil estudantes se cadastraram na GranaGo”. É isso que o painel conta.{/i}"
             st_ceo "Ficou mais curto e mais verdadeiro. Detesto quando isso acontece! Vai assim."
-        "Pergunto quantos desses mil voltam a usar.":
+        "E quantos desses mil voltam a usar?":
             show st_ceo thinking at planos_posicao(right_zoom)
             st_ceo "Mil! ..."
             st_ceo "Tá, tá, quantos voltam. Eu sei que a Lorena vai me perguntar a mesma coisa daqui a pouco."
