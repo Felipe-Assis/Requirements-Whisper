@@ -78,3 +78,5 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h25 | Papo fechado: os 27 acertos entraram em `evo/junta` `60bfc78d` ([antes e depois](perguntas/acertos-27.tsv)). Conferi que cada despedida ligada a um assunto só aparece nele | faltam as escolhas das cenas e o inglês |
 | 01/01, 0h28 | **Horários juntados** em `evo/junta` `6a797e51`, sem conflito; lint limpo, 123.237 para 123.236 palavras | em revisão pelo Astra; lote 27 com 17 suítes; `colega_jantar::abertura_e_recusa` a investigar |
 | 01/01, 0h28 | Interiores `2eae2903`: nuvem, mancha de sol e brilho sem corte nas 254 entradas | faltam vapor, postes e pano, no lote B |
+| 01/01, 0h31 | Pendências devolvidas: “Onde eu parei” dizia coisas que a história ainda não confirma e perdia a agenda ao virar a semana ([revisão](rev-pendencias/relatorio.md)) | com `evo/pendencias`, com textos prontos |
+| 01/01, 0h31 | Ladeira devolvida: varal, fio e pregador cortados; viga, lâmpada e prédios entortam com o vento | com `evo/ar-ladeira`; a peça comum vem antes |
