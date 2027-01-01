@@ -190,7 +190,7 @@ style pv_card_text is app_nb_texto:
 
 # Moldura de notebook para as janelas da abertura (e, depois, o notebook do
 # jogo): barra com título e hora ficcional, faixa na cor do contexto.
-screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
+screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900, tam_titulo=24):
     frame:
         align (0.5, 0.5)
         background Solid("#05080b")
@@ -200,7 +200,7 @@ screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
                 background Solid("#1c2833")
                 xsize largura
                 padding (22, 10)
-                text titulo font gui.aparelho_text_font size 24 color "#d9e3ea" yalign 0.5 id "janela_titulo"
+                text titulo font gui.aparelho_text_font size tam_titulo color "#d9e3ea" yalign 0.5 id "janela_titulo"
             add Solid(cor) ysize 4 xsize largura
             frame:
                 style "nb_painel"
@@ -212,7 +212,7 @@ screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
 
 # Um cartaz do mural. Os três têm a mesma estrutura, para nenhum puxar a escolha: só a faixa muda de cor.
 # `lendo` troca a chamada pela lista do que se faz.
-screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False):
+screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False, toque=False):
     $ v = VAGAS_CARTAZ[rota]
     $ dados = portal_vaga(rota)
     $ letra = "#1d2a30"
@@ -241,12 +241,12 @@ screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False
                             add mini align (.5, .5)
                         vbox:
                             yalign .5
-                            text v["nome"] style "app_t" size 28 bold True color "#ffffff"
-                            text v["quem"] style "app_t" size 22 color "#ffffff" layout "nobreak" at app_aperta(.8)
-                add vagas_foto(rota, larg, 100 if lendo else 160)
+                            text v["nome"] style "app_t" size (32 if toque else 28) bold True color "#ffffff"
+                            text v["quem"] style "app_t" size (28 if toque else 22) color "#ffffff" layout "nobreak" at app_aperta(.8)
+                add vagas_foto(rota, larg, 84 if toque else 100 if lendo else 160)
                 viewport:
                     id ("vaga_texto_" + wid)
-                    xysize (larg - 12, alto - 352 + (30 if lendo else 0))
+                    xysize (larg - 12, alto - 382 if toque else alto - 352 + (30 if lendo else 0))
                     mousewheel True
                     draggable True
                     # Só o cartaz aberto ouve o teclado. No fim do texto, as setas voltam a mudar o foco.
@@ -269,25 +269,25 @@ screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False
                                 for linha in dados["aprendizagem"]:
                                     text ("• " + __(linha)) style "app_t" size app_tam(22) color letra
                             else:
-                                text v["titulo"] style "app_t" size app_tam(26) bold True color forte
-                                text v["pergunta"] style "app_t" size app_tam(23) color letra
+                                text v["titulo"] style "app_t" size (menu_tam_toque() if toque else app_tam(26)) bold True color forte
+                                text v["pergunta"] style "app_t" size (menu_tam_toque() if toque else app_tam(23)) color letra
         frame:
             style "empty"
             background Solid("#eef0e2")
             padding (12, 4)
-            pos (24, alto - 122)
-            text _("Estágio com bolsa") style "app_t" size 22 bold True color "#1d2a30"
+            pos (24, alto - (178 if toque else 122))
+            text _("Estágio com bolsa") style "app_t" size (31 if toque else 22) bold True color "#1d2a30"
         button:
             style "app_b"
             id wid
-            pos (24, alto - 78)
-            xysize (larg - 48, 58)
+            pos (24, alto - (130 if toque else 78))
+            xysize (larg - 48, 112 if toque else 58)
             background app_contorno(letra, 3)
             hover_background app_fundo("#ffd45e")
             default_focus (60 if primeiro else 0)
             action acao
             alt (__(rot) + ": " + __(v["nome"]) + ". " + __(v["titulo"]) + ". " + __("Estágio com bolsa") + (". " + marca if marca else ""))
-            text rot style "app_t" size app_tam(23) color letra hover_color "#1d2a30" align (.5, .5)
+            text rot style "app_t" size (menu_tam_toque() if toque else app_tam(23)) color letra hover_color "#1d2a30" align (.5, .5)
         add AtelieDisco(26, "#dfe4e6") pos (larg // 2 - 13, -13)
         add AtelieDisco(12, "#ffffff") pos (larg // 2 - 9, -10)
         if marca:
@@ -297,7 +297,18 @@ screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False
                 padding (16, 8)
                 align (1.0, 0.0)
                 offset (12, -22)
-                text marca id ("vaga_marca_" + rota) style "app_t" size 23 bold True color "#241b05"
+                text marca id ("vaga_marca_" + rota) style "app_t" size (31 if toque else 23) bold True color "#241b05"
+
+style portal_botao is app_nb_botao
+style portal_botao_text is app_nb_botao_text
+
+style portal_botao:
+    variant "touch"
+    yminimum 112
+
+style portal_botao_text:
+    variant "touch"
+    yalign 0.5
 
 screen portal_equipe(vaga, tam):
     hbox:
@@ -307,7 +318,7 @@ screen portal_equipe(vaga, tam):
                 spacing 4
                 xsize 150
                 add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(84, 84), fit="contain") xalign 0.5
-                text __(AMIGOS_DATA[cid]["name"]) size (tam - 4) xalign 0.5 text_align 0.5 style "app_nb_texto"
+                text __(AMIGOS_DATA[cid]["name"]) size (31 if renpy.variant("touch") else tam - 4) xalign 0.5 text_align 0.5 style "app_nb_texto"
 
 
 screen portal_vagas():
@@ -317,7 +328,8 @@ screen portal_vagas():
     default vista = ("detalhe" if portal_rascunho else "lista")
     default escolhida = (portal_rascunho or None)
     on "show" action If(portal_rascunho, Show("portal_confirmacao", rota=portal_rascunho))
-    $ tam = 32 if texto_maior_ativo() else 26
+    $ toque = renpy.variant("touch")
+    $ tam = menu_tam_toque() if toque else 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(escolhida) if escolhida else None
 
     if vista != "lista":
@@ -325,35 +337,37 @@ screen portal_vagas():
 
     add Solid("#000000b0")
 
-    use janela_notebook(_("Portal de estágios"), cor=(HUD_ROTA_MARCA[escolhida][1] if escolhida and vista == "detalhe" else "#99ccff")):
+    $ mural = 1736 if toque and vista == "lista" else 1412
+    use janela_notebook(_("Portal de estágios"), largura=mural + 88, cor=(HUD_ROTA_MARCA[escolhida][1] if escolhida and vista == "detalhe" else "#99ccff"), altura=(968 if toque else 900), tam_titulo=(31 if toque else 24)):
         vbox:
-            spacing 18
+            spacing (8 if toque else 18)
             if vista == "lista":
                 text _("Três vagas de estágio estão abertas hoje. Abra os detalhes e compare antes de se candidatar.") style "app_nb_texto" size tam
+                $ alto = 688 if toque else 668
                 frame:
                     style "empty"
-                    background vagas_mural(1412, 668)
-                    xysize (1412, 668)
+                    background vagas_mural(mural, alto)
+                    xysize (mural, alto)
                     hbox:
                         pos (24, 32)
                         spacing 28
                         for v in PORTAL_VAGAS:
-                            use vaga_cartaz(v["id"], 436, 612, _("Ver detalhes"), [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")], "portal_detalhes_" + v["id"], primeiro=(v["id"] == "saude"))
+                            use vaga_cartaz(v["id"], (mural - 104) // 3, alto - 56, _("Ver detalhes"), [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")], "portal_detalhes_" + v["id"], primeiro=(v["id"] == "saude"), toque=toque)
                 hbox:
                     spacing 24
                     textbutton _("Comparar as três vagas"):
-                        style "app_nb_botao"
+                        style "portal_botao"
                         text_size tam
                         id "portal_comparar"
                         action SetScreenVariable("vista", "comparar")
-                    text _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.") style "app_nb_dica" size (tam - 6) yalign 0.5 xmaximum 900
+                    text _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.") style "app_nb_dica" size (31 if toque else tam - 6) yalign 0.5 xmaximum 900
 
             elif vista == "comparar":
                 text _("Comparação das três vagas") style "app_nb_titulo" size (tam + 8)
                 viewport:
                     id "portal_comparar_rolagem"
                     style_prefix "nb"
-                    ysize 600
+                    ysize (682 if toque else 600)
                     mousewheel True
                     draggable True
                     pagekeys True
@@ -372,23 +386,23 @@ screen portal_vagas():
                                     add Transform(Image(v["marca"], optimize_bounds=False), xysize=(72, 72), fit="contain")
                                     text __(v["nome_curto"]) style "app_nb_secao" size tam xmaximum 440
                                     textbutton _("Ver detalhes"):
-                                        style "app_nb_botao"
-                                        text_size (tam - 2)
+                                        style "portal_botao"
+                                        text_size (tam if toque else tam - 2)
                                         id ("portal_comparar_detalhes_" + v["id"])
                                         action [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")]
                         for chave, rotulo in (("produto", _("O produto")), ("proposito", _("Propósito")), ("ambiente", _("Equipe e ambiente"))):
                             vbox:
                                 spacing 6
-                                text rotulo style "app_nb_secao" size (tam - 2)
+                                text rotulo style "app_nb_secao" size (tam if toque else tam - 2)
                                 hbox:
                                     spacing 24
                                     for v in PORTAL_VAGAS:
                                         vbox:
                                             xsize 440
-                                            text __(v[chave]) style "app_nb_texto" size (tam - 2) xmaximum 430
+                                            text __(v[chave]) style "app_nb_texto" size (tam if toque else tam - 2) xmaximum 430
                         vbox:
                             spacing 6
-                            text _("Atividades") style "app_nb_secao" size (tam - 2)
+                            text _("Atividades") style "app_nb_secao" size (tam if toque else tam - 2)
                             hbox:
                                 spacing 24
                                 for v in PORTAL_VAGAS:
@@ -396,10 +410,10 @@ screen portal_vagas():
                                         xsize 440
                                         spacing 6
                                         for a in v["atividades"]:
-                                            text ("• " + __(a)) style "app_nb_texto" size (tam - 2) xmaximum 430
+                                            text ("• " + __(a)) style "app_nb_texto" size (tam if toque else tam - 2) xmaximum 430
                         vbox:
                             spacing 6
-                            text _("Temas de aprendizagem") style "app_nb_secao" size (tam - 2)
+                            text _("Temas de aprendizagem") style "app_nb_secao" size (tam if toque else tam - 2)
                             hbox:
                                 spacing 24
                                 for v in PORTAL_VAGAS:
@@ -407,9 +421,9 @@ screen portal_vagas():
                                         xsize 440
                                         spacing 6
                                         for a in v["aprendizagem"]:
-                                            text ("• " + __(a)) style "app_nb_texto" size (tam - 2) xmaximum 430
+                                            text ("• " + __(a)) style "app_nb_texto" size (tam if toque else tam - 2) xmaximum 430
                 textbutton _("Voltar às vagas"):
-                    style "app_nb_botao"
+                    style "portal_botao"
                     text_size tam
                     id "portal_comparar_voltar"
                     action SetScreenVariable("vista", "lista")
@@ -427,7 +441,7 @@ screen portal_vagas():
                 viewport:
                     id "portal_detalhe_rolagem"
                     style_prefix "nb"
-                    ysize 510
+                    ysize (586 if toque else 510)
                     mousewheel True
                     draggable True
                     pagekeys True
@@ -440,37 +454,37 @@ screen portal_vagas():
                         for chave, rotulo in (("produto", _("O produto")), ("proposito", _("Propósito")), ("ambiente", _("Equipe e ambiente"))):
                             vbox:
                                 spacing 4
-                                text rotulo style "app_nb_secao" size (tam - 2)
+                                text rotulo style "app_nb_secao" size (tam if toque else tam - 2)
                                 text __(vaga[chave]) style "app_nb_texto" size tam xmaximum 1300
                         vbox:
                             spacing 4
-                            text _("Quem você pode conhecer") style "app_nb_secao" size (tam - 2)
+                            text _("Quem você pode conhecer") style "app_nb_secao" size (tam if toque else tam - 2)
                             use portal_equipe(vaga, tam)
                         vbox:
                             spacing 4
-                            text _("O que você vai fazer") style "app_nb_secao" size (tam - 2)
+                            text _("O que você vai fazer") style "app_nb_secao" size (tam if toque else tam - 2)
                             for a in vaga["atividades"]:
                                 text ("• " + __(a)) style "app_nb_texto" size tam xmaximum 1300
                         vbox:
                             spacing 4
-                            text _("O que você vai aprender") style "app_nb_secao" size (tam - 2)
+                            text _("O que você vai aprender") style "app_nb_secao" size (tam if toque else tam - 2)
                             for a in vaga["aprendizagem"]:
                                 text ("• " + __(a)) style "app_nb_texto" size tam xmaximum 1300
-                        text portal_convite_texto(vaga["id"]) style "app_nb_dica" size (tam - 2)
+                        text portal_convite_texto(vaga["id"]) style "app_nb_dica" size (tam if toque else tam - 2)
                 hbox:
                     spacing 22
                     textbutton _("Voltar às vagas"):
-                        style "app_nb_botao"
+                        style "portal_botao"
                         text_size tam
                         id "portal_detalhe_voltar"
                         action SetScreenVariable("vista", "lista")
                     textbutton _("Comparar as três"):
-                        style "app_nb_botao"
+                        style "portal_botao"
                         text_size tam
                         id "portal_comparar"
                         action SetScreenVariable("vista", "comparar")
                     textbutton _("Candidatar-me"):
-                        style "app_nb_botao"
+                        style "portal_botao"
                         text_size tam
                         id "portal_candidatar"
                         action Show("portal_confirmacao", rota=vaga["id"])
@@ -483,7 +497,8 @@ screen portal_confirmacao(rota):
     zorder 70
     on "show" action Function(portal_rascunho_guarda, rota)
     key "game_menu" action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
-    $ tam = 32 if texto_maior_ativo() else 26
+    $ toque = renpy.variant("touch")
+    $ tam = menu_tam_toque() if toque else 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(rota)
     $ motivo = motivo_dados()
     add Solid("#000000a0")
@@ -511,7 +526,7 @@ screen portal_confirmacao(rota):
                     frame:
                         style "nb_documento"
                         padding (24, 18)
-                        ysize (112 if texto_maior_ativo() else 92)
+                        ysize (112 if toque or texto_maior_ativo() else 92)
                         if motivo:
                             text __(motivo[2]) style "app_nb_documento_texto" size tam yalign 0.5 id "portal_motivo_frase"
                         else:
@@ -524,7 +539,7 @@ screen portal_confirmacao(rota):
                             textbutton __(m[1]):
                                 style "app_nb_painel_botao"
                                 xsize 542
-                                ysize (100 if texto_maior_ativo() else 66)
+                                ysize (112 if toque else 100 if texto_maior_ativo() else 66)
                                 text_size tam
                                 text_yalign 0.5
                                 id ("portal_motivo_" + m[0])
@@ -537,6 +552,9 @@ screen portal_confirmacao(rota):
                 textbutton _("Voltar aos detalhes"):
                     style "app_nb_painel_botao"
                     text_size tam
+                    if toque:
+                        yminimum 112
+                        text_yalign 0.5
                     id "portal_confirm_voltar"
                     # Alcança a coluna da esquerda: sem isto, a seta para baixo pulava para o menu rápido.
                     keyboard_focus_insets (-630, 0, 0, 0)
@@ -545,6 +563,9 @@ screen portal_confirmacao(rota):
                     style "app_nb_painel_principal"
                     text_size tam
                     text_insensitive_color "#a4adb7"
+                    if toque:
+                        yminimum 112
+                        text_yalign 0.5
                     id "portal_confirmar"
                     # O som da candidatura sai uma vez, no label; sem o clique genérico por cima.
                     activate_sound None
