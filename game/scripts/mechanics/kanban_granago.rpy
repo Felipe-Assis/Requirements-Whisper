@@ -205,6 +205,7 @@ screen planejamento_kanban_granago(pid, itens, limite, conferido, necessarios, r
                         style_prefix "st_kanban"
                         mousewheel True
                         pagekeys True
+                        draggable True
                         scrollbars "vertical"
                         vbox:
                             spacing 6
@@ -444,6 +445,7 @@ screen st_kanban_colunas(modo, foco, itens, sel, limite, tam, alto, rolagem=None
                         id "planejamento_selecionados"
                         mousewheel True
                         pagekeys (modo != "previa")
+                        draggable True
                         scrollbars ("vertical" if modo != "previa" else None)
                         vbox:
                             spacing 16
