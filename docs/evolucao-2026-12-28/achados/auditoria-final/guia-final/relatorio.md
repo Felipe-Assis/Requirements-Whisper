@@ -12,7 +12,7 @@ Branch `evo/perguntas`. Modelo: Claude Opus 5.6, esforço alto; quatro subagente
 
 ## O que entrou
 
-- **Atividades (17)**: encontros pelo caminho; celular por dentro; recados; ligações; câmera e álbum; aplicativos da cidade; produtos das três empresas; espiar as outras vagas; joguinhos; ser o robô; brincadeiras da ladeira; jogar na Copa; teste animado; palavra que se explica; imagem da semana; Preferências com "Só o texto"; vozes.
+- **Atividades (18)**: encontros pelo caminho; celular por dentro; recados; ligações; câmera e álbum; aplicativos da cidade; produtos das três empresas; espiar as outras vagas; joguinhos; ser o robô; brincadeiras da ladeira; jogar na Copa; teste animado; palavra que se explica; imagem da semana; Preferências com "Só o texto"; vozes; jogar em português ou inglês (10.357 falas nos dois idiomas, vozes só em português).
 - **Favor** O robô sou eu. **Joice**: o vestido na areia.
 - **Somados a entradas que já existiam**: Papo e curtidas, mesa do notebook, frases guardadas, exceção de um registro, Onde eu parei, Carregar e Salvar, duas bancadas, mapa no celular, comparação das vagas, curta e mural do final, bilhete dias depois e o caso da Bia.
 - **Cidade**: padaria no mapa e o largo da Rua da Ladeira dentro de Pontes (19 lugares).
@@ -20,6 +20,8 @@ Branch `evo/perguntas`. Modelo: Claude Opus 5.6, esforço alto; quatro subagente
 - **O que se move**: chegada com letreiro, sinais, janeiro apagado pela onda e a tarde no largo.
 
 ## O que saiu, e por quê
+
+O quadro da regra da senha (`corporativo-co_16b_incidente-6`) foi refeito com a pergunta atual, a pedido da coordenação: imagem, miniatura, fatos e a frase lida no `guia.html`. Conferi a imagem. É a única foto publicada agora.
 
 Nenhuma entrada, nenhum quadro e nenhum clipe saiu: comparei os ids e a ordem dos quadros antes e depois.
 
@@ -29,7 +31,7 @@ Nenhuma entrada, nenhum quadro e nenhum clipe saiu: comparei os ids e a ordem do
 
 ## Fotos da versão final
 
-São 156 prints avulsos, além das campanhas, dos favores e dos clipes. Rode na raiz, depois de juntar as três frentes, nesta ordem:
+São 165 prints avulsos, além das campanhas, dos favores e dos clipes. Rode na raiz, depois de juntar as três frentes, nesta ordem:
 
 ```bash
 cd <worktree com a versão final e com docs/catalogo no disco>
@@ -46,15 +48,16 @@ python tools/guia/montar.py --check
 ```
 
 - `suites.py` não repete a suíte que já entregou todos os prints e diz o nome dos que faltaram.
-- O limite de tempo inclui a espera na fila. `<ffmpeg.exe>`: não há ffmpeg no PATH desta máquina; use o da última gravação.
+- O limite de tempo inclui a espera na fila. `<ffmpeg.exe>`: não há ffmpeg no PATH. No ensaio usei `C:/Program Files/DownloadHelper CoApp/ffmpeg.exe`.
 - Olhe as folhas de `recasar` antes de montar: os quadros das campanhas mudam de número a cada captura.
+- Nove prints que ainda vinham de capturas antigas do catálogo (quarto, portal, registros, agenda, cineclube, aula, prova e formulário da Copa) passaram a sair das suítes; sem isso ficariam com a letra antiga.
 - Os clipes novos são `movimento-cidade-5`, `movimento-rostos-3`, `movimento-lugares-1` e `movimento-lugares-2`.
 
 Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<nome>.png`:
 
 | Suíte | Prints |
 |---|---|
-| `guia_fotos` | `quarto_contraplano`, `sair_confirmar`, `ladeira_largo` |
+| `guia_fotos` | `quarto_contraplano`, `sair_confirmar`, `ladeira_largo`, `idioma_ingles` |
 | `temas_restantes` | `cartaz_2_inicio`, `cartaz_3_montado`, `cartaz_5_cozinha`, `celular_2_vinicius`, `celular_3_davi_ve_tudo`, `celular_5_pronto`, `fio_3_tapada`, `fio_6_ligado`, `fio_8_resumo`, `momento_1_mangas`, `momento_2_rafa`, `momento_3_pudim_b`, `momento_5_aviso` |
 | `temas_ataque` | `porta_1_ordem` |
 | `pagina_joice` | `pagina_bilhetes`, `pagina_olhos`, `pagina_sombra` |
@@ -68,7 +71,14 @@ Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<n
 | `finais_telas::desfecho_e_quadros` | `fin_saude_cheio_1`, `fin_saude_cheio_2`, `fin_saude_cheio_3`, `fin_saude_cheio_4`, `fin_saude_cheio_6`, `fin_saude_cheio_album`, `fin_saude_cheio_cena` |
 | `jogos_convivencia` | `joice-1-convite-True`, `joice-3-apagao`, `joice-4-vela`, `joice-5-desenho`, `lanterna-1-comeco-False`, `lanterna-3-fosforos-False`, `tapa-1-comeco-False`, `tapa-3-bilhete-False`, `tapa-7-fim-False` |
 | `jogos_ludicos` | `lampada_2_testa`, `lampada_3_achou`, `lampada_7_fim`, `sombra_10_ademar`, `sombra_1_abre`, `sombra_8_banca_pronta` |
-| `dispositivos_capturas` | `vagas_comparar` |
+| `dispositivos_capturas::abertura` | `portal_lista`, `vagas_comparar` |
+| `dispositivos_capturas::notebook` | `notebook_registros` |
+| `inspecao_integracao::objetos_do_quarto` | `quarto_notebook`, `quarto_celular` |
+| `catalogo_interacoes_capturas::agenda_reserva_sem_presenca` | `agenda_disponivel` |
+| `catalogo_extras_capturas::universidade_aula_saude` | `universidade_interacao_saude` |
+| `catalogo_extras_capturas::campeonato_formulario` | `campeonato_formulario_entrada` |
+| `catalogo_extras_capturas::cinema_sessao_completa` | `cinema_quadro_primeiro` |
+| `catalogo_extras_capturas::prova_questoes` | `prova_questao_1_entrada` |
 | `evo_final::joice_no_banco_da_praca` | `final_joice_2` |
 | `evo_final::j04_caso_inteiro` | `final_bia` |
 | `evo_final.noite::h05_do_filme_ao_coracao` | `final_curta`, `final_mural` |
@@ -111,7 +121,7 @@ Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<n
 | `evo_jogos_capturas_louca` | `jogo_louca` |
 | `evo_robo::capturas` | `robo_sala`, `robo_escolhe`, `robo_largo`, `robo_fim` |
 | `evo_voltas::brincadeiras` | `ladeira_tres`, `ladeira_placar`, `ladeira_pombo` |
-| `evo_ladeira::capturas` | `ladeira_laje`, `favor_robo_sala`, `favor_robo_largo`, `favor_robo_janela`, `favor_robo_laje`, `favor_robo_pingo`, `favor_robo_mural` |
+| `evo_ladeira::capturas` | `favor_robo_sala`, `favor_robo_largo`, `favor_robo_janela`, `favor_robo_laje`, `favor_robo_pingo`, `favor_robo_mural` |
 | `evo_gente::encontro_novo` | `encontro_ademar`, `encontro_rafa` |
 | `evo_gente::caminho_cena` | `encontro_caminho` |
 | `evo_gente::pedido` | `sabado_pedido` |
@@ -138,7 +148,8 @@ Só entram quando cada branch estiver na versão conjunta. As descrições saem 
 ## Dúvidas para quem conferir as fotos
 
 - **Corporativo**: no quadro 01079 de co_16, o cartão pode depender do que a pessoa testou. Se mostrar outro estado, use: "Na homologação, o cartão do 48213, com linha do tempo, atendente e botão de reabrir." O anexo de perfis (semanas 5, 7 e 8) não é citado.
-- **Saúde**: horas da abertura (07:03 e 07:05 no guia; por volta de 07:15 hoje), scene_4 quadro 1 e scene_9 quadro 4.
+- **Saúde**: horas de dois quadros da abertura (notebook 07:03 e celular 07:05; por volta de 07:15 hoje), scene_4 quadro 1 e scene_9 quadro 4.
 - **GranaGo**: o texto segue o caminho de quem acerta; o suco do bandejão (st_08) e a fila (st_17) são do tempo livre. A frase de ajuda e o café no túnel (st_18) não são citados.
-- **Vozes**: 827 falas previstas e 746 arquivos na minha contagem; faltavam 81. O texto do guia diz "parte das conversas", que vale nos dois casos.
+- **Preferências do jogo**: ainda mostram "English (parcial)" e "As três rotas ainda não foram revisadas em inglês." (`game/scripts/mechanics/menus.rpy:196-198`). O guia diz que os textos em inglês estão completos. É texto do jogo; não mexi.
+- **Número 10.357**: contei os blocos de tradução de fala. Se entrar fala nova antes da versão final, atualize em `atividades.json`, `atividade-idioma`.
 - `docs/guia/perguntas-e-respostas.csv` ainda traz a pergunta antiga da senha. Não é do guia visual e não mexi.

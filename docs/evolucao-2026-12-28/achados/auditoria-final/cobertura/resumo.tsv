@@ -1,7 +1,7 @@
-suite	exit	casos	passaram	pulados	sem execução	recibo
+suite	exit	casos catálogo	passaram	pulados catálogo	sem execução	recibo
 cgs_final	0	8383	3	8380	0	cgs_final.1.txt
 audio_favores_percursos	1					audio_favores_percursos.1.txt
-audio_favores_percursos	None					audio_favores_percursos.2.txt
+audio_favores_percursos	0	8384	63	8321	0	audio_favores_percursos.2.txt
 mapa_presenca	0	8383	21	8362	0	mapa_presenca.1.txt
 cgs_ganchos	0	8383	25	8358	0	cgs_ganchos.1.txt
 ponta_a_ponta	0	8383	8	8375	0	ponta_a_ponta.1.txt
@@ -9,3 +9,19 @@ joice_percurso	0	8383	6	8377	0	joice_percurso.1.txt
 favores_campanha	124					favores_campanha.1.txt
 evolucao_corporativo	0	8383	25	8358	0	evolucao_corporativo.1.txt
 favores_joice_trio	0	8383	121	8262	0	favores_joice_trio.1.txt
+evo_abertura	1	8388	47	8327	0	evo_abertura.1.txt
+preservacao_integracao	1	8388	2	8385	0	preservacao_integracao.1.txt
+evo_defeitos	0	8388	11	8377	0	evo_defeitos.1.txt
+cgs_favores_sete	0	8388	96	8292	0	cgs_favores_sete.1.txt
+evo_ladeira	0	8388	55	8333	0	evo_ladeira.1.txt
+evo_fases	0	8388	7	8381	0	evo_fases.1.txt
+evo_plantao	0	8388	47	8341	0	evo_plantao.1.txt
+evo_leitura_corporativo	0	8388	40	8348	0	evo_leitura_corporativo.1.txt
+evo_tempo_livre_corporativo	0	8388	123	8265	0	evo_tempo_livre_corporativo.1.txt
+evo_publicacao	0	8388	11	8377	0	evo_publicacao.1.txt
+evo_revisao	None					evo_revisao.1.txt
+avaliacao_projeto	None					avaliacao_projeto.1.txt
+desenho_software	0	8388	1	8387	0	desenho_software.1.txt
+planos_startup	None					planos_startup.1.txt
+evo_camera	0	8388	79	8309	0	evo_camera.1.txt
+evo_camera_sinal	None					evo_camera_sinal.1.txt
