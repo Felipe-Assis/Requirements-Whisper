@@ -34,6 +34,12 @@ translate english co_16b_incidente_6ec9a0a2:
     # "{i}Ele liga para o [NOME_CO_LEGADO], põe no viva-voz e volta para a tela. A lista continua descendo.{/i}"
     "{i}He calls [NOME_CO_LEGADO], puts him on speaker and turns back to the screen. The list keeps scrolling.{/i}"
 
+# game/story/rota_corporativo/co_16b_incidente.rpy:63
+translate english co_16b_incidente_200fad9c:
+
+    # "{i}No canto da tela, a câmera da sala dos servidores: uma luz vermelha acende e apaga, e não tem ninguém lá para ver.{/i}"
+    "{i}In the corner of the screen, the server room camera: a red light fades in and out, and there’s nobody there to see it.{/i}"
+
 # game/story/rota_corporativo/co_16b_incidente.rpy:56
 translate english co_16b_incidente_8c249afe:
 
@@ -437,6 +443,10 @@ translate english co_caso_senha_outra_vez_518081d1:
     co_supervisora "I know she’s in a hurry. But how do you know it’s really her?"
 
 translate english strings:
+
+    # game/story/rota_corporativo/co_16b_incidente.rpy:31
+    old "Câmera: sala dos servidores"
+    new "Camera: server room"
 
     # game/story/rota_corporativo/co_16b_incidente.rpy:209
     old "O que [NOME_CO_MENTORA] diz, e para quem?"

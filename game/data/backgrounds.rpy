@@ -101,4 +101,6 @@ image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol
 image bg startup_sala_vidro_dia = bg_cobrir("images/evolucao/interiores/trocado_entrevista_dia.png", largura=1672, altura=941)
 image bg startup_sala_vidro_noite = bg_cobrir("images/evolucao/interiores/trocado_entrevista_noite.png", largura=1672, altura=941)
 image bg sala_servidores = bg_cobrir("images/bg/sala_servidores.png")
+# Só na co_16b: a mesma arte, com a luz vermelha de movimento_ambientes.rpy.
+image bg sala_servidores_alerta = bg_cobrir("images/bg/sala_servidores.png")
 image bg sala_arquivo_tarde = arquivo_luz(bg_cobrir("images/bg/sala_arquivo_dia.png"), bg_cobrir("images/bg/sala_arquivo_tarde.png"), bg_cobrir("images/bg/sala_arquivo_noite.png"))

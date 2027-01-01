@@ -26,6 +26,12 @@ define CO_PORTA_FUNDOS = {
     "agenda": "bg compasso_escritorio_manha", "senhas": "bg central_atendimento_manha",
     "registro": "bg sala_arquivo_tarde", "telefone": "bg torre_cab_dia", "chave": "bg sala_servidores"}
 
+# A Chave geral com o invasor dentro. Aqui a luz pulsa com a tela aberta: é dela que a tela fala.
+init 920 python:
+    _co_porta_alerta = RwVivo("sala_servidores_alerta", bg_cobrir("images/bg/sala_servidores.png"))
+    _co_porta_alerta.alerta_segue = True
+    renpy.image("co_porta_sala_alerta", _co_porta_alerta)
+
 # Cantos dos lugares na área de jogo e das peças em espera. Peça de 128 px.
 define CO_PORTA_CANTOS = {"agenda": (0, 0), "senhas": (420, 0), "registro": (840, 0), "telefone": (0, 312), "chave": (420, 312)}
 define CO_PORTA_ESPERA = {"kaua": (872, 392), "jorge": (1066, 392)}
@@ -170,7 +176,7 @@ screen co_porta_tela():
                         alt (nome + ". " + tarefa + ". " + dito)
                         action Function(ui_manter_tela, co_porta_tocar, k)
                         fixed:
-                            add Transform(CO_PORTA_FUNDOS[k], crop=(227, 0, 1466, 1080), xysize=(410, 302), matrixcolor=(IdentityMatrix() if s["luz"] else SaturationMatrix(0.0) * BrightnessMatrix(-0.45)))
+                            add Transform("co_porta_sala_alerta" if k == "chave" and s["dentro"] else CO_PORTA_FUNDOS[k], crop=(227, 0, 1466, 1080), xysize=(410, 302), matrixcolor=(IdentityMatrix() if s["luz"] else SaturationMatrix(0.0) * BrightnessMatrix(-0.45)))
                             if (k == "agenda" and s["dentro"]) or (k == "senhas" and not s["dentro"] and not s["senha"] and s["luz"]):
                                 add "images/artifacts/co_porta_invasor.png" zoom 0.42 pos (24, 92) at (co_porta_respira if hud_movimento() else transform_parada_porta)
                             frame:
