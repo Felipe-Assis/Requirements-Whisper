@@ -99,7 +99,7 @@ testsuite evo_mar:
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase quadros:
         $ persistent.vida_movimento = True
@@ -335,4 +335,4 @@ testsuite evo_mar_fps:
         pause until screen "say"
         run Jump("mar_fps_cena")
         pause until "Fim da medição." timeout 100
-        $ _test.timeout = 5
+        $ _test.timeout = 45

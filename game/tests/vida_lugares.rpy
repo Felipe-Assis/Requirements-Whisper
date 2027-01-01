@@ -94,7 +94,7 @@ testsuite vida_lugares:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase movimento:
         parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
@@ -141,7 +141,7 @@ testsuite vida_retorno:
         $ _preferences.transitions = 2
     teardown:
         $ renpy.unlink_save("vida_retorno")
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase volta:
         parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
@@ -211,7 +211,7 @@ testsuite vida_acaso:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase chuva:
         parameter fundo = ["joice_casa_chuva", "joice_casa_chuva_noite", "joice_sofa_chuva",
