@@ -38,7 +38,7 @@ translate english jogos_papo_mateus_1198a26f:
 translate english jogos_papo_ivo_a2c7955e:
 
     # "{i}O celular dele acende no banco. Na tela tem um pão, uma fila de pombos e um nome: SOMBRA BOA.{/i}"
-    "{i}His phone lights up on the bench. On the screen, a roll, a line of pigeons and a name. GOOD SHADE.{/i}"
+    "{i}His phone lights up on the bench. On the screen, a roll, a line of pigeons and a name. SOMBRA BOA.{/i}"
 
 # game/story/jogos/papos.rpy:34
 translate english jogos_papo_ivo_8d1c6a92:
@@ -128,7 +128,7 @@ translate english jogos_papo_joana_5ecc495f:
 translate english jogos_papo_joana_92e4d3fd:
 
     # st_npc_joana "Meu nome no jogo é NO DOBRO por causa disso. É a velocidade da voz."
-    st_npc_joana "That’s why I go by DOUBLE SPEED in the game. It’s how fast the voice talks."
+    st_npc_joana "That’s why I go by NO DOBRO in the game. It’s how fast the voice talks."
 
 # game/story/jogos/papos.rpy:74
 translate english jogos_papo_joana_e72848d2:
@@ -140,7 +140,7 @@ translate english jogos_papo_joana_e72848d2:
 translate english jogos_papo_joana_3e47469e:
 
     # st_npc_joana "Pode me procurar lá: NO DOBRO. É a velocidade da voz."
-    st_npc_joana "Look me up under DOUBLE SPEED. It’s how fast the voice talks."
+    st_npc_joana "Look me up under NO DOBRO. It’s how fast the voice talks."
 
 # game/story/jogos/papos.rpy:77
 translate english jogos_papo_joana_7088b7f2:
@@ -173,10 +173,10 @@ translate english jogos_papo_otavio_611b0213:
     st_techlead "Used to be a quick word about the basil and goodbye. Now she sticks around and we play."
 
 # game/story/jogos/papos.rpy:99
-translate english jogos_papo_jorge_493da63b:
+translate english jogos_papo_jorge_35b9ed81:
 
-    # co_legado "Me explica uma coisa. O [NOME_CO_DEV] veio me dar parabéns por um jogo de pombo. Diz que a TIA NEIDE está em primeiro."
-    co_legado "Explain something to me. [NOME_CO_DEV] came over to congratulate me on a pigeon game. Says TIA NEIDE is in first place."
+    # co_legado "Me explica uma coisa. O [NOME_CO_DEV] veio me dar parabéns por um recorde num jogo de pombo. Recorde da TIA NEIDE, ele disse."
+    co_legado "Explain something to me. [NOME_CO_DEV] came over to congratulate me on a high score in a pigeon game. TIA NEIDE’s high score, he said."
 
 # game/story/jogos/papos.rpy:100
 translate english jogos_papo_jorge_e1679fec:
@@ -308,7 +308,7 @@ translate english strings:
 
     # game/story/jogos/papos.rpy:33
     old "SOMBRA BOA é o senhor?"
-    new "You’re GOOD SHADE?"
+    new "You’re SOMBRA BOA?"
 
     # game/story/jogos/papos.rpy:35
     old "O senhor não gosta de pombo?"
@@ -324,7 +324,7 @@ translate english strings:
 
     # game/story/jogos/papos.rpy:68
     old "Pera. NO DOBRO é você?"
-    new "Wait. You’re DOUBLE SPEED?"
+    new "Wait. You’re NO DOBRO?"
 
     # game/story/jogos/papos.rpy:70
     old "Você entende o que ele fala?"

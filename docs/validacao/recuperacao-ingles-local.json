@@ -7131,6 +7131,10 @@
       "path": "story/intermissoes/convivencia.rpy",
       "source": "translate english convivencia_iara_cine_cead8a6d:\r\n    # favor_iara \"Tô procurando uma sessão que termine antes do último ônibus que me serve. Meu gosto pra filme já aprendeu a ler tabela de horário.\"\r\n    favor_iara \"I'm looking for a screening that ends before the last bus I can take. My taste in movies has learned to read a timetable.\"\r\n"
     },
+    "convivencia_nara_aterro_22311702": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_nara_aterro_22311702:\r\n    # favor_nara \"A sombra muda mais rápido do que eu desenho. Acho que ela sabe e tá fazendo de propósito!\"\r\n    favor_nara \"The shadow changes faster than I can draw. I think it knows and it's doing it on purpose!\"\r\n"
+    },
     "convivencia_nina_cine_3e83f2e3": {
       "path": "story/intermissoes/convivencia.rpy",
       "source": "translate english convivencia_nina_cine_3e83f2e3:\r\n    # favor_nina \"E melhor ainda se tiver um banco do lado de fora. Em pé, a discussão vira tchau em três frases.\"\r\n    favor_nina \"And it's even better if there's a bench outside. Standing up, a debate turns into goodbye in three sentences.\"\r\n"

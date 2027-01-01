@@ -581,10 +581,10 @@ translate english convivencia_nara_aterro_47522686:
     "{i}[NOME_FAVOR_NARA] traces a tree’s shadow with her pencil without trying to copy the whole canopy.{/i}"
 
 # game/story/intermissoes/convivencia.rpy:292
-translate english convivencia_nara_aterro_22311702:
+translate english convivencia_nara_aterro_860c8a31:
 
-    # favor_nara "A sombra muda mais rápido do que eu desenho. Acho que ela sabe e tá fazendo de propósito!"
-    favor_nara "The shadow changes faster than I can draw. I think it knows and it's doing it on purpose!"
+    # favor_nara "A sombra anda mais rápido do que a minha mão. Acho que ela sabe e tá fazendo de propósito!"
+    favor_nara "That shadow moves faster than my hand. I think it knows and it’s doing it on purpose!"
 
 # game/story/intermissoes/convivencia.rpy:296
 translate english convivencia_nara_aterro_44d0d281:

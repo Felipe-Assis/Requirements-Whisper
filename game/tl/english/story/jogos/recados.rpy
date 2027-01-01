@@ -50,7 +50,7 @@ translate english jogos_recado_ivo_2612639c:
 translate english jogos_recado_ivo_d3951377:
 
     # saude_npc_ivo "(mensagem) Bom dia. Baixei um jogo de pombo. Pus o nome da árvore, SOMBRA BOA."
-    saude_npc_ivo "(message) Good morning. I downloaded a pigeon game. I named myself after the tree, GOOD SHADE."
+    saude_npc_ivo "(message) Good morning. I downloaded a pigeon game. I named myself after the tree, SOMBRA BOA."
 
 # game/story/jogos/recados.rpy:75
 translate english jogos_recado_ivo_dd3b19ed:
@@ -98,13 +98,13 @@ translate english jogos_recado_joana_af52cdb8:
 translate english jogos_recado_joana_3cbe399b:
 
     # st_npc_joana "(mensagem) um de espantar pombo do pão. eu jogo de ouvido, com a voz acelerada. meu nome lá é NO DOBRO"
-    st_npc_joana "(message) you shoo pigeons away from the bread. I play by ear with the voice sped up. I go by DOUBLE SPEED"
+    st_npc_joana "(message) you shoo pigeons away from the bread. I play by ear with the voice sped up. I go by NO DOBRO"
 
 # game/story/jogos/recados.rpy:109
 translate english jogos_recado_joana_e47d46c1:
 
     # st_npc_joana "(mensagem) nenhum. eu jogo de ouvido, com a voz no dobro. está até no meu apelido, NO DOBRO"
-    st_npc_joana "(message) nope. I play by ear with the voice at double speed. it’s right there in my name, DOUBLE SPEED"
+    st_npc_joana "(message) nope. I play by ear with the voice at double speed. it’s right there in my name, NO DOBRO"
 
 translate english strings:
 
@@ -122,7 +122,7 @@ translate english strings:
 
     # game/story/jogos/recados.rpy:101
     old "NO DOBRO é você?"
-    new "You’re DOUBLE SPEED?"
+    new "You’re NO DOBRO?"
 
     # game/story/jogos/recados.rpy:104
     old "Que jogo é esse?"
