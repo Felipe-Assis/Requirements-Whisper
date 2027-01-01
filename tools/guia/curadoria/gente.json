@@ -1,0 +1,12 @@
+{
+  "yasmin": {
+    "name": "Yasmin",
+    "portrait": "images/characters/yasmin/portrait.png",
+    "desc": "Inventa jogos no papel e no giz. Lê tudo de novo quando o robô entende errado."
+  },
+  "samuel": {
+    "name": "Samuel",
+    "portrait": "images/characters/samuel/portrait.png",
+    "desc": "Mora no alto da Rua da Ladeira. A mãe dele é a dona da birosca."
+  }
+}

@@ -117,8 +117,8 @@ translate english strings:
     new "Português"
 
     # game/scripts/mechanics/menus.rpy:198
-    old "English (parcial)"
-    new "English (partial)"
+    old "English"
+    new "English"
 
     # game/scripts/mechanics/menus.rpy:230
     old "Janela"
@@ -165,9 +165,6 @@ translate english strings:
 
     old "Após escolhas"
     new "After choices"
-
-    old "Tradução parcial: as três rotas ainda não foram revisadas em inglês."
-    new "Partial translation: the three routes have not yet been reviewed in English."
 
     old "Acessibilidade"
     new "Accessibility"
