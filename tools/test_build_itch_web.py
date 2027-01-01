@@ -64,7 +64,10 @@ class WebPackageTest(unittest.TestCase):
             same = project / 'game/fundo.webp'
             changed.write_bytes(b'original 1')
             same.write_bytes(b'original 2')
-            sources = {'game/rosto.png': build.digest(changed), 'game/fundo.webp': build.digest(same)}
+            left_out = project / 'game/antiga.png'
+            left_out.write_bytes(b'original 4')
+            sources = {'game/rosto.png': build.digest(changed), 'game/fundo.webp': build.digest(same),
+                'game/antiga.png': build.digest(left_out)}
             cached = project.parent / 'old.zip'
             inner = io.BytesIO()
             with zipfile.ZipFile(inner, 'w') as game:
@@ -78,9 +81,9 @@ class WebPackageTest(unittest.TestCase):
 
             changed.write_bytes(b'original 3')
             with patch.object(build, 'compact_image') as compact, patch('sys.stdout', new_callable=io.StringIO) as log:
-                hashes = build.prepare_images(project, [changed, same], cached)
+                hashes = build.prepare_images(project, [changed, same, left_out], cached)
             self.assertEqual(changed.read_bytes(), b'original 3')
-            compact.assert_called_once_with(changed)
+            self.assertCountEqual([call.args[0] for call in compact.call_args_list], [changed, left_out])
             self.assertIn('game/rosto.png', log.getvalue())
             self.assertEqual(same.read_bytes(), b'cached background')
             self.assertEqual(hashes['game/rosto.png'], build.digest(changed))

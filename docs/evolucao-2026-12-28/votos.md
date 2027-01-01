@@ -1027,3 +1027,17 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > "Na title screen poderia ter o titulo com a fonte por cima, nao? e algum efeito de hover ou pulse, nao sei. a title screen poderia ter alguma animacao tambem. nao ficar algo generico. a versao pode ficar pequena no canto direito inferior"
 
 **Autorizado, entra na 2.0.2.** O letreiro da capa fica sobre a parede da própria pintura, sem a caixa escura; a versão vai pequena para o canto inferior direito; a mesa da pintura ganha vida, e cada opção do menu acende um objeto dela. O desenho fino é da coordenação. Continuam à espera de voto: a tela mudar conforme as rotas concluídas e o adesivo no notebook ou na garrafa.
+
+## 01/01/2027, 17h30: rosto estranho ao fundo no escritório da Saúde
+
+> "O rosto de um npc de background na cena do escritorio da saude parecia estranho mas eu vi rapidamente, parecia que estava virado para o lado e para a frente ao mesmo tempo,"
+
+> "[Image #23] esse aqui mesmo, esta bem estranho"
+
+**Confirmado, entra na 2.0.2.** É o rapaz de polo verde ao fundo da festa de aniversário (`escritorio_interior_festa`): tronco para um lado e cabeça para o outro, com o olho de frente num rosto de perfil. Refazer só essa pessoa, sem mudar a composição, e conferir ampliada toda pessoa pintada nos fundos das três rotas, da cidade e dos favores.
+
+## 01/01/2027, 17h50: publicar a 2.0.2 assim que der
+
+> "Assim q terminar o q for possivel publicar a revisao"
+
+**Autorizado.** A 2.0.2 leva a tela de título, a festa da Saúde corrigida, o modo celular, as janelas e os itens pequenos da conferência. A varredura das pessoas nos fundos e a comparação de cada cena com a melhor versão não seguram a publicação: o que acharem vai para a 2.0.3.

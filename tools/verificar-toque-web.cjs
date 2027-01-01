@@ -93,7 +93,8 @@ async function verificar(browser, url, perfil, rota, pasta) {
     await toque(950, 520);
     await esperar(() => visivel('main_menu'), 'Menu inicial não abriu', null, 90);
     assert.deepEqual(await ler("result=[renpy.variant('web'),renpy.variant('touch'),renpy.variant('small')]"), [true, true, true]);
-    await centro(await ler("result=next(([f.x,f.y,f.w,f.h] for f in renpy.display.focus.focus_list if f.x is not None and getattr(f.widget,'action',None).__class__.__name__=='Start'),None)"));
+    // No toque, a ação do menu fica dentro de TituloToque.
+    await centro(await ler("result=next(([f.x,f.y,f.w,f.h] for f in renpy.display.focus.focus_list if f.x is not None and getattr(getattr(f.widget,'action',None),'quem',None)=='nav_comecar'),None)"));
     await esperar(() => visivel('curriculo_inicial'), 'O quarto não chegou ao currículo', async () => {
       if (await visivel('quarto_objetos')) {
         const alvo = await ler("result=renpy.get_screen('quarto_objetos').scope['alvo']");
@@ -128,6 +129,9 @@ async function verificar(browser, url, perfil, rota, pasta) {
       else await toque(1560, 795);
     }, 90);
     assert.deepEqual(await ler('result=[player_name,player_gender]'), ['João', 'Outro']);
+    // O último toque que avança a fala pode cair num cartaz, se o portal abrir nesse instante.
+    await pagina.waitForTimeout(600);
+    if (await ler("result=renpy.get_screen('portal_vagas').scope['vista']=='detalhe'")) await botao('portal_vagas', 'portal_detalhe_voltar');
     await botao('portal_vagas', 'portal_detalhes_' + rota);
     await botao('portal_vagas', 'portal_candidatar');
     await botao('portal_confirmacao', 'portal_motivo_usar');

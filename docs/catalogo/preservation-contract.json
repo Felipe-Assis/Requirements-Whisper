@@ -55,7 +55,7 @@
   ],
   "documents": {
     "docs/catalogo/visual-manifest.json": "69bc24beb9c25f37ca445675d86440534a2938abc1e7fb92eb3115f5104881f3",
-    "docs/catalogo/map-manifest.json": "ed2d00dd92cd7c2030fcb09c0779e27a6abe86e67aa222fa29b9b5cc5f3a44e1"
+    "docs/catalogo/map-manifest.json": "f1ae238bbe5ea4d0eb524b842b2c144d7a4d4bb3ca3bd9ac7583b4156cd24b4c"
   },
   "assets": {
     "game/audio/effects/ambiente_reuniao.ogg": "8eda93daef11f0a73f49c7fa7f3b27cb793ac525edc879bff583a8c5b15a0345",
@@ -1682,19 +1682,27 @@
     },
     "game/images/bg/escritorio_interior_festa.png": {
       "original_sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
-      "reviewed_sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
-      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
-          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
-        }
-      ],
+      "reviewed_sha256": "6919d03584c820ea2a24fe1b58c74e216d4fbaf9401b9481131bc3ba0239498f",
+      "justification": "Postura do rapaz e caneca da colega corrigidas nas pessoas ao fundo da festa. O resto do cenário continua igual.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md",
       "preserved_original": {
         "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
         "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
-      }
+      },
+      "previous_reviews": [
+        {
+          "original_sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+          "reviewed_sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
+          "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+              "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+            }
+          ]
+        }
+      ]
     },
     "game/images/bg/escritorio_interior_manha.png": {
       "original_sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
