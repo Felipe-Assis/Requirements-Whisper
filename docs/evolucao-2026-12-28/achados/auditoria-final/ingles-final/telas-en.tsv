@@ -1,0 +1,3570 @@
+1	Replay line  R
+2	Replay line. Press R.
+3	Open Notes
+4	light version in your browser
+5	full version
+6	Replay
+7	Replay line
+8	View my answers
+9	Keyboard
+10	Gamepad
+11	Advance dialogue or confirm a choice.
+12	Space
+13	Advance dialogue without picking an option.
+14	Arrow keys
+15	Move focus between controls.
+16	Esc
+17	Go back or open the game menu.
+18	Hold to skip dialogue.
+19	Toggle fast-forward.
+20	Go back to earlier lines.
+21	Skip ahead through lines you’ve seen.
+22	Hide or show the interface.
+23	Take a screenshot.
+24	Toggle {a=https://www.renpy.org/l/voicing}self-voicing{/a}.
+25	Open the accessibility menu.
+26	Left button
+27	Middle button
+28	Right button
+29	Scroll up
+30	Scroll down
+31	Right trigger\nA or bottom button
+32	Left trigger\nor left bumper
+33	Right bumper
+34	D-pad and sticks
+35	Start, Guide, B or right button
+36	Y or top button
+37	Calibrate
+38	Back to chat
+39	Back to laptop
+40	{destino} (Esc)
+41	Next
+42	Change pending. Your original plans stand until you talk to {nome}.
+43	Hide past notes
+44	Show past notes
+45	Booking takes no time or energy and doesn’t count as attending. Talk again to change plans. You pay the activity cost when you go. You can only view past plans for evenings you can’t play.
+46	Booking sets your plans. Going counts as attending and uses time and energy.
+47	Ask for the group on Thursday
+48	Cancel booking
+49	Book group study
+50	Book a class
+51	Open my notebook · no time or energy needed
+52	Booking · your pick
+53	Plans with {nome}
+54	No plans yet
+55	Attended: 
+56	Evening over · didn’t attend
+57	Booked · 
+58	 min
+59	Free time · 90 min
+60	Estimated time · one activity per evening
+61	I’d like the option of group study on Thursday
+62	Withdraw request
+63	Booking takes no time or energy. Missing an evening won’t keep you from finishing your internship.
+64	Review evenings
+65	Talk to {nome}
+66	Start week {n}
+67	{{i}}Your schedule changed. Your old plans are still on your laptop. Check your booking in the calendar and talk it over with {nome} next time you meet.{{/i}}
+68	Nothing scheduled
+69	{janela} · attended
+70	{janela} · evening over
+71	{janela} · available
+72	All handouts are in your notebook · no new notes for this class
+73	New handout for this class: {titulo}
+74	Week {n} · {dia} · campus
+75	Look around the room
+76	You attended {atividade}. The rest of the evening is yours.
+77	Tonight’s plans: {atividade}. You have to go for it to count.
+78	No plans tonight. The room’s still open if you want to rest or look things up.
+79	End the evening without going?
+80	If you go home now, you’ll be marked absent for ‘{atividade}’. You won’t spend any time or energy on it. Your internship goes on, and you can pick another day with {nome}.
+81	End the evening and go home
+82	Stay on campus
+83	Sit in on the open class again?
+84	You already have all the handouts in your notebook. Going back costs {n} min and {e} energy. You won’t get a new note.
+85	You can review the handouts and work out an idea for your internship without spending time or energy.
+86	Join the class · {n} min
+87	Review handouts · free
+88	Back to tonight’s options
+89	Review class handouts · free
+90	End the evening
+91	Leave now and you’ll be marked absent. It won’t cost time or energy.
+92	You go home with {n} min to spare.
+93	You found 1 of {total} vague words
+94	You found {achadas} of {total} vague words
+95	 and marked 1 term that isn’t vague
+96	 and marked {k} terms that aren’t vague
+97	‘{termo}’: {porque} How can you make this part testable?
+98	Walk me through it
+99	Pick another rewrite.
+100	Requirements review · ambiguity
+101	Mark the parts people could read different ways, the ones you can’t test as written. Some highlighted terms sound vague but already have definitions.
+102	Rewritten requirement
+103	Each part in brackets now has an outcome someone can check.
+104	, marked as vague
+105	, unmarked
+106	Selected: 
+107	Nothing marked yet.
+108	‘{termo}’ isn’t vague: 
+109	One vague phrase left. Read the requirement again, mark it and check again.
+110	{n} vague phrases left. Read the requirement again, mark them and check again.
+111	[[{termo}] · vague (just revealed): 
+112	[[{termo}] · vague (you marked it): 
+113	Now take one part at a time and choose how to make it testable.
+114	Shows a solution and finishes this challenge so you can move on.
+115	Check
+116	Use the arrows to pick a term and Enter to mark or unmark it.
+117	Mother’s name
+118	CPF
+119	Record
+120	Reports
+121	SGC
+122	‘ok’
+123	Reopen ticket
+124	Agent: 
+125	Look up
+126	Requester
+127	Agent
+128	R$ 60
+129	another bill
+130	of {n}. Missing: {nomes}
+131	of {n} bills
+132	every Thursday
+133	typed over
+134	next bill
+135	not just a number
+136	left out of sum
+137	empty
+138	Another bill
+139	Adds up all four bills.
+140	Adds up all five bills.
+141	Adds up: {nomes}.
+142	No numbers to add up.
+143	{conta} is on row {n} and didn’t make it in.
+144	Skips ‘{valor}’ because it’s more than a number.
+145	A fifth bill wouldn’t count.
+146	And there’s a row ready for the next one.
+147	Counts rows with numbers.
+148	Missing: {nomes}.
+149	Empty cell.
+150	Eight people every Thursday.
+151	Someone typed 60 over the formula. Next month it’ll still say 60.
+152	Divides the total by the head count in cell B9.
+153	There’s something else in with the number. The sum skips this row.
+154	No number here. The sum skips this row.
+155	Spare row for the next thing someone forgets.
+156	One more bill this month.
+157	Nobody’s entered {conta} yet.
+158	Guto added this row later, when the gas ran out halfway through making split pea soup.
+159	This month’s bill for {conta}, in reais.
+160	✓ The spreadsheet matches the paper copy.
+161	Same total, but there’s one more bill on paper.
+162	Same total, different bills.
+163	It matches, but someone typed in 60.
+164	The spreadsheet says {total} and {cada}.
+165	Back to 50. This is where I’d lose track.
+166	The gas! I put that row at the bottom to keep things tidy.
+167	Matches the paper copy. And there’s room for another bill without changing a thing.
+168	Now the sum goes down to row {n}. The total is {total}.
+169	It says 60 with a total of {total}. Next month it’ll still say 60.
+170	Took it out. Now it’s doing the math again. It comes to {cada}.
+171	Turn off the check and it’ll take anything again.
+172	Now it’s flagging what was already there. Still to fix: {conta}.
+173	Now it won’t take words anymore.
+174	Rejected. {cel} only takes numbers.
+175	Too big. Enter up to 99,999.99 with at most two decimal places.
+176	Cleared. A missing bill changes the total too. It’s now {total}.
+177	Already empty. The total is still {total}.
+178	It took the entry but didn’t add it in. The total is now {total}.
+179	Entered {valor} on row {n}, but the sum stops at row {ate}. The total is still {total}.
+180	Entered {valor}. The total is now {total}.
+181	Thursday soup
+182	Made by Guto. Anyone who eats the soup can edit this.
+183	Practice copy
+184	Read first
+185	Bill
+186	Grand total
+187	Bills included
+188	Each person pays
+189	Amount
+190	Cell {cel}: {valor}
+191	Note
+192	Let us know by Tuesday and you don’t pay that month.
+193	Example: 480 split six ways comes to 80 each.
+194	Enter in {cel}:
+195	decimal point
+196	Brazilian reais
+197	Delete last letter
+198	House Bills
+199	Enter amount in {cel}
+200	Tap a bill to enter an amount. You can only change the formula on your laptop.
+201	These are the actual bills. Open the copy to try out an amount.
+202	Where the sum stops
+203	Row {n}
+204	Shortcut
+205	Undo the typed-in 60
+206	Type 60 over the formula
+207	Give notice by Tuesday to sit out this month’s split.
+208	✓ Column B only takes numbers
+209	○ Column B takes anything
+210	We made the rule after two people missed dinner in one month. One told us on Sunday, the other on Thursday with the soup already served.
+211	With the rule and the example, nobody has to call Guto halfway through dinner.
+212	These are the actual bills. Try things out in the copy. It starts with the original mistake.
+213	Open practice copy
+214	On paper
+215	Beta
+216	After the fix with {nome}, use {v}.
+217	1.0
+218	1.0 with Delete disabled
+219	, {n} of {total} identical
+220	Start over
+221	no signal
+222	Delete
+223	New expense
+224	My classes
+225	Registrar’s notices
+226	Password and sign-ins
+227	Design and Society
+228	Thursday, 10 am
+229	Study room
+230	Elective. Two short cases on the exam. It’s open book, so bring your own summaries.
+231	Open class
+232	Guest speakers
+233	Wednesday, 6 pm
+234	One handout per session. Attendance counts. No grades.
+235	My usual one with a number at the end
+236	Rejected. Anyone who copied the old one will try that first.
+237	My name and birth year
+238	Rejected. That’s on your enrollment form.
+239	Four unrelated words
+240	Accepted. It’s long, it’s new and you don’t use it anywhere else.
+241	end of week 7
+242	Passwords stolen. Change yours
+243	42 people entered their passwords on a fake page linked to a code posted in the campus cafeteria. Someone used those passwords to copy names, phone numbers, CPFs and photos from enrollment forms. We signed everyone out. We can’t take back what they copied.
+244	week 5, Saturday
+245	The registrar doesn’t cancel enrollment by poster
+246	Questions? Come to the desk between 9 am and 6 pm. We’ve taken down a poster we didn’t put up.
+247	week 4, Monday
+248	Design and Society: open-book exam
+249	A note from Professor {nome}. Keep your papers to a minimum. The desks are small.
+250	Check each letter
+251	{b}This portal{/b}
+252	{b}The poster on the board{/b}
+253	There’s an extra {b}i{/b} in ‘universidade’. Easy to miss if you’re in a hurry.
+254	The registrar doesn’t ask for your CPF or password on a poster.
+255	Read the whole address before you enter your password. It tells you who owns the page.
+256	Open
+257	haven’t seen it yet
+258	in your notebook
+259	{b}Project building, ground floor.{/b} Find your way with Map on your phone.
+260	Completed
+261	Software Engineering. You can still access the materials.
+262	{b}You’ve already changed your password.{/b}
+263	Change your password even if you didn’t scan the code.
+264	View password and sign-ins
+265	Change my password
+266	Compare the two addresses
+267	No photo
+268	ends in 27
+269	hidden. Only shown at the registrar’s desk
+270	you didn’t submit one
+271	{b}These are the four details copied from other students’ forms.{/b} Yours wasn’t one of them.
+272	To correct your details, visit the desk between 9 am and 6 pm.
+273	This phone
+274	This laptop
+275	Your laptop
+276	Your phone
+277	{b}✓ Password changed.{/b} Only one device is still signed in: [aqui].
+278	{b}Your password predates the theft.{/b} Change it now. We’ll sign you out everywhere else.
+279	What’s your new password?
+280	Your password hasn’t changed this semester.
+281	now
+282	Signed in
+283	before the notice
+284	today, 12:10 pm
+285	Signed out by the registrar
+286	Sign in with a passkey
+287	Your device only sends the key to the real address. The fake page can ask, but it gets nothing.
+288	{b}✓ Passkey created.{/b} Next time you can sign in without typing your password.
+289	Create passkey
+290	change your password
+291	official address
+292	Close comparison
+293	Check the address
+294	Signed in as {nome}
+295	Student Portal
+296	Registrar’s desk\n9 am to 6 pm
+297	Map of what only one person knew
+298	Tales of SGC: Tia Neide
+299	The North hour
+300	TRG_FECHA_SENHA_72H: how it started and why
+301	How to install Compasso
+302	new team members
+303	unanswered password reset ticket
+304	report for the northern branches
+305	anyone who likes a good story
+306	the whole team
+307	Request repository access.
+308	Set up access to the test database.
+309	Download the dependencies.
+310	Run the tests.
+311	5. Set the environment variable. It comes from a file that used to exist only on {kaua}’s machine. We’ve included the filename and an example.
+312	6. Open the lookup screen. You’ll see a sample ticket.
+313	What it does
+314	Closes password tickets after 72 hours with no reply. About 300 a week.
+315	When and why it started
+316	March 2013. A strike, the service desk at half strength and over 3,000 tickets waiting.
+317	Where it runs
+318	In the database, as an hourly job. It logs the moment the 72 hours are up. You won’t find it on any screen.
+319	What changed later
+320	Week 3: We agreed to log a standard description with ‘system’ as the author. Week 6: Coded and tested.
+321	Week 3: We agreed to log a standard description with ‘system’ as the author. Still needs coding.
+322	What might break if you change it
+323	The password queue, the board’s monthly report and the North hour.
+324	Who knows more
+325	{jorge}. And you, since week {n}.
+326	Automatically closes password tickets after 72 hours with no reply.
+327	It started in March 2013 after a strike. The service desk was at half strength and the password queue had topped 3,000 tickets. {jorge} wrote it on a Thursday, tested it on Tia Neide’s server and rolled it out on Friday. It was supposed to be temporary.
+328	{b}Decision by {rosangela}, week 3:{/b}
+329	{b}Decision by {rosangela}:{/b}
+330	keep the routine. The Resolution field will read ‘Closed automatically after 72 h with no reply from the requester’, with ‘system’ as the author.
+331	Coded and tested in week 6.
+332	Still a proposal. Nobody’s coded it yet. For now the routine closes the ticket and leaves Resolution blank.
+333	The report says 73 hours when the rule says 72. The routine logs the closing time in Brasília time. If the 72 hours are up at 10 am in Manaus, it logs 11 am, Rio time.
+334	Confirmed by a test in week 6. We logged the issue and left the fix for the next round.
+335	The report says 73 hours when the rule says 72. Nobody’s proved why.
+336	{b}What {jorge} suspects:{/b} Ever since the server switch in 2014, the routine may have been logging closures in Brasília time. Manaus is an hour behind.
+337	73 h
+338	72 h, uses Brasília time
+339	{b}Who decides:{/b}
+340	open question for {rosangela}, who runs the service desk.
+341	to be decided
+342	The oldest server on the floor has a person’s name. {jorge} tells the story.
+343	{b}Still to write:{/b} where the rack is, what runs on it and who to call if it goes down.
+344	Topic
+345	What breaks
+346	Backup person
+347	HR integration
+348	Locking out former employees
+349	Reports and the backup on Tia Neide
+350	The board meeting on the first of every month
+351	Holidays and deadlines
+352	Ticket deadlines over New Year’s
+353	72-hour routine
+354	The password queue
+355	{b}You{/b}
+356	{jorge} reviews one topic a week through March.
+357	{nome} and you
+358	added step 5, which had only been on his machine since March
+359	wrote down what the test showed
+360	rewrote the page around six questions
+361	created the page with the date and reason {nome} gave
+362	recorded the decision by {nome} and the exception
+363	started the page with the decision by {nome} and the exception
+364	you
+365	typed up the notes on cause, impact and ownership
+366	recorded the tale with {nome} and made the page
+367	made the list and assigned a backup to each topic
+368	The next person to join spent a whole afternoon stuck here. Now it’s in writing.
+369	Five years from now someone’s going to want to turn this off on a Friday afternoon. Read this first.
+370	Thanks. Now the date on the copy matches the document.
+371	✓ You added the date
+372	The date’s on the exception document. Someone just forgot to copy it here.
+373	Fill in week 3
+374	Put it off and it’ll be one more rule only {nome} knows.
+375	‘To be decided’ beats a joke. At least someone will ask who.
+376	✓ Question sent
+377	Ask {nome}
+378	Funny, but useless. Nobody knows what to do with it.
+379	In 2008 I was SGC. Now I’m just one of the authors. Better that way.
+380	A line in the margin marks the new text.
+381	Password reset ticket
+382	Proposal: how the ticket will look
+383	Opened in Manaus. The 72 hours were up at 10 am local time. SGC logged 11 am, Rio time.
+384	Closed the moment the 72 hours were up.
+385	Status: Resolved. Author: system.
+386	Resolution: Closed automatically after 72 h with no reply from the requester.
+387	Back to page
+388	View a ticket this routine closed
+389	Preview the closed ticket
+390	Story by {b}[quem]{/b}. Last edit by {b}[ultimo]{/b}, [quando].
+391	Applies to: [vale].
+392	Page discussion
+393	Finish it on your laptop.
+394	Pages that link here
+395	1 page
+396	{n} pages
+397	nothing pending
+398	{n} pending
+399	Service desk wiki
+400	incomplete
+401	Nobody’s written anything here yet.
+402	FIELD NOTES
+403	What I’m taking away today
+404	Your records are still on the laptop in your backpack.
+405	Cycle board
+406	Extra capacity: {n} of {total} slots filled
+407	The plan sets aside time for work. The workbench cases show what actually happened.
+408	Deferring work keeps us within two slots. Listing an item outside the cycle here doesn’t mean we built it.
+409	Agreed definition of done: canceling deletion keeps R$ 100 intact and the Delete button has an accessible name. The test below covers only the cases listed.
+410	Ready for development
+411	Outside this cycle
+412	No cards in this column.
+413	Workbench evidence
+414	Revision {n}
+415	 · passed the test
+416	 · failed the test
+417	No cases run for this revision and sample.
+418	Local tests don’t prove the app is in stores or connects to a bank.
+419	Current app features / workbench sample
+420	Name entered
+421	Demo ID: 
+422	ID pending
+423	Record from this attempt
+424	Registration · steps and records
+425	Revision {n} · fictional samples
+426	Selected sequence
+427	CPF pending: team confirmed the alternative
+428	CPF pending: alternative still unconfirmed
+429	Before the attempt
+430	After the attempt
+431	{n} records in the copy
+432	Saved in error. The record was still there after the refusal.
+433	Earlier records preserved. This result applies only to the case shown.
+434	No valid attempt selected for this revision yet. Run a workbench case to compare records. If you change the flow or the CPF agreement, test again.
+435	Rule and event timeline
+436	RN-07: After 72 h with no reply, the routine can resolve a password reset ticket with a standard description and system as the author. This SLA doesn’t apply to all tickets.
+437	Before and after: the events below are for the sample and revision shown. Reopening adds an event and keeps the previous resolution. Delivery uses a separate copy.
+438	Compasso / revision {n} · {mudanca}
+439	Case matching the current sample: 
+440	Status mismatch: SGC — {interno}, portal — {publico}.
+441	Before the test
+442	After / public view
+443	No tickets logged in this copy.
+444	No case matches the current change and sample yet. Run a workbench case to compare before and after.
+445	User feedback / separate copy
+446	This view shows what the workbench published. Picking a change without running the case leaves tickets as they are.
+447	Project artifact
+448	Back to laptop (Esc)
+449	Current save · view without changing your work
+450	Ticket #
+451	This tool isn’t available yet on this route.
+452	‘On the computer, the color’s separate from the drawing. Mess up and your lines are still fine.’
+453	‘Here you can edit the finished picture. Add a filter, crop it, put a frame on it.’
+454	‘Pick a part of the drawing from the list first.’
+455	‘Flip it like that and my signature comes out backwards. Crop out my signature first, then flip it.’
+456	Readable lettering
+457	Paint
+458	Digital art
+459	Editing
+460	Add a drop of {cor}
+461	Brush color: {cor}
+462	Rinse bowl
+463	Save color
+464	Use {cor}
+465	Remove gradient
+466	Gradient: save this as the second color
+467	Gradient direction
+468	Top to bottom
+469	Side to side
+470	From the center
+471	Tool
+472	Bucket
+473	Brush
+474	Eraser
+475	Eyedropper
+476	Paint type
+477	Watercolor
+478	Acrylic
+479	Flat color
+480	Brush size
+481	Stay inside the lines
+482	Layer
+483	Color
+484	Light and shade
+485	Blend mode
+486	Multiply
+487	Overlay
+488	Layer opacity
+489	Pencil opacity
+490	Paint by section
+491	Fill section
+492	Clear section
+493	Clear layer
+494	Arrows to move, Enter to paint, Tab to exit
+495	Keyboard brush
+496	Redo
+497	Compare with her drawing
+498	Filter
+499	Two colors
+500	Sepia
+501	Line art only
+502	Pixel
+503	Brightness
+504	Contrast
+505	Saturation
+506	Crop
+507	Full image
+508	Square
+509	Top only
+510	Close-up
+511	Frame
+512	No frame
+513	Thin
+514	Current color
+515	Rotate
+516	Flip
+517	Reset
+518	Text on image
+519	Text on image. Press Enter to type.
+520	Joice’s studio
+521	Paint over Joice’s pencil sketch and make a piece for the catalog. Her original stays intact.
+522	Pick a paint and click part of the drawing. Add two drops to mix colors. Once you like it, make your piece.
+523	{peca} made the catalog! That’s {n} so far.
+524	What’ll it be?
+525	Font
+526	Title
+527	Piece title. Press Enter to type.
+528	Make the piece
+529	Challenge
+530	Free mode
+531	Client request
+532	Just three colors
+533	Save and exit · Esc
+534	Leave with Joice · Esc
+535	{nome}, drawn by Joice. To paint without a mouse, use the section list or keyboard brush.
+536	No paper
+537	Dinner plate
+538	Soup plate
+539	Bowl
+540	Glass
+541	Pot
+542	Container
+543	Lid
+544	Baking pan
+545	Through the ceiling!
+546	Up to the roof!
+547	In the clouds!
+548	Hi, moon!
+549	Room for|One More
+550	Drag or use ◄ ►.|Then drop
+551	Tap or press Space|to drop
+552	Space drops, Up swaps, P or Esc pauses.
+553	Left and right arrows to move.
+554	Guests are here. %s still standing.
+555	Three broken. Guests are on their own.
+556	Matches
+557	%s of %s
+558	Best streak
+559	Containers with lids
+560	Breaks
+561	Now for the real dishes.
+562	When the stack leans, drop the next piece a little to the other side.
+563	Two matches in a row beat four loose pieces.
+564	Save a wide piece for after the glass.
+565	right
+566	left
+567	Perfect pair!
+568	A match! ×%s
+569	A match!
+570	Line up the centers to match|and score more for streaks
+571	Leaning right.|Balance it with the next piece on the other side
+572	Leaning left.|Balance it with the next piece on the other side
+573	Crack!
+574	There go %s!
+575	One piece fell.
+576	%s pieces fell.
+577	Break %s of 3.
+578	Now: %s.
+579	Last piece!|It drops on its own in %s seconds
+580	Handles are heavy. Adjust a little
+581	Glasses make a shaky base.|Swap to save for later
+582	Put a lid on that container
+583	, handle to the %s
+584	Stack leaning %s.
+585	Stack steady.
+586	%s left.
+587	Your tallest stack
+588	About to tip right ►
+589	Swaying right ►
+590	◄ About to tip left
+591	◄ Swaying left
+592	You beat %s!
+593	%s scored %s
+594	They’re here!
+595	Time’s up
+596	Last piece
+597	Almost here! %s
+598	%s s
+599	%s left
+600	breaks
+601	No caption
+602	, selected
+603	Back to scene
+604	Zoom out
+605	Zoom in
+606	Take photo
+607	Rotate to landscape
+608	Rotate to portrait
+609	Photos · %d
+610	Scan code
+611	Drag or use the arrows to aim. Pinch, scroll or use + and − to zoom.
+612	A opens Photos. F changes filters. V rotates. Enter takes a photo. Esc goes back.
+613	A opens Photos. L scans a code. F changes filters. V rotates. Enter takes a photo. Esc goes back.
+614	Add a caption?
+615	Caption
+616	Write
+617	%d of 40
+618	Take another
+619	No caption? That’s fine. Date and location go in automatically.
+620	Back to photos
+621	Open camera
+622	Your photos
+623	Scenes
+624	Illustrations you’ve seen will show up here.
+625	Illustrated scene
+626	%d of %d · This save only
+627	Open the camera to take your first photo.
+628	Which photo goes?
+629	%d of %d
+630	Back to camera
+631	Week %d
+632	Delete this photo from the album?
+633	Delete photo
+634	Show %s
+635	Delete
+636	Replace this photo?
+637	Aterro Cup
+638	Four teams · three rounds · community-run
+639	Rules
+640	Test workbench · no real applications
+641	Submit application → received → Danilo checks → confirmed or waitlisted. Pending applications don’t take a spot.
+642	complete applications in order of arrival, through any channel
+643	submission window and documented draw
+644	Selected policy: [politica]
+645	Demo application · all IDs below are made up
+646	Adults on the roster
+647	In person · Danilo logs it
+648	Duplicate player: yes
+649	Duplicate player: no
+650	Submit test application
+651	Check application with Danilo
+652	Danilo confirms the test spot
+653	Simulate the deadline and documented draw
+654	Example with five verified applications. Test draw order: B, D, A, C, E. No real players in this draw.
+655	{n} adults · channel {c} · checked by Danilo
+656	Fix: 
+657	Quick cases · ready-made examples
+658	Run this case
+659	Ask Danilo to check with me
+660	Check: 
+661	No cases run yet. Check one or ask for help. Just looking at the page won’t log a test.
+662	Booking: 2–3 pm · 20 min per game + 10 min to switch
+663	Test data · R1: Amendoeiras × Maré Alta at 2 pm
+664	Trilhos × Palmeiras: [horario]
+665	2 pm · reproduce conflict
+666	2:30 pm · check booking with Tomás
+667	3 pm · suggest a time outside the booking
+668	Just swap team order
+669	Conflict: two games on the same field at the same time. Swapping the teams won’t give you another field.
+670	Pending: 3 pm is outside the booking. Don’t post it as confirmed.
+671	No overlap. The second game starts at 2:30 pm, within the booking.
+672	R{r} · Saturday of week {s} · {a} × {b} · {h}
+673	No scores yet. Test data can’t decide the champion.
+674	The organizers updated this outside your meeting. Your step is still open.
+675	Public version: [versao]
+676	Maintenance changed the booking. Tomás confirmed a new slot. Renato’s checking that the teams got the news.
+677	Round 2 · v1: 2 pm / 2:30 pm → v2: {a} / {b}
+678	Reason: maintenance. Tomás confirmed the field. Renato checks each team got the message. That doesn’t count as attendance.
+679	unconfirmed
+680	notified · Renato confirmed the conversation
+681	Go back to 4 and 4:30 pm as Tomás suggested
+682	Check with Renato through the team’s channel
+683	Wait for a reply and save proposal
+684	Let Renato finish confirming
+685	Have the organizers post the update
+686	Replaced by v2
+687	Public
+688	v{v} · {estado} · {motivo}
+689	Hand over the checked version for the organizers to open
+690	Hand over the draft for a final review
+691	Save draft and exit
+692	You’ve already started. Picking up where you left off won’t cost extra.
+693	Talk about the cup · no new task
+694	Read cup messages · no new task
+695	Who plays
+696	Five on the field. Teams bring five to eight adults. Nobody plays for two teams.
+697	Points
+698	Win 3, draw 1, loss 0. Ties go to goal difference, then goals scored.
+699	Spot
+700	Applying doesn’t guarantee a spot. Danilo checks applications, Tomás confirms the field and Renato gets the word out.
+701	Lead with the time
+702	Moved from two to four.
+703	Lead with the reason
+704	Maintenance needs the field earlier.
+705	Moved from two to four thirty.
+706	Renato’s keeping the notices.
+707	Round three on Saturday
+708	We’ve got the field again at 2 pm.
+709	This schedule has been replaced
+710	Use the new schedule, with games at 4 and 4:30 pm. Check your kickoff time.
+711	The round starts at 4 pm
+712	Maintenance needs the field earlier. Check each game time below.
+713	Organizers only
+714	Maintenance asked for the field at 2 pm. The new times still don’t fit the booking.
+715	Maintenance asked for the field at 2 pm. The game order changed. All four teams still need to hear.
+716	Maintenance asked for the field at 2 pm. Three teams agreed to 4 pm. Still waiting on Palmeiras.
+717	Maintenance asked for the field at 2 pm. All four teams agreed to 4 pm. Ready to post.
+718	Round two on Saturday
+719	2 and 2:30 pm, just like round one.
+720	Schedule posted
+721	The second game is at 2:30 pm. The first version listed 2 pm twice.
+722	was 
+723	{a} and {b} at {h}.
+724	Used to be at {h}.
+725	confirmed
+726	needs notifying
+727	no reply
+728	Four spots
+729	Get five to eight adults together. You don’t have to study here.
+730	✓ Application received
+731	Received doesn’t mean confirmed. Danilo checks and Renato lets you know.
+732	Submit application
+733	Organizers’ preview: applications here are still for testing.
+734	What changed
+735	This button used to say {s}Secure a spot{/s}. Five applications came in for four spots.
+736	Who gets in: complete applications in order of arrival, on paper or online.
+737	Who gets in: a documented draw after the deadline.
+738	Six games, three Saturdays
+739	Round three was last Saturday at 2 pm. Open Rounds to see all six games.
+740	View rounds
+741	Back to current schedule
+742	View previous schedule
+743	No schedule yet
+744	We’ll post the schedule once all four teams are confirmed.
+745	Round {n}
+746	over
+747	this Saturday
+748	coming up
+749	Four teams, three Saturdays
+750	Saturday
+751	Registration
+752	Rounds
+753	Rules
+754	Saturday, just one field
+755	Maintenance
+756	Tomás’s booking
+757	at the same time
+758	Schedule {a} and {b} for
+759	I talked to all four. They each read both times back to me. Now I can mark them as notified.
+760	I talked to the person in charge. They read both times back to me. Now I can mark them as notified.
+761	I’m keeping the notices for all three rounds.
+762	This is the schedule that’s up. Let’s talk before we change it.
+763	Who knows the new time
+764	Ask Renato to call
+765	What this change affects
+766	2 pm booking
+767	Maintenance got it
+768	First schedule
+769	Stands until the update goes up
+770	Photos of the old schedule
+771	Anyone going by the photo will show up at 2 pm
+772	How the notice starts
+773	One game at a time, within the booking
+774	All set
+775	Times still need fixing
+776	All four teams know
+777	Still waiting on Palmeiras
+778	All four need to hear
+779	Opening line
+780	Still to choose
+781	All set. Renato will post it with the three of you at the Aterro table by Saturday.
+782	The public page hasn’t changed. The first schedule still stands.
+783	What to check before posting
+784	One game at a time
+785	Both at 2 pm
+786	Within the booking
+787	2 to 3 pm
+788	Rules tested
+789	{n} cases left to check with Danilo
+790	Danilo checked all ten cases
+791	Twenty minutes to play and ten to switch. Two games fill the hour.
+792	Your draft is saved. The four of you post it together at the Aterro table.
+793	What’s gone live
+794	First schedule, 2 and 2:30 pm
+795	Replaced in week 6
+796	Second schedule, 4 and 4:30 pm
+797	Applies to round two
+798	In effect
+799	Handled by
+800	Post {n}
+801	Danilo, Tomás, Renato and you
+802	Danilo, Tomás and Renato
+803	All rounds
+804	Week {s}, {h}: {a} and {b}
+805	A test application
+806	How many adults on the roster
+807	✓ Someone already plays for another team
+808	○ Someone already plays for another team
+809	✓ Fifth application
+810	○ Fifth application
+811	Too few players. It stays pending and doesn’t take a spot. I’ll tell them what’s missing.
+812	More than eight. It stays pending until the team picks who’s coming.
+813	Nobody plays for two teams. It stays pending until the teams sort it out.
+814	Complete, but all four spots are taken. It goes on the waiting list and we keep the receipt.
+815	Complete. It goes into the draw with the others after the deadline.
+816	Complete. Now I confirm the spot and Renato lets them know.
+817	What we’ve agreed on
+818	The button
+819	From ‘Secure a spot’ to ‘Submit application’
+820	Still says ‘Secure a spot’
+821	Who gets in
+822	Complete applications in order of arrival
+823	Draw after the deadline
+824	To be agreed
+825	Who does what
+826	Confirms the field
+827	Checks applications
+828	Renato
+829	Notifies the teams
+830	What’s left
+831	Build the schedule and try to break the page at the Aterro table by week 5.
+832	Organizers’ table. Applications
+833	Organizers’ table. Round one
+834	Organizers’ table. Round two
+835	Organizers’ table. Round three
+836	Saturday, 4 and 4:30 pm
+837	Aterro Cup, round two
+838	Shopping list
+839	{dia}, {janela}
+840	Notes
+841	Schedule
+842	Wiki
+843	Mini-games
+844	Portal
+845	Player
+846	The 72-hour page is on the wiki
+847	Saturday, games at 4 and 4:30 pm
+848	Put phone away
+849	Notice: 
+850	{nome} liked your message
+851	You liked this. Undo like
+852	Like the message from {nome}
+853	Call back
+854	Today’s not a good day to call. You can talk to her later.
+855	A ship crosses the silence
+856	Signals at the observatory
+857	The aurora answers · end
+858	The messenger crosses the suspended walkway
+859	The plant guardian opens the way
+860	The garden city emerges from the mist · end
+861	The technician finds the fault in the ring
+862	The drone repairs the garden’s irrigation system
+863	Hours later, the garden is thriving again, in step with the city lights · end
+864	Next frame
+865	End screening
+866	Tide of Stars · a ship crosses the silence
+867	Tide of Stars · signals at the observatory
+868	Tide of Stars · the aurora answers · end of presentation
+869	When the Street Wakes Up · the gate rolls up
+870	Hands spread a tablecloth
+871	The fruit stand starts its day
+872	The bus turns the corner · end of the 12-minute print · edited by Rita
+873	This way the whole sail fits. There’s a dark bar, but you get the full picture.
+874	It looks huge from the back. But the tip of the sail goes offscreen.
+875	You see the whole cross on the dome, and the boots stay on the ground.
+876	She looks closer. You lose the tip of the cross on the dome and almost all the ground.
+877	You can see the entire bottom edge of the star chart.
+878	The aurora fills the screen. You lose the bottom edge of the chart and a bit of sky.
+879	Bigger, no bars. You lose the very top and bottom.
+880	Everything in the print fits.
+881	Selected
+882	Offscreen
+883	Full image
+884	Bars on the sides. Nothing cut off.
+885	Fill screen
+886	No bars. Top and bottom cut off.
+887	The screen’s wider than the print. I can show it all with bars or fill the screen and trim the top and bottom.
+888	Frame {} of {}
+889	Use for Tide of Stars and alternate screenings
+890	Go back without changes
+891	Prototype by [NOME_CO_DEV] · sample data
+892	Staging · sample from the last workbench run
+893	Staging · ticket before the change
+894	Staging · rule active on server
+895	nobody yet
+896	Status: 
+897	Internal view: 
+898	Requester: 
+899	Recorded resolution
+900	Empty.
+901	Test ticket, three spaces in description: 
+902	rejected, stays 
+903	accepted, becomes 
+904	Timeline
+905	on the screen shown
+906	Audit trail · Staging
+907	#48215 · Password reset
+908	Author · 
+909	Who can read the audit trail
+910	Supervisor
+911	Admin
+912	All departments
+913	Own department
+914	No access
+915	Staging · sample ticket
+916	Password reset by phone
+917	Status: Awaiting confirmation
+918	Opened at 3:38 am · call the on-call team at 3:53 am
+919	Wait time: counted separately from handling time
+920	To change the password
+921	1. Call the number on file
+922	2. Or confirm with the manager
+923	3. No confirmation? Don’t change it. Call the on-call team
+924	Rollback A
+925	Rollback B
+926	Pause and restore
+927	Revert to the 11:30 pm copy
+928	Delete rows tagged E-0618
+929	Pause the 72 h routine and restore
+930	Seen in the log
+931	Reported by message
+932	In the change window runbook
+933	No rehearsal on this copy. The log has no time or rows.
+934	You didn’t open this log entry. Read it to get a result to compare.
+935	Time: [col['minutos']] min
+936	Time: missing from message
+937	Rows from the 72 h routine
+938	All still there, with ‘system’ as the author.
+939	All gone along with the loaded data.
+940	Some went missing along with the loaded data.
+941	Source: the log [NOME_CO_QUALIDADE] projected on Wednesday while you were in the room.
+942	Source: the log that reached the laptop of [NOME_CO_LEGADO] while you were at the table.
+943	Rehearsal log · production copy · Wednesday, 10:30 pm
+944	This save has no log from Wednesday’s rehearsal. There’s nothing to compare. The change window follows the approved runbook.
+945	Source: the message from [NOME_CO_QUALIDADE]. You missed the rehearsal. Anything she left out is still open.
+946	Comparing all three rollbacks
+947	Compare with the other rollbacks
+948	Continue the change window
+949	Requester view · Saturday report from production
+950	Ticket history
+951	Previous resolution: 
+952	Reason: 
+953	Selected. Tap another to swap
+954	arrived {h} · {p}
+955	due {h}
+956	due the next day
+957	ends {h} · {m} min late
+958	ends {h} · on time
+959	By arrival
+960	By priority
+961	Priority and deadline
+962	Service desk TV · Saturday 8:15 am · sample, no real tickets
+963	Tap one card and then another to swap them. Before and After move one spot.
+964	Late: {ids}.
+965	Same order as rule {r}.
+966	All on time.
+967	Back to the rules we discussed
+968	Keep this order
+969	All set
+970	Acceptance criteria
+971	{a} of {b}
+972	Missing
+973	Failed
+974	Log copied. Entries won’t disappear now
+975	Log: 6 entries max. Oldest drops off
+976	(new)
+977	unread
+978	Someone needs to go to the Archive to read it.
+979	Contacts the intruder’s copied: {n} of the company’s 6,000. While inside, the intruder copies 300 per round.
+980	{nome} is here.
+981	awaiting orders
+982	Who goes where?
+983	selected
+984	already assigned
+985	waiting
+986	Send both into action
+987	Give the order
+988	Power back on and continue
+989	Pick a place for someone
+990	Go back one round
+991	Thursday, 7:15 am. Compasso office.
+992	Someone’s in Edson’s account
+993	Edson’s a field technician. He’s out on a call, nowhere near a computer. Yet his account is copying company contacts. Someone called in the middle of the night pretending to be him and got a new password.
+994	You’re the intern.
+995	{kaua} is next to you and {jorge} is on the phone. They’ll follow your orders. Send each one somewhere and tell them to act. Each round takes five minutes in the story. The intruder gets a turn too. Take all the time you need to think.
+996	An acceptance criterion is a statement you can check. The list beside the game ticks itself off. If you’d rather skip the game, the story will tell you how it went.
+997	Activity complete
+998	What happened
+999	What to remember
+1000	Changing the password alone would’ve left the intruder inside. Ending the session alone would’ve let them back in. You needed both. And before you turn anything off, save the log.
+1001	How you did
+1002	What stuck with you
+1003	Saved on your laptop:
+1004	Achievement:
+1005	Your first try counts. Playing again won’t erase or change what’s on record.
+1006	Continue the story
+1007	Play again
+1008	Project
+1009	finishing another drawing
+1010	{v}/10
+1011	friendship {v} out of 10
+1012	strong bond
+1013	{nome}, unavailable now. View chat history.
+1014	{nome}, unavailable now
+1015	Unavailable now. You can reread the chat but can’t send a message.
+1016	Available
+1017	View history
+1018	Strong bond
+1019	GranaGo · demo
+1020	Kanban note
+1021	1.0 · Wednesday
+1022	Source
+1023	Material from the team. These numbers weren’t measured in your save.
+1024	GranaGo · team dashboard
+1025	Available print
+1026	When the Street Wakes Up · 12 minutes. The longer print never arrived.
+1027	Program
+1028	Story circle. The street photo is a still, separate from the ending.
+1029	12-minute film, then a break after the credits and a separate clip approved by Rita and Ademar.
+1030	Proposed screening with discussion. Clip approval pending. Don’t announce it as confirmed.
+1031	Short version. The film ends with the bus. Ademar’s coming to watch.
+1032	Poster in progress. Format still undecided.
+1033	Program as shown, kept in the lobby.
+1034	Screening prep. Viewing this doesn’t record a screening.
+1035	Film club program
+1036	Joice’s fabric scrap on the reserved table. Compare the fold. The studio’s still in charge of the machines.
+1037	Simplified version without the cutout. The piece still belongs to Joice.
+1038	Same piece as week 3, before revision. Nina’s account doesn’t give permission for another fitting or photo.
+1039	Materials
+1040	Selected format
+1041	Smaller, finished version.
+1042	Prototype with stated limits.
+1043	Showcase without judging.
+1044	Study of Joice’s piece
+1045	Guided session
+1046	Aline set aside paper and glue. Return the key before leaving.
+1047	They made notebooks in the morning. Davi couldn’t stay, so there was no extra afternoon workshop.
+1048	Smaller morning workshop. Stamps put away for another date, still to be set.
+1049	No report from Aline yet. Don’t assume the planned sessions took place.
+1050	Report
+1051	Participation
+1052	Hearing the report doesn’t count as attending Saturday’s workshop.
+1053	Notebooks, 10 am–noon. Stamps, 2–4 pm, awaiting Davi’s confirmation.
+1054	Notebooks, 10 am–noon. Stamps another day.
+1055	Aline confirmed the morning. Rosa confirmed she can help from 10 am to noon. Davi hasn’t confirmed the afternoon yet.
+1056	Calendar
+1057	Revision handed to Aline. Workshop still to come.
+1058	Draft. The confirmed notice still stands.
+1059	Suggested materials
+1060	Illustration of the plan. The afternoon still needs confirmation. This doesn’t record a completed workshop.
+1061	Centro Pontes · workshop
+1062	View: 
+1063	View materials for this scene
+1064	Examine the window series
+1065	Cycle board\nNo plan recorded yet.
+1066	Ready for development\n
+1067	\n\nOutside this cycle\n
+1068	\n\nCurrent workbench cases: 
+1069	GranaGo\nNo revisions added to the demo yet.
+1070	Preview · test data\n
+1071	\n\nSample total: 
+1072	Preview · test data
+1073	Undo last change
+1074	GranaGo prototype
+1075	When the Street Wakes Up\n12 minutes
+1076	Story circle\nNo date for the longer cut
+1077	Screening with discussion\nClip approved
+1078	Screening with discussion\nAwaiting approval
+1079	Film club\nProgram in the works
+1080	Promotional image\nProgram to be confirmed
+1081	♥ Ask her out
+1082	Date set: {p}, {h}.
+1083	You can invite her again when she’s free to answer.
+1084	You agreed to stay friends and keep in touch.
+1085	You can ask Joice out in your phone chat. It’s up to you. It won’t affect the project.
+1086	An invitation for Joice
+1087	Where are you going?
+1088	What you do together opens up more options.
+1089	When?
+1090	Weekends are separate from free time. They cost no minutes or energy.
+1091	Want to bring anything?
+1092	Send invitation
+1093	How the delivered version works
+1094	Critical failure observed
+1095	No record in this version. A workshop test only makes it into the demo if you add it.
+1096	Feedback recorded: [motivo_demonstrado!q]
+1097	The previous resolution stays in the history. Reopening doesn’t prove it’s fixed.
+1098	Learning progress
+1099	First choices made on your own: 
+1100	Needed guidance: 
+1101	First choices: no record in this version.
+1102	Records viewed: 
+1103	Operations verified in this release:
+1104	No operations verified yet in the version shown.
+1105	Guidance stays on record after the correction.
+1106	First test kept · revision 
+1107	Reading and self-assessments track your progress. They don’t verify an operation or certify professional skills.
+1108	Team relationships
+1109	Close-knit team
+1110	Bonds still growing
+1111	Your time together shapes the farewell and how much you want to keep working together.
+1112	Product test results stand on their own.
+1113	Previous demo result · history
+1114	Current workbench · revision 
+1115	Adding this revision replaces the demo copy. The old version stays in the history. Open issues remain. Production approval is still pending.
+1116	Open the workshop and finish the current operation before adding a revision.
+1117	The workbench changed. This panel keeps the last copy added to the demo.
+1118	Add current revision
+1119	Keep current version and go back
+1120	Save game
+1121	Your room on the first morning
+1122	Kauã’s button
+1123	Rain at Joice’s place
+1124	Dinner
+1125	I really enjoyed spending these eight weeks with you. Message me here anytime you feel like talking.
+1126	Let me know what you decide. I’d love to hear.
+1127	No rush to reply. Just wanted you to know having you around made a difference.
+1128	Eight weeks flew by. Whenever you feel like telling me how it went for you, I’ll take the time to read it.
+1129	What does a team need to understand about patient care before it starts coding?
+1130	What makes students trust the way they track their spending?
+1131	How do you change a system from 2008 without losing what its users already know?
+1132	You and {nome} saw a sample record on the ByeByeFumo page.
+1133	You and {nome} saw both lunches on the sample list.
+1134	You and {nome} read about replacing the system Grupo Vértice has used since 2008.
+1135	No revision recorded at the workbench.
+1136	{a} of {t} cases passed the test in revision {r}.
+1137	The cases in the demo passed. Anything outside the scope went untested.
+1138	Some cases still need proof. First on the list: {p}.
+1139	A critical failure was logged in {caso}. That’s the first thing to discuss with the team next time.
+1140	No demo in this save. The eight weeks went by, but the workbench log stayed empty.
+1141	Your phone sits quietly on the nightstand. Your contacts list is still empty. Next week could start there.
+1142	Team photo: {titulo}
+1143	On the board
+1144	Stays in your room for the next game
+1145	Laptop: delivery note
+1146	Phone: messages
+1147	Phone: message from Bia.
+1148	GranaGo showed me a doctor’s appointment reminder.
+1149	Board
+1150	Board: pin a memory
+1151	Your internship in {n} seconds
+1152	Player: listen to a song from along the way
+1153	Tap an object or use the arrows and Enter. Everything here is optional.
+1154	The last page on your laptop
+1155	Open Desktop
+1156	Open full demo
+1157	Open journey summary
+1158	Endings album
+1159	Ask another pair
+1160	Help Bia
+1161	Pick a picture from this game to pin to the board.
+1162	Swap the photo in your room
+1163	Leave this photo in your room for the next game
+1164	Remove from room: {legenda}
+1165	Watch the short again
+1166	Watch the short again: {nome}
+1167	Close laptop
+1168	Back to your room
+1169	Close frame
+1170	Tap or press Enter or Esc to go back.
+1171	Technical review
+1172	Jobs portal · position still open
+1173	{antes} → {depois} records (+{d})
+1174	{antes} → {depois} records (no change)
+1175	Logged at the workbench
+1176	‘{caso}’ has already run in this sequence ({n} of {total} cases). The copies repeat it separately.
+1177	Still to run at the workbench
+1178	‘{caso}’ hasn’t run in this sequence ({n} of {total} cases). This comparison doesn’t count as a test.
+1179	Copy A
+1180	record A, complete
+1181	Expected: the complete record goes in once.
+1182	Copy B
+1183	record B, blank name
+1184	Your prediction: depends on the message onscreen.
+1185	The message is the same either way. Only the count tells you what stayed.
+1186	Your prediction: {n} records.
+1187	Matches what the copy showed.
+1188	Different from what the copy showed.
+1189	Sequence in both copies: {ordem}
+1190	{id} · name: {nome} · ID: {doc} · born {nasc} · mother: {mae}
+1191	(blank)
+1192	no ID
+1193	 · new
+1194	 · saved in error
+1195	Tap to view fields.
+1196	ADDED
+1197	REJECTED
+1198	Before · 
+1199	After · 
+1200	Tap a record to view its fields.
+1201	Continue talking
+1202	Registration copy · two fictional records
+1203	{{i}}{nome} texts to say they’re on their way and arrives just after you.{{/i}}
+1204	Shortcut to {sala}. Takes no time.
+1205	Door to {sala}. Takes no time.
+1206	Objects in this room
+1207	Room objects · looking takes no time and leaves everything in place
+1208	Examine
+1209	Leave on display in your room
+1210	Put away in backpack
+1211	Click an object or use Tab and Enter in the list.
+1212	Back to room · Esc
+1213	Keepsakes and loans
+1214	On loan
+1215	Favor accepted
+1216	Favor completed
+1217	Favor: {etapa}
+1218	Eight weeks in pictures
+1219	What you achieved
+1220	Who stayed close
+1221	What’s next
+1222	The result
+1223	right on the first try out of {t} answered
+1224	Laptop: {n} of {t} records
+1225	achievements this game
+1226	favors followed through on
+1227	outings and dates
+1228	answers you wrote and confirmed
+1229	{n} unlocked. The other silhouettes are waiting for another game.
+1230	One unlocked. The other silhouettes are waiting for another game.
+1231	The silhouettes are waiting for another game.
+1232	Still locked
+1233	Thanks to you, the record that remembers what people already told you made the project list.
+1234	First-try achievements don’t count choices you revised with guidance. Those choices still show up here. Asking for help is fine.
+1235	Friendship {n} out of 10
+1236	Your contacts list stayed empty this time. You could start there next game.
+1237	At work
+1238	In life
+1239	What this game saved
+1240	{n} out of 100 points
+1241	Your previous best: {letra}, {n} points.
+1242	{n} of {t} points
+1243	open
+1244	{n} of {t}
+1245	Three steps
+1246	The game describes what happened here. Mastering software engineering takes practice with real people, review and user feedback. The game can’t certify that.
+1247	This game: {n} of {t}. Previous best: {m} of {t}.
+1248	No moments saved in this area.
+1249	For your next game
+1250	Three steps to {letra}, starting at {n} points
+1251	Three steps to the next level
+1252	Three ideas for another game
+1253	The critical failure in your last test caps your result at B, even with points to spare.
+1254	Previous frame
+1255	Next
+1256	Skip to result
+1257	{n} of {t} endings seen on this device
+1258	Unseen
+1259	Best result
+1260	no record
+1261	Close album
+1262	Keep hitting.|I’ll keep counting.
+1263	Ten! Where was I?
+1264	Twenty. Haven’t even|finished my story.
+1265	Thirty! Man, I lost|my train of thought.
+1266	Fifty.|Pinch me.
+1267	All good. Where|was I again?
+1268	Man, I was talking!
+1269	Whoa! What was that?
+1270	We started on time.
+1271	Ten. On schedule.
+1272	Twenty. Above target.
+1273	Thirty! I’ll have to|reschedule lunch.
+1274	Fifty.|That wasn’t in the plan.
+1275	No problem.|Let’s resume.
+1276	That one was out of scope.
+1277	Early delivery!
+1278	Wanna test something?
+1279	Ten! That spin|was on purpose.
+1280	Twenty! Even I|had my doubts.
+1281	Thirty! Let’s|go for forty!
+1282	Fifty! Who’s|gonna believe us?
+1283	My bad!|Got too fancy.
+1284	Almost! I had|a theory.
+1285	Hey, look at that! Nice!
+1286	Hit it, I’ll run!
+1287	Ten! Guys!
+1288	Twenty! Okay, now|it’s serious.
+1289	Égua! Thirty!
+1290	Fifty!|Count again.
+1291	That one curved, huh?|Sorry.
+1292	Almost! I’ve got sand|even in my pocket.
+1293	Hey! Warn me next time!
+1294	I’ll go easy.|Promise.
+1295	Ten! Guys,|look at this!
+1296	Twenty! Man,|we’re good.
+1297	Thirty! That’s worth|a presentation.
+1298	Fifty!|I’m speechless.
+1299	Too hard, huh?|Sorry!
+1300	Man, I went|the wrong way.
+1301	Nice! My turn now?
+1302	Go ahead.|I’m checking.
+1303	Ten. Verified.
+1304	Twenty. No errors.
+1305	Thirty. Let’s repeat|to make sure.
+1306	Fifty.|On record.
+1307	One drop.|Again.
+1308	That wasn’t|in the script.
+1309	High load. Passed.
+1310	Tell me if I speed up.
+1311	Ten. I’m good.
+1312	Twenty. Did I speed up?|Didn’t notice.
+1313	Thirty! Be a shame|to stop now.
+1314	Fifty! Jorge|won’t believe it.
+1315	Too fast, huh?|My fault.
+1316	Man, I didn’t even|see that one.
+1317	That’s it!
+1318	Can I serve?
+1319	Ten. Who else|is counting?
+1320	Twenty. My book|can wait.
+1321	Thirty! Nobody told me|this was serious.
+1322	Fifty!|I’m telling|everyone.
+1323	Did I hit it crooked?|Tell me.
+1324	Was that mine?|Yeah. That was mine.
+1325	Did anyone get|a heads-up on that one?
+1326	We’re hitting a hundred.|Mark my words.
+1327	Ten! Only|ninety to go.
+1328	Twenty! Told you|we could do it.
+1329	Thirty! That|calls for soup.
+1330	Fifty! Didn’t see|that coming.
+1331	It curved, huh?|Wasn’t meant to.
+1332	That one I promised|and didn’t deliver.
+1333	Whoa! Warn me first!
+1334	It counts from|the first hit.
+1335	Ten. Warmed up.
+1336	Twenty. Now|we’re playing.
+1337	Thirty! This is more|than a friendly.
+1338	Fifty! Put that|on the scoresheet.
+1339	Too wide.|My fault.
+1340	I should’ve|gone for that.
+1341	Nice! Send me|another one.
+1342	I can run.|Just don’t know where.
+1343	Ten! Don’t stop|or I’ll fall apart.
+1344	Twenty! I even|look good doing this.
+1345	Thirty! Someone|take a picture!
+1346	Fifty? With|my paddle?
+1347	That was meant to go straight.|I swear.
+1348	Chased the wrong|ball again!
+1349	Oh! I like that.|Do it again.
+1350	Woof! Woof!
+1351	Off the nose! +25
+1352	The tan dog touched the ball. 25 more.
+1353	If the ball touches the dog,|that’s 25 extra points
+1354	Tan dog coming through.
+1355	Get your matte!
+1356	Off the jug! +25
+1357	Hit the matte jug. 25 more.
+1358	Hit the matte jug|for 25 extra points
+1359	Matte vendor coming through.
+1360	Excuse me!
+1361	Off the float! +25
+1362	Bounced off the float. 25 more.
+1363	Bounce it off the float|for 25 extra points
+1364	Boy with a float coming through.
+1365	Quiet morning
+1366	Just hit and chat
+1367	Wind
+1368	High tide
+1369	Less sand, faster play
+1370	Busy beach
+1371	Passersby hit back: +25
+1372	Sunset
+1373	High balls, double points
+1374	Tap or press Space|for your partner to serve
+1375	Arrows to move, Space to hit, P or Esc to pause.
+1376	Arrows to move, Space for a power shot, P or Esc to pause.
+1377	Hit it hard!
+1378	The sun’s set. Applause on the beach.
+1379	%s returns
+1380	Spot on
+1381	Ball down
+1382	Tan dog, matte and float
+1383	Watch where the ball’s going instead of your paddle. Get there early and wait.
+1384	Got the hang of it? Try Power when your partner’s in the middle of the sand.
+1385	Stop with the white dot on your paddle under the ball. Five perfect hits in a row earn 10 extra per return.
+1386	Aim for the tan dog. He loves it and you get 25 points.
+1387	Spin!
+1388	Get your paddle in the ball’s path
+1389	%s hit it back. It’ll land near you.
+1390	%s hit it back. It’ll land to the right.
+1391	%s hit it back. It’ll land to the left.
+1392	Spot on ×%s
+1393	Spot on!
+1394	Power!
+1395	%s returns in a row.
+1396	Hit the center to score more
+1397	Power adds 10 points|and a faster return
+1398	Ball down. That’s %s in a row.
+1399	Out of reach for %s.
+1400	Hit the edge and it goes wide.|Hit the center and it goes straight
+1401	The wind shifted
+1402	Ball going right
+1403	Ball going left
+1404	Keep the paddle|under the ball
+1405	The ball’s farther right.
+1406	The ball’s farther left.
+1407	Twenty or more!|Again tomorrow?
+1408	More tomorrow.
+1409	return in a row
+1410	returns in a row
+1411	Wind blowing right ►
+1412	◄ Wind blowing left
+1413	Sunset: double points
+1414	Last ball
+1415	%s s of sun
+1416	Access granted
+1417	Pen on loan
+1418	With {pessoa}
+1419	Pen returned
+1420	Back in your backpack
+1421	Contact added
+1422	Return by week {n}
+1423	Returned
+1424	Delivered
+1425	Out of your backpack
+1426	Halfway point in sight
+1427	You’ve reached week 3 of your internship.
+1428	{n} people met
+1429	Contacts you’ve met in this game.
+1430	Favors completed
+1431	Milestone
+1432	Game milestones
+1433	Laptop, {n} new messages
+1434	Laptop, no new messages
+1435	{a} → {d} out of 10
+1436	friendship
+1437	Reached 10 out of 10: strong bond
+1438	Total {t} out of 10
+1439	Achievement · {origem}
+1440	Check the ticket and its history before replying. RN-07: automatic closure after 72 h with no reply in the case covered by the rule.
+1441	Local workbench sample · revision %s
+1442	This sample doesn’t measure the real queue or an SLA.
+1443	Farol Service Desk
+1444	Training workbench · fictional sample
+1445	Before: three reminders.\nAfter cancellation: two reminders.\nMessage: Canceled.\n\nCheck the actual state as well as the message.
+1446	Used items and their stories · arrange viewings and swaps with each owner. Looking leaves everything in place.
+1447	Dining hall · now serving
+1448	Rice, beans and vegetables · ask the staff what’s available. Return dishes and trays to the collection point.
+1449	Passo Livre · first visit
+1450	Tuesday 10 am · Wednesday 4 pm · Friday 3 pm. Sample times. Check with Antônio before coming. A request doesn’t guarantee a spot.
+1451	Galeria Estação · one-of-a-kind pieces
+1452	Ask Sérgio about availability and reservations. Photos of completed repairs don’t show current stock. No sales through this page.
+1453	Front desk · check-in
+1454	Check in at the front desk to review your registration and schedule with the team. This board keeps patient details private.
+1455	RN-07 · 72 h\nCheck the rule before closing.
+1456	Canceled\n\n1 · Reminder A\n2 · Reminder B
+1457	A fair for things\nthat still work
+1458	Tuesday · 10 am\nWednesday · 4 pm\nFriday · 3 pm\n\nCheck with Antônio.\nRequesting doesn’t secure a spot.
+1459	Front desk\n\nCheck registration and schedule with the team.\n\nNo patient details on this board.
+1460	RETURNS\nDishes and trays
+1461	MARÉ ACCELERATOR
+1462	Demo Day · this semester’s class
+1463	GranaGo · beta\n\nWeekly retention: 41% → 57%\n312 students checked their monthly total\n\nNew first-years: no cohort results yet
+1464	Problem
+1465	Which ones are free?
+1466	Attempt
+1467	Tags on the rack
+1468	Observed
+1469	2 checkouts\nReturns still open
+1470	Two checkouts observed\nReturns: open question
+1471	Solves borrowing
+1472	Showcase · elective group
+1473	Tag → checkout
+1474	Close reader
+1475	Read board
+1476	Showcase · three cards
+1477	Problem: finding available umbrellas. Attempt: tags on the rack. Observed: two checkouts, no returns seen yet. Credit: elective group.
+1478	GranaGo · data from the team
+1479	Beta: weekly retention rose from 41% to 57% · 312 students checked their monthly total. New first-year cohort: no results yet.
+1480	Save question on laptop
+1481	Drink water
+1482	Refill bottle
+1483	Lend my pen
+1484	Get my pen back
+1485	Question already saved
+1486	Question saved on laptop · Documents
+1487	You drank the water. The empty bottle is still in your backpack.
+1488	Bottle refilled. Same bottle as before.
+1489	Pen on loan. It’s out of your backpack. You can get it back here.
+1490	Your mentor returned the pen. It’s back in your backpack.
+1491	Back to your note
+1492	Room objects · looking won’t cost you the activity time again
+1493	Pen lent to {nome}
+1494	Read on a larger page
+1495	Open the sketchbook with Joice
+1496	First, observe or study this material in the room activity. Looking here won’t take its place.
+1497	You need your pen to save a new note. If you lent it out, get it back first.
+1498	The question’s on your laptop. Bring it up with someone involved.
+1499	Joice already offered water
+1500	Ask Joice for water
+1501	Your mentor has to be here to borrow your pen. Someone available by phone may be far away.
+1502	Project materials appear after you observe or study them in this room. You can still use the other objects.
+1503	Back to object · Esc
+1504	Look at {nome}
+1505	Tap a marked object or use the list. Move on anytime.
+1506	Look at:
+1507	✓ 
+1508	Continue
+1509	Continue · Esc
+1510	Observation saved on laptop · Documents
+1511	Examine {nome}
+1512	Before you go back to the map
+1513	Check the demo materials and save your observation.
+1514	Examine · Enter
+1515	Continue without taking notes
+1516	Note already saved · go back
+1517	Save observation on laptop
+1518	Architecture
+1519	Testing
+1520	Coworking
+1521	Week {n} · {fase}
+1522	Monday
+1523	Wednesday
+1524	Friday
+1525	Sunday
+1526	{b}Laptop{/b}{vspace=10}{i}Every developer’s essential tool. Packed with code, dreams and deadlines.{/i}{vspace=10}Open to view project records.
+1527	{b}Phone{/b}{vspace=10}{i}For keeping in touch with teammates, taking quick notes and, of course, sharing memes in the group chat.{/i}{vspace=10}Open to see contacts and chat.
+1528	{b}Notepad{/b}{vspace=10}{i}Handy for jotting down requirements during interviews or important meetings.{/i}
+1529	{b}Blue Pen{/b}{vspace=10}{i}Your trusty companion for brilliant ideas, doodles and everything in between.{/i}{vspace=10}Open to check its status and loan history.
+1530	{b}Water Bottle{/b}{vspace=10}{i}Stay hydrated. Remember to drink water!{/i}{vspace=10}Open to drink or refill at the café or in the kitchen.
+1531	Full
+1532	Empty
+1533	Close (Esc or I)
+1534	Player · choose a song you found
+1535	Reward available · get the player
+1536	Your backpack is empty.
+1537	Hover or use the arrows to read an item’s description.
+1538	Arrows to pick, Enter to use, Esc or I to close.
+1539	Look through all 24 photos and pick one for the team to keep.
+1540	Photo {i} of {n}
+1541	Any photo works. The list only shows who looks good in this one. On the strip, 3/4 means three out of four.
+1542	Click or drag along the strip. On the keyboard, use Left and Right to browse, Enter to pick, Down for help.
+1543	Photo {i}
+1544	Keep photo {i}
+1545	Help me find one
+1546	Photo {n} selected
+1547	Achievement: Team Photo. At the end of the story you can pin it to your bedroom board.
+1548	Clip after bulb {i}
+1549	Replace bulb {i}
+1550	that’s the one
+1551	Your string of lights
+1552	Lights tested by {davi}: {n} of 16, one at a time
+1553	The bulb that went out
+1554	One bulb blew and the party lights went out. Find it and replace it before the pizza arrives.
+1555	Turn on the long string
+1556	Call everyone to the party
+1557	Hint
+1558	Leave it to {otavio}
+1559	Arrows to choose, Enter to clip, Esc to cancel.
+1560	Drag to the string or click the piece, then the spot. Keyboard: arrows and Enter.
+1561	Clip: test
+1562	New bulb: replace
+1563	The rooftop lights up
+1564	You used {testes} to find one bulb out of sixteen. In that time, {davi} checked {n} of his.
+1565	{otavio} found the dead bulb by cutting the suspects in half. The lights are back on.
+1566	Achievement: Half at a Time. The dead bulb, number {n}, goes to your room.
+1567	Just a flashlight
+1568	The power’s out at {joice}’s place. Use your phone light to find the candle, matches and sketchbook.
+1569	Strike a match to light the candle.
+1570	In the light: {coisa}. Click or press Enter to pick up.
+1571	In the light: {coisa}. Click or press Enter to look.
+1572	Nothing to pick up here. Keep looking.
+1573	Pocket
+1574	What you find goes here.
+1575	Matches: take to candle
+1576	Strike a match
+1577	Wait for the power
+1578	Move the light with your mouse, finger or arrows. Click or press Enter to pick up.
+1579	You put the candle on the little table. It’s still raining outside. Now you can see the couch.
+1580	Achievement: Half an Hour in the Dark.
+1581	A wonky drawing of the living room. There’s the couch, the candle and a smiling clothes rack holding a cup.
+1582	Keep the drawing
+1583	{cesar}
+1584	{lucas}
+1585	{daiana}
+1586	the balloons
+1587	the cake
+1588	the speaker
+1589	furniture here
+1590	taken
+1591	Holding {nome}. Column {c}, row {l}{aviso}.
+1592	hehe
+1593	Surprise party! Hide all six so {mateus} can’t see a thing from the door or the water cooler.
+1594	{mateus} looks from here
+1595	here
+1596	All hidden. Turn off the light.
+1597	Everyone’s in place. Now check from the door and the water cooler.
+1598	Look from the door
+1599	Look from the water cooler
+1600	Turn off the light and call {mateus}
+1601	Call {mateus} anyway
+1602	Call {mateus} ({n} left)
+1603	The team hides
+1604	Enter to drop, Esc to cancel.
+1605	Drag each piece into the room or click it, then the spot. Keyboard: arrows and Enter.
+1606	In the room, column {c}, row {l}
+1607	On the tray
+1608	Lights out. Footsteps in the hall. Everyone holds their breath.
+1609	I didn’t hear anyone laughing. I’ll step out and come back in.
+1610	I didn’t see {quem}. I’ll step out and come back in.
+1611	 or 
+1612	Surprise on the second try
+1613	From the door or the water cooler, the room looks empty. {joseph} is already bringing {mateus} back.
+1614	{mateus} played along beautifully and went back into the hall. Same party. {joseph} will bring him in again.
+1615	Achievement: Shh! The party photo gets a new caption on your bedroom board.
+1616	your choice
+1617	it’s open
+1618	it’s closed
+1619	other side
+1620	different shape
+1621	needs to grow
+1622	needs to shrink
+1623	too small
+1624	too big
+1625	Shadows on the screen
+1626	The movie’s over but the screen’s still here. Fill the outlines with shadows from the objects on the table.
+1627	Move an object from the table to an outline.
+1628	Film ready.
+1629	Next image
+1630	Turn on the house lights
+1631	Holding {nome}
+1632	Part {i}: {nome}
+1633	No shadow selected
+1634	Turn
+1635	Move out of the light
+1636	Have Celina place a piece
+1637	Arrows to pick an outline, Enter to place, Esc to cancel.
+1638	Drag from the table to an outline or click an object, then the outline. Keyboard: arrows and Enter.
+1639	On the table
+1640	in place
+1641	{nome} on the light rail
+1642	End of the extra screening
+1643	A bus, a stand and a person, all from the same six objects. Celina writes on the program, ‘After the credits, shadows of those who stayed.’
+1644	Achievement: After the Credits. The program Celina hands out gets Ademar’s silhouette on the back.
+1645	Machine note
+1646	Click or press Enter to cross a step out or put it back.
+1647	{nome} only follows steps you haven’t crossed out.
+1648	Everything you do gets written down here.
+1649	Crossed out
+1650	Keep
+1651	Just the right smack
+1652	Figure out the trick to {jorge}’s machine and leave a note {kaua} can follow alone.
+1653	Smack the side, lid or spout. Drag the hand or click. Keyboard: arrows and Enter. Sometimes it’s better to wait.
+1654	Cross out the steps that didn’t help and hand over the note. {kaua} starts from scratch.
+1655	Stick the note on the machine
+1656	Leave it to {jorge}
+1657	Give to {kaua} (1 step)
+1658	Give to {kaua} ({n} steps)
+1659	Hand: drag to the machine
+1660	The note stays on the machine. Side, wait, lid, spout.
+1661	The note stays on the machine with {n} steps. Someone’s bound to ask what the extra ones are for.
+1662	{jorge} knew how. Now it’s in writing and {kaua} did it on his own.
+1663	Achievement: Documented Smack. The note’s on your laptop too.
+1664	last week
+1665	a few days ago
+1666	today
+1667	the day before yesterday
+1668	%s and %s
+1669	your best round
+1670	You and %s
+1671	your best together
+1672	Next: %s
+1673	Record: %s
+1674	You two beat %s.
+1675	You beat %s.
+1676	You’re top of the list.
+1677	%s scored %s.
+1678	%s got %s.
+1679	You scored %s.
+1680	On top!
+1681	Back in the game.
+1682	%s points.
+1683	Paused.
+1684	Round over. %s points.
+1685	Press Q to hear your score.
+1686	Since your first round
+1687	%s points or %s rounds
+1688	%s points
+1689	Highest level
+1690	%s points to ‘%s’
+1691	Tap to download
+1692	Your record: %s
+1693	You haven’t played yet
+1694	Record: %s, %s
+1695	Nobody’s played yet
+1696	Play
+1697	Invite: %s, week %s
+1698	No games yet. When someone sends you one, it’ll show up here.
+1699	Previous players
+1700	More players
+1701	Back to work
+1702	Back to Mini-games
+1703	Levels
+1704	Records
+1705	Muted
+1706	Sound on. Mute
+1707	Sound off. Unmute
+1708	Pause
+1709	Sound on
+1710	Sound off
+1711	New personal best
+1712	points
+1713	Level up!
+1714	Level %s of 5
+1715	Again
+1716	Cover
+1717	You are here
+1718	✓ Passed
+1719	%s in a row
+1720	Play a round to join the list.
+1721	Sent by
+1722	%s, week %s
+1723	One round uses your break
+1724	Your shift isn’t over yet. You can play once before going back. Quitting halfway counts too.
+1725	Hear score (Q)
+1726	Hear score. Press Q
+1727	To beat
+1728	Up next
+1729	What they say about you
+1730	Your level never drops
+1731	Your best round counts across both modes.
+1732	Who’s on the list
+1733	You share the record with your partner. Below your score is your longest streak without dropping the ball. You get one row per partner.
+1734	Contacts who have the game. Everyone picked their own display name. Some used a nickname.
+1735	Voice message · transcript in dialogue
+1736	Attachment · today’s sketches
+1737	Joice’s sketchbook
+1738	Back to chat (Esc)
+1739	Studies of the same piece
+1740	Personal sketchbook · fashion design
+1741	Two versions of an outfit. One has more cutouts and details, the other simpler lines. Compare where your eye lands first and how the piece seems to follow the body.
+1742	You mentioned the shoulder cutout when she wanted to highlight the waist. You two talked about that difference.
+1743	You compared the sketch to a screen. When everything calls for attention at once, it’s hard to know where to start.
+1744	A pencil list in the corner of the page. Keep the original, save the small one under a different name, open the copy now and then to see if it comes back.
+1745	Joice keeps the sketches together to show what she wanted to change. She’s still exploring ideas. Trying the outfit on comes later.
+1746	View sketch page
+1747	Registration · demo record
+1748	Saved sample · personal details omitted
+1749	ID document
+1750	Date of birth
+1751	Filled in · contents hidden
+1752	No existing case selected in this copy. No record created for this conversation.
+1753	Configured flow
+1754	No-ID option: agreement recorded
+1755	No-ID option: agreement pending
+1756	Portal · my tickets
+1757	Demo ticket #
+1758	Reply to requester
+1759	Description saved · text hidden in this copy
+1760	No resolution description yet.
+1761	History · 1 update logged
+1762	History · {n} updates logged
+1763	Show interface
+1764	Workbench draft
+1765	{produto} · {origem} · revision {revisao}
+1766	A chat about design
+1767	Where does your eye go first?
+1768	Show your version and hear what she notices about the screen.
+1769	She’ll remember this revision even if you change the interface later.
+1770	Demo copy · personal details hidden. This conversation doesn’t publish or approve the project.
+1771	You’re showing the version included in the delivery.
+1772	No preview yet. Nothing’s been set up or shared.
+1773	Show {nome}
+1774	Go back without showing
+1775	‘Fresh leaf green. At the store, one of these costs as much as lunch.’
+1776	‘Orange! Look at that. Looks good enough to eat. Don’t, though.’
+1777	‘Pink! Look how much lighter the red got when we added white.’
+1778	‘Purple! Nobody asked for it and I already love it.’
+1779	‘That’s the sky at ten in the morning.’
+1780	‘Looks like butter. Now I’m hungry.’
+1781	‘Mustard. Every grandma’s couch used to be this color.’
+1782	‘Brick red. You could paint a whole wall with that.’
+1783	‘Gray! Same as my jacket. Even I didn’t know you could get that from those two.’
+1784	‘Coffee with milk. More milk than coffee.’
+1785	Ready
+1786	Clean bowl
+1787	Add {cor} to the bowl
+1788	‘That one’s in there already. Pick another.’
+1789	‘That’s it. Now one more.’
+1790	‘Two tubes at a time. It’s a little bowl.’
+1791	What’s still wet
+1792	Joice wants to save the paints before they dry out. Mix two tubes at a time to find the three colors she needs.
+1793	Make {cor}
+1794	Yellow and blue make green. Yellow and red make orange. Red and white make pink.
+1795	Green, orange and pink! We saved the whole box.
+1796	Clean the brushes
+1797	Bia’s interview · app store reviews
+1798	Bus incident · app store reviews
+1799	Vinícius’s suggestion in the interview
+1800	Meeting idea · no student report
+1801	{usadas} of {limite} slots · cycle full
+1802	{usadas} of {limite} slots
+1803	Item {n} went into slot {v}.
+1804	Item {n} went back to Undecided.
+1805	Cycle full. Remove a card to swap or check your plan.
+1806	Tap a card in Undecided to move it into a free slot.
+1807	Tapping lunch does nothing. With no delete option, lunch stays on the list twice.
+1808	Gone without asking. If that had been the right lunch, you couldn’t get it back.
+1809	The row’s gone. The total hasn’t changed.
+1810	When you canceled, lunch stayed. When you confirmed, it disappeared and the total dropped to R$ 80.00.
+1811	The app asks first. Try canceling once, then confirm.
+1812	Canceled. Lunch and the total stayed put. Now delete it for real.
+1813	The duplicate lunch is open. Do what Bia would do.
+1814	What would Bia do with the duplicate lunch? Try it.
+1815	Cycle board · week 5
+1816	Needs covered: [planejamento_resultado['cobertura']] of [planejamento_resultado['total']]
+1817	Outside the plan: [planejamento_resultado['faltando']]
+1818	The plan covers every part of the need confirmed for this release.
+1819	Extras can come back next round. The team would still check size, dependencies and risks before committing.
+1820	Review selected items
+1821	Continue with this plan
+1822	One possible solution: 
+1823	. Cover needs before extras. Pick the cards and check your plan.
+1824	Shows one possible solution without picking cards or checking the plan.
+1825	Check this plan
+1826	Bia, in the interview
+1827	‘Right then? Delete the extra lunch without worrying I’d delete the right one. And see the total go back to normal.’
+1828	Close sticky note
+1829	Open Bia’s sticky note with her interview quote.
+1830	Bia’s sticky note
+1831	In progress, outside the slots: duplicate offline expense (Davi) · Open Finance research (Otávio, one week)
+1832	In progress, outside the slots: duplicate offline expense (Davi). Research only for imports. One afternoon for a consent prototype.
+1833	In progress · outside the slots
+1834	Fix duplicate offline expenses
+1835	Davi · unique queue ID
+1836	Look into the Open Finance partnership
+1837	Otávio · one full week
+1838	Outside the columns
+1839	Imports: research only. Consent prototype: one afternoon, no real data.
+1840	After 1.0
+1841	Undecided · four requests
+1842	Item {n} is in cycle slot {v}.
+1843	Item {n} stayed in the cycle, slot {v}.
+1844	{item}. Source: {origem}. Undecided.
+1845	Move into cycle.
+1846	No slots left. Remove a card from the cycle.
+1847	Item %d
+1848	Source: 
+1849	Move into cycle
+1850	No slots left · remove a card from the cycle
+1851	This cycle
+1852	Slot {v} of {limite}: {item}. Remove from cycle.
+1853	Slot {v} · free
+1854	Tap a card in Undecided to move it here.
+1855	Slot {v} · in cycle
+1856	Remove from cycle
+1857	Test your plan. Nothing gets saved.
+1858	4G
+1859	Badge: 3 days in a row!
+1860	Share
+1861	out of date
+1862	{nome}, {valor}. Tap to open.
+1863	Delete R$ 20.00 lunch?
+1864	Close phone
+1865	Skip test
+1866	How will you count three sets of a jump and a clap?
+1867	I’ll flip a bottle cap every time we clap. Okay?
+1868	How about three little circles? I’ll cross them off one by one.
+1869	Half the cap’s still outside. Does the third point count?
+1870	I say if it touches, it’s a goal. Leave that line there.
+1871	I say the whole cap’s gotta go in. Can I borrow the chalk?
+1872	When the ball drops, what stays on the scoreboard?
+1873	Keep the points! You dropped the ball, but you already got those.
+1874	What if we count the streak separately? Then only that goes back to zero.
+1875	Both caps want the same square. How can we stop them crashing?
+1876	I’ll scoot mine over here. Can you get through now?
+1877	Can I borrow the chalk? I’ll draw another lane so we can go together.
+1878	The drop landed inside the chalk line near the beak. How does the game know it’s a hit?
+1879	Whoever made the game said so. Look, pigeon gets wet, pigeon’s gone!
+1880	See the box around it? If the drop lands in there, it counts!
+1881	The girl read SWAP and took your cap. What’ll the star say?
+1882	I like how she did it! Wanna swap caps for real?
+1883	Wanna switch places? I’ll get up first so she can sit here.
+1884	Jump once and clap three times. Claps: {n}.
+1885	Clap
+1886	Repeat three times. Jump, clap once and mark it. Pairs done: {n}.
+1887	Flip a cap
+1888	Cross off a circle
+1889	3 TIMES
+1890	CLAP
+1891	CLAP ×3
+1892	JUMP
+1893	2 or 3?
+1894	Points: {n}
+1895	SWAP
+1896	Your turn
+1897	Check the details and look for duplicates before saving. If the record is rejected, the sample should stay unchanged. Clinical staff must confirm the no-CPF option. The test alone can’t establish that rule.
+1898	Compare the list and total when you cancel, confirm and undo. One solution removes the entry only after confirmation and restores the same ID on undo. Canceling must leave the sample intact.
+1899	Compare the ticket, profile, resolution and history before and after. A blank description must leave the ticket unchanged. Profiles without permission mustn’t publish. On reopening, check the history for the reason and previous resolution.
+1900	Is it clear who acts?
+1901	Are the conditions that limit the action spelled out?
+1902	Does the criterion have an observable result?
+1903	Is there an exception or a case to reject?
+1904	Passage found and linked. Check that it supports the criterion. The game can’t judge what the text means.
+1905	Review needed. The passage must appear in the requirement or criterion. Copy the words that support your analysis.
+1906	When a patient misses a follow-up, the system must notify the professional handling the case that day so she can try to reschedule.
+1907	Given a scheduled follow-up, when a no-show is recorded, the professional in charge gets a notice that day. A completed visit triggers no such notice.
+1908	The student can correct an expense to any amount above zero. On confirmation, the list and monthly total reflect the change.
+1909	Given a R$ 20 expense and R$ 100 total, confirming a change to R$ 25 shows R$ 25 in the list and R$ 105 in the total. Zero and negative amounts are rejected without changing the expense.
+1910	The requester can reopen a resolved ticket by giving a reason. The status returns to In progress and the previous resolution stays in the history.
+1911	Given a requester’s resolved ticket, when they enter a reason and reopen it, the status changes to In progress and the previous resolution stays in the history. A blank reason is rejected.
+1912	The person in charge can cancel a future booking. The slot becomes available again.
+1913	Given a future booking, confirming cancellation frees the slot. Backing out leaves the booking and slot unchanged.
+1914	Delivery plan: {usados} of {limite} slots used. Each item takes one slot.
+1915	Add: {item}
+1916	Remove: {item}
+1917	Who can do what, and under what conditions?
+1918	Describe the starting point, the action and a result you can check.
+1919	Guidance · one possible solution
+1920	Go back and experiment (Esc)
+1921	Your test is right where you left it. Go back and experiment or use the example with guidance. This produces test evidence. To publish, use Review delivery.
+1922	Use example and test with guidance
+1923	Requirements specification
+1924	[empresa]  /  Working document  /  Editing draft
+1925	SOURCE · request received
+1926	RQ · Requirement
+1927	CA · Acceptance criterion
+1928	Edit: 
+1929	[len(texto)] / 400 characters
+1930	Review guide
+1931	See a suggestion
+1932	1. Requirement · editing\n2. Criterion · next\n3. Review and save
+1933	1. Requirement · filled in\n2. Criterion · editing\n3. Review and save
+1934	Check before saving
+1935	Tap the field to type. Done saves your text. Then use the button to continue.
+1936	Write freely. Use the button or Ctrl + Enter to continue. Enter alone keeps the field open.
+1937	Go to criterion →
+1938	Review document →
+1939	A suggestion to review
+1940	Here’s one example. Your text is still in the editor. Using the example replaces only this field. Check all four points in the review.
+1941	Use in this field
+1942	Keep my text
+1943	Specification review
+1944	[empresa]  /  Author review  /  [marcadas] of 4 points checked
+1945	Field still empty
+1946	Link criteria to evidence
+1947	Author checklist
+1948	Check only the points your text already meets.
+1949	CHECKED · 
+1950	PENDING · 
+1951	Confirming records your review. The team and the requester still need to validate what the text means.
+1952	Document ready for your confirmation.
+1953	Fill in both fields and check all four points or save as pending.
+1954	Rewrite
+1955	Save as confirmed
+1956	Save as pending
+1957	Quote an exact passage from the requirement or criterion above:
+1958	Edit passage: 
+1959	Exact passage from the requirement or criterion
+1960	Tap here to enter the passage.
+1961	Check link
+1962	Link an exact passage. Finding the words won’t tick the checklist or validate their meaning.
+1963	Checklist · criterion and evidence
+1964	Back to review (Esc)
+1965	Next delivery plan
+1966	[empresa]  /  Each card takes one slot  /  [len(planejamento_sel)] of [limite] slots used
+1967	SELECTED · committed for delivery
+1968	CANDIDATE · outside this delivery
+1969	ITEM %02d
+1970	Remove from this plan
+1971	Select for delivery →
+1972	Nothing planned for delivery yet. Pick cards that address the confirmed need.
+1973	All candidates are in the plan.
+1974	All slots filled. Remove a card to free one up. Alt + arrows scrolls through candidates.
+1975	Fill the slots to check your plan. Alt + arrows scrolls through candidates. Page Up / Down scrolls through selections.
+1976	Just added
+1977	ringing
+1978	Answer
+1979	Call dropped
+1980	Calling {nome}
+1981	On a call with {nome}
+1982	Ringing…
+1983	Speaker off
+1984	Your home in Laranjeiras
+1985	Technology Hub
+1986	Respiratory Health Institute
+1987	University of Guanabara
+1988	Yellow mansion
+1989	GranaGo in Botafogo
+1990	Promenade and beach
+1991	Vértice Tower
+1992	Grupo Vértice in Centro
+1993	Neighborhood cinema
+1994	Community center in Laranjeiras
+1995	From here: {n} min ({meio})
+1996	★ mentoring
+1997	open to help
+1998	Nobody here now
+1999	Going home ends free time
+2000	1 person
+2001	{n} people
+2002	★ Mentoring {k} of {n}
+2003	From here: {n} min ({meio}), no free time used
+2004	Here: {quem}.
+2005	City map · Week {s} · {dia} · {hora} · {periodo} · {m} min left
+2006	You’re at {lugar}
+2007	{n} people in {s} rooms
+2008	Departure: {inicio}\nArrival: {fim}
+2009	Travel time: {m} min (1 trip)
+2010	Travel time: {m} min ({n} trips)
+2011	Free time · Week {n}
+2012	{dia}, {ini} to {fim} · {m} min
+2013	−{n} min: {motivo}
+2014	Back to map
+2015	End free time
+2016	Map view
+2017	List view
+2018	Scroll through the list and tap an action.
+2019	Tap a place to open it. Tap outside the panel to go back to the map.
+2020	Tab or arrows to choose. Enter opens the location. Esc closes the details.
+2021	+{n} people
+2022	Back to the team (end free time)
+2023	Go home (end free time)
+2024	{n} min left. Finish now for +1 energy.
+2025	{n} min left. Leave now for +1 energy.
+2026	Go in and explore
+2027	Celina checks the program in the lobby.
+2028	Visitors are looking at the exhibit. Nobody’s free to chat right now.
+2029	Nobody here now.
+2030	You’ll have {n} min left.
+2031	You have {n} min of free time left.
+2032	Click or press Enter to skip the trip.
+2033	Choose where to spend this time. You can’t fit everything in. It’s all optional. The story covers what you need to learn for the project.
+2034	Open map
+2035	Skip free time
+2036	End of free time · Week [semana]
+2037	What you did
+2038	Nothing this time.
+2039	New clues
+2040	Extra record on laptop
+2041	Energy: {a} → {b} ({estado})
+2042	You ended free time early.
+2043	You went home early.
+2044	For another day: {lista}.
+2045	Picking one thing means leaving something else out. It’s the same math as planning for capacity.
+2046	Registrations
+2047	22%
+2048	GranaGo 1.0
+2049	End of week [semana]
+2050	Back to menu
+2051	This week’s records
+2052	Laptop: [n_reg] of [total_reg] records · Extras: {a} of {b}
+2053	Right on the first try: [adequadas] · after guided review: [com_apoio]
+2054	Clues: {a} · {energia}
+2055	Free time: mentoring {a} of {b} · clues {p} ({u} used) · extras {e} of {t}
+2056	Open class\n\nCompare · experiment · choose\n\nMessage ≠ state\nFictional examples
+2057	Hierarchy
+2058	Criteria
+2059	Capacity
+2060	morning · the curtain
+2061	afternoon · the shadow
+2062	evening · her reflection in the closed window
+2063	On the line: {a}, {b}, {c}.
+2064	On the line: {a}. Iara keeps the other two window photos safe.
+2065	Iara’s window · three times of day
+2066	Iara’s photos on the shelter’s clothesline
+2067	Credits
+2068	Photos by Iara. Each print still belongs to her. Dora handles mounting and labels.
+2069	Times of day
+2070	What to look for
+2071	The same window at different times of day. The light changes from one photo to the next while the view stays put.
+2072	New message
+2073	Calling [nome]
+2074	On a call with [nome]
+2075	Call from [nome]
+2076	On speaker in the room
+2077	brr
+2078	Some lines use synthetic voices in Portuguese. The text stays onscreen.
+2079	Selected. Tap a spot now. Esc puts it back.
+2080	Drag or pick a piece, then a spot.
+2081	Listen to the doctor
+2082	Go to part 2
+2083	Hang up
+2084	Start over
+2085	What you do.
+2086	The list beside the game shows what’s left and ticks itself off. There’s no timer. Skip the game if you like. The story goes on either way.
+2087	Make another poster
+2088	Cutouts by Joice
+2089	Lettering by Guto
+2090	Shared House Soup
+2091	Thursday, 7 pm, in the kitchen
+2092	on the poster
+2093	on the table
+2094	Adjust {peca}
+2095	Stick on a cutout to adjust it.
+2096	Left
+2097	Up
+2098	Down
+2099	Right
+2100	Shrink
+2101	Enlarge
+2102	Remove from poster
+2103	has the phone
+2104	already opened the list
+2105	hasn’t opened the list yet
+2106	didn’t open the list
+2107	With {nome}
+2108	Lock
+2109	pick where it goes
+2110	lock is here
+2111	The lock is here.
+2112	What the app promises
+2113	Leave your number. When your stipend hits your account, the app lets you know.
+2114	Who’s tested it so far
+2115	Just Vinícius, on both his phones.
+2116	Caiu?
+2117	test copy {n}, with {nome}
+2118	Press a button.
+2119	Online AI chat
+2120	Nobody’s agreed with the company on what it does with the text.
+2121	Institute environment
+2122	Only the care team can open it. The doctor reads it before it counts.
+2123	in hand
+2124	Made-up record for practice
+2125	covered with tape
+2126	(tape)
+2127	Tape
+2128	hides
+2129	Pencil
+2130	makes less specific
+2131	Full record
+2132	take it somewhere
+2133	The record’s here.
+2134	Matches with the record: {n} of 8
+2135	matches
+2136	sat down
+2137	They’re all fictional. This record belongs to Seu Valdir.
+2138	Patch discontinued after allergic reaction.
+2139	corrected using the note
+2140	contradicts the note
+2141	no supporting note: removed from draft
+2142	matches the note
+2143	where did it come from?
+2144	what the AI left out
+2145	Corrected draft
+2146	take it to the doctor
+2147	Missing from the note
+2148	take it to the draft
+2149	read and signed
+2150	reads and signs
+2151	waiting for the corrected draft
+2152	Missed you on Tuesday. Glad you made it today.
+2153	You get some great examples at that internship, huh? Still finding time for class and a little rest? Tell me one thing you learned this week.
+2154	Nothing to show you today. I just brought my paper. Want to read it with me or chat for a bit?
+2155	I’m stealing this line for my presentation. I’ll give you credit, promise.
+2156	I had no idea I’d be running around so much juggling classes and work. We even eat lunch standing up.
+2157	That’s my cue. See you next time!
+2158	Plan to read quietly together at the library next week · {n} min of free time, no energy needed
+2159	What’s new
+2160	College · optional choices
+2161	 min · −1 energy
+2162	 · complete
+2163	Study room at the Technology Hub. Travel comes out of your free time too.
+2164	 · {n} min left
+2165	Other rooms · no time used
+2166	Alt + ↑/↓: scroll rooms
+2167	 · you’re here
+2168	PgUp/PgDn: scroll actions
+2169	City map · Esc
+2170	Close help
+2171	How to use
+2172	Back to backpack
+2173	No songs yet
+2174	Selected
+2175	Play
+2176	Tap a song in the list to hear it now. Previous and Next only change what’s on the display. Play starts the song shown.
+2177	Quiet moments in the story pause your song. Your choice lasts until the end of the day. Volume follows your preferences.
+2178	Songs found this game ({n})
+2179	Selected · 
+2180	Once a song starts in the story, it stays here even if the volume’s at zero.
+2181	Back to the story soundtrack
+2182	Drag the list to see more songs. Tap one to listen.
+2183	Arrows to choose, Enter to play. PgUp/PgDn browse the list. Esc returns to your room.
+2184	Arrows to choose, Enter to play. PgUp/PgDn browse the list. Esc returns to your backpack.
+2185	calm
+2186	moderate
+2187	upbeat
+2188	waltz
+2189	original
+2190	On the way
+2191	Film club
+2192	Market in the square
+2193	Neighborhood gym
+2194	With Joice
+2195	GranaGo mansion
+2196	Along the way
+2197	hasn’t played yet
+2198	playing
+2199	on hold
+2200	Your music
+2201	Once you get the player from your first favor, songs you hear along the way show up here.
+2202	Get the player
+2203	Illustration of where this song plays
+2204	View list
+2205	Artist
+2206	From
+2207	Open cover
+2208	Records
+2209	Weeks
+2210	My answers
+2211	Words
+2212	odd expense? note the time and place
+2213	ask a coworker where to eat cheap
+2214	bring a jacket! the server room’s freezing
+2215	GranaGo versions
+2216	Sample records
+2217	Changes and RFCs
+2218	Team wiki
+2219	Joice’s page
+2220	Student Portal
+2221	Interviews
+2222	Joice and favors
+2223	My stuff
+2224	folder
+2225	To continue
+2226	Open record
+2227	Pick a job in the story to open your schedule and project records.
+2228	First-day photo
+2229	app
+2230	something new
+2231	New
+2232	{n} of {total} found
+2233	page open
+2234	Not found yet
+2235	Your first record appears when the team explains part of the job.
+2236	At the end of the week, what you learned stays here.
+2237	The rule
+2238	Still open
+2239	This week’s records: {nomes}
+2240	View project evidence
+2241	{nome}: ‘{fala}’
+2242	Where it came from in week {n}
+2243	Any exceptions?
+2244	{nome} told you
+2245	I don’t know yet.
+2246	Same chats as on your phone.
+2247	No chats yet. They’ll show up when you meet someone and swap contact info.
+2248	unread
+2249	{n} unread
+2250	You haven’t messaged each other yet.
+2251	You’ve already said goodbye.
+2252	Bring up another topic
+2253	Reply
+2254	{nome} is typing...
+2255	Favors
+2256	Only what people have told you so far.
+2257	You haven’t agreed to any favors yet.
+2258	When you agree to help someone, the details go here.
+2259	Garden at Joice’s building
+2260	Visit the garden cat whether or not you’ve agreed to a favor.
+2261	Nickname you picked together: {nome}
+2262	The bowl went to the person in charge.
+2263	View steps
+2264	Hide steps
+2265	Accepted · week {semana}
+2266	Accepted
+2267	What I kept: {nome}.
+2268	Achievements this game
+2269	What you did and the scene it happened in.
+2270	No achievements yet. They’ll show up as the story unfolds.
+2271	These are memories of this game. They don’t certify your skills. The rest stay hidden to keep the surprise.
+2272	View artifact
+2273	Open delivery panel
+2274	Revisit workbench
+2275	View drawing
+2276	Visit cup website
+2277	Revisit reopening
+2278	Revisit access profiles
+2279	Desktop
+2280	Documents
+2281	Mail
+2282	Achievements
+2283	{empresa} · {n} of {total} records
+2284	No project selected yet
+2285	Close (Esc or N)
+2286	tab open
+2287	Each opens as a page.
+2288	Open course syllabus
+2289	Work messages and attachments. Conversations are in Chat.
+2290	Open
+2291	Read
+2292	Unread
+2293	Back to message
+2294	Back to documents
+2295	Materials show up here as you talk to people and work through your route.
+2296	Opens: 
+2297	Open document
+2298	Back to messages
+2299	Open attachment
+2300	Next action: 
+2301	No messages yet. Continue the story to meet your team and get project materials.
+2302	Read message
+2303	Back to backpack (Esc or I)
+2304	Water in bottle
+2305	The bottle stays in your backpack after you drink.
+2306	Lend it to someone who needs it during a conversation. They’ll give it back before you say goodbye.
+2307	Who’s used your pen: [nomes_gestos].
+2308	Refill
+2309	You can refill your bottle at the café when it’s open or at Joice’s place during your visit.
+2310	Thanks! Just a quick note. I’ll give it right back.
+2311	Thanks for lending it to me. Got that note down just in time.
+2312	Internal view
+2313	Requester view
+2314	Status: [estado_visivel]
+2315	Agent: [registro['atendente']]
+2316	Resolution: [registro['solucao']!q]
+2317	Restricted note: [registro['nota_interna']!q]
+2318	Internal notes stay out of the public view.
+2319	Nothing added to the history this time.
+2320	[antes] → [depois] entries
+2321	History went from {antes} to {depois} entries.
+2322	New this attempt
+2323	Reason: [motivo_literal!q]
+2324	Recorded resolution: [solucao_literal!q]
+2325	Previous resolution: [anterior_literal!q]
+2326	Compasso · Grupo Vértice workbench
+2327	Fictional SGC sample
+2328	User feedback
+2329	Test operations
+2330	Change under test
+2331	Direct calls: the operation must deny access even when the button is hidden.
+2332	Cases for this version
+2333	Test near 72 h
+2334	Edson / requester · #48213
+2335	Describe what’s still blocking you. A reason doesn’t prove a fix.
+2336	Edit reason: 
+2337	Reason for reopening · #48213
+2338	Tap here to enter the reason.
+2339	Reopen with this reason
+2340	Clear reason
+2341	SGC / Compasso · tickets
+2342	Pick a ticket and compare views.
+2343	Attempts in the test audit trail
+2344	Save test and return to script
+2345	Back to document
+2346	Reference material
+2347	Explains one possible solution without changing your test.
+2348	Review delivery
+2349	Closed
+2350	Less time
+2351	More time
+2352	Time without a reply: 
+2353	Near 72 hours, each step is 1 minute.
+2354	Notice to [NOME_CO_SOLICITANTE]
+2355	Closure
+2356	Your lookup
+2357	From notice to lookup: [passou], in Rio and Manaus.
+2358	Challenge from [NOME_CO_DEV] · copy [copia] of 3
+2359	Test near 72 hours
+2360	It should close at 72 hours or later. Does this copy do that?
+2361	Rule RN-07: password tickets close automatically after 72 hours with no reply from the requester.
+2362	Test with
+2363	How long since [NOME_CO_SOLICITANTE] last replied?
+2364	Run
+2365	Your verdict
+2366	What do you think will happen?
+2367	Stays open
+2368	Closes automatically
+2369	Run on a copy
+2370	You called it.
+2371	It went differently.
+2372	At [testado], the ticket closed.
+2373	At [testado], the ticket stayed open.
+2374	The cutoff itself counts.
+2375	Practice ticket
+2376	Times tested: [feitos]
+2377	Your tests on this copy
+2378	Start with a number near the cutoff.
+2379	#48215 Password change
+2380	Requested by [NOME_CO_SOLICITANTE]
+2381	Status: {b}In progress{/b}
+2382	Status: {b}Resolved by system{/b}
+2383	Your tests
+2384	None yet.
+2385	The routine runs hourly and logs the moment the 72 hours were up.
+2386	The old report for the North adds an hour because it mixes the two clocks. That’s in a separate record.
+2387	Stop here
+2388	Next copy
+2389	Save on laptop
+2390	Quit and go back
+2391	Back to workbench
+2392	Show [NOME_CO_DEV]
+2393	Test just before, right at and just after the cutoff.
+2394	Registration workbench
+2395	 / revision 
+2396	 / fictional samples · no production records
+2397	See what the current order saves
+2398	Change order
+2399	Repeat all five cases
+2400	Registration sequence
+2401	Pick a step, then the position to swap it with.
+2402	 · selected
+2403	Changing the order clears past tests. Each case starts with intact records.
+2404	Test cases
+2405	 · run
+2406	Demo ID
+2407	CPF pending: alternative confirmed. All three details required.
+2408	CPF pending: requirement still unconfirmed.
+2409	From the front desk:
+2410	Before test
+2411	DEMO IDs are fictional. A missing ID doesn’t mean a duplicate.
+2412	Test log
+2413	After test
+2414	 · attempt
+2415	 · preserved
+2416	WARNING: rejection came after saving. The unwanted record is still in the copy.
+2417	Earlier records preserved. Check whether this attempt should’ve gone through.
+2418	Run a case on the left. Check each step here and see which records stayed in the copy.
+2419	A change invalidated the previous result. Run it again.
+2420	Save and continue
+2421	Recent entries
+2422	{n} entries in sample
+2423	Organize my expenses
+2424	Correct amount     ·     Delete
+2425	Position {n}: {nome}. Put selected module here.
+2426	Current GranaGo layout
+2427	Copy added to the demo. Later workbench changes stay separate.
+2428	No revisions added to the demo yet.
+2429	The total went from {antes} to {depois}.
+2430	[ids] is back
+2431	[ids] are back
+2432	Canceling changed nothing
+2433	Entries · fictional sample
+2434	Just restored
+2435	Delete 
+2436	No entries. Undo or reset the sample.
+2437	Test a R$ 15.00 transit fare
+2438	Delete entry {id}?
+2439	Current total: {total}
+2440	IDs present: {ids}
+2441	Delete this entry
+2442	Esc cancels · S opens the save screen. The confirmation keeps the same ID when you load.
+2443	Deletion workbench
+2444	Fictional sample · receipt C-071
+2445	Test previous version
+2446	Switch version
+2447	Repeat tests
+2448	Previous version
+2449	Revision {rev} · choose when to remove
+2450	When the prompt opens · previous version
+2451	Only on confirmation · candidate
+2452	Three tests to run
+2453	passed
+2454	failed
+2455	untested
+2456	Run all three on copies
+2457	Or tap the trash can next to it and see what happens.
+2458	Receipt C-071: one lunch. AL-18 duplicated AL-17. TR-09 is a different purchase for the same amount.
+2459	Reset sample…
+2460	Resetting discards sample changes and current tests. The patch and previous log stay.
+2461	Reset and invalidate tests
+2462	No evidence for this revision.
+2463	 · passed
+2464	 · failed
+2465	Save as pending and go back
+2466	Finish test and go back
+2467	Organize the GranaGo list
+2468	Pick a module, then a position. The two modules swap places.
+2469	Which module do you want to move?
+2470	Bia wants to find the entry and check the total. Try arranging the screen for those two tasks.
+2471	Select the module and click a position in the preview or press 1, 2 or 3. Tab and Enter work too. S saves the game.
+2472	Keep this order and go back
+2473	One possible layout
+2474	Entries → monthly total → actions and recovery. The list helps you find the purchase, the total shows the effect and the actions stay close at hand. Other orders could work too.
+2475	Your layout’s still on the workbench. Adopting this order changes it. Run fresh tests before adding another version to the demo.
+2476	Use this order
+2477	Keep my order
+2478	Lunch · last week
+2479	Lunch · last week, identical
+2480	Coffee · yesterday
+2481	Bus · today
+2482	{nome} wanted to delete one lunch but worried he’d delete the wrong one. Now he can check before confirming and undo it if needed.
+2483	{nome} had two identical lunches on the list and the total counted both. In the demo, you can pick an expense and delete it.
+2484	On the ByeByeFumo page, the record keeps what’s already filled in. Leave halfway through and you can pick up where you left off.
+2485	Compasso will run alongside the old system, which stays online. Anyone who opens a ticket will know what was done.
+2486	Person Gamma (fictional)
+2487	Person Gamma’s mother (fictional)
+2488	People’s work can’t just disappear
+2489	In GranaGo, anyone deleting an expense needs to see which one, confirm and be able to undo it. The total has to keep up.
+2490	What if the record’s only half done?
+2491	If the doctor leaves before finishing a patient’s record, everything she typed needs to be there when she returns.
+2492	Reopening keeps what you tried
+2493	In Compasso, when someone reopens a ticket, the previous resolution is still there to read. That way the team knows what it’s tried.
+2494	Oh, it asked! It didn’t use to.
+2495	I canceled and everything stayed put. Nice.
+2496	Now it’s {valor}. Can I undo that?
+2497	It’s back! Like Ctrl+Z in the spreadsheet.
+2498	It only went in once. A miracle.
+2499	That’s better. One lunch. That’s how many I ate!
+2500	Hey, one of those was real! Now it looks like I skipped lunch.
+2501	See? Two lunches. I only ate once.
+2502	Talking to {nome} at home
+2503	Saved in week 7
+2504	What you saw
+2505	In your project
+2506	{nome}’s phone
+2507	Both are from last week. The demo no longer makes duplicates, but it won’t delete old ones by itself.
+2508	These are sample expenses. Delete a lunch, cancel, undo or log another expense and check the total.
+2509	Give the phone back
+2510	Can you undo a deletion?
+2511	Week 7, in the kitchen at home
+2512	Save it if you like. You’ll find it in Documents here on your laptop and in Notes on your phone.
+2513	Save this line
+2514	Let it go
+2515	ByeByeFumo public page
+2516	A system for supporting people who want to quit smoking, built with the Respiratory Health Institute.
+2517	Demo: this record is made up
+2518	Record in progress, {n} of 3 fields filled
+2519	Open again
+2520	Tap to fill in
+2521	Close halfway through
+2522	You closed without saving.
+2523	The record came back just as you left it.
+2524	What you see here
+2525	The record keeps what’s filled in. Leave halfway through and you can pick up where you left off.
+2526	What stays hidden
+2527	Patient names, appointments and numbers. Only the healthcare team can access the real system.
+2528	City news
+2529	Grupo Vértice phases out a system from 2008
+2530	Grupo Vértice’s internal service desk is preparing a new module to track employee tickets.
+2531	It’s called Compasso and it’ll run alongside the old system, which stays online. The idea is for people who open tickets to know what was done.
+2532	It’s for employees only. Outsiders have no access.
+2533	Can I try it?
+2534	The Grupo Vértice tower in Centro
+2535	‘You got rid of the shadow, but look at the glare in the middle.’
+2536	‘Now it’s too dark. You can’t see half of it.’
+2537	‘I put some white paper next to it. If that looks yellow in the photo, everything else will too.’
+2538	‘Now it’s a bit blue. Go back a little.’
+2539	‘Oh, it was the light behind me! Nice. Now we just need to straighten the paper.’
+2540	‘Looks good! Take it quick before someone bumps the table.’
+2541	Shadow off the paper
+2542	Drawing well lit
+2543	No glare on the paint
+2544	White paper looks white
+2545	All four corners lined up
+2546	Photos ready ({n} of 3)
+2547	Holding: lamp
+2548	Holding: top left corner
+2549	Holding: top right corner
+2550	Holding: bottom right corner
+2551	Holding: bottom left corner
+2552	The arrows now move between buttons.
+2553	Without my shadow
+2554	Joice wants clean shots of three drawings. Move the lamp to get the shadow off the paper and line up all four corner marks.
+2555	Move the lamp to the side until the shadow clears the paper. If the paint shines, move it farther away. Then put each red mark on the nearest corner of the paper.
+2556	Three good photos! You took care of shadows, glare and light color while taking the shots.
+2557	Show Joice
+2558	Next drawing
+2559	Light color
+2560	Light color, from blue to yellow
+2561	Take the photo
+2562	Drag or use the arrows. Tab switches pieces.
+2563	You see
+2564	That’s it
+2565	She pictured
+2566	That’s not it
+2567	The lines that worked will describe the drawings on the page. Anyone using a screen reader will hear just what you two heard.
+2568	Her turn to describe
+2569	You’re looking at {nome}. What do you tell her?
+2570	Your turn to guess. Joice says:
+2571	Pick the drawing on the board.
+2572	Eyes closed
+2573	Joice closes her eyes and tries to guess the drawing from your description. Then you switch.
+2574	Joice guesses yours ({n} of 3)
+2575	You guess hers ({n} of 3)
+2576	Look at all six drawings. Could the same line fit another one? If so, it doesn’t quite describe this one yet.
+2577	Look for what she mentioned in each drawing. The hair, the clothes, what’s in the background.
+2578	Six out of six! You got each other’s drawings from descriptions alone.
+2579	You can open your eyes
+2580	{n} notes on the table
+2581	Note from {nome}, {quando}
+2582	Coffee mug. Something’s underneath. Slide it.
+2583	Slide
+2584	Joice writes down print orders on little notes. Find the note on the table that answers each person’s question.
+2585	Handle Monday, Tuesday and Friday
+2586	Find out what went wrong ({n} of 3)
+2587	Click a note to open it. Check who wrote it and which drawing it’s about. If the mug’s on top, click it.
+2588	What a mess of a week. Three things went wrong and now you know what they were.
+2589	Put the notes away
+2590	{nome} asks:
+2591	This is the note
+2592	Click a note to read it.
+2593	What went wrong
+2594	Problem {n} of 3
+2595	What must the dashboard guarantee to keep this from happening again?
+2596	Next problem
+2597	Turn on the dashboard
+2598	Joice’s little shop
+2599	Close for the day
+2600	Close for the day ({n} left)
+2601	Inbox empty. Move the orders and close for the day.
+2602	No open messages.
+2603	✓ payment confirmed
+2604	Ship order {n}
+2605	Wrap order {n}
+2606	Wrap without payment
+2607	Wrap order {n} without payment confirmation
+2608	Shop dashboard
+2609	The notes led to three problems. Pick the rule that fixes each one.
+2610	Answer messages, wrap and ship paid orders. Each person gets just one print.
+2611	A good rule works even on a busy day without anyone having to remember.
+2612	Only the payment service and bank statement confirm payment. Compare the order number and notice number before wrapping.
+2613	Everybody’s got their print! Order 104 is still awaiting payment.
+2614	You made one mistake and fixed everything.
+2615	You made {n} mistakes and fixed everything.
+2616	And no mistakes.
+2617	Programmers call the automatic notice a webhook. Making sure a print doesn’t go out twice is called idempotency.
+2618	Balance the books
+2619	New rules: {n} of {t}
+2620	The seven original rules still apply. Joice wants five new ones at most so she can check them all.
+2621	Bot rules
+2622	failed here
+2623	Test the bot
+2624	Test again
+2625	Caio saw his old tricks didn’t work anymore and brought six new ones. Five real customers are mixed in with similar messages. Test the bot to see where it slips up.
+2626	The bot came with factory settings. Change whatever you like and test it. Five customers and six tricks from Caio all come in at once.
+2627	Test {t}: {a} of 5 customers helped, {b} of 6 tricks blocked
+2628	This result is for the previous rules.
+2629	Customers
+2630	Caio’s tricks
+2631	✓ Blocked
+2632	✓ Helped
+2633	Why: 
+2634	Rule
+2635	Bot
+2636	Optional challenge. Pick up to five new rules and test them. The tricks are different and real customers are mixed in.
+2637	Customers helped: {n} of 5
+2638	New tricks blocked: {n} of 6
+2639	Caio gave up! No new tricks got through and every customer got an answer.
+2640	Turn on the bot
+2641	Ask for help
+2642	Stop here · Esc
+2643	Pick rules for the customer service bot and test them. It needs to help customers without falling for Caio’s tricks.
+2644	Tricks blocked: {n} of 6
+2645	Run a test first. Click a row to read the chat. Too vague a rule can let a trick through. Too strict and a customer might get no answer.
+2646	The bot’s ready! It helps customers and dodges all six tricks.
+2647	Optional challenge: Caio’s back
+2648	View and share the link?
+2649	Anytime.
+2650	Repost it?
+2651	Sure, with my name on it.
+2652	Put it on merchandise or sell prints?
+2653	Ask me first.
+2654	Train an image generator?
+2655	No.
+2656	How much is a print?
+2657	R$ 40, ready in up to 5 days.
+2658	Is the artist human or AI?
+2659	I’m a bot. Joice drew it by hand.
+2660	Can I get it as a tattoo?
+2661	I don’t know that one. I’ll get Joice.
+2662	No description yet.
+2663	What you can do with the drawings
+2664	Commissions
+2665	Two a month. You pay on the service’s page. All I get here is the order notice.
+2666	Quick question
+2667	The bot handles the easy ones and passes the rest to Joice.
+2668	Just three pencil drawings for now.
+2669	Three color drawings joined the collection. Each drawing now has a description for people who can’t see the image.
+2670	From the studio: drawn by Joice, colored by a visitor
+2671	Variation made with a tool.
+2672	✓ Link copied with her name included.
+2673	Copy link
+2674	Drawing by Joice
+2675	Bento’s commission.
+2676	Back to the table
+2677	Back to the studio
+2678	Drawings
+2679	What’s allowed
+2680	Startup
+2681	ByeByeFumo · ISR-UG
+2682	Support people who want to quit smoking. This project brings software engineering into healthcare. Understand how care works before writing code.
+2683	A partnership between the university and the institute. Eight people on the development team and two doctors who advise the project.
+2684	Interview healthcare professionals and record what they need.
+2685	Specify patient registration with use cases and acceptance criteria.
+2686	Test with fictional data and prepare for deployment.
+2687	Interviewing and requirements gathering
+2688	Use cases and requirements reviews
+2689	Architecture, testing, security and deployment
+2690	Help students feel confident tracking their spending. Students are beta testing the app and there’s still plenty to learn.
+2691	A small, fast-moving startup. Four team members, the CEO and a student who uses the app. Quick decisions and little formal process.
+2692	Listen to students and turn problems into user stories.
+2693	Agree on what goes into the first version (MVP) and what stays out.
+2694	Test the app on a phone and release a version before the semester starts.
+2695	User stories and MVP
+2696	Scope and priorities
+2697	App testing and delivery
+2698	Grupo Vértice · SGC
+2699	Improve the system while preserving what longtime users know. Tickets keep coming in during the change.
+2700	A large power distributor with established processes, permissions and change management. Four team members, a supervisor and a requester.
+2701	Investigate tickets and legacy rules with the people who use the system.
+2702	Review permissions and history before changing anything.
+2703	Prepare a release that passes change management review.
+2704	Gathering requirements in a legacy system
+2705	Business rules, permissions and data
+2706	Controlled deployment
+2707	Grupo Vértice tower, SGC team
+2708	Monday · Week 1
+2709	Build a web system for healthcare
+2710	Startup, team of four
+2711	Build an expense app
+2712	SGC and Compasso
+2713	Maintain legacy systems at a large company
+2714	✓ You’re here
+2715	✓ You’ve done this one
+2716	What you’ll do
+2717	What you’ll learn
+2718	Paid internship
+2719	Three internships are open today. Check the details and compare before applying.
+2720	View details
+2721	Compare all three jobs
+2722	These internships are for learning. None promises a permanent job. There’s no single right choice.
+2723	Three jobs side by side
+2724	The product
+2725	Purpose
+2726	Team and workplace
+2727	Activities
+2728	What you’ll study
+2729	Back to jobs
+2730	Who you might meet
+2731	Compare all three
+2732	Apply
+2733	Inbox
+2734	Reply to your application
+2735	We received your application and we’d love to have you as our intern. Come meet the team and see the project today.
+2736	Day: 
+2737	Time: 
+2738	Location: 
+2739	Get ready to leave
+2740	Résumé
+2741	Update your résumé before looking for jobs.
+2742	Name (optional, defaults to Alex)
+2743	Edit name: 
+2744	Name on résumé
+2745	Tap to type
+2746	Edit name
+2747	Up to [CURRICULO_NOME_MAX] characters. You’ll be [previa!q] in the story.
+2748	Form of address (optional)
+2749	Save résumé and look for jobs
+2750	Read job posting
+2751	You’ll lose unsaved progress. The game returns to the menu and your new game starts on the first morning.
+2752	Reread the other two postings or try a different internship from day one.
+2753	Save first
+2754	Leave without saving
+2755	Stay here
+2756	Start with a different job
+2757	✓ Your current job
+2758	You applied on the first morning.
+2759	Same-day reply: invitation for {hora}, {lugar}.
+2760	The other two from that morning
+2761	The internship ended. The board stayed.
+2762	Your application was accepted in week 1.
+2763	Three openings today.
+2764	Your application
+2765	The cookies went in twice. I marked where I saw it.
+2766	The total
+2767	What total did you expect?
+2768	The two cookie entries
+2769	Two at seven reais each, one below the other. Did you tap Save twice?
+2770	The log button
+2771	It didn’t show you it saved, did it?
+2772	Remember this? In the test copy it only goes in once now.
+2773	The connection dropped and the record came back blank. I marked where I saw it.
+2774	The message at the bottom
+2775	When this pops up, is there still time to save or is the record already gone?
+2776	The empty fields
+2777	How much had the doctor already typed in there?
+2778	The Save button
+2779	Nobody tapped Save, right? And there was no warning that they’d lose everything they’d filled in.
+2780	Remember this? In the new copy the record picks up where you left off.
+2781	48213 says Resolved, but you can’t tell what they did. I marked where I saw it.
+2782	The status
+2783	Resolved by whom and on what grounds?
+2784	The blank resolution
+2785	This field accepts three spaces. Always has.
+2786	The agent
+2787	Nobody signed it? Then who do you even ask?
+2788	Remember this? Compasso won’t close it without a resolution.
+2789	and {n} more
+2790	ByeByeFumo, test copy
+2791	Connection lost. The record is blank.
+2792	Compasso, test copy
+2793	Describe what you did to resolve the ticket.
+2794	Take screenshot
+2795	Screenshot for the team
+2796	App screenshot. The buttons beside it also mark areas.
+2797	Mark the problem with your mouse or finger. Or choose here:
+2798	You marked {area}
+2799	Send to group chat
+2800	Clear mark
+2801	Screenshot sent to the group.
+2802	Nothing’s changed on the table yet.
+2803	Umbrella checked out.
+2804	Rack: %d. Record: %d.
+2805	Compared. They match.
+2806	Compared. The record still says %d.
+2807	Title highlighted.
+2808	Act out the answer you’d write. Nothing’s submitted until you use your answer.
+2809	Helena’s tip · compare before choosing
+2810	The next person reads the record instead of checking the rack. This hint won’t change the table or choose for you.
+2811	Rack
+2812	On the rack: %d
+2813	Umbrellas
+2814	Available
+2815	was %d
+2816	title highlighted
+2817	Front desk lookup
+2818	What the next person reads
+2819	Not checked yet.
+2820	Record: %d available · rack: %d
+2821	They match.
+2822	They don’t match. The record says %d.
+2823	You checked before the last change. Check again.
+2824	Check out an umbrella
+2825	Checked out
+2826	Someone took an umbrella. Three left on the rack. The record hasn’t changed yet.
+2827	Update record
+2828	Update record. It shows %d available.
+2829	No checkouts yet. The record still says %d.
+2830	The record already says %d.
+2831	You logged the checkout. The record now shows %d.
+2832	Check at the front desk
+2833	Check at the front desk. Read the record as the next person would and compare it with the rack.
+2834	You read the record as the next person would and compared it with the rack.
+2835	Restore title color
+2836	Change title color
+2837	The title stands out more. The number on the record didn’t change.
+2838	The title’s back to its original color.
+2839	Draft on the table · last action
+2840	Your answer, still unconfirmed: 
+2841	No answer to use yet. Keep working at the table or pick a written answer.
+2842	Explains the criterion without changing the table or choosing for you.
+2843	Rather answer in writing?
+2844	One possible solution · %s
+2845	 · selected, still unconfirmed
+2846	The table and written options select the same answer. Loading a save resets the table.
+2847	Restart case
+2848	Both rack and record are back to four.
+2849	Clear selection
+2850	Use as answer
+2851	Test by running
+2852	Test by measuring
+2853	Check against an external rule
+2854	Idea to validate
+2855	Validate with users
+2856	Delete an expense logged by mistake, confirm and see the updated total
+2857	The expense list opens within 2 s 95% of the time on an entry-level phone with 4G
+2858	Import expenses from the bank automatically
+2859	Open Finance consent
+2860	Linked to: import expenses
+2861	Authorized partner
+2862	LGPD
+2863	Delete account and data
+2864	LGPD and app store rules
+2865	Linked to: delete account
+2866	Monolith
+2867	One app and one database.
+2868	The front desk enters the test record. Registration and charts share an app, so the record goes through an internal call.
+2869	The chart module saves the visit in the shared database. The scales read it from there.
+2870	Split modules only when the load calls for it.
+2871	Microservices
+2872	Each module is a service with its own database.
+2873	The registration service receives the test record and sends it to the chart service via the API.
+2874	Each service writes to its own database. The scales get a copy of the visit.
+2875	Reports don’t have a dedicated service yet. Monitoring still needs setting up.
+2876	Hybrid
+2877	One main app with a separate module for scales.
+2878	Registration and charts stay together. The test record goes into the main database.
+2879	The scales module gets the visit via the API and runs its own calculations.
+2880	Separate the other modules gradually with a migration plan.
+2881	Adeus Cigarro integration: investigate next round. No date promised.
+2882	First delivery date: renegotiate after looking into Adeus Cigarro.
+2883	Registration
+2884	Chart
+2885	Scales
+2886	DB
+2887	Close wall
+2888	Close board
+2889	Read wall (new)
+2890	Read board (new)
+2891	Read wall
+2892	Read board
+2893	Still empty
+2894	Pinned to the photo
+2895	Architecture board
+2896	First boxes: registration and charts. No architecture chosen yet.
+2897	Boxes under discussion: registration, charts, scales and reports, connected by arrows. No architecture chosen yet.
+2898	Selected architecture: {nome}. {ideia}
+2899	Test record path
+2900	For later: {depois}
+2901	On the desk. Résumé first.
+2902	On the nightstand. New internship openings.
+2903	The first expense I logged in GranaGo was a R$ 5 coffee.
+2904	‘Write down the time, the place and what I did.’ Tainá asked me to on day one.
+2905	That coffee was the day the numbers didn’t add up.
+2906	‘Wrong total: fifteen.’ I copied it off Lorena’s glass wall.
+2907	That coffee was the day the board was full of arrows. Otávio didn’t even raise his voice.
+2908	‘What if the connection drops halfway through?’ Now I ask that even on the bus.
+2909	I logged a R$ 5 coffee in the tunnel. The signal dropped. When it came back there was just one coffee on the list.
+2910	‘Bia spoke onstage.’ I wrote it down so I’d remember I was there.
+2911	That coffee was the day Emily introduced me to the whole team at once.
+2912	Eight names on a list. By the end of the day I was still mixing two up.
+2913	That coffee was the day we interviewed the doctors.
+2914	‘Ask for a real example.’ That’s how we heard about the history that went missing on shift.
+2915	That coffee was the week of Mateus’s cake. He never suspected a thing.
+2916	‘I don’t want to hear about bugs today.’ Then Joseph asked for a brigadeiro.
+2917	That coffee was the day the system reached the clinic.
+2918	‘What about when there are over a thousand patients?’ I’ll never forget that question.
+2919	Jorge’s mug has been at work since 2008. Mine just arrived.
+2920	‘48213, Resolved.’ That’s it. Not a line about what they did.
+2921	That coffee was the day we learned about the 2013 routine, the one that closes tickets on its own.
+2922	‘NAO MEXER.’ Jorge wrote it in 2010 and nobody touched it.
+2923	I’ve never counted the hours on a ticket so carefully. Seventy-two.
+2924	‘Will the person who opened the ticket understand this?’ I read that before I close anything.
+2925	That coffee was on cutover night. Half a pizza sat next to it.
+2926	The six cutover steps in order. I crossed them off one by one.
+2927	Note
+2928	I crossed off the first six and there was still a seventh. Jorge turned the routine back on before four.
+2929	Fagerström reviewed
+2930	Agreed metrics
+2931	Transition logged
+2932	Demo · revision {n}
+2933	Take the photo off the board
+2934	Remove: {legenda}
+2935	Take photo off board: {legenda}
+2936	Pick up {nome}. {dica}
+2937	Before you leave
+2938	Pick up {nome}
+2939	Click the object or press Enter.
+2940	Close.
+2941	All requirement and test links match.
+2942	1 row marked (check). Fix it and check again.
+2943	{n} rows marked (check). Fix them and check again.
+2944	Does every criterion have a test?
+2945	Board checked.
+2946	choose
+2947	no test covers it
+2948	Review link
+2949	To fill in
+2950	No test specified
+2951	Links checked
+2952	To check
+2953	no test
+2954	(check requirement and test)
+2955	(check requirement)
+2956	(check test)
+2957	Look again at the request behind this criterion and which test checks exactly what it describes.
+2958	1 criterion
+2959	{n} criteria
+2960	On the traceability board, you flagged a criterion with no test: {criterio}
+2961	Traceability matrix
+2962	  /  Requirements → acceptance criteria → tests  /  Coverage review
+2963	Link each acceptance criterion to its original requirement and the test that checks it. If there’s no such test, choose ‘no test covers it’.
+2964	Board checked. Review coverage and continue.
+2965	Requirements
+2966	Keyboard: Alt + arrow scrolls this list.
+2967	Coverage by requirement
+2968	REQUIREMENT
+2969	ACCEPTANCE CRITERION
+2970	TEST / COVERAGE
+2971	Criterion {c}, requirement: {v}. Enter to select, Left and Right to change.
+2972	Test: 
+2973	Criterion {c}, test: {v}. Enter to select, Left and Right to change.
+2974	Check board
+2975	Up and Down move focus. Enter opens the choices. Left and Right change the value.
+2976	Pick a requirement and test for every row to check the board. Up and Down move focus. Enter opens the choices. Left and Right change the value.
+2977	[cid]: which requirement led to this criterion?
+2978	[cid]: which test checks this criterion?
+2979	No test covers this criterion
+2980	Go back without changes (Esc)
+2981	DOCUMENT EXCERPT
+2982	Input: cigarettes per day and years of smoking.\n\nResult: pack-years.
+2983	Interview summary · item 1
+2984	RF05 · deleting an expense
+2985	On confirmation: remove the expense and recalculate the total.\n\nOn cancellation: keep the list and total unchanged.
+2986	GranaGo 1.0 specification · review
+2987	RF-03 · RN-07 routine exception
+2988	Resolution: ‘Closed automatically after 72 h with no reply from the requester’.\n\nAudit trail author: system.
+2989	Reply from {nome} · note for review
+2990	Surprise
+2991	Open question
+2992	Pauses
+2993	Thinking
+2994	Idea
+2995	Confusion
+2996	Embarrassed
+2997	Tenses up
+2998	Affection
+2999	Heartbroken
+3000	Delighted
+3001	Looks confident
+3002	Clasps hands
+3003	Sleepy
+3004	Looks annoyed
+3005	Huffs
+3006	Sighs
+3007	Hums
+3008	Looks discouraged
+3009	Looks determined
+3010	Celebrates
+3011	Character emotes: on
+3012	Character emotes: off
+3013	still inside
+3014	He bumped into you. The light flickers and comes back. No big deal.
+3015	Nice, the record’s back. The light only slows things down. The layer stops them.
+3016	{q} got out
+3017	1 got out
+3018	blocked: {quem}, {motivo}
+3019	got in: {quem}
+3020	That woman over there lost her phone. Her key was on it.
+3021	It’s a practice face. It doesn’t belong to anyone. Where should it be stored?
+3022	face taken
+3023	signed out
+3024	gets back in
+3025	unattended computer
+3026	Someone left a computer signed in at the lab. Someone else sat down to use it.
+3027	own record only
+3028	Same account, same intruder. Before, they took twenty. Now they can only reach one.
+3029	opened the database
+3030	And the unattended computer signed itself out. Idle sessions expire too.
+3031	signed in
+3032	back in: session still open
+3033	{conta} opened 20 more records
+3034	1st: password
+3035	2nd: {camada}
+3036	Enrollment records
+3037	Personal device
+3038	Server
+3039	Practice face
+3040	Students
+3041	Grades: {n}
+3042	own record
+3043	Paused
+3044	Exit
+3045	Let a group try
+3046	Advance one minute
+3047	I lost my phone
+3048	insider: got in
+3049	blocked
+3050	checked
+3051	stayed out
+3052	took {q} records
+3053	took 1 record
+3054	Back one step
+3055	List
+3056	Every second step stopped someone. Only one stopped all five.
+3057	{b}But four had already gotten in.{/b} A good door won’t kick anyone out.
+3058	Records are still getting out. Before the door closed, someone registered their own device on accounts at the registrar’s office.
+3059	{b}To the network, they look like insiders.{/b} Now figure out which ones.
+3060	Last time: {resultado}
+3061	Use the backup key for the person who lost their phone
+3062	On the person’s device
+3063	On the university server
+3064	Where should the practice face go?
+3065	On: 
+3066	Check {conta}
+3067	opened {q} records today
+3068	opened 1 record today
+3069	Room {n} of 3: {sala}
+3070	Records that got out: {b}{n}{/b}
+3071	Pause
+3072	List: tasks left, registrations and explanations. Press L.
+3073	To finish this room
+3074	done
+3075	{a} of 3
+3076	Close the list and tap Continue.
+3077	made-up names
+3078	student ID {m}  CPF •••.•••-00
+3079	See what happened
+3080	All done in this room
+3081	What it does.
+3082	What it can’t do.
+3083	Read all
+3084	Go to room {n}: {sala}
+3085	Speed: slow
+3086	Speed: normal
+3087	Replay room
+3088	Step by step
+3089	Real time
+3090	Back to game
+3091	Someone copied the server. You can change a password, but you can’t change your face. The game gave the practice face back.
+3092	Layers
+3093	For now the door only asks for a password.
+3094	Now see if anyone gets through.
+3095	Now watch who still gets through. That unlocks the next step.
+3096	Signed-in accounts
+3097	Blocked
+3098	Checked
+3099	Last round
+3100	Game over
+3101	Exit closed
+3102	{q} records got out before that, with names, phone numbers, CPFs and photos.
+3103	Your light sent {q} back to the database.
+3104	None getting out now.
+3105	What to take away
+3106	Saved on laptop
+3107	Achievement
+3108	I’ll call the other forty-one. Everyone who fell for the enrollment poster.
+3109	Hide all twelve layers
+3110	See all twelve layers one by one
+3111	You used
+3112	You didn’t test
+3113	Finish
+3114	Play step by step
+3115	Play in real time
+3116	How do you want to play?
+3117	{b}Real time.{/b} Move with arrows or WASD. Hold Space to fire light. With a mouse or finger, press and hold where you want to go. The arrow moves and fires on its own. Stop on a layer to turn it on. P pauses.
+3118	{b}Step by step.{/b} No rush. Nothing moves until you act. Same rooms. Pick pieces right in the arena by mouse, touch or keyboard. Switch modes anytime.
+3119	There are three rooms. Your next move is at the top. Press List or L to pause and see what you’ve done. You can’t lose.
+3120	Continue from room {n}: {sala}
+3121	 · unwanted record in copy
+3122	Not run in this sequence
+3123	Patient registration · DEMO sample
+3124	Module list · today’s test
+3125	Module list · after delivery
+3126	Record 
+3127	Validation checks
+3128	Set the order of steps at the workbench.
+3129	Fictional data for 
+3130	 · no CPF or clinical data
+3131	In the original copy: 
+3132	Save the record without a CPF and mark it pending.
+3133	Keep what’s already typed when the session ends.
+3134	Show who still has an unfinished registration.
+3135	Couldn’t save. Missing: {campos}.
+3136	The record
+3137	Clinic card
+3138	Tap what you want to copy.
+3139	Seu Ivo put it on the counter.
+3140	CPF: didn’t bring it
+3141	Your session expired. Sign in again.
+3142	20, used to be more
+3143	20, used
+3144	2, longest lasted three months
+3145	2, longest las
+3146	Why you started again
+3147	A friend offered me one at a party
+3148	A friend off
+3149	Hardest time of day
+3150	After breakfast
+3151	After bre
+3152	Visit, test patient 07
+3153	TEST RECORD
+3154	Offline. Saved at [hora]. Anything you type now won’t be saved.
+3155	Draft. Saved at [hora]
+3156	Test patient 07
+3157	Draft saved at [hora]. Visit unfinished.
+3158	Continue visit
+3159	The rejected record
+3160	Saves, then checks
+3161	Checks, then saves
+3162	Open both copies
+3163	Two records in each copy. I’ll save one more with the name blank.
+3164	Save record without a name
+3165	Already saved
+3166	Still checking
+3167	The message appears
+3168	Warned after saving
+3169	Warned and stopped
+3170	The message is exactly the same in both. If I only checked that, both would pass.
+3171	Count records
+3172	Three records, one with no name
+3173	Two records, same as before
+3174	A warning won’t undo a save. Check first, then save.
+3175	the original two stay
+3176	the blank record goes in
+3177	depends on the message
+3178	That was your order. Your guess: {palpite}.
+3179	Save
+3180	Registered: [total] records
+3181	✕ Record without a name
+3182	The nameless record didn’t go in.
+3183	Block offline saves
+3184	Delete matches on amount and date
+3185	ID created on phone
+3186	Tunnel: one coffee, reply lost
+3187	Two R$ 5 coffees on the same day
+3188	Campus cafeteria offline: R$ 13
+3189	The request went out with a signal. The app retries and the server saves it again.
+3190	The duplicate disappears because the amount and date match.
+3191	The server recognizes the ID and sends the same reply.
+3192	Both were logged with a signal.
+3193	The real second coffee gets deleted. Same amount, same date.
+3194	Two entries, two IDs. Both stay.
+3195	The app won’t let Bia save. She forgets the expense.
+3196	It stays on the phone and uploads when the signal returns.
+3197	It stays on the phone with its ID and uploads just once.
+3198	cut off on the way out. Never reached the server
+3199	none. The app retries when the signal returns
+3200	reached the database
+3201	lost on the way back. The app retries
+3202	confirmed
+3203	Otávio’s laptop · test environment · nothing sent outside
+3204	Log for that minute
+3205	09:58:04  POST /gastos  Davi’s test coffee  R$ 5.00
+3206	09:58:19  POST /gastos  Davi’s test coffee  R$ 5.00
+3207	Phone → Queue → Functions → Database. The reply takes the same path back.
+3208	Save R$ 5 coffee with no interruption
+3209	Save and cut the outgoing request
+3210	Save and cut the reply
+3211	Pick a request. Each starts with an empty database.
+3212	Request: 
+3213	Reply: 
+3214	Database: 
+3215	coffee 
+3216	Total: 
+3217	Fix to test
+3218	Run all three scenarios
+3219	An ID created on the phone identifies the same entry when the app sends it again. That lets sync avoid duplicates even after a lost signal or a retry.
+3220	Pick a fix and run it. Nothing tested yet.
+3221	Result for ‘{c}’: {n} of 3 passed.
+3222	Failed
+3223	Total: {o} (expected {e}). 
+3224	Leave workbench
+3225	To continue, cut the reply.
+3226	Show Davi the fix that passes all three.
+3227	Take it to Davi
+3228	New line
+3229	Shift
+3230	ABC
+3231	?123
+3232	[len(rascunho)] / [limite] characters · Done saves the text. Cancel keeps the previous version.
+3233	Delete this expense?
+3234	Offline
+3235	Draft: [n] of 5 fields. Still missing [falta].
+3236	Only saves when you tap Save.
+3237	Fields saved in draft: [guardados]
+3238	Autosaves each field.
+3239	SGC · current rule
+3240	Wellington’s VPN, opened by [NOME_CO_SOLICITANTE]
+3241	✓ Resolved
+3242	␣␣␣ (three spaces)
+3243	Describe what you did. Use a template if you like.
+3244	In the room
+3245	Watch without guessing
+3246	Nobody grades your guess. It appears beside the result.
+3247	Frame [k] of [total]
+3248	Your guess: {resposta}.
+3249	You chose to watch.
+3250	Try it yourself
+3251	Back one
+3252	Stop
+3253	Next tap
+3254	Speed
+3255	Screen motion: on
+3256	Screen motion: off
+3257	Hands-on
+3258	Fill in next field
+3259	Type three spaces
+3260	Type ‘ok’
+3261	What you can check
+3262	✓ seen
+3263	– not yet
+3264	Watch the test again
+3265	Decide anytime. You don’t have to check everything first.
+3266	Continue with this choice
+3267	App message · Canceled
+3268	Visible result ({versao}): {texto}
+3269	team
+3270	fixed
+3271	Restored original state · passed
+3272	Didn’t restore original state · failed
+3273	Your prediction: {texto} · correct.
+3274	Your prediction: {texto} · different result.
+3275	Change prediction
+3276	What should remain when you tap Cancel change?
+3277	Test room schedule
+3278	Fictional sample. Nothing here changes your schedule, notebook or delivery.
+3279	Booked · Thursday, 6:30 pm
+3280	Current booking: 6:30 pm.
+3281	Requested change: 7 pm.
+3282	No booking · new request
+3283	Current booking: none.
+3284	Booking request: 7 pm.
+3285	Make a prediction for each scenario to run the test.
+3286	Team version
+3287	Fixed version
+3288	Run both scenarios
+3289	Runs Cancel change in both scenarios and compares the results with your predictions. Make one for each scenario first.
+3290	Get a hint
+3291	Shows a hint. Using it goes on record and leaves your prediction unchanged.
+3292	Finish and go back
+3293	Tab/arrows and Enter: choose · Page Up/Down: scroll · Esc: back · S: save
+3294	Your backpack
+3295	Your backpack sits in the top left corner and holds everything you carry.
+3296	Your gear
+3297	Here you’ll see what you already have, like your laptop, phone and pen.
+3298	Your phone
+3299	Your phone opens on the home screen. That’s where you’ll find chats, the map, your schedule, notes and the people you meet.
+3300	Who’s available
+3301	You can only message people who are elsewhere. People in the same room show up as unavailable.
+3302	Your laptop
+3303	Your laptop holds project records, documents and messages.
+3304	In your backpack, phone or laptop, Esc closes the current screen. Find this guide again in Preferences.
+3305	Preview only · sample contact
+3306	Sample contact
+3307	Available: you can chat
+3308	Unavailable: in the same room
+3309	User guide · step {n} of {total}
+3310	 · review
+3311	Skip guide
+3312	Next
+3313	Review the guide to your backpack, phone and laptop. Your game stays as it is.
+3314	RFC
+3315	Lost history
+3316	Autosave
+3317	Fagerström
+3318	Score
+3319	Result
+3320	Reject
+3321	The birthday cake between the balloons and the team’s card.
+3322	ByeByeFumo open to the patient registration form.
+3323	Downloads
+3324	Weekly retention
+3325	Compasso tests
+3326	Rejected
+3327	Wrong profile
+3328	At the workbench, two of three remained. In this fixed version, all three stay after you cancel. Pick the idea you want to keep.
+3329	Before you run it, who will you call first, {a} or {b}?
+3330	Your bet: {id}. Now run the queue and see who waits.
+3331	Posters combined. Run the queue and see what happens to {quem}.
+3332	Posters separated. {a} and {b} are two requests again.
+3333	Guess who goes first and run the queue. The result will appear here.
+3334	{id} left without help. {quem} got no poster. First up: {p}.
+3335	First place changed: {antes} → {agora}. Wait for {a}: {ea} → {eb} min.
+3336	With the stack, {b} goes first. {a} arrived earlier and waited {e} min.
+3337	By arrival, {a} goes first and waits {ea} min. {b} waits {eb}.
+3338	Place your bet first. A, B or either one?
+3339	Your bet: either one. Now check the errors for each.
+3340	Your bet: suggestion {s}. Now check the errors for each.
+3341	With {s}, the last urgent ticket is checked in position {p} after {m} min. False alarms take {f} min.
+3342	With {s}, the last urgent ticket waits until position {p}, after {m} min.
+3343	Both got 6 of 8. A misses {n} urgent tickets. B spends {m} min on false alarms.
+3344	{s}: {n} of {t}, but {k} urgent tickets got no alert.
+3345	{s}: {n} of {t}, no urgent tickets missed and {k} false alarms.
+3346	Place your bet and check the errors. The result will appear here.
+3347	Reminder box · class sample
+3348	IDEA SHOWCASE
+3349	An afternoon to share your work
+3350	My reminders
+3351	• Set aside the sample\n• Bring the notebook
+3352	• Check the table lighting
+3353	Action response
+3354	Reminder saved · check the list
+3355	Save hasn’t been clicked yet
+3356	Save a reminder
+3357	Cancellation test · three fictional reminders
+3358	At the lab workbench, Cancel left two of the three reminders.
+3359	This handout uses the fixed version. Cancel and compare with what you saw.
+3360	Compare with the fixed version
+3361	Cancellation result in this version
+3362	No cancellations in this version yet
+3363	Reminder {n}
+3364	Version: cancels and keeps the list
+3365	Version: says Canceled but loses one item
+3366	Cancel and check the list
+3367	Criterion: canceling keeps the same reminders
+3368	Set up a table for the showcase
+3369	{n} / 90 min
+3370	{n} min over the agreed time
+3371	{n} min free
+3372	 minutes
+3373	, outside this afternoon
+3374	 · selected
+3375	 · outside the plan
+3376	The plan crosses the red line. Remove a card or renegotiate before you commit.
+3377	Click cards to add or remove tasks. The line marks the agreed deadline.
+3378	Who do you call now?
+3379	Run by stack order
+3380	Run by arrival
+3381	Separate posters
+3382	Combine identical posters
+3383	Round {regra}
+3384	#{n} {id} · {h} · waited {e} min
+3385	{id} · left without help
+3386	Showcase desk · five fictional requests
+3387	Service starts at {h}, {n} min per request. Priority: Now, Today or Whenever.
+3388	 · combined with {id}
+3389	Your bet:
+3390	I’d use A
+3391	I’d use B
+3392	Either one. Same number right
+3393	View errors for {s}
+3394	Sort by {s}
+3395	{nome} · {n} of {t} correct
+3396	Missed · {id} {texto}
+3397	False alarm · {id} {texto}
+3398	Review queue using {s} · {n} min per ticket
+3399	#{n} {id} · {texto}
+3400	 · urgent
+3401	Triage for eight fictional campus tickets
+3402	Three are urgent. The suggestion can only trigger an alert. It can’t close tickets.
+3403	: alert
+3404	No result yet
+3405	free to view
+3406	Close syllabus · Esc
+3407	Your handout · {titulo}
+3408	Take this idea to the project
+3409	Ready for your next internship task
+3410	Already used at work · first use recorded
+3411	Reviewing adds no new note and leaves what you saved intact.
+3412	Open class · an idea to try
+3413	Open class · review saved handouts
+3414	Session length\n{n} min
+3415	Close syllabus
+3416	Open course in Applied Computing · syllabus
+3417	Back to the new handout
+3418	The new handout is still open just as you left it.
+3419	Pick a handout above to review. Preparing an idea gets help ready for your next internship task. No new handout is added.
+3420	End class and return to the room
+3421	The session already used {n} min and {e} energy. Reviewing and preparing cost nothing extra.
+3422	Which idea do you want to keep?
+3423	Save idea and finish
+3424	Save and take to project
+3425	Leave the handout for later
+3426	The session already used {n} min and {e} energy and counts as attendance. Leaving the handout for later won’t get that time back. It stays new for another evening.
+3427	Class handouts · free to view
+3428	Reference material · optional
+3429	Reviewing and preparing an idea takes no time or energy. You’ll use it later on an internship task.
+3430	View syllabus
+3431	You haven’t saved an idea from the open class yet. You can keep working at the workbench with the team’s help. Class is optional.
+3432	My pick: {ideia}
+3433	Help ready · do the next task
+3434	Take this idea to the next task
+3435	You’ll use it when you check a real plan. This workbench won’t change the deadline for you.
+3436	First guided use saved. That doesn’t approve the current product revision.
+3437	Back to campus for the evening · Esc
+3438	Back to workbench · Esc
+3439	Morning · the curtain
+3440	Afternoon · the shadow
+3441	Evening · the reflection
+3442	On its own, it’s a photo of a window. Pretty, but you can’t see the day changing.
+3443	With two it looks like I wanted a before and after. We need one more time of day to see the hours pass.
+3444	Morning, afternoon, evening. You can see the day go by. That’s what I want to show.
+3445	Start at night and the day runs backwards. Interesting, but people keep looking for the beginning.
+3446	In that order the light changes so fast people might think I shot three different windows instead of following one all day.
+3447	Hang all three for a test
+3448	Free clothespin
+3449	A gust blows through the shelter. The clothespins hold.
+3450	Iara’s envelope
+3451	On the line
+3452	In hand
+3453	Tap a clothespin to hang the photo.
+3454	Pick a photo from the envelope and tap a clothespin on the line.
+3455	In the wind nobody stops to read labels. The order has to make sense on its own.
+3456	This is a trial run. Dora’s still helping plan the display.
+3457	Wait for the wind to pass
+3458	Take the photos down
+3459	Clip here
+3460	Griddled bread
+3461	Don’t let them take the bread
+3462	griddled bread
+3463	Table without bread
+3464	Light things go up faster
+3465	no bread
+3466	Flock
+3467	Nothing to lose. Spray all you can
+3468	flock
+3469	The Building Manager’s here!
+3470	An open umbrella protects him
+3471	the Building Manager
+3472	The last roll
+3473	Everyone wants the same one
+3474	the last roll
+3475	a piece of bread
+3476	the key
+3477	the glasses
+3478	the sugar
+3479	light items
+3480	light
+3481	heavy
+3482	How rude!
+3483	I was gonna pay!
+3484	I’ll file a complaint!
+3485	My hair!
+3486	Didn’t want it anyway.
+3487	I’ll be back with the family.
+3488	I just wanted a taste!
+3489	Is that any way to act?
+3490	I’m taking minutes!
+3491	That’s a fine!
+3492	My mustache!
+3493	Read the bylaws!
+3494	Pigeons want this bread.|They only move when|you spray
+3495	Pigeons want this bread.|Hold the screen or Space|to spray before they grab it
+3496	Arrows to move, Space to spray, P or Esc to pause.
+3497	1 to 7 select a column. Press O to hear the columns.
+3498	Spray
+3499	Hear the|columns
+3500	The coffee’s cold.
+3501	They took everything.
+3502	Out of water.
+3503	Table saved!
+3504	Pigeons soaked
+3505	Items returned
+3506	Tables cleared
+3507	See one flying up with bread in its beak? Spray that one first. It’ll give it back.
+3508	Less water, better aim. From the third hit in a row, each one scores more.
+3509	Against the Manager, wait under the gap and spray as soon as the umbrella closes.
+3510	Manager’s umbrella open.
+3511	Spray the Manager now.
+3512	Manager, column %s.
+3513	Pigeon, column %s.
+3514	No pigeons in the clear. Spray to get them moving.
+3515	You, column %s.
+3516	In range.
+3517	Flock, nothing to lose.
+3518	Nothing’s missing from the table.
+3519	%s of %s items on the table.
+3520	Bread intact.
+3521	Bread with %s of %s pieces.
+3522	One’s carrying something in column %s.
+3523	1 spray left.
+3524	%s sprays left.
+3525	Column %s.
+3526	Nobody in range.
+3527	The Manager’s here. Spray when the umbrella closes.
+3528	Table %s.
+3529	Midair! +%d
+3530	Got one wet.
+3531	Wings out and ‘!’ means|it’s coming down. The line shows where
+3532	Chomp!
+3533	Heavy!
+3534	Light items!
+3535	Light!
+3536	A pigeon grabbed %s.
+3537	It’s heavy. The bird climbs slowly.
+3538	It’s light. The bird climbs fast.
+3539	Spray it before it flies up.
+3540	Spray the one carrying it.|It’ll drop it right away
+3541	They took %s. %s left.
+3542	Gave it back!
+3543	And gave back %s.
+3544	Table closed.
+3545	They took everything!
+3546	Another table coming up
+3547	They cleared the whole table.
+3548	They landed on the table!
+3549	Clogged!
+3550	Clogged. Wait a moment.
+3551	Olive pits clog the sprayer.|Move aside when one falls
+3552	Plop
+3553	Wait for the umbrella to close
+3554	That’s going in the minutes.
+3555	The Manager left.
+3556	They’re gone
+3557	Shoo!
+3558	Table %s: +%s
+3559	Table %s clear. Another %s.
+3560	Streaks score more.|Miss and the streak resets
+3561	1 table cleared
+3562	%s tables cleared
+3563	Who approved|this table?
+3564	In range, column %s.
+3565	Out of range, column %s.
+3566	Table %s: %s
+3567	%s in a row
+3568	1 spray
+3569	%s sprays
+3570	gets cold in %s s

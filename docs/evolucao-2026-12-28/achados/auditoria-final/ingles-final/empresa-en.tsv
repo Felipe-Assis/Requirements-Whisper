@@ -1,0 +1,1599 @@
+1	{i}At the Compasso cubicle, [NOME_CO_LEGADO] sits in the guest chair, his 2008 mug in one hand and a binder on his lap.{/i}
+2	{i}In the file room, [NOME_CO_LEGADO] dusts off a box with his sleeve. His 2008 mug sits on the table, well away from the papers.{/i}
+3	{i}You show him your new badge, photo and all.{/i}
+4	Now for the mug.
+5	{i}He slowly turns the mug around. White, blue stripe, chip in the rim.{/i}
+6	You’ll only find half of SGC in the code. The other half’s in the tales we tell in the hall.
+7	{i}You ask how an outsider gets that other half out of someone.{/i}
+8	{i}You suggest a simple rule. Every time he says ‘Now that one has a story,’ you’ll jot down the date and ask for the tale.{/i}
+9	I’ll buy another notebook.
+10	Get a hardcover, then. I tell half of them standing up in the hall.
+11	You can keep saying it. I write fast.
+12	We’ll see. There are names, dates, even a DBA’s last name.
+13	{i}At the top of a blank page, you write ‘Tales of SGC.’ First up, the 2008 mug. Then the 3 pm outages in 2009 and the DBA who named Tia Neide.{/i}
+14	More next time. Bring your notebook and a good question.
+15	There’ll be more between now and March. Bring your notebook and a good question.
+16	{i}[NOME_CO_LEGADO] arrives at the Compasso cubicle with a yellowed plastic folder under his arm and opens it over a keyboard nobody’s using.{/i}
+17	{i}In the file room, [NOME_CO_LEGADO] stands on a stepladder, pulling a box off the top shelf.{/i}
+18	{i}You jot down the date in your notebook before he goes on. He notices and smiles.{/i}
+19	Good. The rule’s in effect.
+20	{i}He shows you a printout from 2014 listing network maintenance tickets by branch. On the first line, the Portuguese word for maintenance, ‘manutenção,’ comes out as ‘manutenÃ§Ã£o.’{/i}
+21	Read the first line. Sounds like a curse word in another language, doesn’t it?
+22	Manuten... what?
+23	Manutenção! Took me all afternoon to get the pronunciation right.
+24	Sounds like a prescription drug.
+25	At least those come with instructions.
+26	So the ‘ç’ and the ‘ã’ turn into two squiggles each.
+27	{i}You ask why nobody fixed it.{/i}
+28	{i}You write down the question that sticks with you. Before you move a piece of data, what changes has it already been through?{/i}
+29	{i}He hands you the report.{/i}
+30	{i}At the Compasso cubicle, [NOME_CO_LEGADO] pulls a chair up to the monitor and opens a green binder labeled ‘North Reports’ by hand.{/i}
+31	{i}In the file room, [NOME_CO_LEGADO] lays a green binder on the table and opens it. The handwritten label reads ‘North Reports.’{/i}
+32	{i}He shows you a sheet with a column for average time. Manaus, 73. Porto Velho, 73. Belém, which runs on Brasília time, 72.{/i}
+33	Could you have fixed it that day?
+34	Did the supervisor in Manaus ever get an answer?
+35	No. We laughed at the nickname and forgot to call her back.
+36	All we had to do was write down what happens, how long it’s been going on, who it hurts and who gets to decide.
+37	Then one day somebody with time and a test to run can make that call.
+38	‘TBD’ beats a joke. At least someone’s going to ask who.
+39	{i}He checks the wall clock. Then his phone. Then the clock again.{/i}
+40	I’ve still got some HR paperwork to sign today. A pain, but nothing major.
+41	There are things I need to tell someone before... well. Before I forget.
+42	We spent nine years joking about it and you folks went and checked.
+43	{i}At the Compasso cubicle, [NOME_CO_LEGADO] already has the desk set up. Two coffees, a laptop open to a blank wiki page and a pad of paper.{/i}
+44	{i}In the file room, [NOME_CO_LEGADO] already has the table set up. Two coffees, a laptop open to a blank wiki page and a pad of paper.{/i}
+45	If Tia Neide goes down tomorrow, the tale won’t tell you where the rack is, what runs on her or who to call.
+46	{i}You suggest a template with six fields. He reads through the list slowly, as if he’s going over a script.{/i}
+47	{i}One. What it does.{/i}
+48	{i}Two. When and why it came about.{/i}
+49	{i}Three. Where it is.{/i}
+50	{i}Four. What’s changed since then.{/i}
+51	{i}Five. What breaks if you touch it.{/i}
+52	{i}Six. Who knows more.{/i}
+53	{i}You write your name under his, along with today’s date.{/i}
+54	We could slip in a joke or two.
+55	In the footer, then. That’s my turf.
+56	No laughs, but I understood every word.
+57	Then it’s ready. I was afraid I’d be the only one who got it.
+58	If somebody decides to shut this routine off on a Friday afternoon five years from now, I hope they at least read this page first.
+59	{i}He saves the page. The first tale on the wiki with all six fields filled in.{/i}
+60	{i}At the Compasso cubicle, [NOME_CO_LEGADO] spreads a big sheet of paper across two desks pushed together.{/i}
+61	{i}In the file room, [NOME_CO_LEGADO] has spread a big sheet of paper across the table, with a binder weighing down each corner.{/i}
+62	{i}He starts counting on his fingers.{/i}
+63	{i}You draw a table with three columns. What breaks, who notices, how often it happens.{/i}
+64	{i}You mark the five riskiest topics. Each one’s missing the same thing. A second person.{/i}
+65	I’ll review it all by March, one topic a week.
+66	{i}You read the whole map out loud. Five topics, four pairs, a date for each one.{/i}
+67	I could write five hundred pages on SGC, but who’d read all that? We’d still have the same bus factor problem.
+68	{i}He prints the map on the basement printer. It squeaks, but it works. He picks up a pen and signs and dates the bottom.{/i}
+69	Back in 2008, whenever SGC came up, mine was the name you’d hear. Look at all the people on this sheet with me now.
+70	It still scares me a little.
+71	Then we’ll split it. You take one week, I’ll take the next.
+72	Now I’m the one with a story.
+73	You sure are. Write down the date.
+74	The tower quiets down on Friday afternoons. Your time’s your own until five.
+75	You won’t fit it all in, so you get to pick what to skip.
+76	On the map, you’ll see your energy next to the clock. Helping someone or studying uses it up. Rest a little and you’ll get some back.
+77	I’m heading down to the café on the first floor. If you want company, you know where to find me.
+78	{i}[NOME_CO_DEV] has his headphones on and three tabs open on using AI to predict ticket spikes. His silver laptop is more sticker than lid.{/i}
+79	{i}He shows you the stickers one by one. A rocket, a rubber duck and a half-peeled ‘Works on my machine.’{/i}
+80	Honestly? Give me a weekend and a good night’s sleep and I could rewrite all of SGC.
+81	Okay, maybe two weekends. And [NOME_CO_LEGADO] would give me that look.
+82	So, what’d you think of Tia Neide? Be honest.
+83	Loud. And ice-cold.
+84	She’s nice. Makes you want to say good morning.
+85	I do! Every day. What if the one day I forget is the day she goes down?
+86	{i}You both pull up chairs at his desk.{/i}
+87	{i}He opens two folders side by side. One’s called farol. New files, clear names and a folder full of tests.{/i}
+88	{i}The other folder’s called sgc-ponte. It has files with names like ajuste_final_2.sql and ajuste_final_2_agora_vai.sql.{/i}
+89	This one talks to SGC, and whoever wrote half of it has already left the company.
+90	{i}You read the setup instructions out loud, one step at a time, and ask what each one does.{/i}
+91	{i}At step five, setup stops with an error in red. An environment variable is missing, and it’s nowhere on the list.{/i}
+92	{i}You ask where it comes from.{/i}
+93	I’ll write up that step on the wiki.
+94	{i}You write it up, complete with an example and the file name.{/i}
+95	That’s better than mine! I was just gonna put ‘Create the file.’
+96	You write it. I’ll test it with just the instructions.
+97	{i}He writes it up. You follow the instructions without asking a thing, and setup works.{/i}
+98	It worked! And I kept my mouth shut. Almost killed me, but I did it.
+99	{i}One last try, and Compasso runs on your machine for the first time. There’s just one sample ticket on the search screen.{/i}
+100	{i}Next to the queue dashboard, a woman with a headset around her neck checks the bars on the TV and jots something down on a printout.{/i}
+101	Are you on the Compasso team? I’m [NOME_CO_SUPERVISORA], the service desk supervisor. Go ahead, but make it quick. I need to get back to the queue.
+102	I hear some folks from IT are coming to talk to me on Wednesday.
+103	We’ve had plenty of people come in here with a finished screen and ask if we liked it.
+104	I don’t even have a screen. Just a notebook.
+105	A notebook I can work with. Bring a spare pen. I talk fast.
+106	Should I come by after the rush?
+107	After ten. Before that, I won’t even see you.
+108	{i}An agent raises a hand at the other end of the row. She’s already on her way before she finishes speaking.{/i}
+109	{i}You ask to watch an agent work up close. The service desk supervisor looks at your temporary badge and thinks for a second.{/i}
+110	{i}Paulo’s young, talks fast and has a yellow sticky note on the edge of his monitor. He nods toward a chair and picks up a call.{/i}
+111	{i}First call. ‘Any word on my printer ticket? I opened it Monday.’{/i}
+112	{i}Paulo opens the ticket. Then the history. Then the tech queue. Then the support team’s inbox. Four tabs for one answer.{/i}
+113	{i}‘It’s with the infrastructure team, ma’am. They’ll let you know as soon as there’s an update.’{/i}
+114	{i}He hangs up and makes a tally mark on the sticky note.{/i}
+115	{i}Second call, seven minutes later. A manager asks, ‘Any word on my ticket for a new laptop?’{/i}
+116	{i}The same four tabs. This time the ticket says Resolved, and the Resolution field is empty.{/i}
+117	{i}Paulo hesitates. ‘It’s marked as resolved, sir. Did you get the laptop?’ He didn’t.{/i}
+118	{i}He opens another ticket to find out what happened to the first one. Another tally mark.{/i}
+119	{i}Third call. ‘Any word on my ticket?’ This time Paulo can’t find an answer in any of the tabs.{/i}
+120	{i}‘I’ll check with the team and get back to you today, ma’am.’ He writes the number on a separate piece of paper. Third tally mark.{/i}
+121	What are the tally marks for?
+122	{i}‘Just so I know how many I get,’ he says, eyes still on the screen. ‘Nobody counts these. I do.’{/i}
+123	Three of the same call, huh?
+124	{i}‘Exactly the same,’ he says, pointing to the marks with his pen. ‘Nobody counts these. I do.’{/i}
+125	{i}Twenty minutes. Three calls. All three just wanted to know what had already happened.{/i}
+126	{i}‘Three. And that’s just since you sat down.’ He taps the third mark with the tip of his pen.{/i}
+127	{i}On your way out, the supervisor walks past you with a clipboard.{/i}
+128	{i}You leave with a full notebook and the phones still ringing in your ears.{/i}
+129	{i}You leave with a full notebook and not a single name written down.{/i}
+130	{i}[NOME_CO_MENTORA] is at a little table by the revolving door with a cup of drip coffee and her burgundy notebook closed beside her.{/i}
+131	{i}You tell her about ticket 48213, resolved without a single line of text.{/i}
+132	Why do you think nobody wrote anything?
+133	They were in a hurry. Another ticket was already waiting.
+134	Maybe. Did you see the queue that day, or are you picturing it?
+135	I don’t think the system even asked.
+136	Could be that, too. That one we can check.
+137	Tell me what you saw first. Then tell me what you think.
+138	{i}She opens her burgundy notebook and writes down the ticket number you mentioned.{/i}
+139	But it’s Friday. No need to get a head start.
+140	{i}You get a cup of drip coffee at the counter and sit by the revolving door.{/i}
+141	{i}Outside, Centro hurries by. Briefcases, badges, a street vendor selling umbrellas ahead of the rain.{/i}
+142	{i}Your head starts to nod. The barista sets a glass of water by your hand. Out on the sidewalk, the vendor’s already opened an umbrella.{/i}
+143	{i}Your coffee slowly goes cold. You leave your phone face down and just watch the street.{/i}
+144	{i}The cafeteria’s almost empty at this hour. Stacks of trays and a view of the treetops.{/i}
+145	{i}You get some tea from the machine and leave your laptop shut.{/i}
+146	{i}You rest your head on your arms for ten minutes. Nobody notices.{/i}
+147	{i}A boat makes its way slowly across the bay. You watch until it disappears behind a building.{/i}
+148	{i}In the basement, [NOME_CO_LEGADO] kneels in front of a shelf, pulling file boxes out and putting them back.{/i}
+149	{i}You spend about ten minutes looking together. Nothing.{/i}
+150	Miss the rewrite?
+151	The team. I wouldn’t wish that rewrite on anyone.
+152	Why’s the server called Tia Neide?
+153	{i}On a shelf in the file room, tucked among binders with colorful spines, there’s a spiral-bound manual. ‘In-house ITIL Training, 2012.’{/i}
+154	{i}Somebody read it pencil in hand. In the margin by one paragraph, ‘This one’s worth doing.’ By another, ‘Nobody does this.’{/i}
+155	{i}You flip straight to the chapter on incidents, problems and changes and sit down at the document table.{/i}
+156	{i}An incident is what just stopped working. A problem is the underlying cause. A change is something you alter in production, with a request, a change window and a rollback plan.{/i}
+157	{i}In the margin of the section on problems, the same handwriting in pencil. ‘Everybody puts out the fire. Nobody looks for the match.’{/i}
+158	{i}You read the same paragraph three times before it sinks in. But it does.{/i}
+159	{i}You think about ticket 48213.{/i}
+160	{i}On your laptop, you type up all three definitions in your own words, with an example of each.{/i}
+161	{i}Friday, 4:30 pm. You can still taste the espresso as the tower starts to empty out, floor by floor.{/i}
+162	Want to sit for a bit? We won’t get much more done today, but that’s okay. It’s been a long week.
+163	{i}On [NOME_CO_DEV]’s screen, the screenshot of the ‘NAO MEXER - JT 2010’ comment now sports a gold frame drawn freehand in an image editor.{/i}
+164	Just right. All it needs now is the plaque [NOME_CO_LEGADO] asked for.
+165	See? I knew it!
+166	Over the top. And [NOME_CO_LEGADO] wants a plaque, too.
+167	I’ll take ‘over the top’ as a compliment.
+168	{i}On her tablet, [NOME_CO_QUALIDADE] makes a clean copy of yesterday’s four-column board. Functional, nonfunctional, constraint, wish.{/i}
+169	Even the dark theme with the mascot?
+170	Even that. Whatever we leave out today comes back next round.
+171	Who’s going to read it later?
+172	Whoever asks for the same thing again. Somebody always does.
+173	If I write it down, we can see who asked for it and why. Otherwise we’ll go through it all over again at the next meeting.
+174	{i}She turns her wrist to adjust her grip on the pen, revealing a tiny check mark tattoo.{/i}
+175	{i}[NOME_CO_SUPERVISORA] has last year’s SLA report open on her desk, covered in pen marks.{/i}
+176	This year, eighteen. That’s no coincidence.
+177	I don’t know yet. Depends on those templates you asked for.
+178	How much time can your team spare?
+179	By the end of the shift, barely any. That’s why I asked for templates.
+180	Once we have the template, I’ll time my team. Then we can talk real numbers.
+181	You caught us right at shift change. Terrible time for visitors, but keep your eyes open. There’s a lot to learn right now.
+182	Stay right here next to me.
+183	{i}The bars on the TV dashboard climb. The afternoon shift says goodbye, the night shift comes in with coffee in hand, and the calls don’t stop for anyone to switch seats.{/i}
+184	{i}In the front row, an agent who’s been here since eight takes her last ticket of the shift. A field tech’s VPN.{/i}
+185	{i}She walks the tech through the steps from memory. Restart, reconnect, test. It works.{/i}
+186	{i}Now she just has to close it. She clicks Resolve. SGC opens the Resolution field.{/i}
+187	{i}She checks the clock. Types three spaces. Clicks Save.{/i}
+188	{i}SGC accepts it and marks the ticket Resolved.{/i}
+189	{i}You look at the screen again. The field looks empty.{/i}
+190	{i}[NOME_CO_SUPERVISORA] saw it too. She sighs but stays in her seat.{/i}
+191	Look. I didn’t even put her name down.
+192	Good. That’s how we handle incidents here, too.
+193	I wrote down the time. Should I take that out too?
+194	Put ‘end of shift.’ That says it all, and it could’ve been anyone.
+195	{i}The noise of shift change still echoes in the elevator.{/i}
+196	{i}In the elevator, you think about the required description [NOME_CO_SUPERVISORA] agreed to on Wednesday. Required, sure. But what if it’s all spaces?{/i}
+197	{i}[NOME_CO_SOLICITANTE] is at the café counter in a reflective vest, with a laptop under one arm and cheese bread in his other hand.{/i}
+198	[NOME_CO_DEV] has a prototype. We still need to write down what it needs to do.
+199	Write down that it’s gotta open in the rain!
+200	What would you want to see on it first?
+201	Whether there’s been any progress on the ticket. That alone would save me the trip.
+202	{i}He laughs, finishes his cheese bread in two bites and heads for the elevator with Wellington’s laptop.{/i}
+203	{i}The first-floor café is quieter in the late afternoon. The espresso machine gets a break. Nobody’s around to smack it.{/i}
+204	{i}You get a cup of drip coffee and sit by the revolving door. Outside, the light in Centro turns orange and people slow down. It’s Friday.{/i}
+205	{i}The door makes a full turn in the blink of an eye. Or so it seems. By the second turn, the barista’s already set some water next to your coffee.{/i}
+206	{i}Nobody mentions SLAs for half an hour. You don’t even notice when you finish your coffee.{/i}
+207	{i}[NOME_CO_MENTORA] is in the nearly empty cafeteria with some cheese bread and tea. She slides the plate to the middle of the table.{/i}
+208	Seeing [NOME_CO_SUPERVISORA] find that eighteen percent in her own report.
+209	Hearing [NOME_CO_SOLICITANTE] tell Wellington’s story.
+210	{i}She takes her time stirring her tea.{/i}
+211	I kept thinking about him, too. I could forget every single number and still remember Wellington.
+212	Today, just eat.
+213	{i}The smell of the last afternoon snack lingers in the cafeteria. In the back, a cleaner stacks chairs, humming softly.{/i}
+214	{i}You sit by the window with tea from the machine. The bay is copper-colored.{/i}
+215	{i}You rest your head on your arms. Ten minutes later, the cleaner’s moved on to another song.{/i}
+216	{i}You leave your laptop shut and watch the boats heading back before dark.{/i}
+217	{i}Fifteen minutes on foot and the tower’s behind you. The Aterro opens up into lawns, broad trees and a promenade along the bay.{/i}
+218	{i}Joggers, a kid learning to ride a bike, an older man fishing with no particular hurry to catch anything.{/i}
+219	{i}You sit on a bench in the shade and close your eyes. The breeze off the bay does what the coffee couldn’t.{/i}
+220	{i}You walk down to the water. There’s Pão de Açúcar, a little hazy, and for an hour no ticket seems urgent.{/i}
+221	{i}[NOME_CO_LEGADO] puts boxes away with the ease of someone who’s done it a thousand times. His 2008 mug sits on a stack of binders.{/i}
+222	What about the new team?
+223	By the end, they were scared to delete a single line. And for good reason.
+224	Why hadn’t anyone written it down?
+225	Those of us who knew figured everybody knew. I did too.
+226	{i}In a hardcover folder among the binders from 2010, you find an A3 sheet folded in quarters. A hand-drawn map of the SGC database.{/i}
+227	{i}It’s [NOME_CO_LEGADO]’s handwriting. Boxes for tables, arrows in blue ink and a list in the corner labeled ‘Triggers,’ each with a date.{/i}
+228	{i}A trigger is code that runs automatically inside the database when data changes. Nobody clicks anything, and something still happens.{/i}
+229	{i}You compare it with what you found in the database on Monday. Half the list matches. The other half’s either gone or changed names.{/i}
+230	{i}The name starts with TRG for trigger, but it runs on a timer as a scheduled job.{/i}
+231	{i}The tiny letters start to dance. You stop, take a breath and finish slowly.{/i}
+232	{i}The map’s from 2010 and already out of date. Still, it tells you where to look. On your laptop, you jot down a way to make sense of an undocumented database.{/i}
+233	{i}Friday, 3 pm. Cookie crumbs from the inspection and three heavily marked-up copies of the document still litter the corner table.{/i}
+234	{i}[NOME_CO_MENTORA] is rereading the inspection document, her burgundy notebook open beside her.{/i}
+235	Have a seat. Five hours of inspection yesterday! How’d you feel coming out of there?
+236	Like rewriting the whole thing.
+237	Let’s stick to the parts they marked. That’s plenty of work already.
+238	I thought they’d flag more.
+239	You haven’t seen my copy. My pen ran out of ink.
+240	If they read it differently, we’ll find out before the screen’s ready.
+241	The open item’s under your name, with the topic listed.
+242	{i}[NOME_CO_SUPERVISORA] stands by the queue dashboard, phone in hand, yesterday’s chat still open.{/i}
+243	I fired off a quick reply in the chat, then spent all night wondering if I’d made the right call.
+244	Who’ll notice the difference first?
+245	Neusa. If a ticket disappears from her queue, she’ll go looking for it.
+246	What if they don’t like the default wording?
+247	Believe me, they’ll tell me right away. And I’ll let you know.
+248	{i}The dashboard beeps. She pockets her phone and goes back to the queue.{/i}
+249	{i}Today [NOME_CO_SOLICITANTE] is wearing a light-colored shirt under his reflective vest.{/i}
+250	He went straight for the reopen button. Does the old resolution disappear? Do you have to say why?
+251	Those same questions came up in yesterday’s inspection.
+252	What does he think should happen?
+253	The old resolution stays on file. And nobody makes him write an essay.
+254	I’ll agree to everything on the board. It takes seeing it on the screen to realize what’s missing.
+255	{i}Today [NOME_CO_SOLICITANTE] is here to observe, too. He asked to sit at the service desk next to [NOME_CO_SUPERVISORA].{/i}
+256	You’re the first person from the field who’s ever asked to see this. Sit here and put on the headset. Just listen, okay? Don’t say anything.
+257	I won’t make a peep, I promise.
+258	{i}The three of you listen in on an agent in the front row. A tech upstate can’t get on the VPN.{/i}
+259	{i}The agent patiently walks the tech through the fix. Disconnect, delete the profile, reconnect, test.{/i}
+260	{i}Another tech. Another VPN. The same instructions, word for word.{/i}
+261	{i}[NOME_CO_SOLICITANTE] doesn’t say a word. He looks at the agent, then the dashboard, then his own phone.{/i}
+262	So that’s what happens when I call.
+263	And it never occurred to me that on your end, a tech was stuck at the base all day.
+264	What does a tech usually try before calling?
+265	Disconnect, reconnect, restart. Deleting the profile, though, that’s a new one for me.
+266	How much time does the service desk spend repeating that?
+267	About seven minutes a call. We’re at three already today.
+268	There you go! Write more, call less!
+269	{i}You jot down the line and leave the service desk with your head feeling heavy.{/i}
+270	{i}You write the line in your notebook.{/i}
+271	{i}[NOME_CO_DEV] has claimed a little table at the café, laptop open. On the screen, a dark slide with huge letters reading ‘The Big Switch.’{/i}
+272	{i}He flips through the rest. Colorful boxes, arrows everywhere, a rocket on the last slide.{/i}
+273	Show him before Tuesday.
+274	Before? Oh, right... Then he’ll have an answer ready on Tuesday and I won’t get blindsided.
+275	I’d rather hear you both out on Tuesday.
+276	Whoa, look at you being all diplomatic! You’ve been hanging out with [NOME_CO_MENTORA] too much.
+277	{i}You get a cup of drip coffee at the counter and sit by the revolving door. In the shop window next door, a row of white mugs waits for someone with a reason to buy one.{/i}
+278	{i}Nobody asks if the requirement is testable.{/i}
+279	{i}At the counter, the barista sets a cup on a saucer. The clink wakes you up. In the window, the white mugs are still waiting.{/i}
+280	{i}You finish your coffee while it’s still hot. That’s rare this week.{/i}
+281	{i}[NOME_CO_QUALIDADE] sits at a long cafeteria table, tablet off to one side, eating a salad with one hand.{/i}
+282	{i}She chuckles to herself.{/i}
+283	How’d you get to be ‘the CAB nag’?
+284	One Friday in 2019. A small change zeroed out the board’s report. Now on Thursdays I ask who’s checking the numbers before heading home.
+285	Does anyone ever push back with you?
+286	Every Thursday at the CAB meeting. Somebody says it’s a small change and I ask if they tested it against the board’s report. Some people show up with the report open now.
+287	{i}It’s Friday afternoon. Three people in the cafeteria, old samba playing softly on the radio.{/i}
+288	{i}You get tea from the machine and sit facing the window. The bay’s full of sailboats.{/i}
+289	{i}You rest your head on your arms. When you wake up ten minutes later, you can still sing the end of the chorus.{/i}
+290	{i}You leave your laptop closed. The inspection document can wait until Monday.{/i}
+291	{i}You cross the avenue and walk fifteen minutes to the Aterro.{/i}
+292	{i}A group is playing footvolley on the grass.{/i}
+293	{i}You lie on the grass and gaze up into the branches of a tree. Half an hour slips by.{/i}
+294	{i}You sit on the wall along the promenade. The breeze off the bay carries away the rest of the week.{/i}
+295	{i}[NOME_CO_LEGADO] has pulled a monitor over to the file room table. His 2008 mug sits beside it.{/i}
+296	{i}On the screen, the PL/SQL for TRG_FECHA_SENHA_72H. Forty lines. At the top, a comment. ‘Strike - JT 03/2013.’{/i}
+297	{i}[NOME_CO_LEGADO] is at the file room scanner, lining up an old photo with the care of an art restorer.{/i}
+298	{i}You try to get a look at the photo, but he laughs and covers it with his hand.{/i}
+299	Why 72 hours for the routine instead of 48?
+300	The service desk asked for 48. I held out for 72 for the folks who open tickets on Fridays.
+301	What else is only in your head?
+302	The SLA holidays. I hard-coded them back in 2010.
+303	{i}In a file box labeled ‘SGC - Use Cases - 2008,’ you find a thick folder.{/i}
+304	{i}Beside it, you lay out the UC01 the team wrote on Monday. Look up a ticket by number.{/i}
+305	{i}The 2008 use cases have a main flow, alternate flows and exceptions. Some run to twenty-five steps.{/i}
+306	{i}Half of them describe screens that never got built. One ends with ‘The system sends the requester a fax.’{/i}
+307	{i}You stop at step ten of a use case and rub your eyes. You skip to the end and double back later.{/i}
+308	{i}Monday’s UC01 is short and covers the exceptions that matter. SGC is down, or the ticket belongs to someone else.{/i}
+309	{i}[NOME_CO_SOLICITANTE]’s story fits on a card. The use case walks you through it step by step, detours and all.{/i}
+310	{i}You make a note on your laptop about when to use each one.{/i}
+311	{i}Friday, 1 pm. The whole floor still smells like lunch, and Tuesday’s diagram is still on the board, fig tree sketched in one corner.{/i}
+312	Pull up a chair and take a break.
+313	{i}At the Compasso cubicle, [NOME_CO_LEGADO] takes a sheet from the printer, reads the first line and turns it face down as you walk up.{/i}
+314	What’d you think of [NOME_CO_DEV]’s design?
+315	Much paperwork?
+316	Three copies of everything. I’d rather talk about [NOME_CO_DEV]’s design. It’s a nice one.
+317	{i}He checks his watch and stacks the papers, still face down.{/i}
+318	{i}At the service desk, [NOME_CO_SUPERVISORA] stands by the queue dashboard with a thick binder under her arm.{/i}
+319	{i}[NOME_CO_SUPERVISORA] has traded her green shirt for a burgundy blazer. The headset’s still around her neck.{/i}
+320	{i}You confirm that each change gets a new row with the author, profile and time.{/i}
+321	Then take a look at this.
+322	{i}She opens the binder. It’s a printout of the 2021 audit spreadsheet. Each tab has its own color and a name written in pen.{/i}
+323	Keep a copy first.
+324	You’re starting to sound like [NOME_CO_QUALIDADE]! I will. Bottom drawer.
+325	Call me over when you do it. I want to see.
+326	I will! Nice and slow, one tab at a time.
+327	{i}The service desk takes lunch in shifts from noon to three. Half the cubicles are empty.{/i}
+328	{i}[NOME_CO_SUPERVISORA] lets you sit next to Neusa with a headset that has no mic, just to listen in.{/i}
+329	{i}Two bars on the dashboard rise at once. The general queue and the password queue.{/i}
+330	{i}Neusa wraps up a call from the general queue and takes one from the password queue right away.{/i}
+331	Paulo, are you taking lunch now or next shift?
+332	{i}In the back, Paulo holds up one finger, thinks it over and holds up two. She checks her watch and makes a note on a piece of paper.{/i}
+333	{i}Within five minutes, the password queue bar stops climbing. The general queue bar drops a little.{/i}
+334	{i}In your notebook, you jot down how wait times in both queues changed after she adjusted the lunch schedule.{/i}
+335	How’d you know when to switch?
+336	Both bars went up together. When it’s just one, I wait.
+337	Compasso could alert you to that.
+338	Sure, it could alert me. I pick who goes to lunch first.
+339	If I don’t plan who goes to lunch when, that’s when I miss my SLA.
+340	{i}At the first-floor café, [NOME_CO_MENTORA] has her burgundy notebook open beside a half-eaten piece of cheese bread. She pulls up a stool for you.{/i}
+341	And [NOME_CO_SOLICITANTE] told his team there’s going to be a pilot.
+342	That’s a good sign.
+343	The hard part was holding off on promises until I knew how big a job it was.
+344	I saw you holding back. I’ve promised plenty of things just to get a meeting over with.
+345	I was afraid they’d think I didn’t want to help.
+346	I still worry about that. That’s why I bring the numbers in writing.
+347	I learned that as an agent. Whatever we asked for, IT would say it couldn’t be done, and nobody would tell us why.
+348	One day an analyst showed up with a sheet of paper. To fit your request in, we’d have to drop this and this. First time the service desk ever agreed to wait.
+349	{i}At the little table by the window, [NOME_CO_QUALIDADE] has her tablet propped against the sugar bowl. On the screen, a nearly blank RFC template.{/i}
+350	Next week I’ll spend all day staring at a calendar trying to fit in the change window, the CAB meeting and the on-call shifts. I’m biting my nails just thinking about it.
+351	{i}You ask where she’d start if the RFC were hers alone to write.{/i}
+352	Next comes impact. Who uses it, which table it touches, what stops working if it goes wrong.
+353	You know how you pack a bag and only remember what you forgot when you’re miles from home? That’s my fear with an RFC.
+354	I pack the night before.
+355	The night before! I’m logging that as high risk.
+356	I always pack too much.
+357	Even better. An extra jacket never took a system down.
+358	That’s why I make a list. On the record, of course.
+359	{i}In the nearly empty cafeteria, [NOME_CO_DEV] is having a late lunch, headphones around his neck and phone propped against his glass of juice.{/i}
+360	Grab a seat! Best time to be here. No line at the buffet.
+361	{i}On his phone, the official WhatsApp API documentation, with whole passages highlighted in yellow.{/i}
+362	First I’m gonna translate statuses. SGC says code 3 and Compasso says In progress. Sounds silly, but half the bugs live right there.
+363	I spent forever coming up with names for services, and now that I’m building the translator I don’t even know what to call it!
+364	Call it the Interpreter.
+365	Fancy! Makes me want to put a tie on the commit.
+366	Call it the Fig Tree.
+367	Then [NOME_CO_LEGADO]’s gonna think it was his idea. Which it was, huh?
+368	{i}The file room’s empty. Somebody left a printout of Tuesday’s diagram on the table, with a coffee stain in the SGC corner.{/i}
+369	{i}On the shelf beside it, a bound report from 2014. Nothing but numbers in the status column. 1, 2, 3, 5, 7.{/i}
+370	{i}You open your notebook and draw two columns. On the left, the SGC code. On the right, what Compasso would show [NOME_CO_SOLICITANTE].{/i}
+371	{i}3 becomes In progress. 5 becomes Resolved. You don’t know about 7, so that’s what you write. Ask [NOME_CO_LEGADO].{/i}
+372	{i}With that layer in between, Compasso never needs to know code 7 exists. If SGC ever changes the table, only the translation changes.{/i}
+373	{i}That’s also where you can catch bad input, like an empty description coming in through the integration.{/i}
+374	{i}At the top of the page you write ‘Anti-corruption layer.’ A translator with rules and tests.{/i}
+375	{i}After lunch, the first-floor café turns into one long line for espresso. You grab a drip coffee and slip away to the stool by the revolving door.{/i}
+376	{i}In the shop window next door, white mugs wait for someone to put a name on them.{/i}
+377	{i}You almost nod off with the cup in your hand. The barista gently takes it and leaves a glass of water in its place.{/i}
+378	{i}You watch Centro go by outside and let your mind go blank.{/i}
+379	{i}The cafeteria empties out after two. Just stacks of trays and the treetops outside the window.{/i}
+380	{i}You get tea from the machine and pick the table farthest from the counter.{/i}
+381	{i}The clatter of a tray wakes you up. Ten minutes have passed and your tea’s still warm.{/i}
+382	{i}You leave your laptop shut. You count boats crossing the bay and lose track at seven.{/i}
+383	{i}Fifteen minutes on foot and the tower’s behind you. In the early afternoon the Aterro is mostly sunshine, grass and runners in baseball caps.{/i}
+384	{i}You find a wide, leafy tree and sit on the grass. The breeze off the bay does what the coffee couldn’t.{/i}
+385	{i}You walk along the promenade to the water. A street vendor offers you iced matte and you take him up on it.{/i}
+386	{i}Friday, 3 pm. The RFC came back from [NOME_CO_QUALIDADE] with two minor comments, and the whole cubicle breathes again.{/i}
+387	{i}There’s a new spot on the map. The CAB room on the 15th floor. [NOME_CO_QUALIDADE] spends the afternoon there.{/i}
+388	{i}In the cubicle, [NOME_CO_DEV] has the data load script open on one screen and the rehearsal report on the other.{/i}
+389	Now it checks every description before saving. If it finds a weird character, it sets that one aside and flags it.
+390	Put it up on the wall, then.
+391	I’m gonna print both and stick them up next to the duck.
+392	Did she say anything nice?
+393	She wrote ‘OK.’ With a period! Coming from her, that’s a party.
+394	{i}In an empty service desk cubicle, [NOME_CO_SUPERVISORA] and Neusa have spread out printouts. Each has a heading. Password, VPN, Laptop.{/i}
+395	They’re the description templates. I asked for them in the interview and ended up writing them myself.
+396	{i}She starts the stopwatch on her gold watch. You read the VPN template. What was done, what the tech needs to do, when to call back.{/i}
+397	Twenty-eight seconds. Anything over twenty needs a rewrite.
+398	{i}Neusa crosses out the line. You read it again. Nineteen seconds.{/i}
+399	{i}Leaning against a pillar at the service desk, [NOME_CO_SOLICITANTE] shows something on his phone to anyone who walks by.{/i}
+400	Nobody complained about anything?
+401	One guy thought he’d get in trouble for reopening a ticket. I told him that’s what the button’s there for.
+402	All that from one screenshot?
+403	And it was cropped! We make do back at the base.
+404	What about WhatsApp? [NOME_CO_DEV] told me Legal asked for twenty days.
+405	{i}You explain that his team’s pilot goes into the week 8 change window. Everyone else gets it in the next one.{/i}
+406	{i}You explain that ticket lookup and the blocking rule come first, for everyone. The team will look into WhatsApp next round before anyone promises a date.{/i}
+407	{i}Midafternoon. The queue’s about average.{/i}
+408	{i}[NOME_CO_SUPERVISORA] pulls up a chair behind Neusa and another for you. The password template is on the desk next to the keyboard.{/i}
+409	{i}First call. Locked password. Neusa fixes it fast but stalls when it’s time to write. She looks at the sheet, types, deletes, looks again.{/i}
+410	Forty-one seconds just for the description.
+411	{i}Second call, another password. Neusa doesn’t read the whole sheet anymore. She just copies the first line and changes the system name.{/i}
+412	{i}Between calls, Neusa turns the sheet toward you and points with her pen.{/i}
+413	{i}She’s crossed out ‘as requested’ and written above it by hand, ‘New password sent by text. Change it the first time you sign in.’{/i}
+414	Now the caller can understand it too.
+415	Neusa
+416	{i}Neusa gives you a thumbs-up and takes the next call.{/i}
+417	‘As requested’ didn’t tell you a thing.
+418	{i}Neusa laughs silently and crosses out the phrase again, pressing harder this time.{/i}
+419	{i}Third call. This time she doesn’t even look at the sheet.{/i}
+420	{i}At the first-floor café, [NOME_CO_MENTORA] holds her mug in both hands and watches the revolving door go around.{/i}
+421	Still thinking about how that list of four turned into two.
+422	I feel that way after a meeting where we make cuts, too. It’ll pass by Monday.
+423	Like I could sleep till Sunday.
+424	Go ahead. You cut a list of four items down to two. That takes it out of you.
+425	You remembered what [NOME_CO_SOLICITANTE] told us in the interview and picked what would help in his case.
+426	Monday’s plan didn’t come together on the first try, and that’s fine. Tell me, what did you look at first, the items or the problem?
+427	{i}You admit you looked at the items.{/i}
+428	Next time, think back to the problem they told you about in the interview. Then look at the list and see which item helps solve it.
+429	{i}In the file room, [NOME_CO_LEGADO] takes boxes off the shelf and reads the labels one at a time, in no hurry.{/i}
+430	There’s got to be a better way to tell these tales.
+431	I haven’t figured out the right way yet.
+432	{i}He lifts a box labeled ‘SGC 2010’ and blows the dust off the lid.{/i}
+433	Tell me the riskiest one.
+434	The SLA holidays, then. Every year I remember them at the last minute.
+435	Tell me one that’ll make me laugh.
+436	That’d be the one about Tia Neide. If you laugh, at least you’ll remember.
+437	{i}In a folder labeled ‘Changes 2019,’ you find the request from that Friday. The one for the closing process that zeroed out the board’s report.{/i}
+438	{i}It barely qualifies as an RFC. Half a page of printed email. What’s changing? ‘Adjustment to closing.’ Why? ‘Improvement.’ When? ‘Friday, 5 pm.’{/i}
+439	{i}You pull up [NOME_CO_QUALIDADE]’s current template on your phone beside it and use a pencil to mark what the old one was missing.{/i}
+440	{i}Impact. Not a word. Nobody wrote down that the monthly report used the very same table.{/i}
+441	{i}Tests, none. Rollback plan, none. Owner, one name with no on-call coverage.{/i}
+442	{i}Change type. The field didn’t even exist. And it never went through the CAB.{/i}
+443	{i}Now you get how [NOME_CO_QUALIDADE] earned her reputation. Every field on the new template is a question somebody forgot to ask in 2019.{/i}
+444	{i}The CAB room is on the 15th floor, blinds halfway down, a huge calendar on the wall. [NOME_CO_QUALIDADE] is putting together the agenda for the next meeting.{/i}
+445	{i}You ask how the committee tells one kind of change from another.{/i}
+446	And an emergency change is when SGC goes down at 10 am and the fix has to go live that day so the service desk can take calls again.
+447	What if [NOME_CO_DEV] makes the request?
+448	I send it back faster. I know his excuses by heart.
+449	What if it’s the board?
+450	I send it back more politely.
+451	{i}[NOME_CO_QUALIDADE] turns the tablet toward you. The Profiles and Access section of the RFC is blank.{/i}
+452	{i}You sign in. SGC’s gray screen, the gradient tabs. The list shows tickets from several departments.{/i}
+453	{i}You open a ticket from the service desk itself. Down at the bottom, the Reopen button.{/i}
+454	{i}You open a ticket from [NOME_CO_SOLICITANTE]’s team. No Reopen button.{/i}
+455	Hmm. Go back to the service desk ticket.
+456	{i}She hovers over the Reopen button, copies the action URL and pastes it into a text editor.{/i}
+457	{i}Then she changes just the ticket number to the one from the field team, pastes the URL into the browser’s address bar and hits Enter.{/i}
+458	{i}The screen flickers. The field maintenance ticket now shows as Reopened.{/i}
+459	Interesting.
+460	{i}She says nothing for a few seconds. Then she restores the ticket’s previous status and notes the time on her tablet.{/i}
+461	Can I tell you what I think happened?
+462	During testing week. Today I just want what you saw.
+463	Want me to try it again to make sure?
+464	No need. You saw it, and I’ve already undone it.
+465	Write this down for me. Profile, ticket, button, URL and result. In that order.
+466	{i}You write it up. Five lines, no adjectives. She reads it, corrects the time and copies it to the RFC folder.{/i}
+467	Good. I’ll keep this open beside me while I finish the profiles section.
+468	Thanks for your help.
+469	{i}At the first-floor café, the barista holds up two cups for you to choose from. You point to the big one and ask for drip coffee, no sugar.{/i}
+470	{i}You sit by the revolving door.{/i}
+471	{i}The week weighs on your shoulders. You close your eyes, the cup between your hands, and the barista turns down the radio.{/i}
+472	{i}You take your time finishing your coffee without checking your phone.{/i}
+473	{i}The cafeteria’s empty at this hour. Only the tea machine makes a sound.{/i}
+474	{i}You sit facing the window. The bay is still and copper-colored.{/i}
+475	{i}You rest your forehead on your arm. Ten minutes later, you rub your face and can even feel the imprint of your sleeve seam on your cheek.{/i}
+476	{i}You leave your laptop shut and watch a ferry cross the bay until it disappears behind the hill.{/i}
+477	{i}Fifteen minutes on foot to the Aterro. Late Friday afternoon smells of fresh-cut grass and the sea.{/i}
+478	{i}You stretch out on a bench in the shade and watch the leaves move. Half an hour slips by.{/i}
+479	{i}You walk down to the low wall by the bay. A group on the sand is playing keep-up with a soccer ball. It never hits the ground.{/i}
+480	{i}Friday, 3 pm. On the team board, the Implementation column is almost empty. The next one’s called Testing, and there’s already a card with your name on it.{/i}
+481	{i}[NOME_CO_DEV] has his headphones on, nodding along to something. He slips one side off when he sees you.{/i}
+482	And thanks again for Monday’s review! I was so worried about the button on the screen I didn’t even look at the API.
+483	Good thing I had another set of eyes on it.
+484	{i}[NOME_CO_DEV] pulls a second chair up to his desk and turns one of the monitors toward you.{/i}
+485	{i}You open the integration build script together. You read it out loud, line by line. Compile, run the tests, copy the files, load the Compasso configuration.{/i}
+486	{i}Farther down, a line loads another file, config/sgc-integracao.properties. There’s an old comment beside it.{/i}
+487	{i}‘Temporary password - 2012.’{/i}
+488	{i}You read it again. [NOME_CO_DEV] takes the headphones off his neck and sets them on the desk.{/i}
+489	{i}His hand moves toward the file in the folder tree and stops halfway.{/i}
+490	Don’t open it. Let’s log what we saw.
+491	Yeah, you’re right. If I open it, all anyone will remember is that [NOME_CO_DEV] saw the password. Let’s log what we found and get the team to look at it together.
+492	What happens if you open it?
+493	I’m the guy who saw the password. Nah, better log it. Then it’s a team thing.
+494	{i}He opens a new issue, ‘Check for a secret in the integration file.’ He notes the file path, the script line and the comment, without copying anything else.{/i}
+495	{i}He sets it for Monday morning with [NOME_CO_QUALIDADE]. You check the wording and add the time you spotted it.{/i}
+496	{i}You read through to the end together. No other comments mention passwords. The issue stays open under both your names.{/i}
+497	{i}At the desk next to [NOME_CO_DEV]’s, [NOME_CO_MENTORA] puts a new sticky note on the board. Testing, week 7.{/i}
+498	[NOME_CO_LEGADO] told me he left two comments on your review Monday. I bet he snuck a tale in there too! He’s been doing that since 2008 and he never gives grades.
+499	I thought renaming the test was silly. Then he explained.
+500	I had butterflies.
+501	We all get them. My first time, I read the comments standing up.
+502	And don’t take a comment personally. Say thanks and fix it.
+503	{i}[NOME_CO_SUPERVISORA] has her headset around her neck and a printout in her hand. She holds it up for you to see from across the room.{/i}
+504	Seconds, with a template. The acceptance test will tell us how many.
+505	I don’t know yet. We’ll time it during the acceptance test.
+506	I’ll take that over a guess. Neusa did it in twenty-three seconds. Time it during the nine o’clock rush, okay?
+507	{i}Friday afternoon. The service desk dashboard is red. Every bar has the same label. VPN.{/i}
+508	{i}[NOME_CO_SUPERVISORA] walks right past you, pointing to a chair behind Paulo without breaking stride.{/i}
+509	{i}Paulo picks up. Field tech, no VPN. He asks the tech to restart the laptop, check the cable, try again. Connected. Ticket resolved.{/i}
+510	{i}The phone rings again. Another tech, same thing. Same script. Connected.{/i}
+511	{i}By the fourth call, Paulo’s starting the script before the caller finishes explaining.{/i}
+512	Paulo, how many?
+513	{i}He shows her the sticky note on his monitor. Eleven tally marks.{/i}
+514	Eleven since lunch! Everybody’s back online, but we still don’t know why the VPN went down.
+515	{i}You jot down an example of what ITIL calls an incident. The VPN goes down. The service desk’s job is to get people back online.{/i}
+516	Think it’s the same cause for all eleven?
+517	I suspect so. Whenever we get this flood of calls, it’s always Friday afternoon. I’ll send the times together so they can check.
+518	Who figures out why it keeps going down?
+519	Somebody with more time than I have.
+520	{i}She types fast. In the description field she pastes the ticket list and writes, ‘VPN goes down on Friday afternoons. Eleven cases. Same symptom.’{/i}
+521	{i}In your notebook you write, ‘Eleven incidents resolved, one problem open.’{/i}
+522	{i}At the first-floor café, [NOME_CO_SOLICITANTE] drinks his coffee standing up, white hard hat tucked under his arm.{/i}
+523	The service desk gets to test it next week.
+524	Service desk goes first again! Fair enough, they’re the ones who’ll be doing the writing.
+525	After the service desk. Start picking out a tough ticket.
+526	Already got one. Wellington’s laptop!
+527	What about my crew? The pilot’s in the change window, right?
+528	{i}You confirm that his team will join the pilot during the week 8 change window, along with the service desk.{/i}
+529	What about my crew? We get to look up tickets after the change window too, right?
+530	{i}You confirm that after the change window, everyone can look up tickets, including the field team. It’s the WhatsApp notifications that have to wait until next round.{/i}
+531	{i}In the file room, [NOME_CO_LEGADO] has the 2015 report for the Northern branches open on the table. Long ago, someone circled a number in pen. 73 h.{/i}
+532	‘I changed it. Now the name tells you what happens. Resolving without a description keeps the ticket In progress.’
+533	‘I’ll check Monday. If it still has that number, I’ll change it.’
+534	{i}You take Monday’s list of tests to the file room and sit at the corner table, away from the tilt-out window.{/i}
+535	{i}You reread them one by one. The Password reset test that captured the most famous bug in the building. The time zone test that failed and got logged.{/i}
+536	{i}On a blank sheet, you write the instructions you wish you’d been given Monday morning.{/i}
+537	{i}One. Pick a real input from an actual ticket. Two. Run the code as is, without changing anything.{/i}
+538	{i}Three. Copy the output into the assertion, even if it looks wrong. Four. Name the test after the behavior instead of giving it a number.{/i}
+539	{i}Five. If the behavior is a bug, leave the test as is and log a problem so you can fix it later.{/i}
+540	{i}You look at the list and see what [NOME_CO_LEGADO] meant. First, tests to protect what already works. Then the change.{/i}
+541	{i}In the CAB room, [NOME_CO_QUALIDADE] has a printout of the test plan, six pages stapled together, and a row of colored pens on the table.{/i}
+542	{i}As she talks, she lines up the pens by color. Then she mixes them up and lines them up again.{/i}
+543	Nervous about the CAB meeting?
+544	That’s the second time you’ve lined up those pens.
+545	Pens out of order distract me. It has nothing to do with the CAB.
+546	{i}She lines up the pens a third time.{/i}
+547	{i}[NOME_CO_QUALIDADE] lowers the blinds halfway and points you to the chair at the head of the table.{/i}
+548	{i}She presents the change, the impact, Saturday’s change window, the data load rehearsal and the rollback plan. It takes twelve minutes. You jot down three questions.{/i}
+549	Which question do you ask first?
+550	‘How long will it take to roll back if something goes wrong at 3 am?’
+551	‘Who decides when to stop the load, and how late can we keep trying?’
+552	‘What happens to the service desk if Compasso freezes during the nine o’clock rush?’
+553	{i}You ask how she knows an agent can’t change a ticket from another department.{/i}
+554	{i}She signs in to SGC’s staging environment with an agent test account and opens a field team ticket. No Reopen button.{/i}
+555	{i}Then she opens a service desk ticket, copies the button’s action URL and changes only the ticket number. She pastes it into the browser’s address bar.{/i}
+556	{i}The screen flickers. The field team’s ticket now shows as Reopened.{/i}
+557	{i}She restores the ticket’s previous status and notes the time on her tablet.{/i}
+558	{i}You write five lines. Profile, ticket, button, URL, result. She copies them to the RFC folder.{/i}
+559	{i}You read the section together. It’s changed since last week. There’s a new paragraph describing what you saw and when.{/i}
+560	{i}You ask what happens if the CAB says no. She takes a deep breath.{/i}
+561	{i}The first-floor café is quiet. The blue-striped mugs are gone from the shop window. Someone bought the last one.{/i}
+562	{i}You order a drip coffee and sit by the revolving door. Outside, Centro starts slowing down for the weekend.{/i}
+563	{i}You lean your head against the wall and doze off on the tall stool. When you wake up, your coffee’s lukewarm and someone’s left a folded napkin beside you.{/i}
+564	{i}For half an hour, you don’t think about tests or passwords.{/i}
+565	{i}It’s just you and the tea machine in the cafeteria. Outside the window, the bay and a ship sitting still in the middle of it.{/i}
+566	{i}You close your eyes for ten minutes. When you open them, you look for the ship. Still in the same spot.{/i}
+567	{i}The laptop stays shut. You try to guess where the ship’s headed from the way its bow points. From here it could be Niterói or the rest of the world.{/i}
+568	{i}A fifteen-minute walk gets you to the Aterro. On Friday afternoons, some people head straight from work to their run.{/i}
+569	{i}You sit on the grass, lean against a tree and let the breeze off the bay do its work.{/i}
+570	{i}You walk along the promenade to the low wall. Pão de Açúcar stands out clearly today, the cable car slowly making its way up.{/i}
+571	{i}Thursday, 2 pm. The approved RFC is pinned to the cubicle board, a red check mark in the corner.{/i}
+572	{i}There’s a new spot on the map. The basement server room is open for rehearsals. [NOME_CO_QUALIDADE] went down there after lunch.{/i}
+573	{i}[NOME_CO_DEV] has two charts open and his headphones around his neck.{/i}
+574	{i}He scrolls down to the script that loads the ticket history and stares at it.{/i}
+575	What kind of accent mark?
+576	A tilde. Huge. Chasing me.
+577	Could you roll back in the dream?
+578	Yeah, but the rollback script had an accent mark in it too.
+579	{i}[NOME_CO_SUPERVISORA] stands by the queue dashboard with a printed spreadsheet covered in arrows.{/i}
+580	{i}She points to the last row on the sheet. Night shift, blank.{/i}
+581	If they get Compasso without ever having seen it, it’ll be chaos.
+582	What if the VPN goes down?
+583	Then the night shift misses training, and I’m bringing that up at Monday’s meeting. You can write that down.
+584	Want help setting up the session?
+585	It’s all set up. What I need is the VPN. If the night shift misses training, I’m bringing it up Monday.
+586	And you, go home early today. I’ve seen enough sleepy people hit the wrong key here at the service desk. Happens in IT too, right?
+587	{i}Midafternoon at the service desk. The queue’s short, and half the chairs swivel toward the window for break.{/i}
+588	{i}Neusa doesn’t turn. She’s opened Compasso’s staging site in a tab and she’s practicing on her own, one ticket at a time.{/i}
+589	{i}You pull up a chair next to Neusa and watch in silence.{/i}
+590	{i}She picks the Password reset template, changes two words and resolves the ticket. Then the VPN template. Then the laptop one.{/i}
+591	{i}She opens the live queue in another tab and counts today’s tickets with the tip of her pen.{/i}
+592	You’re right, it’s missing. What do you write now?
+593	You’re right, it’s missing. Why so many on Fridays?
+594	{i}You make a note without putting anyone’s name down. ‘Printer description template. Requested by the service desk. Peak on Friday afternoons.’{/i}
+595	{i}One more line in the notebook. She peeks over and nods her approval.{/i}
+596	{i}Break’s over. Neusa closes the staging tab and takes the next call.{/i}
+597	{i}[NOME_CO_MENTORA] is at the café counter with some cheese bread and her tablet closed.{/i}
+598	What about the rollback plan?
+599	Who said to keep going?
+600	Nobody. We didn’t even have a rollback plan. Each of us thought the other one was in charge.
+601	That’s why I’m a stickler for runbooks and [NOME_CO_QUALIDADE] is a stickler for recordkeeping.
+602	Please come in well rested on the Friday of the change window.
+603	{i}Thursday afternoon, the first-floor café is almost empty. You grab a drip coffee and sit on the stool by the revolving door.{/i}
+604	{i}Outside, Centro rushes by.{/i}
+605	{i}You close your eyes for a second and almost slide off the stool. You plant one foot on the floor and the other on the metal bar. Much better.{/i}
+606	{i}You finish your coffee slowly and, for the first time this week, you’re not thinking about Saturday.{/i}
+607	{i}[NOME_CO_SOLICITANTE] is in the cafeteria with muddy work boots and a coffee from the machine. He’s here to talk about his team’s pilot.{/i}
+608	I already told the crew, if you find a problem, open a ticket. Don’t call me.
+609	{i}[NOME_CO_SOLICITANTE] is in the cafeteria in a dress shirt and work boots, a combination only he wears. He’s here for a meeting with the board.{/i}
+610	Now everyone on the board knows his name.
+611	With that laptop, who knows anymore? If it happens again, I want to be able to reopen the ticket.
+612	You can. And the previous resolution stays in the history.
+613	It does? Then I’ll make sure to give a good reason.
+614	You can. But feel free to call if you want to talk.
+615	Oh, don’t tell me that. I’ll call!
+616	{i}After two, the cafeteria empties out.{/i}
+617	{i}You close your eyes for ten minutes. When you open them, someone’s already wiped down the table around your arms.{/i}
+618	{i}You leave your laptop closed. A boat slowly crosses the bay, and you watch until it disappears behind the hill.{/i}
+619	{i}[NOME_CO_LEGADO] sits at the file room table surrounded by binders, his 2008 mug well away from the papers.{/i}
+620	Here at Grupo Vértice, when someone tells me something’s temporary, I ask if that means three days or sixteen years.
+621	Nobody noticed in twelve years?
+622	I did, about three times. Always on a Friday.
+623	What else around here is temporary?
+624	The tape on that shelf. Been there since 2011, and I trust it more than the screw.
+625	{i}In the file room, you open the runbook the CAB approved. Six steps, each with an owner and a time.{/i}
+626	{i}Beside each step, you write two questions. What would make us roll back? Who decides?{/i}
+627	{i}Step one, verified backup. Roll back if the test restore doesn’t match. [NOME_CO_LEGADO] decides.{/i}
+628	{i}Steps two and three, Compasso off, layer and rule. Roll back if the read fails in production. [NOME_CO_DEV] decides with [NOME_CO_QUALIDADE].{/i}
+629	{i}Step four, load the history. The RFC already spells it out. Zero corrupted records. [NOME_CO_QUALIDADE] owns the runbook and makes the call.{/i}
+630	{i}Steps five and six, smoke tests and release. Roll back if a smoke test fails. [NOME_CO_MENTORA] decides.{/i}
+631	{i}The runbook still needs two times down to the minute. How late can we keep trying, and how long does each rollback take?{/i}
+632	{i}You put a question mark beside each one.{/i}
+633	{i}The server room is cold and the hum never stops. [NOME_CO_QUALIDADE] sits at a folding table with the backup schedule open on her laptop.{/i}
+634	Hi. Just checking.
+635	{i}On the screen, the schedule has three check marks. All three from today.{/i}
+636	You told everyone to get some rest.
+637	I told you all to rest. I wasn’t on the list.
+638	How about a fourth check?
+639	No. Four would make it a habit.
+640	{i}In the corner, Tia Neide’s beige rack blinks slowly, as if it’s checking too.{/i}
+641	And don’t even think about staying down here with me. From the looks of you, you’re the one who needs backup.
+642	{i}[NOME_CO_QUALIDADE] pulls a second chair up to the folding table and turns the laptop toward you.{/i}
+643	{i}She hands you her phone with the stopwatch open. On the laptop, the change window runbook, step by step.{/i}
+644	{i}The restore bar inches along. [NOME_CO_QUALIDADE] reads every log message and makes a check mark on the sheet.{/i}
+645	{i}Twenty minutes. She gets up for water. Thirty. You check to see if the stopwatch has frozen.{/i}
+646	{i}Forty minutes. The whole database is back, and the test query returns a result.{/i}
+647	Forty minutes. That’s a lot.
+648	It is. In a four-hour window, there goes a sixth of the night.
+649	Forty minutes. I thought it’d take longer.
+650	It’ll feel longer at 3 am. That’s a sixth of the window.
+651	{i}The load runs. Then the rollback script. You start the stopwatch.{/i}
+652	{i}The history table is back to its previous state. Everything else stays in place. The layer, the rule, the lookup screen.{/i}
+653	{i}[co_volta_min!c] minutes.{/i}
+654	So that’s forty minutes to roll everything back and [co_volta_min] to roll back one step.
+655	{i}She writes both times in pen in the margin of the printed runbook.{/i}
+656	Check my notes, please.
+657	{i}You compare them with the stopwatch. Forty minutes for a full restore, [co_volta_min] to roll back the load. It matches.{/i}
+658	{i}Fifteen minutes on foot and the tower’s behind you. The Aterro’s quiet this Thursday afternoon. A group of seniors exercising, a dog chasing pigeons.{/i}
+659	{i}You sit on the grass in the shade of a broad tree and close your eyes. The breeze off the bay does what the coffee couldn’t.{/i}
+660	{i}You walk along the promenade to the water and gaze at Pão de Açúcar.{/i}
+661	{i}This week’s been all about checking and double-checking the runbook.{/i}
+662	{i}Friday, 6 pm. The floor empties out, the hallway lights go off one by one and the Compasso cubicle stays lit.{/i}
+663	{i}Your time’s your own until 9 pm. The team meets at 11:30 pm. The change window opens at midnight.{/i}
+664	{i}[NOME_CO_DEV] has his phone in one hand and the load script open on the other screen.{/i}
+665	{i}He hangs up and goes back to the load script. The cursor sits in the middle of a line.{/i}
+666	We’ve got everything.
+667	Say that again? Nah, it’s okay. Once is enough.
+668	We’re missing the pizza.
+669	The pizza! Now that I can fix.
+670	{i}The printer on this floor is going nonstop. [NOME_CO_QUALIDADE] takes the pages while they’re still warm and staples each copy with a snap.{/i}
+671	{i}You read out loud, ‘Step four stop criterion. Zero corrupted records.’{/i}
+672	What if it’s more than zero?
+673	Zero out of two hundred thousand?
+674	Zero. That’s what the CAB approved, and that’s what I signed.
+675	Nobody improvises tonight. We follow the runbook as written and log each step as soon as we finish it.
+676	{i}You sit in an empty cubicle and watch the service desk for an hour. A VPN for someone working from home, a printer, two passwords.{/i}
+677	{i}In the cubicle by the window, an agent quietly asks a coworker, ‘Is this Compasso thing really starting today?’{/i}
+678	{i}Nobody here has seen the description templates. Night shift training was supposed to happen over video last Friday, but the VPN went down twice and there was no time to reschedule.{/i}
+679	{i}A night shift supervisor in a vest stops beside you, insulated mug in hand.{/i}
+680	Night shift supervisor
+681	It asks for a description when you resolve a ticket. There’s a template.
+682	Whoever opened the ticket can follow along without calling here.
+683	{i}He’s tired of being the last to know.{/i}
+684	{i}You leave out the names and write, ‘Night shift missed training. Session canceled due to VPN outage. They’d like a short session during their shift.’{/i}
+685	{i}By the time you stand up, he’s already showing an agent where the template button is on the staging screen.{/i}
+686	{i}The first-floor café is about to close. [NOME_CO_MENTORA] orders two sandwiches and slides one over to you before asking a single question.{/i}
+687	And if you can, catch an hour of sleep on the conference room couch. Just set an alarm on your phone.
+688	Someone might be typing a mile a minute, but you know who helps me most during a change? Whoever sits next to me and takes their time reading the runbook.
+689	Even if it’s [NOME_CO_LEGADO]?
+690	Especially him. He knows it all by heart, and that’s how you skip a line.
+691	I’ll speak up. Even if I have to yell.
+692	No need to yell. Hold up the sheet and everyone will stop.
+693	{i}The first-floor café is closing. The barista turns the stools upside down but leaves yours on the floor.{/i}
+694	{i}Through the revolving door, you watch people in suits leave work and head into the corner bar.{/i}
+695	{i}You lean your head against the wall and fall asleep for real. When you open your eyes, there’s a wrapped piece of cheese bread beside your cup.{/i}
+696	{i}You go with decaf since it’s going to be a long night, and let your mind stay blank down to the last sip.{/i}
+697	{i}[NOME_CO_LEGADO] is in the file room with a jacket over the back of his chair. He brought it from home. Says the server room at night is the coldest place in Rio.{/i}
+698	{i}He points to the shelf. There’s the map of tales you printed together, held up with masking tape between two binders from 2009. His signature’s at the bottom.{/i}
+699	Now every tale has a second person who knows it. If I’m not here tomorrow and they need to know something about SGC, they know who to call.
+700	I’ll bring the coffee. You bring the notebook.
+701	I’ve got a whole stack of tales nobody’s asked for yet. We’ve got till March if you want to hear them.
+702	Tia Neide’s on call with me tonight. She doesn’t know it’s the last time.
+703	Someone will tell you how it went.
+704	With times and names, please. I won’t settle for a summary.
+705	With your phone right next to you, I bet.
+706	Turned off. All right, on silent.
+707	{i}Fifteen minutes on foot to the Aterro. At night, streetlights light the stone path and the bay turns into a dark mirror, the lights of Niterói on the far shore.{/i}
+708	{i}You sit on a bench by the water and close your eyes. The sound of the little waves does what the coffee couldn’t.{/i}
+709	{i}You walk to the end of the promenade and back, taking your time. Behind you, a single floor of the glass tower is lit up. Yours.{/i}
+710	I’ll send it as is and explain below what we didn’t test.
+711	I’ll put the flaw in the appendix. The committee needs to know the system still allows this.
+712	I’ll note in the appendix that we haven’t rehearsed this version yet.
+713	Man, we stopped the routine, but the folks on call kept opening tickets. That’s why the rule was holding the new ones back!
+714	Here, look. The request goes in at eight. We left the rule for review in March.
+715	{i}Monday. Grupo Vértice’s glass tower reflects the Rio sky, and the turnstiles in the lobby won’t stop beeping.{/i}
+716	{i}Eighteen thousand employees across twenty-two states. As of today, one more on the list.{/i}
+717	{i}At the first-floor front desk, they take your photo, print a temporary badge and hand you a confidentiality agreement.{/i}
+718	{i}The agreement cites the LGPD, Brazil’s General Data Protection Law. No taking employee or ticket information outside the company. You read it all the way through and sign.{/i}
+719	We’re on the twelfth floor, in Corporate Systems. We’re the part of IT that looks after the company’s internal systems.
+720	One thing at a time. I’ll introduce you to everyone, then we’ll open up the system and take a look around.
+721	{i}It’s a big floor with gray cubicles, the AC cranked up high and a board full of sticky notes by the window.{/i}
+722	And you’ll hear plenty from me, too. If it’s not on record, it didn’t happen.
+723	{i}[NOME_CO_MENTORA] pulls a chair up beside her desk for you and opens SGC on her monitor.{/i}
+724	{i}The screen is gray, with blue gradient tabs and raised buttons. The type in the ticket table is so small you lean in.{/i}
+725	Look at ticket 48213. What do you see?
+726	{i}Status, Resolved. Resolution field, empty. Somebody closed the ticket without writing down what they did.{/i}
+727	{i}They call the service desk. Probably more than once.{/i}
+728	I’ve heard that one before, [NOME_CO_DEV]. Some other day I’ll tell you how it ended.
+729	{i}[NOME_CO_QUALIDADE] says nothing. She just points her pen at a big wall calendar covered in Saturdays marked in red and handwritten acronyms.{/i}
+730	{i}The rest of the morning goes by in a blur of passwords, welcome emails and a manual from 2011 nobody seems to open.{/i}
+731	{i}Around 11:30 am, talk on the floor turns to lunch. You’ve still got a few minutes.{/i}
+732	Who do you strike up a conversation with before lunch?
+733	‘[NOME_CO_LEGADO], what was SGC like when it first came out?’
+734	‘[NOME_CO_DEV], how much of Compasso is built already?’
+735	And a burning desire to rewrite the rest. SGC’s that save from 2008 nobody has the guts to delete.
+736	But then [NOME_CO_LEGADO] gives me that look and I go back to reading PL/SQL. Wanna grab lunch?
+737	‘[NOME_CO_QUALIDADE], what’s that calendar on the wall for?’
+738	{i}You head out to lunch with a temporary badge around your neck and the number 48213 on your mind.{/i}
+739	{i}After lunch, the team takes over the conference room. [NOME_CO_MENTORA] uncaps a marker and heads to the whiteboard.{/i}
+740	{i}She writes the steps on the board, one below the other.{/i}
+741	{i}You think of ticket 48213. Nobody’s fixing a bug in SGC. Compasso adds something that wasn’t there before. Ticket tracking.{/i}
+742	‘Perfective,’ you reply.
+743	My turn. We use ITIL here, a set of best practices for running IT services. We just use the parts that work for us.
+744	All that’s left is a network folder called SGC2_NAO_USAR. Still there to this day, in mourning.
+745	Okay, but that team didn’t have us.
+746	That’s what they said too.
+747	What’s the first step before making changes to SGC?
+748	Rewrite SGC from scratch with new technology so we don’t inherit its problems.
+749	That’s what killed the 2016 rewrite.
+750	Understand SGC and agree on regression tests.
+751	Understanding the current workflows tells you what needs to keep working. Setting up regression tests before changing the legacy system gives you a way to check that it still does.
+752	And you know how many lines of code we changed to ruin the whole report? Just three.
+753	How do you rephrase that?
+754	First, find out what the system does today and how we’ll know if something stops working.
+755	Okay, okay. I was already itching to get to the next level and I haven’t even looked at the map for this one yet.
+756	See? You’re learning already, [NOME_CO_DEV].
+757	{i}The meeting winds down. As everyone picks up their mugs, you sneak in one last question.{/i}
+758	As the meeting ends, you ask...
+759	Ask [NOME_CO_LEGADO], ‘How do you figure out what SGC does without documentation?’
+760	Ask [NOME_CO_QUALIDADE], ‘Which change caused the most trouble here?’
+761	Ask [NOME_CO_MENTORA], ‘Can I join you when you talk to the service desk?’
+762	{i}The server room is freezing and loud. Black racks blink blue and green all the way down the aisle.{/i}
+763	{i}In the corner, looking distinctly out of place, a beige rack with a yellowed paper label.{/i}
+764	{i}You set your laptop on the folding table in the corner and write to the hum of the fans.{/i}
+765	If it’s not on record, it didn’t happen. Now it happened.
+766	{i}At 5:30 pm, the team leaves the freezing room. You walk out with cold hands and a head full of acronyms that make sense for the first time.{/i}
+767	{i}Friday night. At home, you think back to day one. The temporary badge, the freezing server room and ticket 48213, marked Resolved without a single line about what was done.{/i}
+768	{i}Friday. The bus crawls down the avenue as you go back over the week.{/i}
+769	{i}The temporary badge still in your pocket. The freezing server room. A system older than some of your classmates.{/i}
+770	{i}And ticket 48213, marked Resolved without a single line about what was done.{/i}
+771	‘Oh, we have meetings,’ you reply. ‘There’s even a form for changes. To touch the system, you need a request, a committee and a time slot in the middle of the night.’
+772	‘One small change to the closing process once zeroed out a report for the board. A form seems like the least we could do.’
+773	Okay, you sold me. But if they make you fill out a form for coffee, let me know.
+774	{i}In your room, you open your laptop and go over the week’s notes.{/i}
+775	{i}Your phone buzzes on the bed.{/i}
+776	How do you reply to [NOME_CO_MENTORA]?
+777	{i}You like the message and set your phone aside for a moment.{/i}
+778	{i}Some people are still online. Maybe there’s time to talk to someone else before bed.{/i}
+779	{i}You turn off the light wondering how many rules a system picks up in sixteen years, and how many of them nobody remembers.{/i}
+780	{i}Monday, week 2. A stack of printouts awaits you on [NOME_CO_MENTORA]’s desk. The 30 tickets from last month, stripped of personal data.{/i}
+781	Good morning! Let’s read the tickets first, shall we? Then we can talk about what you found.
+782	{i}VPN, password, laptop with no network connection, field system down. You flag each ticket that looks odd.{/i}
+783	{i}On the monitor, SGC opens ticket 48213. Status, Resolved. Resolution field, empty.{/i}
+784	{i}It’s not the only one. By your final count, nine of the 30 tickets look like this.{/i}
+785	Wednesday we’re interviewing [NOME_CO_SUPERVISORA], the service desk supervisor, and [NOME_CO_SOLICITANTE], who opens a ticket every week.
+786	Before then, I’d like to check what SGC does today. With older systems, I like to know that going into the interview.
+787	{i}[NOME_CO_LEGADO] stops by the desk, holding his 2008 mug in both hands.{/i}
+788	Where do you look before the interview to find out how SGC really behaves?
+789	Cross-check real tickets, the code and database routines, and what everyday users tell us.
+790	Tickets show individual cases, code and database routines show the rules in action, and people explain the work. Comparing them reveals gaps any one source might hide.
+791	Good! Each source tells part of the story. If a ticket says one thing and the code says another, we already know what to ask in the interview.
+792	And when all three agree, be a little suspicious. Just a little.
+793	How do you confirm what the system does today?
+794	Compare what the data shows with the code and what users tell us.
+795	{i}A tech from Campos, an analyst from Recife, another tech. Every call starts the same way. ‘Any word on my ticket?’{/i}
+796	{i}For each call, Neusa switches tabs four or five times. Ticket, history, tech queue, email. Twice, all she finds is ‘Resolved.’{/i}
+797	‘Sir, it says here it was resolved, but it doesn’t say what they did. I’ll open another ticket to ask.’
+798	{i}Six calls in an hour. None about a new problem. All questions about an old one.{/i}
+799	{i}That afternoon, [NOME_CO_LEGADO] takes you to the file room. Steel shelves, boxes with paper labels, the smell of dust.{/i}
+800	{i}He pulls out a spiral-bound copy of ‘SGC_manual_v3_FINAL_revisado2.doc,’ printed in 2011.{/i}
+801	{i}There it is on the status page. Pending. The status that went away in 2015.{/i}
+802	{i}You open your laptop beside this morning’s printouts and check the nine blank tickets against the database.{/i}
+803	{i}Seven are ‘Password reset’ tickets. And all seven were closed exactly 72 hours after they were opened. Not a minute later.{/i}
+804	{i}[NOME_CO_LEGADO] holds the dusty folder, looking a little sheepish.{/i}
+805	What do you do?
+806	Tell me how that 72-hour rule came about.
+807	It was supposed to be temporary. If you’d told me that Friday that eleven years later I’d still be talking about it...
+808	Let’s put that on the wiki now, with the date and the reason.
+809	{i}[NOME_CO_MENTORA] opens the wiki on her phone and creates a page called ‘TRG_FECHA_SENHA_72H — How It Started and Why.’ [NOME_CO_LEGADO] gives you the date and you check the wording.{/i}
+810	I’ll make a note and move on.
+811	{i}You jot down the routine, the year and the reason on your laptop and go back to the tickets.{/i}
+812	Bring those 72-hour figures. If you feel awkward asking, show them what you found and ask them to explain.
+813	{i}You check your notes on the three sources and the hidden rule, then close your laptop. Wednesday’s script is ready.{/i}
+814	{i}Wednesday, 10 am, in the conference room. [NOME_CO_MENTORA] opens her burgundy notebook. You open your laptop to Monday’s script.{/i}
+815	{i}[NOME_CO_SUPERVISORA] arrives first, headset around her neck, a folded printout of the SLA report in hand.{/i}
+816	{i}[NOME_CO_SOLICITANTE] comes in right behind her, wearing a reflective vest and carrying a hard hat under his arm.{/i}
+817	{i}Three pairs of eyes turn to you.{/i}
+818	How do you start the conversation?
+819	I ask if they’d prefer an app or a web page.
+820	{i}[NOME_CO_MENTORA] leans in and lowers her voice.{/i}
+821	I ask about the last time something went wrong with a ticket.
+822	Asking about a time when ticket tracking failed reveals the steps, the missing information and the impact on work before you turn the request into a feature list.
+823	{i}[NOME_CO_MENTORA] gives you a subtle nod of approval.{/i}
+824	Good. Now let them tell it. That’s how we find out who had the problem, what happened and what it cost.
+825	I ask if an automatic notification when a ticket’s resolved would help.
+826	How do you rephrase your opening question?
+827	[NOME_CO_SOLICITANTE], when was the last time you needed an update on a ticket and couldn’t get one?
+828	{i}[NOME_CO_SUPERVISORA] frowns and jots something in the margin of the report.{/i}
+829	Look, I don’t know much about systems. I just want tracking to be easy, you know?
+830	What do you do with ‘easy’?
+831	I write down ‘Tracking must be easy.’
+832	I replace it with ‘intuitive and modern.’
+833	If Edson calls again, what would he have liked to find out about the ticket on his own?
+834	I ask what he needs to do.
+835	Asking what needed to happen clarifies the expected result. A vague phrase becomes a task the requester and the team can check the same way.
+836	If I’d seen that, I wouldn’t have called once.
+837	He said he wants it to be ‘easy.’ We still don’t know what he needs to be able to do.
+838	How do you ask again?
+839	What would’ve saved you those three calls?
+840	Handling time is the average time an agent spends on each ticket.
+841	{i}Silence. They both look at you.{/i}
+842	[NOME_CO_SUPERVISORA] and [NOME_CO_SOLICITANTE] want different things. How do you steer the discussion?
+843	I ask what each of them wants to avoid and look for a figure they can both use.
+844	Understanding what each person wants to avoid gives you a shared goal and evidence to negotiate with. That way, nobody wins just because of their job title.
+845	{i}[NOME_CO_SOLICITANTE] folds his arms and goes quiet.{/i}
+846	And where do we write down what [NOME_CO_SOLICITANTE] needs? If he still has to call, what are we building Compasso for?
+847	I write down both requests as they are and let the team decide later.
+848	That leaves two conflicting rules and hands the decision to people who don’t even know the service desk. When it comes up in the inspection, it’ll take a lot more work to fix.
+849	How do you get the conversation back on track?
+850	What are you each trying to avoid?
+851	{i}You ask how many calls to the service desk are people asking for updates. [NOME_CO_SUPERVISORA] flips through the report and runs a finger down a column.{/i}
+852	{i}You remember the tally marks on Paulo’s sticky note. Someone was already counting.{/i}
+853	{i}As the tension eases, more requests come up. You write down each one.{/i}
+854	How do you say goodbye?
+855	Thanks for the numbers, [NOME_CO_SUPERVISORA]! Can I come back to the service desk?
+856	[NOME_CO_SOLICITANTE], will you test the prototype with the field crew?
+857	Thanks for talking with us, both of you. That helped a lot!
+858	{i}They both share their contact info before leaving.{/i}
+859	I’m glad he told us about Wellington! Now we know what he means by ‘easy.’ And did you see how they came to an agreement once they saw that number?
+860	{i}Thursday afternoon. On her monitor, [NOME_CO_MENTORA] reads the interview summary you wrote last night.{/i}
+861	One thing at a time. Before we look at what they told us yesterday, I’d like to talk a little about how you ran the interview.
+862	When they disagreed, I gave you a hand and you asked what they wanted to avoid. Notice how the conversation changed when they both saw the same number?
+863	{i}[NOME_CO_QUALIDADE] pulls up a chair, tablet in hand.{/i}
+864	If it’s not on record, it didn’t happen. If it’s on record without a type, it’ll happen all wrong. Shall we sort these out?
+865	{i}She draws four columns on the board. Functional, Nonfunctional, Constraint, Wish.{/i}
+866	‘Ticket lookup must respond within 3 seconds for 95%% of requests with 1,500 concurrent users during the 9 am peak.’
+867	What kind of requirement is this?
+868	Functional. It’s about looking up tickets.
+869	A wish. Nice to have, but unnecessary.
+870	Nonfunctional. It sets a performance target with a number, a load and a time.
+871	Response time at a given load and time of day describes how lookup should perform. It’s a measurable quality, so it’s a nonfunctional requirement that calls for performance testing.
+872	Does this item describe what the system does or how it should behave?
+873	How it should behave. It’s nonfunctional.
+874	‘Compasso can’t change SGC tables without CAB approval. The data stays in Oracle.’
+875	A constraint. The environment and change management limit the solution.
+876	The existing environment and change approvals limit the possible solutions. These constraints go beyond how the screen behaves, and planning needs to account for them.
+877	Exactly. Nobody’s going to click on that. The rule limits what our team can do when we build Compasso.
+878	A functional requirement for Compasso.
+879	A wish from the quality team.
+880	Think about who set the rule and what it prevents.
+881	Who imposed this rule and what does it limit?
+882	The environment and the CAB. It limits the solution, so it’s a constraint.
+883	Now for a gem from the team chat. ‘Dark theme with a mascot.’
+884	I want to understand what I got right and what I got wrong.
+885	[NOME_CO_MENTORA], do you remember your first bad requirement?
+886	Classifying these feels like red tape.
+887	{i}Outside, the city lights come on. For the first time, [NOME_CO_SOLICITANTE]’s request and [NOME_CO_SUPERVISORA]’s fit on the same sheet of paper.{/i}
+888	{i}Friday, 3:30 pm. The coffee nook on your floor smells of cheese bread and has an espresso machine that only works if you smack it.{/i}
+889	{i}[NOME_CO_DEV] turns his phone around. On the screen, a snippet of old code with a comment in all caps. ‘NAO MEXER - JT 2010.’{/i}
+890	What do you bring up?
+891	[NOME_CO_LEGADO], what was coding like in 2008?
+892	[NOME_CO_DEV], did you want to change SGC from day one?
+893	Ever found any really weird code in SGC?
+894	Look, I usually make people get a permanent badge before I tell this one. But you asked for weird code, and this is the best I’ve got.
+895	It’s the one about Tia Neide. Pull up a chair. In 2009, the SGC server went down every single day at 3 pm sharp.
+896	Somebody wrote code to save everything at 2:55 pm, just in case. It worked, but nobody knew why the server kept going down.
+897	What about the 2:55 pm code?
+898	Still there. Now that one has a story.
+899	When the rewrite comes up, you say...
+900	[NOME_CO_DEV], what would you move over to Compasso tomorrow?
+901	Ticket lookup. Easy. Look how many people need to check a ticket and can barely find out anything through SGC.
+902	[NOME_CO_LEGADO], what won’t anyone touch without testing first?
+903	Ticket closure and the 72-hour routine. Both affect numbers that go to the board.
+904	I’d rather hear more before weighing in.
+905	{i}With the instructions on the note, the espresso comes out on the first try. The three of you head back to your desks.{/i}
+906	{i}The espresso finally comes out after the third smack. The three of you head back to your desks.{/i}
+907	If they declare it a historic landmark, I want a plaque.
+908	{i}[NOME_CO_DEV] hits the espresso button. The machine won’t even say hello.{/i}
+909	Figure out where to smack the machine and leave a note
+910	Fourteen years, and it all fit on a scrap of paper.
+911	Leave the smacking to [NOME_CO_LEGADO]
+912	Let me have a word with her.
+913	{i}[NOME_CO_LEGADO] gives the side of the machine two smacks. One to go.{/i}
+914	{i}Friday night. At home, you think back to the 2013 routine, the outdated manual and the tech who waited a day for an answer. No single document had it all. It was in the data, the code and people’s heads.{/i}
+915	{i}The bus crawls out of Centro in Friday traffic. You rest your head against the window.{/i}
+916	{i}A routine from 2013 closing tickets on its own. A manual that still lists a status that’s long gone. A tech stuck at the base all day waiting for an answer that already existed.{/i}
+917	{i}The manual was out of date. The rest only came to light in the tickets, the code and conversations with people who use SGC.{/i}
+918	{i}In your room, you drop your backpack and open your laptop.{/i}
+919	{i}You read back through the week’s notes.{/i}
+920	{i}You underline a question in your notebook. When the tickets say one thing and the agents say another, who’s right?{/i}
+921	(message) look what I made lol
+922	📷 ‘NAO MEXER - JT 2010’ in a gold frame. The plaque’s blank
+923	(message) already sent it to print. Monday it goes up next to [NOME_CO_QUALIDADE]’s calendar
+924	(message) can still change the plaque tho. what would you put on it?
+925	(message) hahaha exactly! only with an RFC and an armed escort
+926	(message) lol bet that’s exactly what happened. gonna send it to the group and see if [NOME_CO_LEGADO] can confirm
+927	📷 ‘NAO MEXER - JT 2010’ in a gold frame. The plaque reads ‘We were supposed to change it the next week’
+928	{i}Ten minutes later, [NOME_CO_LEGADO] replies in the team chat. It’s a long message.{/i}
+929	‘Ask Jorge first’
+930	📷 ‘NAO MEXER - JT 2010’ in a gold frame. The plaque reads ‘Ask Jorge first’
+931	I’ll skip replying today.
+932	📷 Same frame. The plaque reads ‘Historic landmark’
+933	{i}Before bed, you pick up your phone again.{/i}
+934	Just seeing [NOME_CO_DEV]’s name in Chat brings back that gold frame around the warning.
+935	{i}You think back to your requirements classes. At the time, it seemed like all you had to do was ask people what they wanted. This week, the request only made sense after [NOME_CO_SOLICITANTE] told you what happened to Wellington.{/i}
+936	{i}You close your laptop and turn off the light.{/i}
+937	{i}End of Week 2\n\n[NOME_CO_SOLICITANTE] called three times about the same ticket. By the third call it was already resolved, and nobody had written down how.{/i}
+938	{i}Monday, week 3. The AC on your floor is still set to winter. You arrive with your laptop open to your interview notes.{/i}
+939	{i}[NOME_CO_MENTORA] is already at the round table by the window with her burgundy notebook and two different-colored pens.{/i}
+940	Good morning! Pull up your interview notes. Today we’ll use what you heard to write the specification.
+941	{i}You write on the board, cross things out and rewrite until the idea fits in a single sentence.{/i}
+942	‘As a requester, I want to look up my ticket’s status and recorded resolution so I don’t have to call the service desk.’
+943	Just in time for use cases. Pull up a chair, [NOME_CO_DEV].
+944	{i}[NOME_CO_MENTORA] lists Compasso’s use cases. Beside each one, she writes the actor who performs the action.{/i}
+945	What if somebody types in someone else’s ticket number?
+946	Before we get to the criterion, look at the request we got from the board. This is straight from the Compasso project charter.
+947	Now two people can read it and understand the same thing. That’s what the charter was missing.
+948	The user story
+949	As a requester, I want to look up my ticket’s status and recorded resolution so I don’t have to call the service desk.
+950	Resolved. Resolution left blank.
+951	Ticket 48213 in SGC today
+952	Given a ticket marked In progress, when support records the resolution and resolves the ticket, what does the test check?
+953	The service desk gets a Resolved notification.
+954	That tells the service desk. [NOME_CO_SOLICITANTE] still has to call and ask.
+955	Ticket lookup shows Resolved and who handled it.
+956	He’d know who handled it and still have no idea what they did.
+957	Ticket lookup shows Resolved and the resolution.
+958	The criterion specifies the initial status, what support does and what the requester should see. That gives you steps to follow and lets you check both the status and the resolution text.
+959	What if the agent tries to resolve the ticket without describing the resolution?
+960	I autofill ‘Resolved’ to keep things moving.
+961	Look at what [NOME_CO_SOLICITANTE] would see. ‘Resolved: Resolved.’ He’d still have no idea what they did, just like with ticket 48213.
+962	I keep it In progress, ask for a description and confirm with [NOME_CO_SUPERVISORA].
+963	Showing Resolved without a description would hide what was done from the requester. Keeping it In progress and prompting the agent preserves the ticket. The rule owner needs to confirm that behavior.
+964	I change the status and the agent explains over the phone later.
+965	How do you document the case and confirm it?
+966	An empty description keeps the ticket In progress and shows a prompt. Confirm with the rule owner.
+967	I’ll put that on the agenda for Thursday’s inspection. Even if we can’t settle it today, at least we’ll have it written down.
+968	{i}After lunch, [NOME_CO_DEV] pulls a chair up to your desk, sticker-covered laptop in hand.{/i}
+969	{i}On the screen, a clean card for ticket 48213 with a timeline, the agent’s name, a ‘Recorded resolution’ box and a ‘Reopen ticket’ button.{/i}
+970	I took the number from that SGC ticket and swapped out the data for the test. Here [NOME_CO_SOLICITANTE] can already see who handled it and how they fixed it.
+971	Got it, got it. So... can I start coding yet?
+972	‘Can I start coding?’ asks [NOME_CO_DEV].
+973	Not yet. Help me review the criteria? That way you only have to code it once.
+974	{i}You spend an hour reading each criterion out loud together. [NOME_CO_DEV] finds two sentences he could’ve implemented two different ways himself.{/i}
+975	Let’s ask [NOME_CO_MENTORA] what’s missing.
+976	Go for it.
+977	Let’s do it!
+978	If the rule changes there, nobody has to throw any work away.
+979	{i}By the end of the day, the board is full. One story, five use cases, one criterion and a question about the 72-hour routine underlined twice.{/i}
+980	Ticket lookup since 10:02 am — In progress.
+981	Resolved by the agent at 10:15 am
+982	Say [NOME_CO_DEV] tested this at 10:20 am with SGC up and got this result. Did it pass?
+983	Pass. The resolution was recorded at 10:15 am.
+984	It was, on the agent’s screen. Which screen is the story about?
+985	Fail. Ticket lookup is stuck at 10:02 am.
+986	The criterion is about what the person who opened the ticket sees. Lookup still shows the old status, even though the resolution’s already on the agent’s screen.
+987	We can’t tell yet. The requester hasn’t replied.
+988	I like hearing from the requester. But for this criterion, all we need to do is check their lookup screen.
+989	It failed, and we didn’t even have to debate it. With the acceptance criterion written down, all we had to do was check the time on the lookup screen.
+990	Check the time on each screen. Then read the story again. Who wants to look up the ticket?
+991	{i}At lunchtime, the elevator stops on every floor. Somebody holds the door for someone running down the hall.{/i}
+992	{i}Tuesday, 12:30 pm. Grupo Vértice’s cafeteria takes up an entire floor. Lines of trays, the smell of beans and hundreds of conversations at once.{/i}
+993	{i}Leaving the buffet, the team splits up without a word. [NOME_CO_LEGADO] and [NOME_CO_QUALIDADE] take a table by the window. [NOME_CO_MENTORA] and [NOME_CO_DEV] sit in the middle, looking at something on his phone.{/i}
+994	{i}You pause for a second, tray in hand.{/i}
+995	Where do you sit?
+996	With [NOME_CO_LEGADO] and [NOME_CO_QUALIDADE] by the window.
+997	With [NOME_CO_MENTORA] and [NOME_CO_DEV] in the middle.
+998	Because nobody opened a ticket. That doesn’t mean there wasn’t an incident.
+999	What do you bring up?
+1000	[NOME_CO_QUALIDADE], what’s the worst incident you’ve ever seen?
+1001	It broke the board’s monthly report, and the service desk couldn’t close a ticket for two hours.
+1002	[NOME_CO_LEGADO], are you going to miss this place?
+1003	Miss it? I haven’t even left yet.
+1004	{i}He looks out the window a little too long. [NOME_CO_QUALIDADE] stops with her fork halfway to her mouth.{/i}
+1005	What’s this postmortem thing?
+1006	[NOME_CO_MENTORA], how’d you get recruited into IT?
+1007	Back in 2004, I answered phones next to [NOME_CO_SUPERVISORA]. We shared a cubicle, a headset and plenty of complaints.
+1008	I kept a notebook of everything the system got wrong back then. When SGC came along, IT needed somebody who knew the queues.
+1009	I was the nag who always asked, ‘How’s the agent supposed to do that?’ In 2009, that became my job.
+1010	[NOME_CO_DEV], what are you studying to figure out that spike?
+1011	How do you decide what goes into a release?
+1012	We start by looking at which requests will actually help the people having the problem. Then the team looks at how much time we have and what we can deliver.
+1013	In two weeks we’ll sit down and decide together. You’ll see. There are always too many requests and too few people.
+1014	{i}Back on your floor, the team regroups, everyone holding a little cup of coffee.{/i}
+1015	{i}You set aside half an hour on Friday, with his screen and the 2008 mug between you.{/i}
+1016	Back to the test plan. It’s not going to review itself.
+1017	{i}Everyone goes back to their desks, and the afternoon goes by without a meeting.{/i}
+1018	{i}Thursday, 2 pm. The corner table has become an inspection room. The requirements document projected on the wall, three printouts and an open pack of cookies.{/i}
+1019	‘RF-05: The requester can reopen a resolved ticket.’
+1020	RF-05
+1021	The requester can reopen a resolved ticket.
+1022	What’s missing from RF-05?
+1023	The deadline for reopening a ticket.
+1024	The text already says who can reopen the ticket and what status it’s in. What’s missing is the time limit, whether a reason is required and what happens to the previous resolution.
+1025	Exactly. That’s missing information. [NOME_CO_DEV] would’ve picked 30 days, and [NOME_CO_SUPERVISORA] expects 7.
+1026	We also need to say whether a reason is required and what happens to the previous resolution.
+1027	Who can ask to reopen it.
+1028	The sentence already tells you that. Read the first few words.
+1029	What status the ticket is in.
+1030	Resolved. It’s right there at the end.
+1031	‘RNF-01: Ticket lookup must be fast even at peak times.’
+1032	What do you do with RNF-01?
+1033	Change it to ‘must be very fast and efficient.’
+1034	Compasso reads from the same Oracle database as the service desk. Without a requirement, nobody tests the load, and at the nine o’clock rush the agent’s screen freezes too.
+1035	Specify the response time, percentage, load and peak hour.
+1036	‘Fast’ and ‘peak’ mean different things to different people. Response time, percentage of lookups, load and time of day give you a performance target you can reproduce and measure.
+1037	Which words could mean more than one thing?
+1038	‘Fast’ and ‘peak.’ Within 3 seconds for 95% of lookups with 1,500 concurrent users during the 9 am peak.
+1039	‘RF-03: The system must prevent a ticket from being resolved without a description.’
+1040	‘RN-07 (inherited from SGC): Password reset tickets are automatically resolved after 72 hours without a reply.’
+1041	What do you do about RF-03 and RN-07?
+1042	Flag the conflict and take a proposal to [NOME_CO_SUPERVISORA] for a decision.
+1043	You can’t satisfy two conflicting rules at once. Pointing out the conflict and consulting the process owner lets you decide and document which behavior should apply.
+1044	Who can decide which rule applies?
+1045	The process owner, [NOME_CO_SUPERVISORA].
+1046	‘RF-12: Compasso must have a chatbot with a 3D avatar to greet requesters.’
+1047	He’ll complain over coffee.
+1048	I’ll log the complaint. Low priority.
+1049	The game saves what you write and your self-assessment. It doesn’t grade your writing.
+1050	The requester needs to reopen a resolved ticket if the fix fails. They must give a reason. The ticket returns to In progress and keeps the previous resolution in its history.
+1051	I saved the draft. When [NOME_CO_SOLICITANTE] comes back, I want to hear what he thinks it means.
+1052	{i}Outside, the city lights are already on. Almost every page of the document is marked up.{/i}
+1053	Five hours at this table! We found three defects, settled that rule with the process owner and even cut the 3D avatar. Productive day.
+1054	How do you feel about the inspection?
+1055	Good thing you took a look. I’d never have spotted that.
+1056	Wow, so many details! Will I ever get them all right?
+1057	It wears you out, huh? But I get why you do it.
+1058	It is tiring. But right now we can talk it through and fix the wording right here at the table. If it were already in the code, I’d have to open an RFC.
+1059	{i}Before closing your laptop, you save the revised document. For the first time, you can read exactly what the team agreed on with the service desk.{/i}
+1060	RF-05, proposed amendment
+1061	The requester can reopen a resolved ticket within 7 days by giving a reason.
+1062	Better already. If you had to test this tomorrow, what would you still need to ask?
+1063	How many days the requester has to reopen it.
+1064	Seven. The proposal gives us the deadline.
+1065	Whether the requester needs to give a reason.
+1066	They do. It’s at the end of the new sentence.
+1067	What happens to the previous resolution.
+1068	The proposal covers the time limit and the reason. It doesn’t say whether the previous resolution disappears, moves somewhere else or stays in the history.
+1069	Exactly! It sounded like the sentence covered everything until you tried to write a test. Note that we still need to say what happens to the previous resolution.
+1070	Picture the reopened ticket in front of you. Somebody had already written a resolution. Now what?
+1071	{i}Friday night. At home, you open the draft you saved Thursday about reopening tickets.{/i}
+1072	{i}Friday night. At home, you drop your backpack by the desk.{/i}
+1073	{i}Friday, 7 pm. The bus crawls along the avenue, and you get a window seat.{/i}
+1074	{i}On your phone, you open the draft you saved Thursday about reopening tickets. You read it again with a clearer head.{/i}
+1075	Requirement: 
+1076	Criterion: 
+1077	{i}You reread the draft looking for three things. Who can reopen a ticket, what they have to provide and what shows up afterward. You still need to see if [NOME_CO_SOLICITANTE] reads it the same way.{/i}
+1078	{i}You left the ticket reopening exercise unfinished on Thursday. You can still draft the rule.{/i}
+1079	{i}Before you forget, you write on the first page for the week.{/i}
+1080	{i}Through the window, you see a line of power company trucks heading the other way. Someone, somewhere, is going to open a ticket tonight.{/i}
+1081	{i}At home, you drop your backpack and open your laptop. Before you forget, you write on the first page for the week.{/i}
+1082	Anything missing? Who, when, under what conditions.\nMore than one reading? ‘Fast’ isn’t a number.
+1083	Does it conflict with another rule? Take it to the rule owner.
+1084	{i}Three lines. They look simple, but they caught defects that would’ve meant weeks of rework.{/i}
+1085	How do you reply to [NOME_CO_LEGADO]?
+1086	(team chat) Great idea for the documentation! Add the date and names, [NOME_CO_LEGADO]. Ten years from now, who’ll remember everyone in that photo?
+1087	{i}You leave a heart on the photo. True to form, [NOME_CO_LEGADO] replies with a thumbs-up and nothing else.{/i}
+1088	{i}You zoom in on the photo from 2008. A CRT monitor takes up half the desk, and everyone squeezes in around it to get in the shot.{/i}
+1089	{i}End of Week 3\n\n[NOME_CO_DEV] is going to spend the weekend designing a new system.{/i}
+1090	{i}Week 4, Tuesday. Somebody’s written COMPASSO ARCHITECTURE in big letters on the conference room board.{/i}
+1091	{i}[NOME_CO_DEV] is already standing by the screen, sticker-covered laptop open, looking like he barely slept.{/i}
+1092	Now that one has a story, [NOME_CO_DEV]. Let me tell you what depends on SGC today.
+1093	What strategy do you choose for Compasso?
+1094	Build Compasso inside SGC by adding screens to the old JSF setup.
+1095	Build alongside SGC with a translation layer, one feature at a time.
+1096	The translation layer shields the new module from SGC’s quirks. Moving one feature at a time lets you compare results and limits the impact of a failure in the legacy system.
+1097	The new system grows around the old one and takes over one feature at a time. If one part goes wrong, the rest stays up.
+1098	Rewrite everything as microservices and shut down SGC on one big switchover day.
+1099	One piece at a time, alongside the old system, with a translator in between.
+1100	Exactly. Remember the strangler fig? Now you know the technical term for it. The Strangler Fig pattern.
+1101	Okay, so what’s this translator in the middle?
+1102	{i}[NOME_CO_MENTORA] projects the diagram. On the left, SGC with JSF and Oracle. In the middle, the anti-corruption layer and the ticket API. On the right, the Compasso module.{/i}
+1103	{i}A dashed arrow leads to WhatsApp notifications, the wish [NOME_CO_SOLICITANTE] had logged without a date. Below it, a new table called historico_chamado.{/i}
+1104	What the auditors asked for
+1105	For every ticket change, who made it, which profile they used, when it happened and what was there before.
+1106	How do you keep track of who changed what on a ticket?
+1107	One row per ticket, showing the latest change.
+1108	One row per change, exactly as recorded.
+1109	An append-only history preserves who made each change, when and which values changed. Editing or deleting the audit trail would destroy the evidence needed to audit the ticket.
+1110	A record you can delete is no good for an audit.
+1111	One row per change, editable by the admin.
+1112	Then the admin gets to tell the story any way they like. What if the auditors are asking about the admin?
+1113	{i}The meeting ends. Everyone picks up their mugs except [NOME_CO_DEV], who keeps staring at the microservices slide.{/i}
+1114	‘What if we use the Strangler Fig pattern to work our way toward those services you designed?’
+1115	Man, you’re right. I’ll hang on to the design, then. Might get to use it in a few years!
+1116	‘[NOME_CO_LEGADO], thanks for showing us the dependencies before we got started.’
+1117	Somebody had to spoil the party. Better today than at 3 am on a Saturday.
+1118	Let it go and head back to my desk.
+1119	Okay. Wanna grab lunch? I’m done talking microservices for the day and I’m hungry.
+1120	{i}That afternoon, you’re helping [NOME_CO_DEV] clean up the diagram when a reflective vest appears in the hall.{/i}
+1121	I’ll get right to it. Can we get WhatsApp notifications in the first release? My tech’s out in the field, phone in hand. He’s not going to open the intranet.
+1122	{i}They both look at you. This morning, [NOME_CO_MENTORA] asked you to lead this conversation if it came up. Show the impact, agree on priorities and document the agreement.{/i}
+1123	How do you handle the WhatsApp request?
+1124	Include WhatsApp and keep the deadline without discussing team capacity.
+1125	{i}If you promise everything by the same deadline, something will get dropped without warning. Try another approach.{/i}
+1126	Deliver lookup and the blocking rule first. Explore WhatsApp next round, with no date promised.
+1127	Delivering lookup and the blocking rule first protects the agreed scope. The trade-off is putting off WhatsApp notifications until the team can look into them, without making up a date.
+1128	First, give everyone ticket lookup and block resolutions without a description. {solicitante} and {dev} will explore WhatsApp notifications next round before estimating a date.
+1129	Turn it down because the scope is already in writing.
+1130	Sure, we can change what we wrote. But every choice affects something, and we have to show what that is.
+1131	{i}You can still revisit the scope. Before saying no, try explaining how adding notifications now would affect the release.{/i}
+1132	Explore WhatsApp now and renegotiate the release date.
+1133	Looking into notifications now addresses the need for access outside the intranet sooner. The trade-off is renegotiating the full rollout while keeping lookup and the blocking rule and starting with a clearly defined pilot.
+1134	{dev} will explore WhatsApp notifications now. During the week 8 change window, Compasso goes live for the service desk and a pilot with {solicitante}’s team. Everyone else gets it in the next window, with lookup and the blocking rule intact.
+1135	{i}You write the agreement on the board and read it aloud.{/i}
+1136	Does the wording reflect what they agreed on?
+1137	Review the agreement
+1138	Confirm with both of them
+1139	{i}The audit trail is an append-only table. For the WhatsApp request, you note the three steps in the conversation. Show the impact, agree on priorities and document the agreement.{/i}
+1140	10:02 am — In progress changed to Resolved.\n10:05 am — The agent spotted the mistake.
+1141	History for ticket 48213
+1142	Happens more than you’d think. An agent clicked the wrong ticket and wants to fix it. What do we do with the 10:02 am row?
+1143	Remove it from the history and add a new row at 10:05 am.
+1144	Then the mistake disappears, along with who made it. One day the auditors will ask, and [NOME_CO_SUPERVISORA] will have to explain.
+1145	Change it to In progress with the new time.
+1146	What about someone who opened the ticket at 10:03 am and saw Resolved? Change that row and they’ll look like a liar in the audit.
+1147	Leave it as is and add a new row at 10:05 am.
+1148	The mistake happened at 10:02 am and the correction at 10:05 am. Keeping both rows lets you explain what each person saw at each point in time.
+1149	Right. Ten years from now, someone can open that ticket and still understand what happened.
+1150	Both stay. The correction gets a new row. That’s what append-only history means.
+1151	Say I opened that ticket at 10:03 am. What did the screen show me?
+1152	{i}Friday, end of week 4. The floor’s in Friday mode. Fewer calls, more conversations in the hall.{/i}
+1153	How do you help with the surprise?
+1154	Help [NOME_CO_DEV] with the cake. An SGC screen printed on rice paper.
+1155	{i}Half an hour later, the cake even has ticket 48213 with its empty Resolution field. Underneath, [NOME_CO_DEV] writes ‘Resolved’ in icing.{/i}
+1156	Help [NOME_CO_MENTORA] collect money for a new mug.
+1157	Can you go around the desks and see who’ll chip in? I’ll go down and get the mug. The shop on the first floor engraves names.
+1158	{i}Within 40 minutes, the whole floor has chipped in. The new mug is white with a blue stripe, just like the one from 2008, minus the chips.{/i}
+1159	Help [NOME_CO_QUALIDADE] pass a card around the service desk for everyone to sign.
+1160	{i}The card comes back with 83 signatures. Someone at the service desk drew Tia Neide the server wearing a party hat.{/i}
+1161	{i}Bunting on the ceiling, lights off, everyone hiding behind cubicle walls. When [NOME_CO_LEGADO] opens the door, the whole floor yells ‘Congratulations!’{/i}
+1162	What’s going on? Did somebody break the closing process again?
+1163	{i}Your phone buzzes. [NOME_CO_SUPERVISORA] sent a voice message to the team chat. The whole service desk is singing off-key to celebrate, headsets crackling in the background.{/i}
+1164	{i}[NOME_CO_LEGADO] laughs, takes off his reading glasses and spends a moment looking at the mug.{/i}
+1165	While I’ve got you all here, I have some news. I’m retiring in March.
+1166	{i}The room falls silent. You can hear the AC.{/i}
+1167	What about SGC’s overnight routines? Half of them aren’t documented anywhere.
+1168	Not everything. The coffee machine has a note, and it already works without you. It’s the only item on the list with an acceptance test.
+1169	What tribute do you suggest?
+1170	‘A “Tales of SGC” wiki. [NOME_CO_LEGADO] tells the stories, we record them and write them up.’
+1171	I’ll bring the recorder and set up the page. If it’s not on record, it didn’t happen.
+1172	‘A toast to [NOME_CO_LEGADO] and a thank-you from the whole team.’
+1173	{i}Cups of soda go up. [NOME_CO_LEGADO] thanks everyone, his voice catching a little.{/i}
+1174	‘So is Tia Neide retiring with you?’
+1175	{i}The room erupts in laughter. [NOME_CO_LEGADO] laughs loudest of all.{/i}
+1176	Tia Neide will outlast me. She doesn’t even drink coffee.
+1177	{i}[NOME_CO_MENTORA] hands him the new mug. [NOME_CO_LEGADO] sets it beside the old one and says thank you.{/i}
+1178	{i}[NOME_CO_QUALIDADE] hands him the card from the service desk. [NOME_CO_LEGADO] reads the signatures one by one.{/i}
+1179	{i}At home, you leave your backpack on the chair and think about how quiet the room got after the announcement.{/i}
+1180	I put my phone on top of the cabinet and set the timer. Look at Jorge’s face!
+1181	{i}You think of everyone who’s worked on SGC’s code in 16 years. Of the 2013 strike, the server they call Tia Neide, the comment written on a Friday night.{/i}
+1182	{i}After March, who’ll be able to explain why they did things that way? Reading the rules in SGC’s code doesn’t always tell you.{/i}
+1183	Maybe you could text someone before bed.
+1184	{i}End of Week 4\n\n[NOME_CO_LEGADO] retires in March. Half of SGC’s overnight routines aren’t documented anywhere.{/i}
+1185	{i}Week 5, Monday. [NOME_CO_MENTORA] opens the meeting with the change calendar projected on the wall.{/i}
+1186	We still have to sign with the official provider and get Legal’s opinion on using personal phone numbers. They asked for 20 days just for the opinion!
+1187	I’ll keep the color theme and the PDF report in the backlog. We can come back to them after the change window.
+1188	How do you bring the deployment to the CAB?
+1189	File a normal RFC with the impact, change window, tests, rollback plan and owners.
+1190	The RFC covers the change, impact, window, owners, tests and rollback. That lets the committee approve a change knowing how to carry it out and restore service if it fails.
+1191	Request an emergency change so we don’t have to wait for Thursday’s meeting.
+1192	What’s changing, the impact, when, how we’ll test it and how we’ll roll back.
+1193	So it’s a normal RFC with Saturday’s change window, regression tests, a rollback plan and an owner for each step.
+1194	I’ll send you the template. It’s less tedious than it sounds.
+1195	{i}On your laptop, you open the page on controlled changes. RFC, CAB, change window, rollback plan, post-implementation review. For the first time, the list becomes a real task.{/i}
+1196	There’s text from 2008, stuff people pasted from Word, fields with 4,000 characters. Now that one has a story, and it’s not all pretty.
+1197	How do you handle the risk of loading the history?
+1198	Sure, you can put me on standby. But what goes in the RFC in case I don’t pick up?
+1199	Rehearse on a copy and test stopping and rolling back.
+1200	Rehearsing on a copy, setting a stopping point and testing rollback reduce uncertainty during the change window. Listing a risk alone doesn’t show the team can spot it and recover the system.
+1201	Rehearse with real data and agree on when to stop and how to roll back.
+1202	Then we’ll rehearse Wednesday night on a copy of production. Who’s staying with me?
+1203	Who stays for Wednesday night’s rehearsal?
+1204	‘I’ll stay for the rehearsal with you.’
+1205	late Wednesday rehearsal
+1206	‘I’ll review the rollback runbook with [NOME_CO_LEGADO].’
+1207	after-hours rollback review
+1208	Deal. I’ll show you where the script tends to trip up. Bring a pen. I talk fast when it comes to PL/SQL.
+1209	Go get some rest, then. Good luck on your exam Thursday! I’ll send you the rehearsal results.
+1210	{i}That afternoon, the team writes the RFC. You take the impact section. Who uses it, which tables Compasso reads and what happens to the service desk if something fails.{/i}
+1211	{i}Last week’s diagram goes in as an attachment. Each box gets an owner and a test.{/i}
+1212	{i}Wednesday, 10:30 pm. The rehearsal’s been on the schedule since Monday, and the copy of production was ready in time.{/i}
+1213	{i}Wednesday, 10:30 pm. The rehearsal made it onto the schedule after Monday’s review, and the copy of production was ready at the last minute.{/i}
+1214	{i}Friday at 3 pm, [NOME_CO_QUALIDADE] sends back the RFC with two minor comments. Neither one’s about the rollback plan.{/i}
+1215	{i}End of Week 5\n\nThe rehearsal’s done and the RFC is written. The CAB makes the call on Thursday of week 7.{/i}
+1216	{i}Week 6, Monday, 9 am. There’s a new column on the team board. Implementation.{/i}
+1217	{i}Just one card has your name on it. ‘Anti-corruption layer. Resolving a ticket requires a description. The 72-hour routine saves the default description and logs “system” in the audit trail.’{/i}
+1218	And you look like you didn’t get any rest this weekend... Coffee first? The thought of us touching that routine half asleep makes me nervous.
+1219	{i}You open the code. On one side, Compasso, brand-new and covered by tests. On the other, the bridge to SGC and sixteen years of scattered rules.{/i}
+1220	Today’s change
+1221	Resolving a ticket now requires a description. The 72-hour routine still closes password tickets automatically.
+1222	4,000 lines, no tests.
+1223	Ticket closure screen
+1224	How do you start the change?
+1225	I fix the old screen and change the rule.
+1226	That’s 4,000 lines with no tests. And the RFC going to the CAB covers the layer. Touching the old screen is a different change with its own risk.
+1227	I change the rule and check the result.
+1228	Then you’re checking what you just did. If the 72-hour routine stops working, how do you know it worked before?
+1229	I test what’s there and change the rule.
+1230	Characterization tests capture how SGC already behaves, including the 72-hour rule. They let you check whether a small change kept the existing rules intact.
+1231	If anything changes by accident, the test will tell you before the service desk does.
+1232	{i}You pair up with [NOME_CO_DEV]. While one of you writes the test, the other reads out loud what it checks.{/i}
+1233	First test. Password reset ticket opened 72 hours ago, no reply from the requester. SGC resolves it automatically and leaves Resolution blank.
+1234	{i}The test fails. A ticket in Manaus was opened in local time, but the routine always records closure in Brasília time, an hour ahead.{/i}
+1235	{i}In the report for the Northern branches, password tickets seem to take 73 hours to close instead of 72.{/i}
+1236	Tell [NOME_CO_LEGADO]’s tale about the Manaus supervisor who complained about this in 2015
+1237	Keep going with [NOME_CO_DEV]
+1238	{i}You remember the card on the board. The RFC covers the description rule. The time zone isn’t in there.{/i}
+1239	{i}You adjust the test to capture the current behavior, fixed time zone and all, and log a problem for next round.{/i}
+1240	{i}With the tests written, the change takes just a few lines. Without a description, the ticket stays In progress. The 72-hour routine adds the default text and lists ‘system’ as the author.{/i}
+1241	{i}The new test joins the suite. It fails as expected. The check is still only on the screen. [NOME_CO_DEV] makes a note to fix it on the server.{/i}
+1242	{i}In staging, Compasso shows ticket 48213 with a timeline, the agent’s name, a recorded resolution box and the Reopen ticket button.{/i}
+1243	{i}The pull request title reads ‘Show status and resolution. Disable Resolve when the description is empty.’ All the tests on this pull request are green.{/i}
+1244	What comment do you leave on the pull request?
+1245	I approve it. The tests passed and [NOME_CO_DEV] has more experience.
+1246	(team chat) I saw the approval here in the channel. This is why we ask someone else to review it too. The tests passed because none of them call the API.
+1247	I comment on variable names and formatting.
+1248	The screen blocks it, but the SGC integration goes right through.
+1249	The rule’s only on the screen. The API needs to reject empty descriptions too, and we need a test for that.
+1250	The integration can call the API without using the screen. To keep tickets from being marked resolved that way, the server must require a description and a test must call the API directly.
+1251	I only disabled the button! The integration doesn’t even use that screen. It sends everything straight to the API.
+1252	How do you rephrase your comment?
+1253	Through the integration API. Validation belongs on the server, with a test that calls the API with an empty description.
+1254	Right! I was only thinking about whoever would click the button. I forgot the integration. My bad!
+1255	{i}[NOME_CO_DEV] writes the new test. It fails as expected. The rule moves to the server and the test passes.{/i}
+1256	{i}You remember the end of a shift at the service desk in week 2. Three spaces, and SGC accepted it.{/i}
+1257	How do you respond to [NOME_CO_LEGADO]’s review?
+1258	Thank him and fix both issues now.
+1259	Ask [NOME_CO_DEV] to pair up on the spaces case.
+1260	‘But it works.’
+1261	{i}Late Wednesday afternoon. The characterization tests run on every commit. The North time zone problem is still on file for the team to revisit next round.{/i}
+1262	{i}In staging, ticket 48213 looks right. Resolved, with an agent and a resolution. A test ticket with three spaces in the description gets rejected and stays In progress.{/i}
+1263	It works in staging! Next week it’s over to [NOME_CO_QUALIDADE].
+1264	{i}At the end of the day, you head down to the subway and go home.{/i}
+1265	{i}End of Week 6\n\nThe system now rejects a ticket with three spaces in the description. You still need to see what happens when someone signs in with the wrong profile.{/i}
+1266	You expected In progress.\nSGC returned Resolved, no description.
+1267	Test — Password, 72 hours without a reply
+1268	Say this is what you got. Nobody’s changed a thing yet, and the test’s red. Now what?
+1269	I fix the routine until the test passes.
+1270	That’s already changing the system, and the service desk doesn’t even know. The change comes later.
+1271	I replace the expected result with what SGC did.
+1272	Before the change, the test captures how the system behaves today, even if it looks odd. The observed result becomes the expected result, so any later difference stands out.
+1273	I drop the test because the routine’s an exception.
+1274	It’s always the exception that breaks when somebody changes something next door.
+1275	There. You’ve taken a snapshot of what the system does today, right or wrong. If it’s different tomorrow, you’ll know before the service desk does.
+1276	That’s called a characterization test.
+1277	This test is supposed to tell us what the system does today. What did it do?
+1278	{i}6:30 am. This early, you can still walk down the subway stairs without saying ‘Excuse me.’{/i}
+1279	{i}Thursday, 7:10 am. You left early to beat the subway crowds. Only one person on your floor got here before you.{/i}
+1280	{i}Edson’s account is downloading the company directory. Four thousand names since 3:40 am.{/i}
+1281	{i}He calls [NOME_CO_LEGADO], puts him on speaker and turns back to the screen. The list keeps scrolling.{/i}
+1282	I’ve got my finger on the server shutdown button! Say something before I hit it!
+1283	(phone) No. Shut the door and leave the light on.
+1284	The server went down, came back up and already forgot about it. Tia Neide didn’t even blink. Tough lady.
+1285	The service desk never stopped for a minute.
+1286	This morning we shut everything down and I felt great for about ten seconds.
+1287	Then you fixed it, kid. Now you know the right order.
+1288	Hey! Edson sent a photo! It’s the sandwich, with the caption ‘yep, this really is me.’
+1289	{i}You copy the log to a folder nobody can change and note the time of the copy.{/i}
+1290	Now for the door. I changed the password... and the list’s still scrolling. How?
+1291	Oh! If you’re already signed in, you don’t need the password again. We have to end the session too!
+1292	{i}You end the account’s active sessions. The list stops halfway through a name. At the service desk, agents keep taking calls.{/i}
+1293	{i}Fifteen minutes later, in the conference room. [NOME_CO_LEGADO] came straight from the subway, and [NOME_CO_SUPERVISORA] brought a printout of the ticket.{/i}
+1294	{i}Three spaces. You saw this at the end of a shift at the service desk in week 2.{/i}
+1295	So how did the service desk check it was really him? It doesn’t say here, and by now the agent probably won’t remember the details.
+1296	{i}[NOME_CO_MENTORA] stands and listens to the whole story without interrupting. Then she opens a blank page on her laptop.{/i}
+1297	What does [NOME_CO_MENTORA] say, and to whom?
+1298	Wait until the investigation is over so we don’t scare anyone with half the story.
+1299	{i}At ten, a tech on [NOME_CO_SOLICITANTE]’s team gets a call. The caller knows his name, his department and his boss’s name.{/i}
+1300	Tell the decision-makers now what we know and what we still need to find out.
+1301	Decision-makers need an early warning, even when the picture’s incomplete. A good update separates what’s known from what’s still unclear, tells each person what to do and sets a time for the next update.
+1302	Post in the general chat, ‘Edson’s account was hacked. Change your passwords.’
+1303	{i}At nine, right at peak time, the whole building calls the service desk for new passwords. In the elevator, everyone’s talking about [NOME_CO_SOLICITANTE].{/i}
+1304	We can fix that. Who needs to make a decision based on this message? And what do they need to do after reading it?
+1305	What should the message say?
+1306	Decision-makers first. What we know, what we don’t, what to do and when to expect an update.
+1307	{i}The message goes to the data protection officer, who oversees personal information at the company, to Legal and to the board.{/i}
+1308	{i}2 pm at the service desk. The empty chair belongs to the night shift.{/i}
+1309	I want a rule that works at 3 am when people are tired.
+1310	At 3 am
+1311	Someone calls, says they work for the company and asks for a password. One agent’s on duty, with calls waiting.
+1312	A password can only be changed after verifying identity. How does the service desk do that?
+1313	Check the caller’s CPF and date of birth.
+1314	Call the number on file.
+1315	A good identity check uses a contact the company had before the call, like the number on file or the employee’s manager. It also spells out what to do if verification fails so nobody has to make a rushed decision.
+1316	And if nobody answers there, no password change. Hand it off to the on-call team.
+1317	Call the number the caller gives us.
+1318	Then the caller gets to pick the number. If it’s a scam, they just pick up and say, ‘Yep, that’s me.’
+1319	{i}[NOME_CO_DEV] sets up the new status in staging. Without confirmation, the ticket stays ‘Awaiting confirmation,’ with a set time to contact the on-call team.{/i}
+1320	And that time shows up separately in the report. Agents shouldn’t miss their targets for taking time to check. And I need to see if anyone’s left a ticket sitting there.
+1321	Nobody answers at the number on file.\nThe caller says the whole team is stuck.
+1322	3:10 am
+1323	The rule says to call the number on file. Then this happens. What does the agent do?
+1324	Change it and verify everything in the morning.
+1325	By morning, they’ve already got the directory. That’s what happened today.
+1326	Change it if the caller knows their employee ID.
+1327	It’s right on the badge. Whoever finds a badge on the bus knows it too.
+1328	Hold off and hand it to the on-call team.
+1329	With no answer at the number on file, identity is still unverified. The rule needs to give the agent a next step, and the on-call team can reach out to the manager.
+1330	Right. No confirmation, no password change. The on-call team takes over. Nobody has to make that call alone at 3 am.
+1331	I know she’s in a hurry. But how do you know it’s really her?
+1332	{i}Week 7, Monday. Compasso’s RFC goes to the CAB on Thursday. Everything needs to be tested and documented by then.{/i}
+1333	Each section has an owner, a date and evidence. How am I supposed to check without a record?
+1334	And if I mix up left and right like I did at the Aterro, tell me right away, okay? This time I don’t want to find out halfway through the race.
+1335	{i}You tell [NOME_CO_QUALIDADE] that in the robot game, the command just said TURN. To [NOME_YASMIN], it was obvious you had to turn toward the clothesline.{/i}
+1336	Well, this says ‘View the audit trail.’ For which department? Lend me your pen. I’m adding that to the script.
+1337	{i}[NOME_CO_QUALIDADE] opens the audit trail screen. Next to the log, a matrix shows which profiles can view the audit trail and for which departments.{/i}
+1338	Profile matrix
+1339	Audit trail — Department supervisor and admin.\nTicket — Department agent.\nDenied attempt — Logged in the audit trail.
+1340	Which test shows whether an agent is blocked from the audit trail?
+1341	Sign in as an admin and open the audit trail.
+1342	That shows the admin can get in. What about the agent? You’d never find out that way.
+1343	Sign in as an agent and look for the button.
+1344	Okay, the button’s hidden. What if the agent knows the API URL and calls it directly?
+1345	That’s my mistake from last week, only with permissions instead of descriptions.
+1346	Sign in as an agent and call the URL directly.
+1347	Negative tests check what each profile can’t do. Going beyond allowed actions to verify that an unauthorized lookup is denied and the attempt logged shows that access control works.
+1348	Right. With profiles, we start with the negative cases. What can’t this person do?
+1349	{i}You write twelve negative test cases. A requester tries to open someone else’s ticket. Access denied. An agent tries to open the audit trail. Access denied.{/i}
+1350	{i}One case fails. The supervisor profile can edit profiles, an admin-only function. [NOME_CO_DEV] fixes it before lunch and the case goes into the suite.{/i}
+1351	{i}The test that came out of the board review is already in the suite. With the server fix, it passes on the second run. The agent gets access denied at the URL, and the attempt appears in the audit trail.{/i}
+1352	Remember the test missing from the board? Now we can trace the requirement to the criterion and from there to the test. Good thing you spotted that a week ago!
+1353	{i}Before lunch, [NOME_CO_QUALIDADE] tries the direct action URLs herself. Using the agent profile, she pastes the URL to reopen another department’s ticket. The ticket reopens.{/i}
+1354	Open last week’s traceability board.
+1355	{i}There’s the row. The criterion for an agent using the reopen URL. In the test column, nothing to prove access is denied that way.{/i}
+1356	The criterion was here, but we never tested whether the server would deny the attempt. That’s why nobody caught the bug.
+1357	Now for regression testing. The RFC calls for a list of what we’ll run before the change window. What goes on it?
+1358	What the change affects
+1359	Compasso reads tickets. The monthly report reads the description the 72-hour routine saves. We only have time for some of the tests before Thursday.
+1360	Besides the new tests, what do you run before the change window?
+1361	Lookup and the blocking rule in the new Compasso.
+1362	Tickets, the routine and the monthly report.
+1363	The module shares data and routines with SGC. Rerunning tests for ticket creation, resolution, the 72-hour routine and the report catches effects on existing workflows as you validate the new features.
+1364	Every single screen and report in SGC.
+1365	I’d run it all! But we can’t by Thursday. Start with what uses the same tables.
+1366	{i}With her beside him, [NOME_CO_DEV] opens the file. The line marked ‘temporary’ contains the password for the SGC integration account.{/i}
+1367	{i}Looking for the integration settings, [NOME_CO_DEV] opens an old file in the repository. A line marked ‘temporary’ contains the password for the SGC integration account.{/i}
+1368	{i}The file history gives the date. 2012.{/i}
+1369	How do you report the password in the repository?
+1370	Log it as a vulnerability and bring it to [NOME_CO_QUALIDADE] and [NOME_CO_LEGADO] without assigning blame.
+1371	Post it in the general IT chat for everyone to see.
+1372	Show Friday’s record. The build script reads that file too
+1373	Good thing nobody’s going to go looking for someone to blame.
+1374	If I start pointing fingers, the next person who finds a password like that will be afraid to tell me.
+1375	{i}Wednesday afternoon at the service desk. Orange light on the blinds and a shorter queue than this morning.{/i}
+1376	{i}[NOME_CO_SUPERVISORA] has set aside two agents for the acceptance test. Neusa and Paulo.{/i}
+1377	{i}Paulo tries to resolve a VPN ticket without typing anything. Compasso keeps it In progress and displays ‘Describe what you did. You can use a template if you’d like.’{/i}
+1378	{i}Neusa picks the Password reset template, changes two words and resolves the ticket in under twenty seconds.{/i}
+1379	{i}One row in the audit trail stands out. The user ‘system’ resolved ticket 48215. The resolution notes that the requester hadn’t replied in 72 hours.{/i}
+1380	That’s what I needed! Remember the week I spent building a spreadsheet for the 2021 audit to explain who closed what?
+1381	{i}Late Thursday morning. [NOME_CO_QUALIDADE] comes back from the CAB meeting with her tablet under her arm.{/i}
+1382	Let’s go! Week 8, here we come.
+1383	{i}End of Week 7\n\nYour name’s already on the security guard’s list for next Friday at 11:30 pm.{/i}
+1384	Screen shows access denied. No new entry in the audit trail.
+1385	IT agent, Finance ticket
+1386	I just made this case up. The agent calls the URL directly, skipping the screen. Did the test pass?
+1387	Fail. The audit trail missed the attempt.
+1388	Access was correctly denied because the ticket belongs to another department. The matrix also calls for a row in the audit trail for the denied attempt. That row never appeared.
+1389	Pass. The screen denied access.
+1390	Sure, it denied access. And tomorrow, when [NOME_CO_QUALIDADE] asks me who tried, what do I tell her?
+1391	Fail. The agent should’ve gotten in.
+1392	To another department’s ticket? If the agent gets in, that bug’s on me. Read the matrix again.
+1393	Honestly, in a rush I’d have marked that as a pass.
+1394	It failed because the attempt didn’t show up in the audit trail. In a negative test I check that access was denied and that the denial was logged.
+1395	Two things to check here, the screen and the audit trail. What does the matrix require for each?
+1396	Tickets without a description in the report — 300, then 0.
+1397	Same tickets, Compasso off
+1398	Say the regression test came back like this. I swear I didn’t touch the report. Who changed the number?
+1399	The SGC routine. It writes a description now.
+1400	The 72-hour routine now saves a default description. The report reads that field, so the total changes even with Compasso off and no changes to the report.
+1401	The new screen. It blocks tickets without a description.
+1402	Compasso’s turned off on the copy, remember? My screen never even opened.
+1403	The report itself. It was already wrong.
+1404	That was my first guess too. But last week’s test recorded 300, and now we got 0.
+1405	That’s it! Nobody touched the report and it changed anyway. Imagine the board catching that before we did.
+1406	Think about the description field. It used to be blank. Who started writing in it?
+1407	{i}Friday night. Before leaving for the tower, you get your badge and a jacket ready. The server room is freezing.{/i}
+1408	{i}From outside, the tower looks asleep. The guard finds your name on the change window list and lets you in.{/i}
+1409	{i}Week 8. Friday, 11:30 pm. The building’s almost empty. The change window opens at midnight and closes at 4 am Saturday.{/i}
+1410	{i}The conference room on your floor is now a war room. Cold pizza, two big monitors and a printout of the CAB-approved runbook on the table.{/i}
+1411	I called you yesterday and nobody picked up. Excellent.
+1412	You picked up yesterday. [NOME_CO_DEV] answered on the first ring, so you didn’t come in last.
+1413	Tonight you’ll read the runbook out loud and check each step. I’m leaving the terminal to someone who got some sleep. You didn’t do anything wrong. I just want to avoid a mistake from fatigue.
+1414	An untested backup is useless. I restored a copy yesterday afternoon and checked it. Everything matched.
+1415	Step one, done. Tia Neide approves. She doesn’t talk, but I know.
+1416	{i}Step two. Compasso is deployed but kept off. Step three. The layer and the rule go in. [NOME_CO_DEV] runs the production read checks. Lookup by number and connection to SGC. All green.{/i}
+1417	{i}Step four. The load of 200,000 old ticket descriptions begins. The progress bar creeps along.{/i}
+1418	We rehearsed late and covered fewer cases than we should’ve. These slipped through.
+1419	Plan approved by the CAB
+1420	Step four, data load. If any record is corrupted, roll back the load and leave the rest in place.\nStep five, smoke tests.
+1421	0.4% of records have garbled accent marks.
+1422	3.1% of records have garbled accent marks.
+1423	Current time, 2:10 am
+1424	Less than two hours left in the change window. What do you do?
+1425	Roll back the load and go to step five.
+1426	The plan treats the history load as a step you can roll back separately. When you hit the stop criterion, rolling back just that step preserves the other tested changes and identifies what needs rescheduling.
+1427	Good thing we agreed on a stop criterion ahead of time. Imagine making that call now, at 2 am!
+1428	Roll everything back and schedule another change window.
+1429	I checked the backup. [NOME_CO_DEV] tested the read. The plan says to roll back just the load.
+1430	Fix the load and go to step five.
+1431	And at 2 am, this sleepy, I’m the one who’ll mess up the UPDATE.
+1432	I’ll roll back the load from step four. Will you check the RFC runbook with me?
+1433	{i}[NOME_CO_DEV] paces back and forth, headphones around his neck, empty coffee cup in hand.{/i}
+1434	[NOME_CO_DEV] is nervous. What do you do?
+1435	‘We stick to the runbook. That’s why we rehearsed.’
+1436	Help [NOME_CO_MENTORA] write updates for [NOME_CO_SUPERVISORA] and [NOME_CO_SOLICITANTE].
+1437	{i}Together you write, ‘Lookup and the blocking rule go live tonight. We rolled back the old description load and will reschedule it for another window. We’re checking the log.’{/i}
+1438	{i}Meanwhile, [NOME_CO_DEV] takes a deep breath and goes back to the terminal.{/i}
+1439	‘I’m going for a walk to clear my head.’
+1440	{i}You go to the kitchen, drink a glass of water and come back. [NOME_CO_LEGADO] is beside [NOME_CO_DEV], telling the story of Tia Neide for the third time. It seems to be working.{/i}
+1441	{i}Step five, smoke tests. Lookup by number, blocking resolutions without a description, access denied by profile, a ‘system’ row in the audit trail. Everything passes.{/i}
+1442	{i}Step six. At 3:52 am, Compasso goes live for the service desk and the pilot with [NOME_CO_SOLICITANTE]’s team. Everyone else gets it in the next change window, as agreed.{/i}
+1443	{i}Step six. At 3:52 am, Compasso goes live for everyone at Grupo Vértice.{/i}
+1444	overnight change window
+1445	{i}Monday, 3 pm.{fast} At the service desk, the queue dashboard looks quieter than last week.{/i}
+1446	{i}[NOME_CO_MENTORA] comes over and speaks softly. ‘I know you didn’t get much sleep. Start with [NOME_CO_SUPERVISORA]’s numbers and take it slow.’{/i}
+1447	{i}[NOME_CO_MENTORA] sits down, leaving the head of the table to you. You open the report and lead with what happened before going into what you did.{/i}
+1448	Numbers are my thing. Before, 18%% of calls to the service desk were people asking for ticket updates. Two days with Compasso and we’re down to 11%%.
+1449	The night shift missed training, though. Twelve people, and the VPN went down right then. I want fifteen minutes with them on their shift.
+1450	My turn. It’s 48213 again! Saturday afternoon, Wellington’s laptop lost its VPN connection.
+1451	This time the fix was written down, but it didn’t work. So I reopened the ticket on my phone outside the substation and wrote down why.
+1452	{i}On the screen, Wellington’s ticket is back to In progress. The previous resolution is still in the history.{/i}
+1453	There are still cases we couldn’t verify here. Write down what’s left and who’ll check it.
+1454	Deal. Let me know once you have a firm date and I’ll tell the crew.
+1455	{i}[NOME_CO_QUALIDADE] and [NOME_CO_LEGADO] arrive with the list of open items.{/i}
+1456	{i}The white mug with the blue stripe and the chip in the rim is heavier than it looks.{/i}
+1457	We’ve decided something. Next time the team gets together for coffee, you’re coming too. [NOME_CO_DEV] will tell you when.
+1458	I’ll log the invitation. Otherwise he’ll drink the coffee and forget to tell you.
+1459	{i}On the way to the bus, you think about ticket 48213. Eight weeks ago, it was just a row with a blank resolution.{/i}
+1460	{i}End of Week 8\n\nCompasso is live. Loading the old descriptions will have to wait for another change window.{/i}
+1461	{i}[NOME_CO_DEV] props his phone on the edge of the flower bed, sets the timer and runs. His hood gets there a little after he does.{/i}
+1462	Let [NOME_CO_MENTORA] choose
+1463	{i}The phone snaps twenty-four photos. In almost every one, somebody’s laughing or has their eyes closed.{/i}
+1464	200,000 records, 1 corrupted, from 2009.
+1465	What if it were just one?
+1466	What if this was all we found? What would we do?
+1467	Keep going and note the record number in the RFC.
+1468	One’s already more than zero. If we change the math in the middle of the night, why agree on it beforehand?
+1469	Roll back the load and note the record number.
+1470	The plan calls for a stop if any record is corrupted. One is already over the limit, so you roll back the load and leave the other steps in place.
+1471	Keep going. Nobody opens a ticket from 2009.
+1472	{i}The speakerphone crackles. It’s [NOME_CO_SUPERVISORA]. She’s been on the line and heard the whole thing.{/i}
+1473	Roll it back. We approved the limit Thursday, when everyone was rested. That’s a stop criterion.
+1474	Imagine having to decide that now, at 2 am!
+1475	What limit does the plan give? Compare it with what we found.
+1476	Requester lookup with status, agent and resolution
+1477	Block resolutions without a description, with a documented exception for the 72-hour routine
+1478	Custom color theme for the supervisor dashboard
+1479	Monthly ticket report in PDF
+1480	Third-floor printer out of toner
+1481	Payroll can’t access the closing process
+1482	VPN down at the substation
+1483	Password locked in Accounting
+1484	Medium
+1485	Low
+1486	Board’s file server down
+1487	Newsletter with URGENT in the subject line
+1488	Request with ‘critical’ in the description
+1489	Monitor replacement
+1490	Expired password for someone on vacation
+1491	Dead phone extension on the second floor
+1492	I’ll rerun the 72-hour routine on the nine overnight tickets and check the audit trail. They’re closed, but the row showing who closed them is missing.
+1493	While the routine was paused, the service desk closed two password tickets manually and ten waited for the 4 am run. Next rehearsal we’ll test rolling back by tag to see if we still need to pause.
+1494	Every future load gets an id_carga tag. It only undoes inserts. If a load ever updates an existing row, the tag alone won’t be enough.
+1495	{id} · {prio} · arrived {h} · {limite} · {titulo}
+1496	I compared two ways to break ties in Saturday’s queue sample. By arrival time, {id} finished {m} min late. With the earliest deadline first, everyone finished on time.
+1497	I compared both ways to break ties in Saturday’s queue sample. The order changed from {a} to {b}.
+1498	In a sample of {n} tickets, both suggestions got {k} right. A missed {pa} urgent tickets with no false alarms. B caught all {u} urgent tickets and raised {fb} false alarms.
+1499	I picked A.
+1500	I picked B and checked the five tickets it flagged by hand.
+1501	I opened all eight by hand.
+1502	I used suggestion A only to decide the review order for the sample. No tickets were closed. Two urgent ones had to wait until someone opened them.
+1503	I used suggestion B only to decide the review order for the sample. No tickets were closed. Five quick checks moved three urgent tickets up and two false alarms down.
+1504	We’ll retry the history load with a corrected script and another rehearsal. We know the problem is in Belém, so we’ll include their server in the copy.
+1505	We’ll retry the history load with a corrected script and another rehearsal. We’ll group the failed records by cause. Accent marks, quotes from Word and truncated text.
+1506	All seven cases passed on a copy. We haven’t tested all of production. We still need to check the board’s monthly report with the new routine. I’ll do it at the first month-end.
+1507	These cases are still unverified on the workbench: {casos}. I’d check them before asking for another change window.
+1508	The workbench logged a critical failure. We need a fix before requesting another change window.
+1509	We didn’t show the workbench in the demo. I have the change window report, but how can that alone prove what would’ve happened on the copy?
+1510	{i}On the first run, validation rejects 2.7%% of the old descriptions. The rehearsal log details the reasons.{/i}
+1511	{i}The team fixes the script on the spot and runs it again. Zero corrupted records. That becomes the stop criterion for the change window. A single corrupted record means rolling back the load.{/i}
+1512	{i}At home, you get a message from [NOME_CO_QUALIDADE]. ‘Load passed on the second run. We tested rollback two ways. Restoring the table erased 14 rows from the 72-hour routine, which writes to the same table. Deleting by load tag erased none of them. We’ll use the tag in the runbook.’{/i}
+1513	{i}At [NOME_CO_LEGADO]’s desk, the rehearsal log updates in real time on the laptop. Beside it, the two rollback scripts he wrote.{/i}
+1514	{i}[NOME_CO_QUALIDADE] projects the rehearsal log. Right below the load, you see both rollback tests.{/i}
+1515	What do you open in the rehearsal log?
+1516	The load. What got rejected and why.
+1517	{i}Load, run 1 · 200,000 descriptions, INSERT only, no UPDATE. Headquarters, 2008–2012, 4,200 rejected for a different accent encoding. Headquarters, 2013–2019, 1,200 for quotes pasted from Word. Total, 5,400. That’s the 2.7%%.{/i}
+1518	{i}Branch row. 0 rejected out of 2,000 read. A note beside it says, ‘Sample only. The production copy didn’t include the Belém server.’{/i}
+1519	If the copy didn’t include that branch’s data, we didn’t test that case. I’ll leave the risk open in the RFC.
+1520	Rollback A. Restore the table to its pre-load state.
+1521	{i}Rollback A, restore the table to its pre-load state · 6 minutes. The table goes back to exactly how it was. But the 72-hour routine runs every hour on the hour on that same table. It wrote 14 rows during the load. All 14 disappeared too.{/i}
+1522	Rollback B. Delete only the rows with the load tag.
+1523	{i}Rollback B, delete rows with the load tag (id_carga E-0618) · 4 minutes. The load only inserts rows. Removing the tagged rows leaves all 14 rows from the 72-hour routine intact, with ‘system’ as the author.{/i}
+1524	I’ve seen enough. Choose the rollback method for the change window.
+1525	Which one goes in Friday night’s runbook?
+1526	Which rollback method goes in the change window runbook?
+1527	Which rollback method goes in the runbook?
+1528	Restore the table to its pre-load state.
+1529	Delete only the rows with the load tag.
+1530	Pause the 72-hour routine during the change window and restore the table.
+1531	{i}The chosen method goes into the rollback plan section of the RFC.{/i}
+1532	{i}In four minutes, the rows tagged E-0618 are gone from the table. The nine rows the 72-hour routine wrote at 1 am and 2 am are still there, with ‘system’ as the author.{/i}
+1533	I checked the audit trail. Nine rows from the routine, every one accounted for.
+1534	{i}In six minutes, the table is back to its state at 11:30 pm. The 72-hour routine had written nine rows since then, at 1 am and 2 am. All nine disappear too.{/i}
+1535	The pause worked. But password tickets will pile up in the service desk queue until the routine runs at four.
+1536	{i}In six minutes, the history table is back to its pre-load state. The rest of Compasso stays in place.{/i}
+1537	I’ll leave these items open and note who agreed to handle each one.
+1538	Look at the queue with [NOME_CO_SUPERVISORA].
+1539	Save it for another day.
+1540	I’ll make a note. The queue’s not going anywhere.
+1541	Plan the morning on the service desk TV by rearranging the four tickets.
+1542	{i}Saturday, 8:15 am. The sample queue has four tickets and one available agent. Thirty minutes per ticket.{/i}
+1543	Which rule would you use to pick the next ticket?
+1544	Arrival order. First come, first served.
+1545	Stick with this rule.
+1546	Want to try a different rule on the same four tickets?
+1547	You’ve already worked with tiebreakers in class. Look how they change the wait in this queue.
+1548	When two tickets tie, which one has to wait? Even if you never think about it, the rule you pick for the queue already breaks the tie.
+1549	{i}You note how the tiebreaker changed wait times in the sample.{/i}
+1550	{i}Suggestion A flagged only the board’s server as urgent. Suggestion B flagged all three urgent tickets plus two more. The newsletter with URGENT in the subject line and the request with ‘critical’ in the description.{/i}
+1551	Which suggestion do you use for Monday’s queue?
+1552	A. No false alarms, though it misses two urgent tickets.
+1553	B. It catches all three urgent tickets, and someone checks all five it flagged.
+1554	Neither. Open all eight by hand.
+1555	That choice went into your notebook too, along with both types of errors in the sample.
+1556	Corrective maintenance fixes defects. Adaptive maintenance keeps up with changes in the environment. Perfective maintenance adds or improves features. Preventive maintenance reduces future risks. Compasso is perfective. Every production change goes through an RFC, CAB review, an agreed change window, a rollback plan and a post-implementation review. Incident management restores service. Problem management investigates the cause.
+1557	Old documentation tells you what someone planned. To see what runs today, cross-check real data, code (including database routines) and what users tell you. When two sources disagree, you have an interview question. One finding was that the 72-hour routine resolves password tickets without a description.
+1558	Start by asking about the last time the problem happened. Replace ‘easy’ with what the person needs to be able to do. When stakeholders disagree, ask what each wants to avoid and find a figure both accept. At the service desk, 18% of calls were requests for updates.
+1559	A functional requirement says what the system does (look up status and resolution). A nonfunctional one sets measurable targets (3 seconds for 95% of lookups with 1,500 users at peak time). A constraint limits the solution (no changes to SGC tables without CAB approval). A wish is an idea without a confirmed need (dark theme with a mascot). Each type calls for a different check.
+1560	As a requester, I want to look up my ticket’s status and resolution so I don’t have to call the service desk. Acceptance criterion: Given a ticket marked In progress, when support records the resolution and marks it Resolved, lookup shows Resolved and the recorded text. Edge case: A blank description keeps the ticket In progress and prompts the agent to fill it in.
+1561	Look for missing details (who, when, under what conditions), ambiguous wording (‘fast’) and conflicting rules (blocking empty descriptions vs. the 72-hour routine). Resolve conflicts with the rule owner. For your self-assessment, check who acts and under what conditions, the initial data and observable result, and what must stay the same or be rejected.
+1562	Changing the Engine in Midair
+1563	Compasso grows alongside SGC behind a layer that translates data, taking over one feature at a time. The audit trail is an append-only table with the actor, profile, time, action, old value and new value. If a new request comes in along the way, show the impact, agree on priorities and document the agreement.
+1564	Regression tests check that existing features still work, even those Compasso barely touches. Test profiles with negative cases. Each profile tries a forbidden action, gets denied and leaves a record in the audit trail. Hiding a button doesn’t control access. Move passwords out of repository files and into a vault, rotate them and log the issue without assigning blame.
+1565	Legacy Archaeology
+1566	You understood SGC before changing it and cross-checked the data, the code and what users told you on your first try.
+1567	Listen and Ask
+1568	You got at least 2 of 3 interview decisions right on the first try. The incident, the vague word and the conflict.
+1569	Inspection Complete
+1570	You spotted at least 2 of the 3 defects on your first try and saved a draft of the reopening requirement.
+1571	Agreement on Record
+1572	You negotiated an agreement on the WhatsApp request without taking shortcuts.
+1573	Midair Engine Swap
+1574	You picked the Strangler Fig pattern and an append-only audit trail on your first try.
+1575	Regression Safety Net
+1576	You started with characterization tests and picked the right regression tests on your first try.
+1577	Guardian of the Audit Trail
+1578	You found the real defect in the pull request and ran negative tests on the profiles.
+1579	Within the Window
+1580	You followed the stop criterion during Saturday’s change window and prepared the RFC or the load rehearsal thoroughly.
+1581	Living Memory
+1582	You proposed the ‘Tales of SGC’ wiki and Jorge agreed to record the system’s history.
+1583	Achievement: {titulo}
+1584	{i}Halfway through the RFC, [NOME_CO_DEV]’s phone buzzes three times. He reads the messages, makes a face and turns the phone face down.{/i}
+1585	I opened the code at lunch. Look at line three.
+1586	{i}He turns the phone toward you.{/i}
+1587	{i}On the screen, in all caps, NAO MEXER. TOUCH THIS AND TUESDAY DISAPPEARS.{/i}
+1588	I wrote that. Me! And I have no idea why Tuesday disappears.
+1589	{i}You remember how he wanted to declare that 2010 comment by [NOME_CO_LEGADO] a historic landmark.{/i}
+1590	What should he do with the calendar first?
+1591	Save a copy, test how it works now and change only what’s broken
+1592	Wait, that’s what we do here with SGC and I didn’t even think to do it with mine! I’ll make a copy, test Tuesday and only touch what’s broken.
+1593	Rewrite it all over the weekend now that he’s a better programmer
+1594	{i}He stares at the screen. That ugly calendar is also the only copy of her schedule for the week.{/i}
+1595	Remove the line he said to leave alone and see what happens
+1596	{i}He tests it on a copy. Without that line, the calendar opens faster. Tuesday disappears.{/i}
+1597	{i}At least it was a copy. Together you put the line back and write a test that fails if Tuesday disappears.{/i}
+1598	I’m changing the comment. ‘NAO MEXER’ doesn’t help anybody. I’ll write down why.
+1599	You know what I’ve been thinking? This new system I’m building is gonna be legacy code someday too. Someone’s gonna complain about it just like I used to complain about SGC. Hope they’re patient!
