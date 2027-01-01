@@ -177,7 +177,16 @@ init python:
 
     def rw_telas(arte, parado=None):
         dados = RW_TELAS["artes"][arte]
-        return RwTelas(arte, parado or bg_cobrir(dados["arquivo"], largura=dados["tamanho"][0], altura=dados["tamanho"][1]))
+        if parado is None:
+            parado = bg_cobrir(dados["arquivo"], largura=dados["tamanho"][0], altura=dados["tamanho"][1])
+            # O plano de fundo fica atrás dos monitores nas duas alternativas
+            # de ConditionSwitch, inclusive ao mudar para a luz do poente.
+            nome = arte
+            if arte.startswith("farol_central_"):
+                nome = "central_atendimento_" + ("noite" if "noite" in arte else "tarde")
+            if nome in VIDA_LUGARES:
+                parado = RwPlano(nome, parado)
+        return RwTelas(arte, parado)
 
     # A luz soma à arte: sai sem cobertura (alfa zero). Os mapas guardam a raiz da luz, e o -.04 zera o
     # ruído da compressão onde não há luz.
