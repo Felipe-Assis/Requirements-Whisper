@@ -840,3 +840,10 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Ja revisou as falas, peguei uma estranha aqui nas mensagens "da pra bater papo mesmo sem desenho novo?" me soa meio estranho e nao natural
 
 **Fixado.** A revisão anterior cuidou de quem responde. As frases de quem joga ficaram com cara de questionário ("Você prefere manhã ou noite?") e as 43 aberturas repetem um molde ("posso falar com você fora de…?"). Todas as frases de quem joga no Papo são relidas em voz alta e refeitas, com a resposta acertada junto quando precisar. Nenhuma conversa encurta.
+
+### Acabamento das cenas: movimento, luz e profundidade (31/12, 21h35)
+
+> Na cena da ladeira, podia ter mais movimento e animacoes e efeitos, nao? Me parece que a qualidade entre as cenas esta variada, por exemplo, o movimento da pipa, movimento das nuvens quando convier, movimento do mar ao fundo, etc
+> De os toques finais onde fizer sentido ser mais cinematico, assim como efeitos de iluminacao, sombra, filtros, transicoes, paralaxe, reflexoes, hd 2.5D, etc. mas nao necessariamente mudar a composicao das cenas q ja existem ou refazer do zero. é uma etapa de aperfeioçamento, em paralelo, se possivel
+
+**Fixado.** Etapa de acabamento em paralelo, sem refazer cena nem mudar composição. Na ladeira: pipa com vento de verdade, nuvens, mar ao fundo, copa, varal, luz e sombra. No resto do jogo: mapa de todos os lugares, com a cena mais fraca subindo ao nível da melhor. Frentes `evo/ar-ladeira` (Opus) e `evo/acabamento` (Astra), revisão cruzada, e uma página de antes e depois em movimento para o dono ver.

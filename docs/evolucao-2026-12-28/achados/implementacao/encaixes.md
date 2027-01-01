@@ -410,3 +410,4 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **Voz do Sérgio:** as sete falas foram recusadas porque a matriz tinha trechos em 419 Hz. Matriz nova a partir da voz aprovada, no fim da fila (`EVO/vozes/sergio`). Se nenhuma servir, as falas ficam sem voz.
 - [ ] 118 textos com `_()` e `.format()` fora das telas costuradas não traduzem: `entregas/costura/textos-sem-traducao.md`, para a religação do inglês.
 - [ ] **Perguntas de quem joga no Papo** (voto de 31/12, 21h25): frente `evo/perguntas`, Opus escreve e Astra relê. Aberturas do mesmo molde e perguntas de questionário.
+- [ ] **Acabamento das cenas** (voto de 31/12, 21h35): `evo/ar-ladeira` (Opus) e `evo/acabamento` (Astra), a partir de `evo/costura-cena`. Página de antes e depois em movimento no fim.
