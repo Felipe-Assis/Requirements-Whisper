@@ -14,4 +14,5 @@
 
 ### Também mudou
 
+- No navegador, o número da versão não fica mais embaixo do botão de tela cheia.
 - Com a leitura em voz ligada, o aviso de opção marcada sai em português.
