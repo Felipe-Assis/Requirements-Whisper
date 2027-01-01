@@ -1,46 +1,76 @@
-﻿# game/story/rota_startup/st_02_reuniao_ciclo.rpy:17
+﻿# game/story/rota_startup/st_02_reuniao_ciclo.rpy:11
+translate english st_02_reuniao_ciclo_b5ac46ff:
+
+    # "{i}Quarta-feira, dez da manhã. O aquário, como a equipe chama a salinha de vidro do coworking, mal comporta cinco pessoas e um quadro branco.{/i}"
+    "{i}Wednesday, 10 am. The fishbowl, as the team calls the little glass room in the coworking space, barely fits five people and a whiteboard.{/i}"
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:12
+translate english st_02_reuniao_ciclo_ef99d70f:
+
+    # "{i}Antes que todo mundo se sente, a porta abre. Entra um homem de colete azul-petróleo, com o celular ainda na mão.{/i}"
+    "{i}Before everyone can sit down, the door opens. A man in a teal vest walks in, phone still in hand.{/i}"
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:16
 translate english st_02_reuniao_ciclo_ead781ff:
 
     # st_ceo "Pessoal, dois minutinhos, prometo! E você chegou agora, né? Eu sou o Vinícius, o CEO. Boas-vindas à revolução do trocado!"
     st_ceo "Everyone, two little minutes, I promise! And you just got here, right? I'm Vinícius, the CEO. Welcome to the small change revolution!"
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:20
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:17
+translate english st_02_reuniao_ciclo_bd5fc0e3:
+
+    # st_ceo "Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo."
+    st_ceo "Hot off the press! The Maré fund wants to see traction on demo day. Traction! People using the app, people coming back, a graph going up."
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:19
 translate english st_02_reuniao_ciclo_648b06dc:
 
     # st_ceo "Eu era bolsista, sabia? Contava moeda no fim do mês. Meu, esse é o app que eu queria ter tido! Então bora fazer ele voar!"
     st_ceo "I was a scholarship student, did you know? I counted coins at the end of the month. Man, this is the app I wish I'd had! So let's make it fly!"
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:23
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:22
 translate english st_02_reuniao_ciclo_de8dbfa0:
 
     # st_ceo "Opa, é o investidor. Tainá, toca aí pra mim? Depois me conta tudo!"
     st_ceo "Whoops, it's the investor. Tainá, take over for me? Tell me everything later!"
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:36
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:32
+translate english st_02_reuniao_ciclo_1d31d516:
+
+    # "{i}A porta de vidro fecha. Por alguns segundos, ninguém fala.{/i}"
+    "{i}The glass door closes. For a few seconds, nobody says a word.{/i}"
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:35
 translate english st_02_reuniao_ciclo_53f121a2:
 
     # st_mobile "Duas vezes “tração” em dois minutos! Ganhei a aposta, Lorena."
     st_mobile "“Traction” twice in two minutes! I won the bet, Lorena."
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:39
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:38
 translate english st_02_reuniao_ciclo_751aa2f5:
 
     # st_mentora "Ele quer o bem dos estudantes, de verdade. É que ele só sabe falar em pitch, e a gente traduz."
     st_mentora "He wants what's good for the students, he really does. It's just that he only speaks in pitch, and we translate."
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:48
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:46
+translate english st_02_reuniao_ciclo_64e6a0f6:
+
+    # "{i}Tainá pega a caneta e escreve seis palavras em círculo no quadro: descobrir, especificar, construir, testar, lançar, medir.{/i}"
+    "{i}Tainá picks up a marker and writes six words in a circle on the board. Discover, specify, build, test, launch, measure.{/i}"
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:47
 translate english st_02_reuniao_ciclo_07f0affb:
 
     # st_mentora "Na faculdade você deve ter visto isso num projeto comprido, uma etapa depois da outra. Aqui o ciclo é o mesmo."
     st_mentora "In college you must've seen this in one long project, one stage after another. Here the cycle's the same."
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:49
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:48
 translate english st_02_reuniao_ciclo_7ddedc0f:
 
     # st_mentora "Só que ele encolhe: cada volta dura uma semana."
     st_mentora "Except it shrinks: each lap takes a week."
 
-# game/story/rota_startup/st_02_reuniao_ciclo.rpy:51
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:50
 translate english st_02_reuniao_ciclo_d83811fc:
 
     # st_mentora "Na segunda a gente decide o que entra. Na sexta já tem alguma coisa na mão de estudante, ou pelo menos num teste com alguém de verdade."
@@ -91,8 +121,8 @@ translate english st_02_reuniao_ciclo_519004f5:
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:76
 translate english st_02_reuniao_ciclo_9c9eda9b:
 
-    # st_techlead "MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."
-    st_techlead "An MVP is no excuse for skipping steps. We do them all, just smaller."
+    # st_techlead "Então não é porque a gente chama de MVP que vai pular etapa. Vai ter todas, cada uma num tamanho que a gente dá conta." id st_02_reuniao_ciclo_9c9eda9b
+    st_techlead "Calling it an MVP doesn't mean we skip steps. We'll do them all, each on a scale we can handle." id st_02_reuniao_ciclo_9c9eda9b
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:81
 translate english st_02_reuniao_ciclo_11c88f26:
@@ -111,6 +141,12 @@ translate english st_02_reuniao_ciclo_380b0c08:
 
     # st_mobile "Mano, não dá pra dar F5 no celular de 800 pessoas! Se sair com bug, ele fica lá até a próxima versão passar na loja."
     st_mobile "Man, you can't hit F5 on 800 people's phones! If it goes out with a bug, the bug stays there until the next version gets through the store."
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:90
+translate english st_02_reuniao_ciclo_31de73d4:
+
+    # st_qualidade "E o ciclo só termina quando a gente mede."
+    st_qualidade "And the cycle isn’t over until we measure."
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:91
 translate english st_02_reuniao_ciclo_7e764ba1:
@@ -131,10 +167,10 @@ translate english st_02_reuniao_ciclo_8fcf0d4d:
     st_mentora "So, for us, what's an MVP?" nointeract
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:104
-translate english st_02_reuniao_ciclo_a3894b43:
+translate english st_02_reuniao_ciclo_9fcf600d:
 
-    # st_mentora "Isso! O “mínimo” é no escopo. Na qualidade a gente não mexe."
-    st_mentora "That's it! The “minimum” is in the scope. We don't touch the quality."
+    # st_mentora "Isso! O “mínimo” é no escopo: a gente faz pouca coisa, mas o que entrar tem que ficar bem feito."
+    st_mentora "Exactly! ‘Minimum’ refers to scope. We do a few things, and whatever makes the cut has to be done well."
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:105
 translate english st_02_reuniao_ciclo_19c795a5:
@@ -160,11 +196,23 @@ translate english st_02_reuniao_ciclo_acc81236:
     # st_qualidade "Mas se ninguém usa o protótipo, a gente não mede nada. E no demo day vão perguntar quem usa e quem voltou."
     st_qualidade "But if nobody uses the prototype, we don't measure anything. And at demo day they'll ask who's using it and who came back."
 
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:114
+translate english st_02_reuniao_ciclo_745c50d8:
+
+    # st_qualidade "E tela bonita não conserta o total errado de ninguém."
+    st_qualidade "And a pretty screen won’t fix anybody’s total."
+
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:120
 translate english st_02_reuniao_ciclo_cdb10ebd:
 
     # st_mentora "Agora junta tudo que você ouviu. O que sobra?" nointeract
     st_mentora "Now put together everything you've heard. What's left?" nointeract
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:122
+translate english st_02_reuniao_ciclo_e1e53621:
+
+    # st_mentora "Exato. Pensa no total do mês."
+    st_mentora "Exactly. Think about the monthly total."
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:123
 translate english st_02_reuniao_ciclo_aa0d8881:
@@ -179,10 +227,10 @@ translate english st_02_reuniao_ciclo_38fdea81:
     st_mentora "Medals and pretty screens can come later, if the data shows we need them."
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:126
-translate english st_02_reuniao_ciclo_bfce3119:
+translate english st_02_reuniao_ciclo_e010d632:
 
-    # st_mentora "Anota aí: a gente faz o ciclo inteiro, em voltas curtas. O MVP é pequeno no escopo, nunca na qualidade. E lembra que app ainda tem que passar pela loja a cada volta."
-    st_mentora "Write this down: we do the whole cycle, in short laps. The MVP is small in scope, never in quality. And remember an app still has to get through the store on every lap."
+    # st_mentora "Anota as seis etapas aí, que a gente passa por todas elas toda semana. Se não der tempo de fazer tudo direito, a gente tira alguma coisa do MVP. E cada versão ainda passa pela revisão da loja!"
+    st_mentora "Write down those six steps. We go through all of them every week. If we can’t do it all well in the time we have, we cut something from the MVP. And each release still has to go through app store review!"
 
 # game/story/rota_startup/st_02_reuniao_ciclo.rpy:134
 translate english st_02_reuniao_ciclo_2b4d4cf4:
@@ -213,3 +261,49 @@ translate english st_02_reuniao_ciclo_5e3a10e8:
 
     # st_mentora "Por hoje é isso, gente. Segunda tem planejamento, e a coluna de descoberta tá cheia de pergunta sem resposta."
     st_mentora "That's it for today, everyone. On Monday there's planning, and the discovery column's full of unanswered questions."
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:155
+translate english st_02_reuniao_ciclo_795f9bd3:
+
+    # "{i}Meio-dia. Tainá apaga o quadro, mas deixa as seis palavras em círculo no canto.{/i}"
+    "{i}Noon. Tainá erases the board but leaves the circle of six words in the corner.{/i}"
+
+# game/story/rota_startup/st_02_reuniao_ciclo.rpy:156
+translate english st_02_reuniao_ciclo_e960e0cd:
+
+    # "{i}Você sai do aquário pensando que, mesmo com tão poucas telas, o aplicativo precisa funcionar direito. A essa hora, em algum ônibus, alguém deve estar lançando um gasto sem saber se o total vai bater.{/i}"
+    "{i}You leave the fishbowl thinking about how even an app with so few screens has to work right. Right about now, someone on a bus somewhere is probably logging an expense and wondering if the total will add up.{/i}"
+
+translate english strings:
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:102
+    old "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade."
+    new "The smallest release that solves a real problem and lets us learn from real students."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:102
+    old "O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total."
+    new "The MVP needs to solve a confirmed problem and let us learn from how people use it. A bunch of unrelated new features could eat up all our capacity without telling us whether the student trusts her total again."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:106
+    old "O app completo, só que sem acabamento, para lançar logo."
+    new "The full app, just a little rough around the edges so we can ship it fast."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:110
+    old "Um protótipo bonito para impressionar os investidores."
+    new "A slick prototype to impress investors."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:121
+    old "Então a gente resolve um problema e vê o que aprende com quem usa o MVP?"
+    new "So we solve one problem and see what we can learn from people using the MVP?"
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:135
+    old "Fazendo junto, em par."
+    new "Working together in pairs."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:138
+    old "Observando e anotando primeiro."
+    new "Watching and taking notes first."
+
+    # game/story/rota_startup/st_02_reuniao_ciclo.rpy:141
+    old "Vendo os usuários usarem o app."
+    new "Watching people use the app."
