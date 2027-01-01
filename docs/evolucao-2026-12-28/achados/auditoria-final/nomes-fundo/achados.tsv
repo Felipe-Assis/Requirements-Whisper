@@ -1,0 +1,114 @@
+arquivo	linha	lugar ou cena	regra	perda observada ou motivo da saída	origem
+game/logic/cenarios_novos.rpy	124	Recepção e atendimento	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/scripts/mechanics/intermissao_fluxo.rpy	137	Recepção e atendimento	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/scripts/mechanics/mundo_rotina.rpy	8	Laboratório	piso, mapa, painel	Sem identificação para mapa e piso. Painel já aparecia por exceção, agora usa o nome da bancada ativa.	a57215fe
+game/scripts/mechanics/mundo_rotina.rpy	12	Laboratório	piso, mapa, painel	Sem identificação para mapa e piso. Painel já aparecia por exceção, agora usa o nome da bancada ativa.	a57215fe
+game/scripts/mechanics/mundo_rotina.rpy	24	Biblioteca	mapa	Faltava a identificação do prédio no mapa.	a57215fe
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	183	Quarto	plano, objeto tocável, mapa, som	Noite sem caneca, bilhete e corte para o notebook (faltava quarto_noite antes da linha 190).	a57215fe
+game/story/act5_implementacao/scene_18_2_codificacao_final.rpy	183	Quarto	plano, objeto tocável, mapa, som	Lembranças do quarto sem condição de exibição. Retorno diurno, sem objetos da noite por projeto.	a57215fe
+game/story/act5_implementacao/scene_21_avaliacao_final.rpy	183	Quarto	plano, objeto tocável, mapa, som	Lembranças do quarto sem condição de exibição. Retorno diurno, sem objetos da noite por projeto.	a57215fe
+game/story/interiores/cenarios_novos.rpy	126	Laboratório	piso, mapa, painel	Sem identificação para mapa e piso. Painel já aparecia por exceção, agora usa o nome da bancada ativa.	a57215fe
+game/story/interiores/rede.rpy	111	Laboratório	piso, mapa, painel	Sem identificação para mapa e piso. Painel já aparecia por exceção, agora usa o nome da bancada ativa.	a57215fe
+game/story/intermissoes/saude/mentoria_encontros.rpy	102	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/intermissoes/saude/mentoria_encontros.rpy	116	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/intermissoes/saude/mentoria_encontros.rpy	145	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/intermissoes/saude/retornos_pessoas.rpy	6	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/intermissoes/saude/retornos_pessoas.rpy	43	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/intermissoes/saude/s07.rpy	197	Recepção	sombra, luz, painel	Sem piso sob os pés visíveis. Painel antigo dependia do nome vazio. TV e botão preservados. Plano fechado não precisa de sombra.	a57215fe
+game/story/ligacoes.rpy	427	Saguão da torre	câmera, plano	Sem nome do hall. Na chegada faltava também a tag bg para a paralaxe.	a57215fe
+game/story/mar.rpy	38	Areia de janeiro	mapa, câmera	Fundo da passagem de mês sem nome. A onda continua na tela mar_passagem.	a57215fe
+game/story/momentos_curtos.rpy	528	Mural do campus	mapa, câmera, foto	A própria expressão virava tag e a foto recebia o lugar genérico.	a57215fe
+game/story/rota_corporativo/co_01_chegada.rpy	21	Saguão da torre	câmera, plano	Sem nome do hall. Na chegada faltava também a tag bg para a paralaxe.	a57215fe
+game/story/rota_startup/st_01_chegada.rpy	9	Escada do casarão	câmera	Sem bg. Corte sem fala antes do coworking.	a57215fe
+game/story/rota_startup/st_03_casa_sem1.rpy	137	Casarão	mapa, som, foto	Foto genérica e sem identificação da fachada. Usar rw_fachada da frente abertos na junção.	a57215fe
+game/story/rota_startup/st_03_casa_sem1.rpy	147	Ônibus	câmera, som	Zoom conserva a imagem mas não tinha o nome da transição. Transporte não marca endereço.	a57215fe
+game/story/rota_startup/st_07_social.rpy	149	Casarão	mapa, som, foto	Foto genérica e sem identificação da fachada. Usar rw_fachada da frente abertos na junção.	a57215fe
+game/story/rota_startup/st_sabado.rpy	123	Cozinha ou Aterro	sombra, mapa, restauração, som	Sem piso e sem localização do mapa. A foto já conseguia ler o lugar na referência, mesmo antes.	a57215fe
+game/story/rota_startup/st_sabado.rpy	217	Abrigo do Aterro	sombra, mapa, restauração, som	Sem piso e sem localização do mapa. A foto já conseguia ler o lugar na referência, mesmo antes.	a57215fe
+game/logic/favores_mundo.rpy	811	favor_cena_restaurar	restauração ou reexibição	A tupla vazia impedia repor o fundo anterior. As visitas de sábado agora guardam o nome registrado.	a57215fe
+game/data/evolucao25d_g3.rpy	78	g3	restauração ou reexibição	A restauração é condicional aos atributos originais. Não cria nome vazio.	a57215fe
+game/data/planos_g2.rpy	410	Copa	restauração ou reexibição	O recorte da mesa guarda os atributos do Aterro para a volta.	a57215fe
+game/ui/styles/camera25d.rpy	91	cam25_mostra_fundo	restauração ou reexibição	Reaplica o próprio fundo com seus atributos, inclusive ao sair. Não inventa o nome.	a57215fe
+game/data/planos_startup.rpy	236	Demo Day	restauração ou reexibição	Preserva os atributos ao aplicar a luz. Sem origem anônima nova.	a57215fe
+game/data/cenarios_g1.rpy	303	G1	restauração ou reexibição	Preserva os atributos ao remontar o plano. Sem origem anônima nova.	a57215fe
+game/story/act5_implementacao/scene_21_avaliacao_final.rpy	197	Foto na recepção	restauração ou reexibição	Já tinha nome com what=. Sem TV de serviço durante a foto. A condição por nome sozinha ativava o botão indevido. Exigir também servico_local.	a57215fe
+game/logic/intermissao.rpy	1053	im_mostrar_local	restauração ou reexibição	Já usa a chave da sala. Movimento no segundo clique fica com abertos.	a57215fe
+game/story/interiores/ladeira.rpy	50	ladeira	rw_audio_gesto("trinco")	Trinco e dominó passaram do bloco Python a chamadas separadas, com o mesmo gesto.	0abdcfa0^ → 0abdcfa0
+game/story/interiores/ladeira.rpy	52	ladeira	rw_audio_gesto("domino_mesa")	Trinco e dominó passaram do bloco Python a chamadas separadas, com o mesmo gesto.	0abdcfa0^ → 0abdcfa0
+game/story/act1_descoberta/scene_4_retorno_casa.rpy	80	scene_4_retorno_casa	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	260	scene_12_especificacao_requisitos	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act5_implementacao/scene_18_2_codificacao_final.rpy	154	scene_18_2_codificacao_final	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy	180	scene_18_codificacao_implementacao	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	215	scene_19_testes_seguranca	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act5_implementacao/scene_20_deploy_final.rpy	132	scene_20_deploy_final	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/act5_implementacao/scene_20_deploy_final.rpy	260	scene_20_deploy_final	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	407	co_18_implantacao_avaliacao	$ cam25_sai()	Saída realocada para não fundir pessoas durante movimento da câmera.	e75a59ad^ → e75a59ad
+game/story/rota_corporativo/co_14_comemoracao.rpy	153	co_14_comemoracao	$ cam25_sai()	Fechamento imediato por cam25_corta na troca de plano.	711ad559^ → 711ad559
+game/story/outras_vagas.rpy	64	outras_vagas	$ cam25_corta()	Corte deslocado no fluxo da comparação de vagas.	800457de^ → 800457de
+game/story/favores/09_foto_joice.rpy	85	09_foto_joice	$ cam25_foco(0.5, 0.32, z=1.06, t=2.0, desfoque=6.0)	A pessoa enquadra a foto. A aproximação antiga ficou no ramo narrado.	7f801fca^ → 7f801fca
+game/story/act4_arquitetura/equipe_saude.rpy	7	equipe_saude	$ cam25_foco(0.36, 0.34, 1.14)	Centro recalibrado de 0,36 para 0,47 onde Heitor e Lucas ficam em pé.	3f8b439f^ → 3f8b439f
+game/story/act4_arquitetura/equipe_saude.rpy	43	equipe_saude	$ cam25_foco(0.36, 0.34, 1.14)	Centro recalibrado de 0,36 para 0,47 onde Heitor e Lucas ficam em pé.	3f8b439f^ → 3f8b439f
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	210	scene_12_especificacao_requisitos	$ cam25_foco(0.32, 0.34, 1.12)	Saiu a resposta de Emily. A fala atual continua com Mateus à direita, já em foco.	38bbf5f9^ → 38bbf5f9
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	212	scene_12_especificacao_requisitos	$ cam25_sai()	Saiu a resposta de Emily. A fala atual continua com Mateus à direita, já em foco.	38bbf5f9^ → 38bbf5f9
+game/story/rota_corporativo/co_16b_incidente.rpy	299	co_16b_incidente	$ corp_foco("co_supervisora", 1.14)	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_16b_incidente.rpy	301	co_16b_incidente	$ cam25_sai()	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_16b_incidente.rpy	304	co_16b_incidente	$ corp_foco("co_dev", 1.16)	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_16b_incidente.rpy	306	co_16b_incidente	$ cam25_sai()	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	123	co_18_implantacao_avaliacao	$ corp_foco("co_mentora", 1.16)	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	134	co_18_implantacao_avaliacao	$ corp_foco("co_mentora", 1.16, desfoque=4.0)	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	136	co_18_implantacao_avaliacao	$ cam25_sai()	Recuperado nas respostas sobre a senha e na decisão da carga. Fechar antes de trocar o cartão ou a pessoa.	41092d9e^ → 41092d9e
+game/story/gente/campeonato.rpy	377	campeonato	$ cam25_foco(0.28, 0.56, 1.30, t=1.2)	Ampliação passou de 1,30 para 1,34 para mostrar a bola no passe.	3518be7f^ → 3518be7f
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	150	scene_17b_resumos_ia	$ cam25_foco(0.66, 0.34, 1.14, t=1.8)	Recuperado nas duas respostas de revisão. Os dois rostos ficam agora à direita da ficha.	bd2e5bbc^ → bd2e5bbc
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	152	scene_17b_resumos_ia	$ cam25_sai()	Recuperado nas duas respostas de revisão. Os dois rostos ficam agora à direita da ficha.	bd2e5bbc^ → bd2e5bbc
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	159	scene_17b_resumos_ia	$ cam25_foco(0.38, 0.34, 1.14, t=1.8)	Recuperado nas duas respostas de revisão. Os dois rostos ficam agora à direita da ficha.	bd2e5bbc^ → bd2e5bbc
+game/story/act5_implementacao/scene_17b_resumos_ia.rpy	162	scene_17b_resumos_ia	$ cam25_sai()	Recuperado nas duas respostas de revisão. Os dois rostos ficam agora à direita da ficha.	bd2e5bbc^ → bd2e5bbc
+game/story/gente/caminho.rpy	121	caminho	$ cam25_foco(0.46, 0.44, 1.06, t=3.0)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/gente/caminho.rpy	138	caminho	$ cam25_foco(0.52, 0.42, 1.06, t=3.0)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/gente/caminho.rpy	155	caminho	$ cam25_foco(0.54, 0.42, 1.06, t=3.0)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/gente/campeonato.rpy	314	campeonato	$ cam25_foco(0.52, 0.60, 1.08, t=3.0)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/gente/campeonato.rpy	334	campeonato	$ cam25_foco(0.52, 0.60, 1.08, t=3.0)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/gente/campeonato.rpy	347	campeonato	$ cam25_foco(0.28, 0.66, 1.20, t=2.2)	Mira atualizada para os novos lugares da Nina e da bola, com aproximação mantida.	470516a3^ → 470516a3
+game/story/intermissoes/startup/s08.rpy	37	s08	$ cam25_sai(1.4)	Volta ao plano aberto deslocada para a escolha.	60b58512^ → 60b58512
+game/story/intermissoes/corporativo/s01.rpy	160	s01	$ cam25_sai()	A saída passou para antes do menu de conversa.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s02.rpy	88	s02	$ corp_foco("co_supervisora", 1.22, t=2.4, desfoque=4.0)	Recuperado na decisão de cronometrar a equipe.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s02.rpy	124	s02	$ corp_foco("co_supervisora", 1.16, t=1.8)	Recuperado após as duas respostas sobre o anonimato da atendente.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s02.rpy	149	s02	$ corp_foco(0.30, 1.14, t=3.2, desfoque=0)	Recuperado em Edson na história da VPN, antes do menu. O antigo x 0,30 apontava para o lado vazio.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s02.rpy	184	s02	$ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)	Recuperado nas duas respostas de Valéria sobre a semana.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s04.rpy	38	s04	$ cam25_sai(1.6)	A saída passou para antes do menu de conversa.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s04.rpy	119	s04	$ cam25_sai()	A saída passou para antes do menu de conversa.	529d8b5e^ → 529d8b5e
+game/story/intermissoes/corporativo/s05.rpy	210	s05	$ cam25_sai()	A saída passou para antes do menu de conversa.	529d8b5e^ → 529d8b5e
+game/story/rota_startup/st_11_inspecao.rpy	75	st_11_inspecao	$ cam25_sai(1.0)	cam25_corta antes da leitura substituiu a volta animada.	b8d5d198^ → b8d5d198
+game/story/rota_startup/st_16_codificacao.rpy	175	st_16_codificacao	$ cam25_sai()	cam25_corta antes da leitura substituiu a volta animada.	b8d5d198^ → b8d5d198
+game/story/intermissoes/corporativo/s03.rpy	198	s03	$ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)	Foco já existe nos dois ramos da nova escolha.	f80d887f^ → f80d887f
+game/story/intermissoes/corporativo/s06.rpy	106	s06	$ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)	Foco já existe nos dois ramos da nova escolha.	f80d887f^ → f80d887f
+game/story/rota_corporativo/anexo_perfis.rpy	225	anexo_perfis	$ cam25_sai()	Saída depois de esconder Kauã para impedir duplicação na fusão.	7f166231^ → 7f166231
+game/story/favores/23_robo.rpy	277	23_robo	$ cam25_foco(0.60, 0.40, 1.08, t=2.2)	A troca de plano mostra o próprio mural com o bilhete em vez de ampliar o fundo.	490b7068^ → 490b7068
+game/story/favores/23_robo.rpy	279	23_robo	$ cam25_foco(0.34, 0.42, 1.20, t=2.0)	A troca de plano mostra o próprio mural com o bilhete em vez de ampliar o fundo.	490b7068^ → 490b7068
+game/story/favores/23_robo.rpy	281	23_robo	$ cam25_sai()	A troca de plano mostra o próprio mural com o bilhete em vez de ampliar o fundo.	490b7068^ → 490b7068
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	339	co_18_implantacao_avaliacao	$ corp_foco("co_legado", 1.10, t=2.0)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	341	co_18_implantacao_avaliacao	$ corp_foco("co_legado", 1.20, t=2.4, desfoque=4.0)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	344	co_18_implantacao_avaliacao	$ cam25_sai()	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	365	co_18_implantacao_avaliacao	$ corp_foco("co_mentora", 1.08)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	367	co_18_implantacao_avaliacao	$ corp_foco("co_dev", 1.14)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	369	co_18_implantacao_avaliacao	$ corp_foco("co_qualidade", 1.10)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	375	co_18_implantacao_avaliacao	$ cam25_sai()	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	399	co_18_implantacao_avaliacao	$ cam25_sai()	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	400	co_18_implantacao_avaliacao	$ corp_foco("co_dev", 1.10)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	402	co_18_implantacao_avaliacao	$ corp_foco("co_mentora", 1.10)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy	404	co_18_implantacao_avaliacao	$ cam25_sai()	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/evolucao_kaua.rpy	65	evolucao_kaua	$ corp_foco("co_dev", 1.10, t=2.0)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/evolucao_kaua.rpy	71	evolucao_kaua	$ corp_foco(0.60, 1.08, t=1.8)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/rota_corporativo/evolucao_kaua.rpy	77	evolucao_kaua	$ cam25_sai(2.0)	A despedida já usa fundo recortado e pessoas em primeiro plano a 1,02. A foto abre o plano novamente.	4769b47d^ → 4769b47d
+game/story/intermissoes/saude/s04.rpy	165	s04	$ cam25_foco(0.5, 0.32, 1.18)	Mesa da Michelle com foco recalibrado para 0,59 e sem profundidade para não separar os apoios.	f020c998^ → f020c998
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	62	doutora_2	emote chuvinha	Citação refeita com a fala. O sinal continuou no mesmo personagem.	30137a8d^ → 30137a8d
+game/story/favores/11_catalogo.rpy	27	favor_sergio	emote rabisco	Citação refeita com a fala. O sinal continuou no mesmo personagem.	30137a8d^ → 30137a8d
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	84	doutora_1	emote bufando	Citação refeita com a fala. O sinal continuou no mesmo personagem.	30137a8d^ → 30137a8d
+game/story/joice.rpy	447	joice	emote lampada	Citação refeita com a fala. O sinal continuou no mesmo personagem.	7c555217^ → 7c555217
+game/story/rota_startup/st_01_chegada.rpy	93	st_qualidade	emote interrogacao	Citação refeita com a fala. O sinal continuou no mesmo personagem.	7c555217^ → 7c555217
+game/story/favores/19_camisas.rpy	330	joice	emote brilho	Citação refeita com a fala. O sinal continuou no mesmo personagem.	7c555217^ → 7c555217
+game/story/intermissoes/startup/s03.rpy	27	st_mobile	emote gota	Citação refeita com a fala. O sinal continuou no mesmo personagem.	e14394a4^ → e14394a4
+game/story/intermissoes/startup/s03.rpy	93	st_techlead	emote maos_juntas	Citação refeita com a fala. O sinal continuou no mesmo personagem.	e14394a4^ → e14394a4
+game/story/rota_startup/st_05_entrevista.rpy	88	st_estudante	emote rabisco	Citação refeita com a fala. O sinal continuou no mesmo personagem.	f4d61f79^ → f4d61f79
+game/story/intermissoes/startup/s03.rpy	27	st_mobile	emote gota	Citação refeita com a fala. O sinal continuou no mesmo personagem.	60b58512^ → 60b58512
+game/story/rota_startup/st_11_inspecao.rpy	90	st_qualidade	emote exclamacao	Citação refeita com a fala. O sinal continuou no mesmo personagem.	b8d5d198^ → b8d5d198
+game/story/rota_startup/st_11_inspecao.rpy	93	st_qualidade	emote exclamacao	Citação refeita com a fala. O sinal continuou no mesmo personagem.	748369e3^ → 748369e3
