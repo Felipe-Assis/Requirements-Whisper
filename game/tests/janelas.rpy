@@ -119,7 +119,7 @@ testsuite janelas:
     testcase janela_continua_viva:
         parameter fundo = ["bandejao_universitario_noite", "bandejao_universitario_noite_ocupado", "cafe_esquina_noite", "campus_sala_noite",
             "cozinha_risoto_noite", "escritorio_noite_bancada", "favor_republica_cozinha_noite", "laboratorio_noite_ativo",
-            "quarto_noite_mesa", "demo_day_auditorio", "casarao_reuniao_quadro", "transicao_elevador"]
+            "quarto_noite_mesa", "demo_day_auditorio", "transicao_elevador"]
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
         run Jump("rw_plano_visita")
@@ -177,10 +177,30 @@ testsuite janelas:
         $ rw_b = rw_vao_cores(fundo)
         pause 0.8
         assert eval rw_vao_cores(fundo) == rw_b
-        # O vento só desloca: a cor média do vidro é a da ilustração.
+        # O vento só desloca: a cor média do vidro é a da ilustração, a menos da sombra de nuvem (até 5%, rw.plano).
         $ rw_cor = [abs(sum(p[i] for p in rw_a) - sum(p[i] for p in rw_b)) / len(rw_a) for i in range(3)]
         $ print("PARADA", fundo, rw_cor)
-        assert eval max(rw_cor) < 8
+        assert eval all(rw_cor[i] < 3 + .05 * sum(p[i] for p in rw_b) / len(rw_b) for i in range(3))
+
+    # Atrás desta porta há outra sala, sem folha: quem varia é a claridade, mais devagar que o vento.
+    testcase claridade_da_porta:
+        $ set_time(14, 0)
+        $ rw_cena_nome = "casarao_reuniao_quadro"
+        run Jump("rw_plano_visita")
+        pause until "Chegada."
+        advance
+        pause until "Segundo passo."
+        pause 1.0
+        $ rw_a = rw_vao_cores("casarao_reuniao_quadro")
+        $ rw_medidas = []
+        pause 1.3
+        $ rw_medidas.append(rw_vao_mudou(rw_a, rw_vao_cores("casarao_reuniao_quadro")))
+        pause 1.3
+        $ rw_medidas.append(rw_vao_mudou(rw_a, rw_vao_cores("casarao_reuniao_quadro")))
+        pause 1.3
+        $ rw_medidas.append(rw_vao_mudou(rw_a, rw_vao_cores("casarao_reuniao_quadro")))
+        $ print("PORTA", rw_medidas, len(rw_a))
+        assert eval max(rw_medidas) >= 12
 
     testcase foto_final_da_saude:
         $ chosen_job = "saude"
