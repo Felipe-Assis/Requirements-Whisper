@@ -42,15 +42,17 @@ label ladeira_chegada(giz=None):
     return
 
 label cidade_visita_favor_ladeira_largo:
-    $ renpy.dynamic("ld_quem", "ld_coisa")
+    $ renpy.dynamic("ld_quem", "ld_coisa", "ld_coisas")
     call ladeira_chegada from _ladeira_chegada_passeio
-    python:
-        for ld_coisa in ladeira_observacoes():
-            if ld_coisa == LADEIRA_COISAS["manha"][0]:
-                rw_audio_gesto("trinco")
-            elif ld_coisa == LADEIRA_COISAS["tarde"][2]:
-                rw_audio_gesto("domino_mesa")
-            renpy.say(None, "{i}" + __(ld_coisa) + "{/i}")
+    # Uma instrução para cada fala: voltar, salvar e o celular valem no meio das duas.
+    $ ld_coisas = ladeira_observacoes()
+    while ld_coisas:
+        $ ld_coisa, ld_coisas = ld_coisas[0], ld_coisas[1:]
+        if ld_coisa == LADEIRA_COISAS["manha"][0]:
+            $ rw_audio_gesto("trinco")
+        elif ld_coisa == LADEIRA_COISAS["tarde"][2]:
+            $ rw_audio_gesto("domino_mesa")
+        $ renpy.say(None, "{i}" + __(ld_coisa) + "{/i}")
     $ ld_quem = ladeira_visitante()
     if ld_quem:
         call expression "ladeira_encontro_" + ld_quem from _ladeira_encontro
