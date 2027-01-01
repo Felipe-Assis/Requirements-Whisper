@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 01:37 -03 | Claude Code (coordenação) e frente pendências | Claude Opus 5.6 High, revisão GPT-6.3-Astra High | — | 51ed61cb, 7fd15a54, 996c51bd (evo/junta) | Onde eu parei, mesa do notebook no epílogo, bilhete único e pendências dos planos; ainda fora da main
 2027-01-01 01:20 -03 | Claude Code (coordenação) e frentes ladeira e pontas visuais | Claude Opus 5.6 High e GPT-6.3-Astra High, revisão cruzada | — | 459569bf, de4a2226, a5ef1487, 51ed61cb (evo/junta) | Rua da Ladeira com movimento, imagens de fim de semana na hora certa, monitores e letra; ladeira e horários ainda com correções abertas; fora da main
 2027-01-01 00:28 -03 | Claude Code (coordenação) e frentes perguntas e relógio | Claude Opus 5.6 High, revisão GPT-6.3-Astra High | — | c2a77492, 60bfc78d, 6a797e51 (evo/junta) | Falas de quem joga no Papo reescritas (908 percursos, nenhum menor) e dia e hora do celular sem voltar nas três rotas; ainda fora da main
 2026-12-31 23:48 -03 | Claude Code (coordenação) e frentes costura-cena e nomes-fundo | Opus 5.6 High, GPT-6.3-Astra High | — | 6d9ddea1, 1e1973ac (evo/junta) | Cortes de cena, chegadas e luz da hora iguais nas três rotas; fundos sempre com nome; dez aproximações de câmera devolvidas; ainda fora da main
