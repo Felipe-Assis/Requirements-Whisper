@@ -1011,3 +1011,7 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 **Feito.** Mais quatro capturas na mesma pasta: escolha do estágio (2.0.1), tintas da Joice, conversa com a Joice e notebook na semana 6, com os aplicativos.
 
 **Estudo da tela de título mostrado em 01/01/2027, à espera do voto.** Mesa atual no começo, lembrança de cada rota concluída e anoitecer com as três. Alternativa de abertura: a varanda com a Joice. Recomendação: manter a mesa. Ponto a acertar: o notebook passa a mostrar a tampa, com o adesivo, e isso muda a composição atual.
+
+> Ok, pode seguir com as correcoes para o modo ceular e atualizar remoto
+
+**Autorizado em 01/01/2027.** Seguir com as correções do celular, publicar a 2.0.1 no itch.io e enviar o repositório ao GitHub.
