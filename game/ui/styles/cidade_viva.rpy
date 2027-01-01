@@ -41,7 +41,7 @@ init 1 python:
             if p.get("poente"):
                 arte = ConditionSwitch("sol_baixo() or time_period() == 'noite'", arte, "True", cidade_arquivo(pid + "_dia"))
             elif p.get("dourada"):
-                arte = ConditionSwitch("sol_baixo()", cidade_arquivo(pid + "_poente"), "True", arte)
+                arte = ConditionSwitch("sol_baixo() or time_period() == 'noite'", cidade_arquivo(pid + "_poente"), "True", arte)
             super(RwRua, self).__init__(cidade_arquivo(pid), parado=Transform(arte, xysize=(1920, 1080)), **properties)
             self.pid = pid
             self.pessoa = None

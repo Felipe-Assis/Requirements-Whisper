@@ -112,4 +112,4 @@ init 911 python hide:
             rua = next((d for d in getattr(rua, "children", [rua]) if isinstance(d, RwRua)), None)
             if rua:
                 viva, dourada = RwVivo(chave, rua.parado), "viagem/cidade/%s_poente.webp" % pid
-                rua.parado = ConditionSwitch("sol_baixo()", RwVivo(dourada, rua.parado), "True", viva) if dourada in RW_VIVOS else viva
+                rua.parado = ConditionSwitch("sol_baixo() or time_period() == 'noite'", RwVivo(dourada, rua.parado), "True", viva) if dourada in RW_VIVOS else viva
