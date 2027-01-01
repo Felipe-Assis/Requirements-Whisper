@@ -115,6 +115,8 @@ init 1002 python in rw_filmador:
                     raise Exception("filmador: %s não chegou ao começo" % self.clipe["id"])
                 self.avancar()
 
+    # Tela aberta para os lugares vivos; as do gravador não contam.
+    store.RW_MOVIMENTO_SEGUE.update(("guia_trava", "guia_pronto"))
     renpy._rw_filmador = Filmador()
     if PASTA:
         config.periodic_callbacks.append(renpy._rw_filmador.tick)
@@ -154,6 +156,24 @@ label guia_letreiro:
     call guia_chegar("fachada_instituto_manha")
     $ lugar_titulos.vistos = ()
     $ lugar_titulo_chegar("instituto")
+    $ renpy.pause(60, hard=True)
+    return
+
+label guia_aterro:
+    call guia_chegar("aterro_parque_tarde")
+    window auto
+    jump im_corporativo_s6_descansar_aterro
+
+# A mesma pessoa no mesmo lugar, de tarde e de noite: a luz troca de lado, e a sombra também.
+label guia_luz:
+    call guia_chegar("favor_praca_tarde")
+    show expression "joice passeio_neutral" as joice at g1_pe(980, 0.52)
+    show screen guia_pronto
+    $ renpy.pause(3.5, hard=True)
+    $ set_time(19, 30)
+    scene bg favor_praca_noite
+    show expression "joice passeio_neutral" as joice at g1_pe(980, 0.52)
+    with Dissolve(1.2)
     $ renpy.pause(60, hard=True)
     return
 

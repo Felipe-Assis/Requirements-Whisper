@@ -361,10 +361,10 @@
         },
         {
           "titulo": "A tarde no largo.",
-          "texto": "As nuvens andam sobre a Torre, e o largo segue a vida dele.",
+          "texto": "O vento passa nas folhas, no varal e na pipa, e o largo segue a vida dele.",
           "onde": "No favor O robô sou eu",
           "cena": "favor-robo",
-          "alt": "O largo da Rua da Ladeira à tarde, com a cidade ao fundo",
+          "alt": "O largo da Rua da Ladeira à tarde, com as casas subindo o morro",
           "gravar": {
             "rota": "saude",
             "cena": "guia_largo",
@@ -375,6 +375,45 @@
             "capa": 3,
             "estado": {
               "game_hour": 15
+            }
+          }
+        },
+        {
+          "titulo": "O Aterro inteiro respira.",
+          "texto": "O mar, a barca, o bondinho, as nuvens e as copas andam juntos enquanto você descansa.",
+          "onde": "No Corporativo, num descanso da sexta semana",
+          "cena": "cidade",
+          "alt": "O parque do Aterro à tarde, com a baía e o Pão de Açúcar ao fundo",
+          "gravar": {
+            "rota": "corporativo",
+            "cena": "guia_aterro",
+            "quando": {
+              "fala": "bondinho sobe devagar"
+            },
+            "segundos": 10,
+            "capa": 8,
+            "estado": {
+              "game_hour": 17,
+              "energia_semana": 8
+            }
+          }
+        },
+        {
+          "titulo": "A luz é a do lugar.",
+          "texto": "As pessoas recebem a luz de onde estão, e a sombra cai para o lado oposto. Na praça, quando anoitece, as duas trocam de lado.",
+          "onde": "Em todas as cenas com gente",
+          "cena": "cidade",
+          "alt": "Joice na Praça das Palmeiras, primeiro à tarde e depois à noite",
+          "gravar": {
+            "rota": "saude",
+            "cena": "guia_luz",
+            "quando": {
+              "tela": "guia_pronto"
+            },
+            "segundos": 8,
+            "capa": 2,
+            "estado": {
+              "game_hour": 16
             }
           }
         }
