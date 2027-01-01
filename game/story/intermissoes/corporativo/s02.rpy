@@ -6,8 +6,6 @@
 # fala. A mentoria com o Jorge fica em im_corporativo_mentoria_<k>.
 
 label im_corporativo_abertura_2:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, quatro e meia. O expresso do café ainda está na boca, e a torre começa a esvaziar andar por andar.{/i}"
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)

@@ -265,7 +265,8 @@ label co_16_codificacao:
     with dissolve
     $ cam25_sai()
 
-    # Quinta-feira: o incidente da senha (episódio acrescentado).
+    # Quinta-feira: o incidente da senha (episódio acrescentado). O dia fica depois da chamada.
+    $ cena_dia("quinta")
     call co_16b_incidente from _co_16b_incidente
 
     # Tempo livre da semana 6 (gancho B): sexta à tarde, antes do cartão.
