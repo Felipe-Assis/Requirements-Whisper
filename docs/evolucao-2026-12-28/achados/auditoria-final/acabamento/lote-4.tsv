@@ -1,0 +1,11 @@
+﻿lugar	fundos	acontecimentos	nomes em filmes e fotos
+Cinema	favor_cine_cabine_g3, favor_cine_foyer, favor_cine_foyer_noite, favor_cine_plateia_g3, favor_cine_sala_acesa, favor_cine_sala_acesa_noite, favor_cine_sala_acesa_publico, favor_cine_sala_escura, favor_cine_sala_escura_noite, favor_cine_sala_escura_publico, favor_cine_sala_projecao, favor_cine_sala_projecao_publico	lâmpada, reflexo, janela	favor_cine_cabine_g3, favor_cine_sala_escura, favor_cine_sala_projecao
+Galeria	favor_galeria_artistas_g3, favor_galeria_artistas_g3_noite, favor_galeria_balcao, favor_galeria_balcao_g3, favor_galeria_balcao_g3_noite, favor_galeria_balcao_noite, favor_galeria_bancada, favor_galeria_bancada_noite, favor_galeria_corredor, favor_galeria_corredor_noite, favor_galeria_oficina_g3, favor_galeria_oficina_g3_noite	rajada, reflexo	favor_galeria_artistas_g3
+República	favor_republica_porta, favor_republica_porta_noite	rajada, reflexo	favor_republica_porta
+Padaria	gente_padaria_balcao, gente_padaria_mesa, gente_padaria_noite, gente_padaria_salao_dia, gente_padaria_salao_noite, gente_padaria_tarde	rajada, janela	gente_padaria_balcao
+Casa da Joice	joice_casa_chuva, joice_casa_chuva_noite, joice_casa_dia, joice_casa_noite, joice_casa_tarde, joice_casa_vela, joice_chao_dia, joice_chao_noite, joice_chao_tarde, joice_escrivaninha, joice_escrivaninha_noite, joice_escrivaninha_tarde, joice_sofa_apagao, joice_sofa_chuva, joice_sofa_chuva_noite, joice_sofa_vela, joice_tapete_dia, joice_tapete_noite, joice_tapete_tarde	sopro, chama, reflexo	joice_casa_chuva, joice_casa_chuva_noite, joice_casa_vela, joice_sofa_apagao, joice_sofa_chuva, joice_sofa_chuva_noite, joice_sofa_vela
+Mostra	mostra_auditorio, mostra_palco	rajada	mostra_auditorio, mostra_palco
+Servidores	sala_servidores, sala_servidores_neide	carga	sala_servidores_neide
+Atendimento	saude_atendimento_dia, saude_atendimento_noite	rajada, lâmpada	saude_atendimento_dia
+Torre	torre_cab_dia, torre_cab_noite	rajada, janela	torre_cab_dia
+Trânsito	transito_noite	reflexo	transito_noite

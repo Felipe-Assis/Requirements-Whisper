@@ -35,7 +35,7 @@ para quem joga.
 | 25 | erro | Quem ficava na central, no Compasso, no escritório da Saúde ou na rua depois das 19h via o dia claro voltar | Fica na luz de fim de tarde; `test_passagens` acusa | `telas_vivas.rpy`, `cidade_viva.rpy` |
 | 26 | qualidade | Nuvens rosadas nas ruas e na janela do ônibus vistas de dia | Nuvem branca, mesmo desenho | `tools/cenarios/poente.py` e três artes |
 | 27 | erro | Vinícius e Lorena encolhiam depois do túnel: 461 para 207 px e 573 para 321 (achado da revisão; já vinha da base) | Lugar, tamanho e luz numa transform só | `st_tunel.rpy` |
-| 28 | erro | O escritório da Saúde perdia a poeira no sol baixo, e o terraço, o plano da câmera | Os mesmos registros da arte da tarde; um teste compara a arte nova com a antiga em todas as tabelas do jogo | `movimento_ambientes.rpy`, `planos_startup.rpy`, `fachadas_progresso` |
+| 28 | erro | No sol baixo, o escritório da Saúde ficava parado: sem poeira e com os monitores apagados para a sala. A arte nova apontava para quatro mapas de luz que não existem. O terraço perdia o plano da câmera | Os mesmos registros e mapas da arte da tarde. Um teste compara arte nova e antiga em todas as tabelas e exige que os mapas existam | `telas_vivas.json`, `movimento_ambientes.rpy`, `planos_startup.rpy`, `fachadas_progresso`, `evo_cenas` |
 | 29 | inconsistência | Nas apresentações da Saúde, duas fusões por pessoa e sala vazia depois da ilustração | Uma fusão por troca; as duas pessoas já estão lá quando a ilustração sai | `scene_2_escritorio.rpy` |
 | 30 | inconsistência | Dois pretos seguidos a caminho do Instituto; plano que abria e já fechava no Compasso | Um corte só em cada lugar | `scene_5_preparacao_entrevista.rpy`, `co_17:146` |
 | 31 | erro | A volta da avaliação mostrava janela laranja mesmo antes das 17h30 | A hora escolhe a janela | `scene_21_avaliacao_final.rpy:178` |
@@ -63,7 +63,21 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 
 ## 4. Provas
 
-@@PROVAS@@
+| O que | Antes | Depois |
+|---|---|---|
+| Túnel, largura de Vinícius e Lorena (px) | 461 e 573 viravam 207 e 321 | 461 e 573 |
+| Escritório da Saúde, pontos que mudam às 14h, às 18h e depois de carregar | 569, 6 (com a poeira e ainda sem os monitores) | 509, 557, 507 |
+| Arte trocada sem todos os registros | 3 tabelas e 4 mapas de luz | nenhuma falta |
+| Entradas secas (`estalos.py`) | 250 | 0 |
+| Fusão no lugar errado (`fusoes.py`) | | 0 |
+
+**No commit entregue, `13ef26df`:** lint limpo. Passaram evo_cenas (20 casos), evo_monitores (21), cronologia_semanal (21), evo_lancamento (17), fachadas_progresso (106) e direcao_cena (14). Autopiloto da Saúde e do Compasso, primeira e última escolha: quatro partidas até o epílogo, 8 de 8 registros, nenhum erro, imagem ou áudio faltando.
+
+**Em commits anteriores da mesma branch:** autopiloto das três rotas, e as suítes rotas, evo_mensagens, planos_startup, ultima_imagem, co_cartao_chamado, evo_lugar_chegada, tutorial_guiado e as demais de `suites.resumo`.
+
+**Python:** 12 falhas em 8 módulos, as mesmas de antes da frente: test_catalog_preservation (5), test_catalogo_extras_manifest, test_harmonizacao, test_interiores_integracao, test_localizacao, test_revisao_rayane_italo, test_tampos e test_varal_serie.
+
+**Não concluí:** evo_saude (4 casos de `leitura_tela` falhavam antes de ef1011cc, que já está no commit entregue), evo_notebook e revisao_percursos. A coordenação roda as três na versão conjunta.
 
 ## 5. Textos para a tradução
 
@@ -77,7 +91,9 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 - De `encaixes.md`, "Hora do céu" avançou com as fachadas, as ruas, o ônibus, o terraço e os escritórios. Não fiz: âncoras da Luz 1E, `sombra_solas`, Pausa do incidente, Céu da areia, Patches antes das falas e chuva em `bg transito_noite`. "Final com Joice 3D" foi superado.
 - As fotos do depois são anteriores aos nº 23 a 31; esses foram provados por teste e, nas nuvens, olhando a arte.
 
-## 7. Commits
+## 7. Commits e arquivos
+
+Entregue em `13ef26df`, juntado na `evo/junta` em 6d9ddea1. Os 201 arquivos tocados estão em `arquivos.txt`, nesta pasta.
 
 ```
 67412e31 Ponha o sol baixo no escritório do Compasso e na central
@@ -104,6 +120,8 @@ a57215fe Procure no teste a frase nova do jantar
 2af1fe74 Devolva a poeira ao escritório e o plano ao terraço no sol baixo
 38a0e2ed Mantenha o tamanho das pessoas depois do túnel
 889008ab Junte as trocas repetidas nas apresentações e nos caminhos da Saúde e do Compasso
+fcf06fa4 Acenda os monitores do escritório da Saúde no sol baixo
+13ef26df Merge branch 'evo/junta' into evo/costura-cena
 ```
 
 Modelo configurado e usado: claude-opus-5-6, esforço high.
