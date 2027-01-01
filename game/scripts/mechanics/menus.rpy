@@ -106,7 +106,7 @@ screen menu_cabecalho(titulo, abas=False):
         ysize (112 if abas else 64)
         text titulo style "nb_titulo" yalign 0.5
         transclude
-        textbutton _("Voltar (Esc)"):
+        textbutton (_("Voltar") if renpy.variant("touch") else _("Voltar (Esc)")):
             style ("menu_botao" if abas else "painel_botao")
             text_size (menu_tam_toque() if abas else menu_tam())
             align (1.0, 0.5)
@@ -123,6 +123,8 @@ screen menu_painel(titulo, abas=False):
     add Solid("#05080bb8")
     frame:
         style "menu_painel"
+        # O conteúdo começa a 128 da borda (80 de margem e 48 de preenchimento).
+        xoffset (min(80, max(0, titulo_margem() - 128)) if renpy.variant("touch") else 0)
         vbox:
             spacing (8 if abas else 16)
             if not abas:
@@ -212,7 +214,13 @@ screen preferences(pagina="texto"):
                     use pref_pagina_imagem
                 else:
                     use pref_pagina_salvar
-        text (_("Pular corta a voz. As mudanças valem na hora.") if aberta == "som" else _("As mudanças valem na hora. Setas movem o foco, Enter confirma, Esc volta.")):
+        if aberta == "som":
+            $ dica = _("Pular corta a voz. As mudanças valem na hora.")
+        elif toque:
+            $ dica = _("As mudanças valem na hora.")
+        else:
+            $ dica = _("As mudanças valem na hora. Setas movem o foco, Enter confirma, Esc volta.")
+        text dica:
             style "nb_dica"
             size (31 if renpy.variant("touch") else tam - 6)
 
@@ -393,7 +401,7 @@ screen pref_exemplo_movimento():
                 add Crop((0, 0, 900, 480), pref_exemplo_cena(mexe))
             if not mexe and persistent.vida_movimento:
                 text _("As transições estão desligadas, e por isso o cenário fica parado.") style "nb_dica" size (menu_tam_toque() - 6)
-            textbutton _("Fechar (Esc)"):
+            textbutton (_("Fechar") if renpy.variant("touch") else _("Fechar (Esc)")):
                 style "menu_botao"
                 text_size menu_tam_toque()
                 id "pref_exemplo_fechar"

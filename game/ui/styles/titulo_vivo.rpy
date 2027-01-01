@@ -115,7 +115,7 @@ init 3 python:
     })()"""
 
     def titulo_pagina_mudou():
-        if renpy.get_screen("main_menu"):
+        if renpy.get_screen("menu"):
             renpy.restart_interaction()
 
     def titulo_botao_pagina():

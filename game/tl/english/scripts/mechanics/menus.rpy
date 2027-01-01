@@ -40,6 +40,10 @@
     old "Pular corta a voz. As mudanças valem na hora."
     new "Skipping cuts the voice. Changes apply right away."
 
+    # game/scripts/mechanics/menus.rpy:220
+    old "As mudanças valem na hora."
+    new "Changes apply right away."
+
     # game/scripts/mechanics/menus.rpy:162
     old "As mudanças valem na hora. Setas movem o foco, Enter confirma, Esc volta."
     new "Changes apply right away. Arrows move the focus, Enter confirms, Esc goes back."
