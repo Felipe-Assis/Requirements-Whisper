@@ -932,3 +932,98 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > Eu acho que vou aprovar logo os sons, pois esta demorando muito ja. se precisar, eu mando refazer alguma parte do audio depois
 
 **Aprovado.** As vozes publicadas (838 falas), a Claire e os sons novos entram como estão. A lista de falas para ele escutar deixa de ser etapa antes da publicação, e a frente `evo/escuta` foi encerrada. Se ele pedir, refaz-se só o trecho apontado: por isso as matrizes, as receitas de `docs/vozes/` e os modelos locais ficam guardados.
+
+## Ideia: aparelhos em pé para quem joga no celular, 01/01/2027
+
+> Um detalhe para quem for jogador pelo celular, o jogo é jogador na horizontal né. mas nas cenas em q o smartphone aparece dentro do jogo, a repplica do smartphone pode ficar pequena, nao? Poderia ter uma opcao de girar automaticamente nos casos em q estiver no celular (tela pequena) e as partes em q abre notebook e smartphone cobrir a tela inteira na vertical? Nao precisa fazer agora, é apenas uma pergunta
+
+**Anotada para depois da 2.0.0. Não implementar sem ele mandar.** Medido no pacote web 2.0.0, com um celular simulado de 844 x 390: o aparelho usa 96% da altura e 34% da largura do jogo. Com o celular em pé, o jogo inteiro encolhe e vira uma faixa no meio; se só o aparelho ocupasse a tela, ele ficaria cerca de 1,7 vez maior que deitado. O navegador não gira a tela sozinho em todo celular (o iPhone não deixa), então a pessoa teria de virar o aparelho. O notebook é largo e continua melhor deitado.
+
+> Ok, estou preocupado com a acessibilidade, principalmente no celular q tem tela menor e como o jogo se traduz para esse meio. Poderia ter a opcao de virar a tela quando tivesse as interacoes com o celular (opcional talvez, podendo o automatico ser habilitado nas configs). E outra coisa, como funciona o scroll dentro do jogo? Serve o gesto que nem em um aparelho para arrastar pra baixo em uma tela tipo a de contatos? Ou teria q ser exatamente na scrollbar?
+
+**Pedido para a 2.0.1 (celular), 01/01/2027.** Medido no pacote web 2.0.0 com celular simulado de 844 x 390:
+
+- Arrastar a lista de contatos com o dedo rola, sem precisar da barra (0 para 446 em um arrasto).
+- Dois arrastos da lista de contatos falharam: um logo depois de abrir (0 para 0) e um muito rápido, de cerca de 0,1 s (446 para 446). Os outros seis rolaram. Causa ainda não conhecida.
+- 138 áreas que rolam aceitam o dedo. Seis só têm barra ou roda do mouse: `jogo_tapa.rpy` (bilhete), `kanban_granago.rpy` (duas), `learning_activities.rpy` (duas), `rastreabilidade.rpy`.
+- Falta: smartphone do jogo em pé, com opção nas Preferências; aviso de virar o celular; conferir tamanho de letra e de botão em tela pequena. Falta também testar em aparelho real.
+
+> Ok, entao vamos seguir com essa evolucao para o smartphone em paralelo e publicar assim que possivel
+
+**Autorizado em 01/01/2027.** Frentes `evo/celular-pe` (Opus 5.6) e `evo/celular-toque` (Astra 6.3), para a 2.0.1. Provado antes de abrir: com o aparelho em pé, ampliar só o quadro do jogo na página mostra o smartphone na largura toda, nítido, com toque e rolagem certos.
+
+## Defeitos vistos jogando a 2.0.0 no navegador, 01/01/2027
+
+> e tive problema no itch.io [Could not download game.zip: Error in input stream]
+
+**No ar.** O carregador do Ren'Py desistia na primeira queda de conexão, e o `game.zip` passou de 96 para 177 MB. Agora o download continua de onde parou. Publicado como 2.0.0-1 (compilação 3025318). `tools/web_retoma.py`, commit `05dfd20eb`.
+
+> logo apos pegar o notebook e começar a procurar vaga, o notebook aberto some da mesa.
+
+**Feito na 2.0.1.** O notebook fica na mesa até a pessoa guardar as coisas, e acompanha a câmera.
+
+> o dialogo com joice fica por cima das opcoes
+
+**Feito na 2.0.1.** O cartão sai antes das respostas. Ele também foi para a direita, porque os avisos da mochila cobriam o nome dela. Os outros menus com tela por cima estão sendo conferidos na frente `evo/celular-toque`.
+
+> Acho que o GragaGo estar totalmente colorido e no meio chama toda a atenção pra ele, não? A escolha entre as 3 rotas deveria ser mais neutra. Nao digo tirar a cor do GranaGo, mas evoluir a coloração das demais. Mas talvez simplificar aqui o chamado do GranaGo apenas nessa tela faça sentido. voce deicde
+
+**Decidido pela coordenação e feito na 2.0.1.** Os três anúncios têm a mesma estrutura: papel branco, foto da fachada de manhã no mesmo tamanho e uma faixa na cor da empresa (azul, roxo e vinho). O selo da bolsa é igual nos três. Trocado: não volta atrás para o cartaz roxo inteiro.
+
+> [captura do guia de uso cobrindo o alto do celular]
+
+**Feito na 2.0.1.** O guia fica ao lado do celular e à direita da coluna do notebook. "Guardar o celular" desceu para não cobrir o relógio.
+
+## Publicar a 2.0.1 e capa nova do itch.io, 01/01/2027
+
+> Ok, pode seguir par ao fix 2.0.1
+
+**Autorizado.** Publicar quando testes e revisão passarem.
+
+> Gere uma cover imagem nova (pode ser com a Joice mas deve remeter a cidade, alguns elementos presentes, etc). Talvez só manter algo parecido e trocar a pose da Joice, já ficaria bom
+
+**Em andamento** na frente `evo/capa-itch` (Astra 6.3): mesma família da capa atual, Joice em pose nova, mais cidade e objetos do jogo. Duas opções, com e sem a Emily.
+
+> Ficou legal a opcao B), apenas com a Joice. mas acho q subtitulo deveria mudar. E dentro do jogo ainda tem alguma cena antiga (title screen, etc)?
+
+**Capa B aprovada.** Falta escolher o subtítulo: cinco prévias pedidas na frente `evo/capa-itch`.
+
+> A Title Screen muda ao concluir alguma rota? Faz sentido? Title Screen diferente com algum easter egg apos conseguir algo no jogo? Propoe alguma ideia?
+
+**Proposta, à espera do voto.** Hoje a tela de título é uma imagem parada e não muda. Ideia: a mesa da varanda guarda uma lembrança de cada rota concluída (`persistent.rw_finais` já registra isso). Estudo visual pedido. Nada entra no jogo antes da resposta.
+
+**Achado na conferência:** o ícone do jogo instalado pelo navegador era o padrão do Ren'Py. Corrigido para a 2.0.1.
+
+> 2. Oito semanas para se virar no Rio é legal pq define um escopo, um limite de duraçao. acho q ajuda a enquadrar o jogo. faz sentido?
+
+**Subtítulo escolhido:** "Oito semanas para se virar no Rio".
+
+> E um novo conjunto de screen shots atualizadas do jogo, idealmente expondo partes e mecanicas diferentes
+
+**Feito.** Oito capturas em `X:/Releases/Requirements-Whisper/pagina-itch/`: rua com escolhas, mapa, robô da Yasmin, Papo, teste no GranaGo, lâmpada, Frescobol e câmera.
+
+> Essa tela antiga com a mesa sem ninguem pode ser mantida a principio. A antiga com o notebookk e cafe na mesa e escrito apenas "Requirements Whisper" eh uma bem antiga e pode mudar ou ser substituia. A outra com Emilly e Joice sera trocada por uma apenas com a Joice
+
+**Decidido, entra na 2.0.2.** `main_menu_conceitual_2026.png` fica na tela de título. `main_menu_cidade_2026.png` (hoje só na abertura do guia visual) dá lugar a uma versão larga da capa com a Joice. `main_menu.png`, sem uso em nenhuma tela, sai do jogo.
+
+> alguma tela do notebok com os apps? [...] Alguma tela de alguma interacao com a joice ou mini game com a joice? o das pinturas ou tinta? [...] E a da escolha dos estagios
+
+**Feito.** Mais quatro capturas na mesma pasta: escolha do estágio (2.0.1), tintas da Joice, conversa com a Joice e notebook na semana 6, com os aplicativos.
+
+**Estudo da tela de título mostrado em 01/01/2027, à espera do voto.** Mesa atual no começo, lembrança de cada rota concluída e anoitecer com as três. Alternativa de abertura: a varanda com a Joice. Recomendação: manter a mesa. Ponto a acertar: o notebook passa a mostrar a tampa, com o adesivo, e isso muda a composição atual.
+
+> Ok, pode seguir com as correcoes para o modo ceular e atualizar remoto
+
+**Autorizado em 01/01/2027.** Seguir com as correções do celular, publicar a 2.0.1 no itch.io e enviar o repositório ao GitHub.
+
+## 01/01/2027, 16h32: imagens do tema da página do itch.io
+
+> "Gere mais esses 3 elementos: Banner, Background, Embed BG para o itch.io, decida o que é mais adequado"
+
+**Feito.** `docs/itch/tema-banner.png`, `tema-fundo.png` e `tema-quadro-do-jogo.jpg`, com as cores do tema; refeitos por `tools/arte/tema_itch.py`.
+
+## 01/01/2027, 16h38: título, movimento e versão na tela de título
+
+> "Na title screen poderia ter o titulo com a fonte por cima, nao? e algum efeito de hover ou pulse, nao sei. a title screen poderia ter alguma animacao tambem. nao ficar algo generico. a versao pode ficar pequena no canto direito inferior"
+
+**Autorizado, entra na 2.0.2.** O letreiro da capa fica sobre a parede da própria pintura, sem a caixa escura; a versão vai pequena para o canto inferior direito; a mesa da pintura ganha vida, e cada opção do menu acende um objeto dela. O desenho fino é da coordenação. Continuam à espera de voto: a tela mudar conforme as rotas concluídas e o adesivo no notebook ou na garrafa.

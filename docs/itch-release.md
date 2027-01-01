@@ -1,5 +1,24 @@
 # Publicações no itch.io
 
+## Edição 2.0.1 · 01/01/2027
+
+Publicada nos quatro canais a partir da revisão `a02e34aee`. O Butler confirmou o processamento dos quatro, e a página pública abre a compilação nova do navegador.
+
+| Canal | Upload | Compilação | Anterior |
+| --- | --- | --- | --- |
+| Web | 20555053 | 3027907 | 3025318 |
+| Windows | 20554972 | 3028028 | 3025002 |
+| Linux | 20556388 | 3028093 | 3025362 |
+| macOS | 20556536 | 3028113 | 3025676 |
+
+O que mudou está em [novidades](itch/novidades-2.0.1.md). Tamanhos e SHA-256 ficam em [pacotes](itch/pacotes.json); o estado da página, em [publicação](itch/publicacao.json).
+
+**Provas.** Lint e 92 itens no computador: 82 passaram na primeira lista. Oito ficaram sem vaga na fila e passaram na repetição; um deles, `evo_alerta`, reprovou antes a medida de luz com o processador cheio. `evo_lugares` travou ao abrir e passou na repetição. `celular_pe` passou em todos os casos sem fechar; corrigido o fim do teste, o caso das Preferências fecha. No modo celular, 18 suítes: três apontaram defeito do teste ou da página Texto das Preferências, que ficou para a 2.0.2. No Chromium com toque simulado, em pé e deitado, o pacote do navegador passou sem erro. O Windows abriu nesta máquina. Linux e macOS tiveram só a integridade conferida; iPhone, Safari e celular físico ficaram sem teste.
+
+**Depois de enviar a versão do navegador**, a página mostra "Loading game for the first time..." enquanto o itch.io extrai o pacote. Nesta edição levou cinco minutos. Espere o quadro voltar antes de anunciar.
+
+**Página.** Banner, fundo e fundo do quadro saem de `tools/arte/tema_itch.py`. Falta colar `itch/descricao.html` e marcar Mobile friendly.
+
 ## Edição web 1.8.2 · 21/12/2026
 
 O Butler confirmou o build `2799316` no canal `web`, upload `20555053`. O botão **Run game** passou a apontar para esse build e o HTML do jogo respondeu com HTTP 200. A edição usa a revisão local `26582194` com a versão do jogo ajustada para `1.8.2` e reúne as correções de dezembro no mapa, na agenda, no tocador e nas três campanhas. [Relatório da revisão](validacao/revisao-2026-12-12.md)

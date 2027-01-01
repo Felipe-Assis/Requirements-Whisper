@@ -1,0 +1,32 @@
+﻿# Revisão independente de viagens, poente, alerta e pintura de trás
+
+Base `b7fe643fb` e versão conjunta `d3f368fa6`. Revisão só de leitura em `game/` (exceto `game/tests/`) e `tools/`. Modelo solicitado e configurado no dispatch `ctx_b173bf2fb21d` — `gpt-6.3-astra`, esforço `high`.
+
+## Média — o reflexo vermelho usa uma potência indefinida em GLSL
+
+`game/ui/styles/movimento_interiores.rpy:421–422`, área definida em `game/data/movimento_ambientes.rpy:403`. O efeito cobre 1600 × 900, inclusive na imagem parada. No piso, em (550, 700), a máscara de chão já vale 1 e a base de `pow` é −12,34 / 154,35. GLSL não define `pow(x, 2.0)` para x negativo. Em implementações que usam logaritmo, um NaN pode contaminar a luz e a transparência. A largura também zera em y = 357, acima do piso, onde a expressão continua sendo avaliada antes da multiplicação pela máscara. O domínio incorreto é verificável pela fórmula. Não medi artefatos em GPU.
+
+Sugestão — calcular `dy = max(p.y - 557.0, 0.0)`, usar `90.0 + 0.45 * dy` na largura e substituir a potência por `exp(-x * x)` com x igual à razão. Abaixo de 557 no eixo y, a máscara já zera a contribuição, então isso preserva o desenho do piso. Conferir o lado esquerdo do reflexo em WebGL.
+
+## Baixa — o metrô noturno lê a rua fora da textura
+
+`game/data/vida_viagens.rpy:37` e `game/ui/styles/movimento_interiores.rpy:347–352`. A fuga do `metro_noite_vagao.png` está em x = −700. Em t = 0,75 s as passadas valem 0,25 e 0,75, ambas com peso 0,5. Em (5, 350) as duas amostras caem em x = −45,94 e −137,05. Em (132, 350) a segunda cai em −35,63. Medi azul 255 nos dois pontos de `vivo_viagem_metro_cidade.webp`. A máscara revela essas leituras. Nessas frestas, o resultado depende do tratamento da borda da textura. Com extensão do pixel da borda, a faixa fica esticada. Não atribuo travamento ou custo de FPS a isso.
+
+Sugestão — espelhar a coordenada x quando for negativa nas duas leituras, ou prolongar a rua à esquerda e compensar a origem da textura se for preciso manter a direção. Conferir essas duas frestas na fase indicada.
+
+## Baixa — a transição animada perde o mapa de reserva se faltar um arquivo conhecido
+
+`game/scripts/mechanics/mapa_screen.rpy:393–409`, chamada na linha 1277. Simulei `renpy.loadable` falso nas duas funções reais. Com `imagem=None` as duas devolvem o mapa. Com `images/cidade/campus_manha.webp` a segunda descarta o mapa e devolve a arte registrada. Com `images/bg/transicao_campus.png` ela envolve o mapa em `RwVivo` e volta a pedir o arquivo ausente nas texturas. O caminho existe quando o segmento já traz `_variante_aplicada` ou acaba sem candidatas válidas e mantém a imagem inicial (`game/logic/intermissao.rpy:556–557,575–582`). Os arquivos estão no checkout examinado. O problema aparece diante de ausência, sem afetar a seleção normal.
+
+Sugestão — testar `_im_img(desl.get("imagem"))` antes de buscar efeitos e retornar de imediato `im_mapa_base()` quando faltar. Um caso com movimento ligado, nome cadastrado e arquivo indisponível distingue o erro do caso já correto de nome vazio.
+
+## Verificações e limites
+
+- **Relógio e rodízio.** Executei as funções do checkout em Python 3.12, com consulta aos arquivos locais e chuva forçada ligada ou desligada para cada par de `MAPA_LUGARES`. 17h29 usa tarde normal, 17h30 e 18h59 usam sol baixo, 19h, 1h e 0h01 do dia seguinte usam noite. Vale o fim da viagem. Nenhum ID de `CIDADE_PLANOS` termina em `_poente`. Os quadros de chuva com dois filhos conservam a chuva. Sem movimento e no cartão estático vale a imagem escolhida.
+- **Exceção da escada.** Com chuva forçada e chegada ao casarão no poente, a lista pode ficar vazia. `cidade_do_mapa` ignora chuva no caminho interno (`game/scripts/mechanics/cidade_viva.rpy:56–59`), retorna só `casarao_escada_gente` e o filtro a remove. A imagem inicial `transicao_escada.png` continua válida e aparece, sem atualizar o rodízio. Não confirmei prejuízo na agenda real. Ônibus e metrô mantiveram opções. Casos sem rua adequada e elevador entre andares à noite já usavam o mapa.
+- **Estado.** Fiz ida e volta por `pickle` com os métodos de `renpy/object.py:41–63` do SDK 8.5.3 e os campos de `RwVivo` e `RwRua` em isolamento. Modelos, fase e instante somem e os padrões de classe voltam. `pulso` é método. `alerta_segue` é booleano e fica na instância do minijogo. O segmento guarda o caminho da arte. A referência à imagem registrada exclui `target` no SDK. Não há classe nova. **Limpeza opcional** em `game/ui/styles/cidade_viva.rpy:31` — retirar o segundo `visto` de `nosave`, já herdado da linha 11 de `movimento_interiores.rpy`. O SDK testa a presença antes de apagar, por isso a duplicação não quebra o save.
+- **Incidente.** Conferi `co_16b_incidente.rpy:43–80`, a direção do som, os registros de áudio e o minijogo. O plano volta ao escritório antes de c4. As quatro falas da ilustração, a câmera seguinte e o figurino de Kauã seguem como antes. O desligamento também retira o invasor. O pulso parado vale 0,75. A indicação textual e as traduções estão presentes.
+- **Custo.** Sem laço nos dois shaders novos. Duas texturas por efeito no máximo nas viagens novas e no alerta. São até 16 efeitos no ônibus vermelho. Os oito ciclos de `corre` têm divisor positivo e expoentes entre −0,66 e 0. Todas as texturas referenciadas pela tabela de viagens existem. Não abri o jogo nem medi FPS em máquina fraca ou WebGL. Save real, rollback, recarga do jogo e leitura visual com Texto maior ficam sem validação independente nesta rodada.
+- **Ferramentas.** Python 3.10.5 com OpenCV local, 89 módulos em paralelo, 806 testes contabilizados e 2 ignorados. 83 módulos passaram, inclusive `test_atras_moveis` e `test_campeonato`. Seis terminaram com erros de arquivos ausentes na cópia enxuta. Em `docs/catalogo`, `test_catalogo_extras_manifest`, `test_catalog_preservation`, `test_harmonizacao` e `test_interiores_integracao`. Em `docs/arte`, `test_revisao_rayane_italo` e `test_varal_serie`. A coordenação cobre a cópia completa e `test_full_catalog`, excluído por instrução. Redirecionei em memória os temporários fixos de `test_audio_music_install` e `test_catalog_occurrences`. `git diff --check` apontou apenas espaços finais na licença e em `tools/cenarios/atras_moveis.py:28`.
+
+Sem alteração de produto, tradução pendente desta revisão ou commit. Nenhum temporário de teste restante. O relatório é a única entrega. O worktree fica com a coordenação do Orca.
