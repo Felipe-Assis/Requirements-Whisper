@@ -199,7 +199,7 @@ label encontro_sonia:
         "O que entra na primeira linha da receita nova?"
         "‘Antes de começar, confira se você tem’, com o arroz, o caldo quente e a medida":
             saude_npc_recepcao "Isso. É que nem documento, melhor saber antes de entrar na fila."
-        "‘Testada por alguém que nunca tinha feito’, com o nome de [NOME_JOICE]":
+        "‘Testada por alguém que nunca tinha feito’, com o nome da [NOME_JOICE]":
             show joice casa_positive
             joice "Meu nome numa receita! Minha avó vai pedir pra ver a panela antes de acreditar."
             saude_npc_recepcao "E embaixo bota o que precisa ter em mãos, que nome não esquenta caldo."

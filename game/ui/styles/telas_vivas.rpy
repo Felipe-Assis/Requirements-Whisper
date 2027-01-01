@@ -258,9 +258,15 @@ init python:
 
 # Depois de todas as imagens do jogo: o nome continua o mesmo e nenhuma cena muda.
 init 900 python:
-    for _rw_arte in RW_TELAS["artes"]:
-        if not _rw_arte.startswith("farol_"):
+    RW_TELAS_MOVEIS = {}
+    for _rw_arte, _rw_dados in RW_TELAS["artes"].items():
+        if _rw_arte.endswith("_meio"):
+            RW_TELAS_MOVEIS[_rw_dados["arquivo"]] = _rw_arte
+        elif not _rw_arte.startswith("farol_"):
             renpy.image("bg " + _rw_arte, rw_telas(_rw_arte))
+    renpy.image("bg central_atendimento_baia", rw_telas("central_atendimento_baia_tarde"))
+    for _rw_nome in ("compasso_escritorio_chegada", "compasso_escritorio_telas_manha"):
+        renpy.image("bg " + _rw_nome, rw_telas("compasso_escritorio_telas_tarde"))
     renpy.image("bg startup_coworking_aberto", rw_telas("startup_coworking_manha"))
     renpy.image("bg compasso_escritorio_aberto", Composite((1920, 1080), (0, 0), rw_telas("compasso_escritorio_manha_ocupado"),
         (871, 262), "images/planos/calendario.webp"))

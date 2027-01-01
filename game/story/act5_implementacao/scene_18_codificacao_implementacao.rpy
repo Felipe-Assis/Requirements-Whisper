@@ -219,7 +219,9 @@ label scene_18_codificacao_implementacao:
         $ cena_dia(None)
     call joice_projeto_saude from _joice_projeto_saude
 
-    call fecha_semana() from _fecha_scene_18_codificacao_implementacao
+    call fecha_semana("sa_6") from _fecha_scene_18_codificacao_implementacao
     "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}" id scene_18_codificacao_implementacao_9efe23bb
+    hide ultima_imagem
+    with dissolve
 
     return

@@ -130,6 +130,14 @@ testsuite temas_restantes:
         $ rw_tr.cel_testa(*rw_tr.CEL_BOA)
         assert eval mj_pronta("celular") and not MJ["celular"]["fim"](rw_s)["ok"]
 
+    testcase texto_do_cartaz:
+        # Uma peça fora das caixas de colisão não pode encobrir as letras.
+        python hide:
+            papel = cart_papel(CART_TINTAS[0][0])
+            for alvo, linha in zip(("titulo", "dia"), papel.children[1:]):
+                largura, altura = renpy.render(linha, CART_L, CART_A, 0, 0).get_size()
+                assert largura <= CART_TEXTO[alvo][2] and altura <= CART_TEXTO[alvo][3]
+
     testcase regras_do_cartaz:
         $ rw_s = rw_tr.nova("cartaz")
         $ mj_soltar("cartaz", "flor", "cartaz", (300, 30))

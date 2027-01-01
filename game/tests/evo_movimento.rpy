@@ -16,6 +16,10 @@ testsuite evo_movimento:
         run Start()
         pause until screen "say"
 
+    testcase versao_leve_acha_as_particulas:
+        # A versão do navegador troca estes trechos por texto. Se sumirem do shader, ela volta a soltar tudo sem avisar.
+        assert eval (renpy.variant("web") or all(t in RW_VIVO_EFEITOS[e] for e, t in (("chuva", " + rw_gota(n + vec2(0.11, 0.6), 24.0, 0.034, t) * 0.7"), ("confete", "i < 9"), ("poeira", "142.0"))))
+
     testcase salvar_carregar_voltar:
         run Jump("rw_teste_evo_movimento")
         pause until "Antes de movimento."

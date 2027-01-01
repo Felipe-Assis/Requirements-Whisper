@@ -67,7 +67,7 @@ init python:
             return __(INTERIOR_EVIDENCIAS[INTERIOR_SALAS[sala]["fonte"]]["nome"])
         return {"bloco": __("Seu bloco de notas"), "garrafa": __("Sua garrafinha"),
                 "caneta": __("Sua caneta"), "mural": __("Mural da faculdade"),
-                "joice_caderno": __("Caderno de esboços de Joice"), "referencias_cores": __("Referências de cores")}.get(objeto, "")
+                "joice_caderno": __("Caderno de esboços da Joice"), "referencias_cores": __("Referências de cores")}.get(objeto, "")
 
     def interior_selecionar_objeto(sala, objeto):
         if not interior_objeto_visivel(sala, objeto):
@@ -85,7 +85,7 @@ init python:
                 return objeto_estado("garrafinha") + __("\n\nSua garrafa fica longe dos desenhos. Peça água a Joice antes de reabastecer; ela precisa estar em casa para receber a visita.")
             return objeto_estado("garrafinha") + __("\n\nA garrafa continua na mochila depois de beber. Não há ganho de energia ou amizade por repetir este gesto.")
         if objeto == "joice_caderno":
-            return __("Duas versões da mesma peça, com linhas e detalhes diferentes. O caderno é de Joice: você pode olhar os estudos juntos, sem levar o material para a mochila.")
+            return __("Duas versões da mesma peça, com linhas e detalhes diferentes. O caderno é da Joice: você pode olhar os estudos juntos, sem levar o material para a mochila.")
         if objeto == "referencias_cores":
             return __("Ocre, terracota e verde nos estudos do caderno. A referência ajuda a comparar combinações; escolher cores no papel não revela como o tecido vai se comportar numa peça de verdade.")
         if objeto == "caneta":

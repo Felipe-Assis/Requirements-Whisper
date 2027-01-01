@@ -309,9 +309,11 @@ label .feedback_plano:
     call screen contacts_screen
 
     $ localidades_conteudo_limpar()
-    call fecha_semana() from _fecha_st_15_gestao
+    call fecha_semana("st_5") from _fecha_st_15_gestao
     "{i}O resto da semana segue o plano combinado na segunda.{/i}"
     "{i}Fim da Semana 5\n\nOs downloads foram para o slide pequeno. O grande ficou para a retenção.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     $ localidades_conteudo_limpar()
     return

@@ -107,8 +107,10 @@ init python in rw_nb2:
         """Textos do notebook que não leem gui.notebook_font."""
         from store import gui
         fora = []
+        # Compara as faixas de letra: o objeto da fonte é refeito a cada começo de jogo.
+        faixas = lambda fonte: getattr(fonte, "map", fonte)
         def olhar(d):
-            if isinstance(d, renpy.text.text.Text) and d.style.font != gui.notebook_font:
+            if isinstance(d, renpy.text.text.Text) and faixas(d.style.font) != faixas(gui.notebook_font):
                 fora.append((d.style.font, str(d.text)[:60]))
         renpy.get_screen("notebook_registros").visit_all(olhar)
         return fora

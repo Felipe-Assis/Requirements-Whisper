@@ -270,7 +270,7 @@ screen atelie_tela():
                         alt _("Texto na imagem. Enter para escrever.")
                         action [SetDict(m, "teclado", False), campo.Toggle()]
                         input value campo length 28 exclude "[]{}" size tam color "#26191c"
-    use pagina_lado(_("O ateliê de Joice"), _("Pinte por cima do lápis de Joice e transforme em uma peça para o catálogo. O desenho original não muda."),
+    use pagina_lado(_("O ateliê da Joice"), _("Pinte por cima do lápis da Joice e transforme em uma peça para o catálogo. O desenho original não muda."),
                     criterios, pose, m["fala"] or reacao,
                     ajuda=(_("Escolha uma tinta e clique numa parte do desenho. Pôr duas gotas mistura as cores. Quando gostar, faça a peça.") if ajuda else None),
                     fim=(__("{peca} no catálogo! Já são {n}.").format(peca=__(ATELIE_PECAS[m["tipo"]][0]), n=len(atelie_pecas)) if m["feita"] else None)):

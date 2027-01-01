@@ -50,7 +50,7 @@ init -1 python:
         "concurso_joice": ("retorno", [
             ("preparar", _("Observar a peça em movimento"), 4, 5, "mercado", 45, -1),
             ("confirmar", _("Combinar a apresentação após a revisão"), 6, 6, "predio_projeto", 15, 0),
-            ("evento", _("Acompanhar a apresentação de Joice"), 7, 7, "mercado", 60, -1),
+            ("evento", _("Acompanhar a apresentação da Joice"), 7, 7, "mercado", 60, -1),
             ("retorno", _("O que fica na pasta"), 8, 8, "predio_projeto", 15, 0),
             ("continuidade", _("Experimentar um retalho com Joice"), 8, 8, "mercado", 30, -1)]),
         "feira": ("preparar", [
@@ -143,7 +143,7 @@ init python:
         "cartoes_mostra": {"nome": _("Três cartões da mostra"), "tipo": "proprio", "asset": "cartoes_mostra"},
         "passe_colaborador": {"nome": _("Passe da edição da mostra"), "tipo": "proprio", "asset": "passe_colaborador"},
         "folha_prova": {"nome": _("Folha corrigida da optativa"), "tipo": "documento", "asset": "folha_prova", "pasta": "artefatos"},
-        "amostra_tecido": {"nome": _("Amostra da peça de Joice"), "tipo": "proprio", "asset": "amostra_tecido"},
+        "amostra_tecido": {"nome": _("Amostra da peça da Joice"), "tipo": "proprio", "asset": "amostra_tecido"},
         "feira_luminaria": {"nome": _("Luminária de Nair"), "tipo": "emprestimo", "asset": "feira_luminaria"},
         "feira_caixa_costura": {"nome": _("Caixa de costura trocada na feira"), "tipo": "proprio", "asset": "feira_caixa_costura"},
         "feira_porta_retrato": {"nome": _("Porta-retrato restaurado"), "tipo": "proprio", "asset": "feira_porta_retrato"},
@@ -157,7 +157,7 @@ init python:
         "campus_camera": {"nome": _("Câmera da oficina do campus"), "tipo": "emprestimo", "asset": "campus_camera"},
         "convite_desenho": {"nome": _("Desenho que Joice fez de vocês"), "tipo": "proprio", "asset": "convite_desenho"},
         "foto_joice_moldura": {"nome": _("Moldura com retrato privado autorizado"), "tipo": "proprio", "asset": "foto_joice_moldura"},
-        "foto_joice_bilhete": {"nome": _("Bilhete de Joice sobre o passeio"), "tipo": "proprio", "asset": "foto_joice_bilhete"},
+        "foto_joice_bilhete": {"nome": _("Bilhete da Joice sobre o passeio"), "tipo": "proprio", "asset": "foto_joice_bilhete"},
         "jardim_tigela": {"nome": _("Tigela para entregar no jardim"), "tipo": "transferencia", "asset": "jardim_tigela"},
         "nara_zine": {"nome": _("As casas acordadas · exemplar de Nara"), "tipo": "proprio", "asset": "nara_zine"},
         "sergio_folha_catalogo": {"nome": _("Catálogo anotado de Sérgio"), "tipo": "documento", "asset": "sergio_folha_catalogo", "pasta": "artefatos"},
@@ -166,7 +166,7 @@ init python:
         "pontes_caderno": {"nome": _("Caderno feito no Centro Pontes"), "tipo": "proprio", "asset": "pontes_caderno_amarelo"},
         "bento_caderno_campo": {"nome": _("Caderno de campo do Pátio Animal"), "tipo": "proprio", "asset": "bento_caderno_campo"},
         "versoes_etiqueta": {"nome": _("Etiqueta bordada por Joice"), "tipo": "proprio", "asset": "versoes_etiqueta"},
-        "pagina_peca": {"nome": _("Peça que você coloriu no ateliê de Joice"), "tipo": "proprio", "asset": None},
+        "pagina_peca": {"nome": _("Peça que você coloriu no ateliê da Joice"), "tipo": "proprio", "asset": None},
         "guto_conta_lapis": {"nome": _("Conta a lápis da sopa"), "tipo": "proprio", "asset": "guto_conta_lapis"},
         "danilo_etiqueta_a0": {"nome": _("Etiqueta A0 do time"), "tipo": "proprio", "asset": "danilo_etiqueta_a0"},
         "bento_plaquinha_teste": {"nome": _("Chaveiro da primeira plaquinha"), "tipo": "proprio", "asset": "bento_plaquinha_teste"},
@@ -267,7 +267,7 @@ init python:
             return _("A série do campus teve a ordem e os créditos escolhidos. Participar não trouxe um prêmio automático.")
         if favor_id == "foto_joice":
             if escolhas.get("versao") == "descartada":
-                return _("A moldura de Joice ficou vazia por escolha dela. O passeio continuou sendo uma boa tarde, sem retrato guardado.")
+                return _("A moldura da Joice ficou vazia por escolha dela. O passeio continuou sendo uma boa tarde, sem retrato guardado.")
             if not escolhas.get("copia"):
                 return _("Joice ficou com o retrato que escolheu. Você conservou a lembrança do passeio, sem uma cópia da fotografia.")
             return _("O retrato escolhido por Joice permaneceu privado, como vocês combinaram. A fotografia não precisou virar apresentação de trabalho.")
@@ -286,7 +286,7 @@ init python:
         if favor_id == "animais":
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
         if favor_id == "pagina_joice":
-            return _("A página de Joice continua no ar, com o nome dela em cada desenho. Os pedidos chegam pelo painel, o robô responde o que é fácil, e ela voltou a ter tempo para pintar.")
+            return _("A página da Joice continua no ar, com o nome dela em cada desenho. Os pedidos chegam pelo painel, o robô responde o que é fácil, e ela voltou a ter tempo para pintar.")
         if favor_id == "versoes_joice":
             return _("Joice guardou o desenho inteiro, o pequeno e o primeiro de todos. A cópia de segurança passou no teste de voltar, e agora ela repete o teste sem esperar um susto.")
         if favor_id == "conta_sopa":

@@ -123,7 +123,7 @@ label pagina_joice_olhos:
     "{i}No café da esquina, [NOME_JOICE] começa a falar antes mesmo do oi. A página está no ar.{/i}"
     $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     joice "Tá no ar! Mandei pra Dona Nair, lá da feira de trocas da praça, toda feliz. Sabe o que ela me respondeu?"
-    "{i}O celular de [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
+    "{i}O celular da [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
     joice "Ela enxerga pouco, então o celular lê a tela pra ela. E foi isso que ele leu! Você ia saber que desenho é esse?"
     show joice cafe_olhos
     joice "Vamos fazer assim: eu fecho os olhos e você me diz qual frase combina. Se eu descobrir o desenho, a frase presta."

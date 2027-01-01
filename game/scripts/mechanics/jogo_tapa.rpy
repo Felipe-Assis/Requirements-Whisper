@@ -35,11 +35,12 @@ transform tapa_golpe(x, y):
     pause 0.22
     ease 0.18 alpha 0.0
 
-transform tapa_treme:
+transform tapa_treme(dx, dy, intervalo):
     subpixel True
-    yoffset 0
-    linear 0.07 yoffset -3
-    linear 0.07 yoffset 0
+    offset (0, 0)
+    ease 0.07 offset (dx, dy)
+    ease 0.07 offset (0, 0)
+    pause intervalo
     repeat
 
 transform tapa_vapor:
@@ -79,6 +80,10 @@ screen jc_tapa_maquina(e):
             add jc_img("vapor") anchor (0.5, 1.0) pos (250, 110) at (tapa_vapor if mexe else Transform(alpha=0.6))
         elif m == 2:
             add jc_img("vapor") anchor (0.5, 1.0) pos (960, 60) at (tapa_vapor if mexe else Transform(alpha=0.6))
+            if mexe:
+                add Transform(jc_img("maquina"), crop=(230, 6, 770, 112)) pos (230, 6) at tapa_treme(0, -5, 0.35)
+        elif m == 3 and mexe:
+            add Transform(jc_img("maquina"), crop=(590, 380, 100, 86)) pos (590, 380) at tapa_treme(3, 0, 0.08)
         elif m == 4:
             # O café enche a boca da xícara e o fio cai até a superfície dele, sem passar na frente da louça.
             add Transform(jc_img("sombra_pe"), matrixcolor=TintMatrix("#5a3018") * InvertMatrix(1.0)) anchor (0.5, 0.5) pos (640, 496) xysize (150, 26)

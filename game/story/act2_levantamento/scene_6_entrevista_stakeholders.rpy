@@ -13,7 +13,7 @@ label scene_6_entrevista_stakeholders:
 
     $ advance_minutes(5)
     "{i}No Instituto, uma secretária leva você e [NOME_DEVELOPER_REQUIREMENTS] até a sala das médicas: estantes cheias de pastas, duas mesas cobertas de papéis e uma janela que dá para o jardim.{/i}"
-    "{i}Pouco depois, as médicas — suas stakeholders — chegam, com uma pilha de fichas e aquele olhar de quem já viveu muitos plantões.{/i}"
+    "{i}Pouco depois chegam as médicas, as suas stakeholders, com uma pilha de fichas e aquele olhar de quem já viveu muitos plantões.{/i}"
     $ advance_minutes(3)
 
     # A conversa é em volta da mesa: Emily longe, a Dra. Michelle no meio e a Dra. Nathalia

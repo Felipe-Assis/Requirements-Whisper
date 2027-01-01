@@ -50,7 +50,7 @@ transform co_porta_respira:
     repeat
 
 transform co_porta_chegou:
-    alpha 0.2
+    alpha 0.35
     ease 0.35 alpha 1.0
 
 init python:
@@ -202,7 +202,11 @@ screen co_porta_tela():
                         xysize (128, 128)
                         add Solid("#ffffff" if focada == p else "#f0785a" if s["mao"] == p else "#ffe2a0")
                         add Solid("#1a403c") xysize (120, 120) pos (4, 4)
-                        add Transform(CO_PORTA_GENTE[p] + " serious", crop=(292, 10, 440, 440), xysize=(120, 120)) pos (4, 4)
+                        $ rosto_peca = Transform(CO_PORTA_GENTE[p] + " serious", crop=(292, 10, 440, 440), xysize=(120, 120))
+                        if p in s["pos"] and hud_movimento():
+                            add rosto_peca pos (4, 4) at co_porta_chegou
+                        else:
+                            add rosto_peca pos (4, 4)
                         # Só para leitura em voz alta.
                         null alt (co_porta_nome(p) + ". " + (co_porta_lugar(s, s["pos"][p])[0] if p in s["pos"] else __("esperando ordem")))
         if focada:

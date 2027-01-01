@@ -68,10 +68,10 @@ init python:
             escolhas = estado["escolhas"]
             if etapa == "continuidade":
                 asset = "amostra_tecido"
-                texto = _("Retalho de Joice na mesa reservada: comparar a dobra. As máquinas continuam sob responsabilidade do ateliê.")
+                texto = _("Retalho da Joice na mesa reservada: comparar a dobra. As máquinas continuam sob responsabilidade do ateliê.")
             elif etapa == "confirmar" or "confirmar" in estado["etapas"]:
                 asset = "peca_cadeira_simplificada"
-                texto = _("Versão simplificada, sem o recorte removido. A peça continua sendo de Joice.")
+                texto = _("Versão simplificada, sem o recorte removido. A peça continua sendo da Joice.")
             else:
                 asset = "peca_cadeira_original"
                 texto = _("A mesma peça da semana 3, antes da revisão. O relato de Nina não autoriza outra prova nem outra foto.")
@@ -80,7 +80,7 @@ init python:
             if modalidade in ("acabada", "prototipo", "aberta"):
                 cartoes.append((_("Modalidade escolhida"), {"acabada": _("Versão menor e acabada."),
                     "prototipo": _("Protótipo com limites declarados."), "aberta": _("Mostra sem julgamento.")}[modalidade]))
-            return {"titulo": _("Estudo da peça de Joice"), "cartoes": cartoes,
+            return {"titulo": _("Estudo da peça da Joice"), "cartoes": cartoes,
                     "imagem": favor_historia_asset(asset), "consulta": "folha"}
 
         if local == "pontes":
