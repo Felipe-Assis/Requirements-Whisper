@@ -114,18 +114,20 @@ screen tutorial_passo(i, rever=False):
 
     frame:
         style "nb_painel"
-        # No passo do celular o painel sobe: embaixo ele cobriria Papo, Contatos, Mapa e Agenda.
-        align (0.5, 0.01 if passo["id"] == "celular" else 0.98)
-        xsize (1200 if passo["id"] == "celular" else 1400)
-        padding (36, 24)
+        # O painel não cobre o que explica: fica ao lado do celular e à direita da coluna do notebook.
+        xpos {"celular": 22, "notebook": 368}.get(passo["id"], 260)
+        yalign (0.5 if passo["id"] == "celular" else 0.98)
+        xsize {"celular": 600, "notebook": 1380}.get(passo["id"], 1400)
+        padding ((26, 24) if passo["id"] == "celular" else (36, 24))
         vbox:
             spacing 10
             hbox:
                 xfill True
-                text (__("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (__(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5
+                text (__("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (__(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5 xmaximum (345 if passo["id"] == "celular" else 900)
                 textbutton _("Pular guia"):
                     style "nb_botao"
                     text_size (tam - 4)
+                    text_layout "nobreak"
                     xalign 1.0
                     id "tutorial_pular"
                     action Return("pular")

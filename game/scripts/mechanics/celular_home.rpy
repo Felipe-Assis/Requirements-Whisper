@@ -558,7 +558,9 @@ screen celular_inicio():
     else:
         textbutton _("Guardar o celular"):
             style "nb_botao"
-            align (0.985, 0.03)
+            # Abaixo do relógio, que continua à vista.
+            xalign 0.985
+            ypos 104
             id "celular_guardar"
             action [Function(cel_ver_novidades), Return("guardar")]
 

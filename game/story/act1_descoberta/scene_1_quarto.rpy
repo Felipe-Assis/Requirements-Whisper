@@ -27,7 +27,8 @@ label scene_1_quarto:
 
     # Preenchendo o currículo
     "Você liga o notebook e abre o currículo. Antes das vagas, ele precisa de uma atualização."
-    show item notebook_aberto as notebook at notebook_na_mesa
+    # Na camada dos objetos do quarto: a câmera move o notebook junto com a mesa.
+    show item notebook_aberto as notebook at notebook_na_mesa onlayer quarto
     pause 0.6
     $ advance_minutes(3)
 
@@ -37,9 +38,6 @@ label scene_1_quarto:
 
     # A idade não é mais pedida (player_age segue com o default "").
     $ advance_minutes(2)
-
-    hide notebook
-    with dissolve
 
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(4)
@@ -79,6 +77,8 @@ label scene_1_quarto:
     "Você clica em Enviar. Pouco depois, uma resposta chega à sua caixa de entrada."
     call convite_candidatura from _scene_1_convite
     "Você termina de ler o convite e começa a separar o que vai levar." id scene_1_quarto_a31140ae
+    hide notebook onlayer quarto
+    with dissolve
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
     show item mochila as mochila at objeto_detalhe
     $ add_to_inventory("mochila")
