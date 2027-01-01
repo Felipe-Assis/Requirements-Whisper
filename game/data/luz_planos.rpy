@@ -109,9 +109,13 @@ init 10 python hide:
     # Ar livre no fim da tarde.
     luzes((.975, .945, .925), 1, (33, 21, 8), .13, .4, .1, 1.8, """
         favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde empresa_exterior_tarde
+        favor_orla_poente empresa_exterior_poente cafe_esquina_exterior_poente copa_aterro_poente copa_mesa_poente
+        academia_exterior_poente bandejao_exterior_poente galeria_exterior_poente fachada_instituto_poente
     """)
     luzes((.975, .94, .92), -1, (33, 21, 8), .13, .4, .1, 1.8, """
         praia_areia_tarde aterro_parque_tarde gente_campo_mar ladeira_laje_dourada
+        praia_areia_poente
+        aceleradora_exterior_poente cineclube_exterior_poente mercado_exterior_poente torre_vertice_exterior_poente
     """)
     # Ladeira dourada: o sol vem de trás do morro, no meio do largo. A escada e a birosca ficam à direita dele; a janela, à esquerda.
     luzes((.95, .885, .885), -1, (34, 19, 7), .15, .42, .1, 1.3, """

@@ -208,6 +208,11 @@ init 2 python:
         CENARIO_FRENTE["startup_coworking_mesa_" + _hora] = {
             "arquivo": "images/planos/startup_mesa_%s_frente.webp" % _hora, "perto": 420.0, "desfoque": 2.0, "some_ao_olhar": True}
 
+    # O fundo destes planos já traz o móvel: com a câmera, entra o mesmo lugar sem ele (tools/cenarios/atras_moveis.py).
+    for _plano, _arquivo in (("copa_casarao_almoco", "copa_almoco"), ("startup_sala_vidro_dia", "sala_vidro_dia"), ("startup_sala_vidro_noite", "sala_vidro_noite")):
+        CENARIO_PLANOS[_plano]["limpo"] = bg_cobrir("images/planos/%s_limpo.webp" % _arquivo, largura=1672, altura=941)
+    CENARIO_PLANOS["casarao_reuniao_quadro"]["atras"] = Image("images/planos/casarao_quadro_atras.webp")
+
     def st_lugar(nome):
         """Posição de um lugar do plano em cena."""
         dados = cenario_plano()

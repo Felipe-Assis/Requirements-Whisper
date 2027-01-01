@@ -242,7 +242,7 @@ init python:
                 nome, px, py = FOTO_GESTOS[tag, pose]
                 if dentro(a + l*px, b + h2*py):
                     detalhes.append(nome)
-            if (tag == "joice" and pose.startswith(("passeio", "banco")) and foto_fundo() in ("favor_orla_manha", "favor_orla_tarde")
+            if (tag == "joice" and pose.startswith(("passeio", "banco")) and foto_fundo() in ("favor_orla_manha", "favor_orla_tarde", "favor_orla_poente")
                     and any(dentro(*p) and not a <= p[0] <= a+l for p in FOTO_MURO)):
                 detalhes.append("muro")
         return tuple(detalhes)

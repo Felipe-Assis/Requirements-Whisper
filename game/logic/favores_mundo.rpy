@@ -203,7 +203,7 @@ init 6 python:
         (a exposição entra como camada, em localidade_camadas_visita)."""
         if poi_id != "copa_mesa":
             return None
-        return "copa_aterro_" + ("noite" if time_period() == "noite" else "dia")
+        return "copa_aterro_" + ("noite" if time_period() == "noite" else "poente" if sol_baixo() else "dia")
 
     def _favor_sala_bg_dia(poi_id, semana):
         if poi_id in ("favor_aterro", "copa_mesa") and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:

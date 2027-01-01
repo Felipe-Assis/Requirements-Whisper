@@ -133,6 +133,10 @@ translate english strings:
     new "On"
 
     # game/logic/co_porta_luz.rpy:83
+    old "Ligada, em alerta"
+    new "On, alert active"
+
+    # game/logic/co_porta_luz.rpy:83
     old "Desligada"
     new "Off"
 

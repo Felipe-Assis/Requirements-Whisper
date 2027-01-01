@@ -27,10 +27,10 @@ init python:
         if bg.startswith("favor_ladeira_largo"):
             return ladeira_fundo("favor_ladeira_largo", bg[len("favor_ladeira_largo"):])
         if bg.startswith("praia_areia_"):
-            return mar_vivo(time_period())
+            return mar_vivo(cenario_luz_externa())
         nome = bg.replace("favor_pontes_entrada", "pontes_exterior").replace("favor_", "")
         fachada = cenario_fachada(lugar) or "images/favores/bg/%s.png" % nome
-        if fachada in RW_AMBIENTES_ARTE and fachada.endswith("/" + nome + ".png"):
+        if fachada in RW_AMBIENTES_ARTE and fachada.rsplit(".", 1)[0].endswith("/" + nome):
             return rw_ambiente(fachada)
 
     def mapa_mexe():
@@ -115,9 +115,14 @@ testsuite mapa_vivo:
         $ print("PARADOS", mapa_vivo_parados)
         assert eval not mapa_vivo_parados
 
-    # A hora passa com a pessoa no lugar: o largo e a praia trocam de luz e continuam vivos.
+    # A hora passa com a pessoa no lugar. A praça do prédio existe só na Saúde.
     testcase troca_de_luz:
-        parameter troca = [("favor_ladeira_largo", (17, 20), (17, 40), "favor_ladeira_largo_dourada"), ("favor_ladeira_largo", (18, 50), (19, 10), "favor_ladeira_largo_noite"), ("praia_areia", (11, 50), (12, 10), "praia_areia_tarde")]
+        parameter troca = [("favor_ladeira_largo", (17, 20), (17, 40), "favor_ladeira_largo_dourada"), ("favor_ladeira_largo", (18, 50), (19, 10), "favor_ladeira_largo_noite"), ("praia_areia", (11, 50), (12, 10), "praia_areia_tarde"),
+            ("praca", (17, 29), (17, 30), "empresa_exterior_poente"), ("praca", (18, 59), (19, 0), "empresa_exterior_noite"),
+            ("cidade_instituto", (17, 29), (17, 30), "fachada_instituto_poente"), ("favor_orla", (17, 29), (17, 30), "favor_orla_poente"),
+            ("copa_mesa", (17, 29), (17, 30), "copa_aterro_poente"),
+            ("praia_areia", (17, 29), (17, 30), "praia_areia_poente")]
+        $ chosen_job = "saude"
         $ mapa_vivo_troca = None
         run Call("mapa_vivo_troca_luz", *troca)
         pause until "Luz trocada." timeout 60

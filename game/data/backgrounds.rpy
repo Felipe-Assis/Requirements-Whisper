@@ -57,6 +57,20 @@ image bg empresa_exterior_manha = bg_cobrir("images/bg/empresa_exterior_manha.pn
 image bg empresa_exterior_tarde = bg_cobrir("images/bg/empresa_exterior_tarde.png")
 image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.png")
 
+# Sol baixo em lugares abertos, com o mesmo recorte da arte diurna.
+image bg academia_exterior_poente = bg_cobrir("images/bg/academia_exterior_poente.webp")
+image bg aceleradora_exterior_poente = bg_cobrir("images/bg/aceleradora_exterior_poente.webp")
+image bg bandejao_exterior_poente = bg_cobrir("images/bg/bandejao_exterior_poente.webp")
+image bg cafe_esquina_exterior_poente = bg_cobrir("images/bg/cafe_esquina_exterior_poente.webp")
+image bg cineclube_exterior_poente = bg_cobrir("images/bg/cineclube_exterior_poente.webp")
+image bg galeria_exterior_poente = bg_cobrir("images/bg/galeria_exterior_poente.webp")
+image bg mercado_exterior_poente = bg_cobrir("images/bg/mercado_exterior_poente.webp")
+image bg empresa_exterior_poente = bg_cobrir("images/bg/empresa_exterior_poente.webp")
+image bg fachada_instituto_poente = bg_cobrir("images/bg/fachada_instituto_poente.webp")
+image bg torre_vertice_exterior_poente = bg_cobrir("images/bg/torre_vertice_exterior_poente.webp")
+image bg favor_orla_poente = Transform("images/favores/bg/orla_poente.webp", xysize=(1920, 1080), fit="cover")
+image bg praia_areia_poente = Transform("images/evolucao/cidade/praia_areia_poente.webp", xysize=(1920, 1080), fit="cover")
+
 # Escritório - Interior
 image bg escritorio_interior_festa = bg_cobrir("images/bg/escritorio_interior_festa.png")
 image bg escritorio_interior_manha = bg_cobrir("images/bg/escritorio_interior_manha.png")
@@ -87,4 +101,6 @@ image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol
 image bg startup_sala_vidro_dia = bg_cobrir("images/evolucao/interiores/trocado_entrevista_dia.png", largura=1672, altura=941)
 image bg startup_sala_vidro_noite = bg_cobrir("images/evolucao/interiores/trocado_entrevista_noite.png", largura=1672, altura=941)
 image bg sala_servidores = bg_cobrir("images/bg/sala_servidores.png")
+# Só na co_16b: a mesma arte, com a luz vermelha de movimento_ambientes.rpy.
+image bg sala_servidores_alerta = bg_cobrir("images/bg/sala_servidores.png")
 image bg sala_arquivo_tarde = arquivo_luz(bg_cobrir("images/bg/sala_arquivo_dia.png"), bg_cobrir("images/bg/sala_arquivo_tarde.png"), bg_cobrir("images/bg/sala_arquivo_noite.png"))

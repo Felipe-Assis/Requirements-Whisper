@@ -1351,6 +1351,18 @@
       "route_music": {},
       "layers": []
     },
+    "bg torre_vertice_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg empresa_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg escritorio_interior_festa": {
       "music": "audio/local/music/saude_escritorio.ogg",
       "ambience": "audio/local/ambience/saude_escritorio.ogg",
@@ -1394,6 +1406,12 @@
       "layers": []
     },
     "bg fachada_instituto_tarde": {
+      "music": "audio/local/music/campus.ogg",
+      "ambience": "audio/local/ambience/campus.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg fachada_instituto_poente": {
       "music": "audio/local/music/campus.ogg",
       "ambience": "audio/local/ambience/campus.ogg",
       "route_music": {},
@@ -1475,6 +1493,12 @@
     "bg sala_servidores": {
       "music": "audio/local/music/servidores.ogg",
       "ambience": "audio/local/ambience/servidores.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg sala_servidores_alerta": {
+      "music": "audio/local/music/corporativo.ogg",
+      "ambience": "audio/local/ambience/corporativo.ogg",
       "route_music": {},
       "layers": []
     },
@@ -1681,6 +1705,12 @@
       "layers": []
     },
     "bg favor_orla_tarde": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg favor_orla_poente": {
       "music": "audio/local/music/orla_parque.ogg",
       "ambience": "audio/local/ambience/orla_parque.ogg",
       "route_music": {},
@@ -2189,6 +2219,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg copa_aterro_poente": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg copa_aterro_noite": {
       "music": "audio/local/music/orla_parque.ogg",
       "ambience": "audio/local/ambience/orla_noite.ogg",
@@ -2303,6 +2339,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg praia_areia_poente": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg praia_areia_noite": {
       "music": "audio/local/music/orla_parque.ogg",
       "ambience": "audio/local/ambience/orla_noite.ogg",
@@ -2339,6 +2381,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg aceleradora_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg aceleradora_exterior_noite": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade_noite.ogg",
@@ -2346,6 +2394,12 @@
       "layers": []
     },
     "bg bandejao_exterior_dia": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg bandejao_exterior_poente": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade.ogg",
       "route_music": {},
@@ -2363,6 +2417,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg cafe_esquina_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg cafe_esquina_exterior_noite": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade_noite.ogg",
@@ -2370,6 +2430,12 @@
       "layers": []
     },
     "bg mercado_exterior_dia": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg mercado_exterior_poente": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade.ogg",
       "route_music": {},
@@ -2387,6 +2453,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg cineclube_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg cineclube_exterior_noite": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade_noite.ogg",
@@ -2399,6 +2471,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg galeria_exterior_poente": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg galeria_exterior_noite": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade_noite.ogg",
@@ -2406,6 +2484,12 @@
       "layers": []
     },
     "bg academia_exterior_dia": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg academia_exterior_poente": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade.ogg",
       "route_music": {},

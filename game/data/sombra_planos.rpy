@@ -48,6 +48,8 @@ init 10 python hide:
     pisos((-302, 103), (50, 36, 45), .36, "laboratorio_dia laboratorio_visita_dia laboratorio_dia_ativo")
     pisos((-555, 165), (49, 41, 52), .60, """
         favor_praca_feira_ocupada favor_praca_manha favor_praca_tarde favor_orla_manha favor_orla_tarde
+        favor_orla_poente cafe_esquina_exterior_poente copa_aterro_poente
+        academia_exterior_poente bandejao_exterior_poente galeria_exterior_poente fachada_instituto_poente
         copa_aterro_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_jardim_joice
         favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje
     """)
@@ -57,7 +59,7 @@ init 10 python hide:
     pisos((330, 96), (40, 27, 50), .60, "ladeira_laje_dourada")
     # Na praça da Saúde os pés ficam junto à borda da calçada, no limite do quadro.
     pisos((555, 80), (49, 41, 52), .60, "empresa_exterior_manha")
-    pisos((-555, 80), (49, 41, 52), .60, "empresa_exterior_tarde")
+    pisos((-555, 80), (49, 41, 52), .60, "empresa_exterior_tarde empresa_exterior_poente")
     pisos((480, 78), (23, 21, 36), .60, "empresa_exterior_noite")
     pisos((-555, 165), (49, 41, 52), .60, "cidade_calcada_manha cidade_calcada_centro_tarde")
     pisos((300, 110), (23, 21, 36), .36, "cidade_calcada_noite")
@@ -119,7 +121,10 @@ init 10 python hide:
     # No corredor do ônibus a sombra é curta, para não subir nos bancos.
     pisos((96, 60), (40, 44, 60), .36, "onibus_dia onibus_tarde")
     pisos((-64, 50), (9, 10, 16), .36, "onibus_noite")
-    pisos((555, 165), (74, 54, 54), .60, "praia_areia_manha praia_areia_tarde aterro_parque_dia aterro_parque_tarde")
+    pisos((555, 165), (74, 54, 54), .60, "praia_areia_manha praia_areia_tarde praia_areia_poente aterro_parque_dia aterro_parque_tarde")
+    pisos((555, 165), (49, 41, 52), .60, """
+        aceleradora_exterior_poente cineclube_exterior_poente mercado_exterior_poente torre_vertice_exterior_poente
+    """)
     # Piso escuro: a sombra precisa ser mais escura que ele para aparecer.
     pisos((-220, 90), (13, 8, 8), .36, "joice_casa_vela")
     pisos((-220, 90), (28, 20, 25), .36, "cafe_casarao_noite")

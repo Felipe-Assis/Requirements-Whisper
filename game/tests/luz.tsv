@@ -38,7 +38,9 @@ quarto_noite	Quarto	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte e
 cafe_esquina_manha	Café da esquina	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	35
 sala_servidores_neide	Sala dos servidores	a mesma arte o dia todo	esquerda	esquerda	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	32
 copa_mesa	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	28
+copa_mesa_poente	Mesa da Copa no Aterro	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	não	nenhuma	o móvel da frente esconde os pés	0
 cafe_esquina_exterior_dia	Café da esquina	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	27
+cafe_esquina_exterior_poente	Café da esquina	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 cafe_torre_mesa_noite	Café da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	27
 compasso_escritorio_quadro_tarde	Escritório do Compasso	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	27
 cafe_torre_terreo_dia	Café da Torre	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	25
@@ -81,6 +83,7 @@ compasso_escritorio_janela_noite	Escritório do Compasso	noite	direita	teto	fria
 compasso_escritorio_manha	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 compasso_escritorio_manha_ocupado	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 copa_aterro_dia	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4
+copa_aterro_poente	Mesa da Copa no Aterro	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	os pés aparecem no piso	0
 copa_torre_tarde	Copa da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 escritorio_festa_bolo	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	4
 escritorio_interior_festa	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4
@@ -188,6 +191,7 @@ empresa_cafe_noite	Café da Saúde	noite	direita	teto	quente	forte	a arte mostra
 empresa_exterior_manha	Praça em frente à empresa	manhã	esquerda	esquerda	dourada	forte	a luz atravessa a copa à esquerda	sim	forte	os pés aparecem na calçada	0
 empresa_exterior_noite	Praça em frente à empresa	noite	esquerda	esquerda	quente	suave	a entrada iluminada fica à esquerda de quem fala	sim	forte	os pés aparecem na calçada	0
 empresa_exterior_tarde	Praça em frente à empresa	tarde	direita	direita	dourada	forte	as sombras das palmeiras caem para a esquerda	sim	forte	os pés aparecem na calçada	0
+empresa_exterior_poente	Praça em frente à empresa	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 escritorio_interior_manha	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
 escritorio_interior_noite	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 escritorio_interior_noite_ocupado	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
@@ -196,6 +200,7 @@ escritorio_interior_vazio	Escritório da Saúde	dia nublado	direita	direita	fria
 fachada_instituto_manha	Instituto (fachada)	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
 fachada_instituto_noite	Instituto (fachada)	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
 fachada_instituto_tarde	Instituto (fachada)	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+fachada_instituto_poente	Instituto (fachada)	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 favor_academia_estudio	Academia	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 favor_academia_estudio_noite	Academia	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 favor_academia_recepcao_manha	Academia	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
@@ -242,6 +247,7 @@ favor_mercado_salao	Ateliê do Mercado	a mesma arte o dia todo	esquerda	esquerda
 favor_mercado_salao_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 favor_orla_manha	Orla de Botafogo	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
 favor_orla_tarde	Orla de Botafogo	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_orla_poente	Orla	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 favor_pontes_entrada	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 favor_pontes_entrada_noite	Centro Pontes	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	0
 favor_pontes_fazer_g3	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
@@ -326,6 +332,7 @@ praia_areia_janeiro	-	a mesma arte o dia todo	-	-	-	nenhuma	só a areia e o que 
 praia_areia_manha	Praia	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
 praia_areia_noite	Praia	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
 praia_areia_tarde	Praia	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+praia_areia_poente	Praia	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 quarto_manha	Quarto	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 quarto_manha_cabeceira	Quarto	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
 quarto_noite_mesa	Quarto	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
@@ -363,3 +370,11 @@ transito_noite	No transporte	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, s
 transito_tarde	No transporte	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
 varal_corda	Varal	depois de chuva	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 varal_corda_noite	Varal	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+academia_exterior_poente	Academia	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+aceleradora_exterior_poente	Aceleradora	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+bandejao_exterior_poente	Bandejão	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+cineclube_exterior_poente	Cineclube	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+galeria_exterior_poente	Galeria	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+mercado_exterior_poente	Mercado	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+torre_vertice_exterior_poente	Torre Vértice	poente	esquerda	esquerda	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
+sala_servidores_alerta	Sala dos servidores	manhã, pela câmera	-	-	-	nenhuma	a sala vazia do incidente	-	nenhuma	ninguém em cena	0
