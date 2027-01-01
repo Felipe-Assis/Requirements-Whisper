@@ -52,7 +52,8 @@ init 13 python:
         c = r["contexto"]
         aconteceu, meio, vem = retomada_historia(c) or ("", "", "")
         if c["pendencia"]:
-            meio, vem = c["pendencia"], r["proximo"]
+            # Marco gravado antes desta versão trazia o trabalho da semana no lugar da conversa com a mentoria.
+            meio, vem = c["pendencia"], __("Conferir a agenda com a mentoria.") if c["proxima_semana"] else r["proximo"]
         return aconteceu or retomada_feito(c), meio, vem or r["proximo"]
 
     def retomada_montar(slot, agora=None):
