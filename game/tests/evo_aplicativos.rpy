@@ -333,7 +333,7 @@ testsuite evo_aplicativos:
         pause 0.2
         click id rw_apl_toque
         pause 0.1
-        # No toque a planilha é mais alta: o teclado fica abaixo, a um gesto de rolagem.
+        # A planilha no toque é mais alta. Basta alcançar o botão que abre o teclado.
         if eval rw_apl_id == "contas":
             click id "contas_B4"
             pause 0.1
@@ -342,9 +342,6 @@ testsuite evo_aplicativos:
                 pause 0.1
             click id "contas_abrir_teclado"
             pause 0.1
-            if eval renpy.variant("touch"):
-                scroll amount 20 id "contas_rolagem"
-                pause 0.1
             click id "contas_tecla_6"
             click id "contas_tecla_5"
             click id "contas_lancar"
@@ -670,7 +667,11 @@ testsuite evo_aplicativos:
             pause 0.1
         click id "contas_abrir_teclado"
         pause 0.1
-        if eval maior or renpy.variant("touch"):
+        if eval renpy.variant("touch"):
+            screenshot rw_insp.cap("contas_celular_ao_abrir", maior)
+            $ rw_contas_ajuste = renpy.get_widget("app_contas", "contas_rolagem").yadjustment
+            assert eval rw_contas_ajuste.value == rw_contas_ajuste.range
+        elif eval maior:
             scroll amount 20 id "contas_rolagem"
             pause 0.1
         click id "contas_tecla_6"
@@ -848,6 +849,9 @@ testsuite evo_aplicativos:
         pause 0.1
         click id "portal_trocar"
         pause 0.1
+        if eval renpy.variant("touch"):
+            # Um botão parcialmente escondido ainda aceita o clique do executor.
+            assert eval all(any(f.widget is renpy.get_widget("app_portal", "portal_senha_" + s[0]) and f.h >= 112 for f in renpy.display.focus.focus_list) for s in PORTAL_SENHAS)
         click id "portal_senha_igual"
         pause 0.1
         assert eval portal_senha is None

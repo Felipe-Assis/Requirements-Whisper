@@ -174,6 +174,18 @@ init python:
     def cel_novidades():
         return [a for a in cel_avisos() if a["chave"] not in store.cel_avisos_vistos]
 
+    def cel_previa_aviso(texto, largura):
+        # A prévia tem duas linhas. O rótulo de voz e a folha de avisos mantêm a mensagem inteira.
+        texto = " ".join(texto.split())
+        trecho = texto[:60]
+        while trecho:
+            previa = chat_texto_literal(trecho + ("…" if len(trecho) < len(texto) else ""))
+            t = Text(previa, style="cel_botao_text", size=31, substitute=False)
+            if renpy.render(t, largura, 500, 0, 0).height <= 76:
+                return previa
+            trecho = trecho.rpartition(" ")[0]
+        return "…"
+
     def cel_historico():
         """Tudo o que já chegou, por semana, mesmo depois de lido."""
         semana, apps = cel_semana(), cel_apps()
@@ -300,15 +312,17 @@ init python:
     def cel_vagas_da_pagina(pagina):
         return RW_APPS_GRADE[pagina * 9:pagina * 9 + 9] if texto_maior_ativo() else RW_APPS_GRADE
 
-    def cel_vaga_pos(lugar, pagina=0):
+    def cel_vaga_pos(lugar, pagina=0, inicio=False):
         if lugar == "guardados":
             return (22, 780)
         if lugar[0] == "b":
-            return (26 + int(lugar[1:]) * 140, 856)
+            return (26 + int(lugar[1:]) * 140, 890 if inicio else 856)
         colunas = cel_grade_colunas()
         i = int(lugar[1:]) - (pagina * 9 if texto_maior_ativo() else 0)
         passo = 568 // colunas
-        return (22 + (i % colunas) * passo + (passo - 140) // 2, 336 + (i // colunas) * (120 if colunas == 3 else 110))
+        # No início, quatro linhas de 112 incluem a troca de página com Texto maior.
+        y = 328 + (i // colunas) * 112 if inicio else 336 + (i // colunas) * (120 if colunas == 3 else 110)
+        return (22 + (i % colunas) * passo + (passo - 140) // 2, y)
 
 style cel_texto is text:
     font gui.aparelho_text_font
@@ -396,29 +410,34 @@ style cel_voltar is cel_botao:
     hover_background rw_placa("#101820", "#ffffff", foco=True)
 
 screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar", veu=True):
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
     use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png"), veu=veu):
         use celular_hora()
         hbox:
-            pos (16, 48)
+            pos (16, 38 if toque else 48)
             spacing 10
             button:
                 style "cel_voltar"
                 padding (10, 8)
+                if toque:
+                    ysize 112
+                    xminimum 112
                 yalign 0.5
                 id voltar_id
                 alt (voltar or __("Voltar para o início"))
                 action acao_voltar
                 hbox:
+                    yalign .5
                     spacing 4
                     add rw_icone("volta", "#ffffff", 34) yalign 0.5
-                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (26 if maior else 22)
+                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (31 if toque else 26 if maior else 22)
             vbox:
                 yalign 0.5
                 xmaximum 430
-                text titulo style "cel_texto" size (34 if maior else 29) bold True id "celular_titulo" substitute False
+                text titulo style "cel_texto" size (34 if maior else 31 if toque else 29) bold True id "celular_titulo" substitute False
                 if sub:
                     text sub style "cel_texto" size (25 if maior else 21) id "celular_sub" substitute False
         fixed:
@@ -448,32 +467,75 @@ screen celular_quadro(lista):
         pos (22, 148)
         xysize (568, 178)
         padding (18, 8)
-        vbox:
-            hbox:
-                xfill True
-                text _("Novidades") style "cel_texto" bold True yalign 0.5
-                textbutton _("Já vi"):
-                    style "cel_botao"
-                    padding (20, 6)
-                    xalign 1.0
-                    id "celular_ja_vi"
-                    action Function(ui_manter_tela, cel_ver_novidades)
-            for a in lista[:2]:
-                button:
-                    style "cel_app"
-                    xsize 536
-                    padding (4, 5)
-                    id ("celular_novidade_%d" % lista.index(a))
-                    alt (cel_app_nome(a["app"]) + ": " + a["texto"])
-                    action Return(("app", a["app"]))
-                    hbox:
-                        spacing 8
-                        text cel_app_nome(a["app"]) style "cel_texto" color "#ffe39a" bold True substitute False
-                        text a["texto"] style "cel_texto" layout "nobreak" substitute False
-                    at transform:
-                        crop (0, 0, 536, 38)
-            if len(lista) > 2:
-                text (__("e mais {n} nos ícones").format(n=len(lista) - 2)) style "cel_texto" size (23 if maior else 20) color "#d5d8e0" id "celular_mais"
+        if renpy.variant("touch"):
+            vbox:
+                spacing 6
+                hbox:
+                    spacing 12
+                    text _("Novidades") style "cel_texto" size 31 bold True
+                    if len(lista) > 2:
+                        text (__("e mais {n} nos ícones").format(n=len(lista) - 2)) style "cel_texto" size 31 color "#d5d8e0" id "celular_mais"
+                hbox:
+                    spacing 6
+                    for i, a in enumerate(lista[:2]):
+                        $ largura = 204 if len(lista) > 1 else 414
+                        button:
+                            style "cel_botao"
+                            xysize (largura, 112)
+                            padding (6, 0)
+                            id ("celular_novidade_%d" % i)
+                            alt (cel_app_nome(a["app"]) + ": " + a["texto"])
+                            action Return(("app", a["app"]))
+                            vbox:
+                                yalign 0.5
+                                text cel_app_nome(a["app"]) style "cel_botao_text" size 30 bold True substitute False layout "nobreak"
+                                $ linha = (largura - 12) * 5 // 4
+                                text cel_previa_aviso(a["texto"], linha) style "cel_botao_text" size 31 xsize linha text_align 0.5 substitute False at app_aperta()
+                    textbutton _("Já vi"):
+                        style "cel_inicio_botao"
+                        xsize 112
+                        id "celular_ja_vi"
+                        action Function(ui_manter_tela, cel_ver_novidades)
+        else:
+            vbox:
+                hbox:
+                    xfill True
+                    text _("Novidades") style "cel_texto" bold True yalign 0.5
+                    textbutton _("Já vi"):
+                        style "cel_botao"
+                        padding (20, 6)
+                        xalign 1.0
+                        id "celular_ja_vi"
+                        action Function(ui_manter_tela, cel_ver_novidades)
+                for a in lista[:2]:
+                    button:
+                        style "cel_app"
+                        xsize 536
+                        padding (4, 5)
+                        id ("celular_novidade_%d" % lista.index(a))
+                        alt (cel_app_nome(a["app"]) + ": " + a["texto"])
+                        action Return(("app", a["app"]))
+                        hbox:
+                            spacing 8
+                            text cel_app_nome(a["app"]) style "cel_texto" color "#ffe39a" bold True substitute False
+                            text a["texto"] style "cel_texto" layout "nobreak" substitute False
+                        at transform:
+                            crop (0, 0, 536, 38)
+                if len(lista) > 2:
+                    text (__("e mais {n} nos ícones").format(n=len(lista) - 2)) style "cel_texto" size (23 if maior else 20) color "#d5d8e0" id "celular_mais"
+
+style cel_inicio_botao is cel_botao
+style cel_inicio_botao_text is cel_botao_text
+
+style cel_inicio_botao:
+    variant "touch"
+    ysize 112
+    padding (10, 6)
+
+style cel_inicio_botao_text is cel_botao_text:
+    variant "touch"
+    size 31
+    text_align 0.5
 
 screen celular_inicio():
     modal True
@@ -482,6 +544,7 @@ screen celular_inicio():
     default arr = None
     default folha = None
     default pagina = 0
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ apps = cel_apps()
     $ avisos = cel_avisos()
@@ -502,27 +565,28 @@ screen celular_inicio():
 
     use celular_corpo(centro=(445 if arr else 0.5)):
         text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 54 bold True pos (30, 10) outlines [(2, "#00000060", 0, 2)] id "celular_hora"
-        text cel_dia_texto() style "cel_texto" size (25 if maior else 23) pos (32, 76) outlines [(2, "#00000060", 0, 1)] id "celular_dia" substitute False
+        text cel_dia_texto() style "cel_texto" size (31 if toque else 25 if maior else 23) pos (32, 66 if toque else 76) outlines [(2, "#00000060", 0, 1)] id "celular_dia" substitute False
         if tempo:
             hbox:
-                pos (30, 106)
+                pos (30, 104 if toque else 106)
                 spacing 8
                 add rw_icone(tempo["icone"], "#ffffff", 32) yalign 0.5
-                text (__(tempo["texto"]) + ", %d°" % tempo["graus"]) style "cel_texto" size (25 if maior else 23) bold True yalign 0.5 outlines [(2, "#00000060", 0, 1)] id "celular_tempo" substitute False
+                text (__(tempo["texto"]) + ", %d°" % tempo["graus"]) style "cel_texto" size (31 if toque else 25 if maior else 23) bold True yalign 0.5 outlines [(2, "#00000060", 0, 1)] id "celular_tempo" substitute False
 
         if arr:
             use celular_arrumar(arr, apps, por_lugar)
         else:
             button:
-                style "cel_botao"
-                pos (590, 24)
+                style "cel_inicio_botao"
+                pos (590, 12 if toque else 24)
                 xanchor 1.0
                 id "celular_avisos"
                 action [Function(ui_manter_tela, cel_ver_novidades), SetScreenVariable("folha", "avisos")]
                 hbox:
+                    yalign 0.5
                     spacing 8
                     add rw_icone("sino", "#ffffff", 28) yalign 0.5
-                    text _("Avisos") style "cel_botao_text"
+                    text _("Avisos") style "cel_inicio_botao_text"
             if novas:
                 use celular_quadro(novas)
             for lugar in cel_vagas_da_pagina(pagina) + RW_APPS_BARRA:
@@ -531,21 +595,21 @@ screen celular_inicio():
             if maior:
                 use celular_paginas(pagina, avisos, apps)
             hbox:
-                pos (22, 780)
+                pos (22, 778 if toque else 780)
                 spacing 10
                 button:
-                    style "cel_botao"
+                    style "cel_inicio_botao"
                     xsize 360
                     id "celular_guardados"
                     sensitive bool(guardados)
                     action SetScreenVariable("folha", "guardados")
                     hbox:
-                        xalign 0.5
+                        align (0.5, 0.5)
                         spacing 8
                         add rw_icone("pasta", "#ffffff", 28) yalign 0.5
-                        text (__("Guardados · {n}").format(n=len(guardados)) + ((" (" + (__("1 aviso") if guardados_avisos == 1 else __("{n} avisos").format(n=guardados_avisos)) + ")") if guardados_avisos else "")) style "cel_botao_text" substitute False
+                        text (__("Guardados · {n}").format(n=len(guardados)) + ((" (" + (__("1 aviso") if guardados_avisos == 1 else __("{n} avisos").format(n=guardados_avisos)) + ")") if guardados_avisos else "")) style "cel_inicio_botao_text" substitute False
                 textbutton _("Arrumar"):
-                    style "cel_botao"
+                    style "cel_inicio_botao"
                     xsize 198
                     id "celular_arrumar"
                     action SetScreenVariable("arr", CelArrumacao())
@@ -563,38 +627,49 @@ screen celular_inicio():
             # Abaixo do relógio, que continua à vista.
             xalign 0.985
             ypos 104
+            if toque:
+                yminimum 112
+                text_size 31
+                text_yalign 0.5
             id "celular_guardar"
             action [Function(cel_ver_novidades), Return("guardar")]
 
 screen celular_paginas(pagina, avisos, apps):
     hbox:
-        pos (22, 700)
+        pos (22, 664 if renpy.variant("touch") else 700)
         spacing 10
         for k in (0, 1):
             $ aviso_la = any(apps[a["app"]] in cel_vagas_da_pagina(k) for a in avisos)
             textbutton (__("Página {n}").format(n=k + 1) + (" · " + __("aviso") if aviso_la and k != pagina else "")):
-                style "cel_botao"
+                style "cel_inicio_botao"
                 xsize 279
                 id ("celular_pagina_%d" % (k + 1))
                 selected pagina == k
                 action SetScreenVariable("pagina", k)
 
 screen celular_app_icone(app, lugar, pagina, avisos):
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ barra = lugar[0] == "b"
     $ marca = (_("novo") if any(a["novo"] for a in avisos) else _("aviso")) if avisos else ""
     button:
         style "cel_app"
-        pos cel_vaga_pos(lugar, pagina)
-        xysize (140, 132 if barra else (118 if maior else 108))
+        pos cel_vaga_pos(lugar, pagina, inicio=toque)
+        xysize (140, 112 if toque else 132 if barra else (118 if maior else 108))
+        if toque:
+            padding (0, 0)
         id ("celular_app_" + app)
         alt (cel_app_nome(app) + (", " + __(marca) + ": " + avisos[0]["texto"] if avisos else ""))
         action Return(("app", app))
         vbox:
             xalign 0.5
             spacing 3
-            add cel_icone(app, 74) xalign 0.5
-            text cel_app_nome(app) style "cel_nome" size (26 if maior else 21) substitute False
+            add cel_icone(app, 68 if toque else 74) xalign 0.5
+            if toque:
+                $ nome = cel_app_nome(app)
+                text nome style "cel_nome" size (33 if maior else 31) layout "nobreak" substitute False at app_aperta(min(1.0, 7.6 / len(nome)))
+            else:
+                text cel_app_nome(app) style "cel_nome" size (26 if maior else 21) substitute False
         if marca:
             frame:
                 style "empty"
@@ -602,14 +677,15 @@ screen celular_app_icone(app, lugar, pagina, avisos):
                 padding (9, 1)
                 xalign 1.0
                 ypos -4
-                text marca style "cel_escuro" size (22 if maior else 19) bold True
+                text marca style "cel_escuro" size (29 if toque else 22 if maior else 19) bold True
 
 screen celular_avisos_folha():
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     use celular_folha(_("Avisos")):
         viewport:
             id "celular_avisos_lista"
-            ysize 700
+            ysize (628 if toque else 700)
             mousewheel True
             draggable True
             pagekeys True
@@ -633,11 +709,14 @@ screen celular_avisos_folha():
                         vbox:
                             yalign 0.5
                             xmaximum 440
-                            text ("{b}%s{/b} %s" % (cel_app_nome(a["app"]), chat_texto_literal(a["texto"]))) style "cel_escuro" size (28 if maior else 23) substitute False
-                            text ((__("Esta semana") if a["semana"] == cel_semana() else __("Semana {n}").format(n=a["semana"])) + (" · " + __("por abrir") if a["por_ler"] else "")) style "cel_escuro" size (24 if maior else 20) color "#4b5160" substitute False
+                            text ("{b}%s{/b} %s" % (cel_app_nome(a["app"]), chat_texto_literal(a["texto"]))) style "cel_escuro" size (menu_tam_toque() if toque else 28 if maior else 23) substitute False
+                            text ((__("Esta semana") if a["semana"] == cel_semana() else __("Semana {n}").format(n=a["semana"])) + (" · " + __("por abrir") if a["por_ler"] else "")) style "cel_escuro" size (31 if toque else 24 if maior else 20) color "#4b5160" substitute False
         textbutton _("Voltar para o início"):
             style "cel_folha_principal"
             xfill True
+            if toque:
+                yminimum 112
+                text_size 31
             id "celular_folha_fechar"
             action SetScreenVariable("folha", None)
 

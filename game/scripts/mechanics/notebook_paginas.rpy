@@ -113,6 +113,7 @@ screen notebook_mesa(cores, estilo, tam):
     $ projeto = notebook_projeto_escolhido()
     $ rota = current_route()
     $ tinta = cores["tinta"]
+    $ toque = renpy.variant("touch")
     fixed:
         pos (200, 12)
         xysize (1408, 942)
@@ -125,8 +126,8 @@ screen notebook_mesa(cores, estilo, tam):
                 (_("Coisas minhas"), "coracao", "conquistas"))):
             button:
                 style "empty"
-                pos (40 + 230 * (i % 2), 20 + 220 * (i // 2))
-                xysize (210, 206)
+                pos (40 + (288 if toque else 230) * (i % 2), 20 + (232 if toque else 220) * (i // 2))
+                xysize ((268, 222) if toque else (210, 206))
                 padding (10, 10)
                 background Transform(Flatten(rw_placa("#0b1115")), alpha=0.4)
                 hover_background rw_placa(cores["barra"], "#ffffff")
@@ -142,7 +143,7 @@ screen notebook_mesa(cores, estilo, tam):
                         add rw_placa(cores["clara"]) xysize (58, 40)
                         add rw_placa(cores["clara"]) pos (0, 14) xysize (128, 94)
                         add rw_icone(icone, tinta, 46, xalign=0.5, ypos=38)
-                    text __(rotulo) font gui.notebook_font size (tam - 4) color "#ffffff" xalign 0.5 text_align 0.5 xmaximum 200 alt ""
+                    text __(rotulo) font gui.notebook_font size (31 if toque else tam - 4) color "#ffffff" xalign 0.5 text_align 0.5 xmaximum (248 if toque else 200) alt ""
 
         frame:
             pos (690, 24)
@@ -167,6 +168,9 @@ screen notebook_mesa(cores, estilo, tam):
                         textbutton _("Abrir o registro"):
                             style (estilo + "_principal")
                             text_size tam
+                            if toque:
+                                yminimum 112
+                                text_yalign 0.5
                             id "notebook_continuar"
                             alt (__("Abrir o registro") + ": " + __(ligado["title"]))
                             action Function(notebook_ir, aba="registros", pagina="registros", registro_id=ligado["id"], documento_id=None, mensagem_id=None)
@@ -186,7 +190,7 @@ screen notebook_mesa(cores, estilo, tam):
                     vbox:
                         spacing 10
                         add Transform(foto, xysize=(400, 225)) alt _("Foto do primeiro dia")
-                        text _("Primeiro dia") style "caderno_texto" size (tam - 4)
+                        text _("Primeiro dia") style "caderno_texto" size (31 if toque else tam - 4)
             $ vivido, bilhete = NOTEBOOK_BILHETES[rota]
             if vivido():
                 frame at notebook_inclinado(2):
@@ -236,7 +240,10 @@ screen notebook_mesa(cores, estilo, tam):
                                         padding (10, 2)
                                         pos (46, -12)
                                         text _("Novo") font gui.notebook_font size 20 color "#ffffff" bold True alt "" id ("notebook_app_novo_" + app)
-                            text nome_app font gui.notebook_font size (tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt ""
+                            text nome_app font gui.notebook_font size (31 if toque else tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt "":
+                                if toque and len(nome_app) >= 10:
+                                    layout "nobreak"
+                                    at app_aperta(.76)
 
 
 screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):

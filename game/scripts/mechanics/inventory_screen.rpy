@@ -59,7 +59,7 @@ screen inventory_tile(item_id):
                 spacing 8
                 xalign 0.5
                 add ("item " + item_id + "_idle") xalign 0.5
-                text ITENS_NOME[item_id] style "inv_tile_text"
+                text ITENS_NOME[item_id] style "inv_tile_text" size (31 if renpy.variant("touch") else 22)
                 if item_id == "garrafinha":
                     text (_("Cheia") if garrafinha_cheia else _("Vazia")) style "inv_tile_text"
 
@@ -70,7 +70,8 @@ screen inventory_screen():
 
     # Aberta por ShowMenu: Return() encerra o menu. Por Show (testes), Hide.
     $ fechar_mochila = If(_menu, Return(), Hide("inventory_screen"))
-    $ tam = 30 if texto_maior_ativo() else 24
+    $ toque = renpy.variant("touch")
+    $ tam = (34 if texto_maior_ativo() else 31) if toque else (30 if texto_maior_ativo() else 24)
     key "game_menu" action fechar_mochila
     key "K_i" action fechar_mochila
 
@@ -92,14 +93,17 @@ screen inventory_screen():
                     text mochila_resumo() style "nb_dica" id "mochila_resumo"
                 textbutton _("Fechar (Esc ou I)"):
                     style "painel_botao"
-                    text_size menu_tam()
+                    text_size (tam if toque else menu_tam())
+                    if toque:
+                        yminimum 112
+                        text_yalign .5
                     xalign 1.0
                     id "inventory_fechar"
                     action fechar_mochila
 
             viewport:
                 id "inventory_conteudo"
-                ymaximum (460 if tam > 24 else 520)
+                ymaximum (380 if toque else 460 if tam > 24 else 520)
                 xfill True
                 mousewheel True
                 draggable True
@@ -135,7 +139,7 @@ screen inventory_screen():
             # Descrição do item com foco; altura fixa para a tela não pular.
             frame:
                 style "nb_cartao"
-                ysize (220 if tam > 24 else 180)
+                ysize (266 if toque else 220 if tam > 24 else 180)
                 if selected_item_description:
                     text "[selected_item_description]" style "nb_texto" size tam
                 else:
@@ -146,10 +150,10 @@ screen inventory_screen():
 
 # Botão de acesso ao inventário
 screen inventory_button():
-    # Primeiro chip da faixa superior (hud_faixa.rpy): mesmos PNGs, ação e máscara de foco,
-    # em escala menor. A posição antiga (30, 30) saiu de propósito com a faixa da HUD.
+    # A imagem mantém o tamanho da faixa superior nos dois modos de entrada.
     zorder 71
     if inventory_enabled:
+        $ toque = renpy.variant("touch")
         add Solid("#0f1a22d9") pos (16, HUD_TOPO) xysize (HUD_ALTURA, HUD_ALTURA)
         imagebutton:
             idle "item mochila_idle"
@@ -161,11 +165,18 @@ screen inventory_button():
             unhovered Function(hud_dica_mochila, False)
             id "hud_mochila"
             at hud_mochila_escala
-            xpos 22
-            ypos (HUD_TOPO + 6)
-            xysize (128, 128)
-            # Sempre o contorno da fechada: o da aberta é outro e, na borda, o foco entrava e saía sem parar.
+            # O contorno da fechada mantém o foco do mouse estável na borda.
             focus_mask "item mochila_idle"
+            if toque:
+                # A escala da HUD reduz 212 para 112. A margem mantém o ícone na mesma posição.
+                pos (0, 0)
+                xysize (212, 212)
+                padding (42, 30, 42, 54)
+                focus_mask None
+            else:
+                xpos 22
+                ypos (HUD_TOPO + 6)
+                xysize (128, 128)
         # O mesmo resumo escrito aparece no hover e no foco por teclado.
         $ dica_mochila = GetTooltip("inventory_button")
         if dica_mochila:

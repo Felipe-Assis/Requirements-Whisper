@@ -403,7 +403,7 @@ init python in jogos:
             if m.modo != "calma":
                 return [botao("esq", 16, 130, icone="i-esq"), botao("acao", 160, 292, __("Borrifar"), pri=True), botao("dir", 466, 130, icone="i-dir")]
             return [botao("esq", 16, 104, icone="i-esq"), botao("acao", 130, 192, __("Borrifar"), pri=True, p=31), botao("dir", 332, 104, icone="i-dir"),
-                botao("ouve", 446, 150, __("Ouvir as|colunas"), icone="i-som", p=25)]
+                botao("ouve", 446, 150, __("Ouvir as|colunas"), icone="i-som", p=27 if renpy.variant("touch") else 25)]
 
         def motivo(self, J):
             return dict(cafe=_("O café esfriou."), pao=_("Levaram tudo."), agua=_("Acabou a água."), xo=_("Mesa salva!"))[J.motivo]

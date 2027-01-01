@@ -269,19 +269,20 @@ screen notebook_registros():
     $ estilo = "notebook_" + produto_prefixo(rota) if projeto_escolhido else "caderno"
     $ descobertos, total = registros_contagem() if projeto_escolhido else (0, 0)
     $ empresa = route_data()["empresa"]
-    $ tam_texto = 34 if texto_maior_ativo() else 28
+    $ toque = renpy.variant("touch")
+    $ tam_texto = menu_tam_toque()
     $ mensagens = notebook_mensagens()
     $ avisos = {"mensagens": sum(msg["id"] not in notebook_mensagens_lidas for msg in mensagens),
                 "papo": sum(conversa_nao_lidas(cid) for cid in notebook_conversas())}
 
     key "K_n" action fechar
 
-    use notebook_moldura(__("Notebook"), cores["barra"], sub=(__("{empresa} · {n} de {total} registros").format(empresa=__(empresa), n=descobertos, total=total) if projeto_escolhido else __("Projeto ainda não escolhido")), fundo=Transform("gui/notebook/fundo_" + rota + ".png", xysize=(1620, 966)), voltar=_("Fechar (Esc ou N)"), voltar_acao=fechar, voltar_id="notebook_fechar", icone=(HUD_ROTA_MARCA[rota][0] if projeto_escolhido else None)):
+    use notebook_moldura(__("Notebook"), cores["barra"], sub=(__("{empresa} · {n} de {total} registros").format(empresa=__(empresa), n=descobertos, total=total) if projeto_escolhido else __("Projeto ainda não escolhido")), fundo=Transform("gui/notebook/fundo_" + rota + ".png", xysize=(1620, 966)), voltar=_("Fechar (Esc ou N)"), voltar_acao=fechar, voltar_id="notebook_fechar", toque=toque, icone=(HUD_ROTA_MARCA[rota][0] if projeto_escolhido else None)):
         # Sem a faixa escura, o branco dos rótulos não chega a 4,5:1 no fundo azul da Saúde.
         add Solid("#0b111566") xysize (196, 966)
         vbox:
             pos (10, 12)
-            spacing 8
+            spacing (6 if toque else 8)
             for aba_id, aba_rotulo, aba_icone in NOTEBOOK_ABAS:
                 $ aberta = aba == aba_id
                 $ novas = avisos.get(aba_id, 0)
@@ -289,7 +290,7 @@ screen notebook_registros():
                 $ cor_aba = cores["cor"] if aberta else "#ffffff"
                 button:
                     style "empty"
-                    xysize (176, 107)
+                    xysize (176, 112 if toque else 107)
                     background (rw_placa("#ffffff") if aberta else None)
                     hover_background (rw_placa("#ffffff", "#f0c35a", foco=True) if aberta else rw_placa(cores["barra"], "#ffffff"))
                     focus_mask None
@@ -304,13 +305,16 @@ screen notebook_registros():
                         align (0.5, 0.5)
                         spacing 2
                         add rw_icone(aba_icone, cor_aba, 46, xalign=0.5, alpha=(1.0 if aba_id != "agenda" or projeto_escolhido else 0.5))
-                        text __(aba_rotulo) font gui.notebook_font size (24 if texto_maior_ativo() else 22) color cor_aba bold aberta xalign 0.5 alt ""
+                        text __(aba_rotulo) font gui.notebook_font size (31 if toque else 24 if texto_maior_ativo() else 22) color cor_aba bold aberta xalign 0.5 alt "":
+                            if toque:
+                                layout "nobreak"
+                                at app_aperta(.83 if len(__(aba_rotulo)) >= 10 else 1.0)
                     if novas:
                         frame:
                             background rw_placa("#d0332e")
                             padding (10, 1)
                             pos (112, 6)
-                            text str(novas) font gui.notebook_font size 22 color "#ffffff" bold True alt "" id ("notebook_nao_lidas" if aba_id == "mensagens" else "notebook_papo_nao_lidas")
+                            text str(novas) font gui.notebook_font size (31 if toque else 22) color "#ffffff" bold True alt "" id ("notebook_nao_lidas" if aba_id == "mensagens" else "notebook_papo_nao_lidas")
 
         if aba == "mesa":
             use notebook_mesa(cores, estilo, tam_texto)

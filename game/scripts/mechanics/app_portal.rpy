@@ -26,6 +26,12 @@ init python:
         ("frase", _("Quatro palavras que não têm nada a ver"), True, _("Aceita. É longa, é nova e você não usa em outro lugar.")),
     )
 
+    def portal_ver_senha(cel):
+        if cel and renpy.variant("touch"):
+            # O viewport interpreta inteiros como pixels e números de ponto flutuante como proporções.
+            topo = renpy.get_widget("app_portal", "portal_navegacao")
+            renpy.get_widget("app_portal", "portal_rolagem").set_yoffset(int(renpy.render(topo, 612, 858, 0, 0).height))
+
     def portal_roubo():
         """O aviso sai no dia seguinte à noite em que o Rafa pediu ajuda, a última da semana 7 (rede.rpy)."""
         return store.rede_convite is not None and app_semana() >= 8
@@ -65,12 +71,14 @@ screen portal_acao(rot, acao, nome, larg=None):
         id nome
         if larg:
             xsize larg
+        if renpy.variant("touch"):
+            yminimum 112
         padding (22, 12)
         background app_contorno("#274b73", 3)
         hover_background app_fundo("#274b73")
         action acao
         alt __(rot)
-        text rot style "app_t" size app_tam(23) bold True color "#274b73" hover_color "#ffffff"
+        text rot style "app_t" size (31 if renpy.variant("touch") else app_tam(23)) bold True color "#274b73" hover_color "#ffffff" yalign .5
 
 screen portal_quadro(certo=False):
     frame:
@@ -118,6 +126,8 @@ screen portal_aulas(aula, cel):
                 button:
                     style "app_b"
                     id ("portal_aula_" + aid)
+                    if renpy.variant("touch"):
+                        yminimum 112
                     xfill True
                     padding (18, 12)
                     background Solid("#eef2f6")
@@ -157,6 +167,8 @@ screen portal_lista_avisos(aviso, cel):
                     button:
                         style "app_b"
                         id ("portal_aviso_" + aid)
+                        if renpy.variant("touch"):
+                            yminimum 112
                         xfill True
                         padding (18, 12)
                         background Solid("#eef2f6")
@@ -213,6 +225,7 @@ screen portal_cadastro(cel):
 
 screen portal_pagina_senha(tentou, trocando, cel, larg):
     $ roubo = portal_roubo()
+    $ toque = renpy.variant("touch")
     $ aqui = __("Este celular") if cel else __("Este notebook")
     $ outro = __("Seu notebook") if cel else __("Seu celular")
     use portal_titulo(_("Senha e acessos"))
@@ -223,11 +236,11 @@ screen portal_pagina_senha(tentou, trocando, cel, larg):
         use portal_quadro():
             text _("{b}Sua senha é de antes do roubo.{/b} Troque agora. As outras sessões vão ser encerradas.") style "app_t" size app_tam(23) color "#1c2733"
         if not trocando:
-            use portal_acao(_("Trocar minha senha"), SetScreenVariable("trocando", True), "portal_trocar")
+            use portal_acao(_("Trocar minha senha"), [SetScreenVariable("trocando", True), Function(portal_ver_senha, cel)], "portal_trocar")
         else:
             text _("Que senha você põe no lugar?") style "app_t" size app_tam(23) bold True color "#1c2733"
             for sid, rotulo, serve, resposta in PORTAL_SENHAS:
-                use app_botao(rotulo, [Function(ui_manter_tela, portal_trocar, sid), SetScreenVariable("tentou", sid)], "portal_senha_" + sid, fundo="#e1e7ed", letra="#1c2733", foco="#274b73", foco_letra="#ffffff", t=22, negrito=False, alin=0.0, h=58)
+                use app_botao(rotulo, [Function(ui_manter_tela, portal_trocar, sid), SetScreenVariable("tentou", sid)], "portal_senha_" + sid, fundo="#e1e7ed", letra="#1c2733", foco="#274b73", foco_letra="#ffffff", t=27 if toque else 22, negrito=False, alin=0.0, h=112 if toque else 58)
             if tentou:
                 text next(s[3] for s in PORTAL_SENHAS if s[0] == tentou) id "portal_resposta" style "app_t" size app_tam(23) bold True color "#8c1d17"
     else:
@@ -273,6 +286,7 @@ screen portal_corpo(pag, aula, aviso, compara, tentou, trocando, cel, larg):
             use portal_pagina_senha(tentou, trocando, cel, larg)
 
 screen portal_menu(pag, compara, cel):
+    $ toque = renpy.variant("touch")
     for pid, nome in PORTAL_PAGINAS:
         $ on = pag == pid and not compara
         $ alerta = pid == "senha" and portal_roubo() and not portal_senha
@@ -280,7 +294,7 @@ screen portal_menu(pag, compara, cel):
             style "app_b"
             id ("portal_pag_" + pid)
             xsize (304 if cel else 324)
-            yminimum (66 if cel else 72)
+            yminimum (112 if toque else 66 if cel else 72)
             padding (16, 10)
             background (pal_caixa("#ffffff", "#ffffff", 1, "#274b73", 9) if on else pal_caixa("#d5dce3", "#9caab8", 1))
             hover_background app_fundo("#eceff2", "#274b73", "#274b73")
@@ -288,26 +302,37 @@ screen portal_menu(pag, compara, cel):
             alt (__(nome) + (". " + __("troque a senha") if alerta else "") + (". " + __("Escolhido") if on else ""))
             vbox:
                 yalign .5
-                text nome style "app_t" size (22 if cel else app_tam(23)) bold on color "#1c2733" at app_aperta(.9 if cel else 1)
+                text nome style "app_t" size (31 if toque else 22 if cel else app_tam(23)) bold on color "#1c2733" at app_aperta(.9 if cel else 1)
                 if alerta:
-                    text _("troque a senha") style "app_t" size 22 bold True color "#9a1c15" at app_aperta(.9 if cel else 1)
+                    text _("troque a senha") style "app_t" size (29 if toque else 22) bold True color "#9a1c15" at app_aperta(.9 if cel else 1)
 
 screen portal_endereco(compara, cel):
+    $ toque = renpy.variant("touch")
     frame:
         style "empty"
         background pal_sublinhado("#274b73", "#ffffff", 3)
         padding (20, 9, 20, 11)
         xfill True
         if cel:
-            vbox:
-                text PORTAL_ENDERECO style "app_t" size 25 bold True color "#1c2733"
+            if toque:
                 hbox:
-                    spacing 14
-                    text _("endereço oficial") style "app_t" size 22 color "#1d5b2f" yalign .5
+                    spacing 10
+                    vbox:
+                        xsize 267
+                        yalign .5
+                        text PORTAL_ENDERECO style "app_t" size 29 bold True color "#1c2733"
+                        text _("endereço oficial") style "app_t" size 31 color "#1d5b2f"
                     use portal_conferir(compara)
+            else:
+                vbox:
+                    text PORTAL_ENDERECO style "app_t" size 25 bold True color "#1c2733"
+                    hbox:
+                        spacing 14
+                        text _("endereço oficial") style "app_t" size 22 color "#1d5b2f" yalign .5
+                        use portal_conferir(compara)
         else:
             fixed:
-                ysize 46
+                ysize (112 if toque else 46)
                 hbox:
                     spacing 16
                     yalign .5
@@ -315,19 +340,22 @@ screen portal_endereco(compara, cel):
                     text _("endereço oficial") style "app_t" size 23 color "#1d5b2f" yalign .5
                 fixed:
                     xalign 1.0
-                    xysize (330, 46)
+                    xysize (330, 112 if toque else 46)
                     use portal_conferir(compara)
 
 screen portal_conferir(compara):
     button:
         style "app_b"
         id "portal_conferir"
+        if renpy.variant("touch"):
+            yminimum 112
+            xsize 290
         padding (16, 7)
         xalign 1.0
         background app_contorno("#274b73", 2)
         hover_background app_fundo("#274b73")
         action ToggleScreenVariable("compara")
-        text (_("Fechar a comparação") if compara else _("Conferir o endereço")) style "app_t" size 22 color "#1c2733" hover_color "#ffffff"
+        text (_("Fechar a comparação") if compara else _("Conferir o endereço")) style "app_t" size (31 if renpy.variant("touch") else 22) color "#1c2733" hover_color "#ffffff" yalign .5
 
 screen app_portal(aparelho="celular"):
     modal True
@@ -340,20 +368,21 @@ screen app_portal(aparelho="celular"):
     default trocando = False
     $ entrou = __("Você entrou como {nome}").format(nome=player_name)
     if aparelho == "notebook":
-        use notebook_moldura(_("Portal do Aluno"), "#274b73", entrou, "#ffffff"):
+        $ altura_pagina = 834 if renpy.variant("touch") else 900
+        use notebook_moldura(_("Portal do Aluno"), "#274b73", entrou, "#ffffff", toque=renpy.variant("touch")):
             vbox:
                 use portal_endereco(compara, False)
                 hbox:
                     frame:
                         style "empty"
                         background Solid("#d5dce3")
-                        xysize (324, 900)
+                        xysize (324, altura_pagina)
                         vbox:
                             use portal_menu(pag, compara, False)
-                        text _("Balcão da secretaria\ndas 9h às 18h") style "app_t" size 22 color "#1c2733" pos (20, 876) yanchor 1.0
+                        text _("Balcão da secretaria\ndas 9h às 18h") style "app_t" size 22 color "#1c2733" pos (20, altura_pagina - 24) yanchor 1.0
                     viewport:
                         id "portal_rolagem"
-                        xysize (1296, 900)
+                        xysize (1296, altura_pagina)
                         mousewheel True
                         draggable True
                         pagekeys True
@@ -378,11 +407,13 @@ screen app_portal(aparelho="celular"):
                 vscrollbar_keyboard_focus False
                 vbox:
                     xsize 612
-                    use portal_endereco(compara, True)
-                    vpgrid:
-                        cols 2
-                        spacing 2
-                        use portal_menu(pag, compara, True)
+                    vbox:
+                        id "portal_navegacao"
+                        use portal_endereco(compara, True)
+                        vpgrid:
+                            cols 2
+                            spacing 2
+                            use portal_menu(pag, compara, True)
                     frame:
                         style "empty"
                         padding (20, 18, 20, 30)
