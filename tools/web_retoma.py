@@ -15,6 +15,8 @@ CARREGADOR = '''    async function loadGameZip() {
         const TENTATIVAS = 8;
         const PARADO = 30000;
         let falhas = 0;
+        let maior = 0;      // só conta como avanço o que passa do ponto mais longe já alcançado
+        let versao = null;  // ETag ou data do arquivo que começou a chegar
         let f;
 
         // Uma conexão pode parar sem avisar: sem dados por 30 s, conta como queda.
@@ -26,22 +28,43 @@ CARREGADOR = '''    async function loadGameZip() {
             return Promise.race([promessa, prazo]).finally(() => clearTimeout(relogio));
         }
 
-        try {
+        // Abrir com 'w' também apaga o que já estava gravado.
+        function doComeco() {
+            if (f) FS.close(f);
             f = FS.open('/game.zip', 'w');
+            gameZipDownloaded = gameZipSize = 0;
+            versao = null;
+        }
+
+        try {
+            doComeco();
 
             while (!gameZipSize || gameZipDownloaded < gameZipSize) {
                 const controle = new AbortController();
                 try {
                     const pedido = { signal: controle.signal };
+                    // Sem como reconhecer o arquivo ou saber o tamanho, emendar pedaços seria um risco.
+                    if (gameZipDownloaded && !(versao && gameZipSize)) doComeco();
                     if (gameZipDownloaded) pedido.headers = { Range: 'bytes=' + gameZipDownloaded + '-' };
 
                     const response = await comPrazo(fetch(window.gameZipURL, pedido));
-                    if (!response.ok) throw new Error(response.status + " " + response.statusText);
-
-                    // Sem 206, o servidor mandou o arquivo desde o começo.
-                    if (response.status !== 206) {
-                        gameZipDownloaded = 0;
+                    const veio = response.headers.get('ETag') || response.headers.get('Last-Modified');
+                    if (response.status === 206) {
+                        const trecho = 'bytes ' + gameZipDownloaded + '-' + (gameZipSize - 1) + '/' + gameZipSize;
+                        if (veio !== versao || response.headers.get('Content-Range') !== trecho) {
+                            doComeco();
+                            throw new Error("o arquivo mudou no servidor");
+                        }
+                    } else if (response.status === 416) {
+                        doComeco();
+                        throw new Error("o arquivo mudou no servidor");
+                    } else if (!response.ok) {
+                        throw new Error(response.status + " " + response.statusText);
+                    } else {
+                        // Sem 206, o servidor mandou o arquivo desde o começo.
+                        doComeco();
                         gameZipSize = parseInt(response.headers.get('Content-Length'), 10) || 0;
+                        versao = veio;
                     }
 
                     const reader = response.body.getReader();
@@ -50,11 +73,17 @@ CARREGADOR = '''    async function loadGameZip() {
                         if (done) break;
                         FS.write(f, value, 0, value.length, gameZipDownloaded);
                         gameZipDownloaded += value.length;
-                        falhas = 0;
+                        if (gameZipDownloaded > maior) {
+                            maior = gameZipDownloaded;
+                            falhas = 0;
+                        }
                         updateDownloadProgress();
                     }
 
-                    if (gameZipDownloaded < gameZipSize) throw new Error("download incompleto");
+                    if (gameZipSize && gameZipDownloaded !== gameZipSize) {
+                        if (gameZipDownloaded > gameZipSize) doComeco();
+                        throw new Error("download incompleto");
+                    }
                     break;
                 } catch (e) {
                     controle.abort();
