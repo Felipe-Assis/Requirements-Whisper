@@ -59,30 +59,47 @@ init -2 python:
         def per_interact(self):
             renpy.redraw(self, 0)
 
+        # O fundo percorrido neste quadro: (instante, as camadas dele, da mais distante para a mais próxima).
+        volta = (None, [])
+
         def em_cena(self):
-            """No corte, o quadro que sai não segue a câmera do que entra."""
-            fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
-            fila = [fundo]
-            while fila:
-                d = fila.pop()
-                if d is self:
-                    return True
-                d = getattr(d, "target", None) or d
-                fila.extend(getattr(d, "children", None) or [c for c in (getattr(d, "child", None),) if c is not None])
-            return False
+            """As camadas do fundo de agora, se esta for uma delas. No corte, o quadro que sai não segue a câmera do que
+            entra. Uma busca por quadro serve a todas."""
+            instante = renpy.display.interface.frame_time
+            if RwRecuo.volta[0] != instante:
+                camadas, fila = [], [renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")]
+                while fila:
+                    d = fila.pop(0)
+                    if isinstance(d, RwRecuo):
+                        camadas.append(d)
+                        continue
+                    d = getattr(d, "target", None) or d
+                    fila.extend(getattr(d, "children", None) or [c for c in (getattr(d, "child", None),) if c is not None])
+                RwRecuo.volta = (instante, camadas)
+            return RwRecuo.volta[1] if any(d is self for d in RwRecuo.volta[1]) else None
+
+        def _tts(self, raw=False):
+            # Paisagem não tem o que ler, e a leitura desceria por tudo a cada quadro.
+            return ""
 
         def render(self, width, height, st, at):
             camera = renpy.game.context().scene_lists.camera_transform.get("master")
             estado = getattr(camera, "state", None)
-            if self.em_cena():
-                self.ultimo = (1.0, 0.0, 0.0)
+            camadas = self.em_cena()
+            if camadas:
+                antes, self.ultimo = self.ultimo, (1.0, 0.0, 0.0)
                 if estado is not None and estado.perspective:
                     longe = config.perspective[1]
                     perto = longe + (estado.zpos or 0.0)
                     k = perto / (perto + self.recuo)
                     self.ultimo = ((longe + self.recuo) / longe * k,
                                    (estado.xoffset or 0.0) * (1 - k), (estado.yoffset or 0.0) * (1 - k))
-                    renpy.redraw(self, 0)
+                    # Com a câmera parada, só a primeira camada olha para ela a cada quadro; quando anda, chama as outras.
+                    if self is camadas[0]:
+                        for camada in camadas if antes != self.ultimo else [self]:
+                            renpy.redraw(camada, 0)
+                    elif antes != self.ultimo:
+                        renpy.redraw(self, 0)
             zoom, dx, dy = self.ultimo
             desenho = renpy.render(self.camada, width, height, st, at)
             largura, altura = desenho.get_size()
@@ -131,6 +148,7 @@ init 1 python:
             return (self.nome, tempo - self.inicio) if self.nome else (None, 0.0)
 
     AR_ACASO = ArAcaso()
+    config.after_load_callbacks.append(AR_ACASO.limpa)
 
     def ar_acontece(lugar, eventos):
         tempo = rw_movimento_tempo(RW_RELOGIO.desenha(AR_RELOGIO.agora()))
@@ -163,9 +181,10 @@ init 1 python:
         ate = 1e9
         acaso = (None, 0.0)
 
-        def __init__(self, arquivo, quadro=(0, 0, 1536), parado=None, caixa=None, lugar=(None, {}), tam=(1536, 1024), **properties):
-            """lugar: (nome, eventos) de ar_acontece. tam: o tamanho da arte."""
-            self.sorteado, self.tam = lugar, tuple(float(n) for n in tam)
+        def __init__(self, arquivo, quadro=(0, 0, 1536), parado=None, caixa=None, lugar=(None, {}), tam=(1536, 1024), cada=0.0, **properties):
+            """lugar: (nome, eventos) de ar_acontece. tam: o tamanho da arte. cada: segundos entre um desenho e outro; num
+            plano de muitas camadas, a folha a 30 por segundo custa metade e não se nota."""
+            self.sorteado, self.tam, self.cada = lugar, tuple(float(n) for n in tam), cada
             x, y, largura = quadro
             self.quadro, self.zoom = quadro, config.screen_width / float(largura)
             super(RwCamada, self).__init__(arquivo, parado=parado or Transform(arquivo,
@@ -174,6 +193,9 @@ init 1 python:
 
         def _equals(self, outro):
             return self is outro
+
+        def _tts(self, raw=False):
+            return ""
 
         def programas(self):
             return [self.programa]
@@ -190,7 +212,7 @@ init 1 python:
                     self.acaso = ar_acontece(*self.sorteado)
                     self.anima(rv, tempo)
                     if not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
-                        rw_movimento_pede(self)
+                        rw_movimento_pede(self, self.cada)
                     return rv
                 except Exception as erro:
                     self.falhou = True
@@ -530,6 +552,8 @@ init 1 python:
         vec2 u = (p - u_ar_caixa.xy) / u_ar_caixa.zw;
         vec3 v = texture2D(tex1, u).rgb, r = texture2D(tex2, u).rgb;
         vec4 c = texture2D(tex0, p / u_ar_tam);
+        // Onde a camada é vazia e nada passa, a conta acaba aqui.
+        if (c.a + v.r + r.g < 0.004) discard;
         if (u_ar_modo.x > 2.5) c *= 1.0 - r.g;
         else if (u_ar_modo.x > 1.5) c = vec4(0.0);
         else if (u_ar_modo.x > 0.5) c = mix(c, texture2D(tex3, u), r.g);

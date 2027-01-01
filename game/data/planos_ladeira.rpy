@@ -96,7 +96,7 @@ init python:
         }[nome]
         if luz == "_noite":
             k.pop("nuvem", None)
-        return RwAr(arte, LADEIRA_AR + mascaras + luz, caixa, quadro, noite=luz == "_noite", parado=parado, lugar=lugar, **k)
+        return RwAr(arte, LADEIRA_AR + mascaras + luz, caixa, quadro, noite=luz == "_noite", parado=parado, lugar=lugar, cada=.03, **k)
 
     def ladeira_quadro(noite=False, ocultar=(), topo=0, dourada=False, animar=False, fim=False, giz=None):
         """Recorte 16:9. topo vai de 0 (pipa à vista) a 160 (mais chão), em px da arte. giz: "metade" ou "inteiro"."""

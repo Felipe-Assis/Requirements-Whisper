@@ -37,7 +37,7 @@ init python:
             "rabiola": ((1040, 480, 1280, 680), {"solta": 2}),
             "mureta": ((0, 660, 1536, 1024), {}),
         }[nome]
-        return RwAr(pasta + nome + luz + ".webp", ar + "_" + nome + luz, caixa, **dict(k, **k2))
+        return RwAr(pasta + nome + luz + ".webp", ar + "_" + nome + luz, caixa, cada=.03, **dict(k, **k2))
 
     def ladeira_laje(luz="", dupla=True, aponta=None, curva=False, animar=True):
         """aponta pode ser 'samuel' ou 'yasmin'. curva inclui Bento e Pingo lá embaixo."""
@@ -45,27 +45,22 @@ init python:
         movimento = animar and persistent.vida_movimento and _preferences.transitions
         lugar = ("ladeira_laje" + luz, LAJE_ACASOS)
         camadas = []
-        for nome, z in (("ceu", 900), ("baia", 620), ("reflexo", 620), ("barco", 620),
-                        ("cidade", 375), ("copas", 225), ("curva", 115), ("pontes", 65),
-                        ("rabiola", 65), ("mureta", 0)):
-            if nome == "reflexo" and (animar or not luz) or nome == "barco" and animar:
-                continue
-            parado = lambda nome: Transform(pasta + nome + luz + ".webp", crop=(0, 78, 1536, 864), zoom=1.25)
-            plano = parado(nome)
-            if animar:
-                plano = laje_viva(nome, luz, plano, lugar)
-                if nome == "baia":
-                    # A água e o barco por cima do morro e da baía, na mesma distância.
-                    agua = [parado("reflexo")] * bool(luz) + [parado("barco")]
-                    camadas += [ladeira_recuo(plano, z), ladeira_recuo(laje_viva("agua", luz, Fixed(*agua), lugar), z)]
-                    camadas.append(ladeira_recuo(RwSoltas(LAJE_SOLTAS, quadro=(0, 78, 1536), lugar=lugar), z))
-                    continue
-            if curva and nome == "curva":
+        parado = lambda nome: Transform(pasta + nome + luz + ".webp", crop=(0, 78, 1536, 864), zoom=1.25)
+        for z, nomes in ((900, ("ceu",)), (620, ("baia", "reflexo", "barco")), (375, ("cidade",)), (225, ("copas",)),
+                         (115, ("curva",)), (65, ("pontes", "rabiola")), (0, ("mureta",))):
+            planos = [parado(nome) for nome in nomes if luz or nome != "reflexo"]
+            if animar and "baia" in nomes:
+                # A água e o barco por cima do morro e da baía.
+                planos = [laje_viva("baia", luz, planos[0], lugar), laje_viva("agua", luz, Fixed(*planos[1:]), lugar),
+                    RwSoltas(LAJE_SOLTAS, quadro=(0, 78, 1536), lugar=lugar)]
+            elif animar:
+                planos = [laje_viva(nome, luz, plano, lugar) for nome, plano in zip(nomes, planos)]
+            if curva and "curva" in nomes:
                 bento = Fixed(
                     Transform("images/planos/sombra.webp", xysize=(108, 17), pos=(1735, 838), anchor=(0.5, 0.5)),
                     Transform(pasta + "bento.webp", pos=(1735, 837), anchor=(0.5, 1.0)))
-                plano = Fixed(plano, laje_sobe(bento) if movimento else bento)
-            camadas.append(ladeira_recuo(plano, z))
+                planos.append(laje_sobe(bento) if movimento else bento)
+            camadas.append(ladeira_recuo(Fixed(*planos) if len(planos) > 1 else planos[0], z))
 
         if dupla:
             for pessoa, x, y, escala in (("samuel", 220, 960, 0.36), ("yasmin", 560, 1000, 0.39)):
