@@ -68,7 +68,7 @@ init python:
         return cena_olhar_adereco_dd(st, at, "saude_escritorio")
 
 image bg escritorio_chegada_perto = Transform(
-    Fixed("images/bg/planos/escritorio_chegada_fundo.webp", DynamicDisplayable(escritorio_chegada_adereco), xysize=(1920, 1080)),
+    Fixed("bg escritorio_interior_tarde", DynamicDisplayable(escritorio_chegada_adereco), xysize=(1920, 1080)),
     crop=(130, 90, 1371, 771), xysize=(1920, 1080))
 image bg escritorio_interior_noite = bg_cobrir("images/bg/escritorio_interior_noite.png")
 image bg escritorio_interior_vazio = bg_cobrir("images/bg/escritorio_interior_vazio.png")

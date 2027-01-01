@@ -65,6 +65,23 @@ testsuite evo_monitores:
     after testcase:
         $ persistent.vida_movimento = True
 
+    testcase planos_proximos:
+        # As telas das baias ficam no m?vel, em outra camada que a TV.
+        parameter nome = ["escritorio_interior_tarde", "escritorio_chegada_perto", "escritorio_manha_bancada",
+            "escritorio_tarde_bancada", "escritorio_noite_bancada", "compasso_escritorio_chegada",
+            "compasso_escritorio_telas_manha", "compasso_escritorio_telas_tarde", "compasso_escritorio_telas_poente",
+            "compasso_escritorio_telas_noite", "central_atendimento_baia", "central_atendimento_baia_poente"]
+        $ rw_tela_caso = (nome, "janela_carga" if nome.endswith("telas_noite") else "papel")
+        run Jump("rw_telas_cena")
+        pause until "Um monitor."
+        pause 0.5
+        assert eval isinstance(rw_movimento_ativo(), RwTelas) and rw_movimento_ativo().modelos and not rw_movimento_ativo().falhou
+        if eval nome.startswith("central_"):
+            $ rw_movel = rw_vivo(cenario_meio())
+            assert eval isinstance(rw_movel, RwTelas) and ("poente" in rw_movel.arte) == ("poente" in nome)
+            assert eval len(rw_movel.conteudos()[1]) == 2
+        screenshot rw_insp.cap("plano_" + nome)
+
     testcase tudo_tem_quadro:
         $ print("FALTAS", rw_telas_faltas()[:5])
         assert eval not rw_telas_faltas()
