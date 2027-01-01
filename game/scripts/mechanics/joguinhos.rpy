@@ -629,7 +629,8 @@ init -1 python in jogos:
 
         # ------------------------------------------------ dedo, mouse e tecla, em medidas do celular
         def alvo(self, x, y):
-            if x >= W - 92 and y <= 100:
+            largura, altura = (112, 112) if renpy.variant("touch") else (92, 100)
+            if x >= W - largura and y <= altura:
                 return "pausa"
             for b in self.arte.botoes(self):
                 if b.x - 5 <= x <= b.x + b.w + 5 and b.y - 5 <= y <= b.y + b.h + 5:
@@ -1154,7 +1155,7 @@ screen jogos_botao(rot, acao, c, pri=False, h=86, p=28, voz=None, icone=None, fo
             xsize larg
         else:
             xfill True
-        yminimum h
+        yminimum (max(112, h) if renpy.variant("touch") else h)
         action acao
         alt (voz or __(rot))
         default_focus (100 if foco else 0)
@@ -1167,7 +1168,7 @@ screen jogos_botao(rot, acao, c, pri=False, h=86, p=28, voz=None, icone=None, fo
             if icone:
                 add jogos.imagem("comum/i-" + icone) matrixcolor TintMatrix(c.a) zoom (jogos.tam(36) / 56.0) yalign .5
             if rot:
-                text rot style "jogos_b_text" size jogos.tam(p) color c.a yalign .5
+                text rot style "jogos_b_text" size jogos.tam(max(27, p) if renpy.variant("touch") else p) color c.a yalign .5
 
 screen jogos_quadro(titulo, c, dest=False):
     frame:
@@ -1232,14 +1233,14 @@ screen jogos_mensagem(cid, em, falas, c):
 
 screen jogos_topo(titulo, c):
     fixed:
-        ysize 86
+        ysize (112 if renpy.variant("touch") else 86)
         fixed:
             xsize 194
             use jogos_botao(_("Voltar"), Function(jogos.vai, jogos.volta_de()), c, icone="esq", foco=True, nome="jogos_voltar")
         frame:
             style "empty"
             xpos 212
-            xysize (360, 86)
+            xysize (360, 112 if renpy.variant("touch") else 86)
             background jogos.Caixa(c.a, c.a, l=0)
             text titulo style "jogos_t" bold True size 38 color c.b align (.5, .5)
 
@@ -1352,14 +1353,17 @@ screen jogos_app(c):
                                 yalign .5
                                 spacing 6
                                 text jogos.NOMES[x] style "jogos_t" bold True size jogos.tam(32) color c.a
-                                text jogos.meu(x) style "jogos_t" size jogos.tam(26) color c.a
-                                text (__("Convite: %s, semana %s") % (jogos.nome(jogos.convite(x)[0]), jogos.COMECO[x])) style "jogos_t" size jogos.tam(26) color c.a
+                                text jogos.meu(x) style "jogos_t" size jogos.tam(27 if renpy.variant("touch") else 26) color c.a
+                                text (__("Convite: %s, semana %s") % (jogos.nome(jogos.convite(x)[0]), jogos.COMECO[x])) style "jogos_t" size jogos.tam(27 if renpy.variant("touch") else 26) color c.a
                 if not jogos.lista():
                     text _("Nenhum jogo por enquanto. Quando alguém mandar um, ele aparece aqui.") style "jogos_t" size jogos.tam(28) color c.a textalign .5 xalign .5
                 use jogos_botao(_("Fechar"), Function(jogos.fecha), c, nome="jogos_fechar", foco=not jogos.lista())
 
 screen jogos_capa(j, c, parceiro, pausa, uma, direto):
     $ par = parceiro or jogos.dupla()
+    $ toque = renpy.variant("touch")
+    $ altura = 112 if toque else 86
+    $ som = 120 if jogos.grande() else 142
     add jogos.Caixa(c.a, c.a, raio=30, l=0)
     add jogos.Parado("capa", j, par)
     frame:
@@ -1368,37 +1372,43 @@ screen jogos_capa(j, c, parceiro, pausa, uma, direto):
         padding (22, 7, 22, 9)
         xalign .5
         ypos dict(frescobol=312, pombo=384, louca=276)[j]
-        text jogos.frase_capa(j) style "jogos_t" bold True size jogos.tam(26) color c.b
+        text jogos.frase_capa(j) style "jogos_t" bold True size jogos.tam(27 if renpy.variant("touch") else 26) color c.b
     vbox:
         xpos 20
         xsize 572
         yalign 1.0
         yoffset -20
-        spacing 12
+        spacing (6 if toque else 12)
         if j == "frescobol" and not jogos.acabou():
             $ tres, f, n = jogos.lista_parceiros()
             hbox:
                 xalign .5
                 spacing 10
-                if n > 1 and not parceiro:
+                if not toque and n > 1 and not parceiro:
                     use jogos_botao("", Function(jogos.folha, -1) if f else None, c, h=58, icone="esq", larg=72, voz=_("Pessoas anteriores"), nome="jogos_antes")
                 frame:
                     style "empty"
                     yalign .5
                     background jogos.Caixa(c.a, c.a, raio=18, l=0)
-                    padding (18, 6, 18, 8)
-                    text jogos.PARCEIRO[par][1] style "jogos_t" size jogos.tam(25) color c.b xmaximum 372 textalign .5
-                if n > 1 and not parceiro:
+                    padding ((6, 4) if toque else (18, 6, 18, 8))
+                    text jogos.PARCEIRO[par][1] style "jogos_t" size jogos.tam(27 if toque else 25) color c.b xmaximum (560 if toque else 372) textalign .5
+                if not toque and n > 1 and not parceiro:
                     use jogos_botao("", Function(jogos.folha, 1) if f < n - 1 else None, c, h=58, icone="dir", larg=72, voz=_("Mais pessoas"), nome="jogos_depois")
             if not parceiro:
-                grid 3 1:
+                $ setas = toque and n > 1
+                $ foto_larg, foto_alt = (102 if setas else 174, 56 if toque else 96)
+                grid (5 if setas else 3) 1:
                     xfill True
-                    spacing 10
+                    spacing (3 if setas else 10)
+                    if setas:
+                        use jogos_botao("", Function(jogos.folha, -1) if f else None, c, icone="esq", larg=112, voz=_("Pessoas anteriores"), nome="jogos_antes")
                     for k, cid in enumerate(tres):
                         button:
                             style "empty"
                             id ("jogos_par_" + cid)
                             padding (5, 5, 5, 8)
+                            if toque:
+                                yminimum 112
                             xfill True
                             background jogos.Caixa(c.c if cid == par else c.e, c.a)
                             hover_background jogos.Caixa("#ffe9b8", c.a, anel=True)
@@ -1407,26 +1417,34 @@ screen jogos_capa(j, c, parceiro, pausa, uma, direto):
                             vbox:
                                 spacing 4
                                 fixed:
-                                    xysize (174, 96)
+                                    xysize (foto_larg, foto_alt)
                                     add Solid(("#bfe3dc", "#ffd9a0", "#ffc1ac")[k])
-                                    add jogos.foto(cid, 174, 96)
-                                text (("✓ " if cid == par else "") + jogos.nome(cid)) style "jogos_t" bold True size jogos.tam(25) color c.a xalign .5
+                                    add jogos.foto(cid, 102 if toque else 174, foto_alt) xalign .5
+                                    if toque and cid == par:
+                                        text "✓" style "jogos_t" bold True size 30 color "#fff" outlines [(2, c.a)]
+                                if toque:
+                                    $ nome = jogos.nome(cid)
+                                    text nome style "jogos_t" bold True size 31 color c.a xalign .5 layout "nobreak" at app_aperta(min(1.0, foto_larg / max(1, jogos.largura(nome, 31))))
+                                else:
+                                    text (("✓ " if cid == par else "") + jogos.nome(cid)) style "jogos_t" bold True size jogos.tam(25) color c.a xalign .5
                     for k in range(3 - len(tres)):
                         null
+                    if setas:
+                        use jogos_botao("", Function(jogos.folha, 1) if f < n - 1 else None, c, icone="dir", larg=112, voz=_("Mais pessoas"), nome="jogos_depois")
         if jogos.acabou():
             use jogos_botao(_("Continuar") if uma else _("Voltar ao trabalho"), Function(jogos.fecha), c, pri=True, foco=True, nome="jogos_sair")
         else:
             use jogos_jogar(c, foco=True)
         hbox:
-            spacing 10
+            spacing (4 if toque else 10)
             if direto:
-                use jogos_botao("", Function(jogos.fecha), c, icone="esq", larg=86, voz=_("Agora não"), nome="jogos_voltar")
+                use jogos_botao("", Function(jogos.fecha), c, icone="esq", larg=altura, voz=_("Agora não"), nome="jogos_voltar")
             else:
-                use jogos_botao("", Function(jogos.sai, "app"), c, icone="esq", larg=86, voz=_("Voltar aos Joguinhos"), nome="jogos_voltar")
+                use jogos_botao("", Function(jogos.sai, "app"), c, icone="esq", larg=altura, voz=_("Voltar aos Joguinhos"), nome="jogos_voltar")
             use jogos_botao(_("Níveis"), Function(jogos.vai, "niveis"), c, p=25, larg=140, nome="jogos_niveis")
             use jogos_botao(_("Recordes"), Function(jogos.vai, "recordes"), c, p=25, larg=(196 if jogos.grande() else 174), nome="jogos_recordes")
             use jogos_botao("" if jogos.grande() else _("Som") if jogos_som else _("Mudo"), Function(jogos.troca_som), c, p=25, icone="som" if jogos_som else "mudo",
-                larg=(120 if jogos.grande() else 142), voz=_("Som ligado. Desligar") if jogos_som else _("Som desligado. Ligar"), nome="jogos_som")
+                larg=(som - 8 if toque else som), voz=_("Som ligado. Desligar") if jogos_som else _("Som desligado. Ligar"), nome="jogos_som")
 
 screen jogos_pausa(c):
     add jogos.Caixa(c.a, c.a, raio=30, l=0)
@@ -1510,7 +1528,7 @@ screen jogos_niveis(j, c):
         spacing 14
         use jogos_topo(_("Níveis"), c)
         viewport:
-            ysize (880 if jogos.acabou() else 782)
+            ysize ((880 if jogos.acabou() else 782) - (52 if renpy.variant("touch") else 0))
             mousewheel True
             draggable True
             pagekeys True
@@ -1556,7 +1574,7 @@ screen jogos_recordes(j, c):
         spacing 14
         use jogos_topo(_("Recordes"), c)
         viewport:
-            ysize (880 if jogos.acabou() else 782)
+            ysize ((880 if jogos.acabou() else 782) - (52 if renpy.variant("touch") else 0))
             mousewheel True
             draggable True
             pagekeys True

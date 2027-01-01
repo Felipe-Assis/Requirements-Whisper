@@ -233,7 +233,8 @@ init python in jogos:
             l = [botao("troca", 16, 172, solto=True)]
             if m.modo != "calma":
                 return l + [botao("acao", 206, 390, __("Soltar"), pri=True)]
-            return l + [botao("esq", 200, 92, icone="i-esq"), botao("acao", 304, 188, __("Soltar"), pri=True, p=31), botao("dir", 504, 92, icone="i-dir")]
+            seta = 102 if renpy.variant("touch") else 92
+            return l + [botao("esq", 200, seta, icone="i-esq"), botao("acao", 212 + seta, 372 - 2 * seta, __("Soltar"), pri=True, p=31), botao("dir", 596 - seta, seta, icone="i-dir")]
 
         def motivo(self, J):
             return __("A visita chegou. %s de pé.") % J.de_pe if J.motivo == "visita" else __("Três quebras. A visita que lute.")
@@ -479,10 +480,11 @@ init python in jogos:
         def placar(self, g, m):
             J, T = m.J, m.T
             quem, meta = dono_720()
+            toque = renpy.variant("touch")
             g.txt(str(J.pts), 18, 56, 46, "#fff3dc", al=0, maximo=205)
-            g.txt(__("Passou o %s!") % quem if J.pts > meta else __("%s fez %s") % (quem, meta), 18, 92, 26, "#ffc24b" if J.pts > meta else "#b9d8d4", al=0, maximo=205)
+            g.txt(__("Passou o %s!") % quem if J.pts > meta else __("%s fez %s") % (quem, meta), 18, 92, 26, "#ffc24b" if J.pts > meta else "#b9d8d4", al=0, maximo=188 if toque else 205)
             # A visita anda até a porta.
-            a, z = 236, 436
+            a, z = (226, 396) if toque else (236, 436)
             tempo = J.modo == "tempo"
             f = 1 - J.rel / float(regras.L["TEMPO"]) if tempo else 1 - J.falta / float(regras.L["PECAS"])
             x = a + (z - a - 30) * f
@@ -499,10 +501,11 @@ init python in jogos:
                 t = (__("Tá chegando! %s") if fim else __("%s s")) % int(math.ceil(J.rel))
             else:
                 t = __("faltam %s") % J.falta
-            g.txt(t, (a + z) / 2.0, 95, 26, "#ffc24b" if fim else "#b9d8d4", maximo=206)
+            g.txt(t, (a + z) / 2.0, 95, 27 if toque else 26, "#ffc24b" if fim else "#b9d8d4", maximo=164 if toque else 206)
+            centro = 469 if toque else 489
             for i in range(3):
-                g.img("louca/quebra-%d" % (i < J.quebrou), 462 + i * 27, 42)
-            g.txt(__("quebras"), 489, 92, 24, "#b9d8d4", maximo=84)
+                g.img("louca/quebra-%d" % (i < J.quebrou), centro + (i - 1) * 27, 42)
+            g.txt(__("quebras"), centro, 92, 27 if toque else 24, "#b9d8d4", maximo=114 if toque else 84)
             on = "troca" in m.alvos.values()
             g.caixa(16, 864, 172, 126, 16, "#3b5a60" if on else "#24454b", "#b9d8d4", 3)
             q = regras.LOUCA[J.guard]
