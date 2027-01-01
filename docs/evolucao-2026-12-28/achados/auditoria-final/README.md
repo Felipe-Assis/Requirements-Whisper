@@ -153,3 +153,5 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | As 63 janelas paradas e mais onze (`janelas/relatorio.md`, `janelas-b/relatorio.md`): 80 sobreposições olhadas, só a folha se desloca; lista de pendentes vazia | na junção em `b9771cea` |
 | 01/01/2027 | `favores_campanha` inteira: 33 histórias completas e três jantares, 36 de 36, em duas horas | agora aceita `RW_PARTE`; em quatro partes, perto de meia hora |
 | 01/01/2027 | O conferidor de consistência não conhecia os cenários registrados por Python | corrigido; zero achados em 480 fontes |
+| 01/01/2027 | Cobertura das suítes fora dos lotes (`cobertura/relatorio.md`): as falhas eram testes desatualizados por mudanças aprovadas (Joice sentada na orla, roupa de passeio da Nina, passagens das viagens, gestos do Rafael, pausa dramática); nenhuma perda no jogo | na junção em `08a1e4f23`; cada troca cita o commit da mudança |
+| 01/01/2027 | Viagens pela cidade sorteiam entre artes vivas e 17 quadros antigos, alguns parados (`pedidos/viagens.md`) | com a frente das janelas: medir, dar vida e criar teste que reprove quadro parado |
