@@ -532,7 +532,7 @@ screen portal_confirmacao(rota):
                                 id ("portal_motivo_" + m[0])
                                 default_focus (m[0] == (motivo or MOTIVOS_ESTAGIO[0])[0])
                                 selected (motivo_estagio == m[0])
-                                action SetVariable("motivo_estagio", m[0])
+                                action [SetVariable("motivo_estagio", m[0]), Function(rw_audio_sfx, "typing_application", 1.0)]
             hbox:
                 spacing 24
                 xalign 1.0

@@ -118,8 +118,19 @@ testsuite evo_cenas:
         pause 1.6
         $ rw_cena_poente = sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
         screenshot rw_insp.cap("poente_%s" % fundo)
-        $ print("POENTE", fundo, rw_cena_dia, rw_cena_poente)
         assert eval rw_cena_dia > 20 and rw_cena_poente > rw_cena_dia * .4
+        # Carregar devolve as variáveis ao começo da fala: as medidas esperam fora do jogo.
+        $ renpy._rw_cena_horas = (rw_cena_dia, rw_cena_poente)
+        run FileSave("rw_cena_poente", confirm=False)
+        pause 0.3
+        run FileLoad("rw_cena_poente", confirm=False)
+        pause until "Uma cena."
+        pause 1.0
+        $ rw_cena_a = rw_vivo_pontos()
+        pause 1.6
+        $ rw_cena_carga = sum(rw_cena_a[p] != c for p, c in rw_vivo_pontos().items())
+        $ print("POENTE", fundo, renpy._rw_cena_horas, rw_cena_carga)
+        assert eval rw_cena_carga > renpy._rw_cena_horas[0] * .4
 
     testcase a_camera_nao_apaga_o_movimento:
         # A câmera 2.5D troca o móvel da frente e o fundo do quarto: luz, vapor, folha e cortina continuam.

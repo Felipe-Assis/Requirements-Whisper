@@ -41,6 +41,9 @@ init python:
             outra = RW_TELAS["artes"][arte.replace("_poente", "_dia" if arte.startswith("farol_") else "_tarde")]
             if any(RW_TELAS["artes"][arte][k] != outra[k] for k in ("cena", "tamanho", "recorte", "telas")):
                 faltas.append(("telas", arte))
+        for arte in RW_TELAS["artes"]:
+            tela = RwTelas(arte, Null())
+            faltas.extend(("mapa de luz", mapa) for mapa in [tela.mapa("k")] + tela.mapas() if not renpy.loadable(mapa))
         return faltas
 
 testsuite fachadas_progresso:

@@ -424,7 +424,7 @@ label ligacao_edson_s7:
     if not ligacao_falta("edson_s7"):
         return
     $ time_at_least(11, 50)
-    scene expression bg_cobrir("images/bg/transicao_elevador.png") as bg
+    $ cenario_mostrar("images/bg/transicao_elevador.png", bg_cobrir)
     show co_qualidade neutral at corp_pos(620, 0.58)
     show co_dev neutral at corp_pos(1300, 0.58)
     with fade

@@ -180,7 +180,7 @@ label scene_15_aniversario_surpresa:
 
     # Em casa, a equipe volta a poder escrever.
     $ set_available('all')
-    scene expression interior_exploracao_fundo("quarto") as bg
+    $ cenario_mostrar(interior_exploracao_fundo("quarto"))
     with fade
     "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}" id scene_15_aniversario_surpresa_b64932b0
     $ conversa_entregar("grupo_saude", "sa_s4_foto", "developer_requirements", __("Achei a hora do susto! Olhem só a mão no peito."), foto="images/cgs/s4.png")

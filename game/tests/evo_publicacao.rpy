@@ -55,7 +55,7 @@ testsuite evo_publicacao:
         run Jump("st_17_testes_seguranca")
         pause until eval rw_publicacao.em("Fim da Semana 7") is not None
         assert eval st_bug_adiado == (escolha == "Tento resolver por conta própria")
-        assert eval rw_publicacao.em("Ainda tem gente online") is False and rw_publicacao.em("Fim da Semana 7") is True
+        assert eval rw_publicacao.em("Na faculdade, você estudou a LGPD") is False and rw_publicacao.em("Fim da Semana 7") is True
 
     testcase granago_no_ar:
         parameter (conta, trecho) = [(True, "Às 16h, a loja do Google aprova"), (False, "Davi termina o ajuste no fim da tarde")]
