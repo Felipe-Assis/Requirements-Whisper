@@ -849,6 +849,9 @@ testsuite evo_aplicativos:
         pause 0.1
         click id "portal_trocar"
         pause 0.1
+        if eval renpy.variant("touch"):
+            # Um botão parcialmente escondido ainda aceita o clique do executor.
+            assert eval all(any(f.widget is renpy.get_widget("app_portal", "portal_senha_" + s[0]) and f.h >= 112 for f in renpy.display.focus.focus_list) for s in PORTAL_SENHAS)
         click id "portal_senha_igual"
         pause 0.1
         assert eval portal_senha is None
