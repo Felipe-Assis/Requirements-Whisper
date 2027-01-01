@@ -206,6 +206,8 @@ def main():
         sources = prepare_images(project, images, args.reuse_media)
         # Use the game's existing artwork for the HTML loader as well.
         shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
+        # Sem isto, quem instala o jogo pelo navegador recebe o ícone padrão do Ren'Py.
+        shutil.copy2(repo / 'game/gui/window_icon.png', project / 'web-icon.png')
         print('PNG/WebP payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
         compact_sounds(project)
         progressive_rules(project, images)
