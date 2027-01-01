@@ -1,0 +1,105 @@
+[
+  {
+    "id": "co_legado_serious",
+    "prompt": "Precise local illustration edit. Return image 1 unchanged except the man's hand on the viewer's RIGHT and his coffee mug. Same 5:4 transparent torso crop, exact framing. Replace that pointing hand and dangling tilted cup with the anatomically correct firm handle grip shown on the LEFT of image 2. The foreground arm still crosses horizontally left-to-right on top of his other folded arm. At the SAME wrist position curl all four fingers around the handle in a compact fist, thumb over the top of the handle. No finger touches the rim. Upright white mug immediately right of fist, handle on its left, horizontal thin navy stripe, a narrow level ellipse of coffee. Raise the cup so it is supported against the opposite arm by his elbow. Body of mug about 16% of image width and 24% of image height. Restore vest and its outer edge behind old cup. Keep both elbows, other hand, sleeves, pocket, glasses, line weight, colors, subtle paper shading unchanged. Image 3 is style reference only. Transparent outside, no text.",
+    "refs": [
+      "game/images/characters/co_legado/serious.png",
+      "game/images/characters/co_legado/neutral.png",
+      "docs/arte/referencias/estilo-c-emily.png"
+    ],
+    "origem": "Codex imagegen integrado em 01/01/2027. Originais em f424cd21d.",
+    "recortes_xywh": [
+      [
+        315,
+        300,
+        500,
+        400
+      ],
+      [
+        300,
+        383,
+        350,
+        270
+      ],
+      null
+    ],
+    "referencias_px": [
+      [
+        1250,
+        1000
+      ],
+      [
+        700,
+        540
+      ],
+      [
+        683,
+        1024
+      ]
+    ],
+    "composicao": "Alinhar a pega ao punho e ao antebraço de baixo. Conservar a manga, fechar o vão da asa com o fundo do braço e recompor o colete atrás da antiga caneca. Aplicar só a máscara local sobre o original. Preservar RGBA fora de x=551..718, y=416..655.",
+    "saida": "game/images/characters/co_legado/serious.png"
+  },
+  {
+    "id": "quarto_fim_do_dia",
+    "prompt": "Make a single wide transparent prop sheet for a hand-painted visual novel. Exactly two isolated objects side by side with generous transparent separation, each occupying its own half. Match the dimensional painted rendering of image 1 (bedside table) and 2 (bedroom at night), subtle tooth of paper and delicate brown contours like style reference 3. LEFT HALF: repaint the plain ivory ceramic coffee mug of image 4, right handle, sitting upright, seen slightly from above, rim ellipse height 19 percent of width, thin warm edge and dark coffee within. Very warm amber reflected lamp light from left, deep muted cool shadows on right with a thin blue moonlight rim from right. Include a short soft translucent brown contact shadow extending to right along tabletop, darkest just under the foot. RIGHT HALF: small square faded ochre sticky note stuck to a vertical wall in the dim blue light above the study desk. Slightly tilted, a gently curling lower right corner, subtle paper texture, three short irregular dark ink scribbles implying writing, no legible text, tiny soft dark translucent shadow behind lower edge and curled corner. Render as real props in this room, no white sticker border, no flat icons. Transparent background absolutely everywhere else including inside handle, no tabletop, no wall, no other objects, no frame or labels.",
+    "refs": [
+      "game/images/evolucao/quarto/quarto_noite_base.png",
+      "game/images/evolucao/quarto/quarto_noite_base.png",
+      "docs/arte/referencias/estilo-c-escritorio.png",
+      "game/images/evolucao/portfolio/caneca.webp"
+    ],
+    "origem": "Codex imagegen integrado em 01/01/2027. Referências em f424cd21d. A primeira é um recorte do criado-mudo em [80, 408, 384, 256] (xywh).",
+    "referencias_px": [
+      [
+        768,
+        512
+      ],
+      [
+        850,
+        478
+      ],
+      [
+        850,
+        567
+      ],
+      [
+        320,
+        320
+      ]
+    ],
+    "folha_px": [
+      1860,
+      845
+    ],
+    "composicao": "Recortar cada objeto com a sombra translúcida e reduzir com Lanczos para WebP sem perdas. A tela usa metade dessas medidas.",
+    "saidas": [
+      {
+        "arquivo": "game/images/evolucao/quarto/caneca_noite.webp",
+        "xywh": [
+          164,
+          90,
+          732,
+          694
+        ],
+        "px": [
+          108,
+          102
+        ]
+      },
+      {
+        "arquivo": "game/images/evolucao/quarto/bilhete_noite.webp",
+        "xywh": [
+          1175,
+          161,
+          525,
+          515
+        ],
+        "px": [
+          140,
+          138
+        ]
+      }
+    ]
+  }
+]
