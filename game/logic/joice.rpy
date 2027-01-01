@@ -130,7 +130,7 @@ init python:
         if not store.joice_conhecida:
             return _("Um encontro possível no campus")
         fatos = joice_fatos_compartilhados()
-        return (_("Conversa compartilhada · {tema}").format(tema=__(fatos[-1]["titulo"]))
+        return (__("Conversa compartilhada · {tema}").format(tema=__(fatos[-1]["titulo"]))
                 if fatos else _("Amizade, criação e vida no campus"))
 
     def joice_chat_resposta(mensagem):
@@ -147,8 +147,8 @@ init python:
         if any(p in texto for p in ("interface", "tela", "design", "visual")):
             previa = joice_previa_memoria()
             if previa:
-                return _("Na revisão {revisao} que você me mostrou, comentei: {comentario} Você chegou a mudar alguma coisa depois?").format(
-                    revisao=previa["revisao"], comentario=previa["comentario"])
+                return __("Na revisão {revisao} que você me mostrou, comentei: {comentario} Você chegou a mudar alguma coisa depois?").format(
+                    revisao=previa["revisao"], comentario=__(previa["comentario"]))
             return _("Quero ver como está ficando. Quando a gente se encontrar, você pode me mostrar a tela e contar o que quer destacar.")
         if any(p in texto for p in ("casa", "visita", "onde", "encontr")):
             local = joice_local(store.im_semana_atual)
@@ -158,7 +158,7 @@ init python:
         if any(p in texto for p in ("projeto", "teste", "trabalho", "requis", "estág", "estag")):
             fatos = joice_fatos_compartilhados()
             if fatos:
-                return _("Você me contou sobre ‘{tema}’. Como ficou isso para você? Se quiser, me conta o que a equipe achou também.").format(tema=__(fatos[-1]["titulo"]))
+                return __("Você me contou sobre ‘{tema}’. Como ficou isso para você? Se quiser, me conta o que a equipe achou também.").format(tema=__(fatos[-1]["titulo"]))
             return _("Você ainda não me contou o que aconteceu nesse projeto. Me conta por alto; fiquei curiosa.")
         if any(p in texto for p in ("cans", "trist", "medo", "preocup", "difícil", "dificil")):
             return _("Estou aqui. Quer me contar o que pegou, ou prefere falar de outra coisa um pouco?")

@@ -970,8 +970,23 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_a20cefa7",
-      "current_id": "scene_1_quarto_a20cefa7",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2027-01-01",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_a20cefa7"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A pausa da abertura deixou de ser uma fala no roteiro atual.",
+          "prova": "O esqueleto de scene_1_quarto.rpy exportado pelo Ren’Py 8.5.3 em ed5f538b não contém o identificador."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_a20cefa7",
+      "reason": "A pausa da abertura deixou de ser uma fala no roteiro atual."
     },
     {
       "path": "story/act1_descoberta/scene_2_escritorio.rpy",
@@ -6638,5 +6653,1855 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files. Em 2026-12-24, a revisão de naturalidade dos diálogos trocou o ID de 15 blocos mantidos; o histórico de cada entrada guarda o anterior. Em 2026-12-30, 14 falas de lição do fim da semana, removidas na revisão das três rotas, foram arquivadas."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files. Em 2026-12-24, a revisão de naturalidade dos diálogos trocou o ID de 15 blocos mantidos; o histórico de cada entrada guarda o anterior. Em 2026-12-30, 14 falas de lição do fim da semana, removidas na revisão das três rotas, foram arquivadas.",
+  "archived_translations": {
+    "cartaz_sopa_1ec201f3": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_1ec201f3:\r\n    # favor_guto \"(mensagem) Blz, a gente se vira. Quinta tem sopa, hein\"\r\n    favor_guto \"(message) Okay, we'll figure it out. Soup on Thursday, remember\"\r\n"
+    },
+    "cartaz_sopa_9f05c015": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_9f05c015:\r\n    # favor_guto \"(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅\"\r\n    favor_guto \"(message) Hey! Made the soup poster. Come see it in the kitchen? Need a second pair of eyes 😅\"\r\n"
+    },
+    "cartaz_sopa_convite_rafa_27e53b50": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_convite_rafa_27e53b50:\r\n    # npc_roommate \"(mensagem) Eu disse q tava bom e ele não acreditou\"\r\n    npc_roommate \"(message) I said it looked good and he didn't believe me\"\r\n"
+    },
+    "cartaz_sopa_convite_rafa_7060c35b": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_convite_rafa_7060c35b:\r\n    # npc_roommate \"(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz\"\r\n    npc_roommate \"(message) Hey, come down to the kitchen. Guto, the guy who makes soup on Thursdays, wants a second opinion on a poster\"\r\n"
+    },
+    "cartaz_sopa_convite_rafa_71998e45": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_convite_rafa_71998e45:\r\n    # npc_roommate \"(mensagem) Blz. Então ele vai ter q acreditar em mim\"\r\n    npc_roommate \"(message) Okay. Guess he'll have to believe me then\"\r\n"
+    },
+    "cartaz_sopa_cozinha_a0c4da36": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_cozinha_a0c4da36:\r\n    # favor_guto \"Oi! Foi o Rafa que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer.\"\r\n    favor_guto \"Hi! Rafa invited you, right? I'm Guto. I make the Thursday soup here in the kitchen, for whoever shows up.\"\r\n"
+    },
+    "cartaz_sopa_cozinha_a4c49ed3": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_cozinha_a4c49ed3:\r\n    # joice \"(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí\"\r\n    joice \"(message) Hey, you explained this time lol. Wait. Is that my leaf?? On my way\"\r\n"
+    },
+    "cartaz_sopa_cozinha_b9c145ea": {
+      "path": "story/cartaz_sopa.rpy",
+      "source": "translate english cartaz_sopa_cozinha_b9c145ea:\r\n    # \"{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}\"\r\n    \"{i}You write that Guto made a poster and there's something she needs to see.{/i}\"\r\n"
+    },
+    "cidade_oficina_0aa430e2": {
+      "path": "story/interiores/cidade_aberta.rpy",
+      "source": "translate english cidade_oficina_0aa430e2:\r\n    # developer_quality \"Uma pergunta concreta assim ajuda a não encher o cartaz com a resposta errada.\"\r\n    developer_quality \"A specific question like that helps us not fill the poster with the wrong answer.\"\r\n"
+    },
+    "co_02_ciclo_legado_06d66705": {
+      "path": "story/rota_corporativo/co_02_ciclo_legado.rpy",
+      "source": "translate english co_02_ciclo_legado_06d66705:\r\n    # co_qualidade \"Agora a minha parte. Aqui a gente usa o ITIL, um conjunto de boas práticas para operar serviços de TI. Inteiro, não. Só o pedaço útil.\"\r\n    co_qualidade \"Now my part. Here we use ITIL, a set of good practices for running IT services. Not all of it. Just the useful bit.\"\r\n"
+    },
+    "co_02_ciclo_legado_58d22a33": {
+      "path": "story/rota_corporativo/co_02_ciclo_legado.rpy",
+      "source": "translate english co_02_ciclo_legado_58d22a33:\r\n    # co_qualidade \"Eram só três linhas. Ser pequena no código não quer dizer que o efeito é pequeno.\"\r\n    co_qualidade \"It was only three lines. Being small in the code doesn't mean the effect is small.\"\r\n"
+    },
+    "co_03_casa_sem1_6320f3ac": {
+      "path": "story/rota_corporativo/co_03_casa_sem1.rpy",
+      "source": "translate english co_03_casa_sem1_6320f3ac:\r\n    # \"Fim da Semana 1\"\r\n    \"End of Week 1\"\r\n"
+    },
+    "co_04_preparacao_6e477e74": {
+      "path": "story/rota_corporativo/co_04_preparacao.rpy",
+      "source": "translate english co_04_preparacao_6e477e74:\r\n    # co_legado \"Era para ser provisória. Aqui, o provisório dura onze anos.\"\r\n    co_legado \"It was supposed to be temporary. Around here, temporary lasts eleven years.\"\r\n"
+    },
+    "co_04_preparacao_78ace830": {
+      "path": "story/rota_corporativo/co_04_preparacao.rpy",
+      "source": "translate english co_04_preparacao_78ace830:\r\n    # co_legado \"Leva o dado das 72 horas. Pergunta difícil fica mais fácil de fazer com um número na mão.\"\r\n    co_legado \"Bring the 72-hour figure. A hard question is easier to ask with a number in your hand.\"\r\n"
+    },
+    "co_04_preparacao_94febaa5": {
+      "path": "story/rota_corporativo/co_04_preparacao.rpy",
+      "source": "translate english co_04_preparacao_94febaa5:\r\n    # co_mentora \"Até lá, a gente precisa descobrir o que o sistema faz de verdade. Com legado, a preparação começa por aí.\"\r\n    co_mentora \"Until then, we need to find out what the system really does. With legacy, that's where the preparation starts.\"\r\n"
+    },
+    "co_04_preparacao_dce155ad": {
+      "path": "story/rota_corporativo/co_04_preparacao.rpy",
+      "source": "translate english co_04_preparacao_dce155ad:\r\n    # co_mentora \"Bom dia! Vamos por partes: primeiro a gente lê, depois conversa.\"\r\n    co_mentora \"Good morning! One thing at a time: first we read, then we talk.\"\r\n"
+    },
+    "co_04_preparacao_f0dbb516": {
+      "path": "story/rota_corporativo/co_04_preparacao.rpy",
+      "source": "translate english co_04_preparacao_f0dbb516:\r\n    # co_mentora \"Boa, é cruzando que aparece. Cada fonte mostra um pedaço, e quando duas discordam a gente já tem uma pergunta boa para a entrevista.\"\r\n    co_mentora \"Good, cross-checking is how it shows up. Each source shows a piece, and when two disagree we've already got a good question for the interview.\"\r\n"
+    },
+    "co_05_entrevista_0c24968d": {
+      "path": "story/rota_corporativo/co_05_entrevista.rpy",
+      "source": "translate english co_05_entrevista_0c24968d:\r\n    # co_mentora \"Boa. Quando a pessoa conta um episódio, já aparece quem sofre, o que acontece e quanto custa.\"\r\n    co_mentora \"Good. When someone tells you about an episode, you see right away who suffers, what happens and how much it costs.\"\r\n"
+    },
+    "co_05_entrevista_3ff16c4c": {
+      "path": "story/rota_corporativo/co_05_entrevista.rpy",
+      "source": "translate english co_05_entrevista_3ff16c4c:\r\n    # co_mentora \"\\\"Fácil\\\" é como ele quer se sentir. Falta saber o que ele precisa conseguir fazer.\"\r\n    co_mentora \"\\\"Easy\\\" is how he wants to feel. We still need to know what he has to be able to do.\"\r\n"
+    },
+    "co_05_entrevista_afb7823b": {
+      "path": "story/rota_corporativo/co_05_entrevista.rpy",
+      "source": "translate english co_05_entrevista_afb7823b:\r\n    # co_mentora \"Aí o que o [NOME_CO_SOLICITANTE] precisa some do registro, as ligações continuam, e o projeto perde o motivo de existir.\"\r\n    co_mentora \"Then what [NOME_CO_SOLICITANTE] needs disappears from the record, the calls keep coming, and the project loses its reason to exist.\"\r\n"
+    },
+    "co_05_entrevista_d0971a9e": {
+      "path": "story/rota_corporativo/co_05_entrevista.rpy",
+      "source": "translate english co_05_entrevista_d0971a9e:\r\n    # co_mentora \"Desse jeito o documento fica com uma regra contradizendo a outra, e quem vai decidir é alguém que não conhece a central. Na inspeção, isso volta mais caro.\"\r\n    co_mentora \"That way the document ends up with one rule contradicting the other, and the one who'll decide is someone who doesn't know the service desk. At the inspection, that comes back more expensive.\"\r\n"
+    },
+    "co_05_entrevista_ddfc262c": {
+      "path": "story/rota_corporativo/co_05_entrevista.rpy",
+      "source": "translate english co_05_entrevista_ddfc262c:\r\n    # co_mentora \"Olha o que a gente leva daqui: um caso de verdade, o que ele quer dizer com \\\"fácil\\\" e os dois de acordo por causa de um número. Bela manhã!\"\r\n    co_mentora \"Look at what we're taking from here: a real case, what he means by \\\"easy\\\" and the two of them agreeing because of a number. What a nice morning!\"\r\n"
+    },
+    "co_06_avaliacao_81550269": {
+      "path": "story/rota_corporativo/co_06_avaliacao.rpy",
+      "source": "translate english co_06_avaliacao_81550269:\r\n    # co_qualidade \"Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir.\"\r\n    co_qualidade \"Exactly. Nobody's going to click on that on a screen. It's a fence around how we're allowed to build.\"\r\n"
+    },
+    "co_06_avaliacao_bfbc1e3a": {
+      "path": "story/rota_corporativo/co_06_avaliacao.rpy",
+      "source": "translate english co_06_avaliacao_bfbc1e3a:\r\n    # co_mentora \"Vamos por partes. Antes do que a gente ouviu ontem, eu quero falar do que você fez.\"\r\n    co_mentora \"One thing at a time. Before what we heard yesterday, I want to talk about what you did.\"\r\n"
+    },
+    "co_06_avaliacao_e1eea546": {
+      "path": "story/rota_corporativo/co_06_avaliacao.rpy",
+      "source": "translate english co_06_avaliacao_e1eea546:\r\n    # co_mentora \"No conflito eu dei uma força, e você chegou no que os dois queriam evitar. Guarda essa: quando os dois aceitam o mesmo dado, a briga acalma.\"\r\n    co_mentora \"In the conflict I gave you a hand, and you got to what they both wanted to avoid. Remember this one: when both sides accept the same figure, the fight calms down.\"\r\n"
+    },
+    "co_07_cafe_c160f665": {
+      "path": "story/rota_corporativo/co_07_cafe.rpy",
+      "source": "translate english co_07_cafe_c160f665:\r\n    # co_legado \"Ah, aí eu conto a história da Tia Neide inteira. Em 2009, o servidor do SGC caía todo dia, às três da tarde.\"\r\n    co_legado \"Ah, then I'll tell you the whole story of Tia Neide. In 2009, the SGC server went down every day, at three in the afternoon.\"\r\n"
+    },
+    "co_08_casa_sem2_0f62120b": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_0f62120b:\r\n    # \"Fim da Semana 2\\n\\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como.\"\r\n    \"End of Week 2\\n\\n[NOME_CO_SOLICITANTE] called three times about the same ticket. By the third, it was already resolved, and nobody had written how.\"\r\n"
+    },
+    "co_08_casa_sem2_23636539": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_23636539:\r\n    # co_dev \"(mensagem) kkkk aposto que era isso mesmo. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma\"\r\n    co_dev \"(message) lol bet that's exactly it. I'll send it to the group and see if [NOME_CO_LEGADO] confirms\"\r\n"
+    },
+    "co_08_casa_sem2_2899fbf5": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_2899fbf5:\r\n    # co_dev \"(mensagem) kkkkk exatamente. Só com RFC e escolta armada.\"\r\n    co_dev \"(message) hahaha exactly. Only with an RFC and an armed escort.\"\r\n"
+    },
+    "co_08_casa_sem2_2b324d54": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_2b324d54:\r\n    # co_dev \"(mensagem) Olha o que eu fiz kkk\"\r\n    co_dev \"(message) Look what I made lol\"\r\n"
+    },
+    "co_08_casa_sem2_4c00ce92": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_4c00ce92:\r\n    # co_dev \"(mensagem) Só a plaquinha ainda dá pra mudar. O que eu escrevo nela?\"\r\n    co_dev \"(message) Only the little plaque can still change. What do I write on it?\"\r\n"
+    },
+    "co_08_casa_sem2_f2b055d0": {
+      "path": "story/rota_corporativo/co_08_casa_sem2.rpy",
+      "source": "translate english co_08_casa_sem2_f2b055d0:\r\n    # co_dev \"(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE].\"\r\n    co_dev \"(message) Already sent it to print. On Monday it goes on the wall, next to [NOME_CO_QUALIDADE]'s calendar.\"\r\n"
+    },
+    "co_09_historias_5048872f": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_5048872f:\r\n    # co_mentora \"Agora qualquer pessoa da equipe testa do mesmo jeito. Você chegou lá!\"\r\n    co_mentora \"Now anyone on the team can test it the same way. You got there!\"\r\n"
+    },
+    "co_09_historias_5062f03c": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_5062f03c:\r\n    # co_mentora \"É um objetivo importante, mas não diz o que observar no sistema. Quem for testar vai olhar para onde? Cada pessoa ia aprovar por um motivo diferente.\"\r\n    co_mentora \"It's an important goal, but it doesn't say what to observe in the system. Where's the tester supposed to look? Each person would approve it for a different reason.\"\r\n"
+    },
+    "co_09_historias_644ec66b": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_644ec66b:\r\n    # co_mentora \"Vou anotar para a inspeção de quinta. Hoje a gente não resolve, mas também não deixa sumir.\"\r\n    co_mentora \"I'll note it for Thursday's inspection. We won't solve it today, but we won't let it disappear either.\"\r\n"
+    },
+    "co_09_historias_67b15a69": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_67b15a69:\r\n    # co_mentora \"Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] ia abrir a consulta e ler \\\"Resolvido: Resolvido\\\". É o chamado 48213 de novo, com outra roupa.\"\r\n    co_mentora \"Repeating the status doesn't explain anything. [NOME_CO_SOLICITANTE] would open the lookup and read \\\"Resolved: Resolved\\\". It's ticket 48213 all over again, in different clothes.\"\r\n"
+    },
+    "co_09_historias_735fcb41": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_735fcb41:\r\n    # co_mentora \"Bom dia! Vamos por partes: hoje a gente pega a conversa e transforma em especificação.\"\r\n    co_mentora \"Good morning! One thing at a time: today we take the conversation and turn it into a specification.\"\r\n"
+    },
+    "co_09_historias_80f27778": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_80f27778:\r\n    # co_mentora \"Só que clicar não garante o que o [NOME_CO_SOLICITANTE] vai ver do outro lado. No 48213, alguém também clicou em Resolver.\"\r\n    co_mentora \"But a click doesn't guarantee what [NOME_CO_SOLICITANTE] will see on the other side. On 48213, someone clicked Resolve too.\"\r\n"
+    },
+    "co_09_historias_91ca6b72": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_91ca6b72:\r\n    # co_mentora \"Então fica assim: dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta mostra Resolvido e o texto registrado.\"\r\n    co_mentora \"So it goes like this: given a ticket In progress, when support records the resolution and changes it to Resolved, the lookup shows Resolved and the recorded text.\"\r\n"
+    },
+    "co_09_historias_97021923": {
+      "path": "story/rota_corporativo/co_09_historias.rpy",
+      "source": "translate english co_09_historias_97021923:\r\n    # co_mentora \"Um critério precisa dizer três coisas: de onde a gente parte, o que acontece e o que dá para conferir no fim.\"\r\n    co_mentora \"A criterion needs to say three things: where we start from, what happens and what can be checked at the end.\"\r\n"
+    },
+    "co_10_almoco_8628be79": {
+      "path": "story/rota_corporativo/co_10_almoco.rpy",
+      "source": "translate english co_10_almoco_8628be79:\r\n    # co_mentora \"Primeiro a gente olha o que resolve o problema de quem sofre com ele. Depois, o que cabe no tempo que a equipe tem de verdade.\"\r\n    co_mentora \"First we look at what solves the problem for the people who suffer from it. Then, what fits in the time the team really has.\"\r\n"
+    },
+    "co_11_inspecao_47766ea9": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_47766ea9:\r\n    # co_qualidade \"Aí a pessoa ia ser obrigada a reabrir, e isso não faz sentido. Trocar o verbo não preenche a lacuna: continua sem prazo, sem motivo e sem regra para a solução anterior.\"\r\n    co_qualidade \"Then people would be forced to reopen, and that makes no sense. Changing the verb doesn't fill the gap: there's still no deadline, no reason and no rule for the previous resolution.\"\r\n"
+    },
+    "co_11_inspecao_5af9d6e1": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_5af9d6e1:\r\n    # co_mentora \"Lê de novo como se você fosse testar isso amanhã. O que você ia precisar perguntar antes?\"\r\n    co_mentora \"Read it again as if you were going to test it tomorrow. What would you need to ask first?\"\r\n"
+    },
+    "co_11_inspecao_9df36cb5": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_9df36cb5:\r\n    # co_qualidade \"São essas. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí.\"\r\n    co_qualidade \"Those are the ones. Whatever we leave blank, the person who gets the code will have to decide in a hurry. Write that down.\"\r\n"
+    },
+    "co_11_inspecao_bc2c4ddd": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_bc2c4ddd:\r\n    # co_qualidade \"O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7. Essa diferença só ia aparecer no teste de aceitação, com a tela pronta e a central olhando.\"\r\n    co_qualidade \"[NOME_CO_DEV] would pick 30 days, and [NOME_CO_SUPERVISORA] expects 7. That difference would only show up in the acceptance test, with the screen finished and the service desk watching.\"\r\n"
+    },
+    "co_11_inspecao_d3821a70": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_d3821a70:\r\n    # co_qualidade \"Exato, isso é informação ausente. A frase é curta, parece completa, e deixa quatro perguntas sem resposta.\"\r\n    co_qualidade \"Exactly, that's missing information. The sentence is short, it looks complete, and it leaves four questions unanswered.\"\r\n"
+    },
+    "co_11_inspecao_d6b290db": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_d6b290db:\r\n    # co_qualidade \"Cinco horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo.\"\r\n    co_qualidade \"Five hours, three defects, one rule settled with its owner and one 3D avatar less. A productive day.\"\r\n"
+    },
+    "co_11_inspecao_f225a7a3": {
+      "path": "story/rota_corporativo/co_11_inspecao.rpy",
+      "source": "translate english co_11_inspecao_f225a7a3:\r\n    # co_qualidade \"É cansativo mesmo. Mas um defeito achado no papel custa uma conversa. No código, custa uma RFC.\"\r\n    co_qualidade \"It really is tiring. But a defect found on paper costs a conversation. In the code, it costs an RFC.\"\r\n"
+    },
+    "co_12_casa_sem3_0ec98ab9": {
+      "path": "story/rota_corporativo/co_12_casa_sem3.rpy",
+      "source": "translate english co_12_casa_sem3_0ec98ab9:\r\n    # \"Fim da Semana 3\\n\\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo.\"\r\n    \"End of Week 3\\n\\n[NOME_CO_DEV] is going to spend the weekend designing a new system.\"\r\n"
+    },
+    "co_12_casa_sem3_ecd9acd2": {
+      "path": "story/rota_corporativo/co_12_casa_sem3.rpy",
+      "source": "translate english co_12_casa_sem3_ecd9acd2:\r\n    # co_qualidade \"(mensagem no grupo da equipe) Mais um ponto para a documentação. Coloca com data e nomes, [NOME_CO_LEGADO]. Foto sem legenda daqui a dez anos é mistério.\"\r\n    co_qualidade \"(team chat) Another point for documentation. Add the date and names, [NOME_CO_LEGADO]. Ten years from now a photo without a caption is a mystery.\"\r\n"
+    },
+    "co_13_arquitetura_0a691e08": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_0a691e08:\r\n    # co_qualidade \"Ninguém altera e ninguém apaga. Se tiver erro, corrige com uma linha nova.\"\r\n    co_qualidade \"Nobody changes anything and nobody deletes anything. If there's a mistake, it's corrected with a new row.\"\r\n"
+    },
+    "co_13_arquitetura_26f42395": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_26f42395:\r\n    # co_qualidade \"Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como foi em 2021. O que ela ia precisar mostrar?\"\r\n    co_qualidade \"Think of [NOME_CO_SUPERVISORA] sitting with the internal auditors, like in 2021. What would she need to show?\"\r\n"
+    },
+    "co_13_arquitetura_5f5c01cf": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_5f5c01cf:\r\n    # co_legado \"Em 2017 a gente perdeu três meses de log numa troca de disco, e ninguém percebeu até a auditoria pedir.\"\r\n    co_legado \"In 2017 we lost three months of logs in a disk swap, and nobody noticed until the auditors asked for them.\"\r\n"
+    },
+    "co_13_arquitetura_82cbb6f2": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_82cbb6f2:\r\n    # co_dev \"Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos.\"\r\n    co_dev \"Destination and path, I like it. Then I'll keep the drawing for a few years from now.\"\r\n"
+    },
+    "co_13_arquitetura_89171a9d": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_89171a9d:\r\n    # co_qualidade \"E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar.\"\r\n    co_qualidade \"And that table is SGC's. Touching it needs an RFC, which is exactly what we agreed to avoid.\"\r\n"
+    },
+    "co_13_arquitetura_b664ec17": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_b664ec17:\r\n    # co_qualidade \"Então é uma tabela de histórico só de inclusão, com quem fez, o perfil, quando, a ação, o valor anterior e o novo.\"\r\n    co_qualidade \"So it's an insert-only history table, with who did it, their profile, when, the action, the previous value and the new one.\"\r\n"
+    },
+    "co_13_arquitetura_ebebec17": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_ebebec17:\r\n    # co_solicitante \"Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular.\"\r\n    co_solicitante \"I'll get straight to it: can you put the WhatsApp notice in the first delivery? My technicians don't open the intranet, they open their phones.\"\r\n"
+    },
+    "co_13_arquitetura_negociar_1376e6cc": {
+      "path": "story/rota_corporativo/co_13_arquitetura.rpy",
+      "source": "translate english co_13_arquitetura_negociar_1376e6cc:\r\n    # co_dev \"O que tá escrito pode mudar. O que a gente tem que mostrar é o efeito de cada escolha.\"\r\n    co_dev \"What's written can change. What we have to show is the effect of each choice.\"\r\n"
+    },
+    "co_14_comemoracao_58d9f476": {
+      "path": "story/rota_corporativo/co_14_comemoracao.rpy",
+      "source": "translate english co_14_comemoracao_58d9f476:\r\n    # \"Fim da Semana 4\\n\\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum.\"\r\n    \"End of Week 4\\n\\n[NOME_CO_LEGADO] retires in March. Half of SGC's nightly routines aren't in any document.\"\r\n"
+    },
+    "co_14_comemoracao_b221fb69": {
+      "path": "story/rota_corporativo/co_14_comemoracao.rpy",
+      "source": "translate english co_14_comemoracao_b221fb69:\r\n    # co_mentora \"Vamos por partes: você passa nas mesas e eu desço para comprar. A loja do térreo grava nome em caneca.\"\r\n    co_mentora \"One thing at a time: you go around the desks and I go down to buy things. The shop on the ground floor prints names on mugs.\"\r\n"
+    },
+    "co_15_gestao_57559aec": {
+      "path": "story/rota_corporativo/co_15_gestao.rpy",
+      "source": "translate english co_15_gestao_57559aec:\r\n    # co_dev \"Bati em dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. E o jurídico pediu 20 dias.\"\r\n    co_dev \"I hit two walls: the contract with the official provider and Legal's opinion on personal phones. And Legal asked for 20 days.\"\r\n"
+    },
+    "co_15_gestao_69f7eefc": {
+      "path": "story/rota_corporativo/co_15_gestao.rpy",
+      "source": "translate english co_15_gestao_69f7eefc:\r\n    # co_qualidade \"O tema de cores e o relatório em PDF vão para o backlog, registrados. A ideia ninguém perde, só a vaga.\"\r\n    co_qualidade \"The color theme and the PDF report go to the backlog, on record. Nobody loses the idea, just the slot.\"\r\n"
+    },
+    "co_15_gestao_7200cc4e": {
+      "path": "story/rota_corporativo/co_15_gestao.rpy",
+      "source": "translate english co_15_gestao_7200cc4e:\r\n    # \"Fim da Semana 5\\n\\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7.\"\r\n    \"End of Week 5\\n\\nThe rehearsal is done and the RFC is written. The CAB decides, on the Thursday of week 7.\"\r\n"
+    },
+    "co_15_gestao_ecad1d11": {
+      "path": "story/rota_corporativo/co_15_gestao.rpy",
+      "source": "translate english co_15_gestao_ecad1d11:\r\n    # co_legado \"Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC.\"\r\n    co_legado \"Keeping me on standby is counting on luck, and luck doesn't go in an RFC.\"\r\n"
+    },
+    "co_15_gestao_f524be46": {
+      "path": "story/rota_corporativo/co_15_gestao.rpy",
+      "source": "translate english co_15_gestao_f524be46:\r\n    # co_qualidade \"Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio.\"\r\n    co_qualidade \"You can go, resting is risk management too. Good luck on the exam! I'll send you the results of the rehearsal.\"\r\n"
+    },
+    "co_16_codificacao_0e0d9758": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_0e0d9758:\r\n    # co_dev \"Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.\"\r\n    co_dev \"That's it! I wrote the rule only where I could see the button. My mistake, no drama.\"\r\n"
+    },
+    "co_16_codificacao_3cb761fc": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_3cb761fc:\r\n    # co_legado \"E a RFC que vai para o CAB fala da camada, não fala do JSF. Mexer na tela antiga é outra mudança, com outro risco.\"\r\n    co_legado \"And the RFC going to the CAB talks about the layer, it doesn't talk about JSF. Touching the old screen is another change, with another risk.\"\r\n"
+    },
+    "co_16_codificacao_68934408": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_68934408:\r\n    # co_legado \"E você está com cara de quem não descansou no fim de semana. Primeiro o café, depois o código, que código com sono vira incidente.\"\r\n    co_legado \"And you look like you didn't rest over the weekend. Coffee first, then code, because sleepy code turns into an incident.\"\r\n"
+    },
+    "co_16_codificacao_89f68474": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_89f68474:\r\n    # co_dev \"Essa consulta varre a tabela inteira. E eu desconfio que ela erra a hora do Norte desde 2014. Se você copia, pode levar os dois problemas junto.\"\r\n    co_dev \"That query scans the whole table. And I suspect it's been getting the North hour wrong since 2014. If you copy it, you may bring both problems along.\"\r\n"
+    },
+    "co_16_codificacao_8b011661": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_8b011661:\r\n    # co_dev \"Eu tranquei a porta da frente, que é o botão, e a integração entra pela dos fundos.\"\r\n    co_dev \"I locked the front door, which is the button, and the integration comes in through the back one.\"\r\n"
+    },
+    "co_16_codificacao_9f1f4d30": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_9f1f4d30:\r\n    # co_mentora \"(mensagem no grupo da equipe) Vi a aprovação aqui no canal. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API.\"\r\n    co_mentora \"(team chat) Saw the approval here in the channel. A review is exactly when you need a second pair of eyes. The tests passed because none of them call the API.\"\r\n"
+    },
+    "co_16_codificacao_a33f5164": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_a33f5164:\r\n    # co_legado \"São 4 mil linhas sem teste. Você ia mudar o escopo da RFC e aumentar o risco de regressão sem ninguém ter pedido.\"\r\n    co_legado \"It's 4 thousand lines with no tests. You'd be changing the RFC's scope and raising the risk of regression without anyone asking for it.\"\r\n"
+    },
+    "co_16_codificacao_d1a7bae5": {
+      "path": "story/rota_corporativo/co_16_codificacao.rpy",
+      "source": "translate english co_16_codificacao_d1a7bae5:\r\n    # \"Fim da Semana 6\\n\\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado.\"\r\n    \"End of Week 6\\n\\nA ticket with three spaces in the description already gets refused. We still have to see what happens when someone comes in with the wrong profile.\"\r\n"
+    },
+    "co_16b_chamado_cbd8f20b": {
+      "path": "story/rota_corporativo/co_16b_incidente.rpy",
+      "source": "translate english co_16b_chamado_cbd8f20b:\r\n    # co_legado \"Então ninguém sabe como foi que a central conferiu quem era. A gente não sabe, e quem atendeu não vai lembrar direito.\"\r\n    co_legado \"So nobody knows how the service desk checked who it was. We don't know, and whoever took the call won't remember it well.\"\r\n"
+    },
+    "co_16b_regra_19c28f24": {
+      "path": "story/rota_corporativo/co_16b_incidente.rpy",
+      "source": "translate english co_16b_regra_19c28f24:\r\n    # co_supervisora \"E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali.\"\r\n    co_supervisora \"And that time shows up separately in the report. That way the target doesn't punish people for checking, and nobody hides a stalled ticket in there.\"\r\n"
+    },
+    "co_16b_regra_4e747d0a": {
+      "path": "story/rota_corporativo/co_16b_incidente.rpy",
+      "source": "translate english co_16b_regra_4e747d0a:\r\n    # co_dev \"Se a regra não muda, a pressa ganha de novo. Eu sei bem como é.\"\r\n    co_dev \"If the rule doesn't change, being in a hurry wins again. I know how that goes.\"\r\n"
+    },
+    "co_16b_regra_c67a088d": {
+      "path": "story/rota_corporativo/co_16b_incidente.rpy",
+      "source": "translate english co_16b_regra_c67a088d:\r\n    # co_dev \"Hoje de manhã eu falei com o Edson de verdade. Como é que eu tinha certeza de que era ele?\"\r\n    co_dev \"This morning I talked to the real Edson. How could I be sure it was him?\"\r\n"
+    },
+    "co_17_testes_seguranca_00a96e3f": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_00a96e3f:\r\n    # co_qualidade \"Lembra do buraco no quadro? Agora está fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes.\"\r\n    co_qualidade \"Remember the gap on the board? Now it's closed: requirement, criterion and test. That's how I like to find a bug, a week ahead.\"\r\n"
+    },
+    "co_17_testes_seguranca_578d03d6": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_578d03d6:\r\n    # co_qualidade \"Isso só prova que funciona para quem pode tudo. Não mostra se alguém é barrado.\"\r\n    co_qualidade \"That only proves it works for someone who can do everything. It doesn't show if anyone gets stopped.\"\r\n"
+    },
+    "co_17_testes_seguranca_601bffa3": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_601bffa3:\r\n    # co_qualidade \"Depois da janela, qualquer defeito vira incidente com a central aberta. A regressão é para a gente descobrir antes.\"\r\n    co_qualidade \"After the window, any defect becomes an incident with the service desk open. Regression is there so we find out first.\"\r\n"
+    },
+    "co_17_testes_seguranca_7d55ce5c": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_7d55ce5c:\r\n    # co_qualidade \"Isso. No teste de permissão a gente entra e tenta. Já anotei no plano.\"\r\n    co_qualidade \"That's it. In a permission test we go in and try. It's already in the plan.\"\r\n"
+    },
+    "co_17_testes_seguranca_837cd1a8": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_837cd1a8:\r\n    # \"Fim da Semana 7\\n\\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite.\"\r\n    \"End of Week 7\\n\\nYour name is already on the security guard's list: next Friday, at eleven thirty at night.\"\r\n"
+    },
+    "co_17_testes_seguranca_98f6b4cb": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_98f6b4cb:\r\n    # co_qualidade \"Inverte a pergunta: como é que você prova que alguém não consegue fazer uma coisa?\"\r\n    co_qualidade \"Turn the question around: how do you prove someone can't do something?\"\r\n"
+    },
+    "co_17_testes_seguranca_c022bb77": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_c022bb77:\r\n    # co_dev \"Sem caça às bruxas, gostei.\"\r\n    co_dev \"No witch hunt, I like it.\"\r\n"
+    },
+    "co_17_testes_seguranca_c8d3634d": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_c8d3634d:\r\n    # co_supervisora \"Era disso que eu precisava! Na auditoria interna de 2021 eu passei uma semana montando planilha pra explicar quem fechou o quê.\"\r\n    co_supervisora \"That's what I needed! In the 2021 internal audit I spent a week putting together a spreadsheet to explain who closed what.\"\r\n"
+    },
+    "co_17_testes_seguranca_cc7883f7": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_cc7883f7:\r\n    # co_qualidade \"Esconder o botão não controla acesso. Quem souber o endereço da API chama direto.\"\r\n    co_qualidade \"Hiding the button doesn't control access. Anyone who knows the API address calls it directly.\"\r\n"
+    },
+    "co_17_testes_seguranca_d1aae105": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_d1aae105:\r\n    # co_qualidade \"Com caça às bruxas as pessoas aprendem a esconder. Eu quero que me contem.\"\r\n    co_qualidade \"With witch hunts people learn to hide things. I want them to tell me.\"\r\n"
+    },
+    "co_17_testes_seguranca_d71931d8": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_d71931d8:\r\n    # co_qualidade \"O critério existia, mas ninguém escreveu o teste que provava o 'não'. Foi por aí que o bug passou.\"\r\n    co_qualidade \"The criterion existed, but nobody wrote the test that proved the ‘no’. That's how the bug got through.\"\r\n"
+    },
+    "co_17_testes_seguranca_e801b21e": {
+      "path": "story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "source": "translate english co_17_testes_seguranca_e801b21e:\r\n    # co_qualidade \"Pensa no que já funcionava e pode quebrar com essa mudança.\"\r\n    co_qualidade \"Think about what was already working and could break with this change.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_0f1c4991": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_0f1c4991:\r\n    # co_qualidade \"Hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não leve como castigo, é gestão de risco.\"\r\n    co_qualidade \"Tonight you read the runbook out loud and check each step. The terminal goes to someone who slept. Don't take it as a punishment, it's risk management.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_0fd7832f": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_0fd7832f:\r\n    # \"Fim da Semana 8\\n\\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela.\"\r\n    \"End of Week 8\\n\\nCompasso is live. The load of the old descriptions was left for another window.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_105a3ca3": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_105a3ca3:\r\n    # co_mentora \"Isso. A carga é um passo independente, então ela volta sozinha e o resto segue.\"\r\n    co_mentora \"Right. The load is an independent step, so it rolls back on its own and the rest goes on.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_1f36e3c1": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_1f36e3c1:\r\n    # co_mentora \"Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela.\"\r\n    co_mentora \"We've been talking. There's going to be a next round of Compasso, and we want you in it.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_58658d96": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_58658d96:\r\n    # co_solicitante \"Fechado. Prefiro uma data certa do que uma promessa bonita.\"\r\n    co_solicitante \"Deal. I'd rather have the right date than a pretty promise.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_68ab7b4d": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_68ab7b4d:\r\n    # co_solicitante \"O chamado dizia Resolvido, com a solução escrita e tudo, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo.\"\r\n    co_solicitante \"The ticket said Resolved, with the resolution written and everything, except it didn't fix it. So I reopened it from my phone, at the substation gate, and wrote the reason.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_79e67500": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_79e67500:\r\n    # co_solicitante \"Agora é a minha vez. Sábado à tarde o notebook do Wellington perdeu a VPN de novo.\"\r\n    co_solicitante \"Now it's my turn. On Saturday afternoon Wellington's laptop lost the VPN again.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_8803ce02": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_8803ce02:\r\n    # co_legado \"Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu.\"\r\n    co_legado \"A backup nobody's tested is just hope. Yesterday afternoon I restored a copy, and it matched.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_93484c89": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_93484c89:\r\n    # co_mentora \"Ninguém precisa ser herói às 2h da manhã. A gente já decidiu isso no plano, quando estava todo mundo descansado.\"\r\n    co_mentora \"Nobody has to be a hero at 2 am. We already decided this in the plan, when everybody was rested.\"\r\n"
+    },
+    "co_18_implantacao_avaliacao_a16a2960": {
+      "path": "story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "source": "translate english co_18_implantacao_avaliacao_a16a2960:\r\n    # co_mentora \"É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã.\"\r\n    co_mentora \"That's what the stop criterion is for. Nobody has to be a hero at 2 am.\"\r\n"
+    },
+    "co_18_regra_sabado_81e90cee": {
+      "path": "story/rota_corporativo/arquivo_sabado.rpy",
+      "source": "translate english co_18_regra_sabado_81e90cee:\r\n    # co_dev \"A gente pausou a rotina, mas ninguém pausou quem abre chamado. Era isso que a regra segurava.\"\r\n    co_dev \"We paused the routine, but nobody paused the people opening tickets. That's what the rule was holding back.\"\r\n"
+    },
+    "co_acompanhamento_cena_8f7b99ff": {
+      "path": "story/rota_corporativo/co_ensaio.rpy",
+      "source": "translate english co_acompanhamento_cena_8f7b99ff:\r\n    # co_qualidade \"Isso aqui fica em aberto, e cada coisa tem dono.\"\r\n    co_qualidade \"This stays open, and each thing has an owner.\"\r\n"
+    },
+    "co_anexo_comite_df7d3402": {
+      "path": "story/rota_corporativo/anexo_perfis.rpy",
+      "source": "translate english co_anexo_comite_df7d3402:\r\n    # co_qualidade \"Eu mando assim, com essa falta escrita embaixo.\"\r\n    co_qualidade \"I'll send it like this, with that gap written underneath.\"\r\n"
+    },
+    "co_anexo_montar_rever_43c0c6ce": {
+      "path": "story/rota_corporativo/anexo_perfis.rpy",
+      "source": "translate english co_anexo_montar_rever_43c0c6ce:\r\n    # co_qualidade \"Vai sem o ensaio desta versão, e está escrito que falta.\"\r\n    co_qualidade \"It goes without this version's test run, and it says it's missing.\"\r\n"
+    },
+    "co_anexo_montar_rever_d36a9f34": {
+      "path": "story/rota_corporativo/anexo_perfis.rpy",
+      "source": "translate english co_anexo_montar_rever_d36a9f34:\r\n    # co_qualidade \"Vai com a falha escrita. O comitê precisa saber que essa porta ainda abre.\"\r\n    co_qualidade \"It goes with the failure written down. The committee needs to know that door still opens.\"\r\n"
+    },
+    "co_ensaio_registro_abrir_470b9e70": {
+      "path": "story/rota_corporativo/co_ensaio.rpy",
+      "source": "translate english co_ensaio_registro_abrir_470b9e70:\r\n    # co_qualidade \"O ensaio não prova nada sobre o que ele não leu. Filial sem cobertura entra na RFC como risco aberto.\"\r\n    co_qualidade \"The rehearsal proves nothing about what it didn't read. A branch without coverage goes in the RFC as an open risk.\"\r\n"
+    },
+    "co_janela_reversao_08305f6f": {
+      "path": "story/rota_corporativo/co_ensaio.rpy",
+      "source": "translate english co_janela_reversao_08305f6f:\r\n    # co_qualidade \"A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro.\"\r\n    co_qualidade \"The pause worked. The price is the service desk's queue, which keeps piling up expired passwords until the four o'clock run.\"\r\n"
+    },
+    "co_retrospectiva_fila_fim_fila_6374308a": {
+      "path": "story/rota_corporativo/co_ensaio.rpy",
+      "source": "translate english co_retrospectiva_fila_fim_fila_6374308a:\r\n    # co_supervisora \"Com regra de fila você tá decidindo quem espera. Quando dois chamados empatam, alguém escolhe o desempate, mesmo sem saber que escolheu.\"\r\n    co_supervisora \"With a queue rule you're deciding who waits. When two tickets tie, someone chooses the tiebreaker, even without knowing they chose.\"\r\n"
+    },
+    "convivencia_aline_galeria_39e858d5": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_aline_galeria_39e858d5:\r\n    # favor_aline \"Uma dedicatória, sem explicar como a pessoa tem que gostar da imagem. Isso eu consigo.\"\r\n    favor_aline \"A dedication, without explaining how they're supposed to like the picture. That I can do.\"\r\n"
+    },
+    "convivencia_aline_orla_f1dc34ab": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_aline_orla_f1dc34ab:\r\n    # favor_aline \"Boa. E, se me aparecer uma ideia, ela que espere a água terminar o que tá fazendo.\"\r\n    favor_aline \"Good one. And if an idea shows up, it can wait until the water finishes what it's doing.\"\r\n"
+    },
+    "convivencia_antonio_cafe_03cb7acd": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_antonio_cafe_03cb7acd:\r\n    # favor_malu \"Lembrei da sua visita ao grupo. Você entrou na conversa e nem precisou contar nada de saúde. Foi um ótimo jeito de chegar.\"\r\n    favor_malu \"I remembered your visit to the group. You joined the conversation and didn't have to say a thing about your health. It was a great way to arrive.\"\r\n"
+    },
+    "convivencia_antonio_cafe_95d0580f": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_antonio_cafe_95d0580f:\r\n    # favor_malu \"Lembrei da sua visita ao grupo. Você ficou só observando a montagem, sem atrapalhar quem passava. Foi um ótimo jeito de chegar.\"\r\n    favor_malu \"I remembered your visit to the group. You just watched the setup, without getting in anyone's way. It was a great way to arrive.\"\r\n"
+    },
+    "convivencia_antonio_cafe_ea87d61b": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_antonio_cafe_ea87d61b:\r\n    # favor_malu \"A janela do ônibus vai conhecer minha carreira de cantor! Prometo cantar baixo no primeiro refrão.\"\r\n    favor_malu \"The bus window is about to meet my singing career! I promise to sing quietly during the first chorus.\"\r\n"
+    },
+    "convivencia_bento_aterro_5cb0ae3b": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_bento_aterro_5cb0ae3b:\r\n    # favor_bento \"Preciso muito. Eu gosto de falar dos bichos, mas também tenho outros talentos. Escolher banco, por exemplo. Nisso eu sou brabo!\"\r\n    favor_bento \"I really need that. I like talking about the animals, but I have other talents too. Picking benches, for example. I'm a pro at that!\"\r\n"
+    },
+    "convivencia_bento_aterro_f14a9db5": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_bento_aterro_f14a9db5:\r\n    # favor_bento \"O Pingo ainda para pra ler aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também.\"\r\n    favor_bento \"Pingo still stops to read that little corner on the access road. Today the leash stayed home, and so did the rush.\"\r\n"
+    },
+    "convivencia_dora_feira_f80dcf62": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_dora_feira_f80dcf62:\r\n    # favor_dora \"Gostei. Par que combina sem ser igual dá menos trabalho pra minha cristaleira imaginária.\"\r\n    favor_dora \"I like it. A pair that goes together without matching is less work for my imaginary china cabinet.\"\r\n"
+    },
+    "convivencia_guto_cine_bf2a441e": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_guto_cine_bf2a441e:\r\n    # favor_guto \"Já fiz isso e saí de um filme que não tinha nada a ver! O cartaz sabia guardar segredo.\"\r\n    favor_guto \"I've done that and walked out of a movie that had nothing to do with it! That poster knew how to keep a secret.\"\r\n"
+    },
+    "convivencia_guto_praca_14ab1b50": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_guto_praca_14ab1b50:\r\n    # favor_guto \"Desde o jantar, eu pergunto o que cada um traz antes de mandar o convite. Com promessa eu não faço mais conta de pão.\"\r\n    favor_guto \"Since that dinner, I ask what each person's bringing before I send the invitation. I don't count bread by promises anymore.\"\r\n"
+    },
+    "convivencia_iara_cine_09031192": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_iara_cine_09031192:\r\n    # favor_iara \"Curto, se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto da volta é que não encurta.\"\r\n    favor_iara \"I do, if it has something to say in that time. A long movie can go by fast too. It's the ride home that never gets shorter.\"\r\n"
+    },
+    "convivencia_iara_cine_cead8a6d": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_iara_cine_cead8a6d:\r\n    # favor_iara \"Tô procurando uma sessão que termine antes do último ônibus que me serve. Meu gosto pra filme já aprendeu a ler tabela de horário.\"\r\n    favor_iara \"I'm looking for a screening that ends before the last bus I can take. My taste in movies has learned to read a timetable.\"\r\n"
+    },
+    "convivencia_nara_aterro_22311702": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_nara_aterro_22311702:\r\n    # favor_nara \"A sombra muda mais rápido do que eu desenho. Acho que ela sabe e tá fazendo de propósito!\"\r\n    favor_nara \"The shadow changes faster than I can draw. I think it knows and it's doing it on purpose!\"\r\n"
+    },
+    "convivencia_nina_cine_3e83f2e3": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_nina_cine_3e83f2e3:\r\n    # favor_nina \"E melhor ainda se tiver um banco do lado de fora. Em pé, a discussão vira tchau em três frases.\"\r\n    favor_nina \"And it's even better if there's a bench outside. Standing up, a debate turns into goodbye in three sentences.\"\r\n"
+    },
+    "convivencia_tomas_orla_0db6108a": {
+      "path": "story/intermissoes/convivencia.rpy",
+      "source": "translate english convivencia_tomas_orla_0db6108a:\r\n    # copa_tomas \"Hoje eu saí sem a prancheta. Minha mão levou um quarteirão pra entender que não faltava nada.\"\r\n    copa_tomas \"I went out without my clipboard today. My hand took a whole block to understand that nothing was missing.\"\r\n"
+    },
+    "copa_encontro_combinar_98ae1d3f": {
+      "path": "story/favores/16_campeonato.rpy",
+      "source": "translate english copa_encontro_combinar_98ae1d3f:\r\n    # copa_danilo \"Ficou brabo! A gente vê o elenco, vê se o time tá disponível e só depois confirma. Agora o botão só promete o que a gente dá conta de fazer.\"\r\n    copa_danilo \"That's awesome! We check the roster, check if the team's available and only then confirm. Now the button only promises what we can actually do.\"\r\n"
+    },
+    "copa_encontro_conferir_32b4436a": {
+      "path": "story/favores/16_campeonato.rpy",
+      "source": "translate english copa_encontro_conferir_32b4436a:\r\n    # copa_danilo \"Regra conferida, caso conferido. Inscrição de verdade só depois dessa conversa aqui.\"\r\n    copa_danilo \"Rule checked, case checked. Real sign-ups only start after this talk right here.\"\r\n"
+    },
+    "copa_encontro_conferir_5f49ea12": {
+      "path": "story/favores/16_campeonato.rpy",
+      "source": "translate english copa_encontro_conferir_5f49ea12:\r\n    # copa_danilo \"Pra rodar esse exemplo tem que ter os cinco pedidos validados. Faltou um, a seleção fica pendente.\"\r\n    copa_danilo \"To run this example, all five requests have to be validated. If one's missing, the selection stays pending.\"\r\n"
+    },
+    "copa_visita_publica_156bf201": {
+      "path": "story/favores/16_campeonato.rpy",
+      "source": "translate english copa_visita_publica_156bf201:\r\n    # copa_danilo \"O combinado que tu ajudou a escrever tá valendo, hein? Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu.\"\r\n    copa_danilo \"The rules you helped write are in place, okay? But to open, the three of us did the checking. Your draft didn't go in as your test.\"\r\n"
+    },
+    "copa_visita_publica_2fc1b460": {
+      "path": "story/favores/16_campeonato.rpy",
+      "source": "translate english copa_visita_publica_2fc1b460:\r\n    # copa_danilo \"O que tu já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta.\"\r\n    copa_danilo \"What you already reviewed is saved. The next meetup has its own deadline and takes its own time. Just dropping by to have a look doesn't count.\"\r\n"
+    },
+    "encontro_joice_98111505": {
+      "path": "story/favores/22_um_convite.rpy",
+      "source": "translate english encontro_joice_98111505:\r\n    # joice \"Eu gosto dessa ideia. Só não quero chegar nela pulando página.\"\r\n    joice \"I like that idea. I just don't want to get there by skipping pages.\"\r\n"
+    },
+    "encontro_kaua_97639f34": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_kaua_97639f34:\r\n    # co_dev \"(mensagem) O pato agradece. Descansa.\"\r\n    co_dev \"(message) The duck says thanks. Get some rest.\"\r\n"
+    },
+    "encontro_kaua_c484049d": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_kaua_c484049d:\r\n    # co_dev \"(mensagem) Já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião\"\r\n    co_dev \"(message) Have you left yet? I'm at the café on the ground floor with the duck. He agrees with everything I say, I need another opinion\"\r\n"
+    },
+    "encontro_oferecer_3e3d0d53": {
+      "path": "story/favores/22_um_convite.rpy",
+      "source": "translate english encontro_oferecer_3e3d0d53:\r\n    # joice \"(mensagem) Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo\"\r\n    joice \"(message) This time I'm not changing outfits four times. Three tops\"\r\n"
+    },
+    "encontro_oferecer_e6a2a4c2": {
+      "path": "story/favores/22_um_convite.rpy",
+      "source": "translate english encontro_oferecer_e6a2a4c2:\r\n    # joice \"(mensagem) Já tô escolhendo a roupa, me ignora. Até lá 💛\"\r\n    joice \"(message) Already picking an outfit, ignore me. See you then 💛\"\r\n"
+    },
+    "encontro_sonia_3aa9d365": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_sonia_3aa9d365:\r\n    # joice \"(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc\"\r\n    joice \"(message) My stove broke. Can I cook at your shared house today? I'll bring the ingredients and leave a plate for u\"\r\n"
+    },
+    "encontro_sonia_d7da43eb": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_sonia_d7da43eb:\r\n    # joice \"(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão\"\r\n    joice \"(message) No worries, bread for me tonight. I'll tackle the stove tomorrow\"\r\n"
+    },
+    "encontro_sonia_f7f8ea28": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_sonia_f7f8ea28:\r\n    # joice \"(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você.\"\r\n    joice \"(message) I want to make the risotto from that recipe on your fridge. The one Sônia at the front desk wrote down for you.\"\r\n"
+    },
+    "encontro_vinicius_6148b55b": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_vinicius_6148b55b:\r\n    # st_ceo \"(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres.\"\r\n    st_ceo \"(message) Are you nearby? Can you swing by the coworking space? I'm losing a fight with 80 characters.\"\r\n"
+    },
+    "encontro_vinicius_e80191ae": {
+      "path": "story/encontros_semana7.rpy",
+      "source": "translate english encontro_vinicius_e80191ae:\r\n    # st_ceo \"(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa.\"\r\n    st_ceo \"(message) No worries! The letters aren't going anywhere either. Get some rest.\"\r\n"
+    },
+    "evolucao_joseph_renan_f22947c9": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_renan_f22947c9:\r\n    # developer_coding \"Se eu mando só a resposta, ele nem tem como ver que eu respondi a pergunta errada.\"\r\n    developer_coding \"If I only send the answer, he has no way to see that I answered the wrong question.\"\r\n"
+    },
+    "evolucao_joseph_risoto_17ddd1aa": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_risoto_17ddd1aa:\r\n    # joice \"(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais.\"\r\n    joice \"(message) I hear the system's live. I also hear there's risotto. One of those interests me more.\"\r\n"
+    },
+    "evolucao_joseph_risoto_1fe1c164": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_risoto_1fe1c164:\r\n    # joice \"(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família.\"\r\n    joice \"(message) Save me some. And seriously, congratulations. You've spent eight weeks talking about those people like they're family.\"\r\n"
+    },
+    "evolucao_joseph_risoto_4fddc9fa": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_risoto_4fddc9fa:\r\n    # joice \"(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz.\"\r\n    joice \"(message) Ask your friend if his recipe says the stock has to be hot. [NOME_SAUDE_NPC_RECEPCAO]'s does now.\"\r\n"
+    },
+    "evolucao_joseph_risoto_6a9e1a3d": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_risoto_6a9e1a3d:\r\n    # joice \"(mensagem) Oba! Devolvo lavado, prometo 😅\"\r\n    joice \"(message) Yay! I'll wash it before I give it back, promise 😅\"\r\n"
+    },
+    "evolucao_joseph_risoto_a4f11096": {
+      "path": "story/act4_arquitetura/evolucao_joseph.rpy",
+      "source": "translate english evolucao_joseph_risoto_a4f11096:\r\n    # joice \"(mensagem) Falou! E eu gostei de ouvir\"\r\n    joice \"(message) You did! And I liked hearing about them\"\r\n"
+    },
+    "evolucao_kaua_saida_6f709738": {
+      "path": "story/rota_corporativo/evolucao_kaua.rpy",
+      "source": "translate english evolucao_kaua_saida_6f709738:\r\n    # co_dev \"Sabe o que eu descobri nessas semanas? Todo sistema novo que eu escrever vai ser o legado de alguém. Tomara que a pessoa tenha paciência.\"\r\n    co_dev \"You know what I found out in these weeks? Every new system I write is going to be somebody's legacy. I hope they're patient.\"\r\n"
+    },
+    "evolucao_kaua_salao_ca3ccf5e": {
+      "path": "story/rota_corporativo/evolucao_kaua.rpy",
+      "source": "translate english evolucao_kaua_salao_ca3ccf5e:\r\n    # co_dev \"Uma cópia, um teste da terça e uma mudança só. É o que a gente faz aqui com o SGC, e eu nem tinha pensado em fazer com o meu.\"\r\n    co_dev \"A copy, a test for the Tuesday thing and only one change. It's what we do here with SGC, and I hadn't even thought of doing it with mine.\"\r\n"
+    },
+    "evolucao_vinicius_caderno_2c93a9a1": {
+      "path": "story/rota_startup/evolucao_vinicius.rpy",
+      "source": "translate english evolucao_vinicius_caderno_2c93a9a1:\r\n    # st_ceo \"O problema, a prova e a pessoa. O resto é ‘se der’, e não vai dar.\"\r\n    st_ceo \"The problem, the proof and the person. The rest is ‘if there's enough’, and there won't be.\"\r\n"
+    },
+    "favor_camisas_conferir_54b0d503": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_conferir_54b0d503:\r\n    # copa_danilo \"No ombro tá pegando um pouco. Eu vou falar que é a camisa, e a camisa vai falar que é o ombro.\"\r\n    copa_danilo \"It's a bit tight on the shoulder. I'm going to say it's the shirt, and the shirt's going to say it's the shoulder.\"\r\n"
+    },
+    "favor_camisas_conferir_71eb0d34": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_conferir_71eb0d34:\r\n    # joice \"A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!\"\r\n    joice \"A3, large, number 17. It fits! Look at that, a whole person inside one line!\"\r\n"
+    },
+    "favor_camisas_conferir_84a63a7c": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_conferir_84a63a7c:\r\n    # copa_danilo \"Quem era, quando saiu, quanto pagou. E com quem tá a camisa agora. Boa! Assim eu respondo pros dois sem deixar ninguém na mão.\"\r\n    copa_danilo \"Who it was, when he left, how much he paid. And who has the shirt now. Nice! That way I can answer both of them without leaving anybody hanging.\"\r\n"
+    },
+    "favor_camisas_procurar_108c8bc8": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_procurar_108c8bc8:\r\n    # copa_danilo \"O time é de nove. Do jeito que tá, alguém vai jogar de casaco.\"\r\n    copa_danilo \"The team has nine people. The way it is, someone's going to play in a coat.\"\r\n"
+    },
+    "favor_camisas_procurar_1a4148fd": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_procurar_1a4148fd:\r\n    # joice \"A nona eu corto hoje. O número das duas eu deixo pro fim, que tecido não gosta de decisão pela metade.\"\r\n    joice \"I'll cut the ninth one today. I'm leaving the number on those two for last, fabric doesn't like half-made decisions.\"\r\n"
+    },
+    "favor_camisas_procurar_fc67d549": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_procurar_fc67d549:\r\n    # copa_danilo \"Fechou, então. O código a gente já tem. O número fica pendente, mas com data. Com data eu durmo. Tamo junto! Valeu por vir contar camisa comigo.\"\r\n    copa_danilo \"All right, then. We've got the code. The number's still pending, but with a date. With a date I can sleep. We're in this together! Thanks for coming to count shirts with me.\"\r\n"
+    },
+    "favor_camisas_quem_costura_2c461a8f": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_quem_costura_2c461a8f:\r\n    # joice \"(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim\"\r\n    joice \"(message) A team shirt? Never made one! On my way. Save me a scrap\"\r\n"
+    },
+    "favor_camisas_sobra_9d6a6adb": {
+      "path": "story/favores/19_camisas.rpy",
+      "source": "translate english favor_camisas_sobra_9d6a6adb:\r\n    # copa_danilo \"Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei como possível. Tô aprendendo a gostar de possível.\"\r\n    copa_danilo \"I invited my brother to come watch a game. He didn't promise anything, so I put it down as possible. I'm learning to like possible.\"\r\n"
+    },
+    "favor_conta_sopa_chamar_joice_282efcc1": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_chamar_joice_282efcc1:\r\n    # joice \"(mensagem) Que susto! Tô entrando na aula agora. Depois vc me conta\"\r\n    joice \"(message) You scared me! I'm going into class. Tell me later\"\r\n"
+    },
+    "favor_conta_sopa_chamar_joice_7451e7cf": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_chamar_joice_7451e7cf:\r\n    # joice \"(mensagem) O que houve?? Alguém se machucou?\"\r\n    joice \"(message) What happened?? Is someone hurt?\"\r\n"
+    },
+    "favor_conta_sopa_chamar_joice_fb8abcd3": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_chamar_joice_fb8abcd3:\r\n    # joice \"(mensagem) Sinceridade é comigo mesmo kkk Tô na padaria aqui da rua. Levo pão?\"\r\n    joice \"(message) Honest is my specialty lol. I'm at the bakery down the street. Want bread?\"\r\n"
+    },
+    "favor_conta_sopa_conferir_0bffa6f7": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_conferir_0bffa6f7:\r\n    # favor_guto \"A parte boa é que todo mundo pagou os trinta! O Rafa pagou com uma figurinha chorando, mas pagou.\"\r\n    favor_guto \"The good news is that everyone paid the thirty! Rafa paid with a crying sticker, but he paid.\"\r\n"
+    },
+    "favor_conta_sopa_conferir_124e4717": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_conferir_124e4717:\r\n    # favor_guto \"Ah, então o papel não era só pra achar o erro? Mexeu na planilha, tem que fazer a conta dele de novo.\"\r\n    favor_guto \"Oh, so the paper wasn't just for finding the mistake? If you change the spreadsheet, you have to do the paper math again.\"\r\n"
+    },
+    "favor_conta_sopa_conferir_82f86d73": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_conferir_82f86d73:\r\n    # favor_guto \"Você paga com figurinha, Rafa, você não vota. Vai ser abóbora com gengibre!\"\r\n    favor_guto \"You pay with stickers, Rafa, you don't get a vote. Pumpkin with ginger it is!\"\r\n"
+    },
+    "favor_conta_sopa_regras_7781c717": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_regras_7781c717:\r\n    # \"{i}Vocês trocam o recado por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}\"\r\n    \"{i}You all replace the note with one sentence with the rule and an example: 480 in total and, if two people let Guto know, 80 for each of the other six.{/i}\"\r\n"
+    },
+    "favor_conta_sopa_regras_815a1309": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_regras_815a1309:\r\n    # \"{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}\"\r\n    \"{i}You all replace the explanation with one sentence with the rule and an example: 480 in total and, if two people let Guto know, 80 for each of the other six.{/i}\"\r\n"
+    },
+    "favor_conta_sopa_regras_96716508": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_regras_96716508:\r\n    # favor_guto \"Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o Rafa até repetiu, e o povo ficou discutindo quem paga.\"\r\n    favor_guto \"Right on time! Will you help me with that rule for people who don't come? Your pumpkin soup is gone, even Rafa had seconds, and everyone kept arguing about who pays.\"\r\n"
+    },
+    "favor_conta_sopa_regras_bbdf5ee4": {
+      "path": "story/favores/18_conta_sopa.rpy",
+      "source": "translate english favor_conta_sopa_regras_bbdf5ee4:\r\n    # favor_guto \"Fala o nome comprido! Eu gosto de impressionar o Rafa.\"\r\n    favor_guto \"Say the long name! I like to impress Rafa.\"\r\n"
+    },
+    "favor_historia_academia_21c50e1d": {
+      "path": "story/favores/12_academia.rpy",
+      "source": "translate english favor_historia_academia_21c50e1d:\r\n    # favor_malu \"Vou receber mais pergunta, eu sei. Mas prefiro responder pergunta a desfazer promessa.\"\r\n    favor_malu \"I'll get more questions, I know. But I'd rather answer questions than undo promises.\"\r\n"
+    },
+    "favor_historia_academia_a166ec24": {
+      "path": "story/favores/12_academia.rpy",
+      "source": "translate english favor_historia_academia_a166ec24:\r\n    # favor_malu \"Então a página serviu pra alguém como você.\"\r\n    favor_malu \"Then the page works for someone like you.\"\r\n"
+    },
+    "favor_historia_academia_cfbebed7": {
+      "path": "story/favores/12_academia.rpy",
+      "source": "translate english favor_historia_academia_cfbebed7:\r\n    # favor_malu \"Pode deixar. O mural espera, e eu também.\"\r\n    favor_malu \"Don't worry. The board can wait, and so can I.\"\r\n"
+    },
+    "favor_historia_animais_cena_600ad148": {
+      "path": "story/favores/14_animais.rpy",
+      "source": "translate english favor_historia_animais_cena_600ad148:\r\n    # favor_bento \"Eu guardando tudo na correria e o Pingo apagadão. Quem ganhou foi a soneca!\"\r\n    favor_bento \"Me rushing to pack everything up, and Pingo out cold. The nap won!\"\r\n"
+    },
+    "favor_historia_animais_cena_d98be15a": {
+      "path": "story/favores/14_animais.rpy",
+      "source": "translate english favor_historia_animais_cena_d98be15a:\r\n    # favor_bento \"Tu tem uns quarenta e cinco minutos pra fortalecer aqui? Eu queria que desse vontade de conhecer a Jujuba. E de perguntar também.\"\r\n    favor_bento \"Got about forty-five minutes to help me out here? I wanted people to feel like meeting Jujuba. And like asking questions, too.\"\r\n"
+    },
+    "favor_historia_campus_avesso_cena_623e76b1": {
+      "path": "story/favores/08_campus_avesso.rpy",
+      "source": "translate english favor_historia_campus_avesso_cena_623e76b1:\r\n    # joice \"Fica até o fim! Eu vou passar lá pra ver se a ordem aguenta.\"\r\n    joice \"It stays until the end! I'll go by to see if the order holds up.\"\r\n"
+    },
+    "favor_historia_campus_avesso_cena_7be0d9de": {
+      "path": "story/favores/08_campus_avesso.rpy",
+      "source": "translate english favor_historia_campus_avesso_cena_7be0d9de:\r\n    # joice \"Põe as três na mesa. Mudou a ordem, muda a história.\"\r\n    joice \"Put all three on the table. Change the order, and the story changes.\"\r\n"
+    },
+    "favor_historia_catalogo_1bde5de3": {
+      "path": "story/favores/11_catalogo.rpy",
+      "source": "translate english favor_historia_catalogo_1bde5de3:\r\n    # favor_sergio \"Risquei a linha antes de abrir a loja. O telefone ainda tentou me atrapalhar, mas não conseguiu.\"\r\n    favor_sergio \"I crossed out the line before I opened the shop. The phone tried to get in my way, but it didn't manage.\"\r\n"
+    },
+    "favor_historia_catalogo_5a1de41b": {
+      "path": "story/favores/11_catalogo.rpy",
+      "source": "translate english favor_historia_catalogo_5a1de41b:\r\n    # favor_sergio \"A verde tá reservada. Não, não tenho uma igualzinha escondida!\"\r\n    favor_sergio \"The green one's reserved. No, I don't have an identical one hidden away!\"\r\n"
+    },
+    "favor_historia_catalogo_c001376d": {
+      "path": "story/favores/11_catalogo.rpy",
+      "source": "translate english favor_historia_catalogo_c001376d:\r\n    # favor_sergio \"Ih, isso fui eu. Escrevi com saudade da propaganda.\"\r\n    favor_sergio \"Oops, that was me. I wrote it missing my advertising days.\"\r\n"
+    },
+    "favor_historia_cineclube_cena_0025a758": {
+      "path": "story/favores/06_cineclube.rpy",
+      "source": "translate english favor_historia_cineclube_cena_0025a758:\r\n    # favor_celina \"O cartaz espera. Enquanto a gente não decidir, eu não anuncio nada.\"\r\n    favor_celina \"The poster can wait. Until we decide, I'm not announcing anything.\"\r\n"
+    },
+    "favor_historia_cineclube_cena_7bb169d9": {
+      "path": "story/favores/06_cineclube.rpy",
+      "source": "translate english favor_historia_cineclube_cena_7bb169d9:\r\n    # favor_celina \"A roda aconteceu. Já a versão longa ainda depende da cópia e de uma data, e eu não vou anunciar como se alguém já tivesse assistido.\"\r\n    favor_celina \"The talk happened. The long version still depends on the copy and on a date, and I'm not going to advertise it as if anyone had already seen it.\"\r\n"
+    },
+    "favor_historia_cineclube_cena_a5c3bf41": {
+      "path": "story/favores/06_cineclube.rpy",
+      "source": "translate english favor_historia_cineclube_cena_a5c3bf41:\r\n    # favor_celina \"Pronto, a sua tarefa acabou. Obrigada por me ajudar a conferir e por ficar até o fim.\"\r\n    favor_celina \"There, your job is done. Thank you for helping me check it and for staying until the end.\"\r\n"
+    },
+    "favor_historia_concurso_joice_cena_04c68b57": {
+      "path": "story/favores/03_concurso_joice.rpy",
+      "source": "translate english favor_historia_concurso_joice_cena_04c68b57:\r\n    # joice \"Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!\"\r\n    joice \"I spent the whole week cutting out the extras and look at me, dressed in leftovers!\"\r\n"
+    },
+    "favor_historia_feira_cena_4873b544": {
+      "path": "story/favores/04_feira.rpy",
+      "source": "translate english favor_historia_feira_cena_4873b544:\r\n    # favor_nair \"O tempo do forno sumiu debaixo da mancha. Escreve ‘conferir’, não vai inventar um forno obediente.\"\r\n    favor_nair \"The oven time disappeared under the stain. Write ‘check’, don't go inventing an obedient oven.\"\r\n"
+    },
+    "favor_historia_foto_joice_cena_4325dfef": {
+      "path": "story/favores/09_foto_joice.rpy",
+      "source": "translate english favor_historia_foto_joice_cena_4325dfef:\r\n    # joice \"Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos, e o passeio a gente fez.\"\r\n    joice \"I left the frame empty for now. I liked the walk more than the photos, and the walk we did.\"\r\n"
+    },
+    "favor_historia_jantar_cena_448d2698": {
+      "path": "story/favores/05_jantar.rpy",
+      "source": "translate english favor_historia_jantar_cena_448d2698:\r\n    # favor_lia \"Escrevi ‘uma panela’ na receita e esqueci de dizer o tamanho! Pra sete pessoas, qual você ia usar?\"\r\n    favor_lia \"I wrote ‘a pot’ in the recipe and forgot to say what size! For seven people, which one would you use?\"\r\n"
+    },
+    "favor_historia_jantar_cena_aba5d900": {
+      "path": "story/favores/05_jantar.rpy",
+      "source": "translate english favor_historia_jantar_cena_aba5d900:\r\n    # favor_lia \"Conversa pode. E planejar já ajuda, a comida a gente combina antes.\"\r\n    favor_lia \"Talking's allowed. And planning already helps, we agree on the food beforehand.\"\r\n"
+    },
+    "favor_historia_jantar_cena_b8572c0f": {
+      "path": "story/favores/05_jantar.rpy",
+      "source": "translate english favor_historia_jantar_cena_b8572c0f:\r\n    # favor_guto \"Um prato só já deu um trabalhão. Na minha conta tem que entrar também quem cozinha.\"\r\n    favor_guto \"A single dish was already a ton of work. My math has to include whoever's cooking, too.\"\r\n"
+    },
+    "favor_historia_jantar_cena_e63a4bf2": {
+      "path": "story/favores/05_jantar.rpy",
+      "source": "translate english favor_historia_jantar_cena_e63a4bf2:\r\n    # favor_guto \"Confirmar o que cada um traz deu mais certo do que contar com promessa.\"\r\n    favor_guto \"Confirming what each person's bringing worked better than counting on promises.\"\r\n"
+    },
+    "favor_historia_jantar_cena_e66679d5": {
+      "path": "story/favores/05_jantar.rpy",
+      "source": "translate english favor_historia_jantar_cena_e66679d5:\r\n    # favor_guto \"Combinando antes tem menos surpresa. Mas conversa ainda pode, né?\"\r\n    favor_guto \"If we plan ahead there are fewer surprises. But we can still just talk, right?\"\r\n"
+    },
+    "favor_historia_mostra_cena_0b24d9c6": {
+      "path": "story/favores/01_mostra.rpy",
+      "source": "translate english favor_historia_mostra_cena_0b24d9c6:\r\n    # favor_helena \"Hoje o primeiro cartão nem precisa gritar. Obrigada!\"\r\n    favor_helena \"Today the first card doesn't even have to shout. Thank you!\"\r\n"
+    },
+    "favor_historia_mostra_cena_4c9976a9": {
+      "path": "story/favores/01_mostra.rpy",
+      "source": "translate english favor_historia_mostra_cena_4c9976a9:\r\n    # favor_helena \"Vou deixar os cartões separados. Só não dá pra chamar isso de ensaio pronto ainda.\"\r\n    favor_helena \"I'll set the cards aside. We just can't call this a finished rehearsal yet.\"\r\n"
+    },
+    "favor_historia_portfolio_36186680": {
+      "path": "story/favores/10_portfolio.rpy",
+      "source": "translate english favor_historia_portfolio_36186680:\r\n    # favor_nara \"Eu também faço essas historinhas aqui. Só que, quando mostro, eu falo baixinho. Até na página. Me ajuda uns quarenta e cinco minutos? Depois eu fecho a banca.\"\r\n    favor_nara \"I also make these little stories. But when I show them, I talk really quietly. Even on the page. Can you help me for about forty-five minutes? I'll close the stall afterwards.\"\r\n"
+    },
+    "favor_historia_portfolio_a791f2b7": {
+      "path": "story/favores/10_portfolio.rpy",
+      "source": "translate english favor_historia_portfolio_a791f2b7:\r\n    # favor_nara \"Separei uma folha pra você. Encosta as pontas primeiro, sem apertar a dobra, senão ela decide antes da gente.\"\r\n    favor_nara \"I set a sheet aside for you. Line up the corners first, without pressing the fold, or it'll decide before we do.\"\r\n"
+    },
+    "favor_historia_portfolio_c3294370": {
+      "path": "story/favores/10_portfolio.rpy",
+      "source": "translate english favor_historia_portfolio_c3294370:\r\n    # favor_nara \"Esse exemplar é seu, inteiro mesmo. E não esqueci o limite da amostra, não. Tô te dando!\"\r\n    favor_nara \"This copy is yours, the whole thing. And no, I haven't forgotten the sample limit. I'm giving it to you!\"\r\n"
+    },
+    "favor_historia_prova_cena_f83d87a2": {
+      "path": "story/favores/02_prova.rpy",
+      "source": "translate english favor_historia_prova_cena_f83d87a2:\r\n    # favor_helena \"Nota cheia! Não sobrou ponto pra completar. Você já disse o que conferir e o que falta confirmar.\"\r\n    favor_helena \"Full marks! There are no points left to add. You already said what to check and what still needs confirming.\"\r\n"
+    },
+    "favor_historia_varal_chuva_cena_078169ac": {
+      "path": "story/favores/07_varal.rpy",
+      "source": "translate english favor_historia_varal_chuva_cena_078169ac:\r\n    # favor_dora \"Tá, eu tiro o seu lembrete. As fotos continuam protegidas, e a segunda etapa ninguém marcou como feita.\"\r\n    favor_dora \"Okay, I'll take down your reminder. The photos are still protected, and nobody marked the second step as done.\"\r\n"
+    },
+    "favor_historia_voluntariado_24969160": {
+      "path": "story/favores/13_voluntariado.rpy",
+      "source": "translate english favor_historia_voluntariado_24969160:\r\n    # favor_aline \"A gente terminou os cadernos e guardou a mesa com a Rosa. Os carimbos nem saíram da caixa. Falta combinar a próxima data.\"\r\n    favor_aline \"We finished the notebooks and put the table away with Rosa. The stamps never even left the box. We still have to pick the next date.\"\r\n"
+    },
+    "favor_plaquinha_coleira_bed60c24": {
+      "path": "story/favores/20_plaquinha.rpy",
+      "source": "translate english favor_plaquinha_coleira_bed60c24:\r\n    # joice \"(mensagem) Um cachorro?? Tô comprando botão aqui perto. Dez minutos\"\r\n    joice \"(message) A dog?? I'm buying buttons nearby. Ten minutes\"\r\n"
+    },
+    "favor_plaquinha_conferir_103f07c2": {
+      "path": "story/favores/20_plaquinha.rpy",
+      "source": "translate english favor_plaquinha_conferir_103f07c2:\r\n    # favor_bento \"Ah, saquei! O endereço fica quieto e a página muda. Que nem a caixa de correio e a mobília.\"\r\n    favor_bento \"Oh, I get it! The address stays put and the page changes. Like the mailbox and the furniture.\"\r\n"
+    },
+    "favor_plaquinha_conferir_154c0cb6": {
+      "path": "story/favores/20_plaquinha.rpy",
+      "source": "translate english favor_plaquinha_conferir_154c0cb6:\r\n    # joice \"Mudou o endereço. E a plaquinha continua procurando o antigo.\"\r\n    joice \"You changed the address. And the tag is still looking for the old one.\"\r\n"
+    },
+    "favor_plaquinha_conferir_588b4a20": {
+      "path": "story/favores/20_plaquinha.rpy",
+      "source": "translate english favor_plaquinha_conferir_588b4a20:\r\n    # joice \"Só o verso dá pra regravar hoje mesmo. E eu passo o furo pro outro lado, que ela para de virar.\"\r\n    joice \"We can re-engrave just the back today. And I'll move the hole to the other side, so it stops flipping over.\"\r\n"
+    },
+    "favor_plaquinha_procurar_5ecfc995": {
+      "path": "story/favores/20_plaquinha.rpy",
+      "source": "translate english favor_plaquinha_procurar_5ecfc995:\r\n    # favor_bento \"E atrás vai um código que abre a página. Se o remédio mudar, eu mexo lá e não preciso gravar outra plaquinha.\"\r\n    favor_bento \"And on the back there's a code that opens the page. If the medicine changes, I change it there and don't have to engrave another tag.\"\r\n"
+    },
+    "favor_versoes_joice_conferir_49fddc49": {
+      "path": "story/favores/17_versoes_joice.rpy",
+      "source": "translate english favor_versoes_joice_conferir_49fddc49:\r\n    # joice \"Então cópia só conta depois que volta. Vou anotar isso num lugar onde eu não consiga salvar por cima.\"\r\n    joice \"So a copy only counts after it comes back. I'm going to write that down somewhere I can't save over it.\"\r\n"
+    },
+    "favor_versoes_joice_recuperar_9b7134d2": {
+      "path": "story/favores/17_versoes_joice.rpy",
+      "source": "translate english favor_versoes_joice_recuperar_9b7134d2:\r\n    # joice \"Então não adianta pedir pra esse arquivo lembrar. Eu tenho que achar um que ainda saiba.\"\r\n    joice \"So there's no point asking this file to remember. I have to find one that still knows.\"\r\n"
+    },
+    "finais_fim_de_tarde_533d126a": {
+      "path": "story/epilogue/desfecho.rpy",
+      "source": "translate english finais_fim_de_tarde_533d126a:\r\n    # joice \"Eu fui desenhando enquanto você falava. Saiu com cara de quem descansou. Demorou oito semanas.\"\r\n    joice \"I was drawing while you talked. You came out looking rested. It took eight weeks.\"\r\n"
+    },
+    "finais_fim_de_tarde_9dae8471": {
+      "path": "story/epilogue/desfecho.rpy",
+      "source": "translate english finais_fim_de_tarde_9dae8471:\r\n    # \"{i}[NOME_JOICE] acena do banco da praça. Trouxe o caderno, um lápis e um pacote de biscoito já aberto.{/i}\"\r\n    \"{i}[NOME_JOICE] waves from the bench in the square. She brought her sketchbook, a pencil and an already open pack of cookies.{/i}\"\r\n"
+    },
+    "finais_fim_de_tarde_dafb8afd": {
+      "path": "story/epilogue/desfecho.rpy",
+      "source": "translate english finais_fim_de_tarde_dafb8afd:\r\n    # npc_roommate \"Essa eu só ouvi pela metade. Conta de novo, que agora tem público.\"\r\n    npc_roommate \"I only heard half of that one. Tell it again, now you have an audience.\"\r\n"
+    },
+    "finais_fim_de_tarde_df8bf9eb": {
+      "path": "story/epilogue/desfecho.rpy",
+      "source": "translate english finais_fim_de_tarde_df8bf9eb:\r\n    # joice \"É difícil achar companhia de caderno. Não some só porque o estágio acabou, hein?\"\r\n    joice \"It's hard to find sketchbook company. Don't disappear just because the internship's over, okay?\"\r\n"
+    },
+    "foto_retorno_31458733": {
+      "path": "story/fotos_retorno.rpy",
+      "source": "translate english foto_retorno_31458733:\r\n    # st_mobile \"Só veio metade de mim. E eu acenei pra foto inteira.\"\r\n    st_mobile \"Only half of me got in. And I waved for the whole photo.\"\r\n"
+    },
+    "foto_retorno_7903d781": {
+      "path": "story/fotos_retorno.rpy",
+      "source": "translate english foto_retorno_7903d781:\r\n    # developer_coding \"Sem a cabeça. Pelo menos a olheira não apareceu.\"\r\n    developer_coding \"No head. At least my eye bags didn't show.\"\r\n"
+    },
+    "im_corporativo_abertura_2_59d5bcac": {
+      "path": "story/intermissoes/corporativo/s02.rpy",
+      "source": "translate english im_corporativo_abertura_2_59d5bcac:\r\n    # co_mentora \"Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem.\"\r\n    co_mentora \"One thing at a time, and the first is to sit down. You won't get much done today, and that's okay.\"\r\n"
+    },
+    "im_corporativo_mentoria_3_35592f47": {
+      "path": "story/intermissoes/corporativo/mentoria.rpy",
+      "source": "translate english im_corporativo_mentoria_3_35592f47:\r\n    # co_legado \"Foram nove anos de piada, até um teste levar a sério.\"\r\n    co_legado \"It was nine years of jokes, until a test took it seriously.\"\r\n"
+    },
+    "im_corporativo_mentoria_4_043545b8": {
+      "path": "story/intermissoes/corporativo/mentoria.rpy",
+      "source": "translate english im_corporativo_mentoria_4_043545b8:\r\n    # co_legado \"Daqui a cinco anos alguém vai querer desligar essa rotina numa sexta à tarde, e a página vai dizer: espera, lê isto antes.\"\r\n    co_legado \"Five years from now someone will want to turn this routine off on a Friday afternoon, and the page will say: wait, read this first.\"\r\n"
+    },
+    "im_corporativo_mentoria_5_c6fc7b75": {
+      "path": "story/intermissoes/corporativo/mentoria.rpy",
+      "source": "translate english im_corporativo_mentoria_5_c6fc7b75:\r\n    # co_legado \"Quinhentas páginas não resolvem o fator ônibus, porque ninguém lê quinhentas páginas.\"\r\n    co_legado \"Five hundred pages won't solve the bus factor, because nobody reads five hundred pages.\"\r\n"
+    },
+    "im_corporativo_s2_observar_central_ed42f521": {
+      "path": "story/intermissoes/corporativo/s02.rpy",
+      "source": "translate english im_corporativo_s2_observar_central_ed42f521:\r\n    # co_supervisora \"Você chegou bem na troca de turno. É a pior hora do dia pra visita e a melhor pra aprender.\"\r\n    co_supervisora \"You got here right at the shift change. It's the worst time of day for a visit and the best one for learning.\"\r\n"
+    },
+    "im_corporativo_s3_conversar_co_qualidade_2c476802": {
+      "path": "story/intermissoes/corporativo/s03.rpy",
+      "source": "translate english im_corporativo_s3_conversar_co_qualidade_2c476802:\r\n    # co_qualidade \"É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado.\"\r\n    co_qualidade \"It's from 2019. A small change, on a Friday, zeroed out the board's report. Ever since, I'd rather be a nuisance on Thursday than see someone working on Saturday.\"\r\n"
+    },
+    "im_corporativo_s3_observar_central_84ea5522": {
+      "path": "story/intermissoes/corporativo/s03.rpy",
+      "source": "translate english im_corporativo_s3_observar_central_84ea5522:\r\n    # co_supervisora \"É a primeira vez que alguém de campo pede pra ver isso aqui. Senta. Headset no ouvido e boca fechada.\"\r\n    co_supervisora \"It's the first time someone from the field has asked to see this. Sit down. Headset on and mouth shut.\"\r\n"
+    },
+    "im_corporativo_s4_conversar_co_dev_4dc89824": {
+      "path": "story/intermissoes/corporativo/s04.rpy",
+      "source": "translate english im_corporativo_s4_conversar_co_dev_4dc89824:\r\n    # co_dev \"Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!\"\r\n    co_dev \"I lost the rewrite and gained a translator. I haven't even named that one yet!\"\r\n"
+    },
+    "im_corporativo_s4_conversar_co_qualidade_ef6e04a7": {
+      "path": "story/intermissoes/corporativo/s04.rpy",
+      "source": "translate english im_corporativo_s4_conversar_co_qualidade_ef6e04a7:\r\n    # co_qualidade \"Semana que vem é só calendário: janela, CAB, quem fica de plantão. Eu chamo de semana da unha roída.\"\r\n    co_qualidade \"Next week is all about the calendar: window, CAB, who's on call. I call it nail-biting week.\"\r\n"
+    },
+    "im_corporativo_s4_observar_central_56926028": {
+      "path": "story/intermissoes/corporativo/s04.rpy",
+      "source": "translate english im_corporativo_s4_observar_central_56926028:\r\n    # co_supervisora \"É na hora do almoço que o SLA mostra quem planejou e quem só torceu pra dar certo.\"\r\n    co_supervisora \"Lunchtime is when the SLA shows who planned and who just hoped it would work out.\"\r\n"
+    },
+    "im_corporativo_s6_ajudar_co_dev_8a5c7135": {
+      "path": "story/intermissoes/corporativo/s06.rpy",
+      "source": "translate english im_corporativo_s6_ajudar_co_dev_8a5c7135:\r\n    # co_dev \"É, tem razão. Se eu abrir, a história vira \\\"o [NOME_CO_DEV] viu a senha\\\". Se eu registrar, vira trabalho da equipe.\"\r\n    co_dev \"Yeah, you're right. If I open it, the story becomes \\\"[NOME_CO_DEV] saw the password\\\". If I record it, it becomes the team's work.\"\r\n"
+    },
+    "im_corporativo_s6_conversar_co_dev_6f122e4b": {
+      "path": "story/intermissoes/corporativo/s06.rpy",
+      "source": "translate english im_corporativo_s6_conversar_co_dev_6f122e4b:\r\n    # co_dev \"E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta.\"\r\n    co_dev \"And thanks again for Monday's review! I'd locked the front door and left the back one open.\"\r\n"
+    },
+    "im_corporativo_s6_conversar_co_mentora_bd9790a3": {
+      "path": "story/intermissoes/corporativo/s06.rpy",
+      "source": "translate english im_corporativo_s6_conversar_co_mentora_bd9790a3:\r\n    # co_mentora \"O [NOME_CO_LEGADO] me contou da revisão de segunda: dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008.\"\r\n    co_mentora \"[NOME_CO_LEGADO] told me about Monday's review: two comments, one tale and no grade. He's reviewed like that since 2008.\"\r\n"
+    },
+    "im_corporativo_s6_observar_central_e27f9648": {
+      "path": "story/intermissoes/corporativo/s06.rpy",
+      "source": "translate english im_corporativo_s6_observar_central_e27f9648:\r\n    # co_supervisora \"Onze desde o almoço! Todo mundo voltou a funcionar, e ninguém sabe por que caiu.\"\r\n    co_supervisora \"Eleven since lunch! Everybody's back up and running, and nobody knows why it went down.\"\r\n"
+    },
+    "im_corporativo_s7_conversar_co_solicitante_e866bbb2": {
+      "path": "story/intermissoes/corporativo/s07.rpy",
+      "source": "translate english im_corporativo_s7_conversar_co_solicitante_e866bbb2:\r\n    # co_solicitante \"Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir.\"\r\n    co_solicitante \"That laptop has a personality. If it gives me trouble again, I'll want to reopen it.\"\r\n"
+    },
+    "im_corporativo_s7_conversar_co_supervisora_4165d188": {
+      "path": "story/intermissoes/corporativo/s07.rpy",
+      "source": "translate english im_corporativo_s7_conversar_co_supervisora_4165d188:\r\n    # co_supervisora \"E você, vai pra casa cedo hoje. Gente com sono erra tecla, na central e na TI.\"\r\n    co_supervisora \"And you, go home early today. Sleepy people hit the wrong key, at the service desk and in IT.\"\r\n"
+    },
+    "im_corporativo_s8_conversar_co_mentora_dd6f8b4b": {
+      "path": "story/intermissoes/corporativo/s08.rpy",
+      "source": "translate english im_corporativo_s8_conversar_co_mentora_dd6f8b4b:\r\n    # co_mentora \"Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido.\"\r\n    co_mentora \"In a window, the one who helps most is the one who reads the runbook calmly, not the one who types fast.\"\r\n"
+    },
+    "im_saude_ajudar_developer_coding_05a4bdf2": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_ajudar_developer_coding_05a4bdf2:\r\n    # developer_coding \"Espera aí. Se reinicia todo dia, o que cresce devagar nunca passa de um dia.\"\r\n    developer_coding \"Wait a second. If it restarts every day, anything that grows slowly never gets past one day.\"\r\n"
+    },
+    "im_saude_ajudar_developer_coding_revisao_52bb84e6": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_ajudar_developer_coding_revisao_52bb84e6:\r\n    # developer_coding \"Revisão boa é assim, com a pergunta que eu não tinha feito.\"\r\n    developer_coding \"That's what a good review is, it comes with the question I hadn't asked.\"\r\n"
+    },
+    "im_saude_fio_developer_ai_3_17c58aa9": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_ai_3_17c58aa9:\r\n    # developer_ai \"Eles ensaiaram a apresentação, e a gente ficou lá ensaiando o código.\"\r\n    developer_ai \"They rehearsed the presentation, and we just sat there rehearsing the code.\"\r\n"
+    },
+    "im_saude_fio_developer_management_2_3031b1f0": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_management_2_3031b1f0:\r\n    # developer_management \"Com tudo em andamento, nada fica pronto.\"\r\n    developer_management \"With everything in progress, nothing gets done.\"\r\n"
+    },
+    "im_saude_fio_developer_management_3_4d0b232c": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_management_3_4d0b232c:\r\n    # developer_management \"Prazo apertado eu consigo negociar. Agora, gente esgotada eu não sei consertar.\"\r\n    developer_management \"A tight deadline I can negotiate. But burned-out people, I don't know how to fix that.\"\r\n"
+    },
+    "im_saude_fio_developer_management_3_96ded45e": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_management_3_96ded45e:\r\n    # developer_management \"Essa chuva quem toma sou eu, antes que ela chegue em vocês. Faz parte do meu trabalho.\"\r\n    developer_management \"I'm the one who takes that rain, before it gets to you all. It's part of my job.\"\r\n"
+    },
+    "im_saude_fio_developer_project_3_bb25c4fc": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_project_3_bb25c4fc:\r\n    # developer_project \"No xadrez, cada lance muda o tabuleiro inteiro. Você pensa antes de mexer.\"\r\n    developer_project \"In chess, every move changes the whole board. You think before you touch anything.\"\r\n"
+    },
+    "im_saude_fio_developer_project_3_d4dc5366": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_project_3_d4dc5366:\r\n    # developer_project \"Por isso eu falo pouco. Acham que é timidez, mas é cuidado.\"\r\n    developer_project \"That's why I don't say much. People think it's shyness, but it's care.\"\r\n"
+    },
+    "im_saude_fio_developer_quality_1_ded17b97": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_quality_1_ded17b97:\r\n    # developer_quality \"Aluno com pressa pula etapa, isso eu aprendi rápido. E erra bem na etapa que pulou.\"\r\n    developer_quality \"Students in a hurry skip steps, I learned that fast. And they get it wrong right at the step they skipped.\"\r\n"
+    },
+    "im_saude_fio_developer_requirements_1_ced6a6ee": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_requirements_1_ced6a6ee:\r\n    # developer_requirements \"Porque é ela que decide o que vem primeiro. 'Instabilidade' todo mundo joga pro fim da fila. 'Perdi tudo de novo' ninguém tem coragem de jogar.\"\r\n    developer_requirements \"Because that's what decides what comes first. ‘Instability’ is something everybody pushes to the end of the line. ‘I lost everything again’, nobody has the nerve to push that.\"\r\n"
+    },
+    "im_saude_fio_developer_requirements_3_d31e2cd2": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_requirements_3_d31e2cd2:\r\n    # developer_requirements \"Eu ponho tudo numa lista, na ordem que ela disser, e marco até onde dá. Ninguém briga com uma lista que montou.\"\r\n    developer_requirements \"I put everything on a list, in the order they tell me, and mark how far we can get. Nobody fights with a list they put together themselves.\"\r\n"
+    },
+    "im_saude_fio_developer_security_1_6fd6f2c7": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_security_1_6fd6f2c7:\r\n    # developer_security \"Num incidente, quem sai correndo acaba apagando a prova.\"\r\n    developer_security \"In an incident, people who run around end up deleting the evidence.\"\r\n"
+    },
+    "im_saude_fio_developer_security_2_81df051a": {
+      "path": "story/intermissoes/saude/comum.rpy",
+      "source": "translate english im_saude_fio_developer_security_2_81df051a:\r\n    # developer_security \"Se ninguém poda, a permissão vai crescendo pra onde não devia.\"\r\n    developer_security \"If nobody prunes, permissions keep growing where they shouldn't.\"\r\n"
+    },
+    "im_saude_mentoria_1_604d6dcf": {
+      "path": "story/intermissoes/saude/mentoria_encontros.rpy",
+      "source": "translate english im_saude_mentoria_1_604d6dcf:\r\n    # doutora_2 \"Na entrevista eu te contei como devia ser. Aqui você vai ver como é.\"\r\n    doutora_2 \"In the interview I told you how it should be. Here you'll see how it is.\"\r\n"
+    },
+    "im_saude_mentoria_2_c5bc8b61": {
+      "path": "story/intermissoes/saude/mentoria_encontros.rpy",
+      "source": "translate english im_saude_mentoria_2_c5bc8b61:\r\n    # doutora_2 \"E o senhor tava mesmo. Quem já chegou a três por dia conhece o caminho.\"\r\n    doutora_2 \"And you were, really. Someone who's made it down to three a day knows the way.\"\r\n"
+    },
+    "im_saude_mentoria_4_13868c4a": {
+      "path": "story/intermissoes/saude/mentoria_encontros.rpy",
+      "source": "translate english im_saude_mentoria_4_13868c4a:\r\n    # doutora_2 \"Enquanto eu olho pra tela, eu não tô olhando pra ele. E é olhando que eu percebo quando alguém tá pra desistir.\"\r\n    doutora_2 \"While I'm looking at the screen, I'm not looking at him. And it's by looking that I notice when someone's about to give up.\"\r\n"
+    },
+    "im_saude_mentoria_4_2bf28d0c": {
+      "path": "story/intermissoes/saude/mentoria_encontros.rpy",
+      "source": "translate english im_saude_mentoria_4_2bf28d0c:\r\n    # doutora_2 \"Digitando, eu paro de perguntar. E se eu paro de perguntar, ele para de contar.\"\r\n    doutora_2 \"When I'm typing, I stop asking. And if I stop asking, he stops talking.\"\r\n"
+    },
+    "im_saude_s2_ajudar_developer_coding_ceea06da": {
+      "path": "story/intermissoes/saude/s02.rpy",
+      "source": "translate english im_saude_s2_ajudar_developer_coding_ceea06da:\r\n    # developer_coding \"Requisito, README, mensagem de commit, é tudo a mesma coisa, né? Se não dá pra conferir, não tá pronto.\"\r\n    developer_coding \"Requirement, README, commit message, it's all the same thing, right? If you can't check it, it's not done.\"\r\n"
+    },
+    "im_saude_s3_ajudar_developer_management_26187c55": {
+      "path": "story/intermissoes/saude/s03.rpy",
+      "source": "translate english im_saude_s3_ajudar_developer_management_26187c55:\r\n    # developer_management \"Sabe o que era aquele cartão gigante? Uma preocupação. Com esses aqui dá pra trabalhar.\"\r\n    developer_management \"Know what that giant card was? A worry. With these ones we can actually work.\"\r\n"
+    },
+    "im_saude_s3_ajudar_developer_management_6b3b2632": {
+      "path": "story/intermissoes/saude/s03.rpy",
+      "source": "translate english im_saude_s3_ajudar_developer_management_6b3b2632:\r\n    # developer_management \"Se ninguém consegue terminar o cartão numa semana, eu só anotei uma preocupação e dei um nome bonito pra ela.\"\r\n    developer_management \"If nobody can finish the card in a week, all I did was write down a worry and give it a nice name.\"\r\n"
+    },
+    "im_saude_s3_ajudar_developer_management_f80b529a": {
+      "path": "story/intermissoes/saude/s03.rpy",
+      "source": "translate english im_saude_s3_ajudar_developer_management_f80b529a:\r\n    # developer_management \"Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver como os números brigam!\"\r\n    developer_management \"Next week we'll estimate these cards with the whole team. You'll see how the numbers fight!\"\r\n"
+    },
+    "im_saude_s4_ajudar_developer_test_bbe86347": {
+      "path": "story/intermissoes/saude/s04.rpy",
+      "source": "translate english im_saude_s4_ajudar_developer_test_bbe86347:\r\n    # developer_test \"Se faltou resposta, o sistema avisa que a escala tá incompleta. Inventar o que faltou, nunca!\"\r\n    developer_test \"If an answer's missing, the system says the scale is incomplete. Make up what's missing, never!\"\r\n"
+    },
+    "im_saude_s4_conversar_developer_security_6119d185": {
+      "path": "story/intermissoes/saude/s04.rpy",
+      "source": "translate english im_saude_s4_conversar_developer_security_6119d185:\r\n    # developer_security \"No sistema novo, toda vez que alguém abrir um histórico vai ficar o rastro: quem foi, quando e de qual paciente. Sem isso, auditoria vira adivinhação.\"\r\n    developer_security \"In the new system, every time someone opens a history there'll be a trail: who it was, when and which patient's. Without that, an audit is guesswork.\"\r\n"
+    },
+    "im_saude_s4_conversar_doutora_1_73653c2f": {
+      "path": "story/intermissoes/saude/s04.rpy",
+      "source": "translate english im_saude_s4_conversar_doutora_1_73653c2f:\r\n    # doutora_1 \"Fornecedor já me disse muito 'sim'. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido.\"\r\n    doutora_1 \"Vendors have told me ‘yes’ plenty of times. Yes to everything, a deadline for nothing. The last system came a year late, without half of what they'd promised.\"\r\n"
+    },
+    "im_saude_s4_conversar_doutora_1_ec16122c": {
+      "path": "story/intermissoes/saude/s04.rpy",
+      "source": "translate english im_saude_s4_conversar_doutora_1_ec16122c:\r\n    # doutora_1 \"Por isso eu pedi a integração. Parece capricho, mas é tempo de consulta.\"\r\n    doutora_1 \"That's why I asked for the integration. It looks like a whim, but it's appointment time.\"\r\n"
+    },
+    "im_saude_s5_ajudar_developer_security_454117a9": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_ajudar_developer_security_454117a9:\r\n    # developer_security \"Nada com pressa. Log a gente lê duas vezes antes de apontar pra alguém.\"\r\n    developer_security \"Nothing in a hurry. You read a log twice before you point at anyone.\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_23ab9450": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_23ab9450:\r\n    # developer_requirements \"É isso! Você comentou o código, sem cutucar a pessoa. E começou pelo que o paciente ia sentir.\"\r\n    developer_requirements \"That's it! You commented on the code, without poking at the person. And you started with what the patient would feel.\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_33bb2a0a": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_33bb2a0a:\r\n    # developer_requirements \"Paciente que cancelou recebendo lembrete... Depois a pessoa acha que o Instituto não sabe o que faz, e com razão.\"\r\n    developer_requirements \"A patient who cancelled getting a reminder... Then they think the Institute doesn't know what it's doing, and they're right.\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_3eebad79": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_3eebad79:\r\n    # developer_requirements \"E aí, achou o quê?\"\r\n    developer_requirements \"So, what did you think?\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_88f8b52d": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_88f8b52d:\r\n    # developer_requirements \"É o lembrete por SMS na véspera da consulta. Tem um roteiro de revisão no wiki, começa por ele.\"\r\n    developer_requirements \"It's the text message reminder the day before the appointment. There's a review guide in the wiki, start with that.\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_a0c37329": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_a0c37329:\r\n    # developer_requirements \"Topa um desafio? A equipe da agenda pediu alguém de fora pra revisar um PR pequeno, e eu indiquei você!\"\r\n    developer_requirements \"Up for a challenge? The scheduling team asked for someone from outside to review a small PR, and I recommended you!\"\r\n"
+    },
+    "im_saude_s5_estudar_sala_reunioes_f2612f5b": {
+      "path": "story/intermissoes/saude/s05.rpy",
+      "source": "translate english im_saude_s5_estudar_sala_reunioes_f2612f5b:\r\n    # developer_requirements \"O espaço sobrando depois do parêntese, deixa que o lint reclama. Ele não se ofende.\"\r\n    developer_requirements \"The extra space after the parenthesis, let the linter complain about that. It doesn't get offended.\"\r\n"
+    },
+    "im_saude_s7_estudar_sala_reunioes_9bbb9388": {
+      "path": "story/intermissoes/saude/s07.rpy",
+      "source": "translate english im_saude_s7_estudar_sala_reunioes_9bbb9388:\r\n    # developer_management \"E antes do deploy a gente ensaia a volta em homologação. Rollback que nunca foi testado é só esperança.\"\r\n    developer_management \"And before the deploy we rehearse the rollback in staging. A rollback that's never been tested is just hope.\"\r\n"
+    },
+    "im_saude_s8_conversar_developer_requirements_12107efe": {
+      "path": "story/intermissoes/saude/s08.rpy",
+      "source": "translate english im_saude_s8_conversar_developer_requirements_12107efe:\r\n    # developer_requirements \"No resumo a dor some. 'O sistema apresentou instabilidade' é bem diferente de 'eu perdi tudo'.\"\r\n    developer_requirements \"In the summary the pain disappears. ‘The system showed instability’ is very different from ‘I lost everything’.\"\r\n"
+    },
+    "im_saude_s8_conversar_developer_requirements_3f2b5b8a": {
+      "path": "story/intermissoes/saude/s08.rpy",
+      "source": "translate english im_saude_s8_conversar_developer_requirements_3f2b5b8a:\r\n    # developer_requirements \"Lista de função a pessoa inventa na hora. A história ela viveu.\"\r\n    developer_requirements \"People make up a list of features on the spot. The story, she lived it.\"\r\n"
+    },
+    "im_saude_s8_conversar_developer_requirements_cd1679aa": {
+      "path": "story/intermissoes/saude/s08.rpy",
+      "source": "translate english im_saude_s8_conversar_developer_requirements_cd1679aa:\r\n    # developer_requirements \"Se ninguém consegue testar, ninguém consegue cobrar. Nem a gente mesmo.\"\r\n    developer_requirements \"If nobody can test it, nobody can demand it. Not even us.\"\r\n"
+    },
+    "im_saude_s8_observar_ambulatorio_64d176ec": {
+      "path": "story/intermissoes/saude/s08.rpy",
+      "source": "translate english im_saude_s8_observar_ambulatorio_64d176ec:\r\n    # doutora_2 \"Na entrevista você ouviu como devia ser. Hoje você viu como é.\"\r\n    doutora_2 \"In the interview you heard how it should be. Today you saw how it is.\"\r\n"
+    },
+    "im_startup_descansar_terraco_39a499f2": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_descansar_terraco_39a499f2:\r\n    # \"{i}Às sete em ponto, o varal de lâmpadas acende sozinho, uma de cada vez.{/i}\"\r\n    \"{i}At seven on the dot, the string lights turn on by themselves, one at a time.{/i}\"\r\n"
+    },
+    "im_startup_mentoria_2_81fef2fc": {
+      "path": "story/intermissoes/startup/mentoria.rpy",
+      "source": "translate english im_startup_mentoria_2_81fef2fc:\r\n    # st_qualidade \"Conta como relatório, que é melhor que camisa.\"\r\n    st_qualidade \"It counts as a report, which is better than a T-shirt.\"\r\n"
+    },
+    "im_startup_mentoria_2_9b7f3cb5": {
+      "path": "story/intermissoes/startup/mentoria.rpy",
+      "source": "translate english im_startup_mentoria_2_9b7f3cb5:\r\n    # st_qualidade \"E repara que ninguém disse que o app é ruim. Elas foram mostrando onde ele não fala a língua delas.\"\r\n    st_qualidade \"And notice that nobody said the app is bad. They just showed us where it doesn't speak their language.\"\r\n"
+    },
+    "im_startup_retorno_italo_e5f95f00": {
+      "path": "story/intermissoes/startup/retornos_pessoas.rpy",
+      "source": "translate english im_startup_retorno_italo_e5f95f00:\r\n    # st_npc_italo \"Deixa o resto pra outro dia. Testar com sono só prova que a gente tá com sono.\"\r\n    st_npc_italo \"Leave the rest for another day. Testing when we're sleepy only proves we're sleepy.\"\r\n"
+    },
+    "im_startup_s1_ajudar_st_mobile_8dbe166c": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_s1_ajudar_st_mobile_8dbe166c:\r\n    # st_mobile \"Você toca em Salvar, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma.\"\r\n    st_mobile \"You tap Save, the app writes it on the phone and sends it to the cloud. Then the list reads everything again and the total adds it up.\"\r\n"
+    },
+    "im_startup_s1_ajudar_st_mobile_8f8add4c": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_s1_ajudar_st_mobile_8f8add4c:\r\n    # st_mobile \"Rodou? Agora vem o passeio. Lança um gasto de teste e toca em Salvar, que a gente vai atrás dele.\"\r\n    st_mobile \"Is it running? Now comes the tour. Log a test expense and tap Save, and we'll follow it.\"\r\n"
+    },
+    "im_startup_s1_conversar_st_mobile_6841d31e": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_s1_conversar_st_mobile_6841d31e:\r\n    # st_mobile \"Celular de teste não tira férias, no máximo tira print.\"\r\n    st_mobile \"Test phones don't take vacations, the most they take is screenshots.\"\r\n"
+    },
+    "im_startup_s1_conversar_st_mobile_a8086670": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_s1_conversar_st_mobile_a8086670:\r\n    # st_mobile \"Viu? Cinco segundos! No Foguete eu nem ia perceber.\"\r\n    st_mobile \"See? Five seconds! On the Rocket I wouldn't even notice.\"\r\n"
+    },
+    "im_startup_s1_conversar_st_techlead_f5f35f6e": {
+      "path": "story/intermissoes/startup/s01.rpy",
+      "source": "translate english im_startup_s1_conversar_st_techlead_f5f35f6e:\r\n    # st_techlead \"O gasto nasce aqui, no celular. Quando tem sinal, ele vai pra nuvem, e de lá pro banco, que é onde ele mora.\"\r\n    st_techlead \"The expense is born here, on the phone. When there's a signal, it goes to the cloud, and from there to the database, which is where it lives.\"\r\n"
+    },
+    "im_startup_s2_ajudar_st_techlead_080648bc": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_ajudar_st_techlead_080648bc:\r\n    # st_techlead \"Obrigado. Isso aqui é a planta da obra: quem vier reformar vai saber onde passa o cano.\"\r\n    st_techlead \"Thank you. This here is the blueprint of the building: whoever comes to renovate will know where the pipes run.\"\r\n"
+    },
+    "im_startup_s2_ajudar_st_techlead_27e4aba0": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_ajudar_st_techlead_27e4aba0:\r\n    # st_techlead \"E o que a gente perde: quando a função fica um tempo parada, ela precisa acordar. Aí a primeira chamada demora mais.\"\r\n    st_techlead \"And what we lose: when the function's been sitting still for a while, it has to wake up. So the first call takes longer.\"\r\n"
+    },
+    "im_startup_s2_ajudar_st_techlead_412a2381": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_ajudar_st_techlead_412a2381:\r\n    # st_techlead \"O contexto é equipe pequena, dinheiro curto e o uso todo concentrado no almoço. Servidor ligado de madrugada é luz acesa em casa vazia.\"\r\n    st_techlead \"The context is a small team, not much money and all the use packed into lunchtime. A server running all night is a light on in an empty house.\"\r\n"
+    },
+    "im_startup_s2_conversar_st_ceo_5662e242": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_conversar_st_ceo_5662e242:\r\n    # st_ceo \"Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos da minha mãe valem mais que cem slides!\"\r\n    st_ceo \"I think I should tell [NOME_ST_ESTUDANTE] that. Ten seconds of my mom are worth more than a hundred slides!\"\r\n"
+    },
+    "im_startup_s2_conversar_st_mentora_ce4f03bb": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_conversar_st_mentora_ce4f03bb:\r\n    # st_mentora \"Quando a briga é por solução, eu volto pro problema, porque pelo problema ninguém briga.\"\r\n    st_mentora \"When the fight's about solutions, I go back to the problem, because nobody fights over the problem.\"\r\n"
+    },
+    "im_startup_s2_observar_bandejao_8aa0d737": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_observar_bandejao_8aa0d737:\r\n    # st_estudante \"Ah... Nem percebi que eu fiz isso.\"\r\n    st_estudante \"Oh... I didn't even notice I did that.\"\r\n"
+    },
+    "im_startup_s2_observar_bandejao_e2a275e5": {
+      "path": "story/intermissoes/startup/s02.rpy",
+      "source": "translate english im_startup_s2_observar_bandejao_e2a275e5:\r\n    # st_qualidade \"Cobaia nada! Você é especialista no próprio uso.\"\r\n    st_qualidade \"Guinea pig, no way! You're an expert on how you use it.\"\r\n"
+    },
+    "im_startup_s3_conversar_st_qualidade_8f18928c": {
+      "path": "story/intermissoes/startup/s03.rpy",
+      "source": "translate english im_startup_s3_conversar_st_qualidade_8f18928c:\r\n    # st_qualidade \"Oxe, quem organiza quadrilha sabe testar fluxo. Sempre tem um par que entra na hora errada.\"\r\n    st_qualidade \"Oxe, if you can organize a quadrilha, you can test a flow. There's always one couple that comes in at the wrong time.\"\r\n"
+    },
+    "im_startup_s3_conversar_st_techlead_89799474": {
+      "path": "story/intermissoes/startup/s03.rpy",
+      "source": "translate english im_startup_s3_conversar_st_techlead_89799474:\r\n    # st_techlead \"E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas.\"\r\n    st_techlead \"And thank you for the time. Without it, I'd still be looking for a needle in a three-week haystack.\"\r\n"
+    },
+    "im_startup_s3_observar_bandejao_e57ecfb3": {
+      "path": "story/intermissoes/startup/s03.rpy",
+      "source": "translate english im_startup_s3_observar_bandejao_e57ecfb3:\r\n    # st_estudante \"Na lista, um suco é igualzinho ao outro. Quem lembra a diferença é o caderno.\"\r\n    st_estudante \"On the list, one juice looks just like the other. The one that remembers the difference is my notebook.\"\r\n"
+    },
+    "im_startup_s3_observar_bandejao_f6d6b539": {
+      "path": "story/intermissoes/startup/s03.rpy",
+      "source": "translate english im_startup_s3_observar_bandejao_f6d6b539:\r\n    # st_qualidade \"A [NOME_ST_ESTUDANTE] chamou a gente pra descer. O combinado é o mesmo: a gente olha, anota e deixa ela mexer sozinha.\"\r\n    st_qualidade \"[NOME_ST_ESTUDANTE] called us down. Same deal as before: we watch, take notes and let her do it on her own.\"\r\n"
+    },
+    "im_startup_s5_ajudar_st_techlead_2deed54f": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_ajudar_st_techlead_2deed54f:\r\n    # st_techlead \"Veja bem: cada função que acorda na nuvem abre uma conexão só dela com o banco. Acordaram duzentas, foram duzentas conexões. É uma cozinha onde cada garçom traz o próprio fogão.\"\r\n    st_techlead \"You see, every function that wakes up in the cloud opens its own connection to the database. If two hundred wake up, that's two hundred connections. It's a kitchen where every waiter brings their own stove.\"\r\n"
+    },
+    "im_startup_s5_conversar_st_mentora_902d6102": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_conversar_st_mentora_902d6102:\r\n    # st_mentora \"E, olhando pra você agora, eu diria: saindo daqui, casa. Sério.\"\r\n    st_mentora \"And, looking at you right now, I'd say: from here, home. Seriously.\"\r\n"
+    },
+    "im_startup_s5_conversar_st_techlead_5d2503ae": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_conversar_st_techlead_5d2503ae:\r\n    # st_techlead \"Veja bem: dizer sim é fácil. Todo mundo sai feliz da reunião, e três semanas depois tá todo mundo infeliz.\"\r\n    st_techlead \"You see, saying yes is easy. Everybody leaves the meeting happy, and three weeks later everybody's unhappy.\"\r\n"
+    },
+    "im_startup_s5_conversar_st_techlead_ea24b7c0": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_conversar_st_techlead_ea24b7c0:\r\n    # st_techlead \"Dizer não pra medalha é o trabalho mais difícil dessa empresa. E o mais barato.\"\r\n    st_techlead \"Saying no to medals is the hardest job in this company. And the cheapest.\"\r\n"
+    },
+    "im_startup_s5_fatura_b6dbe120": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_fatura_b6dbe120:\r\n    # st_techlead \"A nuvem não dorme. A conta também não.\"\r\n    st_techlead \"The cloud doesn't sleep. The bill doesn't either.\"\r\n"
+    },
+    "im_startup_s5_fatura_ca26f5f8": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_fatura_ca26f5f8:\r\n    # st_techlead \"Eu também. Na nuvem eu já pus limite. Em mim, ainda não.\"\r\n    st_techlead \"Me too. In the cloud I've already set a limit. On myself, not yet.\"\r\n"
+    },
+    "im_startup_s5_fatura_d2adfc37": {
+      "path": "story/intermissoes/startup/s05.rpy",
+      "source": "translate english im_startup_s5_fatura_d2adfc37:\r\n    # st_techlead \"Vai lá, que o gráfico não foge. Infelizmente.\"\r\n    st_techlead \"Go on, the graph's not running away. Unfortunately.\"\r\n"
+    },
+    "im_startup_s6_conversar_st_estudante_afe27ba9": {
+      "path": "story/intermissoes/startup/s06.rpy",
+      "source": "translate english im_startup_s6_conversar_st_estudante_afe27ba9:\r\n    # st_estudante \"Deixa eu te apresentar. Essa é a Joana, da Letras, e essa é a Rayane, da Educação Física. Elas moram comigo na república.\"\r\n    st_estudante \"Let me introduce you. This is Joana, from Languages, and this is Rayane, from Physical Education. They live with me in the shared house.\"\r\n"
+    },
+    "im_startup_s6_conversar_st_mobile_3b874cbe": {
+      "path": "story/intermissoes/startup/s06.rpy",
+      "source": "translate english im_startup_s6_conversar_st_mobile_3b874cbe:\r\n    # st_mobile \"O seu PR eu li em dez minutos. O meu, a Lorena testou em meia hora. Pequeno é outra vida.\"\r\n    st_mobile \"I read your PR in ten minutes. Lorena tested mine in half an hour. Small is a whole other life.\"\r\n"
+    },
+    "im_startup_s6_observar_cafe_e3aac22a": {
+      "path": "story/intermissoes/startup/s06.rpy",
+      "source": "translate english im_startup_s6_observar_cafe_e3aac22a:\r\n    # st_estudante \"Ah, oi! Essas são a Joana e a Rayane, lá da minha república. Elas testam tudo comigo.\"\r\n    st_estudante \"Oh, hi! These are Joana and Rayane, from my shared house. They test everything with me.\"\r\n"
+    },
+    "im_startup_s7_conversar_st_techlead_86c64caf": {
+      "path": "story/intermissoes/startup/s07.rpy",
+      "source": "translate english im_startup_s7_conversar_st_techlead_86c64caf:\r\n    # st_techlead \"Senta. Arroz, feijão e um gráfico, o almoço dos campeões.\"\r\n    st_techlead \"Sit down. Rice, beans and a graph, the lunch of champions.\"\r\n"
+    },
+    "im_startup_s8_conversar_st_mentora_078cf109": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_conversar_st_mentora_078cf109:\r\n    # st_mentora \"Ninguém vai sair culpado dessa parede. Eu só quero que a próxima vez seja mais leve.\"\r\n    st_mentora \"Nobody's leaving this wall as the guilty one. I just want next time to be lighter.\"\r\n"
+    },
+    "im_startup_s8_conversar_st_mentora_671be37d": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_conversar_st_mentora_671be37d:\r\n    # st_mentora \"Boa. Pedir ajuda cedo dá cinco minutos de vergonha. Deixar pra depois custa uma noite inteira.\"\r\n    st_mentora \"Good one. Asking for help early costs you five minutes of embarrassment. Leaving it for later costs a whole night.\"\r\n"
+    },
+    "im_startup_s8_conversar_st_techlead_0b930ec7": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_conversar_st_techlead_0b930ec7:\r\n    # st_techlead \"Ninguém escreveu no grupo da república, ninguém ligou, ninguém lembrou que o banco existe. Pra mim, isso é aplauso.\"\r\n    st_techlead \"Nobody wrote in the house group, nobody called, nobody remembered the database exists. To me, that's applause.\"\r\n"
+    },
+    "im_startup_s8_conversar_st_techlead_60ebafdc": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_conversar_st_techlead_60ebafdc:\r\n    # st_techlead \"Veja bem: obra boa é a que ninguém comenta. Se o vizinho reclamou, é porque alguma coisa caiu.\"\r\n    st_techlead \"You see, good construction work is the kind nobody talks about. If the neighbor complained, something fell.\"\r\n"
+    },
+    "im_startup_s8_observar_bandejao_12b2a750": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_observar_bandejao_12b2a750:\r\n    # st_qualidade \"Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou procurando um saldo.\"\r\n    st_qualidade \"Where's the evidence? Right there: first use, no help, in a minute and a half. And he got stuck looking for a balance.\"\r\n"
+    },
+    "im_startup_s8_observar_bandejao_bc6358c7": {
+      "path": "story/intermissoes/startup/s08.rpy",
+      "source": "translate english im_startup_s8_observar_bandejao_bc6358c7:\r\n    # st_qualidade \"Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou no mesmo lugar que o Ítalo.\"\r\n    st_qualidade \"Where's the evidence? Right there: first use, no help, in a minute and a half. And he got stuck in the same place as Ítalo.\"\r\n"
+    },
+    "joice_apresentacao_2aa42dfd": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_apresentacao_2aa42dfd:\r\n    # joice \"(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer.\"\r\n    joice \"(message) Today's the day you apply, right? Rooting for you 💛 Pick the job you're most curious about.\"\r\n"
+    },
+    "joice_apresentacao_43d70f4d": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_apresentacao_43d70f4d:\r\n    # joice \"(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?\"\r\n    joice \"(message) I'll be sketching outfits all week. Coffee when we're both done?\"\r\n"
+    },
+    "joice_apresentacao_bf2c84a3": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_apresentacao_bf2c84a3:\r\n    # \"{i}Antes de escolher uma vaga, você vê uma mensagem de [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}\"\r\n    \"{i}Before picking a job, you spot a message from your campus friend [NOME_JOICE]. She sent a photo of a sketchbook full of clippings and a short voice message.{/i}\"\r\n"
+    },
+    "joice_cel_co_s2_1e4a3d82": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_1e4a3d82:\r\n    # joice \"(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar.\"\r\n    joice \"(message) Found her! A woman who still lives nearby. The fabric back then stretched. Today's doesn't. I can stop.\"\r\n"
+    },
+    "joice_cel_co_s2_43a67399": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_43a67399:\r\n    # joice \"(mensagem) Anotei embaixo, com data. Quem é esse senhor? Parece que conhece o molde melhor que eu 😅\"\r\n    joice \"(message) Wrote it underneath with the date. Who's this gentleman? Seems to know the pattern better than I do 😅\"\r\n"
+    },
+    "joice_cel_co_s2_544800ee": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_544800ee:\r\n    # joice \"(mensagem) Tá, vc venceu. Vou perguntar pras mais antigas daqui\"\r\n    joice \"(message) Ok, u win. I'll ask the ones who've been here longest\"\r\n"
+    },
+    "joice_cel_co_s2_5e53caf8": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_5e53caf8:\r\n    # joice \"(mensagem) Molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe por quê. Posso parar?\"\r\n    joice \"(message) Old pattern from the studio. Everyone takes two centimeters off the sleeve and nobody knows why. Can I stop?\"\r\n"
+    },
+    "joice_cel_co_s2_7ec0819e": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_7ec0819e:\r\n    # joice \"(mensagem) Testei sem tirar nada. Ficou certinha! Agora quero saber por que mandaram tirar 😅\"\r\n    joice \"(message) Tried it without taking anything off. Perfect fit! Now I want to know why they told us to shorten it 😅\"\r\n"
+    },
+    "joice_cel_co_s2_e7415ee8": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s2_e7415ee8:\r\n    # co_legado \"É amiga sua? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim.\"\r\n    co_legado \"A friend of yours? Tell her not to stop until she finds who wrote it. Every ‘always’ like that was born on a bad day.\"\r\n"
+    },
+    "joice_cel_co_s3_34952f3d": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_34952f3d:\r\n    # co_dev \"Não deixa! Eu conheço essa história. O protótipo sai uma vez e nunca mais volta pra casa.\"\r\n    co_dev \"Don't let her! I know that story. The prototype goes out once and never comes home again.\"\r\n"
+    },
+    "joice_cel_co_s3_80cfc575": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_80cfc575:\r\n    # joice \"(mensagem) Vou tentar. Ela já escolheu o sapato 😅\"\r\n    joice \"(message) I'll try. She's picked her shoes already 😅\"\r\n"
+    },
+    "joice_cel_co_s3_82b4679b": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_82b4679b:\r\n    # joice \"(mensagem) Vestido de mentira! Pano barato, só pra ver onde puxa. Minha colega achou tão bonito que quer usar na festa de sábado\"\r\n    joice \"(message) A pretend dress! Cheap fabric, just to see where it pulls. My classmate thought it was so pretty she wants to wear it to a party on Saturday\"\r\n"
+    },
+    "joice_cel_co_s3_8d325f33": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_8d325f33:\r\n    # joice \"(mensagem) Foi o que ela disse! Com essas palavras.\"\r\n    joice \"(message) That's what she said! Word for word.\"\r\n"
+    },
+    "joice_cel_co_s3_8fe44b16": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_8fe44b16:\r\n    # joice \"(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso.\"\r\n    joice \"(message) I'm hiding the dress. And telling her a guy at your work got really nervous.\"\r\n"
+    },
+    "joice_cel_co_s3_bb90651f": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s3_bb90651f:\r\n    # joice \"(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado na hora de sentar\"\r\n    joice \"(message) I warned her there are pins in it. She said she'll be careful when she sits down\"\r\n"
+    },
+    "joice_cel_co_s4_597749f2": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s4_597749f2:\r\n    # joice \"(áudio) Aí eu costurei uma faixa no meio. De um lado ela fala com a calça, do outro fala com o cós, e ninguém precisou mudar de personalidade.\"\r\n    joice \"(voice message) So I sewed a strip in the middle. On one side it talks to the pants, on the other it talks to the waistband, and nobody had to change their personality.\"\r\n"
+    },
+    "joice_cel_co_s4_82d57b20": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s4_82d57b20:\r\n    # joice \"(áudio) Vitória do dia! Eu tinha a calça do meu avô e um cós novo, e um não conversa com o outro. Medida diferente, tecido diferente, temperamento diferente.\"\r\n    joice \"(voice message) Victory of the day! I had my grandpa's pants and a new waistband, and the two don't talk to each other. Different size, different fabric, different temper.\"\r\n"
+    },
+    "joice_cel_co_s5_1a3a9860": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s5_1a3a9860:\r\n    # joice \"(mensagem) Salvou! Já marquei de não fazer nada 😅\"\r\n    joice \"(message) Yep! I've already made plans to do nothing 😅\"\r\n"
+    },
+    "joice_cel_co_s5_4f6b17e6": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s5_4f6b17e6:\r\n    # joice \"(mensagem) Alinhavei a bainha em vez de costurar.\"\r\n    joice \"(message) I basted the hem instead of sewing it.\"\r\n"
+    },
+    "joice_cel_co_s5_d71c5eea": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s5_d71c5eea:\r\n    # joice \"(mensagem) Puxei a linha. Trinta segundos. Se eu tivesse costurado, estaria descosturando até domingo.\"\r\n    joice \"(message) Pulled the thread out. Thirty seconds. If I'd sewn it I'd be picking out stitches till Sunday.\"\r\n"
+    },
+    "joice_cel_co_s5_e21f0087": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s5_e21f0087:\r\n    # joice \"(mensagem) A cliente experimentou e mudou de ideia.\"\r\n    joice \"(message) The client tried it on and changed her mind.\"\r\n"
+    },
+    "joice_cel_co_s5_ee7bb5ee": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_co_s5_ee7bb5ee:\r\n    # joice \"(mensagem) Te ensino! Só não vale deixar alinhavado pra sempre 😅\"\r\n    joice \"(message) I'll teach you! Just don't leave the basting in forever 😅\"\r\n"
+    },
+    "joice_cel_sa_s2_1100b7a6": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s2_1100b7a6:\r\n    # joice \"(mensagem) Perguntei. Ela pedala e a outra saia prendeu na corrente. E eu aqui pensando em botar quatro bolsos 😅\"\r\n    joice \"(message) I asked. She rides a bike and her last skirt got caught in the chain. And here I was planning four pockets 😅\"\r\n"
+    },
+    "joice_cel_sa_s2_202b5e8d": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s2_202b5e8d:\r\n    # joice \"(mensagem) Vc que passa o dia nisso, me ajuda. Saia prática é o quê? Ter bolso? Não amassar? Dar pra vestir com uma mão só?\"\r\n    joice \"(message) You do this all day, help me out. What's a practical skirt? Pockets? No wrinkles? You can put it on with one hand?\"\r\n"
+    },
+    "joice_cel_sa_s2_cccae42e": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s2_cccae42e:\r\n    # joice \"(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha.\"\r\n    joice \"(message) Circled it. She saw it and told me she bikes and her last skirt got caught in the chain. Long live the red pen.\"\r\n"
+    },
+    "joice_cel_sa_s5_fa25764f": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s5_fa25764f:\r\n    # developer_coding \"Com raiva não muda o resultado. O que você perguntaria pra ela primeiro?\"\r\n    developer_coding \"Being angry doesn't change the result. What would you ask it first?\"\r\n"
+    },
+    "joice_cel_sa_s6_138e11ee": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s6_138e11ee:\r\n    # joice \"(mensagem) Ganhou o lençol. Ainda bem, pq a manga ficou curta 😅\"\r\n    joice \"(message) The sheet won. Good thing too, the sleeve came out short 😅\"\r\n"
+    },
+    "joice_cel_sa_s6_76cbfac0": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_sa_s6_76cbfac0:\r\n    # joice \"(mensagem) Desculpa, ignorei seu voto 😅 Testei no lençol e a manga ficou curta. A amizade continua, né?\"\r\n    joice \"(message) Sorry, ignored your vote 😅 Tried it on the sheet and the sleeve came out short. Still friends, right?\"\r\n"
+    },
+    "joice_cel_st_s2_72ae2225": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s2_72ae2225:\r\n    # joice \"(mensagem) Três correram, uma usou sacola de mercado e a outra nem saiu. Ninguém falou em capa. Não gostei da resposta, mas valeu por perguntar 😅\"\r\n    joice \"(message) Three ran, one used a grocery bag and one stayed home. Nobody said raincoat. Didn't like that answer but thanks for asking 😅\"\r\n"
+    },
+    "joice_cel_st_s2_9ccd23c8": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s2_9ccd23c8:\r\n    # joice \"(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente.\"\r\n    joice \"(message) They do. So I asked what they wore last time it rained. One used a grocery bag. My competition is a bag.\"\r\n"
+    },
+    "joice_cel_st_s2_b7894795": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s2_b7894795:\r\n    # joice \"(mensagem) Perguntei pra cinco amigas se usariam minha capa de chuva. As cinco disseram que sim. Já tô rica? 😅\"\r\n    joice \"(message) Asked five friends if they'd wear my raincoat. All five said yes. Am I rich yet? 😅\"\r\n"
+    },
+    "joice_cel_st_s4_16d3580d": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s4_16d3580d:\r\n    # st_techlead \"Esse centímetro me persegue. Em dinheiro ele some, e ninguém sabe onde foi parar. Ela decidiu quem fica com a sobra?\"\r\n    st_techlead \"That one centimeter haunts me. With money it disappears, and nobody knows where it went. Has she decided who gets the leftover?\"\r\n"
+    },
+    "joice_cel_st_s4_3650f1a6": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s4_3650f1a6:\r\n    # joice \"(mensagem) Em três de novo? Vc quer que eu não almoce hj 😅\"\r\n    joice \"(message) In three again? You don't want me to have lunch today 😅\"\r\n"
+    },
+    "joice_cel_st_s4_3ba40367": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s4_3ba40367:\r\n    # joice \"(mensagem) Tá. Vou escolher um antes que eles briguem 😅\"\r\n    joice \"(message) Okay. I'll pick one before they start fighting 😅\"\r\n"
+    },
+    "joice_cel_st_s4_5f23388f": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s4_5f23388f:\r\n    # joice \"(mensagem) Dividi um metro de fita em três. Deu 33,3. Marquei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou\"\r\n    joice \"(message) Split a meter of ribbon in three. Got 33.3. Marked 33, 33 and 33. Been trying for ten minutes to decide which piece gets the last centimeter\"\r\n"
+    },
+    "joice_cel_st_s4_7a6ce6f8": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s4_7a6ce6f8:\r\n    # joice \"(mensagem) A do meio ficou com 34. Anotei no molde, pra ninguém achar que foi erro\"\r\n    joice \"(message) The middle one got 34. I wrote it on the pattern, so nobody thinks it was a mistake\"\r\n"
+    },
+    "joice_cel_st_s5_37d2ec41": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s5_37d2ec41:\r\n    # joice \"(mensagem) As duas perguntas. Adorei as 412 curtidas, mas vou responder à minha tia\"\r\n    joice \"(message) The two questions. Loved the 412 likes but I'm going to answer my aunt\"\r\n"
+    },
+    "joice_cel_st_s5_47469dc6": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s5_47469dc6:\r\n    # joice \"(mensagem) Comemorei as 412 curtidas e as duas perguntas tb. Aí fui responder. Vai que alguém encomenda a jaqueta\"\r\n    joice \"(message) I celebrated the 412 likes and the two questions too. Then I replied. Someone might order that jacket\"\r\n"
+    },
+    "joice_cel_st_s5_772e0089": {
+      "path": "story/joice_celular.rpy",
+      "source": "translate english joice_cel_st_s5_772e0089:\r\n    # joice \"(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia.\"\r\n    joice \"(message) Four hundred and twelve! Know how many people asked about sizes? Two. One was my aunt.\"\r\n"
+    },
+    "joice_projeto_corporativo_5db1e876": {
+      "path": "story/joice_projetos.rpy",
+      "source": "translate english joice_projeto_corporativo_5db1e876:\r\n    # joice \"(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo\"\r\n    joice \"(message) No worries, I'll wait for the bus here\"\r\n"
+    },
+    "joice_projeto_corporativo_a5f1fc9c": {
+      "path": "story/joice_projetos.rpy",
+      "source": "translate english joice_projeto_corporativo_a5f1fc9c:\r\n    # joice \"(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?\"\r\n    joice \"(message) Came downtown for buttons and I'm at the café on the ground floor of your tower. Still got time for coffee?\"\r\n"
+    },
+    "joice_projeto_startup_1f0e67f0": {
+      "path": "story/joice_projetos.rpy",
+      "source": "translate english joice_projeto_startup_1f0e67f0:\r\n    # joice \"(mensagem) Tranquilo. Continuo anotando no canto do caderno, onde ninguém soma.\"\r\n    joice \"(message) No worries. I'll keep writing them in the corner of my sketchbook where nobody adds them up.\"\r\n"
+    },
+    "joice_projeto_startup_2f52ace3": {
+      "path": "story/joice_projetos.rpy",
+      "source": "translate english joice_projeto_startup_2f52ace3:\r\n    # joice \"(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?\"\r\n    joice \"(message) Never opened it. And I only log expenses once I regret them. Do I qualify?\"\r\n"
+    },
+    "joice_semana_1_fc95730a": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_semana_1_fc95730a:\r\n    # joice \"Não adianta. Eu viro a folha e o ombro continua mandando na conversa.\"\r\n    joice \"It's no use. I turn the page around and the shoulder's still running the conversation.\"\r\n"
+    },
+    "joice_semana_2_dc26081a": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_semana_2_dc26081a:\r\n    # joice \"Eu pedi um café e já olhei três vezes pra ver se era o meu. A moça tá atendendo cinco mesas, coitada. Minha ansiedade não vai fazer o café correr.\"\r\n    joice \"I ordered a coffee and I've already looked three times to see if it was mine. The girl's serving five tables, poor thing. My anxiety won't make the coffee run.\"\r\n"
+    },
+    "joice_semana_5_9480f2e6": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_semana_5_9480f2e6:\r\n    # joice \"Bom, a previsão do tempo decidiu que hoje tem pausa.\"\r\n    joice \"Well, the weather forecast decided there's a break today.\"\r\n"
+    },
+    "joice_semana_6_5987a6a7": {
+      "path": "story/joice.rpy",
+      "source": "translate english joice_semana_6_5987a6a7:\r\n    # joice \"A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento.\"\r\n    joice \"The seam pulled. On paper I could see the shape, but the problem only showed up with movement.\"\r\n"
+    },
+    "joice_tintas_1bf8998c": {
+      "path": "story/joice_tintas.rpy",
+      "source": "translate english joice_tintas_1bf8998c:\r\n    # joice \"(mensagem) Vem logo que o amarelo tá nas últimas\"\r\n    joice \"(message) Hurry, we're almost out of yellow\"\r\n"
+    },
+    "joice_tintas_cd25e6f1": {
+      "path": "story/joice_tintas.rpy",
+      "source": "translate english joice_tintas_cd25e6f1:\r\n    # joice \"(mensagem) Tranquilo! Vou salvando o que der por aqui\"\r\n    joice \"(message) No worries! I'll save what I can here\"\r\n"
+    },
+    "momento_tres_mangas_16dd85af": {
+      "path": "story/momentos_curtos.rpy",
+      "source": "translate english momento_tres_mangas_16dd85af:\r\n    # joice \"(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅\"\r\n    joice \"(message) Standing still I'm a model. I moved, it's over 😅\"\r\n"
+    },
+    "momento_tres_mangas_851f55f2": {
+      "path": "story/momentos_curtos.rpy",
+      "source": "translate english momento_tres_mangas_851f55f2:\r\n    # joice \"(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado.\"\r\n    joice \"(message) I'm going to give the back more room and try it on again. Good thing the nice cotton is still folded.\"\r\n"
+    },
+    "momento_tres_mangas_a53d85a9": {
+      "path": "story/momentos_curtos.rpy",
+      "source": "translate english momento_tres_mangas_a53d85a9:\r\n    # joice \"(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto.\"\r\n    joice \"(message) The old one stretches at the back when I lift my arm. The sheet doesn't stretch at all. See, that's where the seam opened.\"\r\n"
+    },
+    "momento_tres_mangas_b54f0f1e": {
+      "path": "story/momentos_curtos.rpy",
+      "source": "translate english momento_tres_mangas_b54f0f1e:\r\n    # joice \"(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk\"\r\n    joice \"(message) I let it out. Now I can reach the tape! I've got a hole in my blouse, but I reached the tape haha\"\r\n"
+    },
+    "momento_tres_mangas_e4575cf1": {
+      "path": "story/momentos_curtos.rpy",
+      "source": "translate english momento_tres_mangas_e4575cf1:\r\n    # joice \"(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho.\"\r\n    joice \"(message) Hii. I asked the AI to adapt the pattern of a knit blouse of mine to a fabric that doesn't stretch. I tested it on an old sheet.\"\r\n"
+    },
+    "namoro_bom_dia_5b94f3bf": {
+      "path": "story/favores/22_um_convite.rpy",
+      "source": "translate english namoro_bom_dia_5b94f3bf:\r\n    # joice \"(mensagem) Foi, só acabou cedo 😂 Vai, toma café. Café de verdade, não vale só o cheiro\"\r\n    joice \"(message) It was, it just ended too soon 😂 Go on, have some coffee. Real coffee, just smelling it doesn't count\"\r\n"
+    },
+    "namoro_bom_dia_f05cc2e4": {
+      "path": "story/favores/22_um_convite.rpy",
+      "source": "translate english namoro_bom_dia_f05cc2e4:\r\n    # joice \"(mensagem) Servia. No sonho eu acertei de primeira 😂 Vai, toma café. Café de verdade, não vale só o cheiro\"\r\n    joice \"(message) It fit. In the dream I got it right on the first try 😂 Go on, have some coffee. Real coffee, just smelling it doesn't count\"\r\n"
+    },
+    "presenca_elenco_conversa_186c76aa": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_186c76aa:\r\n    # st_mobile \"Com o valor antes e depois. Se a gente discordar no papel, ainda dá pra apagar fácil.\"\r\n    st_mobile \"With the amount before and after. If we disagree on paper, it's still easy to erase.\"\r\n"
+    },
+    "presenca_elenco_conversa_1a388330": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_1a388330:\r\n    # developer_requirements \"Ficou alguma dúvida pela metade?\"\r\n    developer_requirements \"Any half questions left over?\"\r\n"
+    },
+    "presenca_elenco_conversa_2100e0cd": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_2100e0cd:\r\n    # co_legado \"Pronto, conversa de sexta entregue. Vou procurar alguma coisa para jantar.\"\r\n    co_legado \"There, Friday chat delivered. I'm going to find some dinner.\"\r\n"
+    },
+    "presenca_elenco_conversa_2387fe51": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_2387fe51:\r\n    # co_dev \"Tô tentando explicar uma mudança sem começar pelo desenho da arquitetura. É mais difícil do que fazer o desenho.\"\r\n    co_dev \"I'm trying to explain a change without starting from the architecture drawing. It's harder than making the drawing.\"\r\n"
+    },
+    "presenca_elenco_conversa_24d19622": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_24d19622:\r\n    # developer_ai \"Vou mandar pra ele agora. Boa noite.\"\r\n    developer_ai \"I'm sending it to him right now. Good night.\"\r\n"
+    },
+    "presenca_elenco_conversa_35c31564": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_35c31564:\r\n    # developer_coding \"Boa. Senão cada um responde o que imaginou.\"\r\n    developer_coding \"Good. Otherwise everyone answers whatever they imagined.\"\r\n"
+    },
+    "presenca_elenco_conversa_360df07b": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_360df07b:\r\n    # developer_requirements \"Eu também vou fechar minhas anotações.\"\r\n    developer_requirements \"I'm closing my notes too.\"\r\n"
+    },
+    "presenca_elenco_conversa_37398bd9": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_37398bd9:\r\n    # co_dev \"Valeu. Agora chega de slide por hoje.\"\r\n    co_dev \"Thanks. Now that's enough slides for today.\"\r\n"
+    },
+    "presenca_elenco_conversa_3a0c2069": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_3a0c2069:\r\n    # st_qualidade \"Melhor ainda. Me ensina.\"\r\n    st_qualidade \"Even better. Teach me.\"\r\n"
+    },
+    "presenca_elenco_conversa_3cf86af9": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_3cf86af9:\r\n    # st_qualidade \"E a sua lista, cresceu também?\"\r\n    st_qualidade \"And your list, did it grow too?\"\r\n"
+    },
+    "presenca_elenco_conversa_4906b425": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_4906b425:\r\n    # developer_coding \"Ajuda bastante. E eu ia perguntar também o que ela queria terminar. Às vezes eu conserto a mensagem e o problema continua lá.\"\r\n    developer_coding \"That helps a lot. And I'd also ask what they were trying to finish. Sometimes I fix the message and the problem's still there.\"\r\n"
+    },
+    "presenca_elenco_conversa_4d77297e": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_4d77297e:\r\n    # co_dev \"O que a pessoa vai conseguir fazer depois da mudança... Tá. O desenho entra quando ajudar a explicar isso.\"\r\n    co_dev \"What people will be able to do after the change... Okay. The drawing comes in when it helps explain that.\"\r\n"
+    },
+    "presenca_elenco_conversa_4e441c20": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_4e441c20:\r\n    # developer_ai \"Isso explica melhor do que eu.\"\r\n    developer_ai \"That explains it better than I can.\"\r\n"
+    },
+    "presenca_elenco_conversa_53900dfd": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_53900dfd:\r\n    # developer_requirements \"Uma coisa que eu queria te dizer longe do barulho do escritório: pode trazer dúvida pela metade, que a gente termina de formular junto.\"\r\n    developer_requirements \"Something I wanted to tell you away from the noise of the office: you can bring half a question, and we'll finish putting it together.\"\r\n"
+    },
+    "presenca_elenco_conversa_58002da9": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_58002da9:\r\n    # developer_requirements \"Então descansa.\"\r\n    developer_requirements \"Then rest up.\"\r\n"
+    },
+    "presenca_elenco_conversa_73d51063": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_73d51063:\r\n    # developer_ai \"Pronto, sem nenhuma sigla.\"\r\n    developer_ai \"There. Not a single acronym.\"\r\n"
+    },
+    "presenca_elenco_conversa_7996e380": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_7996e380:\r\n    # developer_coding \"Eu começo. Se eu enrolar, você me corta.\"\r\n    developer_coding \"I'll start. If I ramble, cut me off.\"\r\n"
+    },
+    "presenca_elenco_conversa_7d8812fc": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_7d8812fc:\r\n    # co_dev \"Boa. Se eu esqueço que a central tem que continuar funcionando, a proposta já nasce pela metade. Vou anotar.\"\r\n    co_dev \"Good one. If I forget that the service desk has to keep running, the proposal's already half baked. I'll write that down.\"\r\n"
+    },
+    "presenca_elenco_conversa_81e7cba4": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_81e7cba4:\r\n    # developer_coding \"Não precisa abrir o arquivo agora. É que eu demorei pra aprender que perguntar não atrasa o projeto.\"\r\n    developer_coding \"You don't have to open the file now. It's just that it took me a while to learn that asking doesn't slow the project down.\"\r\n"
+    },
+    "presenca_elenco_conversa_93361fab": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_93361fab:\r\n    # st_qualidade \"Deixa ela quieta aí. Segunda a gente lê junto.\"\r\n    st_qualidade \"Leave it alone there. On Monday we'll read it together.\"\r\n"
+    },
+    "presenca_elenco_conversa_9612b497": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_9612b497:\r\n    # developer_ai \"Eu tava tentando explicar o projeto pra um amigo. Na terceira sigla, ele perguntou se eu tinha engolido um teclado!\"\r\n    developer_ai \"I was trying to explain the project to a friend. By the third acronym, he asked if I'd swallowed a keyboard!\"\r\n"
+    },
+    "presenca_elenco_conversa_9c9468ac": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_9c9468ac:\r\n    # developer_requirements \"Traz assim mesmo na segunda.\"\r\n    developer_requirements \"Bring it Monday just like that.\"\r\n"
+    },
+    "presenca_elenco_conversa_a7caa735": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_a7caa735:\r\n    # st_mobile \"Mas só na segunda. Hoje o único botão que eu aperto é o do micro-ondas.\"\r\n    st_mobile \"But only on Monday. Today the only button I'm pressing is the one on the microwave.\"\r\n"
+    },
+    "presenca_elenco_conversa_b18cf775": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_b18cf775:\r\n    # developer_test \"Só não vai transformar o descanso em tarefa, hein? O exemplo pode esperar até segunda.\"\r\n    developer_test \"Just don't go turning your rest into homework, okay? The example can wait until Monday.\"\r\n"
+    },
+    "presenca_elenco_conversa_ca144acb": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_ca144acb:\r\n    # developer_coding \"Pronto, anotei pra segunda. Agora vou jantar, antes que vire café da manhã.\"\r\n    developer_coding \"There, I wrote it down for Monday. Now I'm off to dinner, before it turns into breakfast.\"\r\n"
+    },
+    "presenca_elenco_conversa_d04c710b": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_d04c710b:\r\n    # developer_test \"Leva. Uma situação pequena, com começo e resultado, rende mais do que um monte de adjetivo.\"\r\n    developer_test \"Bring it. One small situation, with a beginning and a result, gets us further than a pile of adjectives.\"\r\n"
+    },
+    "presenca_elenco_conversa_dcbccf7e": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_dcbccf7e:\r\n    # st_qualidade \"Guardei uma dúvida pra segunda. Melhor uma pergunta anotada do que quatro soluções inventadas de madrugada.\"\r\n    st_qualidade \"I saved a question for Monday. Better one question written down than four solutions made up in the middle of the night.\"\r\n"
+    },
+    "presenca_elenco_conversa_e2d99429": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_e2d99429:\r\n    # st_mobile \"Boa. Vou guardar a pergunta e não vou responder por ela.\"\r\n    st_mobile \"Good one. I'll keep the question and I won't answer it for her.\"\r\n"
+    },
+    "presenca_elenco_conversa_e350db96": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_e350db96:\r\n    # developer_coding \"Li uma frase do documento e entendi de dois jeitos. Melhor levar a dúvida pra equipe do que escolher sozinho no código.\"\r\n    developer_coding \"I read a sentence in the document and understood it two ways. Better to take the question to the team than to choose on my own in the code.\"\r\n"
+    },
+    "presenca_elenco_conversa_e7a78ff2": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_e7a78ff2:\r\n    # developer_ai \"E você, como é que explicaria o projeto pra ele?\"\r\n    developer_ai \"What about you, how would you explain the project to him?\"\r\n"
+    },
+    "presenca_elenco_conversa_e9164f1f": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_e9164f1f:\r\n    # developer_ai \"Aí eu tentei de novo: é pra ajudar quem atende a achar a informação de que precisa. Finalmente a conversa andou.\"\r\n    developer_ai \"So I tried again: it's to help the people who see patients find the information they need. The conversation finally moved along.\"\r\n"
+    },
+    "presenca_elenco_conversa_eed1df94": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_eed1df94:\r\n    # st_mobile \"Fiquei pensando no botão de confirmação. Quem toca ali tem que saber o que vai acontecer, sem adivinhar o que eu programei.\"\r\n    st_mobile \"I keep thinking about the confirmation button. Whoever taps it has to know what's going to happen, without guessing what I programmed.\"\r\n"
+    },
+    "presenca_elenco_conversa_f346a520": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_f346a520:\r\n    # developer_coding \"Isso. Eu já ia pedir o log antes de entender a tarefa. Depois a gente junta as duas coisas.\"\r\n    developer_coding \"Right. I was about to ask for the log before I understood the task. Then we'll put the two together.\"\r\n"
+    },
+    "presenca_elenco_conversa_fd57eb1e": {
+      "path": "story/intermissoes/presenca_elenco.rpy",
+      "source": "translate english presenca_elenco_conversa_fd57eb1e:\r\n    # developer_test \"Eu ainda fico. Mas, quando eu pergunto, quase sempre tem mais alguém querendo saber.\"\r\n    developer_test \"I still do. But when I ask, there's almost always someone else who wants to know too.\"\r\n"
+    },
+    "scene_10_criacao_casos_uso_221092fa": {
+      "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "source": "translate english scene_10_criacao_casos_uso_221092fa:\r\n    # developer_requirements \"Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar.\"\r\n    developer_requirements \"On paper? So the patient exists for the front desk and doesn't exist for the system. I've seen a whole registration freeze over a gap like that.\"\r\n"
+    },
+    "scene_10_criacao_casos_uso_d677127b": {
+      "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "source": "translate english scene_10_criacao_casos_uso_d677127b:\r\n    # developer_requirements \"Só que antes olha esse rascunho, que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele já nasce com o problema.\"\r\n    developer_requirements \"But first, look at this draft, it came from the interview notes. If a use case starts out with vague words, it starts out with a problem.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_1f2aa8eb": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_1f2aa8eb:\r\n    # developer_requirements \"Sem a tabela, cada um pode pegar uma versão da escala. É por ela que a gente confere se o cálculo tá certo.\"\r\n    developer_requirements \"Without the table, everyone might pick a different version of the scale. It's what we use to check if the math is right.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_2d1ccb2b": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_2d1ccb2b:\r\n    # developer_requirements \"Fica mais simples, mas aí não dá pra testar. Número o texto já tem, o que falta é outra coisa.\"\r\n    developer_requirements \"It's simpler that way, but then we can't test it. The text already has a number, what's missing is something else.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_49b824a3": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_49b824a3:\r\n    # developer_requirements \"\\\"Bonita\\\" e \\\"intuitiva\\\" a gente não consegue testar. E o buraco maior continua: o que acontece quando o paciente não termina?\"\r\n    developer_requirements \"We can't test \\\"pretty\\\" and \\\"intuitive\\\". And the bigger gap is still there: what happens when the patient doesn't finish?\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_53fcb22d": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_53fcb22d:\r\n    # developer_requirements \"O texto até pode ficar melhor, mas o sistema ia continuar fazendo a mesma coisa. O risco tá nos valores que a tabela não cobre.\"\r\n    developer_requirements \"The wording could be nicer, sure, but the system would still do the same thing. The risk is in the values the table doesn't cover.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_7986f574": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_7986f574:\r\n    # developer_requirements \"Mudar o número sem falar com as doutoras é decidir por elas. E ainda ia faltar dizer como medir.\"\r\n    developer_requirements \"Changing the number without talking to the doctors means deciding for them. And it still wouldn't say how to measure.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_7ef6fb07": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_7ef6fb07:\r\n    # developer_requirements \"Citar o formulário ajuda. Mas quem lê só o requisito não sabe quais substâncias entram, nem o que fazer quando aparece uma que não tá lá.\"\r\n    developer_requirements \"Mentioning the form helps. But someone who only reads the requirement doesn't know which substances go in, or what to do when one shows up that isn't there.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_e115130b": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_e115130b:\r\n    # developer_requirements \"\\\"Rápido\\\" é vago, e o problema desse requisito é outro: ninguém disse o que entra no cadastro.\"\r\n    developer_requirements \"\\\"Fast\\\" is vague, but this requirement has a different problem: nobody said what goes into the registration.\"\r\n"
+    },
+    "scene_12_especificacao_requisitos_f52631bc": {
+      "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "source": "translate english scene_12_especificacao_requisitos_f52631bc:\r\n    # developer_requirements \"Mas se ninguém escrever, cada um programa de um jeito. E tem uma pergunta que o texto não responde: e se faltar resposta?\"\r\n    developer_requirements \"But if nobody writes it down, everyone will code it their own way. And there's a question the text doesn't answer: what if there's an answer missing?\"\r\n"
+    },
+    "scene_13_retorno_casa_sem3_b379c224": {
+      "path": "story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "source": "translate english scene_13_retorno_casa_sem3_b379c224:\r\n    # developer_requirements \"(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂\"\r\n    developer_requirements \"(group message) Guys, the document looks great! Thanks for helping with the review. Next week we talk about architecture 🙂\"\r\n"
+    },
+    "scene_17b_hoje_8d4e7b98": {
+      "path": "story/act5_implementacao/scene_17b_resumos_ia.rpy",
+      "source": "translate english scene_17b_hoje_8d4e7b98:\r\n    # developer_ai \"Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram do Instituto. Quem precisa saber disso?\"\r\n    developer_ai \"There's one thing no tool can fix. Fourteen sets of notes have already left the Institute. Who needs to know about that?\"\r\n"
+    },
+    "scene_17b_hoje_df4530e0": {
+      "path": "story/act5_implementacao/scene_17b_resumos_ia.rpy",
+      "source": "translate english scene_17b_hoje_df4530e0:\r\n    # developer_ai \"E aí, o que você diz pra ela fazer hoje?\" nointeract\r\n    developer_ai \"So, what do you tell her to do today?\" nointeract\r\n"
+    },
+    "scene_17b_requisito_e2f5093d": {
+      "path": "story/act5_implementacao/scene_17b_resumos_ia.rpy",
+      "source": "translate english scene_17b_requisito_e2f5093d:\r\n    # developer_coding \"Escreve comigo. O que precisa ter no pedido?\" nointeract\r\n    developer_coding \"Write it with me. What does the request need to have?\" nointeract\r\n"
+    },
+    "scene_17b_resumos_ia_022113d0": {
+      "path": "story/act5_implementacao/scene_17b_resumos_ia.rpy",
+      "source": "translate english scene_17b_resumos_ia_022113d0:\r\n    # developer_coding \"Por enquanto, volta pra anotação, que tá certa. E a gente te devolve uma regra que dê pra testar.\"\r\n    developer_coding \"For now, go back to the notes, which are right. And we'll get back to you with a rule we can test.\"\r\n"
+    },
+    "scene_17b_resumos_ia_5b35133c": {
+      "path": "story/act5_implementacao/scene_17b_resumos_ia.rpy",
+      "source": "translate english scene_17b_resumos_ia_5b35133c:\r\n    # doutora_2 \"(chamada) E enquanto vocês resolvem, eu volto pra noite inteira?\"\r\n    doutora_2 \"(on call) And while you two sort this out, I go back to losing the whole evening?\"\r\n"
+    },
+    "scene_19_testes_seguranca_0abfde5e": {
+      "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "source": "translate english scene_19_testes_seguranca_0abfde5e:\r\n    # developer_security \"Pelo menos é sincero. Fica como pendência: esse plano tem que existir antes do deploy.\"\r\n    developer_security \"At least that's honest. We'll mark it as pending: that plan has to exist before the deploy.\"\r\n"
+    },
+    "scene_19_testes_seguranca_aa2ed79b": {
+      "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "source": "translate english scene_19_testes_seguranca_aa2ed79b:\r\n    # developer_security \"Exato. Em dado clínico, rastreabilidade é requisito.\"\r\n    developer_security \"Exactly. With clinical data, traceability is a requirement.\"\r\n"
+    },
+    "scene_1_quarto_a20cefa7": {
+      "path": "story/act1_descoberta/scene_1_quarto.rpy",
+      "source": "translate english scene_1_quarto_a20cefa7:\r\n    # \"...\"\r\n    \"...\"\r\n"
+    },
+    "scene_1_quarto_vaga_legado_002299bf": {
+      "path": "story/act1_descoberta/scene_1_quarto.rpy",
+      "source": "translate english scene_1_quarto_vaga_legado_002299bf:\r\n    # \"Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?\"\r\n    \"Maybe this is a chance to grow fast and learn from a small, creative team?\"\r\n"
+    },
+    "scene_1_quarto_vaga_legado_b45dfae4": {
+      "path": "story/act1_descoberta/scene_1_quarto.rpy",
+      "source": "translate english scene_1_quarto_vaga_legado_b45dfae4:\r\n    # \"A possibilidade de aprendizado técnico e impacto social é ainda maior.\"\r\n    \"The chance to build your skills and help people is even bigger.\"\r\n"
+    },
+    "scene_1_quarto_vaga_legado_f10f0771": {
+      "path": "story/act1_descoberta/scene_1_quarto.rpy",
+      "source": "translate english scene_1_quarto_vaga_legado_f10f0771:\r\n    # \"Startups costumam ser ambientes dinâmicos e cheios de desafios.\"\r\n    \"Things move fast at startups. There's always a new challenge.\"\r\n"
+    },
+    "scene_21_avaliacao_final_4f549d62": {
+      "path": "story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "source": "translate english scene_21_avaliacao_final_4f549d62:\r\n    # developer_requirements \"Chegamos! Olha lá a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] esperando. Respira fundo, gente, que o trabalho tá pronto!\"\r\n    developer_requirements \"We're here! Look, [NOME_DOUTORA_1] and [NOME_DOUTORA_2] are waiting. Deep breath, everyone, the work is done!\"\r\n"
+    },
+    "scene_21_avaliacao_final_f9a60d9e": {
+      "path": "story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "source": "translate english scene_21_avaliacao_final_f9a60d9e:\r\n    # doutora_2 \"Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, é bom poder conversar sem pressa.\"\r\n    doutora_2 \"Thank you for listening to our routine. Even when an answer is missing, it's nice to talk without rushing.\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_38e9baa5": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_38e9baa5:\r\n    # developer_requirements \"(baixinho) Assim a gente já tá dando a solução, e pode cortar campo que o atendimento exige. E \\\"moderno\\\" é tão vago quanto \\\"prático\\\".\"\r\n    developer_requirements \"(quietly) That way we're already giving the solution, and we might cut a field the clinic needs. And \\\"modern\\\" is just as vague as \\\"practical\\\".\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_3dd84bc3": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_3dd84bc3:\r\n    # developer_requirements \"Viu só como um caso rende? A gente já sabe com quem acontece, o que acontece e o que se perde.\"\r\n    developer_requirements \"See how much one case gives you? Now we know who it happens to, what happens and what gets lost.\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_8b6fb163": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_8b6fb163:\r\n    # developer_requirements \"(baixinho) Se a gente anota só \\\"prático\\\", cada um da equipe entende de um jeito, e a doutora, de outro. Melhor descobrir agora o que ela espera.\"\r\n    developer_requirements \"(quietly) If we just write down \\\"practical\\\", everyone on the team will read it one way, and the doctor, another. Better find out now what she expects.\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_a9e94445": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_a9e94445:\r\n    # developer_requirements \"(baixinho) Essa pergunta já leva a solução pronta. Elas escolhem uma das duas, e a gente continua sem saber o que atrapalha de verdade.\"\r\n    developer_requirements \"(quietly) That question already comes with the solution built in. They pick one of the two, and we still don't know what's really getting in their way.\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_c643c2d0": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_c643c2d0:\r\n    # developer_requirements \"(baixinho) Elas até vão dar a lista, mas a gente fica sem saber que problema tem por trás de cada pedido. Aí corre o risco de construir a função errada.\"\r\n    developer_requirements \"(quietly) They'd give us the list, but we wouldn't know what problem is behind each request. Then we could end up building the wrong feature.\"\r\n"
+    },
+    "scene_6_entrevista_stakeholders_e061228b": {
+      "path": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "source": "translate english scene_6_entrevista_stakeholders_e061228b:\r\n    # developer_requirements \"Agora sim! Com um caso de verdade, a gente já sabe com quem acontece, o que acontece e o que se perde.\"\r\n    developer_requirements \"There we go! With a real case, now we know who it happens to, what happens and what gets lost.\"\r\n"
+    },
+    "scene_7_avaliacao_requisitos_24f9c306": {
+      "path": "story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "source": "translate english scene_7_avaliacao_requisitos_24f9c306:\r\n    # developer_requirements \"Começar pedindo um caso concreto foi o melhor da entrevista. No \\\"prático\\\" você precisou de um empurrão, mas chegou em tarefas que dá pra conferir.\"\r\n    developer_requirements \"Starting by asking for a real case was the best part of the interview. On \\\"practical\\\" you needed a little push, but you got to tasks we can check.\"\r\n"
+    },
+    "scene_7_avaliacao_requisitos_6251a063": {
+      "path": "story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "source": "translate english scene_7_avaliacao_requisitos_6251a063:\r\n    # developer_quality \"Certo! Fala de desempenho e já vem com o número e a carga. Dá pra medir.\"\r\n    developer_quality \"Right! It's about performance, and it already comes with the number and the load. We can measure it.\"\r\n"
+    },
+    "scene_7_avaliacao_requisitos_815ed02d": {
+      "path": "story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "source": "translate english scene_7_avaliacao_requisitos_815ed02d:\r\n    # developer_quality \"Abrir o prontuário é a função. O que esse item põe a mais é o tempo e a carga, e isso é qualidade de desempenho.\"\r\n    developer_quality \"Opening the chart is the function. What this item adds is the time and the load, and that's performance quality.\"\r\n"
+    },
+    "scene_7_avaliacao_requisitos_ca885824": {
+      "path": "story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "source": "translate english scene_7_avaliacao_requisitos_ca885824:\r\n    # developer_quality \"Isso. E esse já nasce pronto pra testar.\"\r\n    developer_quality \"Yes. And this one was born ready to test.\"\r\n"
+    },
+    "st_01_chegada_15318439": {
+      "path": "story/rota_startup/st_01_chegada.rpy",
+      "source": "translate english st_01_chegada_15318439:\r\n    # st_techlead \"Fazendo menos coisa, mas fazendo direito.\"\r\n    st_techlead \"By doing fewer things, but doing them right.\"\r\n"
+    },
+    "st_01_chegada_36328e2d": {
+      "path": "story/rota_startup/st_01_chegada.rpy",
+      "source": "translate english st_01_chegada_36328e2d:\r\n    # st_qualidade \"Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”.\"\r\n    st_qualidade \"First I read them, second I group the ones that are alike, third I bring them to the team. And get ready, because I'm always asking “where's the evidence?”.\"\r\n"
+    },
+    "st_01_chegada_ae1b5bff": {
+      "path": "story/rota_startup/st_01_chegada.rpy",
+      "source": "translate english st_01_chegada_ae1b5bff:\r\n    # st_techlead \"Agora me dão licença, que investidor não espera e o café esfria.\"\r\n    st_techlead \"Now if you'll excuse me, investors don't wait and coffee gets cold.\"\r\n"
+    },
+    "st_02_reuniao_ciclo_a3894b43": {
+      "path": "story/rota_startup/st_02_reuniao_ciclo.rpy",
+      "source": "translate english st_02_reuniao_ciclo_a3894b43:\r\n    # st_mentora \"Isso! O “mínimo” é no escopo. Na qualidade a gente não mexe.\"\r\n    st_mentora \"That's it! The “minimum” is in the scope. We don't touch the quality.\"\r\n"
+    },
+    "st_02_reuniao_ciclo_bfce3119": {
+      "path": "story/rota_startup/st_02_reuniao_ciclo.rpy",
+      "source": "translate english st_02_reuniao_ciclo_bfce3119:\r\n    # st_mentora \"Anota aí: a gente faz o ciclo inteiro, em voltas curtas. O MVP é pequeno no escopo, nunca na qualidade. E lembra que app ainda tem que passar pela loja a cada volta.\"\r\n    st_mentora \"Write this down: we do the whole cycle, in short laps. The MVP is small in scope, never in quality. And remember an app still has to get through the store on every lap.\"\r\n"
+    },
+    "st_04_preparacao_9480f13c": {
+      "path": "story/rota_startup/st_04_preparacao.rpy",
+      "source": "translate english st_04_preparacao_9480f13c:\r\n    # st_qualidade \"Cada uma mostra um pedaço, né? A avaliação diz o que irritou, a métrica diz quantos foram embora, e a conversa é que diz por quê.\"\r\n    st_qualidade \"Each one shows a piece, right? The review says what annoyed them, the metric says how many left, and the conversation is what says why.\"\r\n"
+    },
+    "st_05_entrevista_81055029": {
+      "path": "story/rota_startup/st_05_entrevista.rpy",
+      "source": "translate english st_05_entrevista_81055029:\r\n    # st_mentora \"Pronto, ninguém saiu perdendo. O total a gente resolve primeiro, e o banco a gente investiga com calma.\"\r\n    st_mentora \"There, nobody lost. The total we fix first, and the bank we look into calmly.\"\r\n"
+    },
+    "st_05_entrevista_b8a08331": {
+      "path": "story/rota_startup/st_05_entrevista.rpy",
+      "source": "translate english st_05_entrevista_b8a08331:\r\n    # st_mentora \"Lembra: a gente pergunta mais e fala menos. Se ela parar pra pensar, segura a ansiedade e espera.\"\r\n    st_mentora \"Remember: we ask more and talk less. If she stops to think, hold back your nerves and wait.\"\r\n"
+    },
+    "st_06_classificacao_3bf01855": {
+      "path": "story/rota_startup/st_06_classificacao.rpy",
+      "source": "translate english st_06_classificacao_3bf01855:\r\n    # st_mentora \"(da mesa ao lado) Pode e deve! Voltar no stakeholder pra confirmar faz parte do trabalho.\"\r\n    st_mentora \"(from the next table) You can and you should! Going back to the stakeholder to confirm is part of the job.\"\r\n"
+    },
+    "st_07_social_826dd6a8": {
+      "path": "story/rota_startup/st_07_social.rpy",
+      "source": "translate english st_07_social_826dd6a8:\r\n    # st_mobile \"Foi ali que eu entendi: o usuário sempre acha o caminho que você não testou. Até hoje é assim.\"\r\n    st_mobile \"That's when I got it: users always find the path you didn't test. It's still like that today.\"\r\n"
+    },
+    "st_07_social_b733865b": {
+      "path": "story/rota_startup/st_07_social.rpy",
+      "source": "translate english st_07_social_b733865b:\r\n    # st_qualidade \"E sabe que corrigir redação ensina a ler requisito? Primeiro: a frase diz o que parece dizer? Segundo: dá pra entender de dois jeitos? Terceiro: tem prova do que ela tá afirmando?\"\r\n    st_qualidade \"And did you know grading essays teaches you to read requirements? First: does the sentence say what it seems to say? Second: can it be read two ways? Third: is there proof of what it's claiming?\"\r\n"
+    },
+    "st_08_casa_sem2_2a30ce58": {
+      "path": "story/rota_startup/st_08_casa_sem2.rpy",
+      "source": "translate english st_08_casa_sem2_2a30ce58:\r\n    # st_estudante \"(mensagem) Lembra do caderno que você viu hoje? Achei a página do almoço duplicado.\"\r\n    st_estudante \"(message) Remember that notebook you saw today? Found the page with the duplicate lunch.\"\r\n"
+    },
+    "st_08_casa_sem2_90c0371d": {
+      "path": "story/rota_startup/st_08_casa_sem2.rpy",
+      "source": "translate english st_08_casa_sem2_90c0371d:\r\n    # st_estudante \"(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso.\"\r\n    st_estudante \"(message) Hi! Remembered something after the interview. Look at this.\"\r\n"
+    },
+    "st_08_casa_sem2_918e0a7a": {
+      "path": "story/rota_startup/st_08_casa_sem2.rpy",
+      "source": "translate english st_08_casa_sem2_918e0a7a:\r\n    # st_techlead \"(mensagem) Veja bem: fiquei curioso. Você lembra o horário exato? Se tiver, quero cruzar com os registros do servidor.\"\r\n    st_techlead \"(message) You see, I'm curious. Do you remember the exact time? If you have it I'd like to check it against the server logs.\"\r\n"
+    },
+    "st_08_casa_sem2_d4983830": {
+      "path": "story/rota_startup/st_08_casa_sem2.rpy",
+      "source": "translate english st_08_casa_sem2_d4983830:\r\n    # st_estudante \"(mensagem) É aqui que eu confiro quando o app erra. Toda noite. Minha colega de república faz igual.\"\r\n    st_estudante \"(message) This is where I check when the app gets it wrong. Every night. My housemate does the same.\"\r\n"
+    },
+    "st_10_almoco_42f56ff6": {
+      "path": "story/rota_startup/st_10_almoco.rpy",
+      "source": "translate english st_10_almoco_42f56ff6:\r\n    # st_qualidade \"Primeiro a gente acerta o total, depois o pessoal volta a usar. Aí sim, o fundo.\"\r\n    st_qualidade \"First we get the total right, then people come back to the app. And only then, the fund.\"\r\n"
+    },
+    "st_10_almoco_cb02244c": {
+      "path": "story/rota_startup/st_10_almoco.rpy",
+      "source": "translate english st_10_almoco_cb02244c:\r\n    # st_qualidade \"Primeiro você dá uma tarefa, tipo \\\"lança o almoço de hoje e apaga o que saiu errado\\\". Segundo, fica em silêncio, só olhando. Terceiro, anota onde a pessoa travou.\"\r\n    st_qualidade \"First you give them a task, like \\\"log today's lunch and delete the one that went wrong\\\". Second, you stay quiet, just watching. Third, you write down where they got stuck.\"\r\n"
+    },
+    "st_10_almoco_e7be408b": {
+      "path": "story/rota_startup/st_10_almoco.rpy",
+      "source": "translate english st_10_almoco_e7be408b:\r\n    # st_qualidade \"O mais difícil é o segundo. Dá uma vontade de apontar o botão! Mas, oxe, aí você estraga o teste.\"\r\n    st_qualidade \"The hardest one is the second. You want to point at the button so badly! But, oxe, then you ruin the test.\"\r\n"
+    },
+    "st_11_inspecao_9c0829d1": {
+      "path": "story/rota_startup/st_11_inspecao.rpy",
+      "source": "translate english st_11_inspecao_9c0829d1:\r\n    # st_qualidade \"E escreve com número! Com \\\"corrigir o valor\\\" eu não testo nada. Com \\\"de R$ 45 para R$ 4,50\\\" eu testo.\"\r\n    st_qualidade \"And write it with numbers! With \\\"correct the amount\\\" I can't test anything. With \\\"from R$ 45 to R$ 4.50\\\" I can.\"\r\n"
+    },
+    "st_13_arquitetura_1b23c578": {
+      "path": "story/rota_startup/st_13_arquitetura.rpy",
+      "source": "translate english st_13_arquitetura_1b23c578:\r\n    # st_techlead \"Exato! Guardar dinheiro em float é que nem medir farinha com régua. Centavo é inteiro.\"\r\n    st_techlead \"Exactly! Storing money as a float is like measuring flour with a ruler. Cents are whole numbers.\"\r\n"
+    },
+    "st_13_arquitetura_d2a09e4a": {
+      "path": "story/rota_startup/st_13_arquitetura.rpy",
+      "source": "translate english st_13_arquitetura_d2a09e4a:\r\n    # st_techlead \"Se a gente não guarda, não tem como vazar.\"\r\n    st_techlead \"If we don't keep it, it can't leak.\"\r\n"
+    },
+    "st_13_negociacao_3ea54b05": {
+      "path": "story/rota_startup/st_13_arquitetura.rpy",
+      "source": "translate english st_13_negociacao_3ea54b05:\r\n    # st_ceo \"Ué, o documento virou contrato com o universo? O fundo vai perguntar de novo.\"\r\n    st_ceo \"Wait, did the document turn into a contract with the universe? The fund's going to ask again.\"\r\n"
+    },
+    "st_14_comemoracao_0e85011d": {
+      "path": "story/rota_startup/st_14_comemoracao.rpy",
+      "source": "translate english st_14_comemoracao_0e85011d:\r\n    # st_estudante \"(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?\"\r\n    st_estudante \"(message) Égua, a thousand! Half my shared house is on there now. Don't embarrass me, okay?\"\r\n"
+    },
+    "st_15_gestao_feedback_plano_0f217399": {
+      "path": "story/rota_startup/st_15_gestao.rpy",
+      "source": "translate english st_15_gestao_feedback_plano_0f217399:\r\n    # st_qualidade \"São sessenta linhas que ninguém abre. E risco sem dono fica ali só de enfeite.\"\r\n    st_qualidade \"It's sixty rows nobody opens. And a risk with no owner just sits there as decoration.\"\r\n"
+    },
+    "st_15_gestao_feedback_plano_aa6e6237": {
+      "path": "story/rota_startup/st_15_gestao.rpy",
+      "source": "translate english st_15_gestao_feedback_plano_aa6e6237:\r\n    # st_mentora \"Ficaram no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega.\"\r\n    st_mentora \"These stayed in the cycle: [st_av_itens]. The definition of done applies to these cards, and the postponed ones stay out of this delivery.\"\r\n"
+    },
+    "st_15_gestao_feedback_plano_dab938b0_1": {
+      "path": "story/rota_startup/st_15_gestao.rpy",
+      "source": "translate english st_15_gestao_feedback_plano_dab938b0_1:\r\n    # st_ceo \"Gente voltando e confiando. É isso que todo fundo me pergunta!\"\r\n    st_ceo \"People coming back and trusting it. That's what every fund asks me!\"\r\n"
+    },
+    "st_16_codificacao_3727f806": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_3727f806:\r\n    # st_techlead \"E ninguém precisou virar a noite, hein? Foi teste, PR pequeno e revisão.\"\r\n    st_techlead \"And nobody had to stay up all night, see? It was testing, a small PR and a review.\"\r\n"
+    },
+    "st_16_codificacao_3dc19eba": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_3dc19eba:\r\n    # st_techlead \"Bem visto! Critério sem teste é porta destrancada. Vira cartão, e a Lorena escreve esse teste semana que vem, junto com o plano.\"\r\n    st_techlead \"Well spotted! A criterion with no test is an unlocked door. It becomes a card, and Lorena writes that test next week, along with the plan.\"\r\n"
+    },
+    "st_16_codificacao_40dcf0cb": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_40dcf0cb:\r\n    # st_techlead \"Antes de os dois PRs irem pra Lorena, tem um hábito da casa: o quadro.\"\r\n    st_techlead \"Before the two PRs go to Lorena, there's a habit in this house: the board.\"\r\n"
+    },
+    "st_16_codificacao_6b59c3fb": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_6b59c3fb:\r\n    # st_techlead \"E guarda essa: se você não mostraria pra Bia, não põe no log.\"\r\n    st_techlead \"And keep this one: if you wouldn't show it to Bia, don't put it in the log.\"\r\n"
+    },
+    "st_16_codificacao_6cc2dfd3": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_6cc2dfd3:\r\n    # st_techlead \"Veja bem, obra começa pela fundação, não pela pintura. Por onde você começa esse cartão?\"\r\n    st_techlead \"You see, a building starts with the foundation, not the paint. Where do you start on this card?\"\r\n"
+    },
+    "st_16_codificacao_e4ba6998": {
+      "path": "story/rota_startup/st_16_codificacao.rpy",
+      "source": "translate english st_16_codificacao_e4ba6998:\r\n    # st_mobile \"Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. E hoje é um PR pequeno, nada de maratona.\"\r\n    st_mobile \"Wait. Those are sprint eye bags, aren't they? Here, strong coffee from the kitchen. And today it's a small PR, no marathon.\"\r\n"
+    },
+    "st_16b_lista_44120937": {
+      "path": "story/rota_startup/st_16b_duas_noites.rpy",
+      "source": "translate english st_16b_lista_44120937:\r\n    # st_techlead \"Já me aconteceu parecido, com uma planilha. O que ajudou foi separar o que a gente fecha agora, o que a gente guarda pra entender e quem precisa saber.\"\r\n    st_techlead \"Something similar's happened to me, with a spreadsheet. What helped was separating what we close now, what we keep so we can understand it and who needs to know.\"\r\n"
+    },
+    "st_17_testes_seguranca_02234e98": {
+      "path": "story/rota_startup/st_17_testes_seguranca.rpy",
+      "source": "translate english st_17_testes_seguranca_02234e98:\r\n    # st_qualidade \"(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto.\"\r\n    st_qualidade \"(message) Still there? You can ask for help early, okay? That's a technique too. Tomorrow at 9 we'll reproduce it together.\"\r\n"
+    },
+    "st_17_testes_seguranca_17200818": {
+      "path": "story/rota_startup/st_17_testes_seguranca.rpy",
+      "source": "translate english st_17_testes_seguranca_17200818:\r\n    # st_techlead \"A importação bancária ainda é só protótipo, não entra na 1.0. Mas, veja bem, onde guardar a chave a gente decide antes de construir a casa.\"\r\n    st_techlead \"The bank import's still just a prototype, it isn't in 1.0. But, you see, where to keep the key is something we decide before building the house.\"\r\n"
+    },
+    "st_17_testes_seguranca_f1a5e222": {
+      "path": "story/rota_startup/st_17_testes_seguranca.rpy",
+      "source": "translate english st_17_testes_seguranca_f1a5e222:\r\n    # st_qualidade \"Isso! Volume real, horário real e uma meta pra comparar. Sem meta, cada um ia achar uma coisa do resultado.\"\r\n    st_qualidade \"That's it! Real volume, real time of day and a target to compare with. Without a target, each of us would think something different about the result.\"\r\n"
+    },
+    "st_18_lancamento_123c7465": {
+      "path": "story/rota_startup/st_18_lancamento.rpy",
+      "source": "translate english st_18_lancamento_123c7465:\r\n    # st_estudante \"A Lorena me disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app.\"\r\n    st_estudante \"Lorena told me your workbench still has a check pending. Thank you for keeping that separate from what we already use in the app.\"\r\n"
+    },
+    "st_18_lancamento_1b3f7ca5": {
+      "path": "story/rota_startup/st_18_lancamento.rpy",
+      "source": "translate english st_18_lancamento_1b3f7ca5:\r\n    # st_mentora \"A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui, se você quiser voltar.\"\r\n    st_mentora \"We talked and decided something. Over the break, there's a spot here, if you want to come back.\"\r\n"
+    },
+    "st_18_lancamento_4fd671b0": {
+      "path": "story/rota_startup/st_18_lancamento.rpy",
+      "source": "translate english st_18_lancamento_4fd671b0:\r\n    # st_mentora \"Uma coisa é o que você estudou na aula, outra é o que você provou nos ensaios, e outra é o que foi pro ar. No relatório, só vale o que foi ensaiado.\"\r\n    st_mentora \"One thing is what you studied in class, another is what you proved in the test runs, and another is what went live. In the report, only what was tested counts.\"\r\n"
+    },
+    "st_18_lancamento_f227ea40": {
+      "path": "story/rota_startup/st_18_lancamento.rpy",
+      "source": "translate english st_18_lancamento_f227ea40:\r\n    # st_mentora \"A demonstração tem uma falha crítica. Primeiro a gente corrige a operação que perde ou altera um lançamento, depois repete os casos.\"\r\n    st_mentora \"The demo has a critical flaw. First we fix the operation that loses or changes an expense, then we repeat the cases.\"\r\n"
+    },
+    "st_reserva_transferencia_9b3812c3": {
+      "path": "scripts/mechanics/transferencia_reserva.rpy",
+      "source": "translate english st_reserva_transferencia_9b3812c3:\r\n    # st_qualidade \"Antes de eu ir. Sexta tem o segundo teste com o pessoal do primeiro ano, e a agenda da sala de teste ganhou um botão novo: \\\"Desistir da troca\\\".\"\r\n    st_qualidade \"Before I go. On Friday there's the second test with the first-year students, and the test room calendar has a new button: \\\"Cancel the swap\\\".\"\r\n"
+    }
+  }
 }

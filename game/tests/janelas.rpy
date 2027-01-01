@@ -34,25 +34,24 @@ init python:
     def rw_vao_mudou(a, b):
         return sum(max(abs(i - j) for i, j in zip(p, q)) >= 3 for p, q in zip(a, b))
 
-    def rw_vao_sala():
-        """Quem desenha a janela: atrás das telas da sala ou dentro do travelling da rua."""
-        vivo = rw_movimento_ativo()
-        if isinstance(vivo, RwTelas):
-            vivo = vivo.sala
-        if isinstance(vivo, RwRua):
-            vivo = vivo.parado
-        return vivo
+    def rw_vao_salas():
+        """Quem desenha a janela: o próprio lugar, a sala atrás das telas ou o plano parado por baixo de outra camada."""
+        fila, salas = [rw_movimento_ativo()], []
+        while fila:
+            vivo = fila.pop()
+            if isinstance(vivo, RwVivo):
+                salas.append(vivo)
+                fila += [getattr(vivo, "sala", None), vivo.parado]
+        return [s for s in salas if s.modelos and not isinstance(s, (RwTelas, RwRua))]
 
     def rw_vao_copa(fundo):
         """Pontos do vão em que o vento desloca a folha. O mesmo instante, com e sem vento, separa a copa da luz."""
-        vivo = rw_vao_sala()
-        if vivo is None or not vivo.modelos:
-            return 0
-        if isinstance(vivo, RwPlano):
-            dia = vivo.luz_atual()
-            pares = [(vivo.modelos, (0., 0., 1600., 900.), {"u_pl_dia": dia}, {"u_pl_dia": (dia[0], 0.) + tuple(dia[2:])})]
-        else:
-            pares = []
+        pares = []
+        for vivo in rw_vao_salas():
+            if isinstance(vivo, RwPlano):
+                dia = vivo.luz_atual()
+                pares.append((vivo.modelos, (0., 0., 1600., 900.), {"u_pl_dia": dia}, {"u_pl_dia": (dia[0], 0.) + tuple(dia[2:])}))
+                continue
             for (tipo, onde, _f, valores), modelo in zip(RW_VIVOS[vivo.arquivo], vivo.modelos):
                 if tipo in ("copa", "janela", "terraco"):
                     pares.append((modelo[0], onde, {}, None))
@@ -225,8 +224,8 @@ testsuite janelas:
             run Jump("ligacao_edson_s7")
             pause until "Dez para o meio-dia"
         pause 1.2
-        $ print("SAGUAO", ponto, plano_nome(), renpy._rw_janelas, renpy.music.get_playing("rw_ambience"), rw_vao_sala())
-        assert eval plano_nome() == "transicao_elevador" and isinstance(rw_vao_sala(), RwRecorte)
+        $ print("SAGUAO", ponto, plano_nome(), renpy._rw_janelas, renpy.music.get_playing("rw_ambience"), rw_vao_salas())
+        assert eval plano_nome() == "transicao_elevador" and any(isinstance(s, RwRecorte) for s in rw_vao_salas())
         assert eval rw_vao_copa("transicao_elevador") >= 12
         $ rw_som = renpy.music.get_playing("rw_ambience")
         assert eval rw_som and "cine_foyer" in rw_som and rw_som != renpy._rw_janelas

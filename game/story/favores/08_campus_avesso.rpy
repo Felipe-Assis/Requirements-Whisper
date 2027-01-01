@@ -189,7 +189,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         if fh_dest == "privado":
             $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Como a série ficou no álbum privado, ele não leva as fotos: fica vazio, para desenhos seus.")
         elif fh_dest in ("concurso", "mural") and fh_titulos:
-            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.").format(titulos=fh_titulos)
+            $ fh_suporte = __("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.").format(titulos=fh_titulos)
         elif fh_dest in ("concurso", "mural"):
             $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta; as fotos ficam onde foram autorizadas.")
         else:
@@ -435,7 +435,7 @@ screen campus_mesa_montagem(quadros):
                 selected_background Solid("#16232a")
                 selected_hover_background Solid("#ffd166")
                 selected na_mao
-                alt (_("Posição {vaga} de 3: {titulo}. {descricao}").format(vaga=vaga + 1, titulo=__(titulo), descricao=__(descricao))
+                alt (__("Posição {vaga} de 3: {titulo}. {descricao}").format(vaga=vaga + 1, titulo=__(titulo), descricao=__(descricao))
                      + (" " + _("Na mão; use as setas para mudar de vaga.") if na_mao else ""))
                 action (SetScreenVariable("mao", None) if na_mao else
                         SetScreenVariable("mao", quadro) if mao is None else
@@ -467,7 +467,7 @@ screen campus_mesa_montagem(quadros):
                     text_size tam_b
                     selected False
                     sensitive vaga > 0
-                    alt _("Mover {titulo} para antes").format(titulo=__(titulo))
+                    alt __("Mover {titulo} para antes").format(titulo=__(titulo))
                     action [SetScreenVariable("ordem", campus_mover(ordem, quadro, -1)), SetScreenVariable("mexeu", True)]
                 textbutton _("Depois →"):
                     id ("campus_depois_" + quadro)
@@ -476,7 +476,7 @@ screen campus_mesa_montagem(quadros):
                     text_size tam_b
                     selected False
                     sensitive vaga < 2
-                    alt _("Mover {titulo} para depois").format(titulo=__(titulo))
+                    alt __("Mover {titulo} para depois").format(titulo=__(titulo))
                     action [SetScreenVariable("ordem", campus_mover(ordem, quadro, 1)), SetScreenVariable("mexeu", True)]
 
     # Faixa de baixo: a série como está agora e as duas saídas.
@@ -495,7 +495,7 @@ screen campus_mesa_montagem(quadros):
                 spacing 4
                 text legenda id "campus_legenda" size tam_t color "#ffffff" bold True
                 if mao is not None:
-                    text _("{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.").format(titulo=__(FAVOR_CAMPUS_QUADROS[mao][0])) size (tam_d - 2) color "#d7dee0"
+                    text __("{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.").format(titulo=__(FAVOR_CAMPUS_QUADROS[mao][0])) size (tam_d - 2) color "#d7dee0"
                 else:
                     text _("Pegue um cartão ou use Antes e Depois. Nada é gravado até fechar.") size (tam_d - 2) color "#d7dee0"
             textbutton _("Fechar a série nesta ordem"):

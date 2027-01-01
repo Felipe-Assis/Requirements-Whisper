@@ -189,15 +189,15 @@ init 890 python:
         rw_facho((60, 30, 1140, 790), 230, 900, 330, .75),
         rw_claridade((1150, 545, 250, 300), (.11, .066, .026)))
 
-    # A copa atrás destes vidros tem máscara própria (tools/movimento/janelas.py): à noite a folha é escura demais
-    # para ser achada pela cor no shader. Fica acima do céu e abaixo das luzes.
-    for _nome, _mascara in {"campus_sala_noite": "campus", "bandejao_universitario_noite": "bandejao",
-            "bandejao_universitario_noite_ocupado": "bandejao", "cafe_esquina_noite": "cafe_esquina",
-            "escritorio_noite_bancada": "escritorio", "laboratorio_noite_ativo": "laboratorio", "quarto_noite_mesa": "quarto",
-            "cozinha_risoto_noite": "risoto", "favor_republica_cozinha_noite": "republica",
-            "demo_day_auditorio": "auditorio", "transicao_elevador": "saguao"}.items():
+    # A copa com "máscara" no cadastro (tools/movimento/janelas.py): à noite a folha é escura demais para ser achada
+    # pela cor no shader. Fica acima do céu e abaixo das luzes. Nos outros planos, quem a lê é RwPlano.
+    for _nome, _dados in VIDA_LUGARES.items():
+        if "máscara" not in _dados or _nome not in RW_VIVOS_FUNDOS:
+            continue
         _arquivo = RW_VIVOS_FUNDOS[_nome]
-        _x, _y, _r, _b = VIDA_LUGARES[_nome]["vista"]
+        if any(e[0] == "copa" for e in RW_VIVOS[_arquivo]):
+            continue
+        _x, _y, _r, _b = _dados["vista"]
         RW_VIVOS[_arquivo].insert(1 if _nome in _rw_janelas else 0, ("copa", (10 * _x, 10 * _y, 10 * (_r - _x), 10 * (_b - _y)),
-            (_arquivo, "images/movimento/vivo_janela_%s.webp" % _mascara),
+            (_arquivo, "images/movimento/vivo_janela_%s.webp" % _dados["máscara"]),
             {"corte": (.078125, .84375) if _nome in _rw_3x2 else (0., 1.), "pano": (.0023, 0.)}))
