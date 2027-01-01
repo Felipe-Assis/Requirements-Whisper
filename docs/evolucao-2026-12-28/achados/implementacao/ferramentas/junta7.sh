@@ -5,7 +5,7 @@ cd "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper" || exi
 E=X:/dev-tmp/requirements-whisper/evolucao; B=$1; N=$2; shift 2; D=$E/$N
 [ -e "$D" ] && { echo "já existe $D"; exit 1; }
 T=$(git merge-tree --write-tree main "$B") || { echo "conflito: $B com a main"; echo "$T" | tail -n +2 | grep -i conflict; exit 1; }
-mkdir -p "$D/projeto"; git archive "$T" game project.json | tar -x -C "$(cygpath -u "$D/projeto")"
+mkdir -p "$D/projeto"; git archive "$T" game project.json docs/catalogo/amostras-audio/favores-piloto-20261114 | tar -x -C "$(cygpath -u "$D/projeto")"
 # Um arquivo no lugar de game/saves: o motor desiste dessa pasta, e as suítes em paralelo não dividem mais preferências nem saves.
 : > "$D/projeto/game/saves"
 SDK='C:/Program Files (x86)/renpy-8.5.3-sdk'
