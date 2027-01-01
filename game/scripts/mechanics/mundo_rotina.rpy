@@ -126,7 +126,7 @@ screen im_interior(semana):
         vbox:
             spacing 6
             text sala_atual["nome"] style "nb_titulo" size 38
-            text (lugar["nome"] + " · " + sala_atual["sub"] + _(" · Sobram {n} min").format(n=im_minutos)) style "nb_dica" size 23
+            text (__(lugar["nome"]) + " · " + __(sala_atual["sub"]) + __(" · Sobram {n} min").format(n=im_minutos)) style "nb_dica" size 23
 
     frame:
         style "nb_painel"

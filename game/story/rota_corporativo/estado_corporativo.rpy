@@ -234,7 +234,7 @@ init 2 python:
         for a in ROUTES["corporativo"]["achievements"]:
             # A HUD mostra a conquista com ícone e cor (hud_faixa.rpy).
             if a["var"] == var and not getattr(store, "HUD_CONQUISTA_SPLASH", False):
-                renpy.notify(_("Conquista: {titulo}").format(titulo=__(a["title"])))
+                renpy.notify(__("Conquista: {titulo}").format(titulo=__(a["title"])))
         return True
 
     def co_sincronizar_escrita(eid="co_reabrir"):

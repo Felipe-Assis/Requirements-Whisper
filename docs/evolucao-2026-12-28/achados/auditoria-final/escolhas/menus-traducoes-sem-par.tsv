@@ -1,0 +1,49 @@
+arquivo	linha	old atual no tl	texto novo
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	31	Pergunto sobre experiências em projetos anteriores.	Nos outros projetos de vocês também era essa correria?
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	37	Falo sobre tecnologia nova ou tendências.	Tem alguma ferramenta nova que vale a pena testar?
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	43	Prefiro perguntar sobre hobbies e vida fora do trabalho.	E depois do expediente, como vocês desligam a cabeça?
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	50	Peço dicas de como não se perder com tantas tarefas.	Como é que vocês fazem pra não esquecer metade das tarefas?
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	73	Gosto de revisar o código dos outros e receber revisão também.	Eu gosto de trocar: eu olho o seu, você olha o meu
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	77	Prefiro revisar meu próprio código, me faz aprender com os próprios erros.	Prefiro olhar o meu primeiro. Aprendo com os meus erros
+game/story/act2_levantamento/scene_8_cafe_informal.rpy	81	O ideal é combinar os dois, né?	Um pouco de cada, dependendo do dia, né?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	80	Qual a importância de cada fase para o sucesso do projeto?	Precisa passar por todas essas fases mesmo?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	88	E se uma etapa não for bem feita, o que pode acontecer?	Já deu muito problema por pularem uma etapa?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	96	Vocês usam métodos ágeis ou tradicionais?	Vocês trabalham com sprint ou é tudo de uma vez?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	150	Prefiro aprender fazendo, mas gosto de pedir dicas.	Pondo a mão na massa. Mas vou pedir ajuda, hein
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	160	Posso ajudar no que for preciso!	Tanto faz. Onde precisarem de mim, eu vou!
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	132	Priorizar notificações, mas sem esquecer relatórios.	Eu começava pelos avisos, sem esquecer os relatórios.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	137	Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais.	Eu concordo com a [NOME_DOUTORA_1]. Sem relatório não dá.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	141	Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia.	Eu concordo com a [NOME_DOUTORA_2]. Aviso faz falta todo dia.
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	190	Como lidam com histórico de saúde, comorbidades e psiquiatria?	E o histórico dos pacientes, como vocês mantêm em dia?
+game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	193	E quando vocês perguntam sobre álcool, cigarro e outras substâncias, o que costuma dar problema?	E com álcool, cigarro e outras drogas, tem alguma coisa dando problema?
+game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy	94	Pergunto sobre desafios enfrentados em projetos antigos.	Você já viu um sistema travar por bobagem?
+game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy	97	Pergunto como manter o time motivado em tarefas repetitivas.	E quando a tarefa é chata, como você anima o time?
+game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy	100	Falo sobre como a universidade está ajudando no trabalho.	Sabe que a faculdade tá me ajudando aqui?
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	74	Tenho curiosidade sobre microsserviços e coisas novas.	Eu queria entender esse negócio de microsserviço.
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	86	Na verdade, ainda estou aprendendo sobre o assunto.	Olha, eu ainda tô aprendendo isso tudo.
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	126	Quero aprender mais sobre testes automatizados.	Me ensina a automatizar teste um dia desses?
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	152	Prefiro só ouvir e aproveitar o clima descontraído.	Hoje eu só quero comer e ouvir vocês.
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	186	Pergunto como evitar esses bugs no futuro.	E como é que vocês não caem de novo no mesmo bug?
+game/story/act3_especificacao/scene_11_almoco_equipe.rpy	199	Quero saber sobre ataques de segurança mais comuns.	Qual ataque vocês mais veem por aí?
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	247	Agradece e valoriza o olhar crítico do time.	Ainda bem que vocês viram isso antes.
+game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy	254	Acha cansativo, mas entende o valor.	É chato, mas eu entendi pra que serve.
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	24	Fico responsável por comprar o bolo na padaria.	Deixa o bolo comigo, eu vou na padaria.
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	41	Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.	Bora fazer uma vaquinha? Eu compro os salgadinhos.
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	56	Sugiro fazer cartões de parabéns assinados por toda a equipe.	E se todo mundo assinar um cartão pra ele?
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	151	Desejo sucesso e agradeço pela parceria no projeto.	Parabéns! Você me ajudou muito aqui.
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	157	Brinco sobre 'testar o bolo' para garantir qualidade.	Alguém tem que testar esse bolo. Pode ser eu.
+game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy	164	Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe.	Parabéns! Invadiram a sua festa e nem ficou no log.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	45	Acho que estamos no ritmo certo, entregando com qualidade.	Pra mim tá indo bem, e sem correr demais.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	50	Acredito que estamos ficando um pouco para trás no cronograma.	Acho que a gente tá ficando pra trás.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	55	Sinto que tem muito retrabalho ou dúvida sobre o que priorizar.	Tô sentindo que a gente refaz muita coisa.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	66	Sim, algumas tarefas estão demorando mais do que o previsto.	Tá, sim. Tem tarefa demorando demais.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	72	Ainda está sob controle, mas precisamos de atenção redobrada.	Ainda dá, mas é bom ficar de olho.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	78	Acho que alguns prazos estão folgados demais, dá para desafiar mais o time.	Tem prazo folgado, dava pra apertar.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	104	Priorizar tarefas de maior impacto, mesmo que sejam mais complexas.	Começar pelo que pesa mais, mesmo sendo difícil.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	111	Atacar primeiro as tarefas mais rápidas para mostrar progresso.	Fazer as rápidas primeiro, pra já mostrar serviço.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	118	Dividir o time em duplas para que todos avancem juntos, equilibrando desafios.	Juntar todo mundo em dupla, pra um ajudar o outro.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	164	Planejar reuniões rápidas diárias para monitorar e ajustar o plano.	A gente podia se falar todo dia, rapidinho.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	172	Criar um documento de riscos e revisá-lo semanalmente.	Vamos anotar os riscos e olhar toda semana.
+game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	183	Confiar no time para resolver problemas conforme eles aparecem.	Eu confio no time. Apareceu, a gente resolve.
+game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	107	Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.	Vou perguntar pra [NOME_DEVELOPER_QUALITY] por onde começar em qualidade.
+game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	115	Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.	Vou pedir pro [NOME_DEVELOPER_AI] me mostrar um pouco de machine learning.

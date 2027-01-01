@@ -67,7 +67,7 @@ init python:
                     for ouvinte in list(INVENTARIO_EVENTOS):
                         ouvinte(item_name)
                 return
-            renpy.notify(_("Item adicionado ao inventário: {item}").format(item=item_name.replace('_',' ').capitalize()))
+            renpy.notify(__("Item adicionado ao inventário: {item}").format(item=item_name.replace('_',' ').capitalize()))
         else:
             renpy.notify(_("Item não reconhecido."))
 

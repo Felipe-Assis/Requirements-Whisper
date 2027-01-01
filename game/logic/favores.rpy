@@ -21,7 +21,7 @@ init python:
 
     def _favor_evento(evento, favor_id, item_id):
         if not FAVORES_EVENTOS and evento == "recebido":
-            renpy.notify(_("Recebido: {nome}").format(nome=__(FAVORES_HISTORIAS_ITENS[item_id]["nome"])))
+            renpy.notify(__("Recebido: {nome}").format(nome=__(FAVORES_HISTORIAS_ITENS[item_id]["nome"])))
         for ouvinte in list(FAVORES_EVENTOS):
             ouvinte(evento, favor_id, item_id)
 

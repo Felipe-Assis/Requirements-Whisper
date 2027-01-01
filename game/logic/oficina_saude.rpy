@@ -196,8 +196,8 @@ init python:
     def sa_cadastro_documento():
         """Resumo sem dados de fichas, para correspondência da rota Saúde."""
         atuais = [(caso, r) for caso, r in store.sa_cadastro_resultados.items() if sa_cadastro_evidencia_atual(r)]
-        linhas = [_("ByeByeFumo / {instituto} · ensaio de cadastro").format(instituto=__(NOME_INSTITUTO_SAUDE)),
-                  _("Revisão ") + str(store.sa_cadastro_revisao),
+        linhas = [__("ByeByeFumo / {instituto} · ensaio de cadastro").format(instituto=__(NOME_INSTITUTO_SAUDE)),
+                  __("Revisão ") + str(store.sa_cadastro_revisao),
                   " → ".join(SA_CADASTRO_PASSOS[p] for p in store.sa_cadastro_ordem), sa_cadastro_resumo()]
         for caso, relatorio in atuais:
             linhas.append(SA_CADASTRO_CASOS[caso] + ": " + SA_CADASTRO_SITUACOES[relatorio["resultado"]] +

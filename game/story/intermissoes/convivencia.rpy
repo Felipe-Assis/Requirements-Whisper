@@ -289,7 +289,7 @@ label convivencia_bento_aterro:
 
 label convivencia_nara_aterro:
     "{i}[NOME_FAVOR_NARA] acompanha a sombra de uma árvore com o lápis, sem tentar copiar a copa inteira.{/i}"
-    favor_nara "A sombra muda mais rápido do que eu desenho. Acho que ela sabe e tá fazendo de propósito!"
+    favor_nara "A sombra anda mais rápido do que a minha mão. Acho que ela sabe e tá fazendo de propósito!"
     $ g2_passeio_camera("nara_aterro", 1)
     menu (tipo="conversa"):
         "Pega só um pedacinho, antes que ela fuja":

@@ -581,7 +581,7 @@ screen notebook_favores(cores, tam):
                             text _("Jardim do prédio da Joice") style "caderno_texto" size tam bold True
                             text _("Uma visita ao gato do jardim, independente de qualquer favor aceito.") style "caderno_texto" size (tam - 2)
                             if jardim["nome"]:
-                                text _("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "caderno_dica" size (tam - 5) substitute False
+                                text __("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "caderno_dica" size (tam - 5) substitute False
                             if jardim["tigela"]:
                                 text _("A tigela foi entregue à pessoa responsável.") style "caderno_dica" size (tam - 5)
 
@@ -633,7 +633,7 @@ screen notebook_favor(favor, aberto, abrir, cores, tam):
                         if aberto:
                             text __(favor["resumo"]) style "caderno_texto" size (tam - 2)
                             # O convite de Joice pode ser aceito fora do tempo livre, sem número de semana.
-                            text (_("Aceito · semana {semana}").format(semana=favor["semana"]) if favor["semana"] else _("Aceito")) style "caderno_dica" size (tam - 4)
+                            text (__("Aceito · semana {semana}").format(semana=favor["semana"]) if favor["semana"] else __("Aceito")) style "caderno_dica" size (tam - 4)
                             for titulo, situacao in favor["etapas"] + favor["objetos"]:
                                 text (titulo + " · " + situacao) style "caderno_dica" size (tam - 4) substitute False
 

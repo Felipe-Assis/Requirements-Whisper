@@ -318,7 +318,7 @@ label im_ponto_parada(semana):
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
-    $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
+    $ autosave_solicitar(__("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
     call ligacao_de_segunda(semana) from _im_parada_ligacao_segunda
     if semana == 7 and current_route() == "corporativo":
@@ -391,10 +391,10 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=N
     else:
         add Solid("#15212b55")
     if dia is None:
-        $ titulo = _("Semana {n} · {fase}").format(n=semana, fase=fase)
+        $ titulo = __("Semana {n} · {fase}").format(n=semana, fase=__(fase))
     else:
         $ nome_dia = {"segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "quinta": _("Quinta-feira"), "sexta": _("Sexta-feira"), "sabado": _("Sábado"), "domingo": _("Domingo")}[dia]
-        $ titulo = nome_dia + " · " + _("Semana {n}").format(n=semana)
+        $ titulo = __(nome_dia) + " · " + __("Semana {n}").format(n=semana)
     frame:
         style "nb_painel"
         xalign 0.5
