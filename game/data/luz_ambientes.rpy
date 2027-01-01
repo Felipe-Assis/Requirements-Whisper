@@ -162,9 +162,9 @@ init 890 python:
         rw_facho((0, 140, 975, 760), 115, 790, 320))
     for _hora in ("manha", "tarde"):
         rw_luz_local("cafe_esquina_" + _hora, "bg/cafe_esquina_%s.png" % _hora,
-            rw_facho((345, 0, 1255, 900), 1520, 555, 365), rw_xicara(149, 329))
+            rw_facho((345, 0, 1255, 900), 1520, 555, 365))
     rw_luz_local("cafe_esquina_noite", "bg/cafe_esquina_noite.png",
-        rw_claridade((30, 520, 684, 380), (.11, .066, .021)), rw_xicara(149, 329))
+        rw_claridade((30, 520, 684, 380), (.11, .066, .021)))
     rw_luz_local("quarto_noite_mesa", "bg/profundidade/quarto_noite_mesa.webp",
         rw_claridade((50, 225, 680, 470), (.021, .040, .085)))
     rw_luz_local("laboratorio_noite_ativo", "evolucao/campus/laboratorio_noite_ativo.png",

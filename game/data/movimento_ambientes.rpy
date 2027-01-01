@@ -203,13 +203,10 @@ define RW_AMBIENTES_ARTE = {
 
 init -1 python:
     def rw_vapor_casarao(cor):
-        """As cinco saídas de vapor do balcão; a cor vem da luz da hora."""
+        """Só a leiteira e a xícara servida têm líquido quente."""
         return [("vapor", onde, (), {"boca": boca, "vapor": vapor, "cor": cor}) for onde, boca, vapor in (
-            ((923, 242, 440, 128), (1143.8, 366.7, 47.9, 99.0), (0.10, 9.1, 0.30)),
-            ((1059, 311, 115, 119), (1116.7, 426.0, 12.5, 91.7), (0.26, 5.3, 0.52)),
-            ((1093, 311, 115, 119), (1151.0, 426.0, 12.5, 91.7), (0.26, 6.7, 0.52)),
-            ((1138, 250, 162, 203), (1219.8, 445.8, 17.7, 156.3), (0.40, 4.0, 0.97)),
-            ((1206, 328, 105, 142), (1259.4, 465.6, 11.5, 109.4), (0.76, 7.9, 0.00)),
+            ((1160, 347, 120, 103), (1219.8, 445.8, 11.0, 78.0), (0.23, 4.0, 0.09)),
+            ((1206, 356, 105, 114), (1259.4, 465.6, 9.5, 87.0), (0.31, 7.9, 0.00)),
         )]
 
 # INTERIORES. Medidas em pixels de 1600x900, as dos esboços das rodadas 5 e 6.
