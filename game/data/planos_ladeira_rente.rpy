@@ -24,11 +24,14 @@ transform ladeira_orelha_mexe:
 
 init python:
     def ladeira_rente(luz="", pingo=False, cair=False, animar=True):
+        noite = luz == "_noite"
+        if noite:
+            luz = ""
         pasta = "images/planos_g2/ladeira/rente/"
         itens = []
         for nome in ("cimento", "giz", "sombra", "tampa"):
             p = Transform(pasta + nome + luz + ".webp", crop=(0, 110, 1536, 864), zoom=1.25)
-            if nome == "cimento" and animar:
+            if nome == "cimento" and animar and not noite:
                 # A copa está alta: de perto, a sombra dela anda mais.
                 p = RwAr(pasta + nome + luz + ".webp", LADEIRA_AR + "rente" + luz, (0, 110, 1536, 974), (0, 110, 1536), sombra=3.2,
                     parado=p, lugar=("ladeira_rente" + luz, LADEIRA_PERTO))
@@ -38,16 +41,21 @@ init python:
                 elif nome == "sombra":
                     p = ladeira_contato(p)
             itens.append(p)
+        if noite:
+            # Os recortes do giz e da tampa trazem um pouco do cimento. Ilumine os três juntos.
+            itens = [Transform(Fixed(*itens), matrixcolor=TintMatrix("#505382")),
+                Transform(LADEIRA_AR + "rente_luz.webp", zoom=1.25, blend="add")]
         if pingo:
-            orelha = ladeira_orelha(pasta + "orelha" + luz + ".webp")
+            arquivo = pasta + "orelha" + luz + ".webp"
+            orelha = ladeira_orelha(ladeira_anoitecer(arquivo) if noite else arquivo)
             if persistent.vida_movimento and _preferences.transitions:
                 orelha = ladeira_orelha_mexe(orelha)
             itens.append(orelha)
         return Fixed(*itens)
 
-    for _luz_rente in ("", "_dourada"):
+    for _luz_rente in ("", "_dourada", "_noite"):
         renpy.image("bg ladeira_rente" + _luz_rente, ladeira_rente(_luz_rente, animar=False))
 
 init 21 python:
-    for _luz_rente in ("", "_dourada"):
+    for _luz_rente in ("", "_dourada", "_noite"):
         RW_AUDIO["bindings"]["bg ladeira_rente" + _luz_rente] = RW_AUDIO["bindings"]["bg favor_pontes_entrada"]

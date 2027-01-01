@@ -683,8 +683,23 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_824b7f29",
-      "current_id": "scene_1_quarto_824b7f29",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2027-01-01",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_824b7f29"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "O portal substituiu o menu antigo de vagas. A fala sobre estabilidade só existia nesse menu.",
+          "prova": "Item 297. A abertura em scene_1_quarto.rpy chama portal_vagas_candidatura e o teste traducao_abertura confere os blocos ativos."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_824b7f29",
+      "reason": "O portal substituiu o menu antigo de vagas. A fala sobre estabilidade só existia nesse menu."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",

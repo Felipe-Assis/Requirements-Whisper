@@ -54,3 +54,4 @@ image samuel costas_apontando = "images/characters/samuel/costas_apontando.png"
 # O pé da escada não tem pintura própria: é um recorte do largo.
 image bg ladeira_escada = ladeira_escada("")
 image bg ladeira_escada_dourada = ladeira_escada("_dourada")
+image bg ladeira_escada_noite = ladeira_escada("_noite")

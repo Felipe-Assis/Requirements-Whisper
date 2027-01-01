@@ -707,6 +707,8 @@ screen main_menu():
         style "titulo_versao"
         id "titulo_versao"
         size (30 if maior else 24)
+        # No navegador, o canto é do botão de tela cheia do itch.io: 38 pontos da página, num quadro de 960.
+        xoffset (-100 if renpy.variant("web") else -28)
 
 
 style titulo_apoio is text:
@@ -1431,3 +1433,8 @@ style vslider:
 
 init -1 python:
     config.overlay_screens.append("top_right_clock")
+
+# O Ren'Py acrescenta esta palavra à leitura de botões selecionados sem texto alternativo próprio.
+translate None strings:
+    old "selected"
+    new "selecionado"

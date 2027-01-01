@@ -1746,6 +1746,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg ladeira_escada_noite": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg favor_pontes_entrada": {
       "music": "audio/local/music/pontes.ogg",
       "ambience": "audio/local/ambience/pontes.ogg",

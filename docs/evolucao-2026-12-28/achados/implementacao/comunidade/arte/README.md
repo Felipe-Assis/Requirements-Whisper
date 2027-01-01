@@ -30,7 +30,7 @@ Os quatro planos próximos foram recortados para 1920 × 1080, com a janela cent
 
 ## Sol baixo
 
-O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Use `ladeira_luz(passeio=True)` nos passeios. A iluminação dourada acompanha `sol_baixo()`, das 17h30 até antes das 19h. Para obter `staging/vazio.png` na geração, monte os sete planos da tarde até o varal sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em direção à câmera.
+O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Passeios e missões usam `ladeira_luz()` sem argumentos. A partir das 19h, ambos usam a luz noturna. A iluminação dourada acompanha `sol_baixo()`, das 17h30 até antes das 19h. Para obter `staging/vazio.png` na geração, monte os sete planos da tarde até o varal sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em direção à câmera.
 
 ## Samuel
 
@@ -42,11 +42,13 @@ Os dois usam `costas.png` ou `costas_apontando.png`. Aline fica fora do quadro p
 
 ## E · Rente ao chão
 
-Use `ladeira_rente(luz, cair=True)` na largada e `ladeira_rente(luz, pingo=True)` quando o cachorro deita. A orelha fica fora de foco. As sombras da tampinha entram no contato com o piso. Há espaço para o tênis à esquerda. A luz da missão é `""` ou `"_dourada"`.
+Use `ladeira_rente(luz, cair=True)` na largada e `ladeira_rente(luz, pingo=True)` quando o cachorro deita. A orelha fica fora de foco. As sombras da tampinha entram no contato com o piso. Há espaço para o tênis à esquerda. À noite, a laje e o plano do chão usam a arte neutra com o filtro de `ladeira_anoitecer()`.
+
+O tabuleiro usa Pingo deitado, com a orelha levantada ou de pé. A pose `robo_pingo_sentado.webp` ficou como estudo, fora das jogadas de `robo_tiras.rpy`.
 
 ## Brisa e despedida
 
-Use `ladeira_quadro(animar=True)` para a pipa com a linha, o varal e a sombra das folhas. Em `ladeira_janela(luz, aceno=True)`, a mão aparece atrás da cortina. A janela noturna fica parada. A referência da janela nos pedidos `janela_limpa` e `mao` é o arquivo de antes do recorte da cortina, no commit `1c9758f5`.
+Use `ladeira_quadro(animar=True)` para a pipa com a linha, o varal e a sombra das folhas. Em `ladeira_janela(luz, aceno=True)`, a mão aparece atrás da cortina. À noite a janela só recebe a mão e a cortina quando há aceno. A referência da janela nos pedidos `janela_limpa` e `mao` é o arquivo de antes do recorte da cortina, no commit `1c9758f5`.
 
 Use `ladeira_quadro(dourada=True, topo=160, fim=True, animar=True, ocultar=("pipa",))` na despedida. O recorte abre espaço para as duas tampinhas. A janela do morro acende e os demais planos ficam parados. Com o movimento desligado, a janela já entra acesa.
 

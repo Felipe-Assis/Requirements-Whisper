@@ -1,6 +1,6 @@
 """Máscaras de vento, sombra e luz da Rua da Ladeira (game/images/planos_g2/ladeira/ar).
 
-Uso: python tools/movimento/ladeira.py [largo pipa laje janela balcao rente]
+Uso: python tools/movimento/ladeira.py [largo pipa laje janela balcao rente noite]
 A arte não é tocada. Cada camada que se mexe ganha até três imagens do tamanho do retângulo dela:
   _vento    r = quanto balança, g = fase (acima de .94 é pano pendurado; de .90 a .94, toldo), b = claridade: de dia, da sombra de folha;
             de noite, o grupo da janela que acende e apaga (1 = lâmpada);
@@ -811,10 +811,84 @@ def rente(luzes=(DIA, TARDE)):
         pacote("rente" + luz, (0, 110, 1536, 974), arte, np.zeros(forma[:2]), fase_de(forma), claro, macia(regiao.astype(np.uint8), 2))
 
 
+def noite():
+    """Só as luzes, em coordenadas da arte. Cada recuo da laje carrega seus próprios pontos."""
+    rng = np.random.default_rng(19)
+    cidade = le("ladeira/laje/cidade")
+    h, w = cidade.shape[:2]
+    y, x = np.ogrid[:h, :w]
+    pulso = np.zeros((h, w), np.uint8)
+
+    def acende(plano, manchas, raio, brilho):
+        # Um pouco de luz escapa pelo batente. A máscara azul põe só alguns vidros no pulso do morro.
+        halo = macia(manchas, raio)
+        alpha = cv2.addWeighted(macia(manchas, .48), 1, halo, brilho, 0)
+        grava("laje_luz_" + plano, np.full_like(alpha, 255), 130. + manchas * .29, 47. + manchas * .22, alpha)
+        if plano != "pontes":
+            pulso[(manchas > 0) & (((x // 29 + y // 20) % 3) == 1)] = 210
+
+    # Fileiras da torre, com os andares inclinados e os montantes escuros no meio.
+    m = np.zeros_like(pulso)
+    for i, colunas in enumerate(("15", "67", "2", "", "034", "7", "12", "5", "36", "017", "", "46", "3")):
+        for j in map(int, colunas):
+            a, b = (444, 454, 469, 484, 500, 508, 519, 532, 543)[j:j + 2]
+            t = round(232 + i * 16.7 + (a - 444) * .026)
+            m[t:t+9, a:b-1] = rng.integers(140, 235)
+    for i in (0, 3, 4, 7, 10, 11):
+        a = int(rng.choice([561, 571, 580]))
+        b = round(228 + i * 16.6 - (a - 560) * .37)
+        cv2.fillPoly(m, [np.array([(a,b), (a+7,b-3), (a+7,b+5), (a,b+8)])], 172)
+    # No casario, só os vidros azulados dentro das fachadas recebem luz.
+    for a, b, c, d in ((214, 336, 392, 414), (388, 420, 438, 455), (590, 359, 800, 427),
+                       (548, 439, 666, 482), (828, 390, 911, 439), (908, 463, 1297, 509), (1314, 423, 1534, 512)):
+        for _ in range((c-a)//4):
+            u, v = rng.integers((a, b), (c, d))
+            m[v:v+6, u:u+4] = rng.integers(145, 240)
+    azul, verde, vermelho, opaco = cv2.split(cidade)
+    m[(opaco < 220) | (azul.astype(int) - vermelho < 15) | (verde < 63) | (vermelho > 150) | (azul <= verde)] = 0
+    # O azul entre o guindaste e os prédios é a baía. No movimento esse trecho sai da camada.
+    vao = le("ladeira/ar/laje_cidade_recorte")[..., 1]
+    m[120:600][cv2.dilate(vao, TRES) > 24] = 0
+    acende("cidade", m, 3.0, .58)
+
+    # Os vãos da primeira janela do Pontes, sem pintar as travessas nem as folhas.
+    b, g, r, a = cv2.split(le("ladeira/laje/pontes"))
+    vidro = (x >= 819) & (x < 859) & (y >= 677) & (y < 780) & (g > r.astype(int)+20) & (b > r.astype(int)+14)
+    acende("pontes", np.where(vidro & (a > 220), 180, 0).astype(np.uint8), 6.0, .38)
+
+    # Na margem oposta, as manchas mais claras deixam rastros quebrados na água.
+    margem = np.zeros_like(pulso)
+    reflexo = np.zeros_like(pulso)
+    for a in range(795, w-4, 6):
+        if rng.random() < .37:
+            continue
+        u = a + int(rng.integers(0, 4))
+        v = round(333 + .013 * (u - 795)) - int(rng.integers(0, 6))
+        cv2.circle(margem, (u, v), 1, int(rng.integers(165, 255)), -1)
+        if rng.random() < .28:
+            for d in range(2, int(rng.integers(25, 81)), 2):
+                j = round(339 + .013 * (u - 795)) + d
+                i = u + int(rng.normal(0, 1 + .09*d))
+                reflexo[j, i:i+int(rng.integers(2, 9))] = rng.uniform(55, 205) * np.exp(-d / 42)
+    acende("baia", margem, 2.4, 1.35)
+    agua = le("ladeira/ar/laje_baia_agua")[..., 2]
+    reflexo[300:540] = cv2.multiply(reflexo[300:540], agua, scale=1/255)
+    grava("laje_reflexo", *(np.full_like(pulso, c) for c in (255, 155, 49)), reflexo)
+    pacote("laje_luz_noite", (0, 200, 1536, 540), cidade, pulso*0, pulso*0, regiao=pulso)
+
+    # A sombra de sol é parte do cimento. Compense o tom roxo só onde cai a folhagem.
+    b, g, r, _ = cv2.split(le("ladeira/rente/cimento")[110:974].astype(np.float32))
+    folhas = le("ladeira/ar/rente_recorte")[..., 0] / 255.
+    sombra = macia(np.clip((81 - (r-b)) / 69, 0, 1), 2) * folhas
+    # A birosca fica à direita. A faixa quente perde força antes da borda esquerda.
+    foco = np.exp(-((x-1520)/620.)**2 - ((y[:864]-365)/515.)**2)
+    grava("rente_luz", *(sombra*s + foco*f for s, f in ((29, 96), (18, 50), (11, 6))))
+
+
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     SAIDA.mkdir(exist_ok=True)
-    nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente")
+    nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente", "noite")
     if "janela" in nomes:
         junta_renda()
     if "laje" in nomes:
@@ -823,5 +897,8 @@ if __name__ == "__main__":
         tapa_cobogo()
         solta_atras_das_flores()
     with ProcessPoolExecutor(4) as fila:
-        for feito in [fila.submit(globals()[nome], (luz,)) for nome in nomes for luz in LUZES[nome]]:
+        for feito in [fila.submit(globals()[nome], (luz,)) for nome in nomes if nome != "noite" for luz in LUZES[nome]]:
             feito.result()
+    # A água e a sombra do cimento usam as máscaras que laje e rente acabam de gravar.
+    if "noite" in nomes:
+        noite()
