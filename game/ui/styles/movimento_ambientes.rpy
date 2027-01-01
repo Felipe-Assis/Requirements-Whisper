@@ -313,7 +313,9 @@ init python:
             return self.imagens
 
         def visit(self):
-            return [self.parado] + (self.camadas() if im_animacoes_ligadas() else [])
+            if im_animacoes_ligadas():
+                return [self.parado] + self.camadas()
+            return [self.parado] + ([self.camadas()[i] for i in (2, 7)] if "parada" in RW_AMBIENTES[self.lugar] else [])
 
         def per_interact(self):
             self.folga = 3
@@ -365,7 +367,26 @@ init python:
                     self.falhou = True
                     renpy.display.log.write("Movimento de %s: %r", self.lugar, erro)
             self.para_camera()
-            return renpy.render(self.parado, width, height, st, at)
+            rv = renpy.render(self.parado, width, height, st, at)
+            if "parada" in RW_AMBIENTES[self.lugar] and not self.falhou and rw_movimento_programa("rw.movimento_parada"):
+                fundo, rv = rv, renpy.Render(*rv.get_size())
+                rv.blit(fundo, (0, 0))
+                rv.blit(self.parada(RW_AMBIENTES[self.lugar]), (0, 0))
+            return rv
+
+        def parada(self, dados):
+            """A barca e as cabines não estão pintadas na arte: sem movimento, ficam onde se leem."""
+            largura, altura = self.tamanho
+            barca, cabine = dados["parada"]
+            cabo = dados["cabo_noite" if self.noite else "cabo"]
+            modelo = Model(size=(largura, altura)).shader("rw.movimento_parada")
+            for i in (2, 7):
+                modelo.texture(self.camadas()[i])
+            for nome, valor in (("cam", self.quadro or rw_dentro(*dados["fim"])), ("razao", altura / float(largura)), ("noite", float(self.noite)),
+                    ("tempo", 0.0), ("barca", (barca, dados["barca"][1])), ("bonde", (cabine,) + dados["bonde"]),
+                    ("cabo0", cabo[0]), ("cabo1", cabo[1])):
+                modelo.uniform("u_rw_" + nome, valor)
+            return modelo.render(largura, altura, 0, 0)
 
         def programa(self):
             return "rw.movimento_" + RW_AMBIENTES[self.lugar].get("luz", "comum")
@@ -596,6 +617,24 @@ init python:
             return rw_sobre(c, rw_cabine(p, b, s.x, s.y, s.z, noite));
         }"""
 
+    # A barca da baía, sem contar o que fica na frente dela.
+    RW_BARCA = """
+        vec4 rw_barca(vec2 p) {
+            vec2 b = p - u_rw_barca;
+            vec4 f = vec4(0.0);
+            if (b.x < -24.0 || b.x > 96.0 || abs(b.y) > 14.0) return f;
+            float ha = abs(b.x);
+            if (b.x > 12.0) f = vec4(0.86, 0.92, 1.0, 0.38 * (1.0 - b.x / 95.0) * (1.0 - smoothstep(0.6, 1.6, abs(b.y - (b.x - 12.0) * 0.034 + sin(u_rw_tempo * 1.8 + b.x * 0.2)))) * mix(1.0, 0.35, u_rw_noite));
+            if (ha < 22.0 + b.y && b.y >= -3.0 && b.y < 1.0) f = vec4(mix(vec3(0.16, 0.23, 0.28), vec3(0.03, 0.05, 0.09), u_rw_noite), 1.0);
+            if (ha < 17.0 && b.y >= -8.0 && b.y < -3.0) {
+                bool parede = b.y < -7.0 || b.y > -5.0 || mod(b.x, 4.0) < 1.0;
+                f = vec4(parede ? mix(vec3(0.84, 0.82, 0.71), vec3(0.17, 0.19, 0.25), u_rw_noite) : mix(vec3(0.2, 0.31, 0.38), vec3(1.0, 0.82, 0.48), u_rw_noite), 1.0);
+            }
+            if (abs(b.x + 7.0) < 5.0 && b.y >= -11.0 && b.y < -8.0) f = vec4(mix(vec3(0.74, 0.78, 0.78), vec3(0.14, 0.16, 0.22), u_rw_noite), 1.0);
+            // Longe, à esquerda, ela some na distância.
+            return vec4(f.rgb, f.a * smoothstep(640.0, 730.0, u_rw_barca.x));
+        }"""
+
     # O que fica entre o céu e as copas, por "luz". Quem não está aqui não tem nada.
     RW_MOVIMENTO_LONGE = {"baia": RW_BONDINHO + """
         vec3 rw_longe(vec3 c, vec2 p, float ceu) {
@@ -634,22 +673,10 @@ init python:
         }""",
         "mar": RW_MOVIMENTO_AGUA + "vec3 rw_luz(vec3 c, vec2 p, vec3 x) { return rw_agua(c, p, x.r); }",
         # A barca passa por trás do poste, e à noite vai de luz acesa.
-        "baia": RW_MOVIMENTO_AGUA + """
+        "baia": RW_MOVIMENTO_AGUA + RW_BARCA + """
         vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
-            c = rw_agua(c, p, x.r);
-            vec2 b = p - u_rw_barca;
-            if (b.x < -24.0 || b.x > 96.0 || abs(b.y) > 14.0) return c;
-            vec4 f = vec4(0.0);
-            float ha = abs(b.x);
-            if (b.x > 12.0) f = vec4(0.86, 0.92, 1.0, 0.38 * (1.0 - b.x / 95.0) * (1.0 - smoothstep(0.6, 1.6, abs(b.y - (b.x - 12.0) * 0.034 + sin(u_rw_tempo * 1.8 + b.x * 0.2)))) * mix(1.0, 0.35, u_rw_noite));
-            if (ha < 22.0 + b.y && b.y >= -3.0 && b.y < 1.0) f = vec4(mix(vec3(0.16, 0.23, 0.28), vec3(0.03, 0.05, 0.09), u_rw_noite), 1.0);
-            if (ha < 17.0 && b.y >= -8.0 && b.y < -3.0) {
-                bool parede = b.y < -7.0 || b.y > -5.0 || mod(b.x, 4.0) < 1.0;
-                f = vec4(parede ? mix(vec3(0.84, 0.82, 0.71), vec3(0.17, 0.19, 0.25), u_rw_noite) : mix(vec3(0.2, 0.31, 0.38), vec3(1.0, 0.82, 0.48), u_rw_noite), 1.0);
-            }
-            if (abs(b.x + 7.0) < 5.0 && b.y >= -11.0 && b.y < -8.0) f = vec4(mix(vec3(0.74, 0.78, 0.78), vec3(0.14, 0.16, 0.22), u_rw_noite), 1.0);
-            // Longe, à esquerda, ela some na distância.
-            return mix(c, f.rgb, f.a * x.r * smoothstep(640.0, 730.0, u_rw_barca.x));
+            vec4 f = rw_barca(p);
+            return mix(rw_agua(c, p, x.r), f.rgb, f.a * x.r);
         }""",
         # Salas que apagam e acendem à noite, em três grupos.
         "janelas": RW_MOVIMENTO_ACESA + """
@@ -737,6 +764,10 @@ init python:
             return texture2D(tex0, q).rgb * (1.0 + (1.0 - 0.4 * u_rw_noite) * min(w.x * 2.2, 1.0) * rw_rajada(p.x)
                 * (0.11 * sin(p.x * 0.034 - u_rw_tempo * 2.3 + p.y * 0.019) + 0.05 * sin(p.x * 0.11 + p.y * 0.09 - u_rw_tempo * 3.7)));
         }
+        // O que anda a mais some na borda de onde ele puxa a arte: além dela não há o que mostrar.
+        vec2 rw_recuo(vec2 p, vec2 r) {
+            return r * (1.0 - exp(-max(mix(vec2(1536.0, 1024.0) - p, p, step(0.0, r)), 0.0) / 250.0));
+        }
         vec2 rw_olhar(vec2 v, vec3 k) { return k.xy + (v - 0.5) * vec2(k.z, k.z * u_rw_razao); }
     """
 
@@ -778,9 +809,9 @@ init 1 python:
             // u_rw_agua u_rw_barca u_rw_cabo0 u_rw_cabo1 u_rw_bonde
             vec2 p = rw_olhar(v_tex_coord, u_rw_cam);
             // A árvore e o poste de perto andam mais que o resto. O chão acompanha aos poucos, até o pé dela.
-            vec2 pa = p - u_rw_recuo.xy, pp = p - u_rw_recuo.xy * u_rw_poste;
+            vec2 r = rw_recuo(p, u_rw_recuo.xy), pa = p - r, pp = p - r * u_rw_poste;
             bool perto = u_rw_recuo.w > 0.0;
-            if (perto) p -= u_rw_recuo.xy * clamp((p.y - u_rw_recuo.z) / (u_rw_recuo.w - u_rw_recuo.z), 0.0, 1.2);
+            if (perto) p -= r * clamp((p.y - u_rw_recuo.z) / (u_rw_recuo.w - u_rw_recuo.z), 0.0, 1.2);
             vec2 z = rw_olhar(v_tex_coord, u_rw_junto);
             vec2 u = rw_uv(p);
             vec3 l = texture2D(tex4, u).rgb, w = texture2D(tex3, u).rgb;
@@ -796,7 +827,16 @@ init 1 python:
             vec3 ts = vec3(sb, mix(1.0, sb, 0.94), mix(1.0, sb, 0.80));
             c *= ts;
             // O céu limpo não tem o clarão que a arte pinta em volta do poste e das luzes do morro: ele volta por cima.
-            vec3 limpo = texture2D(tex5, u).rgb, halo = max(mix(texture2D(tex0, u).rgb, texture2D(tex1, u).rgb, texture2D(tex3, u).b) - limpo, 0.0);
+            // O poste que andou deixa o céu à mostra onde estava, e não o remendo da arte. Mais embaixo, atrás dele, há morro e mar.
+            float vago = 0.0;
+            if (perto && p.y < u_rw_recuo.z - 30.0) {
+                // Três pixels a mais levam também o contorno.
+                vec2 dx = vec2(3.0 / 1536.0, 0.0), dy = vec2(0.0, 3.0 / 1024.0);
+                vago = min(1.0, 3.0 * max(max(texture2D(tex7, u + dx).b, texture2D(tex7, u - dx).b), max(texture2D(tex7, u + dy).b, texture2D(tex7, u - dy).b)));
+            }
+            m.g = max(m.g, vago);
+            vec3 limpo = texture2D(tex5, u).rgb, arte = texture2D(tex0, u).rgb, atras = texture2D(tex1, u).rgb;
+            vec3 halo = max(mix(mix(arte, atras, texture2D(tex3, u).b), min(arte, atras), vago) - limpo, 0.0);
             halo *= u_rw_noite * smoothstep(0.0, 0.05, halo.r - halo.b);
             c = rw_longe(mix(c, rw_ceu(p, limpo, tex6) + halo, m.g), p, m.g);
             vec2 qm = rw_uv(p - rw_vento(p, w.rg));
@@ -811,6 +851,31 @@ init 1 python:
             c = mix(c, rw_folhas(z, wz, qz) * mix(vec3(1.0), ts, 0.6), texture2D(tex2, qz).b);
             gl_FragColor = vec4(c, 1.0);
         """)
+
+    # Só a barca e as cabines, para pôr por cima da ilustração parada. tex0 = camadas, tex1 = luzes.
+    renpy.register_shader("rw.movimento_parada", private_uniforms=True, variables="""
+        uniform sampler2D tex0;
+        uniform sampler2D tex1;
+        uniform float u_rw_tempo;
+        uniform float u_rw_noite;
+        uniform float u_rw_razao;
+        uniform vec2 u_rw_barca;
+        uniform vec3 u_rw_cam;
+        uniform vec4 u_rw_cabo0;
+        uniform vec4 u_rw_cabo1;
+        uniform vec3 u_rw_bonde;
+        attribute vec2 a_tex_coord;
+        varying vec2 v_tex_coord;
+    """, vertex_200="""
+        v_tex_coord = a_tex_coord;
+    """, fragment_functions=RW_BARCA + RW_BONDINHO, fragment_300="""
+        // O motor só declara o que aparece aqui: u_rw_tempo u_rw_barca
+        vec2 p = u_rw_cam.xy + (v_tex_coord - 0.5) * vec2(u_rw_cam.z, u_rw_cam.z * u_rw_razao), u = p / vec2(1536.0, 1024.0);
+        vec4 f = rw_barca(p);
+        vec4 b = rw_cabine(p, u_rw_cabo0, 1.0 - u_rw_bonde.x, u_rw_bonde.y, u_rw_bonde.z, u_rw_noite);
+        b = rw_sobre(b, rw_cabine(p, u_rw_cabo1, u_rw_bonde.x, u_rw_bonde.y, u_rw_bonde.z, u_rw_noite));
+        gl_FragColor = vec4(f.rgb, 1.0) * f.a * texture2D(tex1, u).r + b * texture2D(tex0, u).g;
+    """)
 
     # A ave só aparece no céu: a máscara apaga o que passaria na frente do prédio ou da copa.
     renpy.register_shader("rw.movimento_ave", private_uniforms=True, variables="""

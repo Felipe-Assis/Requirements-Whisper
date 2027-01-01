@@ -21,7 +21,7 @@ L, A = 1536, 1024
 # "ceu": contorno folgado do céu, sem parede clara dentro. Cada planta: contorno folgado, "pe" (de onde ela
 # balança), "peso" na ponta, "fase", e "junto" quando está perto da câmera e anda mais que o lugar.
 # "flor" aceita também rosa e "sombra", folha azulada; "matiz" e "matiz_fim" separam a folha de parede amarela ou verde; "so_azul" deixa de fora o que é branco
-# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "irmaos" são outras luzes do mesmo desenho, que usam as mesmas máscaras; "ceu_parado" deixa as nuvens da arte; "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
+# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "grade" é a rede ou o guarda-corpo na frente da água, que fica parado: contorno, "clara" ou "escura" e o limite de claridade; "irmaos" são outras luzes do mesmo desenho, que usam as mesmas máscaras; "ceu_parado" deixa as nuvens da arte; "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
 LUGARES = {
     "cafe": {
         "dia": "cafe_esquina_exterior_dia", "noite": "cafe_esquina_exterior_noite",
@@ -208,6 +208,7 @@ LUGARES.update({
         "ceu": [(60, 0), (1536, 0), (1536, 420), (1440, 330), (1210, 270), (1110, 390), (1000, 415), (560, 415), (500, 300), (60, 300)],
         "tapa": [[(1237, 286), (1300, 307), (1356, 325), (1356, 334), (1324, 332), (1314, 339), (1290, 339), (1288, 316), (1238, 296)]],
         "mar": [(540, 432), (1536, 432), (1536, 498), (540, 484)],
+        "grade": ([(1160, 420), (1460, 420), (1460, 500), (1160, 500)], "clara", 125),
         "tronco": [[(0, 60), (70, 130), (60, 0), (110, 0), (100, 130), (170, 130), (260, 130), (420, 90), (560, 60), (700, 30), (860, 0), (900, 0), (760, 42), (600, 86), (450, 118), (330, 158), (170, 166), (110, 235), (70, 330), (60, 600), (0, 600)]],
         "plantas": [
             {**_copa, "contorno": [(60, 0), (1440, 0), (1440, 75), (1140, 140), (930, 200), (640, 245), (360, 240), (150, 180), (60, 220)]},
@@ -224,6 +225,7 @@ LUGARES.update({
         "ceu": [(200, 0), (1536, 0), (1536, 420), (1420, 340), (1180, 285), (1080, 420), (960, 430), (560, 430), (540, 260), (200, 200)],
         "tapa": [[(1196, 300), (1300, 326), (1370, 343), (1370, 351), (1306, 342), (1312, 356), (1330, 364), (1300, 357), (1286, 357), (1284, 342), (1206, 312)]],
         "mar": [(600, 455), (1536, 460), (1536, 496), (600, 490)],
+        "grade": ([(1295, 455), (1430, 455), (1430, 500), (1295, 500)], "clara", 105),
         "tronco": [[(60, 0), (330, 0), (330, 60), (470, 55), (700, 20), (760, 0), (800, 0), (640, 60), (440, 98), (300, 120), (220, 190), (150, 300), (120, 450), (120, 700), (0, 700), (0, 200)]],
         "plantas": [
             {**_copa, "pe": (200, 120), "contorno": [(280, 0), (1390, 0), (1390, 95), (1150, 130), (920, 200), (560, 270), (300, 190)]},
@@ -240,6 +242,7 @@ LUGARES.update({
         "ceu": [(0, 0), (1536, 0), (1536, 250), (1400, 215), (1170, 150), (1050, 275), (800, 290), (560, 305), (330, 350), (0, 360)],
         "tapa": [[(1207, 176), (1320, 211), (1392, 230), (1388, 236), (1330, 222), (1332, 236), (1352, 243), (1332, 244), (1326, 241), (1308, 241), (1306, 218), (1212, 188)]],
         "mar": [(0, 394), (1536, 394), (1536, 520), (0, 500)],
+        "grade": ([(545, 380), (1490, 380), (1490, 530), (545, 530)], "clara", 112),
         "plantas": [
             {"contorno": [(0, 50), (190, 55), (350, 190), (345, 260), (150, 290), (0, 280)], "pe": (146, 430), "peso": .30, "fase": .1},
             {"contorno": [(0, 265), (140, 280), (140, 400), (0, 400)], "pe": (52, 480), "peso": .22, "fase": .45, "flor": True},
@@ -300,6 +303,7 @@ LUGARES.update({
             [(290, 185), (560, 230), (900, 225), (1250, 165), (1536, 85), (1536, 160), (1250, 215), (900, 275), (560, 285), (290, 250)], [(1500, 85), (1536, 85), (1536, 540), (1500, 540)]],
         "tapa": [[(1140, 283), (1210, 312), (1312, 343), (1318, 349), (1294, 357), (1210, 331), (1146, 295)]],
         "mar": [(395, 497), (1505, 500), (1500, 540), (1405, 598), (640, 598), (640, 540), (395, 540)],
+        "grade": ([(380, 490), (1536, 490), (1536, 610), (380, 610)], "escura", 118),
         "plantas": [
             {"contorno": [(0, 0), (190, 0), (260, 80), (240, 190), (60, 320), (0, 310)], "pe": (60, -20), "peso": .25, "fase": .1, "flor": True},
             {"contorno": [(300, 0), (600, 0), (560, 50), (440, 110), (380, 60)], "pe": (440, -30), "peso": .40, "fase": .4},
@@ -545,6 +549,10 @@ def lugar(nome):
         vidro = np.where((h > 82) & (h < 120) & (s > 50) & (v > 105) | bool(regra.get("dourado")), 255, 0).astype(np.uint8) & area(regra["mar"])
         # Reflexo claro e deitado também é água. Poste e tronco, em pé, continuam de fora.
         vidro = cv2.morphologyEx(vidro, cv2.MORPH_CLOSE, np.ones((9, 1), np.uint8))
+        if "grade" in regra:
+            contorno, tipo, limite = regra["grade"]
+            fio = dia.min(2) > limite if tipo == "clara" else v < limite
+            vidro[cv2.dilate(np.where(fio, 255, 0).astype(np.uint8) & area(contorno), np.ones((3, 3), np.uint8)) > 0] = 0
     # O toldo ondula: a fase corre ao longo dele, uma volta só.
     onda = np.round(np.tile(np.linspace(.04, .90, L), (A, 1)) * 255).astype(np.uint8)
     balanco = toldo * .16
@@ -554,7 +562,7 @@ def lugar(nome):
         onda[y0 - 12:y1 + 12, x0 - 12:x1 + 12] = 247
     grava(nome + "_longe", meio(balanco.astype(np.uint8)), meio(onda), np.full((A // 2, L // 2), 255, np.uint8))
     if not nome.endswith("_tarde"):
-        grava(nome + "_luzes", meio(vidro), meio(macia(arvore)), meio(macia(poste)), None if "perto" in regra else 90)
+        grava(nome + "_luzes", meio(vidro), meio(macia(arvore)), meio(macia(poste)), None if "perto" in regra or "grade" in regra else 90)
 
 
 def jardim_nublado():

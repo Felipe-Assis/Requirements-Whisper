@@ -44,6 +44,21 @@ label rw_aberto_cenario:
     $ cam25_sai(t=0)
     return
 
+label rw_aberto_beiradas:
+    window hide
+    scene
+    $ renpy.show("bg " + rw_aberto_cena)
+    "Uma cena."
+    $ cam25_foco(0.0, 0.0, 1.34, t=0, desfoque=0.0)
+    $ renpy.pause(0.5, hard=True)
+    $ rw_aberto_a = rw_aberto_espelho("esq")
+    $ cam25_foco(1.0, 1.0, 1.34, t=0, desfoque=0.0)
+    $ renpy.pause(0.5, hard=True)
+    $ rw_aberto_b = rw_aberto_espelho("dir")
+    $ cam25_sai(t=0)
+    "Nos dois cantos."
+    return
+
 label rw_aberto_ilustracao:
     $ cg_mostrar("j2_orla")
     $ mar_encontro("j2_orla")
@@ -212,6 +227,65 @@ init python:
             return False
         return all(sum(abs(a - b) for a, b in zip(*[foto[2].get_at(ponto)[:3] for foto in (antes, depois)])) > 40
             for ponto in (antes[1], depois[1]))
+
+    def rw_aberto_espelho(lado):
+        """A menor diferença entre os dois lados de uma dobra perto da borda. Arte refletida dá quase zero."""
+        tela, direita = renpy.display.draw.screenshot(renpy.display.interface.surftree), lado == "dir"
+        renpy.pygame.image.save(tela, rw_insp.cap("borda_%s_%s" % (lado, rw_aberto_cena)))
+        w, h = tela.get_size()
+        # À direita só o chão anda a mais.
+        linhas = range(780, 856, 8) if direita else range(140, 840, 20)
+        cores = [[tela.get_at(((1599 - x if direita else x) * w // 1600, y * h // 900))[:3] for x in range(180)] for y in linhas]
+        return min(sum(abs(a - b) for linha in cores for i in range(2, f, 2) for a, b in zip(linha[f - i], linha[f + i]))
+            / (3.0 * len(cores) * len(range(2, f, 2))) for f in range(16, 90))
+
+    def rw_aberto_pecas(cena):
+        """Quanto a cor muda, da ilustração para a tela, na barca e em cada cabine; e a % que muda no resto."""
+        lugar, dados = rw_aberto_ambiente(), RW_AMBIENTES["aterro"]
+        arte = renpy.load_surface(lugar.arquivo)
+        tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
+        w, h = tela.get_size()
+        x0, y0, largura = lugar.quadro
+        def muda(x, y):
+            aqui = tela.get_at((int((x - x0 + largura / 2) * w / largura), int((y - y0 + largura * .28125) * w / largura)))
+            return sum(abs(a - b) for a, b in zip(aqui[:3], arte.get_at((int(x), int(y)))[:3]))
+        barca, s = dados["parada"]
+        k, flecha = dados["bonde"]
+        # O casco, que se lê de dia, ou uma janela, acesa à noite.
+        medidas = [max(muda(barca, dados["barca"][1] - 1), muda(barca + 2.5, dados["barca"][1] - 6))]
+        for a, f in zip(dados["cabo_noite" if lugar.noite else "cabo"], (1 - s, s)):
+            medidas.append(muda(a[0] + (a[2] - a[0]) * f + 1.5 * k, a[1] + (a[3] - a[1]) * f + flecha * 4 * f * (1 - f) + 4.4 * k))
+        # Grama, banco e caminho, acima da caixa de fala.
+        resto = [muda(x, y) > 90 for x in range(200, 1000, 16) for y in range(480, 560, 8)]
+        return medidas + [100.0 * sum(resto) / len(resto)]
+
+    def rw_aberto_grade(arquivo, clara, janela):
+        """Em % dos pontos que mudam ao longo de quatro segundos: os fios da grade e a água nos vãos dela."""
+        lugar, noite = RW_AMBIENTES_ARTE[arquivo]
+        plano, arte = RwAmbiente(lugar, noite, arquivo, quadro="inteiro"), renpy.load_surface(arquivo)
+        quadros = []
+        for t in (3.0, 4.1, 5.3, 7.0):
+            plano.lido = RW_RELOGIO.lugar = None
+            quadros.append(renpy.render_to_surface(plano, width=1920, height=1280, st=t, at=t))
+        assert plano.ligado and not plano.falhou
+        w, h = quadros[0].get_size()
+        fios, vaos = [], []
+        x0, y0, x1, y1 = janela
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                # Só o miolo do fio, e só o vão sem nenhum fio por perto.
+                perto = [min(c[:3]) if clara else 255 - max(c[:3]) for c in [arte.get_at((x + i, y + j)) for i in (-2, 0, 2) for j in (-2, 0, 2)]]
+                cores = [q.get_at((int((x + .5) * w / 1536), int((y + .5) * h / 1024)))[:3] for q in quadros]
+                if perto[4] > (190 if clara else 195):
+                    # A sombra da nuvem escurece o fio claro sem trocar a cor dele; a água, sim.
+                    tons = [(max(c) - min(c)) / (max(c) + 1.0) if clara else max(c) / 200.0 for c in cores]
+                    fios.append(max(tons) - min(tons) > .14)
+                elif max(perto) < (100 if clara else 130):
+                    vaos.append(max(max(abs(a - b) for a, b in zip(cores[0], c)) for c in cores[1:]) > 3)
+        medida = [round(100.0 * sum(n) / len(n), 1) for n in (fios, vaos)]
+        print("GRADE", arquivo, medida, len(fios), len(vaos))
+        assert len(fios) > 20 and len(vaos) > 20
+        return medida
 
     def rw_aberto_sobe_e_desce():
         # Uma cabine sobe enquanto a outra desce, e param nas estações.
@@ -436,6 +510,40 @@ testsuite evo_abertos:
         screenshot rw_insp.cap("bondinho_fala_%d_b" % fase)
         $ print("BONDINHO", fase, rw_aberto_a and rw_aberto_a[:2], rw_aberto_b and rw_aberto_b[:2])
         assert eval rw_aberto_sobe_na_fala(rw_aberto_a, rw_aberto_b)
+
+    testcase camera_na_borda:
+        # Nos extremos da câmera a árvore e o chão que andam a mais não podem dobrar a arte.
+        parameter cena = ["aterro_parque_dia", "aterro_parque_tarde", "aterro_parque_noite"]
+        $ rw_aberto_cena = cena
+        run Jump("rw_aberto_beiradas")
+        pause until "Uma cena."
+        advance until "Nos dois cantos."
+        $ print("ESPELHO", cena, round(rw_aberto_a, 1), round(rw_aberto_b, 1))
+        assert eval rw_aberto_a > 8 and rw_aberto_b > 9
+
+    testcase grade_parada_na_agua:
+        # A rede e o guarda-corpo ficam firmes; a água anda nos vãos.
+        parameter caso = [("images/evolucao/gente/campo_gol.webp", True, (985, 405, 1340, 475)),
+            ("images/evolucao/gente/campo_chegada.webp", True, (1185, 440, 1332, 480)),
+            ("images/evolucao/interiores/startup_terraco_dia.png", False, (1110, 540, 1390, 590))]
+        $ rw_aberto_medidas = rw_aberto_grade(*caso)
+        assert eval rw_aberto_medidas[0] < 5 and rw_aberto_medidas[1] > 30
+
+    testcase mesmo_conteudo_parado:
+        # Com o movimento desligado, a barca e as cabines continuam na cena, sem andar.
+        parameter cena = ["aterro_parque_dia", "aterro_parque_tarde", "aterro_parque_noite"]
+        $ persistent.vida_movimento = False
+        $ rw_aberto_cena = cena
+        run Jump("rw_aberto_cenario")
+        pause until "Uma cena."
+        pause 0.4
+        $ rw_aberto_a = rw_aberto_pecas(cena)
+        $ rw_aberto_b = rw_vivo_pontos()
+        screenshot rw_insp.cap("parado_" + cena)
+        pause 1.2
+        assert eval not rw_movimento_ativo().ligado and rw_vivo_pontos() == rw_aberto_b
+        $ print("PARADO", cena, rw_aberto_a)
+        assert eval min(rw_aberto_a[:3]) > 40 and rw_aberto_a[3] < 1
 
     testcase terraco_anoitece_com_quem_esta_nele:
         # A ação começa às 18h20 e é cobrada no fim: o terraço não fica no pôr do sol depois das 19h.

@@ -143,6 +143,10 @@ define RW_AMBIENTES = {
         "vao": (6.2, 25.8),
         # A árvore fica 700 atrás do plano da tela (o resto, 1200); horizonte, pé da árvore e quanto o poste anda com ela.
         "recuo": (700.0, 487.0, 800.0, .38),
+        # Com o movimento desligado: onde a barca e a primeira cabine ficam.
+        "parada": (1290.0, .36),
+        # Parado, o cabo que se vê é o da arte, e a da noite o pinta mais alto.
+        "cabo_noite": ((1215.0, 333.5, 1335.0, 380.5), (1205.0, 335.0, 1330.0, 384.5)),
     },
     # Os lugares daqui até "abrigo" só aparecem no enquadramento da cena, sem chegada própria.
     "campo_chegada": {
