@@ -60,14 +60,14 @@
     "text": "Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.",
     "reaction": "risada_curta",
     "reason": "Davi ri da própria piada; não vocalizar o jogador.",
-    "source": "game/story/intermissoes/startup/s01.rpy:149"
+    "source": "game/story/intermissoes/startup/s01.rpy:147"
   },
   {
     "character": "st_qualidade",
     "text": "Você não faz ideia. Ela também não. As duas risadas saem juntas.",
     "reaction": "risadinha",
     "reason": "Uma das duas risadas é da personagem presente.",
-    "source": "game/story/intermissoes/startup/s01.rpy:289"
+    "source": "game/story/intermissoes/startup/s01.rpy:287"
   },
   {
     "character": "st_mobile",
@@ -88,21 +88,21 @@
     "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
     "reaction": "suspiro",
     "reason": "Suspiro escrito, dono explícito.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:130"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:128"
   },
   {
     "character": "co_solicitante",
     "text": "Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.",
     "reaction": "risada_curta",
     "reason": "Ele ri da própria provocação à diretoria.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:179"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:177"
   },
   {
     "character": "co_qualidade",
     "text": "Ela ri sozinha.",
     "reaction": "risadinha",
     "reason": "Ela ri sozinha da brincadeira anterior.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:216"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:214"
   },
   {
     "character": "co_legado",
@@ -284,7 +284,7 @@
     "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Em dez segundos falando da minha mãe eu me explico melhor do que com cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:142"
+    "source": "game/story/intermissoes/startup/s02.rpy:140"
   },
   {
     "character": "st_estudante",
@@ -634,21 +634,21 @@
     "text": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados.",
     "reaction": "percepcao",
     "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
-    "source": "game/story/intermissoes/startup/s03.rpy:205"
+    "source": "game/story/intermissoes/startup/s03.rpy:203"
   },
   {
     "character": "co_solicitante",
     "text": "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar.",
     "reaction": "percepcao",
     "reason": "Descobre que a inspeção fez as mesmas perguntas sobre reabertura que Wellington faria.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:109"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:107"
   },
   {
     "character": "co_solicitante",
     "text": "Eu fico quietinho, prometo.",
     "reaction": "concordancia",
     "reason": "Aceita observar a central em silêncio, sem encobrir a conversa do atendimento com mais vozes.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:131"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:129"
   },
   {
     "character": "joice",
@@ -885,7 +885,7 @@
     "text": "Eu prefiro comer aqui. Sexta-feira o refeitório parece estação de metrô.",
     "reaction": "risadinha",
     "reason": "Compara o refeitório de sexta a estação de metrô.",
-    "source": "game/story/intermissoes/saude/s04.rpy:28",
+    "source": "game/story/intermissoes/saude/s04.rpy:24",
     "curation": "e7-20261114"
   },
   {
@@ -893,7 +893,7 @@
     "text": "Um dia comum. Log, café, mais log.",
     "reaction": "suspiro",
     "reason": "Log, café, mais log: rotina cansativa.",
-    "source": "game/story/intermissoes/saude/s04.rpy:31",
+    "source": "game/story/intermissoes/saude/s04.rpy:27",
     "curation": "e7-20261114"
   },
   {
@@ -901,7 +901,7 @@
     "text": "Obrigado pela companhia. O bonsai é ótimo pra almoçar junto, mas não discute log.",
     "reaction": "risadinha",
     "reason": "Piada do bonsai que não discute log.",
-    "source": "game/story/intermissoes/saude/s04.rpy:45",
+    "source": "game/story/intermissoes/saude/s04.rpy:41",
     "curation": "e7-20261114"
   },
   {
@@ -909,7 +909,7 @@
     "text": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento.",
     "reaction": "suspiro",
     "reason": "Reconhece que interrompeu a reunião no pior momento.",
-    "source": "game/story/intermissoes/saude/s04.rpy:58",
+    "source": "game/story/intermissoes/saude/s04.rpy:54",
     "curation": "e7-20261114"
   },
   {
@@ -917,7 +917,7 @@
     "text": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero levar a culpa pela sua fome.",
     "reaction": "risadinha",
     "reason": "Manda almoçar para não ser culpada da fome.",
-    "source": "game/story/intermissoes/saude/s04.rpy:78",
+    "source": "game/story/intermissoes/saude/s04.rpy:74",
     "curation": "e7-20261114"
   },
   {
@@ -925,7 +925,7 @@
     "text": "8? Mas isso é quase o tamanho do cadastro inteiro!",
     "reaction": "surpresa",
     "reason": "Espanto com a estimativa 8 no planning poker.",
-    "source": "game/story/intermissoes/saude/s04.rpy:94",
+    "source": "game/story/intermissoes/saude/s04.rpy:90",
     "curation": "e7-20261114"
   },
   {
@@ -933,7 +933,7 @@
     "text": "E eu, a internet do ambulatório.",
     "reaction": "risadinha",
     "reason": "Resposta irônica sobre a internet do ambulatório.",
-    "source": "game/story/intermissoes/saude/s04.rpy:99",
+    "source": "game/story/intermissoes/saude/s04.rpy:95",
     "curation": "e7-20261114"
   },
   {
@@ -941,7 +941,7 @@
     "text": "Essa da resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?",
     "reaction": "risadinha",
     "reason": "A resposta faltando é a favorita do testador.",
-    "source": "game/story/intermissoes/saude/s04.rpy:127",
+    "source": "game/story/intermissoes/saude/s04.rpy:123",
     "curation": "e7-20261114"
   },
   {
@@ -949,7 +949,7 @@
     "text": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes.",
     "reaction": "suspiro",
     "reason": "Explica por que faz tudo duas vezes depois de perder fichas.",
-    "source": "game/story/intermissoes/saude/s04.rpy:153",
+    "source": "game/story/intermissoes/saude/s04.rpy:149",
     "curation": "e7-20261114"
   },
   {
@@ -957,7 +957,7 @@
     "text": "Sem nome, gostei. Nome de paciente não sai desta sala.",
     "reaction": "concordancia",
     "reason": "Aprova a ficha sem nome de paciente.",
-    "source": "game/story/intermissoes/saude/s04.rpy:168",
+    "source": "game/story/intermissoes/saude/s04.rpy:164",
     "curation": "e7-20261114"
   },
   {
@@ -1181,7 +1181,7 @@
     "text": "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha.",
     "reaction": "risada_contida",
     "reason": "Lista de coisas que dão vergonha.",
-    "source": "game/story/intermissoes/startup/s01.rpy:169",
+    "source": "game/story/intermissoes/startup/s01.rpy:167",
     "curation": "e7-20261114"
   },
   {
@@ -1189,7 +1189,7 @@
     "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu aqui na mesa, rindo sozinha.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
-    "source": "game/story/intermissoes/startup/s01.rpy:270",
+    "source": "game/story/intermissoes/startup/s01.rpy:268",
     "curation": "e7-20261114"
   },
   {
@@ -1197,7 +1197,7 @@
     "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Talvez.",
-    "source": "game/story/intermissoes/startup/s04.rpy:31",
+    "source": "game/story/intermissoes/startup/s04.rpy:29",
     "curation": "e7-20261114"
   },
   {
@@ -1205,7 +1205,7 @@
     "text": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
-    "source": "game/story/intermissoes/startup/s04.rpy:72",
+    "source": "game/story/intermissoes/startup/s04.rpy:70",
     "curation": "e7-20261114"
   },
   {
@@ -1357,7 +1357,7 @@
     "text": "Em 2016 a gente chamava de reescrita e prometia entregar tudo num sábado. No fim foram catorze meses e uma caixa de CDs no arquivo.",
     "reaction": "risada_contida",
     "reason": "Catorze meses e uma caixa de CDs.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:38",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:36",
     "curation": "e7-20261114"
   },
   {
@@ -1365,7 +1365,7 @@
     "text": "Passei um tempão pensando em nome pros serviços e agora que eu vou fazer o tradutor nem sei como chamar!",
     "reaction": "risadinha",
     "reason": "Brinca com o tradutor que ainda não tem nome.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:202",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:200",
     "curation": "e7-20261114"
   },
   {
@@ -1373,7 +1373,7 @@
     "text": "Boas-vindas ao templo! Brincadeira, é só uma sala com uma mesa comprida e café ruim.",
     "reaction": "risadinha",
     "reason": "Boas-vindas ao templo. Brincadeira.",
-    "source": "game/story/intermissoes/corporativo/s05.rpy:233",
+    "source": "game/story/intermissoes/corporativo/s05.rpy:231",
     "curation": "e7-20261114"
   },
   {
@@ -1381,7 +1381,7 @@
     "text": "E valeu de novo pela revisão de segunda! Eu tava tão preocupado com o botão da tela que nem olhei a API.",
     "reaction": "risada_contida",
     "reason": "Porta da frente trancada e a dos fundos aberta.",
-    "source": "game/story/intermissoes/corporativo/s06.rpy:44",
+    "source": "game/story/intermissoes/corporativo/s06.rpy:42",
     "curation": "e7-20261114"
   },
   {
@@ -1389,7 +1389,7 @@
     "text": "Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!",
     "reaction": "suspiro",
     "reason": "Neusa teme passar vergonha diante de Paulo.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:105",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:103",
     "curation": "e7-20261114"
   },
   {
@@ -1397,7 +1397,7 @@
     "text": "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre.",
     "reaction": "suspiro",
     "reason": "A desculpa de sempre.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:232",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:230",
     "curation": "e7-20261114"
   },
   {
@@ -1405,7 +1405,7 @@
     "text": "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha.",
     "reaction": "risadinha",
     "reason": "Prometo; você é testemunha.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:279",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:277",
     "curation": "e7-20261114"
   },
   {
@@ -1420,28 +1420,28 @@
     "text": "Chique! Dá até vontade de pôr gravata no commit.",
     "reaction": "risadinha",
     "reason": "Gosta do nome sugerido.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:206"
+    "source": "game/story/intermissoes/corporativo/s04.rpy:204"
   },
   {
     "character": "co_qualidade",
     "text": "Na véspera! Vou registrar isso como risco alto.",
     "reaction": "risada_contida",
     "reason": "Brinca com a mala feita na véspera.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:172"
+    "source": "game/story/intermissoes/corporativo/s04.rpy:170"
   },
   {
     "character": "co_solicitante",
     "text": "Ih, não fala isso que eu ligo!",
     "reaction": "risadinha",
     "reason": "Ri do convite para ligar.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:198"
+    "source": "game/story/intermissoes/corporativo/s07.rpy:196"
   },
   {
     "character": "co_mentora",
     "text": "Não precisa gritar. Levanta a folha, que todo mundo para.",
     "reaction": "risadinha",
     "reason": "Ri da promessa de gritar.",
-    "source": "game/story/intermissoes/corporativo/s08.rpy:134"
+    "source": "game/story/intermissoes/corporativo/s08.rpy:132"
   },
   {
     "character": "co_dev",
@@ -1654,77 +1654,77 @@
     "text": "Engraçado, a gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:309"
+    "source": "game/story/favores/22_um_convite.rpy:314"
   },
   {
     "character": "joice",
     "text": "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:290"
+    "source": "game/story/favores/22_um_convite.rpy:295"
   },
   {
     "character": "joice",
     "text": "Trouxe mate! O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:293"
+    "source": "game/story/favores/22_um_convite.rpy:298"
   },
   {
     "character": "joice",
     "text": "Eles estão ali. Eu ainda não olhei... Tava te esperando pra ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:305"
+    "source": "game/story/favores/22_um_convite.rpy:310"
   },
   {
     "character": "joice",
     "text": "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:210"
+    "source": "game/story/favores/22_um_convite.rpy:213"
   },
   {
     "character": "joice",
     "text": "Errei o ângulo. Eu, que vivo de ângulo.",
     "reaction": "risada_aberta",
     "reason": "Ri do beijo torto.",
-    "source": "game/story/favores/22_um_convite.rpy:483"
+    "source": "game/story/favores/22_um_convite.rpy:488"
   },
   {
     "character": "joice",
     "text": "Então a gente tá em dia. Isso não acontece nem com o meu caderno.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:169"
+    "source": "game/story/favores/22_um_convite.rpy:172"
   },
   {
     "character": "joice",
     "text": "Par de amizade! Gostei. Tem carteirinha?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:238"
+    "source": "game/story/favores/22_um_convite.rpy:244"
   },
   {
     "character": "joice",
     "text": "Ah, então isso foi um sim! Nem deu tempo de você responder.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:725"
+    "source": "game/story/favores/22_um_convite.rpy:736"
   },
   {
     "character": "joice",
     "text": "Eu pensei nisso também. E acho que a gente é tão bom nessa amizade... Não quero trocar uma coisa certa por uma que eu ainda não sei.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:229"
+    "source": "game/story/favores/22_um_convite.rpy:235"
   },
   {
     "character": "joice",
     "text": "Com calma é a minha velocidade preferida. Depois de 'atrasada'.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:234"
+    "source": "game/story/favores/22_um_convite.rpy:240"
   },
   {
     "character": "co_legado",
@@ -1738,6 +1738,6 @@
     "text": "É justo a exceção que quebra quando alguém mexe do lado.",
     "reaction": "suspiro",
     "reason": "Já viu essa exceção quebrar.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:306"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:307"
   }
 ]

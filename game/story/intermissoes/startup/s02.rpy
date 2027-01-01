@@ -5,8 +5,6 @@
 # depois do return. A mentoria fica em mentoria.rpy.
 
 label im_startup_abertura_2:
-    scene bg startup_coworking_manha
-    with fade
     $ cam25_foco(0.70, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}Sexta, três da tarde. A semana teve roteiro, entrevista e post-its.{/i}"
     "{i}Um lugar novo aparece no mapa: o bandejão da universidade, onde a [NOME_ST_ESTUDANTE] almoça e estuda.{/i}"
