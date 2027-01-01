@@ -265,22 +265,22 @@ label encontro_lugar(programa, roupa):
         else:
             scene bg favor_praca_tarde
         # Mais perto do que nos outros lugares: no plano aberto da praça, a lista de respostas cobre o rosto.
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
     elif programa == "orla":
         scene bg favor_orla_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
     elif programa == "orla_noite":
         scene bg favor_orla_noite
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
     elif programa == "cinema":
         scene bg favor_cine_foyer
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
     elif programa == "casa":
         scene bg joice_casa_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
     else:
         scene bg favor_galeria_corredor
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1180, 0.40, 960, 0.64)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_vem(1180, 0.40, 960, 0.64)])
     with fade
     return
 
@@ -332,7 +332,7 @@ label encontro_atividade(programa, roupa):
         $ cam25_sai(0)
         scene bg favor_cine_sala_escura
         with fade
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1080, 0.60)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1080, 0.60)])
         with dissolve
     else:
         $ cam25_foco(0.5, 0.36, z=1.05, t=2.6)
@@ -354,7 +354,7 @@ label encontro_sim(roupa, lembrancas):
         $ cg_mostrar(es_cg)
     else:
         scene bg favor_praca_noite
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
+        $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
         with dissolve
     "{i}No caminho do ponto, ela para embaixo de um poste e tira do bolso uma folha de caderno dobrada.{/i}"
     menu (tipo="conversa"):
@@ -383,7 +383,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
     $ rw_audio_direct("rua")
     scene bg ponto_noite
     $ g1_folhas("galho")
-    $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1500, 0.42)])
+    $ config.show("joice " + roupa + "_neutral", at_list=[g1_pe(1500, 0.42)])
     with dissolve
     "{i}O ponto está vazio. Vocês param debaixo da cobertura, ainda de mãos dadas.{/i}"
     if not ep_casa:
@@ -426,7 +426,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
     show bg ponto_noite
     with Dissolve(0.8)
     # Ela sai de debaixo da cobertura e vem para perto; no fim, o rosto fica acima das três respostas da deixa.
-    $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1500, 1003, 0.42, 1010, 1330, 0.80) if persistent.vida_movimento else planos_pessoa(1010, 1330, 0.80)])
+    $ config.show("joice " + roupa + "_neutral", at_list=[g1_chega(1500, 1003, 0.42, 1010, 1330, 0.80) if persistent.vida_movimento else planos_pessoa(1010, 1330, 0.80)])
     joice "O próximo demora uns vinte minutos. Que pena, né?"
 
     # A deixa.
@@ -484,7 +484,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         $ g1_escurece()
         scene bg ponto_noite
         $ g1_folhas("galho")
-        $ renpy.show("joice " + roupa + "_positive", at_list=[planos_pessoa(1010, 1330, 0.80)])
+        $ config.show("joice " + roupa + "_positive", at_list=[planos_pessoa(1010, 1330, 0.80)])
         $ cg_retirar()
         menu (tipo="conversa"):
             "A gente pode treinar.":

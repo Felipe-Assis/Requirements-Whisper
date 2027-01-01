@@ -67,7 +67,7 @@ label gente_retomada(encontro):
         $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_BALCAO)
     if encontro.get("junto"):
         $ gr_outro = im_nome(encontro["junto"][0])
-        $ renpy.show(npc_sprite(encontro["junto"][0], "neutral"), at_list=[g2_passeio_lugar_ao_lado(encontro["id"], -280)])
+        $ config.show(npc_sprite(encontro["junto"][0], "neutral"), at_list=[g2_passeio_lugar_ao_lado(encontro["id"], -280)])
         "{i}[gr_nome] e [gr_outro] estão no mesmo lugar da outra vez e abrem espaço para você.{/i}"
     elif encontro["id"] == "rafa_cozinha":
         "{i}[gr_nome] está na cozinha outra vez e cumprimenta você.{/i}"
