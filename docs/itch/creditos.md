@@ -1,15 +1,15 @@
 # Origem e licença do que vai no jogo
 
-Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../../game/data/creditos.rpy) (tela Sobre) e em [descricao.html](descricao.html) (página da loja). Mudou um, mude o outro.
+Conferência local de 01/01/2027. O texto que o jogador lê está em [creditos.rpy](../../game/data/creditos.rpy) (tela Sobre) e em [descricao.html](descricao.html) (página da loja). Mudou um, mude o outro.
 
-## Resolver antes de publicar
+## Decisões e conferência dos pacotes
 
-1. **Onze MP3 antigos, dez músicas.** Relidas as etiquetas em 31/12/2026: as onze citam a Artlist, com artista, álbum e ano (2017 a 2025). Quatro dizem *Licensed for video by Artlist.io* e sete *All Rights Reserved to www.Art-list.io*. O dono respondeu em 31/12, 18h20, que são geradas por IA e que não é para trocar. As faixas ficam. Como a etiqueta diz o contrário, os créditos continuam com o nome dos artistas, e a coordenação pediu que ele confirme antes de publicar.
+1. **Dez músicas antigas em onze MP3.** Em 31/12 o dono informou que foram geradas por IA e pediu para mantê-las. Em 01/01, ciente das etiquetas da Artlist, [autorizou a publicação com elas](../evolucao-2026-12-28/votos.md#músicas-antigas-na-publicação-01012027). A licença para uso em jogo continua sem comprovação no projeto. Na leitura de 31/12, quatro etiquetas diziam *Licensed for video by Artlist.io* e sete *All Rights Reserved to www.Art-list.io*. Os créditos mantêm os artistas. Os onze originais permanecem no repositório. Nos pacotes, [a regra de distribuição](../../game/options.rpy) exclui a segunda cópia idêntica de “Stay Focused” (`office_focused_2*`), preservando as dez músicas.
 2. **"Opening". Resolvido em 31/12/2026.** A etiqueta do arquivo traz Magiksolo, álbum Kamugi, 2021.
 3. **"Elastic Vibe"**: o nome do arquivo diz Ziv Moran; a etiqueta diz "Elastic Vibe by Possible Light". Os créditos usam o nome do arquivo.
 4. **Despertador. Resolvido em 31/12/2026.** O som antigo, sem origem registrada, deu lugar a um bip feito por `tools/audio/despertador.py`. O antigo continua em `game/audio/effects`, fora dos pacotes.
-5. **Higgs Audio v3 e jogo aberto ao público.** A licença permite pesquisa e uso não comercial e exige contrato para uso comercial. A seção III inclui na lista de usos comerciais "any use made available to end users outside Your organization", com a condição de o fim principal ser comercial. O jogo é gratuito e educativo. Mantenha sem preço, anúncio ou doação, e na dúvida escreva para contact@boson.ai antes de publicar.
-6. **Stable Audio 3 Small-SFX.** Lida em 01/01/2027: a ficha do modelo aponta para a Stability AI Community License (https://stability.ai/community-license-agreement), gratuita abaixo de US$ 1 milhão por ano. O cadastro é pedido para uso comercial; o jogo não tem preço, anúncio nem doação. A frase “Powered by Stability AI” está na tela Sobre, e o aviso, em `game/licencas/NOTICE.txt`. Se o jogo passar a ter receita, faça antes o cadastro.
+5. **Higgs Audio v3.** O projeto é de pesquisa. Na página e no jogo, conferir a identificação das vozes sintéticas e o crédito da Boson AI. Manter a página sem preço, anúncio nem pedido de doação. Rever a seção III da licença antes de mudar a finalidade do projeto.
+6. **Stable Audio 3 Small-SFX.** A conferência de 01/01 registrou a [Stability AI Community License](https://stability.ai/community-license-agreement) para os pesos. O código local do programa tem licença MIT. O jogo distribui os sons. “Powered by Stability AI” aparece em Sobre e na página da loja. [NOTICE.txt](../../game/licencas/NOTICE.txt) traz o aviso e o link para o acordo. A [auditoria](../evolucao-2026-12-28/achados/auditoria-final/README.md) cita também uma cópia do acordo. Conferir esse ponto antes da publicação, pois não há cópia integral em `game/licencas/`.
 
 ## Vozes
 
@@ -17,8 +17,9 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 |---|---|---|---|
 | Falas das cenas | Higgs Audio v3, Boson AI | Research and Non-Commercial, 21/05/2026 | [cópia no jogo](../../game/licencas/higgs-audio-v3.txt), igual à que veio com o modelo em `multimodalart/higgs-audio-v3-tts-4b-transformers`, revisão `30f01593` |
 | Áudios da Claire | Maya1, Maya Research | Apache 2.0, segundo as [diretrizes de voz](../vozes/diretrizes-higgs.md) | ficha do modelo em https://huggingface.co/maya-research/maya1. A pasta baixada, revisão `b1b9b38c`, veio sem o arquivo de licença |
-| Reações curtas, 540 | Qwen3-TTS 1.7B Base | Apache 2.0 | `LICENSE` do programa em `X:/audio-local/repos/Qwen3-TTS` |
-| Reações curtas, 339 | Chatterbox Turbo, Resemble AI | MIT | `LICENSE` em `X:/audio-local/repos/chatterbox` |
+| Decodificação dos quatro áudios da Claire | SNAC 24 kHz, Hubert Siuzdak | MIT no pacote Python `snac` 1.2.1 | [receita usada](../vozes/claire.py), modelo `hubertsiuzdak/snac_24khz` e arquivo `snac-1.2.1.dist-info/LICENSE` |
+| Reações curtas | Qwen3-TTS 1.7B Base | Apache 2.0 | `LICENSE` do programa em `X:/audio-local/repos/Qwen3-TTS` |
+| Reações curtas | Chatterbox Turbo, Resemble AI | MIT | `LICENSE` em `X:/audio-local/repos/chatterbox` |
 | Voz de partida, 32 pessoas | Qwen3-TTS VoiceDesign | Apache 2.0 | [elenco.json](../vozes/elenco.json), campo `origem` |
 | Voz de partida, 20 pessoas | VoxCPM2, OpenBMB | Apache 2.0 | [elenco.json](../vozes/elenco.json), campo `origem` |
 
@@ -42,7 +43,9 @@ Os quatro áudios da Claire já estão no jogo, e a linha dela aparece na tela S
 - DejaVu Sans: licença Bitstream Vera, em `game/fonts/letreiros/DejaVuSans.txt`.
 - Quicksand Bold, Andrew Paglinawan, 2011: OFL 1.1, em `game/fonts/letreiros/OFL.txt`.
 - Young Serif, The Young Serif Project Authors, 2023: OFL 1.1, em `game/fonts/lugares/OFL.txt`.
-- Source Sans 3 foi aprovada para os aparelhos e ainda não está em `game/fonts`. Quando entrar, some a letra aos créditos: Adobe, OFL 1.1.
+- Atkinson Hyperlegible Next, The Atkinson Hyperlegible Next Project Authors, 2020–2024. Quatro estilos e [OFL 1.1](../../game/fonts/atkinson/OFL.txt).
+- RWTela, adaptação de Source Sans 3 da Adobe para os aparelhos. Quatro estilos e [OFL 1.1](../../game/fonts/rwtela/OFL-SourceSans3.txt).
+- Letra à mão do jogo em `game/fonts/mao/escrita.ttf`.
 
 ## Quem fez
 
