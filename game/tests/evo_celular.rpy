@@ -76,6 +76,12 @@ init python:
     def rw_cel_texto(tela, wid):
         return renpy.get_widget(tela, wid).text[0]
 
+    def rw_cel_sobra_respostas():
+        """O que a área de respostas tem além dos botões: margens, título e espaço vazio."""
+        area = renpy.get_widget("chat_with_backend", "chat_respostas")
+        botoes = renpy.get_widget("chat_with_backend", "chat_escolhas_rolagem").child
+        return area.window_size[1] - renpy.render(botoes, 562, 10000, 0, 0).get_size()[1]
+
     def rw_cel_lugar(app):
         return rw_apps_lugares(cel_rota(), cel_semana())[app]
 
@@ -525,7 +531,7 @@ testsuite evo_celular:
         assert eval (CHAT_EMOTES_ROTEIRO[(quem, "apresentacao", None)] in ("exclamacao", "gota"))
         assert eval (renpy.get_widget("chat_with_backend", "chat_escolhas_rolagem").yadjustment.range == 0)
         # A área de resposta termina logo depois do último botão.
-        assert eval (renpy.get_widget("chat_with_backend", "chat_respostas").window_size[1] < (270 if maior else 220))
+        assert eval (rw_cel_sobra_respostas() <= (90 if maior else 82))
         click id "chat_fechar"
         pause until not screen "chat_with_backend"
 
