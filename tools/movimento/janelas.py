@@ -456,8 +456,9 @@ def quadro(arte, inteira=False):
     a = cv2.imread(os.path.join(RAIZ, "game/images", arte))
     h, w = a.shape[:2]
     # Em favores com fit="cover", RwPlano recebe a textura inteira antes do corte da tela.
-    alto = h if inteira else w * 9 // 16
-    return cv2.resize(a[(h - alto) // 2:][:alto] if alto < h else a, (1600, 900), interpolation=cv2.INTER_AREA)
+    # A viagem também usa fit="cover", mas a tela corta só o pé ("alto").
+    alto = h if inteira is True else w * 9 // 16
+    return cv2.resize(a[0 if inteira == "alto" else (h - alto) // 2:][:alto] if alto < h else a, (1600, 900), interpolation=cv2.INTER_AREA)
 
 
 def pinta(contornos):
