@@ -1,0 +1,240 @@
+# No pico da rajada, o deslocamento do primeiro e do último pixel
+# deve continuar nulo. A última parte da dobra amortece antes do limite.
+init 2 python:
+    renpy.register_shader("rw.teste_bainha", private_uniforms=True,
+        variables=RW_VIVO_VARIAVEIS, fragment_functions=RW_VIVO_FUNCOES,
+        vertex_200="""v_tex_coord = a_position.xy / u_model_size;""",
+        fragment_300="""
+            vec2 tam = u_rw_onde.zw;
+            vec2 pos = .5 + floor(v_tex_coord * 9.) / 8. * (tam - 1.);
+            float peso = rw_bainha(pos, tam);
+            gl_FragColor = vec4(vec3(peso), 1.);
+        """)
+
+    def rw_confere_bainhas():
+        for fundo, dados in VIDA_LUGARES.items():
+            if dados["grupo"] != "interiores" or "pano" not in dados:
+                continue
+            x, y, r, b = dados["pano"]
+            # Leia o centro de cada célula para não misturar vizinhos
+            # quando a janela e o jogo têm resoluções diferentes.
+            m = Model(size=(90, 90)).shader("rw.teste_bainha")
+            m.uniform("u_rw_onde", (0., 0., 10.*(r-x), 10.*(b-y)))
+            tela = renpy.render_to_surface(m, resize=False)
+            w, h = tela.get_size()
+            def peso(i, j):
+                return tela.get_at((int((i+.5)*w/9), int((j+.5)*h/9)))[0]
+            for i in range(9):
+                for par in ((i,0), (i,8), (0,i), (8,i)):
+                    assert peso(*par) == 0, (fundo, par)
+            assert 0 < peso(4,7) < peso(4,6) < peso(4,4), fundo
+        return True
+
+testsuite bainhas:
+    testcase rajada:
+        pause until screen "main_menu"
+        assert eval rw_confere_bainhas()
+
+label rw_plano_visita:
+    window hide
+    $ renpy.scene()
+    $ renpy.show("bg " + rw_cena_nome)
+    "Chegada."
+    "Segundo passo."
+    "Depois da chegada."
+    return
+
+# O fundo passa pelos mesmos labels de evo_cenas. A grade exclui o HUD, a
+# caixa de fala e o cursor. Um LED ocupa menos área que uma copa.
+init python:
+    def rw_mede_plano(nome, antes, camera):
+        depois = rw_vivo_pontos()
+        delta = [max(abs(x - y) for x, y in zip(cor, depois[p])) for p, cor in antes.items()]
+        mudou = sum(d >= 2 for d in delta)
+        media = sum(delta) / len(delta)
+        print("MOVIMENTO", nome, camera, mudou, round(media, 4), max(delta))
+        assert media <= 45., (nome, camera, media)
+        return mudou >= 10 and media >= .004
+
+    def rw_plano_gotas(fundo):
+        # O mesmo instante sem e com gotas isola o vidro do vento e da luz.
+        vivo = rw_movimento_ativo()
+        m = vivo.modelos
+        vidro = vivo.valores["vidro"]
+        limites = VIDA_LUGARES[fundo]["vidros"]
+        def quadro(t, ligado):
+            m.uniform("u_rw_tempo", t)
+            m.uniform("u_pl_vidro", (float(ligado),) + vidro[1:])
+            renpy.display.render.invalidate(m)
+            return renpy.render_to_surface(m, st=t + float(ligado), resize=True).copy()
+        mudou = 0
+        for t in (1., 3., 6.):
+            a, b = quadro(t, False), quadro(t, True)
+            w, h = a.get_size()
+            for i in range(1, w, 6):
+                for j in range(1, h, 6):
+                    if a.get_at((i,j))[:3] == b.get_at((i,j))[:3]:
+                        continue
+                    x, y = (i+.5)*160/w, (j+.5)*90/h
+                    assert any(l <= x <= r and t0 <= y <= t1 for l, t0, r, t1 in limites), (fundo, x, y)
+                    mudou += 1
+        print('GOTAS', fundo, mudou, vidro, limites)
+        return mudou > 0
+
+testsuite vida_lugares:
+    setup:
+        $ _test.timeout = 30
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+        $ hud_avisos_limpar()
+    before testcase:
+        $ _preferences.text_cps = 0
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+    teardown:
+        $ _test.timeout = 5
+
+    testcase movimento:
+        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
+        $ set_time(20 if "noite" in fundo else 14, 0)
+        $ rw_cena_nome = fundo
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        pause 0.18
+        assert eval im_animacoes_ligadas() and renpy.showing("bg " + fundo)
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.8
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, False)
+        assert eval rw_plano_mexeu
+        run Jump("rw_cena_camera")
+        pause until "Sem câmera."
+        advance
+        pause until "Uma cena."
+        pause 0.22
+        assert eval cam25_camera
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.8
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, True)
+        $ cam25_sai(t=0)
+        assert eval rw_plano_mexeu
+
+testsuite vida_retorno:
+    setup:
+        $ _test.timeout = 30
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+        $ hud_avisos_limpar()
+    before testcase:
+        $ _preferences.text_cps = 0
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+    teardown:
+        $ renpy.unlink_save("vida_retorno")
+        $ _test.timeout = 5
+
+    testcase volta:
+        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
+        $ set_time(20 if "noite" in fundo else 14, 0)
+        $ rw_cena_nome = fundo
+        run Jump("rw_plano_visita")
+        pause until "Chegada."
+        advance
+        pause until "Segundo passo."
+        advance
+        pause until "Depois da chegada."
+        # O travelling de RwRua dura nove segundos. Medir durante o
+        # percurso contaria o deslocamento da câmera como vida da sala.
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 3.2
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.8
+        # Um brilho lento pode mudar menos de dois níveis em 0,8 s.
+        # Nesse caso compare com a mesma referência após 2,4 s no total.
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
+        $ renpy.save("vida_retorno")
+        $ rw_cena_nome = "cozinha_noite" if fundo != "cozinha_noite" else "quarto_noite"
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        $ rw_cena_nome = fundo
+        run Jump("rw_plano_visita")
+        pause until "Chegada."
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 0.25
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.8
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
+        run FileLoad("vida_retorno", confirm=False, slot=True)
+        pause until "Depois da chegada."
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 0.25
+        assert eval renpy.showing("bg " + fundo)
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.8
+        $ rw_plano_mexeu = rw_mede_plano(fundo, rw_plano_antes, "carga")
+        if eval not rw_plano_mexeu:
+            pause 1.6
+        assert eval rw_plano_mexeu or rw_mede_plano(fundo, rw_plano_antes, "carga")
+
+testsuite vida_acaso:
+    setup:
+        $ _test.timeout = 30
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+        $ hud_avisos_limpar()
+    before testcase:
+        $ _preferences.text_cps = 0
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+    teardown:
+        $ _test.timeout = 5
+
+    testcase chuva:
+        parameter fundo = ["joice_casa_chuva", "joice_casa_chuva_noite", "joice_sofa_chuva",
+            "joice_sofa_chuva_noite", "cafe_esquina_chuva", "cafe_esquina_chuva_noite", "transito_noite"]
+        $ rw_cena_nome = fundo
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        pause 0.3
+        $ rw_gotas_ok = rw_plano_gotas(fundo)
+        assert eval rw_gotas_ok
+
+    testcase acontecimento:
+        parameter fundo = ["quarto_noite_mesa", "transito_noite", "mostra_palco", "copa_torre_maquina",
+            "joice_casa_vela", "favor_cine_sala_escura", "sala_servidores_neide", "joice_sofa_chuva"]
+        $ rw_cena_nome = fundo
+        run Jump("rw_cena_viva")
+        pause until "Uma cena."
+        pause 3.2
+        $ rw_evento = VIDA_LUGARES[fundo]["acontecimento"]
+        $ ar_dispara(rw_evento)
+        pause 0.4
+        $ print("ACASO", fundo, rw_evento, AR_ACASO.nome, AR_ACASO.lugar, im_animacoes_ligadas())
+        assert eval AR_ACASO.nome == rw_evento and AR_ACASO.lugar == VIDA_LUGARES[fundo]["lugar"]
+        assert eval 15 <= AR_ACASO.proximo - AR_ACASO.fim <= 60
+        $ rw_movimento_parar("teste_lugar")
+        pause 0.7
+        $ rw_plano_antes = rw_vivo_pontos()
+        pause 0.35
+        $ rw_parou = rw_plano_antes == rw_vivo_pontos()
+        $ rw_movimento_seguir("teste_lugar")
+        assert eval rw_parou
+        $ renpy.scene()
+        assert eval rw_movimento_ativo() is None
