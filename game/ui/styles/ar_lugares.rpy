@@ -47,7 +47,8 @@ init 2 python:
             self.eventos = {dados["acontecimento"]: 5.2}
             self.automatico = dados.get("hora") == "automática"
             self.chuva_rua = nome == "transito_noite"
-            self.valores = {}
+            self.mascara = dados.get("máscara")
+            self.valores = {"copa": float(bool(self.mascara))}
             self.vaos = rw_vaos(dados) if "vaos" in dados else {}
             x, y, r, b = dados.get("vista", (0, 0, 0, 0))
             self.vaos["onde"] = (10.*x, 10.*y, 10.*(r-x), 10.*(b-y))
@@ -76,6 +77,8 @@ init 2 python:
 
         def figuras(self):
             nuvens = ["images/movimento/mov_nuvens.webp"]
+            if self.mascara:
+                nuvens.append("images/movimento/vivo_janela_%s.webp" % self.mascara)
             if self.chuva_rua:
                 return nuvens + ["images/cidade/chuva_longe.webp", "images/cidade/chuva_perto.webp"]
             return nuvens
@@ -91,7 +94,10 @@ init 2 python:
         def poe(self, rv, escala, tempo):
             if self.modelos is None:
                 self.modelos = Model(size=(rv.width, rv.height)).shader("rw.plano")
-                self.modelos.texture(self.parado).texture(Image(self.figuras()[0]))
+                figuras = self.figuras()
+                self.modelos.texture(self.parado).texture(Image(figuras[0]))
+                # O shader pede sempre as três texturas. Sem máscara, repete a das nuvens e não a lê.
+                self.modelos.texture(Image(figuras[1 if self.mascara else 0]))
                 for chave in ("vao0", "vao1", "bases", "onde"):
                     self.modelos.uniform("u_rw_" + chave, self.vaos.get(chave, (0., 0., 0., 0.)))
                 for chave, valor in self.valores.items():
@@ -115,6 +121,7 @@ init 2 python:
         uniform vec4 u_pl_mar;
         uniform vec2 u_pl_quente;
         uniform vec4 u_pl_dia;
+        uniform float u_pl_copa;
         uniform vec4 u_pl_vidro;
         uniform vec4 u_pl_vidro0;
         uniform vec4 u_pl_vidro1;
@@ -148,7 +155,11 @@ init 2 python:
         vec3 c = original.rgb;
         float t = u_rw_tempo, noite = u_pl_dia.w, pico = u_ar_acaso.y;
         float v = rw_vidros(p, u_rw_vao0, u_rw_vao1, u_rw_bases);
-        if (v > 0.) {
+        if (u_pl_copa > .5) {
+            float m = texture2D(tex2, n).r;
+            vec2 o = m * u_pl_dia.y * rw_folha(n, t) * .0023;
+            c = mix(c, texture2D(tex0, n - o).rgb, smoothstep(0., .04, m));
+        } else if (v > 0.) {
             vec2 vento = ar_balanca(p, vec2(.18, .36 + .28 * sin(p.x * .017 + p.y * .032)));
             vec3 f = texture2D(tex0, clamp(n - vento / tam, 0., 1.)).rgb;
             // A amostra de destino também deve ser folha. Assim o caixilho
