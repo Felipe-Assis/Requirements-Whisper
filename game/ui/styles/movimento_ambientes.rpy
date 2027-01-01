@@ -17,7 +17,7 @@
 # Um painel que abre o texto na própria tela guarda isso em "aberto" (SetScreenVariable): aberto, também para.
 define RW_MOVIMENTO_SEGUE = {"say", "nvl", "notify", "skip_indicator",
     # o próprio lugar
-    "cenario_endereco", "im_interior", "im_mapa", "im_deslocamento", "quarto_objetos", "quarto_ambiente",
+    "cenario_endereco", "im_interior", "im_mapa", "im_deslocamento", "im_transicao", "quarto_objetos", "quarto_ambiente",
     "epilogo_quarto", "epilogo_titulo", "epilogo_convite", "campus_mesa_quadros", "conteudos_localidades",
     "informacoes_demoday", "informacoes_mostra", "vn_emotes", "vn_sinal_releitura",
     # avisos de canto e botões

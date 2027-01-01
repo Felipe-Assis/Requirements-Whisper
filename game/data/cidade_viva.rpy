@@ -9,6 +9,7 @@
 #   "tipo": "metro", "onibus", "calcada", "campus", "fachada" ou "interno";
 #   "luz": períodos em que serve (time_period);
 #   "poente": True quando a arte é de sol baixo; antes disso entra o mesmo desenho em <id>_dia;
+#   "dourada": True quando a arte é de dia; com sol baixo entra o mesmo desenho em <id>_poente;
 #   "chuva": True só nos planos de chuva;
 #   "lugar": lugar de MAPA_LUGARES (fachada e interno);
 #   "bairros": onde o trecho faz sentido (vazio = qualquer trajeto do tipo);
@@ -112,7 +113,7 @@ init 1 python:
             "som": "chuva", "falas": [
                 _("Você espera um minuto debaixo do toldo. A chuva não diminui, e o jeito é ir assim mesmo."),
             ]},
-        "campus_manha": {"tipo": "campus", "luz": CIDADE_DIA, "bairros": ("cidade_universitaria",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.45, 1.14), "passa": "direita",
+        "campus_manha": {"tipo": "campus", "luz": CIDADE_DIA, "dourada": True, "bairros": ("cidade_universitaria",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.45, 1.14), "passa": "direita",
             "som": "campus", "falas": [
                 _("O ônibus despeja uma turma inteira na alameda. O cachorro do campus nem levanta a cabeça."),
                 _("Você corta caminho pela sombra das palmeiras."),
@@ -150,7 +151,7 @@ init 1 python:
             "som": "chuva", "falas": [_("Quem espera consulta se junta debaixo da marquise.")]},
         "predio_manha_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("manha",), "olhar": (0.9, 0.5, 1.12, 0.4, 0.6, 1.08), "passa": "direita",
             "som": "campus", "falas": [_("Na entrada do prédio, alguém descarrega monitores e pede para segurarem a porta. Você segura.")]},
-        "predio_tarde_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("tarde",), "olhar": (0.1, 0.5, 1.08, 0.6, 0.5, 1.14), "passa": "direita",
+        "predio_tarde_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("tarde",), "dourada": True, "olhar": (0.1, 0.5, 1.08, 0.6, 0.5, 1.14), "passa": "direita",
             "som": "campus", "falas": [_("A sombra das palmeiras vira sala de reunião no começo da tarde.")]},
         "predio_noite_gente": {"tipo": "fachada", "lugar": "predio_projeto", "luz": ("noite",), "olhar": (0.5, 0.2, 1.14, 0.5, 0.7, 1.08),
             "som": "campus_noite", "falas": [_("Lá em cima ainda tem luz acesa. O vigia faz a ronda e dá boa-noite.")]},
@@ -158,18 +159,18 @@ init 1 python:
             "som": "chuva", "falas": [_("Na entrada do prédio, cada um sacode o guarda-chuva antes de passar.")]},
         "republica_manha_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("manha",), "olhar": (0.4, 0.2, 1.14, 0.6, 0.8, 1.08), "passa": "esquerda",
             "som": "bg transito_manha", "falas": [_("Uma colega da república sai correndo, atrasada para a aula. A vizinha varre a calçada e dá bom-dia a você.")]},
-        "republica_tarde_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("tarde",), "olhar": (0.2, 0.7, 1.08, 0.6, 0.5, 1.14),
+        "republica_tarde_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("tarde",), "dourada": True, "olhar": (0.2, 0.7, 1.08, 0.6, 0.5, 1.14),
             "som": "bg transito_tarde", "falas": [_("Na frente da república, a bola das crianças para no seu pé. Você devolve.")]},
         "republica_noite_gente": {"tipo": "fachada", "lugar": "republica", "luz": ("noite",), "olhar": (0.5, 0.7, 1.06, 0.5, 0.3, 1.15),
             "som": "bg transito_noite", "falas": [_("Tem luz na cozinha da república. Alguém está fazendo o jantar.")]},
         "republica_chuva": {"tipo": "fachada", "lugar": "republica", "luz": ("noite",), "chuva": True, "olhar": (0.4, 0.4, 1.14, 0.5, 0.7, 1.07),
             "som": "chuva", "falas": [_("Na porta da república, um vizinho procura a chave na bolsa. Você segura o guarda-chuva para ele.")]},
-        "aceleradora_gente": {"tipo": "fachada", "lugar": "aceleradora", "luz": ("tarde",), "olhar": (0.1, 0.5, 1.08, 0.7, 0.6, 1.14), "passa": "direita",
+        "aceleradora_gente": {"tipo": "fachada", "lugar": "aceleradora", "luz": ("tarde",), "dourada": True, "olhar": (0.1, 0.5, 1.08, 0.7, 0.6, 1.14), "passa": "direita",
             "som": "bg transito_tarde", "falas": [_("Na porta da Aceleradora Maré, a fila do credenciamento já começou. Dois rapazes entram com um banner enrolado no ombro.")]},
-        "bandejao_gente": {"tipo": "fachada", "lugar": "bandejao", "luz": CIDADE_DIA, "olhar": (0.8, 0.6, 1.12, 0.2, 0.5, 1.08), "passa": "esquerda",
+        "bandejao_gente": {"tipo": "fachada", "lugar": "bandejao", "luz": CIDADE_DIA, "dourada": True, "olhar": (0.8, 0.6, 1.12, 0.2, 0.5, 1.08), "passa": "esquerda",
             "som": "campus", "falas": [_("A fila do bandejão dobra a calçada. Pelo cheiro, hoje tem feijoada.")]},
         # ---- por dentro
-        "torre_elevador": {"tipo": "interno", "lugar": "torre_vertice", "luz": CIDADE_DIA, "olhar": (0.5, 0.4, 1.14, 0.5, 0.4, 1.05),
+        "torre_elevador": {"tipo": "interno", "lugar": "torre_vertice", "luz": CIDADE_DIA, "dourada": True, "olhar": (0.5, 0.4, 1.14, 0.5, 0.4, 1.05),
             "som": "bg compasso_escritorio_manha", "falas": [
                 _("A porta do elevador ia fechando. Alguém põe a mão, e cabe mais um."),
                 _("No elevador, todo mundo olha para a porta."),

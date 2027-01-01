@@ -397,6 +397,17 @@ init python:
             return im_mapa_base()
         return Transform(img, xysize=(config.screen_width, config.screen_height), fit="cover")
 
+    def im_transicao_viva(desl):
+        """O mesmo quadro com a vida do lugar (data/vida_viagens.rpy). A câmera é a da viagem, e não a do plano da cidade."""
+        fixo, img = im_transicao_fundo(desl), desl.get("imagem") or ""
+        pid = img[len("images/cidade/"):-len(".webp")] if img.startswith("images/cidade/") else None
+        if pid not in CIDADE_PLANOS:
+            chave = "viagem/" + img[len("images/"):]
+            return RwVivo(chave, fixo) if chave in RW_VIVOS else fixo
+        vivo = renpy.get_registered_image("bg cidade_" + pid)
+        partes = [d.parado if isinstance(d, RwRua) else d for d in getattr(vivo, "children", [vivo])]
+        return partes[0] if len(partes) == 1 else Fixed(*partes, xysize=(1920, 1080))
+
     def im_resumo_caminho(r):
         """Linha do fechamento: "No caminho: 40 min (2 trajetos)" (§5)."""
         if r["trajetos"] == 1:
@@ -1263,7 +1274,7 @@ screen im_transicao(desl, cartao=False):
         timer MAPA_TEMPO_CARTAO action Return(True)
     else:
         if im_animacoes_ligadas():
-            add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
+            add im_transicao_viva(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
         else:
             add im_transicao_fundo(desl) id "im_transicao_ilustracao"
         frame:
