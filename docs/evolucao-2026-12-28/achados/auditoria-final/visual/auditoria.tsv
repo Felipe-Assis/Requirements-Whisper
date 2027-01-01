@@ -1,0 +1,71 @@
+item	o que foi aprovado	onde foi aprovado	arquivo e linha	quem chama e em que cena	prova	situação	onde falta ou observação
+M01a	Ônibus na chuva	R4	ui/styles/cidade_viva.rpy; movimento_interiores.rpy:101	trajetos com chuva	medido: cidade_onibus_janela_chuva 3,3 %, cidade_onibus_ponto_chuva 96 %	certo	
+M01b	Casarão vivo	R4	data de RW_AMBIENTES_ARTE; RW_VIVOS	chegada pelo mapa; mesinha do café	medido: fachada e mesinha mexem; coworking_janela mexe nas três horas	parcial	coworking aberto, parede, chegada, sala de reunião e copa com janela parada (242, 153 e 75 falas)
+M01c	Terraço vivo	R4	RW_VIVOS (startup_terraco_noite)	cenas da Startup à noite	medido 13,1 %; visto	parcial	de dia, à tarde e no plano da mureta fica parado; a mureta tem um efeito de penumbra na cena
+M01d	República	R4	RW_AMBIENTES_ARTE	chegada; trajetos	medido 14,2 % de manhã, 6,4 % à noite	parcial	para depois da chegada (corrigido em evo/abertos, 293a7fb3; não conferi); cozinha da república parada
+M01e	Servidores	R4, pedido de 31/12	RW_VIVOS (sala_servidores, sala_servidores_neide)	Corporativo	medido 1,4 % e 2,5 %	parcial	no plano da Neide só a máquina mexe; racks do corredor em 7b42ec17 (evo/acabamento)
+M01f	Quarto	R4	RW_VIVOS (quarto_manha, quarto_noite)	três rotas	medido: árvore e cortina	parcial	mesa (93 falas) e cabeceira só deslizam na entrada
+M01g	Escritório da Saúde	R4	movimento_interiores (poeira, sol); telas_vivas	Saúde	medido: manhã e tarde ocupados mexem	parcial	parados: bancadas (188 e 111 falas), quadros, tarde vazia; janelas paradas
+M01h	Comemoração	R4	escritorio_interior_festa; startup_coworking_festa; compasso_escritorio_festa	festas das três rotas	medido: fundos parados; a festa vive da ilustração e dos sinais	parcial	fundos da festa em 0,00 %; não medi efeitos somados pela cena
+M02	Seis chegadas	R5, R6	story/interiores/cenarios_novos.rpy:10,12	label cenario_chegada, pelo mapa	medido em todas as fachadas; letreiro aparece no percurso das três rotas	certo	param ao clicar (ver perdas, parte 1)
+M03a	Doze momentos: varal, incidente, ônibus parado, última mesa, quem filma, ônibus da tarde, terraço, mural, jardim	R4	chamadores conferidos um a um no código	cenas citadas em decisoes.md	código; ver/momentos.jpg	certo	jardim da Joice: o movimento se perde na chuva (perdas, parte 1)
+M03b	Etiqueta no servidor	R4	-	-	voto de 31/12	trocado por voto	os racks passam a piscar; a etiqueta deixou de ser o centro
+M03c	Chegada na Saúde	R4	scene_2_escritorio.rpy	abertura da Saúde	percurso e código	certo	
+M03d	Foto da blusa	R4, R5	story/momentos_curtos.rpy:102	momento_tres_mangas	código	certo	
+M04	Próximos lugares	R4	RW_AMBIENTES_ARTE; RW_VIVOS	chegadas e interiores	medido	parcial	fachadas mexem na chegada; por dentro, Galeria (12 planos), Academia (5) e Centro Pontes (12) parados; janela do Compasso só no poente; Café da Saúde só à tarde; auditório sim, coxia não
+M05a	Vapor, nuvens, folhas e árvores	R6, R7	movimento_ambientes.rpy; movimento_interiores.rpy	vários	medido	parcial	presente, mas 3.860 das 5.515 falas medidas ocorrem em plano parado
+M05b	Telas com conteúdo que muda, a 150 %	R7	ui/styles/telas_vivas.rpy:13	16 artes abertas	medido	parcial	11 das 27 artes do primeiro lote sem conteúdo
+M06	Quando o movimento para	R4	logic/movimento_ambientes.rpy:28; ui/styles/movimento_ambientes.rpy:65	escolhas, mensagens, atividades	código	certo	não medi a suavidade da parada
+M07	O que não fazer	R4	-	-	nenhum caso achado nos 413 fundos	certo	
+M08	Chegadas em mais lugares, com pular	30/12	cenarios_novos.rpy:5; movimento_ambientes.rpy:229	mapa	código e percurso	evoluiu	na segunda visita no mesmo período não toca; a coordenação manteve assim em 31/12 (repetir cansa, e o lugar segue vivo com 293a7fb3)
+M09	Letreiro com o nome do lugar	30/12	lugar_titulo.rpy:11	primeira visita	percurso das três rotas	certo	
+M10	Água viva	30/12	MarVivo: mar_vivo, mar_aterro, mar_encontro	abertura, areia, Joice, Aterro	medido 8,3 / 7,5 / 2,2 %	parcial	orla fora do encontro sem mar; no Aterro, mar e folhas não convivem
+M11	A onda vira o mês	30/12	story/mar.rpy:40; momentos_curtos.rpy:53	mar_virada	percurso das três rotas	certo	
+P01	Luz do lugar na roupa	R12	data/luz_planos.rpy	automática pelo nome do plano	visto em quatro planos; percurso	parcial	16 planos. À noite, 171 falas com luz e 385 sem; à tarde, 1 e 953. Frente evo/luz-gente
+P02	Sombra projetada	30/12	data/sombra_planos.rpy; ui/styles/sombra_planos.rpy:161	automática	visto; percurso	parcial	clínica sem nome: 90 falas com os pés sem sombra. Pés fora da tela: sem sombra de propósito
+P03	Detalhes próximos	30/12	CENARIO_FRENTE; objeto_foco em 11 cenas	festa, feira, varal, cafés	código; frente registrada no percurso	certo	
+P05	Sinais sem rosto	R12; conversa-e-sinais; sinais-em-movimento	reacoes_visuais.rpy; emotes_cenas.json	89 falas, todas ainda existem no roteiro; Papo em chat_screen.rpy:18	21 desenhos; percurso mostrou 54 falas com sinal	certo	
+P06	Placas, cartazes e papéis	R12	materiais_cenas.rpy:17 (letreiro_suporte)	central, pontes, feira, cenários	visto na recepção	certo	o painel da recepção depende de o fundo estar sem nome
+P09	Oito respostas na tela	R12	vários	três rotas	código	certo	
+P10	A última imagem da semana	R12	telas de fim de semana	três rotas	código	parcial	falta a da Startup, semana 5 (st_15_gestao.rpy:311); tela preta em Saúde 2, 3, 4 e 6 e Corporativo 6
+P11	O combinado na hora do aperto	R12	scene_20_deploy_final.rpy:178	flag_risco, escolhido em scene_16	código	certo	
+P12	O túnel de novo na sua mão	R12	st_tunel.rpy	Startup, semana 8	percurso	certo	
+P13	A brincadeira que virou objeto	R12	co_08_casa_sem2.rpy:68; bastao_corporativo.rpy:117	Corporativo	código	certo	
+T01	Uma cara por empresa	R3, R4	apps_moldura.rpy; celular_home.rpy	aparelhos e menus	visto: GranaGo roxo e verde, ByeByeFumo azul	certo	
+T02	Telas do sistema com a cara do jogo	R3	menus.rpy	Preferências, Salvar, Carregar, bancadas	código	certo	
+T03	Desligar voz e movimento, com teste	R4	menus.rpy:235	Preferências	código	certo	
+T04, T05	Carregar que explica; onde eu parei	R2 a R7	menus e retomada	Carregar e volta ao jogo	código	certo	
+T06	Rota concluída no portal	29/12	portal_vagas.rpy	portal	código	certo	
+T07	Só o texto na tela	30/12	screens.rpy	Preferências	código	certo	
+C01	Celular com ícones	R3, R4	celular_home.rpy:23	três rotas	visto	certo	
+C02, C03	Mensagens e conversa única nos aparelhos	R3 a R5	chat_screen.rpy; notebook_paginas.rpy:417	celular e notebook	visto (Papo); código	certo	
+C04	Mensagens que chegam sozinhas	R4, R5	data/recados_semanais.rpy	cenas de fim de dia	código; percurso	certo	
+C05	Mapa em tela cheia	R4, R5	mapa_screen.rpy:534	intermissões	percurso: 34, 31 e 26 vezes	certo	
+C06, C08	GranaGo com o Rafa e a outra vaga	R2 a R5	story/outras_vagas.rpy:17-152	cozinha_da_semana	percurso das três rotas	certo	a cena passa na cozinha, que está parada
+C07	Aplicativo que evolui e testes animados	R6, R7	teste_animado.rpy; app_*.rpy	evolucao_saude:75, scene_19:57, co_16:118, co_18:295, st_13:70	código; visto	certo	
+C09	Outros aplicativos	R7, R8	portal_vagas.rpy, campeonato.rpy e outros	celular	código	certo	
+C10, C11	Notebook como mesa; o que vive em cada aparelho	R4, R6	notebook_paginas.rpy:109,151; app_compasso.rpy:155	notebook	código	certo	
+C12	Linha sob o nome e mural	R5	momentos_curtos.rpy:523	contatos e campus	visto (linha sob o nome); código	certo	
+C13	Aonde eu vou agora?	R3	favor_aonde	agenda, favores, mapa e notebook	código	certo	
+C14	Câmera em Fotos	R7, R8	logic/fotos.rpy; fotos_retorno.rpy	cenas e álbum	código	certo	
+C15, C17	Cabe Mais Um, Frescobol e Xô, Pombo!	R8 a R11	joguinhos.rpy	celular e convites	visto: capas e recordes	certo	efeitos durante a partida não medidos
+C16	Tempo do jogo numa tabela	R7, R8	data/tempo.rpy:2,8	celular, mapa e falas	código	certo	
+H04	Ligação para casa	R7 a R9	story/vo.rpy	três rotas	percurso	certo	
+H05	Curta do estágio	R6	story/epilogue/curta.rpy	final	código	certo	
+H08	Tocar nas coisas do quarto	R5	quarto_objetos.rpy:85,207	quarto à noite	visto	parcial	some em scene_15, scene_18 parte 2 e scene_21 (fundo sem nome)
+H09	Print com o dedo	R5	print_riscado.rpy; app_granago.rpy:353	mensagens à equipe	código	certo	
+H16	Abertura com o papel na geladeira	30/12	scene_1_quarto.rpy:208-245; geladeira.rpy	abertura	código	certo	
+H17	Rafa na cozinha, semana 2	30/12	st_rafa_cozinha.rpy:135; rafa_louca.rpy:5	domingo, três rotas	código	certo	a cozinha está parada
+H18	Nome na areia com a Joice	30/12	story/mar.rpy:197	09_foto_joice.rpy:147; 22_um_convite.rpy:177	código	certo	
+J17	O robô sou eu e as quatro voltas à ladeira	30/12, 31/12	jogo_robo.rpy; rua-da-ladeira	favor e voltas	medido	parcial	largo à noite, balcão, janela e a parte baixa (rente) parados
+J18	Feche a saída no centro da tela	31/12	rede_telas.rpy:162	interiores/rede.rpy	código: arena de 870 em 1080 pontos, 80 %	certo	
+J19a	Padaria com vários planos e movimento	31/12	gente_cidade.rpy:130	story/gente/padaria.rpy	medido 1,6 %; vapor nos planos próximos por código	certo	
+J19b	Campo com vários planos e movimento	31/12	gente_imagens.rpy:50-53	story/gente/campeonato.rpy:188-337	medido: quatro fundos em 0,00 %	parcial	mar, céu e árvores parados; a bola e os corredores existem no código e não foram medidos
+J19c	Roupas da Nina	31/12	NINA_DIA_A_DIA em gente_cidade.rpy:68; gente_cidade.rpy:229	ateliê, cidade, cineclube, campeonato	código: quatro roupas ligadas à cena	certo	
+J19d	Encontros no caminho	31/12	logic/gente_cidade.rpy:246	trajetos livres, um por semana	percurso (Startup)	parcial	fundos do ônibus e do metrô parados
+D12	Total que não soma	defeito	bancada do GranaGo	Startup	visto: soma R$ 100,00	certo	
+D13	Personagens que não encaixam	29/12	dados de plano	três rotas	visto em oito enquadramentos	certo	amostra, não varredura
+D14	Letra do jogo, dos aparelhos e do SGC	30/12	gui e estilos	tudo	visto; busca no código	parcial	DejaVu fora do SGC em 12 arquivos (lista no relatório)
+X1	Tremor no Tapa certo	código sem uso	jogo_tapa.rpy:38 (tapa_treme)	ninguém	busca no código e no histórico (5ffe7532)	nunca entrou	não há pedido ligado a ele: usar ou retirar
+X2	Pulso nos joguinhos	código sem uso	jogos_ludicos_base.rpy:71 (jl_pulsa)	ninguém	idem (a700131a)	nunca entrou	idem
+X3	Entrada na Porta fechada	código sem uso	co_porta_luz.rpy:52 (co_porta_chegou)	ninguém	idem (45b427dc)	nunca entrou	idem

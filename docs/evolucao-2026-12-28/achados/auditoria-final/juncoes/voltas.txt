@@ -1,0 +1,122 @@
+24 voltas a uma versao velha
+depois mudou game/story/favores/11_catalogo.rpy | 4632b5faa1e40d39797e9694b1fb5e099e0a1d8e Mantenha a etiqueta da caixa igual à opção que a escreve
+FICOU game/tests/catalogo_paginas.rpy | 4632b5faa1e40d39797e9694b1fb5e099e0a1d8e Mantenha a etiqueta da caixa igual à opção que a escreve
+depois mudou game/tests/joice_celular.rpy | a730f84086591810037b0c2f0c16a0e3eb19d698 Acerte a pausa, a leitura em voz, as folhas da prova e os testes apontados na revisão da lógica
+FICOU game/audio/local/sfx/paper_slide.wav | e88328611639d1e4755f2f6a81fb2e4cea14307f Use o papel aprovado ao repor um lançamento do GranaGo
+depois mudou game/data/audio_local.json | e88328611639d1e4755f2f6a81fb2e4cea14307f Use o papel aprovado ao repor um lançamento do GranaGo
+depois mudou game/scripts/mechanics/oficina_trocado.rpy | e88328611639d1e4755f2f6a81fb2e4cea14307f Use o papel aprovado ao repor um lançamento do GranaGo
+FICOU game/images/artifacts/co_sgc_legado.png | 0bffcd6eb0f4b70d5dd1be74e0d592546adf91dd Corrija as contas nas telas do GranaGo e do SGC e desenhe a demonstração
+FICOU game/images/artifacts/st_app_gastos.png | 0bffcd6eb0f4b70d5dd1be74e0d592546adf91dd Corrija as contas nas telas do GranaGo e do SGC e desenhe a demonstração
+depois mudou game/images/artifacts/st_app_gastos_beta.png | 0bffcd6eb0f4b70d5dd1be74e0d592546adf91dd Corrija as contas nas telas do GranaGo e do SGC e desenhe a demonstração
+depois mudou tools/emotes_cabecas.py | 020daf477ff57b7ee545f7600eb7df20bb2da1cc Meça a cabeça das poses que faltavam para o sinal não cobrir o rosto
+FICOU game/images/evolucao/jogabilidade/emotes/exclamacao.png | 259883e531df2e3f58191293bce5b4d2b8cfed2d Ajuste a altura das respostas, o sinal na foto e o contorno das placas na conversa nova
+FICOU game/images/evolucao/jogabilidade/emotes/gota.png | 259883e531df2e3f58191293bce5b4d2b8cfed2d Ajuste a altura das respostas, o sinal na foto e o contorno das placas na conversa nova
+FICOU game/tests/evo_conversas.rpy | d9a6eb83cf31d65e192306f6f14277391756cafd Dê nome próprio à variável do teste de grupo, que colidia com o teste da luz
+depois mudou game/story/rota_startup/rota_startup.rpy | 01ebb8ab38fd348e0cda18ed87de542352dc16aa Reserve lugar na semana para as mensagens com data e deixe responder sem prender a conversa
+depois mudou game/ui/styles/mar.rpy | 69aec3cf33a25014b01b9fb044d4d83c10dd6378 Mantenha o mar andando sob o letreiro da abertura
+depois mudou game/scripts/mechanics/notebook_moldura.rpy | f591a20f8aaa3e18cc03dfaa698c0b23602a820e Crie a moldura do notebook para os aplicativos
+depois mudou game/scripts/mechanics/notebook_moldura.rpy | 7ea0c61b7d7197e0678741ec912488d9e7363fba Crie a moldura do notebook para os aplicativos
+FICOU game/gui/icones/balao.svg | 7af1446852fc80c69b65266315610ea728cdb698 Refaça o notebook com a mesa, o Papo, quem ensinou e a aba ativa dita em voz
+FICOU game/gui/icones/medalha.svg | 7af1446852fc80c69b65266315610ea728cdb698 Refaça o notebook com a mesa, o Papo, quem ensinou e a aba ativa dita em voz
+FICOU game/gui/icones/pasta.svg | 7af1446852fc80c69b65266315610ea728cdb698 Refaça o notebook com a mesa, o Papo, quem ensinou e a aba ativa dita em voz
+depois mudou game/screens.rpy | b8d5d1983ba18608835552d7da793447ecdbefab Refaça as sete perguntas do J05: nenhuma se entrega pelas respostas, e quem insiste no engano recebe ajuda
+FICOU game/scripts/mechanics/leitura.rpy | 3b1b5ffc01a3fa7e04a3261ad700edc7a637d778 Use as peças comuns de leitura na Startup e feche os ajustes das perguntas
+FICOU game/scripts/mechanics/leitura.rpy | bdb9d52fb73d536268f879046f16e0bd080cd5bd Acerte no Texto maior a pergunta do cadastro e a folha das faixas
+FICOU game/logic/state_time.rpy | ca4c1dba57899cf134dc3329371678e3da5f6db0 Marque o dia na própria cena e confira os dias pelas chamadas das rotas
+arquivos que existiram e nao existem mais: 96
+game/images/evolucao/jogabilidade/emotes/afeto.png
+game/images/evolucao/jogabilidade/emotes/alegria.png
+game/images/evolucao/jogabilidade/emotes/alivio.png
+game/images/evolucao/jogabilidade/emotes/cansaco.png
+game/images/evolucao/jogabilidade/emotes/confusao.png
+game/images/evolucao/jogabilidade/emotes/constrangimento.png
+game/images/evolucao/jogabilidade/emotes/determinacao.png
+game/images/evolucao/jogabilidade/emotes/duvida.png
+game/images/evolucao/jogabilidade/emotes/frustracao.png
+game/images/evolucao/jogabilidade/emotes/ideia.png
+game/images/evolucao/jogabilidade/emotes/lembranca_caneta.png
+game/images/evolucao/jogabilidade/emotes/preocupacao.png
+game/images/evolucao/jogabilidade/emotes/reflexao.png
+game/images/evolucao/jogabilidade/emotes/riso.png
+game/images/evolucao/jogabilidade/emotes/surpresa.png
+game/images/evolucao/rede/ficha_luz@2.webp
+game/images/evolucao/rede/fundo.webp
+game/images/evolucao/rede/icone_luz@2.webp
+game/images/momentos/blusa.webp
+game/ui/styles/chat_styles.rpy
+game/images/perto/lembretes.png
+game/images/movimento/mov_mercado_nuvens.webp
+game/images/movimento/mov_academia_luzes.webp
+game/images/movimento/mov_aceleradora_longe.webp
+game/images/movimento/mov_aceleradora_luzes.webp
+game/images/movimento/mov_aterro_longe.webp
+game/images/movimento/mov_aterro_tarde_longe.webp
+game/images/movimento/mov_bandejao_longe.webp
+game/images/movimento/mov_bandejao_luzes.webp
+game/images/movimento/mov_casarao_longe.webp
+game/images/movimento/mov_casarao_luzes.webp
+game/images/movimento/mov_casarao_tarde_longe.webp
+game/images/movimento/mov_galeria_longe.webp
+game/images/movimento/mov_galeria_luzes.webp
+game/images/movimento/mov_instituto_longe.webp
+game/images/movimento/mov_instituto_luzes.webp
+game/images/movimento/mov_instituto_tarde_longe.webp
+game/images/movimento/mov_orla_longe.webp
+game/images/movimento/mov_orla_tarde_longe.webp
+game/images/movimento/mov_pontes_luzes.webp
+game/images/movimento/mov_praca_longe.webp
+game/images/movimento/mov_praca_luzes.webp
+game/images/movimento/mov_praca_tarde_longe.webp
+game/images/movimento/mov_republica_luzes.webp
+game/images/movimento/mov_saude_tarde_longe.webp
+game/images/movimento/mov_torre_tarde_longe.webp
+game/images/movimento/telas/compasso_escritorio_noite_k.webp
+game/images/movimento/telas/compasso_escritorio_noite_l1.webp
+game/images/movimento/telas/compasso_escritorio_noite_ocupado_k.webp
+game/images/movimento/telas/compasso_escritorio_noite_ocupado_l1.webp
+game/images/movimento/telas/compasso_escritorio_tarde_k.webp
+game/images/movimento/telas/compasso_escritorio_tarde_l1.webp
+game/images/movimento/telas/compasso_escritorio_tarde_ocupado_l1.webp
+game/images/movimento/telas/escritorio_interior_noite_k.webp
+game/images/movimento/telas/q_central_consulta_resolvido.webp
+game/images/movimento/telas/q_comum_roteiro_inspecao_0.webp
+game/images/movimento/telas/q_comum_roteiro_inspecao_1.webp
+game/images/movimento/telas/q_comum_testes_cadastro-x4.webp
+game/images/movimento/telas/q_comum_testes_cadastro.webp
+game/images/movimento/telas/q_comum_testes_carga1000-x3.webp
+game/images/movimento/telas/q_comum_testes_exclusao-x0.webp
+game/images/movimento/telas/q_frente_testes_regra72-x4.webp
+game/images/movimento/telas/startup_coworking_tarde_k.webp
+game/images/evolucao/gente/atendente_1.png
+game/images/evolucao/gente/atendente_2.png
+game/images/evolucao/gente/padaria_balcao.png
+game/images/evolucao/gente/padaria_mesa.png
+game/images/evolucao/gente/padaria_noite.png
+game/images/evolucao/gente/padaria_tarde.png
+game/images/evolucao/gente/passantes.png
+game/images/evolucao/gente/bola.png
+game/images/evolucao/gente/campo_beira.png
+game/images/evolucao/gente/campo_chegada.png
+game/images/evolucao/gente/campo_gol.png
+game/images/evolucao/gente/campo_mar.png
+game/images/evolucao/gente/corrida_1.png
+game/images/evolucao/gente/corrida_2.png
+game/images/evolucao/gente/corrida_3.png
+game/images/evolucao/gente/placar_consertado.png
+game/images/evolucao/gente/placar_quebrado.png
+game/images/evolucao/gente/torcida.png
+game/images/evolucao/gente/metro.png
+game/images/evolucao/gente/onibus.png
+game/images/evolucao/robo/robo_avo.svg
+game/images/evolucao/robo/robo_avo_tchau.svg
+game/images/evolucao/robo/robo_bento.svg
+game/images/evolucao/robo/robo_ficha.svg
+game/images/evolucao/robo/robo_lapis.svg
+game/images/evolucao/robo/robo_largo.svg
+game/images/evolucao/robo/robo_pingo_deitado.svg
+game/images/evolucao/robo/robo_pingo_orelha.svg
+game/images/evolucao/robo/robo_pingo_sentado.svg
+game/images/evolucao/robo/robo_pote.svg
+game/images/evolucao/robo/robo_retrato.svg
+game/images/evolucao/robo/robo_sala.svg
+game/images/evolucao/robo/robo_tampa.svg

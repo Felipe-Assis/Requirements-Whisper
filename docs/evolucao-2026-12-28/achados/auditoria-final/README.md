@@ -1,0 +1,65 @@
+# Auditoria final e retomada
+
+Esta pasta guarda no Git o que as frentes acharam. O disco `X:/dev-tmp` é temporário; aqui fica o que precisa ser conferido depois. Para atualizar: `bash docs/evolucao-2026-12-28/achados/implementacao/ferramentas/guarda.sh`, a cada junção e no fim de cada sessão.
+
+## Para retomar
+1. Pedidos e votos do dono, na ordem: [votos.md](../../votos.md), do fim para o começo.
+2. O que falta: caixas abertas em [encaixes.md](../implementacao/encaixes.md).
+3. Onde parou: o fim de [andamento.md](../../andamento.md).
+4. Versão reunida: branch `evo/junta`. Só vai para a `main` depois da prova completa.
+
+## O que há aqui
+| Pasta | Conteúdo | Quem fez |
+|---|---|---|
+| `visual/` | Auditoria independente do que se vê: cada ideia aprovada contra o jogo, e cada fundo com os seus efeitos | Opus |
+| `sistemas/` | Auditoria independente de história, sistemas, sons e perdas nas junções | Astra |
+| `juncoes/` | `voltas.txt`: arquivos que voltaram a uma versão antiga ou deixaram de existir. `resolucoes.diff`: o que foi decidido à mão em cada conflito. `voltas.py`: como refazer | coordenação |
+| `acabamento/` | Mapa das cenas por tempo de tela e provas de cada lote de luz e movimento | Astra |
+| `ar-ladeira/` | Movimento da Rua da Ladeira e as peças comuns | Opus |
+| `costura-cena/` | Cortes, fusões e fim de semana iguais em todas as rotas | Opus |
+| `perguntas/` | As falas de quem joga no Papo, antes e depois | Opus |
+| `pendencias/` | O que estava planejado e ainda não tinha entrado | Opus |
+| `3e/`, `relogio/` | Ligações, e hora e dia de cada cena | Opus |
+| `pedidos/` | O que foi pedido a cada frente | coordenação |
+
+Uma pasta que ainda não existe é de uma frente que não entregou relatório.
+
+## Achados já confirmados
+| Quando | Achado | Situação |
+|---|---|---|
+| 31/12, 21h55 | Sala dos servidores, no plano da Neide: só a máquina antiga pisca. As luzes dos racks do corredor ficam paradas, e no plano aberto elas piscam ([quadros e mapa do movimento](provas/servidores-movimento.jpg)). Não se perdeu em junção: nunca entrou nesse plano | com `evo/acabamento` |
+| 31/12, 22h05 | As partidas de teste desligam as transições (`game/tests/global.rpy`, `autopiloto.rpy`), e isso para todo movimento de cena. Quem assiste a um teste vê tudo parado, e nenhum piloto acusa efeito perdido | fazer: uma partida por rota com os efeitos ligados na prova final |
+| 31/12, 22h | Os cenários mais vistos (bandejão ocupado e chegada do coworking) estavam marcados para ficar parados | devolvido |
+| 31/12, 22h05 | O primeiro lote de luz quase não se percebia | devolvido |
+| 31/12, 22h09 | **Perdido de verdade:** ao ligar, a câmera 2.5D trocava o móvel da frente por uma imagem parada. Sumiam as luzes da máquina da Neide e o vapor da copa, nas cenas principais. O mesmo no quarto de manhã, com a folha e a cortina. Entrou em `8d4ba76b`, e os testes só mediam sem câmera | corrigido em `evo/junta`, com teste que mede com a câmera ligada |
+| 31/12, 22h07 | Os 16 áudios do Papo estavam na fila de gravação, mas o `publica.py` não os levava ao jogo, sem avisar | corrigido; dois já entraram, catorze por gravar |
+| 31/12, 22h20 | Aterro em duas metades: `RW_AMBIENTES` traz nuvens, folhas e aves, sem mar; `mar_aterro()` traz mar e barca e apaga o resto ("a luz da 1A não é composta por cima", `mar.rpy`). O bondinho só existe na narração (`s06.rpy`) | com `evo/abertos` |
+| 31/12, 22h25 | Segunda entrega dos interiores (`7b42ec17`): nuvens e copas na janela aprovadas. Dois defeitos novos: quadrados escuros na coluna e nas esquadrias do laboratório à noite, e retângulo cinza na parede do consultório ([quadros](provas/acabamento-l1-defeitos.jpg)) | devolvido |
+| 31/12, 22h23 | **Perdido de verdade:** o teclado aprovado para a candidatura (P07) sumiu em `5ba54139`, quando a abertura foi trocada. O arquivo ficou no jogo sem uso | voltou em `evo/junta`: toca ao escolher o motivo, com teste |
+| 31/12, 22h31 | **A perda mais visível:** praça, orla, Aterro e entrada do Pontes se mexem só na chegada. No clique seguinte, `im_mostrar_local` põe a imagem parada por cima; da segunda visita na mesma hora em diante, nada se mexe. O mar da orla não se mexe em caminho nenhum. Lista em [perdas.tsv](visual/perdas.tsv) | com `evo/abertos`, prioridade |
+| 31/12, 22h31 | Chuva pintada que não corre no café, na casa e no sofá da Joice; jardim na chuva sem água e com sombra de sol | com `evo/acabamento` e `evo/abertos` |
+| 31/12, 22h31 | Em três perguntas de leitura da Saúde, a letra nova deixava a resposta certa sozinha no tamanho | corrigido em `evo/junta`; 27 combinações certas |
+| 31/12, 22h31 | Câmera 2.5D: 46 planos com movimento medidos depois da correção, nenhum para. 364 junções conferidas nas linhas de imagem, sem perda visual causada por junção | certo |
+| 31/12, 22h34 | **Auditoria de sistemas concluída** ([relatório](sistemas/relatorio.md), 2.817 linhas em [auditoria.tsv](sistemas/auditoria.tsv)). Nenhuma função aprovada se perdeu ao resolver conflitos nas 358 junções. Única perda: o teclado, já devolvido. Dos 383 itens parciais, 368 são gravação de voz ainda na fila; os outros estão corrigidos ou numa frente em curso | fechada; repetir na versão final |
+| 31/12, 22h38 | Janelas da noite e consultórios refeitos em `59b7b322`, sem quadrados nem retângulo ([ampliação](provas/acabamento-l1-janelas-noite.jpg)) | falta a revisão do Opus; entra depois de `evo/costura-cena` |
+| 31/12, 22h49 | **Cenário mostrado sem o nome do lugar.** Mais de vinte regras perguntam esse nome e recebem vazio: sombra na recepção da clínica (140 falas), painel do laboratório, objetos tocáveis do quarto à noite, e o plano da mesa de `scene_15`, que nunca apareceu | com `evo/nomes-fundo` |
+| 31/12, 22h49 | **Luz do lugar na roupa (P01) ficou nas seis primeiras cenas.** Na Saúde, 24 falas têm a luz e 1.210 com gente não têm. O voto dizia que a forte é a regra | com `evo/luz-gente`, todas as cenas |
+| 31/12, 22h49 | Planos que deslizam 3 segundos e param: mesa do quarto à noite (13 cenas), cabeceira, ônibus à noite, ponto de manhã, palco da mostra, oficina do Pontes | com `evo/acabamento` e `evo/abertos` |
+| 31/12, 22h46 | Túnel da Startup volta com luz laranja às 14h20 | com `evo/costura-cena`, antes de juntar |
+| 31/12, 22h48 | `audio_reacoes` falhou no lote 22 e passou três vezes seguidas sozinho: falha de tempo com o computador cheio | acompanhar no lote final |
+| 31/12, 22h57 | **Correção de dois números acima.** 1.210 falas é o que falta conferir na luz, não defeito: inclui planos de dia com luz neutra. Nas 140 falas da clínica falta a camada de sombra, mas no balcão os pés ficam fora da tela. O painel da recepção hoje depende do fundo sem nome; dar o nome sem trocar a condição apagaria a TV e o botão | avisado às duas frentes |
+| 31/12, 23h04 | As três rotas foram jogadas sozinhas até o epílogo (1.881, 2.003 e 1.875 falas), sem erro. **3.892 de 5.462 falas ainda acontecem em plano parado, e 104 das 145 janelas vistas não se mexem.** Tabela por plano em [planos.tsv](visual/planos.tsv) | com `evo/acabamento`, `evo/abertos` e `evo/ar-ladeira` |
+| 31/12, 23h04 | Luz na roupa, falas com gente: noite 171 com e 385 sem; tarde ou poente 1 com e 953 sem; de dia 2.043 sem, onde pode não faltar nada | com `evo/luz-gente`, começando pela tarde |
+| 31/12, 23h04 | Aproximações de câmera que saíram junto com trocas de texto: quatro na conversa com a supervisora (Corporativo, semana 2) e duas em `co_16b`, `co_18` e `scene_17b` | com `evo/nomes-fundo` |
+| 31/12, 23h04 | Lote dos interiores `59b7b322` devolvido: venezianas verdes entortam com o vento e sobra contorno cinza na parede do consultório ([imagem](provas/acabamento-59b-defeitos.jpg)) | com `evo/acabamento` |
+| 31/12, 23h00 | Lugares abertos continuam vivos depois do clique em `293a7fb3`, medido pela frente | entra depois de `evo/costura-cena` e dos interiores |
+| 31/12, 23h04 | A chegada não toca de novo na segunda visita do mesmo período | **decisão:** fica assim; repetir cansa, e o lugar já fica vivo sem ela |
+| 31/12, 23h07 | **Auditoria visual concluída** ([relatório](visual/relatorio.md), [70 itens](visual/auditoria.tsv)): 46 certos, 1 evoluiu, 19 parciais, 3 efeitos prontos que ninguém chama, 1 trocado por voto. Nenhum efeito aprovado sumiu por inteiro. Nos números finais, 3.860 de 5.515 falas em plano parado | repetir na versão final, com joguinhos, objetos na mão, transições e navegador |
+| 31/12, 23h10 | Sem dono até aqui: 11 telas de monitor sem conteúdo, última imagem da semana 5 da Startup, telas pretas no fim de cinco semanas, letra em 12 arquivos, três efeitos sem uso | com `evo/pontas-visuais` |
+| 31/12, 23h10 | Os quatro fundos do campo do campeonato estão parados, e o voto pedia movimento | com `evo/abertos` |
+| 31/12, 23h14 | Revisão dos interiores fechada ([relatório](acabamento/revisao-59b7b322.md)): dois impedimentos e seis achados menores. Ritmo das luzes da noite e continuidade do movimento aprovados | com `evo/acabamento` |
+| 31/12, 23h15 | **Ensaio das oito junções em sequência.** Ordem: costura-cena, relogio, pendencias, perguntas, acabamento, abertos, ar-ladeira, nomes-fundo. Seis conflitos: com relogio, `audio_voice_cues.json`, `emotes_cenas.json`, `agenda_semanal.rpy` e `st_sabado.rpy`; com nomes-fundo, `st_03_casa_sem1.rpy` e `st_07_social.rpy` | resolver à mão, mantendo os dois lados, e conferir fala, som e sinal desses arquivos |
+| 31/12, 23h33 | **Cenários com nome e aproximações devolvidos** em `bb1c2999`, `05c695cf` e `0c813ba0` ([relatório](nomes-fundo/relatorio.md), [imagens](provas/nomes-fundo-ambiente.jpg)). Três rotas até o epílogo, 4.247 falas, nenhuma com fundo sem nome. O plano da mesa do quarto aparece pela primeira vez; voltaram caneca, bilhete e dez aproximações de câmera | pronto em `evo/nomes-fundo`; falta juntar |
+| 31/12, 23h33 | 35 de 49 falas gravadas e recusadas estavam certas: o conferidor estranhava a grafia (“avó” por “vó”) | conferidor corrigido em `b5fa8539`; regravação na fila |
+| 31/12, 23h33 | Interiores: madeira presa ao vidro e 46 lugares novos em `efafd9d8` e `090125c4` | em revisão pelo Opus |
+| 31/12, 23h44 | Interiores `090125c4` devolvidos: a correção da madeira cortou a nuvem em quadrado dentro do vidro ([imagem](provas/acabamento-090-nuvem-quadrada.jpg)) em sete fundos | com `evo/acabamento`, com teste pedido |
