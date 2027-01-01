@@ -1496,6 +1496,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg sala_servidores_alerta": {
+      "music": "audio/local/music/corporativo.ogg",
+      "ambience": "audio/local/ambience/corporativo.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg saude_consultorio_noite": {
       "music": "audio/local/music/ambulatorio.ogg",
       "ambience": "audio/local/ambience/ambulatorio.ogg",

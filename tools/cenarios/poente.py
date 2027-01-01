@@ -63,6 +63,11 @@ TROCAS = (
       "cidade/torre_tarde_gente.webp": "cidade/torre_tarde_gente_dia.webp",
       "bg/profundidade/onibus_cidade_tarde.webp": "bg/profundidade/onibus_cidade_dia.webp"}, 1.45, 1.12),
     ("bg/casarao_exterior_manha.png", "bg/casarao_exterior_tarde.png", abertos(), 1.3, 1.0),
+    # Os quadros da viagem e as fachadas com gente.
+    ("bg/casarao_exterior_manha.png", "bg/casarao_exterior_tarde.png",
+     {arte: arte.rsplit(".", 1)[0] + "_poente.webp" for arte in (
+         "bg/transicao_campus.png", "bg/transicao_elevador.png", "cidade/campus_manha.webp", "cidade/torre_elevador.webp", "cidade/predio_tarde_gente.webp",
+         "cidade/republica_tarde_gente.webp", "cidade/aceleradora_gente.webp", "cidade/bandejao_gente.webp")}, 1.3, 1.0),
 )
 # Nuvem rosada que a troca deixa para trás: onde fica o céu (esquerda, alto, direita, baixo).
 CEU_DE_DIA = {

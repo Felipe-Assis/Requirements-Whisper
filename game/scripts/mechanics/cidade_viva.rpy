@@ -42,7 +42,7 @@ init python:
 
     def _cidade_nome(plano):
         # O mapa também usa artes de fora de images/cidade: o nome do arquivo serve de id.
-        return plano.rsplit("/", 1)[-1].split(".", 1)[0]
+        return plano.rsplit("/", 1)[-1].split(".", 1)[0].removesuffix("_poente")
 
     def cidade_mais_antiga(planos):
         """O primeiro nunca visto; senão, o visto há mais tempo."""

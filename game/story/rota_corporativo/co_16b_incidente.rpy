@@ -27,6 +27,10 @@ init python:
         parado = not persistent.vida_movimento or not _preferences.transitions
         return co_quadro_ligacao if parado else co_quadro_ligacao_entra
 
+# A etiqueta da câmera de segurança, sobre a sala vazia.
+image co_camera_sala = Window(Text(_("Câmera: sala dos servidores"), font=gui.interface_text_font, size=34, color="#f2f5f4"),
+    style="default", background="#0b2522d0", padding=(22, 10), xfill=False, yfill=False, pos=(48, 40), anchor=(0.0, 0.0))
+
 label co_16b_incidente:
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora", "co_solicitante")
     $ cena_dia("quinta")
@@ -51,7 +55,13 @@ label co_16b_incidente:
     $ cam25_sai()
     "{i}Ele liga para o [NOME_CO_LEGADO], põe no viva-voz e volta para a tela. A lista continua descendo.{/i}"
 
-    hide co_dev
+    # O que aparece na tela do Kauã, ainda com o som do escritório: ninguém está na sala.
+    $ cam25_corta()
+    scene bg sala_servidores_alerta
+    show co_camera_sala
+    with corte_de_plano
+    "{i}No canto da tela, a câmera da sala dos servidores: uma luz vermelha acende e apaga, e não tem ninguém lá para ver.{/i}"
+    scene bg compasso_escritorio_manha
     $ cg_mostrar("c4")
     co_dev "Eu tô com o dedo no botão de desligar o servidor! Fala alguma coisa antes que eu aperte!" id co_16b_incidente_8c249afe
     co_legado "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."

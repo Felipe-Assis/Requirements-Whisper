@@ -769,7 +769,7 @@
    "id": 82
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:48",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:52",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "tensao",
@@ -825,7 +825,7 @@
    "id": 88
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:141",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:151",
    "speaker": "co_dev",
    "character": "co_dev",
    "text": "Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?",

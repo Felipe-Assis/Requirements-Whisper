@@ -82,7 +82,7 @@ init python:
                     __("Edson já sabe") if s["avisou"] else __("Edson não sabe de nada"))
         return (__("Chave geral"), __("Desligar o servidor inteiro"),
                 __("Expulsa o invasor e todo mundo junto. A central abre às oito e precisa disso ligado."),
-                __("Ligada") if s["luz"] else __("Desligada"))
+                __("Desligada") if not s["luz"] else __("Ligada, em alerta") if s["dentro"] else __("Ligada"))
 
     def co_porta_criterios(s):
         """[(id, frase, "ok" | "falta" | "nao", motivo)]. Marcam-se sozinhos, a partir do estado."""

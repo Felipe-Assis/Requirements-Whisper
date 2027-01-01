@@ -32,7 +32,9 @@
 #                usam a prioridade invertida
 #   aleatorio    (padrão de "aleatorio:n") sorteio, 15% de chance de encerrar
 #   pular        pula todo tempo livre (prova de que nada obrigatório depende dele)
-# RW_AUTOPILOTO_MAPA=prioridade|ultima|aleatorio|pular sobrepõe o padrão.
+# RW_AUTOPILOTO_MAPA=prioridade|ultima|aleatorio|pular|ineditas sobrepõe o padrão.
+# Para ineditas, RW_AUTOPILOTO_INEDITAS aponta para a saída de cenas_sem_visita.py
+# ou uma lista de labels separados por espaços ou quebras de linha.
 #
 # Uso em testcase (ponta_a_ponta.rpy):
 #     $ autopiloto.ligar("startup", "primeira")
@@ -155,6 +157,12 @@ init 999 python in autopiloto:
         ap.relatorio = None
         ap.iniciou = False
         ap.mapa = mapa or os.environ.get("RW_AUTOPILOTO_MAPA") or _mapa_padrao(modo)
+        ap.ineditas = set()
+        ap.papo = None
+        ap.papo_feito = set()
+        if ap.mapa == "ineditas":
+            with open(os.environ["RW_AUTOPILOTO_INEDITAS"], encoding="utf-8-sig") as f:
+                ap.ineditas = set(f.read().split()).intersection(renpy.get_all_labels())
         # Estratégia "favores": só abre o mapa onde uma etapa listada está oferecida, faz essa
         # etapa e encerra. Com pausar, o piloto para depois de cada etapa de favor concluída.
         ap.favores = list(favores)
@@ -312,6 +320,7 @@ init 999 python in autopiloto:
     def _label_callback(label, abnormal):
         if ap.ativo and not label.startswith("_"):
             ap.labels.append(label)
+            ap.ineditas.discard(label)
 
     config.label_callbacks.append(_label_callback)
 
@@ -427,6 +436,8 @@ init 999 python in autopiloto:
 
         # Menu final do epílogo: fim do percurso.
         if any(c.startswith("Encerrar") for c in captions) and any("créditos" in c for c in captions):
+            if "creditos_finais" in ap.ineditas:
+                return next(n for n in validos if "créditos" in captions[n])
             _finalizar("ok")
             return None
 
@@ -440,6 +451,25 @@ init 999 python in autopiloto:
             for n in validos:
                 if trecho in captions[n]:
                     return n
+
+        if ap.mapa == "ineditas":
+            preferir = ["Aceitar este favor", "Quero ver se dá pra marcar", "Aceitar a lembrança",
+                        "Aceitar combinar uma visita", "Trocar contato com", "Vou brincar!", "Vim brincar.",
+                        "Ajudo. Futebol", "Pode usar meu nome"]
+            if "scene_18_2_codificacao_final" in ap.ineditas:
+                preferir += ["Tentar uma solução super inovadora", "Deixar para finalizar pela manhã"]
+            if "vo_conversa_corporativo_dia" in ap.ineditas:
+                preferir.append("Eu pergunto pra quem abriu")
+            if any(l.startswith("gente_opiniao_") for l in ap.ineditas):
+                preferir.extend(["Pedir uma opinião", "Parar para conversar"])
+            if "encontro_joice" in ap.ineditas or any(l.startswith("namoro_") for l in ap.ineditas):
+                preferir.extend(["para um encontro", "Quero namorar você.", "Emprestar a caneta"])
+            elif "encontro_adiar" in ap.ineditas:
+                preferir.append("Deixar para outra hora")
+            for trecho in preferir:
+                for n in validos:
+                    if trecho in captions[n]:
+                        return n
 
         # Entre as opções menos tentadas neste menu, escolhe conforme o modo.
         tentadas = ap.tentadas.setdefault(chave, {})
@@ -556,6 +586,59 @@ init 999 python in autopiloto:
 
     # ---------------- contatos e chat ----------------
 
+    def _abrir_papo():
+        if not (store.item_celular and store.inventory_enabled and renpy.get_screen("say")
+                and not renpy.get_screen("choice") and not store.ligacao_ocupado()):
+            return False
+        if "ligacao_de_volta" in ap.ineditas and store.vo_pode_ligar():
+            cid = "vo"
+        elif ("jogos_papo_partida" in ap.ineditas and store.chat_roteiro_acessivel("joice")
+              and any(o["assunto_id"] == "recado_jogos_joice" and o["id"] in ("bora", "baixar")
+                      for o in store.chat_roteiro_opcoes("joice"))):
+            cid = "joice"
+        else:
+            return False
+        botao = renpy.get_widget("inventory_button", "hud_mochila")
+        if cid in ap.papo_feito or botao is None:
+            return False
+        ap.papo_feito.add(cid)
+        ap.papo = cid
+        renpy.run(botao.action)
+        return True
+
+    def _papo():
+        # Só conduz o menu que o próprio piloto abriu, pelos botões da mochila.
+        if renpy.get_screen("inventory_screen"):
+            renpy.run(renpy.get_widget("inventory_screen", "inv_celular").action)
+        elif renpy.get_screen("celular_inicio"):
+            renpy.end_interaction(("app", "papo") if ap.papo else "guardar")
+        elif renpy.get_screen("app_papo"):
+            cid = ap.papo
+            if cid and renpy.get_widget("app_papo", "papo_" + cid) and store.chat_contato_disponivel(cid):
+                ap.chats.append({"contato": cid, "label": _label_atual()})
+                renpy.end_interaction(("conversa", cid))
+            else:
+                ap.papo = ""
+                renpy.end_interaction(True)
+        elif renpy.get_screen("chat_with_backend"):
+            if store.chat_roteiro_pendente(store.amigo_selecionado):
+                return
+            cid, ap.papo = ap.papo, ""
+            if cid == "vo" and renpy.get_widget("chat_with_backend", "chat_ligar"):
+                renpy.end_interaction(("ligar", "vo_s3"))
+            elif cid == "joice":
+                botao = (renpy.get_widget("chat_with_backend", "chat_escolha_bora")
+                         or renpy.get_widget("chat_with_backend", "chat_escolha_baixar"))
+                if botao:
+                    renpy.run(botao.action)
+                else:
+                    renpy.end_interaction(True)
+            else:
+                renpy.end_interaction(True)
+        else:
+            return False
+        return True
+
     def _botoes_contato():
         scr = renpy.get_screen("contacts_screen")
         achados = []
@@ -605,12 +688,96 @@ init 999 python in autopiloto:
 
     # ---------------- tempo livre ----------------
 
+    def _destinos(op, agenda):
+        acao, alvo = op["acao"], op["alvo"]
+        if acao == "favor":
+            return [store.favor_alvo(alvo)["label"]]
+        if acao == "convivencia":
+            encontro = agenda[alvo]
+            nome = encontro["label"]
+            if encontro.get("retomada"):
+                nome = "gente_retomada"
+            elif alvo in store.convivencia_memoria and renpy.has_label(nome + "_reabertura"):
+                nome += "_reabertura"
+            nomes = [nome, store.gente_recado(encontro["cid"])]
+            opiniao = store.gente_opiniao(encontro["cid"])
+            if opiniao:
+                nomes.append(opiniao[1])
+            elif alvo == "primos_bandejao":
+                # A opinião de Ítalo só aparece depois de entrar no bandejão.
+                nomes.append("gente_opiniao_italo")
+            if alvo in ("ivo_praca", "joana_cafe"):
+                pessoa = alvo.split("_")[0]
+                nomes.extend(["jogos_papo_" + pessoa, "jogos_recado_" + pessoa])
+            return nomes
+        if acao == "conversar" and alvo == "joice":
+            return ["joice_semana_%d" % store.im_semana_atual]
+        if acao == "visita_publica" and alvo == "favor_ladeira_largo":
+            volta = store.ladeira_proxima_volta()
+            if volta and store.ladeira_com_aline(store._im_minutos_do_dia() + op["min_desloc"]):
+                return ["ladeira_volta_%d" % volta]
+            return ["ladeira_encontro_" + str(store.ladeira_visitante())]
+        nomes = [store.im_label_conteudo(dict(op, sem_jogo=True))]
+        if acao == "descansar" and store.jogos_pausa_pode(op):
+            nomes.append(store.jogos_colega_da_pausa())
+        if nomes[0] == "im_saude_s7_conversar_doutora_1":
+            nomes.append("jogos_papo_michelle")
+        if nomes[0] == "im_corporativo_s7_conversar_co_qualidade":
+            nomes.append("jogos_papo_ingrid")
+        if acao == "observar":
+            nomes.extend("im_%s_retorno_%s" % (ap.rota, c.split("_")[-1])
+                         for c in store.npc_retornos_no_local(op["poi"]))
+        if nomes[0] == "im_saude_conversar_" + alvo:
+            nomes.append(store.saude_fio(alvo))
+        return nomes
+
+    def _preferir_ineditas(sem):
+        agenda = store.convivencia_agenda()
+        opcoes = []
+        for op in store.im_opcoes(sem):
+            acao, alvo = op["acao"], op["alvo"]
+            if [sem, op["poi"], acao, alvo] in ap.mapa_escolhas:
+                continue
+            destinos = _destinos(op, agenda)
+            # O favor tem uma só entrada para várias etapas. Depois da primeira,
+            # ainda pode haver cenas inéditas no mesmo arquivo.
+            peso = 0
+            if ap.ineditas.intersection(destinos):
+                peso = 3
+            elif acao == "favor":
+                arquivo = renpy.game.script.lookup(destinos[0]).filename
+                if any(renpy.game.script.lookup(l).filename == arquivo for l in ap.ineditas):
+                    peso = 2
+                elif any(e["label"] in ap.ineditas and e.get("favor") == alvo.split(":")[0]
+                         for e in store.CONVIVENCIA_ENCONTROS.values()):
+                    peso = 1
+            elif acao == "conversar" and alvo == "joice" and any(
+                    l.startswith(("namoro_", "encontro_", "joice_", "pagina_joice_")) for l in ap.ineditas):
+                peso = 2
+            elif acao == "mentoria" and any(l.startswith("im_%s_mentoria_" % ap.rota) for l in ap.ineditas):
+                peso = 3
+            elif (acao == "conversar" and ap.rota == "saude" and store.saude_conversas(alvo) < 2
+                  and any(l.startswith("im_saude_fio_%s_" % alvo) for l in ap.ineditas)):
+                peso = 2
+            if peso:
+                opcoes.append((peso, op))
+        if not opcoes:
+            return None
+        melhor = max(p for p, op in opcoes)
+        return ap.rng.choice([op for p, op in opcoes if p == melhor])
+
     def _escolher_mapa():
         sem = store.im_semana_atual
         ap.voltas_mapa[sem] = ap.voltas_mapa.get(sem, 0) + 1
         if ap.voltas_mapa[sem] > LIMITE_VOLTAS_MAPA:
             _erro("laco", "mapa da semana %s aberto %d vezes" % (sem, ap.voltas_mapa[sem]))
             return "encerrar"
+        if ap.mapa == "ineditas":
+            escolha = _preferir_ineditas(sem)
+            if escolha is None:
+                return "encerrar"
+            ap.mapa_escolhas.append([sem, escolha["poi"], escolha["acao"], escolha["alvo"]])
+            return escolha["valor"]
         if ap.mapa == "favores":
             ofertados = _favores_ofertados(sem)
             if not ofertados:
@@ -726,6 +893,8 @@ init 999 python in autopiloto:
         except Exception as e:
             rel["tempo_livre_erro"] = repr(e)
         ap.relatorio = rel
+        if ap.mapa == "ineditas":
+            rel["cenas_pendentes"] = sorted(ap.ineditas)
         destino = os.environ.get("RW_AUTOPILOTO_RELATORIO")
         if destino:
             with open(destino, "w", encoding="utf-8") as f:
@@ -834,7 +1003,7 @@ init 999 python in autopiloto:
             return
 
         # Não interfere em menus do jogo (Preferências, Mochila) abertos à mão.
-        if renpy.context()._menu:
+        if renpy.context()._menu and ap.papo is None:
             return
 
         ap.interacoes += 1
@@ -843,6 +1012,14 @@ init 999 python in autopiloto:
             _finalizar("limite de interações")
             return
 
+        if ap.mapa == "ineditas":
+            if renpy.context()._menu:
+                if _papo():
+                    return
+            else:
+                ap.papo = None
+                if _abrir_papo():
+                    return
         if ap.celular_joice:
             _conversar_com_joice()
 
@@ -955,7 +1132,7 @@ init 999 python in autopiloto:
             # "ultima" deixa com a equipe; "primeira" joga bem; os sorteios seguem só a ajuda.
             _tela("co_porta_tela")
             valor = "equipe"
-            if ap.modo != "ultima":
+            if ap.modo != "ultima" and "co_16b_contencao" not in ap.ineditas:
                 store.co_porta_comecar()
                 if ap.modo == "primeira":
                     for pos in ({"jorge": "agenda", "kaua": "registro"}, {"kaua": "senhas"}, {"kaua": "senhas", "jorge": "telefone"}):
@@ -969,7 +1146,7 @@ init 999 python in autopiloto:
             # Mesma divisão: "ultima" não joga; os outros vão até o fim pela ajuda.
             _tela("mj_tela")
             valor = "equipe"
-            if ap.modo != "ultima":
+            if ap.modo != "ultima" and not ap.ineditas.intersection(("scene_17b_teste_contado", "st_16b_teste_contado")):
                 store.mj_comecar(store.mj_jogo)
                 while not store.mj_pronta(store.mj_jogo):
                     store.mj_ajudar(store.mj_jogo)
@@ -1005,6 +1182,13 @@ init 999 python in autopiloto:
         elif any(renpy.get_screen(t) for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "joice_tintas_tela")):
             # Os jogos têm suíte própria; aqui conta só a passagem pela tela.
             _tela(next(t for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "joice_tintas_tela") if renpy.get_screen(t)))
+        elif renpy.get_screen("ladeira_chao"):
+            _tela("ladeira_chao")
+            tela = renpy.get_screen("ladeira_chao").scope
+            valor = store.ladeira_jogada(tela["tipo"], tela["escolha"], tela["passo"])[2][0][0]
+        elif renpy.get_screen("copa_site"):
+            _tela("copa_site")
+            valor = store.rw_percursos.comando_copa()
         elif renpy.get_screen("ladeira_camera"):
             _tela("ladeira_camera")
         elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
@@ -1045,6 +1229,10 @@ init 999 python in autopiloto:
             # O mesmo retorno de Atender e de "Agora não".
             _tela("ligacao_tocando")
             valor = ap.modo != "ultima"
+            lid = renpy.get_screen("ligacao_tocando").scope["lid"]
+            if ((lid == "rafa_s5" and "ligacao_rafa_s5_subiu" in ap.ineditas)
+                    or (lid == "vo_s3" and "ligacao_de_volta" in ap.ineditas)):
+                valor = False
         elif any(renpy.get_screen(t) for t in ("rafa_granago", "rafa_linha_notebook", "outra_vaga_byebyefumo", "outra_vaga_compasso")):
             _tela(next(t for t in ("rafa_granago", "rafa_linha_notebook", "outra_vaga_byebyefumo", "outra_vaga_compasso") if renpy.get_screen(t)))
         elif renpy.get_screen("im_abertura_cartao"):
