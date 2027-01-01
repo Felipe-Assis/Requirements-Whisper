@@ -117,13 +117,13 @@ init 2 python:
 
     # O cartaz de cada vaga no mural: foto, quem assina e a frase curta.
     VAGAS_CARTAZ = {
-        "saude": {"foto": "bg saude_recepcao_dia", "nome": _("ByeByeFumo"), "quem": _("Instituto de Saúde Respiratória"),
+        "saude": {"foto": "images/bg/fachada_instituto_manha.png", "nome": _("ByeByeFumo"), "quem": _("Instituto de Saúde Respiratória"),
                   "titulo": _("Desenvolver um sistema web para a saúde"),
                   "pergunta": _("O que uma equipe precisa entender do atendimento antes de programar?")},
         "startup": {"foto": "images/bg/casarao_exterior_manha.png", "nome": _("GranaGo"), "quem": _("Startup, quatro pessoas no time"),
                     "titulo": _("Desenvolver um aplicativo de gastos"),
                     "pergunta": _("O que faz um estudante confiar no controle dos próprios gastos?")},
-        "corporativo": {"foto": "bg torre_reuniao_dia", "nome": _("Grupo Vértice"), "quem": _("SGC e Compasso"),
+        "corporativo": {"foto": "images/bg/torre_vertice_exterior_manha.png", "nome": _("Grupo Vértice"), "quem": _("SGC e Compasso"),
                         "titulo": _("Manter sistemas legados em uma grande empresa"),
                         "pergunta": _("Como mudar um sistema de 2008 sem apagar o que quem o usa já sabe?")},
     }
@@ -210,45 +210,43 @@ screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
                 transclude
 
 
-# Um cartaz do mural, no papel de quem escreveu. `lendo` troca a chamada pela lista do que se faz.
+# Um cartaz do mural. Os três têm a mesma estrutura, para nenhum puxar a escolha: só a faixa muda de cor.
+# `lendo` troca a chamada pela lista do que se faz.
 screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False):
     $ v = VAGAS_CARTAZ[rota]
     $ dados = portal_vaga(rota)
-    $ papel, letra, forte, barra = {"saude": ("#ffffff", "#1d2a30", "#173b74", "#2563eb"), "startup": ("#5b3bc4", "#ffffff", "#ffffff", "#c9f27a"),
-                                    "corporativo": ("#ffffff", "#2b2230", "#42283f", "#42283f")}[rota]
+    $ letra = "#1d2a30"
+    $ forte = {"saude": "#1f56b0", "startup": "#5b3bc4", "corporativo": "#7d3350"}[rota]
     $ marca = vagas_marca(rota)
-    $ mini = Transform(Image(dados["marca"], optimize_bounds=False), xysize=(62, 62), fit="contain")
+    $ mini = Transform(Image(dados["marca"], optimize_bounds=False), xysize=(54, 54), fit="contain")
     fixed:
         xysize (larg, alto)
         frame:
             style "empty"
-            background Solid(papel)
+            background Solid("#ffffff")
             xysize (larg, alto)
             vbox:
-                if rota == "saude":
-                    add vagas_foto(rota, larg, 118 if lendo else 180)
                 frame:
                     style "empty"
-                    background Solid("#c9f27a" if rota == "startup" else papel)
-                    padding (24, 24 if rota != "saude" else 12, 20, 10)
+                    background Solid(forte)
+                    padding (24, 22, 20, 12)
                     xfill True
                     hbox:
                         spacing 14
-                        add mini yalign .5
+                        # As marcas têm cor própria e sumiriam na faixa.
+                        fixed:
+                            xysize (66, 66)
+                            yalign .5
+                            add Solid("#ffffff")
+                            add mini align (.5, .5)
                         vbox:
                             yalign .5
-                            text v["nome"] style "app_t" size 28 bold True color ("#241b3d" if rota == "startup" else letra)
-                            text v["quem"] style "app_t" size 22 color ("#241b3d" if rota == "startup" else letra) layout "nobreak" at app_aperta(.8)
-                if rota == "corporativo":
-                    add Solid("#42283f") xysize (larg - 48, 2) xpos 24
-                    null height 3
-                    add Solid("#42283f") xysize (larg - 48, 2) xpos 24
-                    null height 8
-                if rota != "saude":
-                    add vagas_foto(rota, larg if rota == "startup" else larg - 48, 100 if lendo else 160) xpos (0 if rota == "startup" else 24)
+                            text v["nome"] style "app_t" size 28 bold True color "#ffffff"
+                            text v["quem"] style "app_t" size 22 color "#ffffff" layout "nobreak" at app_aperta(.8)
+                add vagas_foto(rota, larg, 100 if lendo else 160)
                 viewport:
                     id ("vaga_texto_" + wid)
-                    xysize (larg - 12, alto - (374 if rota == "saude" else 352) - (12 if rota == "corporativo" else 0) + (30 if lendo else 0))
+                    xysize (larg - 12, alto - 352 + (30 if lendo else 0))
                     mousewheel True
                     draggable True
                     # Só o cartaz aberto ouve o teclado. No fim do texto, as setas voltam a mudar o foco.
@@ -275,7 +273,7 @@ screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False
                                 text v["pergunta"] style "app_t" size app_tam(23) color letra
         frame:
             style "empty"
-            background Solid("#ffd45e" if rota == "startup" else "#eef0e2")
+            background Solid("#eef0e2")
             padding (12, 4)
             pos (24, alto - 122)
             text _("Estágio com bolsa") style "app_t" size 22 bold True color "#1d2a30"

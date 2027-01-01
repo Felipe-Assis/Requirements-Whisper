@@ -193,7 +193,7 @@
     "text": "Eu estudo roupa, mas acabo reparando em tudo, até em cadeira bonita que dá dor nas costas.",
     "reaction": "risadinha",
     "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
-    "source": "game/story/joice.rpy:62"
+    "source": "game/story/joice.rpy:63"
   },
   {
     "character": "favor_nara",
@@ -655,21 +655,21 @@
     "text": "Claro. O lápis tá aqui pra essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:186"
+    "source": "game/story/joice.rpy:187"
   },
   {
     "character": "joice",
     "text": "Tá bom. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:325"
+    "source": "game/story/joice.rpy:326"
   },
   {
     "character": "joice",
     "text": "Eu também gosto. Até olhar folha fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:497"
+    "source": "game/story/joice.rpy:498"
   },
   {
     "character": "favor_nina",
@@ -1456,7 +1456,7 @@
     "text": "Ah, antes que eu esqueça: sua caneta! Guardei num bolso separado, pra ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
-    "source": "game/story/joice.rpy:76",
+    "source": "game/story/joice.rpy:77",
     "curation": "e7-20261114"
   },
   {
@@ -1464,7 +1464,7 @@
     "text": "Aquela ali parece uma bolsa que eu ia ter vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:378",
+    "source": "game/story/joice.rpy:379",
     "curation": "e7-20261114"
   },
   {

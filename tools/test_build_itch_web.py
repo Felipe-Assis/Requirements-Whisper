@@ -1,9 +1,11 @@
 """Verifica o cache, os limites e os recursos do pacote web."""
+import subprocess
 import importlib.util
 import io
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 import warnings
@@ -14,6 +16,8 @@ import numpy as np
 from PIL import Image
 
 
+# build-itch-web.py importa o web_retoma.py, que fica ao lado dele.
+sys.path.insert(0, str(Path(__file__).parent))
 spec = importlib.util.spec_from_file_location('build_itch_web', Path(__file__).with_name('build-itch-web.py'))
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
@@ -146,8 +150,65 @@ class WebPackageTest(unittest.TestCase):
             build.compact_image(path)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_page_script_keeps_the_resume_and_adds_the_phone_view(self):
+        from web_retoma import CARREGADOR, FIM, INICIO
+        with tempfile.TemporaryDirectory() as directory:
+            old, new = Path(directory) / 'web.zip', Path(directory) / 'novo.zip'
+            with zipfile.ZipFile(old, 'w') as archive:
+                archive.writestr('renpy-pre.js', 'antes();\n' + INICIO + '    velho\n    }\n\n' + FIM + '    }\n')
+                archive.writestr('game.zip', b'jogo')
+            build.corrige_pacote(old, new)
+            with zipfile.ZipFile(new) as archive:
+                page = archive.read('renpy-pre.js').decode('utf-8')
+                self.assertEqual(archive.read('game.zip'), b'jogo')
+            self.assertNotIn('velho', page)
+            self.assertEqual(page.count(CARREGADOR), 1)
+            self.assertEqual(page.count('window.celularPe = function'), 1)
+            # O jogo procura a função pelo nome.
+            game = (Path(build.__file__).parents[1] / 'game/logic/celular_pe.rpy').read_text(encoding='utf-8')
+            self.assertIn('window.celularPe && celularPe(', game)
+
 
 class SoundTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'o carregador roda em JavaScript')
+    def test_resumed_download_never_joins_different_files(self):
+        from web_retoma import CARREGADOR
+        # Cada resposta: [status, versão, início, fim]. Fim menor que o arquivo é conexão que caiu.
+        casos = {
+            'retoma de onde parou': ([[200, 'A', 0, 4], [206, 'A', 4, 10]], 'AAAAAAAAAA', [None, 4]),
+            'arquivo trocado no meio': ([[200, 'A', 0, 4], [206, 'B', 4, 8], [200, 'B', 0, 8]], 'BBBBBBBB', [None, 4, None]),
+            'trecho mais longe que o arquivo novo': ([[200, 'A', 0, 9], [416, 'B', 0, 0], [200, 'B', 0, 8]], 'BBBBBBBB', [None, 9, None]),
+            'servidor sem retomada e arquivo menor': ([[200, 'A', 0, 9], [200, 'B', 0, 8]], 'BBBBBBBB', [None, 9]),
+            'trecho que começa no lugar errado': ([[200, 'A', 0, 4], [206, 'A', 2, 10], [200, 'A', 0, 10]], 'AAAAAAAAAA', [None, 4, None]),
+            'arquivo sem identidade': ([[200, '', 0, 4], [200, '', 0, 10]], '----------', [None, None]),
+            'queda sempre no mesmo ponto': ([[200, '', 0, 4]] * 30, None, [None] * 8),
+        }
+        codigo = """
+            const [respostas] = JSON.parse(process.argv[1]); const tamanho = { A: 10, B: 8, '': 10 };
+            const window = { gameZipURL: 'game.zip' }, pedidos = []; let disco = [], erro = null;
+            let gameZipSize = 0, gameZipDownloaded = 0;
+            const FS = { open() { disco = []; return 1; }, close() {}, write(f, v, i, n, onde) { for (let k = 0; k < n; k++) disco[onde + k] = v[k]; } };
+            const updateDownloadProgress = () => {}, printMessage = () => {}, reportError = m => { erro = m; };
+            console.warn = () => {};
+            const relogio = setTimeout; setTimeout = (f, ms) => relogio(f, ms >= 30000 ? ms : 0);
+            async function fetch(url, { headers }) {
+                pedidos.push(headers ? parseInt(headers.Range.slice(6)) : null);
+                const [status, versao, de, ate] = respostas.shift(), total = tamanho[versao];
+                const cabecalho = { ETag: versao || null, 'Content-Length': total - de, 'Content-Range': status == 206 ? `bytes ${de}-${total - 1}/${total}` : null };
+                let parte = 0;
+                return { status, ok: status < 300, statusText: '', headers: { get: n => cabecalho[n] ?? null }, body: { getReader: () => ({ async read() {
+                    if (!parte++) return { done: false, value: Array(ate - de).fill(versao || '-') };
+                    if (ate < total) throw new Error('caiu');
+                    return { done: true };
+                } }) } };
+            }
+        """ + CARREGADOR + "loadGameZip().then(() => { console.log(JSON.stringify([erro ? null : disco.join(''), pedidos])); process.exit(0); });"
+        for nome, (respostas, arquivo, pedidos) in casos.items():
+            with self.subTest(nome):
+                saida = subprocess.run(['node', '-e', codigo, json.dumps([respostas])], capture_output=True, text=True, encoding='utf-8', timeout=30)
+                self.assertEqual('', saida.stderr)
+                self.assertEqual([arquivo, pedidos], json.loads(saida.stdout))
+
     @unittest.skipUnless(importlib.util.find_spec('soundfile'), 'Precisa do soundfile; veja docs/itch-release.md.')
     def test_sounds_keep_name_rate_channels_and_length(self):
         import soundfile

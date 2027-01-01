@@ -333,11 +333,18 @@ testsuite evo_aplicativos:
         pause 0.2
         click id rw_apl_toque
         pause 0.1
+        # No toque a planilha é mais alta: o teclado fica abaixo, a um gesto de rolagem.
         if eval rw_apl_id == "contas":
             click id "contas_B4"
             pause 0.1
+            if eval renpy.variant("touch"):
+                scroll amount 20 id "contas_rolagem"
+                pause 0.1
             click id "contas_abrir_teclado"
             pause 0.1
+            if eval renpy.variant("touch"):
+                scroll amount 20 id "contas_rolagem"
+                pause 0.1
             click id "contas_tecla_6"
             click id "contas_tecla_5"
             click id "contas_lancar"
@@ -658,12 +665,12 @@ testsuite evo_aplicativos:
         assert not id "contas_trava"
         click id "contas_B4"
         pause 0.1
-        if eval maior:
+        if eval maior or renpy.variant("touch"):
             scroll amount 20 id "contas_rolagem"
             pause 0.1
         click id "contas_abrir_teclado"
         pause 0.1
-        if eval maior:
+        if eval maior or renpy.variant("touch"):
             scroll amount 20 id "contas_rolagem"
             pause 0.1
         click id "contas_tecla_6"

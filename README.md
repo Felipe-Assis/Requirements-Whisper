@@ -11,7 +11,7 @@ Você passa oito semanas em um estágio de software no Rio de Janeiro, da primei
 Suas escolhas mudam as amizades, o projeto e o final. Os textos estão em português brasileiro e inglês.
 As vozes opcionais são em português brasileiro.
 
-A versão declarada no código é **2.0.0**. Joice acompanha as três histórias.
+A versão declarada no código é **2.0.1**. Joice acompanha as três histórias.
 Entre um compromisso e outro, você pode conversar pelo Papo, explorar a cidade e fazer favores.
 No epílogo, dá para rever o estágio no quarto e tentar outra vaga.
 

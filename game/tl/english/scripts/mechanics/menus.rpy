@@ -247,3 +247,19 @@
     # game/scripts/mechanics/menus.rpy:287
     old "As transições estão desligadas, e por isso o cenário fica parado."
     new "Transitions are off, so the scenery stays still."
+
+    # game/scripts/mechanics/menus.rpy:233
+    old "Smartphone do jogo em pé"
+    new "In-game phone, held upright"
+
+    # game/scripts/mechanics/menus.rpy:233
+    old "Ele cresce quando o seu está em pé."
+    new "It grows when yours is upright."
+
+    # game/scripts/mechanics/menus.rpy:234
+    old "Automático"
+    new "Automatic"
+
+    # game/scripts/mechanics/menus.rpy:234
+    old "Quando eu pedir"
+    new "When I ask"

@@ -200,6 +200,8 @@ screen chat_opcao(rotulo, acao, wid, tam):
         background rw_placa("#ffffff", cel_cor())
         padding (18, 11)
         xsize 560
+        if renpy.variant("touch"):
+            yminimum 112
         id wid
         action acao
         text chat_valor_junto(rotulo) style "cel_folha_botao_text" size tam xalign 0.0 text_align 0.0 substitute False
@@ -211,7 +213,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
-    $ tam = 28 if maior else 23
+    $ toque = renpy.variant("touch")
+    $ tam = (34 if maior else 31) if toque else (28 if maior else 23)
     $ grupo = chat_contato_ativo in CEL_GRUPOS
     # Saves com o chat aberto podem conservar o caminho antigo no argumento.
     $ retrato_atual = AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait", char_image)
@@ -231,11 +234,11 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
         if not papo_sem_hora:
             use celular_hora()
         hbox:
-            pos (12, 42)
+            pos ((0, 38) if toque else (12, 42))
             spacing 12
             button:
                 style "cel_voltar"
-                padding (8, 24)
+                padding ((36, 36) if toque else (8, 24))
                 yalign 0.5
                 id "chat_fechar"
                 alt _("Fechar a conversa")
@@ -256,7 +259,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 null width 10
             vbox:
                 yalign 0.5
-                xmaximum (516 if grupo else 398)
+                xmaximum ((516 if grupo else 398) - (44 if toque else 0))
                 text "[char_name]" style "cel_texto" size (34 if maior else 30) bold True
                 text chat_status() style "cel_texto" size (24 if maior else 20) id "chat_status_contato" substitute False
 
@@ -309,8 +312,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 id "chat_respostas"
                 background chat_fundo_respostas()
                 xsize 612
-                ymaximum 430
-                padding (22, 14, 14, 28)
+                ymaximum (514 if toque else 430)
+                padding (22, 8 if toque else 14, 14, 28)
                 vbox:
                     spacing 10
                     if grupo:

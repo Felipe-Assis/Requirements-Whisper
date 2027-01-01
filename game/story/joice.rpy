@@ -14,6 +14,9 @@ label joice_apresentacao:
             joice "(mensagem) vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
             $ recados_entregar("joice_candidaturas")
             $ conversa_ler("joice")
+            # O cartão ocupa o lugar das respostas: sai antes do menu.
+            hide screen joice_mensagem_abertura
+            with dissolve
             menu (tipo="conversa"):
                 "O que você responde a Joice?"
                 "Mandar um coração":
@@ -22,8 +25,6 @@ label joice_apresentacao:
                     $ papo_responder("joice", "joice_candidaturas:eu", _("Bora! Depois te conto como foi"))
                 "Guardar e responder mais tarde":
                     pass
-            hide screen joice_mensagem_abertura
-            with dissolve
         "Responder depois e continuar procurando as vagas":
             $ recados_entregar("joice_candidaturas")
             "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}"
