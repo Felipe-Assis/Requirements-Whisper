@@ -59,7 +59,7 @@ init python:
         if not noite:
             itens.append(RwBrilho(LADEIRA_AR + "balcao_vidro.webp", (1.0, .86, .66, .22) if luz else (1.0, .98, .90, .26), caixa=(580, 380, 1630, 580), **k))
         itens.append(RwSoltas({"luzinhas": [(794, 208, 34), (1084, 206, 30), (1394, 198, 34)]} if noite else
-            {"petalas": (1760, 20, 1900, 150, 980), "tamanho": 1.9}, noite, **k))
+            {"petalas": (1730, 20, 1860, 150, 980), "tamanho": 1.9}, noite, **k))
         return Fixed(*itens)
 
     LADEIRA_AR = "images/planos_g2/ladeira/ar/"

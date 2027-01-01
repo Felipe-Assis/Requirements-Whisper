@@ -1,6 +1,6 @@
 """Máscaras de vento, sombra e luz da Rua da Ladeira (game/images/planos_g2/ladeira/ar).
 
-Uso: python tools/movimento/ladeira.py [largo pipa laje janela balcao rente]
+Uso: python tools/movimento/ladeira.py [largo pipa laje janela balcao rente sala]
 A arte não é tocada. Cada camada que se mexe ganha até três imagens do tamanho do retângulo dela:
   _vento    r = quanto balança, g = fase (acima de .94 é pano pendurado; de .90 a .94, toldo), b = claridade: de dia, da sombra de folha;
             de noite, o grupo da janela que acende e apaga (1 = lâmpada);
@@ -21,11 +21,12 @@ ARTE = RAIZ / "game/images/planos_g2"
 SAIDA = ARTE / "ladeira/ar"
 TRES = np.ones((3, 3), np.uint8)
 DIA, TARDE, NOITE = "", "_dourada", "_noite"
-LUZES = {"pipa": (DIA, TARDE), "largo": (DIA, TARDE, NOITE), "laje": (DIA, TARDE), "janela": (DIA, TARDE, NOITE), "balcao": (DIA, TARDE, NOITE), "rente": (DIA, TARDE)}
+LUZES = {"pipa": (DIA, TARDE), "largo": (DIA, TARDE, NOITE), "laje": (DIA, TARDE), "janela": (DIA, TARDE, NOITE), "balcao": (DIA, TARDE, NOITE), "rente": (DIA, TARDE),
+         "sala": (DIA, NOITE)}
 
 
 def le(nome):
-    a = cv2.imdecode(np.frombuffer((ARTE / (nome + ".webp")).read_bytes(), np.uint8), cv2.IMREAD_UNCHANGED)
+    a = cv2.imdecode(np.frombuffer((ARTE / (nome if "." in nome[-5:] else nome + ".webp")).read_bytes(), np.uint8), cv2.IMREAD_UNCHANGED)
     return a if a.shape[2] == 4 else np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])
 
 
@@ -175,9 +176,9 @@ def peso_folha(folha, arte, forca):
     return peso_de(folha, forca, 6) * np.clip((longe - 1.5) / max(8, 70 * forca), 0, 1)
 
 
-def panos(arte, caixas, forca, presa):
+def panos(arte, caixas, forca, presa, contorno=True):
     """Roupa no varal. Os dois primeiros pontos de cada polígono são a beira de cima. Dali até "presa" pixels abaixo ela não
-    se mexe, e por isso fio e pregador ficam inteiros. Devolve recorte e peso."""
+    se mexe, e por isso fio e pregador ficam inteiros. contorno: procura o risco preto em volta. Devolve recorte e peso."""
     solta, peso = np.zeros(arte.shape[:2], np.uint8), np.zeros(arte.shape[:2])
     y, x = np.mgrid[0:arte.shape[0], 0:arte.shape[1]]
     for poligono in caixas:
@@ -186,12 +187,18 @@ def panos(arte, caixas, forca, presa):
         m = area(arte.shape, poligono)
         # O contorno preto vai junto: o que ficasse apareceria riscado na parede.
         preto = (arte[..., 3] > 127) & (arte[..., :3].max(2) < 100) & (cv2.dilate(m, np.ones((11, 11), np.uint8)) > 0)
-        m = np.where(desce > 0, cv2.dilate(m | np.where(preto, 255, 0).astype(np.uint8), TRES), 0).astype(np.uint8)
+        m = np.where(desce > 0, cv2.dilate(m | np.where(preto & contorno, 255, 0).astype(np.uint8), TRES), 0).astype(np.uint8)
         alto = max(p[1] for p in poligono) - min(ya, yb) - presa
         solta |= m
         largo = cv2.dilate(m, np.ones((61, 61), np.uint8)) > 0
         peso = np.maximum(peso, np.where(largo, np.maximum(np.clip(desce / alto, 0, 1.1) * forca * 255, 4), 0))
     return solta, peso
+
+
+def longe_de(m, alcance):
+    """De 0, em cima da máscara, a 1, "alcance" pixels depois."""
+    d = np.clip(cv2.distanceTransform(255 - m, cv2.DIST_L2, 5) / alcance, 0, 1)
+    return d * d * (3 - 2 * d)
 
 
 def encaixe(m):
@@ -287,7 +294,7 @@ def largo(luzes=("", "_dourada", "_noite")):
         resto &= area(forma, [(84, 126), (180, 222), (205, 215), (205, 92), (130, 60)]) > 0
         fura |= cv2.dilate((resto * 255).astype(np.uint8), np.ones((5, 5), np.uint8))
         h, s, v = cv2.split(cv2.cvtColor(muro[..., :3], cv2.COLOR_BGR2HSV))
-        flores = verde(muro, ilha=120) & area(forma, [(1215, 318), (1409, 318), (1409, 530), (1330, 530), (1300, 455), (1215, 440)])
+        flores = verde(le("ladeira/muro"), ilha=120) & area(forma, [(1215, 318), (1409, 318), (1409, 530), (1330, 530), (1300, 455), (1215, 440)])
         flores = cv2.morphologyEx(cv2.copyMakeBorder(flores, 20, 20, 20, 20, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE,
                                   cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))[20:-20, 20:-20] & opaco
         lona = area(forma, [(968, 545), (1284, 480), (1287, 492), (1262, 512), (1250, 545), (968, 572)])
@@ -297,7 +304,7 @@ def largo(luzes=("", "_dourada", "_noite")):
         barra = np.clip((y - (571 - (x - 968) * .212) + 34) / 30, 0, 1)
         toldo[barra == 0] = 0
         pe = np.hypot(x - 1385, y - 470)
-        peso = peso_folha(flores, muro, .26) * np.clip(pe / 150, .1, 1)
+        peso = peso_folha(flores, le("ladeira/muro"), .26) * np.clip(pe / 150, .1, 1)
         estica = np.where(peso > 1, 255, 0).astype(np.uint8)
         # As pontas do toldo estão presas na armação.
         toldo = np.where((barra > 0) & (x < 1262), cv2.dilate(toldo, np.ones((7, 7), np.uint8)), 0).astype(np.uint8)
@@ -352,12 +359,14 @@ def largo(luzes=("", "_dourada", "_noite")):
 
         # Morro e casas são a mesma pintura em dois recortes.
         morro = junta("ladeira/morro" + luz, "ladeira/casas" + luz)
+        # A planta se mede de dia, e vale nas três luzes: a janela acesa tem o amarelo da folha de sol.
+        morro_dia = junta("ladeira/morro", "ladeira/casas")
         # A casa verde-clara tem matiz de folha, mas é bem menos viva.
-        viva = cv2.cvtColor(morro[..., :3], cv2.COLOR_BGR2HSV)[..., 1] > 105
-        planta = np.where(viva | (area(forma, [(752, 490), (1030, 490), (1030, 700), (752, 700)]) == 0), verde(morro), 0).astype(np.uint8)
+        viva = cv2.cvtColor(morro_dia[..., :3], cv2.COLOR_BGR2HSV)[..., 1] > 105
+        planta = np.where(viva | (area(forma, [(752, 490), (1030, 490), (1030, 700), (752, 700)]) == 0), verde(morro_dia), 0).astype(np.uint8)
         beira = beirada(morro, le("ladeira/ceu" + luz))
         claro, regiao = janelas(morro, area(forma, ret(200, 20, 1536, 620))) if noite else (None, None)
-        pacote("morro" + luz, (0, 0, 1536, 1024), morro, peso_folha(planta, morro, .17), fase_de(forma), claro, regiao, fura=beira)
+        pacote("morro" + luz, (0, 0, 1536, 1024), morro, peso_folha(planta, morro_dia, .17), fase_de(forma), claro, regiao, fura=beira)
 
         if not noite:
             varal = le("ladeira/varal" + luz)
@@ -489,6 +498,7 @@ def nuvens_da_arte(nome, ceu, altura, corte, miolo=(480, 1160)):
 def laje(luzes=(DIA, TARDE)):
     for luz in luzes:
         arte = lambda nome: le("ladeira/laje/" + nome + luz)
+        de_dia = lambda nome: le("ladeira/laje/" + nome)
         ceu = arte("ceu")
         forma = ceu.shape
         y, x = np.mgrid[0:forma[0], 0:forma[1]]
@@ -512,7 +522,7 @@ def laje(luzes=(DIA, TARDE)):
         # A serra do horizonte tem quase a cor do céu: fica como está.
         beira = beirada(baia, ceu, 14, 66, 330)
         beira[:, :930] = 0
-        pacote("laje_baia" + luz, (0, 120, 1536, 540), baia, peso_folha(verde(baia) & area(forma, ret(700, 200, 1536, 344)), baia, .05),
+        pacote("laje_baia" + luz, (0, 120, 1536, 540), baia, peso_folha(verde(de_dia("baia")) & area(forma, ret(700, 200, 1536, 344)), de_dia("baia"), .05),
                fase_de(forma), fura=beira)
         barco = arte("barco")
         casco = area(forma, [(1048, 365), (1049, 372), (1076, 372), (1082, 367), (1081, 365), (1073, 365), (1073, 362), (1066, 361), (1065, 358), (1062, 358), (1061, 361), (1053, 362), (1053, 365)])
@@ -527,7 +537,7 @@ def laje(luzes=(DIA, TARDE)):
                 h, s, v = cv2.split(cv2.cvtColor(le("ladeira/laje/copas")[..., :3], cv2.COLOR_BGR2HSV))
                 resto = cv2.dilate(np.where((h > 98) & (h < 125) & (s > 60) & (v > 150) & (area(forma, ret(1205, 400, 1290, 424)) > 0), 255, 0).astype(np.uint8), TRES)
             atras = np.where(baia[..., 3:] > 127, baia[..., :3], ceu[..., :3])
-            pacote("laje_" + nome + luz, caixa, a, peso_folha(verde(a) & ~area(forma, ret(415, 120, 590, 400)), a, forca), fase_de(forma),
+            pacote("laje_" + nome + luz, caixa, a, peso_folha(verde(de_dia(nome)) & ~area(forma, ret(415, 120, 590, 400)), de_dia(nome), forca), fase_de(forma),
                    fura=np.maximum(np.maximum(beirada(a, ceu, 30, 70, 330), beirada(a, atras, 14, 48, 420)), resto))
 
         curva = arte("curva")
@@ -538,8 +548,8 @@ def laje(luzes=(DIA, TARDE)):
         regiao = np.where((risco > 0) | (verde(curva) > 0), 0, regiao).astype(np.uint8)
         roupa, p = panos(le("ladeira/laje/curva"), VARAL_DA_CURVA, .22, 3)
         # O telhado da quadra, a casa amarela e as portas verdes têm cor de folha.
-        peso = peso_folha(verde(curva) & ~area(forma, ret(296, 530, 850, 660), [(1398, 380), (1536, 380), (1536, 692), (1398, 648)],
-                                                        [(74, 564), (94, 558), (106, 545), (124, 530), (134, 500), (260, 500), (260, 680), (74, 680)]), curva, .20)
+        peso = peso_folha(verde(de_dia("curva")) & ~area(forma, ret(296, 530, 850, 660), [(1398, 380), (1536, 380), (1536, 692), (1398, 648)],
+                                                        [(74, 564), (94, 558), (106, 545), (124, 530), (134, 500), (260, 500), (260, 680), (74, 680)]), de_dia("curva"), .20)
         pacote("laje_curva" + luz, (0, 320, 1536, 880), curva, np.where(p > 0, p, peso), np.where(p > 0, 247, fase_de(forma)), claro, regiao,
                np.maximum(encaixe(roupa)[0], np.where((p == 0) & (peso > 1), 255, 0)), encaixe(roupa)[1], atras_da_roupa(curva, roupa))
 
@@ -550,13 +560,13 @@ def laje(luzes=(DIA, TARDE)):
         azul = ((h > 84) & (h < 103) & (s > 105) & (y < 408) & (pontes[..., 3] > 0)) * np.uint8(255)
         longe = np.hypot(x - 1231, y - 417)
         peso = np.clip(longe / 420, 0, .75) * 255
-        folha = verde(pontes, ilha=600) & area(forma, ret(480, 560, 1536, 1024)) & ~area(forma, ret(775, 600, 1115, 790))
+        folha = verde(de_dia("pontes"), ilha=600) & area(forma, ret(480, 560, 1536, 1024)) & ~area(forma, ret(775, 600, 1115, 790))
         perto = cv2.dilate(pipa_, np.ones((25, 25), np.uint8)) > 0
         fura = np.maximum(cv2.dilate(pipa_, np.ones((9, 9), np.uint8)), azul)
         tras = pontes.copy()
         tras[fura > 0] = 0
-        solta = np.where(perto, macia(cv2.dilate(pipa_, TRES), .7), np.where(peso_folha(folha, pontes, .17) > 1, 255, 0))
-        pacote("laje_pontes" + luz, (480, 340, 1440, 860), pontes, np.where(perto, peso, peso_folha(folha, pontes, .17)),
+        solta = np.where(perto, macia(cv2.dilate(pipa_, TRES), .7), np.where(peso_folha(folha, de_dia("pontes"), .17) > 1, 255, 0))
+        pacote("laje_pontes" + luz, (480, 340, 1440, 860), pontes, np.where(perto, peso, peso_folha(folha, de_dia("pontes"), .17)),
                np.where(perto, 247, fase_de(forma)), solta=solta, fura=fura, tras=tras)
         rabiola = arte("rabiola")
         h, s, v = cv2.split(cv2.cvtColor(rabiola[..., :3], cv2.COLOR_BGR2HSV))
@@ -656,9 +666,11 @@ def janela(luzes=(DIA, TARDE, NOITE)):
             if luz:
                 rosa = [(1240, 130), (1450, 130), (1730, 330), (1730, 420), (1400, 420), (1240, 560)]
             claro, regiao = claridade(arte, [(casa, (4, 34)), (rosa, (165, 12))], dia)
-            fora = area(forma, VAO, ret(1410, 330, 1720, 590), [(1270, 760), (1490, 760), (1490, 980), (1270, 980)], [(340, 850), (1120, 850), (1120, 1005), (340, 1005)])
+            fora = area(forma, VAO, ret(340, 850, 1120, 945))
             # Só a parede: madeira, mural e sombra da roupa ficam onde estão.
             regiao = np.where(cv2.dilate(fora, TRES) > 0, 0, regiao)
+            # Em volta do varal a sombra das folhas para aos poucos: a da roupa fica parada, e um corte reto apareceria.
+            regiao = regiao * longe_de(area(forma, ret(1440, 350, 1700, 570)), 110) * longe_de(area(forma, ret(1290, 780, 1465, 960), ret(340, 850, 1120, 970)), 70)
         pacote("janela" + luz, (0, 0, 1920, 1080), arte, peso, np.full(forma[:2], 247), claro, regiao, solta, encaixe(roupa)[1] | resto, tras)
         if luz != NOITE:
             pano_ = le("ladeira/cortina" + luz)
@@ -682,7 +694,7 @@ def balcao(luzes=(DIA, TARDE, NOITE)):
         barra = np.clip((y - 105 + (x - 444) * .0305) / 40, 0, 1)
         flores = verde(dia, ilha=150) & area(forma, [(1700, 0), (1919, 0), (1919, 520), (1800, 520), (1790, 240), (1700, 130)])
         flores = fecha(flores > 0, 9)
-        estica = peso_folha(flores, arte, .22) * np.clip(np.hypot(x - 1919, y) / 320, .25, 1)
+        estica = peso_folha(flores, dia, .22) * np.clip(np.hypot(x - 1919, y) / 320, .25, 1)
         # As pontas do toldo estão presas na armação.
         viga = 177 - (x - 840) * .0277
         barra_ = np.where((barra > 0) & (x > 444) & ((x < 636) | (y < viga - 3)), toldo, 0).astype(np.uint8)
@@ -711,8 +723,8 @@ def balcao(luzes=(DIA, TARDE, NOITE)):
             mureta, piso = [(0, 385), (152, 545), (152, 1020), (0, 1020)], [(1700, 1040), (1880, 700), (1919, 640), (1919, 1079), (1700, 1079)]
             pano = [(560, 60), (1610, 0), (1640, 0), (1578, 54), (462, 86)]
             claro, regiao = claridade(arte, [(parede, (160, 12)), (lado, (4, 34)), (mureta, (4, 34)), (piso, None), (pano, None)], dia)
-            fora = area(forma, ret(70, 0, 350, 160), ret(385, 0, 450, 1079)) | cv2.dilate(flores, np.ones((5, 5), np.uint8))
-            regiao = regiao * (1 - cv2.GaussianBlur((fora > 0).astype(np.float32), (0, 0), 7))
+            fora = area(forma, ret(385, 0, 450, 1079)) | cv2.dilate(flores, np.ones((5, 5), np.uint8))
+            regiao = regiao * (1 - cv2.GaussianBlur((fora > 0).astype(np.float32), (0, 0), 7)) * longe_de(area(forma, ret(80, 0, 340, 150)), 90)
         pacote("balcao" + luz, (0, 0, 1920, 1080), arte, peso, fase, claro, regiao, solta, fura, tras)
         if luz == DIA:
             vidro = area(forma, [(1352, 560), (1338, 552), (1358, 440), (1380, 400), (1600, 400), (1610, 430), (1612, 560)], ret(594, 452, 728, 572))
@@ -732,10 +744,79 @@ def rente(luzes=(DIA, TARDE)):
         pacote("rente" + luz, (0, 110, 1536, 974), arte, np.zeros(forma[:2]), fase_de(forma), claro, macia(regiao.astype(np.uint8), 2))
 
 
+# A sala do Pontes vê a rua pela porta: (arte, caixa, vão da porta, roupas do varal da rua, sombra de folha no chão,
+# copa e canteiros).
+_VAO = [(1234, 236), (1290, 208), (1476, 134), (1476, 545), (1234, 470)]
+_ROUPA = ([(1336, 334), (1368, 339), (1367, 374), (1334, 370)], [(1372, 339), (1400, 337), (1398, 381), (1371, 380)],
+          [(1404, 332), (1433, 322), (1435, 364), (1406, 371)])
+_ROUPA_NOITE = ([(1337, 341), (1368, 343), (1368, 381), (1335, 377)], [(1372, 343), (1400, 341), (1399, 385), (1371, 384)],
+                [(1405, 334), (1434, 326), (1436, 368), (1407, 377)])
+_PLANTAS = ([(1274, 199), (1478, 115), (1478, 252), (1453, 241), (1380, 265), (1325, 288), (1285, 285), (1274, 235)], ret(1233, 300, 1259, 358),
+            [(1277, 375), (1369, 378), (1414, 394), (1417, 366), (1453, 353), (1478, 358), (1478, 456), (1414, 442), (1386, 422), (1285, 440)])
+SALA = {
+    "manha": ("../favores/bg/pontes_sala_manha%s.png", (1000, 110, 1500, 980), _VAO, (_ROUPA, _ROUPA_NOITE),
+              ([(1120, 625), (1480, 715), (1480, 960), (1360, 910), (1100, 830), (1010, 740)], [(1236, 560), (1474, 620), (1474, 700), (1236, 615)]), _PLANTAS),
+    "tarde": ("../favores/bg/pontes_sala_tarde%s.png", (1000, 110, 1500, 980), _VAO, (_ROUPA, _ROUPA_NOITE),
+              ([(1120, 625), (1480, 715), (1480, 980), (1360, 920), (1100, 810), (1010, 720)], [(1236, 560), (1474, 620), (1474, 700), (1236, 615)]), _PLANTAS),
+    "fazer": ("../favores/bg/pontes_sala_fazer%s.png", (1000, 110, 1500, 980),
+              [(1268, 222), (1310, 205), (1477, 134), (1477, 600), (1268, 480)],
+              (([(1335, 337), (1368, 340), (1367, 373), (1333, 369)], [(1371, 340), (1400, 337), (1397, 379), (1371, 378)],
+                [(1403, 332), (1432, 323), (1435, 363), (1406, 370)]),) * 2,
+              ([(1200, 650), (1480, 750), (1480, 960), (1360, 915), (1180, 830), (1120, 730)], [(1272, 560), (1474, 640), (1474, 725), (1272, 640)]),
+              ([(1268, 217), (1481, 125), (1481, 237), (1451, 232), (1404, 243), (1298, 288), (1268, 261)], ret(1268, 344, 1298, 388),
+               [(1277, 379), (1316, 373), (1375, 391), (1416, 382), (1428, 355), (1478, 350), (1478, 456), (1428, 450), (1413, 420), (1286, 438)])),
+    "animais": ("animais_sala_fundo%s.webp", (460, 80, 900, 480), [(485, 92), (872, 130), (872, 470), (485, 470)],
+                (([(518, 225), (565, 236), (564, 275), (518, 268)], [(571, 236), (613, 236), (612, 283), (572, 282)],
+                  [(620, 238), (659, 231), (661, 272), (621, 277)]),) * 2,
+                ([(486, 408), (870, 392), (870, 452), (486, 470)],),
+                ([(484, 90), (876, 125), (876, 155), (793, 190), (700, 182), (640, 170), (560, 140), (484, 115)],
+                 [(484, 264), (610, 300), (610, 325), (484, 332)], [(636, 284), (664, 262), (710, 262), (712, 342), (650, 342), (634, 315)],
+                 [(736, 235), (800, 235), (834, 280), (834, 320), (736, 320)])),
+    "bancada": ("../planos/g3/pontes_fazer_fundo%s.webp", (1260, 140, 1920, 1010),
+                [(1531, 222), (1620, 200), (1830, 160), (1830, 800), (1531, 690)],
+                (([(1628, 361), (1668, 366), (1667, 406), (1625, 401)], [(1675, 366), (1713, 359), (1710, 413), (1674, 412)],
+                  [(1719, 358), (1764, 343), (1766, 394), (1721, 403)]),) * 2,
+                ([(1290, 735), (1520, 725), (1910, 840), (1910, 1000), (1720, 950), (1480, 890)], [(1534, 620), (1828, 690), (1828, 800), (1534, 700)]),
+                ([(1516, 226), (1832, 156), (1832, 256), (1812, 252), (1780, 220), (1724, 268), (1592, 302), (1560, 276)],
+                 [(1528, 368), (1571, 376), (1571, 420), (1528, 416)], [(1548, 420), (1652, 412), (1676, 440), (1736, 440), (1740, 418), (1796, 380),
+                  (1832, 380), (1832, 500), (1756, 500), (1736, 472), (1564, 484)])),
+}
+
+
+def sala(luzes=(DIA, NOITE)):
+    """Só a rua, lá fora, e a sombra das folhas que entra pela porta. Folha e pano são recortados, e a casa fica parada."""
+    for nome, (arquivo, caixa, vao, roupas, chao, plantas) in SALA.items():
+        for luz in luzes:
+            arte = le(arquivo % luz)
+            forma, porta = arte.shape, area(arte.shape, vao)
+            # De noite a folha é quase preta: clareada, a cor dela se separa como de dia.
+            clara = arte if luz == DIA else np.dstack([np.clip(arte[..., :3] * 2.6, 0, 255).astype(np.uint8), arte[..., 3]])
+            roupa, peso = panos(arte, roupas[luz == NOITE], .10, 4, contorno=False)
+            h, s, v = cv2.split(cv2.cvtColor(clara[..., :3], cv2.COLOR_BGR2HSV))
+            flor = np.where(((h < 14) | (h > 160)) & (s > 60) & (v > 140), 255, 0).astype(np.uint8) & area(forma, *plantas[1:])
+            folha = sem_ilhas(cv2.morphologyEx(verde(clara) & area(forma, *plantas) | flor, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)), 60)
+            if luz == NOITE:
+                # Janela e lampião acesos não são folha.
+                folha &= ~cv2.dilate(np.where(arte[..., :3].max(2) > 165, 255, 0).astype(np.uint8), np.ones((9, 9), np.uint8))
+            folha &= porta & ~cv2.dilate(roupa, np.ones((9, 9), np.uint8))
+            # Perto do batente e do beiral ela para: por cima deles não passa.
+            beira = np.clip(cv2.distanceTransform(porta, cv2.DIST_L2, 5) / 16, 0, 1)
+            solta, fura = encaixe(roupa | folha)
+            estica = np.where(cv2.dilate(folha, np.ones((13, 13), np.uint8)) > 0, np.maximum(255 * .13 * beira, 2), 0)
+            perto = cv2.dilate(roupa, np.ones((9, 9), np.uint8)) > 0
+            fase = np.where(perto, 247, fase_de(forma))
+            peso = np.where(perto, peso, np.where(estica > 0, estica, 0))
+            claro, regiao = None, None
+            if luz == DIA:
+                claro, _ = claridade(arte, [(p, None) for p in chao])
+                regiao = 255 * np.clip(cv2.distanceTransform(area(forma, *chao), cv2.DIST_L2, 5) / 40, 0, 1)
+            pacote("sala_" + nome + luz, caixa, arte, peso, fase, claro, regiao, solta, fura, atras_da_roupa(arte, roupa | folha))
+
+
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     SAIDA.mkdir(exist_ok=True)
-    nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente")
+    nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente", "sala")
     if "janela" in nomes:
         junta_renda()
     with ProcessPoolExecutor(4) as fila:
