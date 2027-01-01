@@ -55,7 +55,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M09 | Letreiro com o nome do lugar | No jogo | desde `eee91a8b`, sozinho na tela na primeira visita |
 | M10 | Água viva | No jogo | desde `94c635af` |
 | M11 | A onda vira o mês | No jogo | desde `94c635af` |
-| P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
+| P01 | Luz do lugar no personagem | Parcial | só nas seis primeiras cenas; `evo/luz-gente` leva às demais; falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
