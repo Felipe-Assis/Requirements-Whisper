@@ -506,7 +506,7 @@ testsuite evo_saude:
         assert eval rw_evo_sa.falou("Mil passa. Mil e um trava") == (caso[0] in ("documento", "ad_hoc"))
         $ rw_selos = len([i for i in inventario if i.startswith("badge_")])
         click "Identifico vazamento de memória e otimizo a função."
-        advance until eval rw_evo_sa.falou("Deploy realizado com sucesso")
+        advance until eval rw_evo_sa.falou("O ByeByeFumo está no ar")
         # O selo entra na hora e só é contado depois, com o sistema no ar.
         assert eval "badge_bug_buster" in inventario and not rw_evo_sa.falou("Você ganhou o selo 'Bug Crítico Resolvido'")
         advance until eval rw_evo_sa.falou("Você ganhou o selo 'Bug Crítico Resolvido'")

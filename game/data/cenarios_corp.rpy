@@ -156,7 +156,7 @@ init 2 python:
             return
         nome = ("cenario_meio", "perto") if ligada else ("cenario_meio",)
         renpy.hide("cenario_meio")
-        renpy.show(nome, what=Image(cenario_meio()), zorder=MEIO_ZORDER,
+        renpy.show(nome, what=rw_vivo(cenario_meio()), zorder=MEIO_ZORDER,
                    at_list=[corp_movel_perto(perto)] if ligada else [corp_movel_volta(perto)] if cam25_camera and cam_tempo(1) else [])
 
     config.start_interact_callbacks.append(corp_movel_sincroniza)

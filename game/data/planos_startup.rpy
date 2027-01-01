@@ -236,7 +236,7 @@ init 2 python:
         renpy.show(("bg",) + tuple(renpy.get_attributes("bg", layer="master") or ()), at_list=[demoday_luz(luz)])
         meio = cenario_meio()
         if meio:
-            renpy.show("cenario_meio", what=Image(meio), at_list=[demoday_luz(luz)], zorder=MEIO_ZORDER)
+            renpy.show("cenario_meio", what=rw_vivo(meio), at_list=[demoday_luz(luz)], zorder=MEIO_ZORDER)
 
     # ---- Parede de vidro, vista de lado (startup_coworking_parede) ----
     # As duas folhas de vidro mais próximas: distância de cada ponta ao ponto de fuga.
