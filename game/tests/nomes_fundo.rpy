@@ -40,6 +40,11 @@ testsuite nomes_fundo:
         assert eval not rw_fundo_sem_nome()
         assert eval plano_nome() == local + ("_dia_ativo" if local == "laboratorio" else "_dia")
 
+    testcase foto_da_equipe:
+        run Jump("scene_21_foto")
+        pause until "Na saída, a equipe"
+        assert eval not cenario_informacao_servico()
+
     testcase depois_da_festa:
         $ set_time(20, 0)
         run Jump(rw_teste_fala_interna("scene_15_aniversario_surpresa", "Na porta,"))

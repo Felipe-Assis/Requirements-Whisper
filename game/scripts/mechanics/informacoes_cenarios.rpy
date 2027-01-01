@@ -30,7 +30,9 @@ init python:
         if any(renpy.showing("bg " + nome) for nome in ("favor_galeria_balcao", "favor_galeria_balcao_noite")):
             return (_("Galeria Estação · peças únicas"),
                     __("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras.") + gente_loja_medidas())
-        if renpy.showing("bg saude_recepcao_dia") or renpy.showing("bg saude_recepcao_noite"):
+        # A foto da equipe usa a mesma recepção sem a TV de serviço.
+        if renpy.showing("servico_local") and (
+                renpy.showing("bg saude_recepcao_dia") or renpy.showing("bg saude_recepcao_noite")):
             return (_("Recepção · atendimento"),
                     _("Apresente-se à recepção para conferir seu cadastro e a agenda com a equipe. Informações de pacientes não ficam expostas neste quadro."))
         return None
