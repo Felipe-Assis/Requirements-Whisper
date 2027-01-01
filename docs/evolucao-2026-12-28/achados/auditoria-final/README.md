@@ -75,3 +75,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h20 | **Interiores, lote A (12 fundos) aprovado** com a regra única ([imagem](provas/interiores-lote-a.jpg)). Céu varia de 7 a 18 níveis, folhas de 17 a 96 no pico, sem borda reta | segue o lote B, 24 por vez |
 | 01/01, 0h20 | Lote 26 da versão conjunta `c2a77492`: 13 de 15 suítes certas até aqui (três rotas, Papo, câmera, monitores, robô, sábados) | faltam `evo_mensagens` e `revisao_percursos` |
 | 01/01, 0h20 | Ladeira `5805d015` e pendências `0259c5aa` entregues | em revisão pelo Astra |
+| 01/01, 0h25 | Papo fechado: os 27 acertos entraram em `evo/junta` `60bfc78d` ([antes e depois](perguntas/acertos-27.tsv)). Conferi que cada despedida ligada a um assunto só aparece nele | faltam as escolhas das cenas e o inglês |
