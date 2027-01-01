@@ -162,12 +162,40 @@ screen contact_tile(cid, conversar=None):
                     if _laco and not _par:
                         text _("Laço firme") style "contato_tile_text" size (23 if _maior else 19) italic True xalign 0.5 id ("contato_laco_" + cid)
 
+init python:
+    class ToqueContatos(renpy.display.transform.Transform):
+        """Preserva o primeiro deslocamento ao tirar o foco de uma linha."""
+        def event(self, ev, x, y, st):
+            lista = self.child._main  # viewport dentro do conjunto com a barra vertical
+            inicio = lista.drag_position
+            foco = renpy.display.focus
+            if inicio is None or foco.get_grab() is not None:
+                return super().event(ev, x, y, st)
+
+            # Na web o navegador pode juntar todos os movimentos até o toque acabar.
+            if renpy.map_event(ev, "viewport_drag_end"):
+                delta = inicio[1] - y
+                if abs(delta) >= config.viewport_drag_radius:
+                    lista.drag_position = None
+                    lista.yadjustment.change(lista.yadjustment.value + delta)
+                    raise renpy.IgnoreEvent()
+
+            try:
+                return super().event(ev, x, y, st)
+            finally:
+                # No 8.5.3 o movimento que captura o gesto vira a nova origem.
+                if foco.get_grab() is lista and lista.drag_position is not None:
+                    delta = inicio[1] - lista.drag_position[1]
+                    lista.yadjustment.change(lista.yadjustment.value + delta)
+
 screen contatos_lista(altura, conversar=None):
     $ maior = texto_maior_ativo()
     $ ordem = [cid for cid in chat_contatos_ordem() if getattr(store, "contato_" + cid, False)]
     vbox:
         viewport:
             id "contatos_rolagem"
+            if renpy.variant("touch"):
+                at ToqueContatos
             xysize (606, altura - (170 if maior else 142))
             xpos 6
             mousewheel True
