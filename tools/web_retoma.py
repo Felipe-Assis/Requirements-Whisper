@@ -84,36 +84,38 @@ def troca_carregador(texto):
     return antes + CARREGADOR + FIM + resto.split(FIM)[1]
 
 
-def posiciona_menu_toque(html):
-    # A mochila fica no canto superior esquerdo quando o jogo ocupa a largura toda.
+def posiciona_menu_web(html):
+    # No quadro 16:9 do itch.io a mochila começa atrás do botão original.
     if html.count('</style>') != 1 or 'id="ContextButton"' not in html:
         raise RuntimeError('O index.html mudou: confira o menu do Ren’Py.')
     return html.replace('</style>', '''
+    #ContextContainer {
+      top: 50%;
+      left: env(safe-area-inset-left, 0px);
+      transform: translateY(-50%);
+    }
+    #ContextContainer br { display: none; }
+    #ContextButton {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 24px;
+      background: #111c;
+      color: white;
+      border-radius: 0 8px 8px 0;
+    }
     @media (pointer: coarse) {
-      #ContextContainer {
-        top: 50%;
-        left: env(safe-area-inset-left, 0px);
-        transform: translateY(-50%);
-      }
-      #ContextContainer br { display: none; }
-      #ContextButton {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        background: #111c;
-        color: white;
-        border-radius: 0 8px 8px 0;
-      }
-      #ContextMenu {
-        position: absolute;
-        left: 100%;
-        top: 50%;
-        transform: translateY(-50%);
-        max-height: 100vh;
-        overflow-y: auto;
-      }
+      #ContextButton { width: 44px; height: 44px; font-size: 32px; }
+    }
+    #ContextMenu {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-height: 100vh;
+      overflow-y: auto;
     }
   </style>''')
 
@@ -125,7 +127,7 @@ def corrige_pacote(origem, destino):
             if item.filename == 'renpy-pre.js':
                 dados = (troca_carregador(dados.decode('utf-8')) + CELULAR_PE.read_text(encoding='utf-8')).encode('utf-8')
             elif item.filename == 'index.html':
-                dados = posiciona_menu_toque(dados.decode('utf-8')).encode('utf-8')
+                dados = posiciona_menu_web(dados.decode('utf-8')).encode('utf-8')
             saida.writestr(item, dados)
 
 

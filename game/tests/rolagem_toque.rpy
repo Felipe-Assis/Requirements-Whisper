@@ -266,3 +266,30 @@ testsuite rolagem_toque:
         click id "favor_confirmar"
         pause until "Fim da folha de rolagem." timeout 5
         assert eval rw_rol_retorno == int(rw_botao[len("favor_opcao_"):]) + 1
+
+# RENPY_VARIANT="phone small touch mobile" testa também os construtores de tela.
+init python:
+    def rw_teste_rolagem_toque():
+        import renpy.pygame as pygame
+        for fabrica, classe in ((renpy.ui._viewport, _ListaToque), (renpy.ui._vpgrid, _GradeToque)):
+            if renpy.variant("touch"):
+                assert fabrica.function is classe
+            lista = classe(draggable=True, **({"cols": 2} if classe is _GradeToque else {}))
+            lista.width = lista.height = 600
+            lista.xadjustment.range = lista.yadjustment.range = 1000
+            # Sem movimento intermediário, a soltura não pode chegar à ação de uma linha.
+            lista.drag_position = (400, 500)
+            fim = pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, mod=0, pos=(150, 100))
+            try:
+                lista.event(fim, 150, 100, 0.1)
+            except renpy.IgnoreEvent:
+                pass
+            else:
+                raise AssertionError("A lista deixou passar o fim do arrasto")
+            assert (lista.xadjustment.value, lista.yadjustment.value) == (250, 400)
+            assert lista.drag_position is None
+        return True
+
+testsuite rolagem_gesto_curto:
+    testcase gesto_sem_movimento_intermediario:
+        assert eval rw_teste_rolagem_toque()

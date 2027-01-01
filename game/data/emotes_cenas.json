@@ -246,7 +246,7 @@
    "id": 26
   },
   {
-   "source": "game/story/joice.rpy:76",
+   "source": "game/story/joice.rpy:77",
    "speaker": "joice",
    "character": "joice",
    "emote": "pensamento",
@@ -255,7 +255,7 @@
    "id": 27
   },
   {
-   "source": "game/story/joice.rpy:285",
+   "source": "game/story/joice.rpy:286",
    "speaker": "joice",
    "character": "joice",
    "emote": "maos_juntas",
@@ -264,7 +264,7 @@
    "id": 28
   },
   {
-   "source": "game/story/joice.rpy:482",
+   "source": "game/story/joice.rpy:483",
    "speaker": "joice",
    "character": "joice",
    "emote": "pensamento",
@@ -378,7 +378,7 @@
    "id": 40
   },
   {
-   "source": "game/story/joice.rpy:441",
+   "source": "game/story/joice.rpy:442",
    "speaker": "joice",
    "character": "joice",
    "emote": "lampada",
