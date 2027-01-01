@@ -70,3 +70,5 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h02 | Papo juntado em `evo/junta` `c2a77492`. Mesmo defeito achado nas escolhas de `convivencia.rpy` e vizinhas (cerca de 70) | `evo/perguntas` aplica; Astra revisa |
 | 01/01, 0h02 | Pontas visuais prontas em `evo/pontas-visuais` `dee4c726`: 11 monitores, sete fins de semana com imagem, letra, resultado dos joguinhos | em revisão pelo Opus |
 | 01/01, 0h04 | Interiores, lote 3 (44 fundos): nenhum defeito novo; nove grupos de lugares aprovados, oito fundos pela mesma regra | com `evo/acabamento` |
+| 01/01, 0h08 | Interiores, lote 4 (60 fundos): o vento entorta prédios e moldura na casa da Joice; vapor da vitrine na padaria. Lista completa dos quatro lotes em [interiores-lotes.md](pedidos/interiores-lotes.md) | com `evo/acabamento` |
+| 01/01, 0h08 | Papo conferido item a item: 74 de 101 resolvidos, 27 pedem um acerto pequeno (quem joga sai sem responder a pergunta) | com `evo/perguntas`, com texto pronto em [conferencia.md](rev-perguntas/conferencia.md) |
