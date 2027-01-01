@@ -90,7 +90,11 @@ testsuite portal_vagas:
         assert eval renpy.get_screen("portal_vagas").scope["escolhida"] == "corporativo"
         assert eval rw_portal_estado() == rw_portal_antes
         click id "portal_candidatar"
+        $ renpy.sound.stop()
         click id "portal_motivo_usar"
+        pause 0.1
+        # Escolher o motivo escreve a resposta: é o teclado aprovado para a candidatura (P07).
+        assert eval "typing_application" in (renpy.sound.get_playing() or "")
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval rw_portal_retorno == "corporativo"

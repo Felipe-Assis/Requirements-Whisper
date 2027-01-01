@@ -197,8 +197,12 @@ testsuite notebook_leitura:
         # O notebook abre num contexto de menu: o save guarda a partida, não a janela.
         # Depois de carregar, nada fica preso e a leitura em dois painéis funciona de novo.
         # O save guarda o começo da interação: avança uma fala para a preparação do teste entrar nele.
+        $ renpy._rw_nb_fala = _last_say_what
         advance
-        pause until eval "buscar um estágio" in (_last_say_what or "") timeout 30
+        # Os testes contam como quem já viu a abertura, e ela começa com esta escolha.
+        pause until screen "choice"
+        click "Ir direto ao currículo"
+        pause until eval _last_say_what != renpy._rw_nb_fala timeout 30
         pause until screen "say"
         $ renpy._rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
