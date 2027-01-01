@@ -1,0 +1,110 @@
+conversa	quem fala	antes	depois
+co_qualidade:apresentacao	Quem continua	Aqui basta eu pegar um café bom que alguém chama pra reunião. E aí?	Aqui basta eu pegar um café bom que alguém chama pra reunião. Como você escapa dessa?
+npc_roommate:apresentacao	Contato, ao continuar	tem uma ponta dura, serve? Compra dois na padaria barata lá do ponto de ônibus. Eu faço o café. Agora, lavar panela… a gente negocia 😂	sobrou uma ponta dura kkk traz dois da padaria do ponto? Se tiver aquele pão de queijo baratinho, traz também que eu faço o café
+favor_aline:pessoal_2	Quem continua	Daqui a pouco vira oficina	Nem reparei na cor! Mas já sei, daqui a pouco vira oficina
+favor_dora:retomada	Quem continua	E se alguém pedir pra trocar uma foto de lugar depois de pronta?	E se alguém mudar de ideia com a foto já pendurada, você troca de lugar?
+copa_danilo:retomada	Quem continua	tô falando da pilha aqui de casa, pô kkk só queria reclamar	era da pilha aqui de casa kkk posso só reclamar um pouco?
+developer_coding:fato_saude_reg_arquitetura	Contato, ao continuar	Prefiro o simples que dá pra consertar numa sexta	Já perdi muita sexta com isso. Hoje eu prefiro o simples que dá pra consertar sem virar a noite
+developer_coding:despedida	Contato, ao continuar	Isso. Se eu sumir, é que o risoto não me deixa largar a colher	Acertou. Se sair bom dessa vez, te mando a receita. Mas tem que mexer sem parar, hein
+co_mentora:despedida	Contato, primeira resposta	Me chame quando quiser. Sem protocolo, sem assunto e, de preferência, com café.	Me chame quando quiser. Com você eu até esqueço de olhar a hora e o café esfria.
+st_npc_rayane:despedida	Contato, primeira resposta	me chama, blz? Assim que eu parar a bike, respondo. Se for ideia pra camisa, quero olhar com calma	manda! Assim que eu parar a bike, olho com calma. Tô torcendo pra essa camisa ter bolso 😅
+st_npc_rayane:despedida	Quem continua	eu espero vc parar a bike	bolso pro celular ou pra mochila inteira? kkk
+st_npc_rayane:despedida	Contato, ao continuar	chama, chama! Eu encosto e te respondo 😄	o celular já tá ótimo! A mochila eu quero é deixar em casa 😄
+favor_iara:despedida	Contato, ao continuar	Escreve! Se ela ficar bonita, eu me distraio no meio da frase. Vc vai ver, é normal	Me avisa! Se o céu ficar bonito eu me distraio olhando pela janela e esqueço até de terminar a frase 😅
+co_mentora:despedida	Contato, ao continuar	Pode chamar. Eu levo o café e você traz o assunto. Ninguém leva ata.	Pode chamar. Eu levo o café e você traz alguma coisa para comer. Assunto a gente arruma na hora.
+developer_ai (rodízio nº 5)	Quem encerra	vou nessa. a gente se fala!	valeu pelo papo, Lucas. já tô de saída
+developer_requirements (rodízio nº 2)	Quem encerra	Me chamaram aqui. Bom café pra vc!	Me chamaram aqui. Valeu por me ouvir, Emily!
+developer_coding (rodízio nº 1)	Quem encerra	Vou lá. Bom jantar pra vc!	Joseph, tô saindo. Depois a gente se fala com calma!
+developer_coding (rodízio nº 4)	Quem encerra	Vou nessa. A gente se fala!	Vou tentar dormir cedo hoje. Boa janta, Joseph!
+developer_management (rodízio nº 4)	Quem encerra	Preciso ir agora. Boa pausa!	Deixa eu voltar pras minhas coisas, Robert. Até!
+developer_management (rodízio nº 5)	Quem encerra	Fico por aqui. A gente se fala!	Também vou conferir item por item. Valeu, Robert!
+developer_project (rodízio nº 4)	Quem encerra	Vou lá, Heitor. Até depois!	Tá na minha hora, Heitor. Um abraço!
+developer_security (rodízio nº 3)	Quem encerra	Vou desligar aqui. Depois a gente continua	Me distraí aqui, Mateus. A gente se fala depois!
+developer_security (rodízio nº 4)	Quem encerra	Vou lá. Um abraço!	Valeu pelo papo, Mateus. Até mais tarde
+developer_test (rodízio nº 4)	Quem encerra	Vou nessa. A gente se fala!	César, tenho que correr aqui. Falou!
+doutora_1 (rodízio nº 3)	Quem encerra	Vou me despedindo por aqui, doutora. Até logo.	Foi bom falar com a senhora. Até mais!
+doutora_2 (rodízio nº 4)	Quem encerra	Vou deixar a senhora em paz, doutora. Até mais.	A gente continua na próxima pausa, doutora. Até!
+st_mentora (rodízio nº 1)	Quem encerra	Vou lá. Bebe água, hein!	Vou encher minha garrafa antes que eu esqueça. Beijo!
+st_techlead (rodízio nº 2)	Quem encerra	Preciso ir agora. Boa semana!	Já tô de saída. Se cuida, Otávio!
+st_mobile (rodízio nº 4)	Quem encerra	vou nessa. a gente se fala!	blz, Davi. vou dar uma folga pro celular
+st_qualidade (rodízio nº 1)	Quem encerra	Vou lá. Boa leitura pra vc!	Valeu, Lorena! Agora vou largar o celular um pouco
+st_qualidade (rodízio nº 2)	Quem encerra	Preciso ir, mas quero o resto depois	Ih, Lorena, já deu minha hora. Beijo!
+st_estudante (rodízio nº 1)	Quem encerra	vai lá, não perde a aula	bjs, Bia! te chamo outra hora
+st_estudante (rodízio nº 2)	Quem encerra	fui! come alguma coisa, hein	vou pôr o celular pra carregar. tchau, Bia!
+co_mentora (rodízio nº 2)	Quem encerra	Preciso ir, Valéria. Boa semana!	Valeu, Valéria. Um abraço pra você!
+co_mentora (rodízio nº 5)	Quem encerra	Já vou. Bom café para você!	Ih, olha a hora! Até mais, Valéria
+co_legado (rodízio nº 1)	Quem encerra	Vou indo, Jorge. Cuida da caneca!	Deixa eu ir, Jorge. Mais tarde a gente se fala
+co_legado (rodízio nº 3)	Quem encerra	Até mais, Jorge. Bom café!	Um dia desses eu te pago um café, Jorge. Até!
+co_dev (rodízio nº 4)	Quem encerra	vou nessa, Kauã. até mais!	vou sair da frente da tela um pouco. fui, Kauã!
+co_qualidade (rodízio nº 2)	Quem encerra	Preciso ir, Ingrid. Bom café!	Valeu, Ingrid! Vou voltar pro que eu tava fazendo
+co_qualidade (rodízio nº 3)	Quem encerra	Vou nessa, Ingrid. Até mais!	Deixa eu guardar o celular, Ingrid. Até depois!
+co_qualidade (rodízio nº 5)	Quem encerra	Deixa eu ir. Bom descanso!	Chegou gente aqui, Ingrid. Depois a gente continua!
+co_supervisora (rodízio nº 3)	Quem encerra	Já te segurei demais. Até mais!	Ih, me distraí aqui com a conversa. Já vou indo!
+co_solicitante (rodízio nº 2)	Quem encerra	Preciso ir. Bom descanso!	Um abraço, Edson. Se cuida por aí!
+co_solicitante (rodízio nº 5)	Quem encerra	Fico por aqui. A gente se fala!	Boa viagem, Edson. Até outra hora!
+joice (rodízio nº 1)	Quem encerra	vou nessa. bjo, Joice! até mais	pera que eu vou gravar esse tururu kkk bjo!
+joice (rodízio nº 3)	Quem encerra	fui, depois te mando um áudio. bjo	fui, Joice! se cuida aí
+joice (rodízio nº 4)	Quem encerra	deixa eu ir, Joice. até depois!	deixa eu arrumar essa bagunça aqui, Joice. bjo!
+npc_roommate (rodízio nº 2)	Quem encerra	vou largar o celular. apaga a luz da sala!	vou largar o celular. qualquer coisa me grita!
+saude_npc_recepcao (rodízio nº 2)	Quem encerra	Vou lá. Depois eu passo no balcão	Pode deixar, Sônia. Na próxima eu te dou um oi!
+saude_npc_recepcao (rodízio nº 3)	Quem encerra	Preciso ir, Sônia. Bom intervalo!	Sônia, já vou indo. Um abraço pra você!
+saude_npc_ivo (rodízio nº 2)	Quem encerra	Até logo, Seu Ivo. Bom jogo para o senhor.	Combinado, Seu Ivo. Quando eu passar por aí dou um oi.
+saude_npc_celia (rodízio nº 3)	Quem encerra	Preciso ir, Dona Célia. Um abraço.	Vou indo que já escrevi demais. Até, Dona Célia!
+st_npc_joana (rodízio nº 1)	Quem encerra	Vou lá. Boa leitura, Joana!	Já falei demais por hoje kkk até, Joana!
+st_npc_joana (rodízio nº 3)	Quem encerra	Fui. Depois eu volto pra discordar	Agora fiquei com vontade de reler. Fui!
+st_npc_italo (rodízio nº 1)	Quem encerra	fui! boa sorte pra achar a sala	fui! se passar pelo campus me dá um toque
+favor_sergio (rodízio nº 2)	Quem encerra	Vou lá. Tem cliente te esperando, aposto	Depois eu passo aí pra ver as peças. Até, Sérgio!
+favor_malu (rodízio nº 2)	Quem encerra	Fui. Senta um pouco por mim!	Qualquer hora eu apareço aí, Antônio. Até!
+favor_aline (rodízio nº 1)	Quem encerra	Vou lá. Larga esse material um pouco!	Beijo, Aline. Mais tarde a gente conversa direito!
+favor_bento (rodízio nº 3)	Quem encerra	Preciso ir. Bom passeio pra vcs!	Bom descanso pra vocês dois, Bento. Até mais!
+favor_nina (rodízio nº 2)	Quem encerra	Fui, que a fome chegou aqui	Nina, me chamaram aqui. Um beijo pra vc!
+favor_lia (rodízio nº 1)	Quem encerra	Vou lá. Nada de cozinhar hoje, hein!	Lia, vou deixar você aproveitar seu sossego. Beijo!
+favor_guto (rodízio nº 1)	Quem encerra	fui! boa leitura aí	bateram na porta aqui. a gente se fala, Guto!
+favor_celina (rodízio nº 3)	Quem encerra	Preciso ir. Bom filme, Celina!	Qualquer dia você me indica um, Celina. Até!
+favor_dora (rodízio nº 2)	Quem encerra	Te deixo aproveitar a folga. Até!	Depois eu te mando uma foto de como ficou aqui. Até, Dora!
+favor_iara (rodízio nº 1)	Quem encerra	Vou lá. Boa luz pra vc!	Um beijo, Iara! Até qualquer hora
+copa_tomas (rodízio nº 3)	Quem encerra	Preciso ir. Aproveita a sombra!	Agora eu vou descansar as pernas, Tomás. Valeu!
+copa_danilo (rodízio nº 1)	Quem encerra	fui! larga esses papéis um pouco	vou te deixar quieto aí, Danilo. valeu!
+copa_renato (rodízio nº 1)	Quem encerra	Vou nessa. Não precisa narrar a saída!	Valeu pela conversa, Renato. Até a próxima!
+copa_renato (rodízio nº 2)	Quem encerra	Fui! Pode apitar o fim	Te chamo no privado depois, Renato. Valeu!
+developer_management:apresentacao	Quem encerra, só neste assunto	Vou liberar a sua agenda. Até!	Cheguei na hora, sim! Até depois, Robert!
+developer_quality:apresentacao	Quem encerra, só neste assunto	Tenho que ir. Depois pergunto o resto!	Ele quis saber quem come o bolo que dá errado kkk depois te conto
+doutora_1:apresentacao	Quem encerra, só neste assunto	Não tomo mais o seu tempo, doutora. Até logo.	Dançavam bem demais, doutora! Vou indo, um abraço.
+st_mobile:apresentacao	Quem encerra, só neste assunto	fui, Davi! depois te mando um oi	voltou sim! vou aproveitar e pôr pra carregar. fui
+st_qualidade:apresentacao	Quem encerra, só neste assunto	Vou lá. Boa leitura pra vc!	Comi a evidência kkk boa leitura, Lorena!
+st_ceo:apresentacao	Quem encerra, só neste assunto	Vou lá, Vinícius. Até mais!	Começou pedindo desculpa pelo incômodo. Depois te conto o resto!
+co_legado:apresentacao	Quem encerra, só neste assunto	Vou indo, Jorge. Cuida da caneca!	Cuida dessa caneca, Jorge! Até mais
+co_supervisora:apresentacao	Quem encerra, só neste assunto	Vou te deixar em paz. Até!	Comi sim! Bom descanso pra você, Rosângela
+joice:apresentacao	Quem encerra, só neste assunto	vou nessa. bjo, Joice! até mais	vermelha! depois me conta se conseguiu fazer a sua. bjo
+npc_roommate:apresentacao	Quem encerra, só neste assunto	minha bateria tá acabando. depois te mando um áudio, falou!	era só pra saber do pão kkk tô sem bateria, te falo depois
+favor_helena:apresentacao	Quem encerra, só neste assunto	Deixo você em paz. Até mais!	Foi um quadro pequenininho, professora. Depois eu conto melhor!
+favor_nara:apresentacao	Quem encerra, só neste assunto	Vou nessa, Nara. Até mais tarde!	Não vi nome nenhum kkk vou nessa, Nara!
+favor_malu:apresentacao	Quem encerra, só neste assunto	Vou nessa. Bom descanso, Antônio!	Acredito! Guarda meu lugar, Antônio. Até mais!
+favor_bento:apresentacao	Quem encerra, só neste assunto	Fui! Um carinho no Pingo por mim	Olhou sim kkk faz um carinho no Pingo por mim
+favor_nair:apresentacao	Quem encerra, só neste assunto	Vou indo, Dona Nair. Um abraço.	Vou tentar tirar uma boa, Dona Nair. Um abraço!
+favor_celina:apresentacao	Quem encerra, só neste assunto	Até mais, Celina. Bom descanso!	Os dois se encontravam na estação. Depois te conto o resto, Celina!
+favor_ademar:apresentacao	Quem encerra, só neste assunto	Vou indo, Seu Ademar. Bom passeio.	Lá vem meu ônibus, Seu Ademar. Até a próxima!
+favor_iara:apresentacao	Quem encerra, só neste assunto	Vou lá. Boa luz pra vc!	Não deu tempo! Se aparecer de novo te mando. Beijo!
+saude_npc_ivo:retomada	Quem encerra, só neste assunto	Até logo, Seu Ivo. Bom jogo para o senhor.	Então fica só o meu oi de hoje, Seu Ivo. Até mais!
+favor_aline:pessoal_2	Quem encerra, só neste assunto	Vou lá. Larga esse material um pouco!	Não reparei na cor! Na volta eu olho, Aline
+favor_lia:pessoal_1	Quem encerra, só neste assunto	Preciso ir. Aproveita essa folga!	Ficou esquisito demais kkk vou nessa, Lia
+favor_ademar:pessoal_2	Quem encerra, só neste assunto	Vou indo, Seu Ademar. Bom passeio.	Era uma comédia nova, Seu Ademar. Depois conto qual!
+copa_tomas:retomada	Quem encerra, só neste assunto	Fui. Nada de organizar, hein!	Ih, deixa eu avisar o pessoal que ainda não tá garantido!
+developer_coding:semana_3	Quem encerra, só neste assunto	Vou nessa. A gente se fala!	Pra mim kkk era uma palavra só. Te mostro depois!
+developer_management:semana_4	Quem encerra, só neste assunto	Fico por aqui. A gente se fala!	Avisei umas duas horas antes. Valeu, Robert, até mais!
+doutora_2:semana_1	Quem encerra, só neste assunto	Preciso ir agora, doutora. Até logo.	Te passo o endereço quando achar aqui, doutora. Até!
+doutora_2:semana_8	Quem encerra, só neste assunto	Vou deixar a senhora em paz, doutora. Até mais.	Mando sim! Até mais, doutora.
+joice:semana_5	Quem encerra, só neste assunto	vou nessa. bjo, Joice! até mais	vou aproveitar a chuva pra fazer um café. bjo!
+st_qualidade:semana_6	Quem encerra, só neste assunto	Preciso ir, mas quero o resto depois	Era tudo um sonho kkk agora vou nessa, beijo!
+developer_quality:fato_saude_reg_implantacao	Quem encerra, só neste assunto	Vou lá. Um beijo, Daiana!	Primeiro vou anotar o que tem que aparecer ali. Até, Daiana!
+st_qualidade:fato_st_reg_mvp	Quem encerra, só neste assunto	Já vou. A gente se fala depois!	Pra mim piorou. Vou lá tentar acertar esse botão de novo kkk
+st_qualidade:fato_st_reg_tipos	Quem encerra, só neste assunto	Vou lá. Boa leitura pra vc!	Pra mim é que não foi kkk vou voltar pra estante
+st_mentora:fato_st_reg_criterio	Quem encerra, só neste assunto	Fui! Te mando notícia depois, tá?	Comecei pelo meio 😅 vou tentar de novo, valeu!
+st_mentora:despedida	Quem encerra, só neste assunto	Preciso ir, depois te conto mais	Bora! Já vai buscar sua água que eu vou pegar a minha. Beijo!
+st_estudante:despedida	Quem encerra, só neste assunto	fui! come alguma coisa, hein	vou chamar sim, Bia. bjs e boa aula!
+favor_lia:despedida	Quem encerra, só neste assunto	Fui, que tem louça me chamando	Bora! Te mando umas opções de lugar mais tarde
+favor_iara:despedida	Quem encerra, só neste assunto	Fui, Iara! A gente se fala mais tarde	Se a luz ficar bonita eu te aviso. Até, Iara!
+copa_tomas:despedida	Quem encerra, só neste assunto	Fui. Nada de organizar, hein!	Fechado, vou ver quando tem jogo e te chamo!
+copa_renato:despedida	Quem encerra, só neste assunto	Fui! Pode apitar o fim	Bora! Depois a gente combina no privado. Valeu, Renato!
+developer_coding:pessoal_2	Quem encerra, só neste assunto	Deixa eu ir. Até mais, Joseph!	Anotei sim! Agora vou terminar meu banho kkk
+developer_project:semana_8	Contato, ao encerrar	Vou dar uma volta. Até.	Depois eu te conto por onde andei. Até!

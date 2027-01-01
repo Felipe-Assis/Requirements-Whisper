@@ -1,10 +1,10 @@
 ﻿lugar	fundos	acontecimentos	nomes em filmes e fotos
-Copa da torre	copa_torre_tarde, copa_torre_maquina	vapor	copa_torre_maquina
+Copa da torre	copa_torre_tarde, copa_torre_maquina	reflexo, vapor	copa_torre_maquina
 Ponto	transito_manha_ponto	rajada	transito_manha_ponto
 Pontes	animais_sala, animais_sala_noite, favor_pontes_fazer_g3, favor_pontes_fazer_g3_noite, favor_pontes_sala_fazer, favor_pontes_sala_fazer_noite, favor_pontes_sala_janela, favor_pontes_sala_janela_noite, favor_pontes_sala_plantao, favor_pontes_sala_plantao_noite	rajada, reflexo, janela	animais_sala, favor_pontes_sala_fazer, favor_pontes_sala_janela, favor_pontes_sala_plantao_noite
 Ateliê	atelie_livre, atelie_livre_camisas, atelie_livre_camisas_noite, atelie_livre_noite, atelie_mesa, atelie_mesa_camisas, atelie_mesa_camisas_noite, atelie_mesa_noite, favor_mercado_atelie, favor_mercado_atelie_noite, favor_mercado_salao, favor_mercado_salao_noite	sopro, rajada, reflexo	atelie_livre, atelie_livre_camisas_noite
 Biblioteca	biblioteca_dia, biblioteca_noite	rajada, janela	biblioteca_dia
-Café do casarão	cafe_casarao_dia, cafe_casarao_mesinha, cafe_casarao_mesinha_noite, cafe_casarao_noite, cafe_casarao_tarde	rajada, janela	cafe_casarao_dia, cafe_casarao_mesinha, cafe_casarao_noite
+Café do casarão	cafe_casarao_dia, cafe_casarao_mesinha, cafe_casarao_mesinha_noite, cafe_casarao_noite, cafe_casarao_tarde	rajada, reflexo	cafe_casarao_dia, cafe_casarao_mesinha, cafe_casarao_noite
 Escada do casarão	cidade_casarao_escada_gente	rajada	cidade_casarao_escada_gente
 Plataforma	cidade_metro_plataforma_cheia	reflexo	cidade_metro_plataforma_cheia
 Vagão	cidade_metro_vagao_cheio, cidade_metro_vagao_noite, gente_metro	reflexo	cidade_metro_vagao_cheio
