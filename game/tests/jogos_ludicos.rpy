@@ -545,7 +545,7 @@ testsuite jogos_ludicos:
         $ persistent.im_pular = True
         run Jump("scene_15_aniversario_surpresa")
         advance until screen "choice" timeout 30
-        click "Fico responsável por comprar"
+        click "Deixa o bolo comigo"
         advance until screen "choice" timeout 30
         click "Baixar uma playlist divertida"
         advance until "ninguém se escondeu" timeout 30

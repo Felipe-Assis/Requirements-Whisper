@@ -23,11 +23,11 @@ testsuite evo_quadro:
         if eval rota == "saude":
             run Jump("scene_16_reuniao_gerenciamento")
             advance until screen "choice"
-            click "Acho que estamos no ritmo certo"
+            click "Pra mim tá indo bem"
             advance until screen "choice"
-            click "Ainda está sob controle"
+            click "Ainda dá, mas é bom"
             advance until screen "choice"
-            click "Priorizar tarefas de maior impacto"
+            click "Começar pelo que pesa mais"
         else:
             run Jump("co_15_gestao")
         advance until screen "planejamento_quadro"

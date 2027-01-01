@@ -76,13 +76,13 @@ testsuite cenas_cafes:
         advance until screen "choice"
         pause 0.6
         $ me_foto("cafe-3b-menu")
-        click "dicas de como"
+        click "não esquecer metade"
         advance until "Checklist. Eu tenho"
         pause 0.6
         $ me_foto("cafe-4")
         advance until "prefere revisar"
         advance until screen "choice"
-        click "O ideal é combinar"
+        click "Um pouco de cada"
         advance until "hackathon"
         pause 0.6
         $ me_foto("cafe-5")

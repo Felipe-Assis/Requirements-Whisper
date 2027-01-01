@@ -53,7 +53,7 @@ testsuite prof_reuniao_capturas:
         click "Pergunto o que cada um quer evitar"
         pause until screen "say"
         advance until screen "choice"
-        click "Agradeço aos dois juntos"
+        click "Valeu pela conversa"
         pause until screen "say"
         advance until "Antes de sair, os dois"
         pause 1.8
