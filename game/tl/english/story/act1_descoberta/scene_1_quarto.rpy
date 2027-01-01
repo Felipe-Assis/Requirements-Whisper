@@ -160,66 +160,6 @@ translate english abertura_manha_fcc4e053:
     # "O bloco de notas e a caneta azul vão junto, para o que aparecer."
     "You pack the notepad and blue pen too, just in case."
 
-# game/story/act1_descoberta/scene_1_quarto.rpy:284
-translate english scene_1_quarto_vaga_legado_7015a17a:
-
-    # "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-    "Your stomach flutters, but you're excited to help build something that could change people's lives."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:285
-translate english scene_1_quarto_vaga_legado_0a90fa8c:
-
-    # "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
-    "{i}Project: Develop ByeByeFumo, a web system for tracking patient care at [NOME_INSTITUTO_SAUDE].{/i}"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:286
-translate english scene_1_quarto_vaga_legado_17828eb8:
-
-    # "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
-    "It's a big job, from gathering requirements with healthcare professionals to building dashboards and connecting a mobile app."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:287
-translate english scene_1_quarto_vaga_legado_27212448:
-
-    # "Você aprenderia a fazer tudo isso enquanto ajuda quem atende os pacientes do Instituto."
-    "You’d learn all that while helping the people who care for the Institute’s patients."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:290
-translate english scene_1_quarto_vaga_legado_1313bd01:
-
-    # "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
-    "{i}Opening: Mobile development internship at GranaGo. Its app of the same name helps college students track monthly expenses.{/i}"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:291
-translate english scene_1_quarto_vaga_legado_2c2d8fa8:
-
-    # "Numa startup, o que você está fazendo hoje pode mudar de uma hora para outra."
-    "At a startup, what you’re working on today could change in an instant."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:292
-translate english scene_1_quarto_vaga_legado_43edd533:
-
-    # "Com pouca gente na equipe e tanta ideia para testar, será que dá para aprender e crescer mais rápido?"
-    "With such a small team and so many ideas to try, could you learn and grow faster?"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:295
-translate english scene_1_quarto_vaga_legado_aa112809:
-
-    # "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-    "{i}Opening: Internship at power distributor Grupo Vértice. Join the team that maintains SGC, its internal ticketing system since 2008.{/i}"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:296
-translate english scene_1_quarto_824b7f29:
-
-    # "É uma empresa tradicional. Você pensa nos benefícios, na estabilidade e em como seria trabalhar lá." id scene_1_quarto_824b7f29
-    "It’s an established company. You think about the benefits, the stability and what it would be like to work there." id scene_1_quarto_824b7f29
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:297
-translate english scene_1_quarto_vaga_legado_7d20153b:
-
-    # "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
-    "This could be a good way to see how large teams work day to day."
-
 translate english strings:
 
     # game/scripts/mechanics/portal_vagas.rpy:655
@@ -301,22 +241,6 @@ translate english strings:
     # game/story/act1_descoberta/scene_1_quarto.rpy:266
     old "Qual seu gênero?"
     new "What is your gender?"
-
-    # game/story/act1_descoberta/scene_1_quarto.rpy:280
-    old "Para qual vaga deseja se candidatar?"
-    new "Which internship do you want to apply for?"
-
-    # game/story/act1_descoberta/scene_1_quarto.rpy:282
-    old "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade"
-    new "1. Help build a healthcare web system in partnership with a university"
-
-    # game/story/act1_descoberta/scene_1_quarto.rpy:288
-    old "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira"
-    new "2. Develop a mobile app at a financial education startup"
-
-    # game/story/act1_descoberta/scene_1_quarto.rpy:293
-    old "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional"
-    new "3. Maintain legacy systems at a large national company"
 
 # Falas removidas de scene_1_quarto em 2026-11-15: o tutorial por texto foi substituído
 # pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy). Eram blocos de

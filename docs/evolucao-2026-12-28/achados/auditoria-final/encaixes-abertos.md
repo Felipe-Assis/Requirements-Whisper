@@ -1,13 +1,13 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **139 foram encerradas (85,80%)** e **23 continuam abertas (14,20%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **140 foram encerradas (86,42%)** e **22 continuam abertas (13,58%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 129 | 79,63% |
+| Feito | 130 | 80,25% |
 | Superado | 10 | 6,17% |
 | Parcial | 15 | 9,26% |
-| Falta | 2 | 1,23% |
+| Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
 | **Total** | **162** | **100%** |
@@ -120,7 +120,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l265"></a>265 | Nome do remetente do jogo | Feito | celular_home:149–150 consulta jogo_mandado_por e insere o nome. |
 | <a id="l295"></a>295 | Ladeira às 19h e documentação | Parcial | Inglês 14 cobre os textos. logic/ladeira:26–34, favores_interacao:17 e evo_ladeira:447–461 permitem rua noturna e missão dourada às 19h. Médio, alinhar a luz, corrigir comunidade/arte/README.md:33, incluir J17 em esbocos.md e conferir robo_pingo_sentado.webp. |
 | <a id="l296"></a>296 | Narração antiga | Feito | fe8e84033 revisou as três narrações restantes. Os exemplos citados saíram de scene_4, scene_5, scene_9, scene_21 e do portal. Inglês 14. |
-| <a id="l297"></a>297 | Vaga legada | Falta | scene_1_quarto:72,279 ainda chama e declara o menu. traducao_abertura:17 e compatibilidade_vaga_legada:22 dependem dele. Pequeno, revisar o retorno alternativo e os testes antes de retirar. cenas-ineditas.md:24 confirma que o retorno inválido não ocorre no fluxo normal. |
+| <a id="l297"></a>297 | Vaga legada | Feito | O único Return(rota) do portal exige confirmação. Retirados o menu antigo, seus blocos em inglês e os testes exclusivos do legado. traducao_abertura passou em 2 casos. Os 12 testes de tools.test_localizacao passaram com o identificador antigo arquivado. |
 | <a id="l298"></a>298 | Aviso de salvamento | Feito | 0f5563e05, 938470381 e d915f3bf6 adiam o aviso e testam os estados do percurso. Ver encaixes.md:371,405. |
 | <a id="l299"></a>299 | Chamadas entre ilustrações | Feito | tools/test_cgs.py verifica o intervalo entre exibição e retirada. planos-visual/python.tsv registra test_cgs aprovado. |
 | <a id="l301"></a>301 | Suítes transferidas à junção | Feito | B 23–24,45,62,91,93,100–101,115,165,214,221–222,224,232,275,295 e lote13:49. convivencia:49 exclui a cozinha da despedida. O epílogo chama jogos_fim_rafa na linha 94. |
@@ -195,6 +195,6 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
 7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
 9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
-10. **Catálogos e manutenção** (178, 297). Rever a proteção de retorno inválido e a prova do catálogo completo.
+10. **Catálogo** (178). Rever a prova do catálogo completo.
 11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
 12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
