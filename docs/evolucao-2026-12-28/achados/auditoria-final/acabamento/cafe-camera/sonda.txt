@@ -1,0 +1,117 @@
+﻿vaga 2 depois de 0 s
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.zz_cafe
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.2
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + zz_cafe
+[rpytest] [exc]     - camera_no_cafe(vez=0)
+MOVIMENTO cafe True 78 0.0276 4
+MOVIMENTO cafe True 181 0.0594 83
+MOVIMENTO cafe True 180 0.064 85
+[rpytest] [exc]     - camera_no_cafe(vez=0) (3.862 s)
+[rpytest] [exc]     - camera_no_cafe(vez=1)
+MOVIMENTO cafe True 69 0.0266 3
+MOVIMENTO cafe True 179 0.0512 59
+MOVIMENTO cafe True 175 0.0636 85
+[rpytest] [exc]     - camera_no_cafe(vez=1) (3.199 s)
+[rpytest] [exc]     - camera_no_cafe(vez=2)
+MOVIMENTO cafe True 68 0.0265 2
+MOVIMENTO cafe True 247 0.0797 85
+MOVIMENTO cafe True 254 0.0912 85
+[rpytest] [exc]     - camera_no_cafe(vez=2) (3.182 s)
+[rpytest] [exc]     - camera_no_cafe(vez=3)
+MOVIMENTO cafe True 32 0.0293 50
+MOVIMENTO cafe True 73 0.0359 59
+MOVIMENTO cafe True 153 0.0481 59
+[rpytest] [exc]     - camera_no_cafe(vez=3) (3.529 s)
+[rpytest] [exc]     - camera_no_cafe(vez=4)
+MOVIMENTO cafe True 77 0.0273 4
+MOVIMENTO cafe True 173 0.0559 75
+MOVIMENTO cafe True 171 0.063 85
+[rpytest] [exc]     - camera_no_cafe(vez=4) (3.584 s)
+[rpytest] [exc]     - camera_no_cafe(vez=5)
+MOVIMENTO cafe True 95 0.0299 8
+MOVIMENTO cafe True 174 0.057 79
+MOVIMENTO cafe True 195 0.0633 85
+[rpytest] [exc]     - camera_no_cafe(vez=5) (4.547 s)
+[rpytest] [exc]     - camera_no_cafe(vez=6)
+MOVIMENTO cafe True 91 0.0296 9
+MOVIMENTO cafe True 168 0.0623 85
+MOVIMENTO cafe True 208 0.0661 85
+[rpytest] [exc]     - camera_no_cafe(vez=6) (6.745 s)
+[rpytest] [exc]     - camera_no_cafe(vez=7)
+MOVIMENTO cafe True 158 0.0468 57
+MOVIMENTO cafe True 164 0.0607 85
+MOVIMENTO cafe True 214 0.065 85
+[rpytest] [exc]     - camera_no_cafe(vez=7) (6.673 s)
+[rpytest] [exc]     - camera_no_cafe(vez=8)
+MOVIMENTO cafe True 174 0.0632 85
+MOVIMENTO cafe True 202 0.0648 85
+MOVIMENTO cafe True 214 0.0842 85
+[rpytest] [exc]     - camera_no_cafe(vez=8) (6.590 s)
+[rpytest] [exc]     - camera_no_cafe(vez=9)
+MOVIMENTO cafe True 4 0.0218 31
+MOVIMENTO cafe True 126 0.0449 67
+MOVIMENTO cafe True 188 0.0606 67
+[rpytest] [exc]     - camera_no_cafe(vez=9) (5.712 s)
+[rpytest] [exc]     - camera_no_cafe(vez=10)
+MOVIMENTO cafe True 169 0.0622 85
+MOVIMENTO cafe True 201 0.064 85
+MOVIMENTO cafe True 204 0.0695 85
+[rpytest] [exc]     - camera_no_cafe(vez=10) (7.067 s)
+[rpytest] [exc]     - camera_no_cafe(vez=11)
+MOVIMENTO cafe True 87 0.0287 6
+MOVIMENTO cafe True 178 0.0561 74
+MOVIMENTO cafe True 184 0.064 85
+[rpytest] [exc]     - camera_no_cafe(vez=11) (4.036 s)
+[rpytest] [exc]     - movimento(fundo='cafe_esquina_noite')
+FUNDO cafe_esquina_noite <class 'store.RwRecorte'> images/bg/cafe_esquina_noite.png
+MOVIMENTO cafe_esquina_noite False 262 0.0682 4
+MESMO OBJETO cafe_esquina_noite True <class 'store.RwRecorte'> images/bg/cafe_esquina_noite.png
+MOVIMENTO cafe_esquina_noite True 192 0.0477 4
+MEDIDA 0.8 OU 2.4 cafe_esquina_noite True
+MOVIMENTO cafe_esquina_noite extra 273 0.1092 90
+[rpytest] [exc]     - movimento(fundo='cafe_esquina_noite') (15.081 s)
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura')
+FUNDO favor_cine_sala_escura <class 'store.RwPlano'> plano/favor_cine_sala_escura
+MOVIMENTO favor_cine_sala_escura False 3 0.0192 2
+MOVIMENTO favor_cine_sala_escura False 182 0.0491 6
+MESMO OBJETO favor_cine_sala_escura True <class 'store.RwPlano'> plano/favor_cine_sala_escura
+MOVIMENTO favor_cine_sala_escura True 5 0.0148 2
+MOVIMENTO favor_cine_sala_escura True 213 0.0692 8
+MEDIDA 0.8 OU 2.4 favor_cine_sala_escura True
+MOVIMENTO favor_cine_sala_escura extra 242 0.1 11
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura') (14.538 s)
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura_noite')
+FUNDO favor_cine_sala_escura_noite <class 'store.RwPlano'> plano/favor_cine_sala_escura_noite
+MOVIMENTO favor_cine_sala_escura_noite False 198 0.05 6
+MESMO OBJETO favor_cine_sala_escura_noite True <class 'store.RwPlano'> plano/favor_cine_sala_escura_noite
+MOVIMENTO favor_cine_sala_escura_noite True 0 0.0087 1
+MOVIMENTO favor_cine_sala_escura_noite True 60 0.02 3
+MEDIDA 0.8 OU 2.4 favor_cine_sala_escura_noite True
+MOVIMENTO favor_cine_sala_escura_noite extra 173 0.0452 5
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura_noite') (15.092 s)
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura_publico')
+FUNDO favor_cine_sala_escura_publico <class 'store.RwPlano'> plano/favor_cine_sala_escura_publico
+MOVIMENTO favor_cine_sala_escura_publico False 352 0.0915 10
+MESMO OBJETO favor_cine_sala_escura_publico True <class 'store.RwPlano'> plano/favor_cine_sala_escura_publico
+MOVIMENTO favor_cine_sala_escura_publico True 48 0.0205 2
+MEDIDA 0.8 OU 2.4 favor_cine_sala_escura_publico True
+MOVIMENTO favor_cine_sala_escura_publico extra 16 0.0134 2
+[rpytest] [exc]     - movimento(fundo='favor_cine_sala_escura_publico') (20.448 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   385 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   383 skipped |     0 not run
+[rpytest] Test cases :  8400 |    16 passed |     0 xfailed |     0 failed |     0 xpassed |  8384 skipped |     0 not run
+[rpytest] Test hooks :    18 |    18 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    28 |    28 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 134.197 s [02:14]
+[rpytest] Status: PASSED 
+
