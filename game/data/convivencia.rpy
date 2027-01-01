@@ -10,6 +10,7 @@ init python:
     # Estes registros só são concedidos depois da cena obrigatória de casa
     # de cada campanha; são prova de progresso para saves sem contato de Rafa.
     CONVIVENCIA_RAFA_REGISTROS = {"saude": "saude_reg_entrevista", "startup": "st_reg_elicitacao", "corporativo": "co_reg_legado"}
+    CONVIVENCIA_DIURNA = {"rafa_praca", "guto_praca", "ivo_praca", "bento_aterro", "nara_aterro", "tomas_orla"}
     CONVIVENCIA_ENCONTROS = {}
     for _cv_id, _cv_cid, _cv_poi, _cv_ini, _cv_fim, _cv_favor, _cv_etapa, _cv_atividade in (
         ("nina_cafe", "favor_nina", "favor_cafe_esquina", 5, 6, "concurso_joice", "preparar", _("Escolhendo um lanche antes de sair")),

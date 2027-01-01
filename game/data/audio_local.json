@@ -1345,6 +1345,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg empresa_exterior_tarde": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg escritorio_interior_festa": {
       "music": "audio/local/music/saude_escritorio.ogg",
       "ambience": "audio/local/ambience/saude_escritorio.ogg",

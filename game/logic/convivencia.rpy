@@ -167,6 +167,12 @@ init python:
                     and convivencia_local_aberto(encontro["poi"], semana) and any(gente_assunto_pendente(c) for c in pessoas)):
                 agenda[eid] = dict(encontro, retomada=True, atividade=_("De volta ao mesmo lugar"))
                 presentes.update(pessoas)
+        # A mesma agenda alimenta os retratos, as ações e as retomadas.
+        # A luz que vale é a da chegada, mesmo ao sair antes do anoitecer.
+        for eid in CONVIVENCIA_DIURNA.intersection(agenda):
+            viagem = im_trajeto(store.im_local, agenda[eid]["poi"])["minutos"]
+            if time_period((_im_minutos_do_dia() + viagem) // 60) == "noite":
+                del agenda[eid]
         return agenda
 
     def celina_no_foyer():
@@ -206,7 +212,7 @@ init python:
         if banco and " " not in banco:
             g2_bento_pose(banco, lugar, quem=cid)
         elif banco:
-            renpy.show(banco, at_list=[lugar])
+            config.show(banco, at_list=[lugar])
         elif cid.startswith("copa_"):
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
             config.show(cid + " " + poses[cid], at_list=[lugar])
@@ -234,7 +240,7 @@ init python:
             sentado = cid == "favor_malu" and not em_pe
             favor_historia_pessoa(cid[len("favor_"):], "neutral" if em_pe else "retorno_neutral")
             if encontro_id and not sentado:
-                g2_poe("favor_pessoa", [lugar])
+                g2_poe("favor_pessoa", [lugar], do_zero=True)
         g2_passeio_camera(encontro_id)
 
     # ---------------- lembranças do que a pessoa viveu num favor ----------------
