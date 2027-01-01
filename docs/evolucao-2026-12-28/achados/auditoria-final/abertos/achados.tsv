@@ -36,3 +36,9 @@ Aterro, poste com a câmera no extremo	sombra clara do poste no lugar antigo	652
 Campo do campeonato (gol, chegada, beira) e terraço (dia, poente)	rede e guarda-corpo ondulavam com a água	652c9082/bfe51114	fios fora da máscara, gravada sem perda: fios 47%, 45% e 23% antes; 0%, 0% e 0,1% depois; vãos seguem em 98% a 100%	65713be1a
 Aterro com movimento desligado	sem barca e com cabos vazios	desde a água viva (M10)	barca e cabines paradas sobre a ilustração; à noite, no cabo que a arte pinta	65713be1a
 Teste vida_lugares (7 interiores escuros)	reprova com a máquina cheia	anterior	falha igual no evo/junta puro em carga (5 de 7) e passa com folga: o relógio do fundo anda menos com poucos quadros	repasse ao acabamento
+Aterro, câmera no extremo direito, dia e tarde	contorno das folhas ficava no céu, no lugar antigo da copa	652c9082	céu inteiro atrás da árvore; contorno 8% antes, 0,1 a 0,6% depois (camera_na_borda)	ac527d7a9
+Aterro, câmera no extremo esquerdo	folhas pendentes cortadas numa linha reta, fio claro no tronco e, à noite, mancha de folha	652c9082	contorno da copa refeito; a copa inteira anda junta	ac527d7a9
+Aterro, poste com a câmera no extremo	faixa clara borrada sobre os morros e a cidade	652c9082	atrás do poste vão os morros ao lado	ac527d7a9
+Feira e demais objetos próximos sem transição	flores nunca apareciam quando o lugar anterior tinha camada da frente	6b3bfcab2, exposto por 85dec45fa	objeto_foco acerta a frente antes de mostrar o objeto	d08df2e2b
+Teste terraco_diurno, 18h	esperava dia	4990b207a mudou de propósito	espera poente	802cb5900
+Teste conferir_fundos::registros_do_jogo	transicao_elevador e _noite sem imagem, vida_lugares e som	5ba7e2369 e 7ac8f8b0b (frente da luz)	já está na evo/junta	repasse
