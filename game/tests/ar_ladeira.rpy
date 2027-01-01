@@ -119,6 +119,8 @@ label ar_prova_filma:
         $ renpy.show("bg black")
         $ renpy._ar_gravador.inicia("chegada", 90)
         call ladeira_chegada from _ar_prova_chegada
+        # O largo parado no fim, para o filme ter cinco segundos.
+        $ renpy.pause(1.6)
         $ renpy._ar_gravador.termina()
     "Fim do filme."
     return

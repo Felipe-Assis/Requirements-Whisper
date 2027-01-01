@@ -264,6 +264,49 @@ def copa_do_muro(muro, noite):
     return sem_ilhas(cv2.morphologyEx(folha | galho | escuro, cv2.MORPH_CLOSE, TRES), 200), galho
 
 
+def tapa_cobogo():
+    """A varanda de cobogó atrás do muro de tijolo: na chegada sobrava uma tira dela, e o furo parecia letra. Vira mureta lisa,
+    só onde o muro cobre com a câmera parada. Rodar de novo não muda nada."""
+    for luz in (DIA, TARDE, NOITE):
+        coberto = cv2.erode(np.where(le("ladeira/muro" + luz)[..., 3] == 255, 255, 0).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        for nome in ("casas", "morro"):
+            arte = le("ladeira/" + nome + luz)
+            nova = arte.copy()
+            # A cor e as manchas são as da beirada da laje, logo abaixo.
+            nova[370:393, 961:1095] = cv2.resize(arte[396:407, 961:1095], (134, 23), interpolation=cv2.INTER_CUBIC)
+            nova[370:372, 1031:1095, :3] = arte[393, 1031:1095, :3]
+            nova = np.where(coberto[..., None], nova, arte)
+            if (nova != arte).any():
+                (ARTE / ("ladeira/" + nome + luz + ".webp")).write_bytes(cv2.imencode(".webp", nova, [cv2.IMWRITE_WEBP_QUALITY, 101])[1].tobytes())
+
+
+ATRAS_DAS_FLORES = [(1283, 312), (1420, 312), (1420, 500), (1390, 490), (1391, 469), (1393, 459), (1402, 458), (1406, 447), (1402, 434), (1397, 432),
+                    (1402, 429), (1402, 418), (1390, 409), (1391, 392), (1388, 374), (1378, 372), (1364, 368), (1361, 359), (1350, 352), (1341, 361),
+                    (1334, 354), (1325, 351), (1323, 340), (1306, 333), (1289, 336), (1283, 332)]
+
+
+def solta_atras_das_flores():
+    """A parede e a árvore de trás vinham coladas no recorte das flores do muro e apareciam quadradas quando a câmera andava.
+    Passam para as casas, no mesmo lugar: parado fica igual."""
+    for luz in (DIA, TARDE, NOITE):
+        muro, casas = le("ladeira/muro" + luz), le("ladeira/casas" + luz)
+        fora = area(muro.shape, ATRAS_DAS_FLORES)
+        tampado = muro[..., 3] == 255
+        leva = (cv2.dilate(fora, np.ones((3, 3), np.uint8)) > 0) & tampado
+        casas[leva] = muro[leva]
+        # Atrás da folha alta, a parede de cima continua; à direita da birosca, a rua continua um pouco por baixo dela.
+        casas[319:336, 1268:1282] = np.where(tampado[319:336, 1268:1282, None], casas[299:316, 1268:1282], casas[319:336, 1268:1282])
+        for y in range(500, 746):
+            beira = np.flatnonzero(muro[y, :, 3]).max() + 1
+            for k in range(14):
+                # Na altura da folha solta vale o calçamento de baixo; no canteiro, a própria parede dele.
+                casas[y, beira - 1 - k] = casas[y + 20 * (y < 520), beira + (0 if y > 652 else min(k, 9))]
+        muro[..., 3] = np.minimum(muro[..., 3], 255 - cv2.GaussianBlur(fora, (3, 3), 0))
+        for nome, arte in (("muro", muro), ("casas", casas)):
+            if (arte != le("ladeira/" + nome + luz)).any():
+                (ARTE / ("ladeira/" + nome + luz + ".webp")).write_bytes(cv2.imencode(".webp", arte, [cv2.IMWRITE_WEBP_QUALITY, 101])[1].tobytes())
+
+
 def largo(luzes=("", "_dourada", "_noite")):
     for luz in luzes:
         noite = luz == "_noite"
@@ -294,7 +337,7 @@ def largo(luzes=("", "_dourada", "_noite")):
         resto &= area(forma, [(84, 126), (180, 222), (205, 215), (205, 92), (130, 60)]) > 0
         fura |= cv2.dilate((resto * 255).astype(np.uint8), np.ones((5, 5), np.uint8))
         h, s, v = cv2.split(cv2.cvtColor(muro[..., :3], cv2.COLOR_BGR2HSV))
-        flores = verde(le("ladeira/muro"), ilha=120) & area(forma, [(1215, 318), (1409, 318), (1409, 530), (1330, 530), (1300, 455), (1215, 440)])
+        flores = verde(le("ladeira/muro"), ilha=120) & area(forma, [(1215, 318), (1409, 318), (1409, 530), (1330, 530), (1300, 455), (1215, 440)]) & ~area(forma, ATRAS_DAS_FLORES)
         flores = cv2.morphologyEx(cv2.copyMakeBorder(flores, 20, 20, 20, 20, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE,
                                   cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))[20:-20, 20:-20] & opaco
         lona = area(forma, [(968, 545), (1284, 480), (1287, 492), (1262, 512), (1250, 545), (968, 572)])
@@ -819,6 +862,9 @@ if __name__ == "__main__":
     nomes = sys.argv[1:] or ("largo", "pipa", "laje", "janela", "balcao", "rente", "sala")
     if "janela" in nomes:
         junta_renda()
+    if "largo" in nomes:
+        tapa_cobogo()
+        solta_atras_das_flores()
     with ProcessPoolExecutor(4) as fila:
         for feito in [fila.submit(globals()[nome], (luz,)) for nome in nomes for luz in LUZES[nome]]:
             feito.result()
