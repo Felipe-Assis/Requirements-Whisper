@@ -245,6 +245,8 @@ def main():
         fontes[arq] = p.read_text(encoding="utf-8-sig")
     tudo = "\n".join(fontes.values())
     fundos = set(re.findall(r'^image bg (\w+)', tudo, re.M))
+    # Estes são registrados por Python. A suíte conferir_fundos garante que cada nome tem imagem no jogo.
+    fundos.update(json.loads((GAME / "data/vida_lugares.json").read_text(encoding="utf-8")))
     if 'renpy.image("bg laboratorio_" + _cn_luz + "_ativo"' in tudo:
         fundos.update(("laboratorio_dia_ativo", "laboratorio_noite_ativo"))
     sons = set(re.findall(r'^define (?:audio\.)?(\w+)', tudo, re.M))
