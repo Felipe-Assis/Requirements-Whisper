@@ -165,7 +165,8 @@ init python:
             for tag in sorted(renpy.get_showing_tags("master")):
                 arquivo, lugar = sombra_pose(tag)
                 arquivo = arquivo if isinstance(arquivo, str) else None
-                if lugar is None or getattr(lugar, "atl", None) is retrato_remoto.atl:
+                # No telefone e atrás do balcão os pés não aparecem.
+                if lugar is None or getattr(lugar, "atl", None) in (retrato_remoto.atl, sa_balcao_perto.atl, recepcao_balcao.atl):
                     continue
                 pos = getattr(getattr(lugar, "context", None), "context", {})
                 antigo = mancha and set(pos) == {"x", "y", "z"}

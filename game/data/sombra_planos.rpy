@@ -19,7 +19,7 @@ init 10 python hide:
         startup_coworking_aberto startup_coworking_manha startup_coworking_tarde
         startup_coworking_parede startup_coworking_parede_tarde
     """)
-    pisos((-305, 96), (50, 36, 36), .36, "startup_coworking_noite casarao_reuniao_dia demo_day_coxia")
+    pisos((-305, 96), (50, 36, 36), .36, "startup_coworking_noite casarao_reuniao_dia")
     pisos((-610, 168), (51, 45, 49), .60, "startup_terraco_dia startup_terraco_poente")
     pisos((360, 122), (24, 20, 38), .36, "startup_terraco_noite startup_terraco_mureta startup_terraco_apagado")
     pisos((-385, 116), (26, 26, 38), .36, """
@@ -29,7 +29,7 @@ init 10 python hide:
     """)
     pisos((-242, 90), (26, 26, 38), .36, """
         compasso_escritorio_noite compasso_escritorio_noite_ocupado torre_reuniao_dia
-        torre_cab_noite sala_arquivo_tarde sala_servidores copa_torre_tarde
+        torre_cab_noite sala_arquivo_tarde copa_torre_tarde
     """)
     pisos((242, 90), (26, 26, 38), .36, "torre_cab_dia")
     pisos((-240, 82), (38, 32, 42), .36, """
@@ -39,7 +39,7 @@ init 10 python hide:
         central_atendimento_noite refeitorio_torre_noite refeitorio_torre_noite_ocupado
     """)
     pisos((590, 192), (21, 18, 35), .60, "ponto_noite ponto_noite_onibus")
-    pisos((-128, 58), (66, 47, 42), .36, "cafe_torre_terreo_dia cafe_torre_terreo_noite")
+    pisos((-128, 58), (66, 47, 42), .36, "cafe_torre_terreo_noite")
     pisos((302, 103), (50, 36, 45), .36, """
         campus_sala_quadro campus_sala_quadro_noite campus_sala_dia mostra_palco mostra_auditorio atelie_livre atelie_livre_noite
         atelie_livre_camisas atelie_livre_camisas_noite favor_mercado_salao favor_mercado_salao_noite
@@ -55,13 +55,12 @@ init 10 python hide:
     pisos((-110, 330), (49, 35, 60), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
     pisos((110, -120), (49, 35, 60), .60, "ladeira_laje_dourada")
     pisos((480, 156), (23, 21, 36), .60, """
-        favor_praca_feira_ocupada_noite favor_praca_noite favor_orla_noite copa_aterro_noite
+        favor_praca_feira_ocupada_noite favor_praca_noite copa_aterro_noite
         pontes_rua_noite pontes_calcada_noite favor_jardim_joice_noite
-        favor_ladeira_largo_noite ladeira_balcao_noite
     """)
     pisos((-320, 110), (37, 33, 47), .36, """
         favor_aterro_abrigo favor_aterro_abrigo_exposicao favor_aterro_abrigo_noite
-        varal_corda varal_corda_noite favor_jardim_joice_chuva favor_praca_feira favor_praca_feira_noite favor_pontes_entrada favor_pontes_entrada_noite
+        varal_corda varal_corda_noite favor_jardim_joice_chuva favor_praca_feira favor_pontes_entrada favor_pontes_entrada_noite
     """)
     pisos((220, 90), (53, 39, 43), .36, """
         refeitorio_tarde_ocupado refeitorio_noite_ocupado refeitorio_tarde refeitorio_noite
@@ -72,19 +71,40 @@ init 10 python hide:
         saude_recepcao_dia saude_recepcao_noite saude_atendimento_dia saude_atendimento_noite
         empresa_cafe_manha empresa_cafe_tarde empresa_cafe_noite
         cafe_casarao_noite favor_pontes_sala_janela favor_pontes_sala_janela_noite
-        favor_pontes_sala_fazer favor_pontes_sala_fazer_noite favor_galeria_artistas_g3 favor_galeria_artistas_g3_noite
+        favor_pontes_sala_fazer favor_pontes_sala_fazer_noite favor_galeria_artistas_g3_noite
         favor_pontes_fazer_g3 favor_pontes_fazer_g3_noite favor_galeria_oficina_g3_noite
-        joice_casa_chuva_noite joice_casa_vela
+        joice_casa_vela
     """)
     pisos((-210, 78), (53, 39, 43), .36, "cafe_esquina_manha cafe_esquina_tarde cafe_esquina_chuva")
     pisos((210, 78), (53, 39, 43), .36, """
         cafe_esquina_noite
-        favor_galeria_corredor favor_galeria_corredor_noite favor_cine_foyer favor_cine_foyer_noite
-        favor_republica_cozinha favor_republica_cozinha_noite favor_republica_porta favor_republica_porta_noite
-        joice_casa_dia joice_casa_tarde joice_casa_noite joice_casa_chuva cozinha_noite cozinha_noite_mesa
+        favor_galeria_corredor_noite favor_cine_foyer favor_cine_foyer_noite
+        favor_republica_cozinha favor_republica_cozinha_noite favor_republica_porta_noite
+        joice_casa_noite cozinha_noite cozinha_noite_mesa
         favor_academia_estudio favor_academia_estudio_noite favor_academia_recepcao_manha
         favor_academia_recepcao_tarde favor_academia_recepcao_noite
     """)
+    pisos((305, 96), (50, 36, 36), .36, "demo_day_coxia transicao_elevador")
+    pisos((242, 90), (26, 26, 38), .36, "sala_servidores")
+    pisos((128, 58), (66, 47, 42), .36, "cafe_torre_terreo_dia")
+    pisos((-480, 156), (23, 21, 36), .60, "favor_orla_noite favor_ladeira_largo_noite ladeira_balcao_noite aterro_parque_noite")
+    pisos((480, 156), (23, 21, 36), .60, "favor_praca_feira_noite praia_areia_noite")
+    pisos((220, 90), (53, 39, 43), .36, "favor_galeria_artistas_g3 joice_casa_chuva_noite refeitorio_tarde_perto")
+    pisos((-210, 78), (53, 39, 43), .36, """
+        favor_galeria_corredor favor_republica_porta joice_casa_dia joice_casa_tarde joice_casa_chuva
+        sala_reunioes_noite saude_consultorio_noite gente_metro
+    """)
+    pisos((302, 103), (52, 46, 46), .36, "bandejao_universitario_tarde bandejao_universitario_tarde_ocupado")
+    pisos((210, 78), (52, 46, 46), .36, "bandejao_universitario_noite bandejao_universitario_noite_ocupado biblioteca_noite")
+    pisos((-302, 103), (50, 36, 45), .36, """
+        sala_reunioes_manha sala_reunioes_tarde quarto_manha biblioteca_dia copa_casarao_tarde
+        favor_pontes_sala_plantao favor_pontes_sala_plantao_noite gente_onibus
+    """)
+    pisos((300, 103), (28, 20, 36), .36, "quarto_noite")
+    # No corredor do ônibus a sombra é curta, para não subir nos bancos.
+    pisos((96, 60), (40, 44, 60), .36, "onibus_dia onibus_tarde")
+    pisos((-64, 50), (40, 44, 60), .36, "onibus_noite")
+    pisos((555, 165), (74, 54, 54), .60, "praia_areia_manha praia_areia_tarde aterro_parque_dia aterro_parque_tarde")
 
 # Bancos, com ou sem gente, na escala de cada arte: os quatro pés do banco (frente esquerda, frente
 # direita, fundo direito, fundo esquerdo; o pé escondido é deduzido), a altura do assento, o corpo
