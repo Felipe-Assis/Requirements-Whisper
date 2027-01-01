@@ -1020,4 +1020,10 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 
 > "Gere mais esses 3 elementos: Banner, Background, Embed BG para o itch.io, decida o que é mais adequado"
 
-**Em produção.** Banner, fundo da página e fundo do quadro do jogo, mais as cores do tema. A escolha das artes é da coordenação.
+**Feito.** `docs/itch/tema-banner.png`, `tema-fundo.png` e `tema-quadro-do-jogo.jpg`, com as cores do tema; refeitos por `tools/arte/tema_itch.py`.
+
+## 01/01/2027, 16h38: título, movimento e versão na tela de título
+
+> "Na title screen poderia ter o titulo com a fonte por cima, nao? e algum efeito de hover ou pulse, nao sei. a title screen poderia ter alguma animacao tambem. nao ficar algo generico. a versao pode ficar pequena no canto direito inferior"
+
+**Autorizado, entra na 2.0.2.** O letreiro da capa fica sobre a parede da própria pintura, sem a caixa escura; a versão vai pequena para o canto inferior direito; a mesa da pintura ganha vida, e cada opção do menu acende um objeto dela. O desenho fino é da coordenação. Continuam à espera de voto: a tela mudar conforme as rotas concluídas e o adesivo no notebook ou na garrafa.
