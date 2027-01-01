@@ -1069,10 +1069,10 @@ init python:
         """O tempo da ação é cobrado no fim dela: se anoiteceu, o mesmo lugar passa à luz da hora, com quem está em cena."""
         bg = im_poi_bg(op["poi"], store.im_semana_atual)
         atual = " ".join(renpy.get_attributes("bg") or ())
-        sem_luz = lambda nome: [parte for parte in nome.split("_") if parte not in ("dia", "manha", "tarde", "poente", "noite")]
+        sem_luz = lambda nome: [parte for parte in nome.split("_") if parte not in ("dia", "manha", "tarde", "dourada", "poente", "noite")]
         if not bg or atual == bg or sem_luz(atual) != sem_luz(bg):
             return False
-        renpy.show(("bg", bg))
+        renpy.show(("bg", bg), what=im_fundo_vivo(bg))
         return True
 
     def im_tocar_musica(rota=None):

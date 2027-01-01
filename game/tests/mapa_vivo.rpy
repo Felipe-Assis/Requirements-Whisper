@@ -98,3 +98,19 @@ testsuite mapa_vivo:
         $ mapa_vivo_parados = [m for m in mapa_vivo_medidas if (m[1][1] < 10 or not m[1][2]) and (m[1][0] >= 10 or m[0] in VIDA_LUGARES)]
         $ print("PARADOS", mapa_vivo_parados)
         assert eval not mapa_vivo_parados
+
+    # A hora passa com a pessoa no lugar: o largo e a praia trocam de luz e continuam vivos.
+    testcase troca_de_luz:
+        parameter troca = [("favor_ladeira_largo", (17, 20), (17, 40), "favor_ladeira_largo_dourada"), ("favor_ladeira_largo", (18, 50), (19, 10), "favor_ladeira_largo_noite"), ("praia_areia", (11, 50), (12, 10), "praia_areia_tarde")]
+        $ im_semana_atual = 3
+        $ set_time(*troca[1])
+        $ im_mostrar_local({"poi": troca[0]})
+        pause 0.3
+        assert eval not im_luz_do_local({"poi": troca[0]})
+        $ set_time(*troca[2])
+        $ mapa_vivo_trocou = im_luz_do_local({"poi": troca[0]})
+        assert eval mapa_vivo_trocou and renpy.showing("bg " + troca[3])
+        pause 0.4
+        $ mapa_vivo_antes = rw_vivo_pontos()
+        pause 0.8
+        assert eval rw_mede_plano(troca[3], mapa_vivo_antes, "troca")

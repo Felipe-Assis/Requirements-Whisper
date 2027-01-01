@@ -189,7 +189,7 @@ class ConvivenciaTests(unittest.TestCase):
         self.ns.update({
             'localidades_conteudo_limpar': lambda: None,
             'im_poi_bg': lambda *args: 'favor_cine_foyer',
-            'renpy': SimpleNamespace(scene=lambda: None, show=lambda *args: None),
+            'renpy': SimpleNamespace(scene=lambda: None, show=lambda *args, **k: None, has_image=lambda *args, **k: False),
             'cenario_servico_mostrar': lambda: None,
             'favor_locais': lambda semana: {},
             'localidades_conteudo_mostrar': lambda *args: mostrados.append(('conteudo', args)),

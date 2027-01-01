@@ -415,6 +415,7 @@ testsuite evo_ladeira:
         assert eval ladeira_chegou and lugar_titulos.vistos == ("ladeira",) and renpy.showing("bg favor_ladeira_largo")
         # Depois da descida e no painel, o largo continua se mexendo. A suíte desliga as transições, e sem elas ele para.
         $ _preferences.transitions, persistent.vida_movimento = 2, True
+        run Function(renpy.restart_interaction)
         pause 0.3
         $ rw_ld_largo = rw_vivo_pontos()
         pause 0.8
