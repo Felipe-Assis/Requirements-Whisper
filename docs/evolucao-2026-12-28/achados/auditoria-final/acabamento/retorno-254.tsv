@@ -1,0 +1,755 @@
+fundo	momento	amostras	diferença média	máxima
+animais_sala	segundo clique	6306	1.7309	27
+animais_sala	segunda visita	6113	1.428	13
+animais_sala	carga	4209	1.2178	30
+animais_sala_noite	segundo clique	3420	0.9349	13
+animais_sala_noite	segunda visita	5830	1.2011	4
+animais_sala_noite	carga	380	0.57	6
+atelie_livre	segundo clique	5875	1.6956	51
+atelie_livre	segunda visita	4662	1.2436	35
+atelie_livre	carga	4654	1.3307	51
+atelie_livre_camisas	segundo clique	6200	1.7257	37
+atelie_livre_camisas	segunda visita	4711	1.2694	29
+atelie_livre_camisas	carga	6281	1.7848	45
+atelie_livre_camisas_noite	segundo clique	3965	0.9955	42
+atelie_livre_camisas_noite	segunda visita	3707	0.92	22
+atelie_livre_camisas_noite	carga	3914	0.9917	43
+atelie_livre_noite	segundo clique	3530	0.9576	46
+atelie_livre_noite	segunda visita	3760	0.9454	30
+atelie_livre_noite	carga	1949	0.7781	56
+atelie_mesa	segundo clique	5089	1.3292	22
+atelie_mesa	segunda visita	4414	1.0475	18
+atelie_mesa	carga	5613	1.5714	28
+atelie_mesa_camisas	segundo clique	5198	1.376	22
+atelie_mesa_camisas	segunda visita	4295	1.0312	17
+atelie_mesa_camisas	carga	5274	1.4764	26
+atelie_mesa_camisas_noite	segundo clique	2545	0.6543	19
+atelie_mesa_camisas_noite	segunda visita	3320	0.7159	21
+atelie_mesa_camisas_noite	carga	1790	0.5564	27
+atelie_mesa_noite	segundo clique	2571	0.6952	41
+atelie_mesa_noite	segunda visita	3366	0.7431	23
+atelie_mesa_noite	carga	1309	0.5571	38
+bandejao_universitario_noite	segundo clique	168	0.1101	38
+bandejao_universitario_noite	segunda visita	382	0.1447	38
+bandejao_universitario_noite	carga	198	0.1095	46
+bandejao_universitario_noite_ocupado	segundo clique	181	0.1097	32
+bandejao_universitario_noite_ocupado	segunda visita	373	0.1434	37
+bandejao_universitario_noite_ocupado	carga	126	0.0978	52
+bandejao_universitario_tarde	segundo clique	2967	1.4027	155
+bandejao_universitario_tarde	segunda visita	3132	1.0055	100
+bandejao_universitario_tarde	carga	2595	0.9248	116
+bandejao_universitario_tarde_ocupado	segundo clique	2776	1.2821	162
+bandejao_universitario_tarde_ocupado	segunda visita	3186	1.0631	90
+bandejao_universitario_tarde_ocupado	carga	3401	1.3038	130
+biblioteca_dia	segundo clique	8400	2.3736	38
+biblioteca_dia	segunda visita	7873	1.7943	47
+biblioteca_dia	carga	10391	3.4141	43
+biblioteca_noite	segundo clique	4604	1.109	32
+biblioteca_noite	segunda visita	6971	1.5303	5
+biblioteca_noite	carga	6950	1.5418	5
+cafe_casarao_dia	segundo clique	157	0.1681	152
+cafe_casarao_dia	segunda visita	148	0.1775	156
+cafe_casarao_dia	carga	141	0.1537	110
+cafe_casarao_mesinha	segundo clique	3042	4.7681	174
+cafe_casarao_mesinha	segunda visita	2918	3.68	158
+cafe_casarao_mesinha	carga	2862	3.524	157
+cafe_casarao_mesinha_noite	segundo clique	2580	3.5322	176
+cafe_casarao_mesinha_noite	segunda visita	2512	2.9568	143
+cafe_casarao_mesinha_noite	carga	2601	3.3442	167
+cafe_casarao_noite	segundo clique	103	0.0716	49
+cafe_casarao_noite	segunda visita	97	0.0551	39
+cafe_casarao_noite	carga	90	0.0653	52
+cafe_casarao_tarde	segundo clique	111	0.0962	63
+cafe_casarao_tarde	segunda visita	98	0.0698	51
+cafe_casarao_tarde	carga	90	0.0648	41
+cafe_esquina_chuva	segundo clique	5434	1.5111	89
+cafe_esquina_chuva	segunda visita	6349	1.5342	77
+cafe_esquina_chuva	carga	8656	2.279	93
+cafe_esquina_chuva_noite	segundo clique	4337	1.029	66
+cafe_esquina_chuva_noite	segunda visita	5798	1.1951	78
+cafe_esquina_chuva_noite	carga	6646	1.3935	128
+cafe_esquina_manha	segundo clique	4669	2.4717	177
+cafe_esquina_manha	segunda visita	2807	1.6857	135
+cafe_esquina_manha	carga	3611	1.9904	165
+cafe_esquina_noite	segundo clique	16	0.0179	2
+cafe_esquina_noite	segunda visita	110	0.0331	16
+cafe_esquina_noite	carga	31	0.0604	137
+cafe_esquina_tarde	segundo clique	4144	1.7055	138
+cafe_esquina_tarde	segunda visita	2346	1.1377	141
+cafe_esquina_tarde	carga	2819	1.3373	139
+cafe_torre_mesa_noite	segundo clique	5176	1.1172	6
+cafe_torre_mesa_noite	segunda visita	5117	1.1223	5
+cafe_torre_mesa_noite	carga	1979	0.6352	43
+cafe_torre_terreo_dia	segundo clique	7267	2.0537	47
+cafe_torre_terreo_dia	segunda visita	8088	1.8467	50
+cafe_torre_terreo_dia	carga	10499	3.1779	41
+cafe_torre_terreo_noite	segundo clique	4410	1.1238	6
+cafe_torre_terreo_noite	segunda visita	6411	1.3403	5
+cafe_torre_terreo_noite	carga	6854	1.4427	58
+camadas_fundo	segundo clique	6636	1.7963	32
+camadas_fundo	segunda visita	7199	1.7533	34
+camadas_fundo	carga	10128	2.6841	34
+campus_sala_dia	segundo clique	3548	1.2849	101
+campus_sala_dia	segunda visita	3079	1.0132	115
+campus_sala_dia	carga	1822	0.55	90
+campus_sala_estudo	segundo clique	3477	1.1475	129
+campus_sala_estudo	segunda visita	2609	0.7469	109
+campus_sala_estudo	carga	1701	0.5281	75
+campus_sala_noite	segundo clique	1	0.0266	2
+campus_sala_quadro	segundo clique	6701	1.7826	6
+campus_sala_quadro	segunda visita	6174	1.7099	6
+campus_sala_quadro	carga	5587	1.4696	5
+campus_sala_quadro_noite	segundo clique	5637	1.4165	5
+campus_sala_quadro_noite	segunda visita	5263	1.2757	4
+campus_sala_quadro_noite	carga	5845	1.5716	6
+casarao_reuniao_dia	segundo clique	3285	0.8417	50
+casarao_reuniao_dia	segunda visita	1824	0.4716	95
+casarao_reuniao_dia	carga	2228	0.5518	51
+casarao_reuniao_mesa	segundo clique	3598	1.1286	72
+casarao_reuniao_mesa	segunda visita	2399	0.5974	87
+casarao_reuniao_mesa	carga	2072	0.5729	151
+casarao_reuniao_quadro	segundo clique	1725	0.4413	12
+casarao_reuniao_quadro	segunda visita	1770	0.358	63
+casarao_reuniao_quadro	carga	2330	0.6884	127
+central_atendimento_baia	segundo clique	3310	0.8143	85
+central_atendimento_baia	segunda visita	2158	0.6569	139
+central_atendimento_baia	carga	2668	0.7642	145
+central_atendimento_baia_poente	segundo clique	3594	0.8916	7
+central_atendimento_baia_poente	segunda visita	2799	0.7212	6
+central_atendimento_baia_poente	carga	3243	0.8122	7
+central_atendimento_manha	segundo clique	6184	2.109	185
+central_atendimento_manha	segunda visita	6020	1.6426	195
+central_atendimento_manha	carga	5719	1.8919	187
+central_atendimento_noite	segundo clique	2147	0.9362	206
+central_atendimento_noite	segunda visita	1757	0.5944	205
+central_atendimento_noite	carga	1780	0.7132	207
+central_atendimento_tarde	segundo clique	5525	1.6476	185
+central_atendimento_tarde	segunda visita	5434	1.3256	54
+central_atendimento_tarde	carga	5241	1.3945	186
+cidade_casarao_escada_gente	segundo clique	10229	2.9613	11
+cidade_casarao_escada_gente	segunda visita	10275	2.9929	12
+cidade_casarao_escada_gente	carga	5803	1.8266	8
+cidade_instituto_corredor	segundo clique	10975	3.6244	25
+cidade_instituto_corredor	segunda visita	10303	2.9197	39
+cidade_instituto_corredor	carga	9089	2.8864	56
+cidade_metro_plataforma_cheia	segundo clique	3526	0.8681	6
+cidade_metro_plataforma_cheia	segunda visita	2973	0.7705	6
+cidade_metro_plataforma_cheia	carga	1152	0.4467	3
+cidade_metro_vagao_cheio	segundo clique	9684	7.9674	143
+cidade_metro_vagao_cheio	segunda visita	10296	10.9324	180
+cidade_metro_vagao_cheio	carga	7301	2.8836	48
+cidade_metro_vagao_noite	segundo clique	7458	3.9091	69
+cidade_metro_vagao_noite	segunda visita	6634	2.5582	39
+cidade_metro_vagao_noite	carga	5680	2.3785	37
+cidade_onibus_em_pe_manha	segundo clique	10666	6.0828	85
+cidade_onibus_em_pe_manha	segunda visita	9915	3.6729	36
+cidade_onibus_em_pe_manha	carga	10577	8.4933	119
+cidade_onibus_janela_chuva	segundo clique	786	1.0083	165
+cidade_onibus_janela_chuva	segunda visita	911	1.0401	198
+cidade_onibus_janela_chuva	carga	681	0.8572	194
+cidade_onibus_janela_tarde	segundo clique	5383	1.4618	76
+cidade_onibus_janela_tarde	segunda visita	6634	3.3123	85
+cidade_onibus_janela_tarde	carga	5884	1.6097	63
+cidade_predio_corredor	segundo clique	10647	3.4342	56
+cidade_predio_corredor	segunda visita	10228	2.9874	69
+cidade_predio_corredor	carga	9742	3.1007	47
+cidade_torre_elevador	segundo clique	8916	2.4302	11
+cidade_torre_elevador	segunda visita	8360	2.1095	6
+cidade_torre_elevador	carga	8977	2.3556	10
+compasso_escritorio_aberto	segundo clique	5653	2.495	187
+compasso_escritorio_aberto	segunda visita	5494	1.3612	9
+compasso_escritorio_aberto	carga	4663	2.2708	189
+compasso_escritorio_chegada	segundo clique	1268	0.3276	55
+compasso_escritorio_chegada	segunda visita	1105	0.3031	75
+compasso_escritorio_chegada	carga	1122	0.3483	87
+compasso_escritorio_festa	segundo clique	4359	1.108	34
+compasso_escritorio_festa	segunda visita	5405	1.3385	30
+compasso_escritorio_festa	carga	5130	1.5035	34
+compasso_escritorio_festa_bolo	segundo clique	4298	1.1644	23
+compasso_escritorio_festa_bolo	segunda visita	4680	1.185	31
+compasso_escritorio_festa_bolo	carga	3833	1.0665	26
+compasso_escritorio_janela_manha	segundo clique	3514	1.1105	71
+compasso_escritorio_janela_manha	segunda visita	3571	0.8581	113
+compasso_escritorio_janela_manha	carga	3529	0.9383	47
+compasso_escritorio_janela_noite	segundo clique	339	0.1291	48
+compasso_escritorio_janela_noite	segunda visita	470	0.1388	4
+compasso_escritorio_janela_noite	carga	443	0.1381	2
+compasso_escritorio_janela_poente	segundo clique	1897	0.9034	12
+compasso_escritorio_janela_poente	segunda visita	1622	0.6853	10
+compasso_escritorio_janela_poente	carga	1806	0.7378	10
+compasso_escritorio_janela_tarde	segundo clique	3337	0.867	23
+compasso_escritorio_janela_tarde	segunda visita	3531	0.8298	112
+compasso_escritorio_janela_tarde	carga	3691	0.9958	54
+compasso_escritorio_manha	segundo clique	5201	2.4757	187
+compasso_escritorio_manha	segunda visita	5534	1.362	9
+compasso_escritorio_manha	carga	4918	2.0022	189
+compasso_escritorio_manha_ocupado	segundo clique	5340	2.3817	187
+compasso_escritorio_manha_ocupado	segunda visita	5543	1.3757	9
+compasso_escritorio_manha_ocupado	carga	4612	1.2843	11
+compasso_escritorio_noite	segundo clique	1076	0.6063	151
+compasso_escritorio_noite	segunda visita	1405	0.7069	131
+compasso_escritorio_noite	carga	226	0.4999	157
+compasso_escritorio_noite_ocupado	segundo clique	996	0.6077	149
+compasso_escritorio_noite_ocupado	segunda visita	1330	0.698	131
+compasso_escritorio_noite_ocupado	carga	180	0.4884	151
+compasso_escritorio_poente	segundo clique	4567	2.2372	187
+compasso_escritorio_poente	segunda visita	4583	1.0536	6
+compasso_escritorio_poente	carga	3287	0.9366	146
+compasso_escritorio_poente_ocupado	segundo clique	4433	2.1278	187
+compasso_escritorio_poente_ocupado	segunda visita	4444	1.0246	6
+compasso_escritorio_poente_ocupado	carga	3140	0.9224	146
+compasso_escritorio_quadro_manha	segundo clique	664	0.1849	10
+compasso_escritorio_quadro_manha	segunda visita	866	0.2243	10
+compasso_escritorio_quadro_manha	carga	516	0.1563	11
+compasso_escritorio_quadro_tarde	segundo clique	611	0.1688	10
+compasso_escritorio_quadro_tarde	segunda visita	844	0.2152	11
+compasso_escritorio_quadro_tarde	carga	528	0.1532	10
+compasso_escritorio_tarde	segundo clique	4446	1.5414	184
+compasso_escritorio_tarde	segunda visita	5198	1.2655	8
+compasso_escritorio_tarde	carga	3561	1.1073	146
+compasso_escritorio_tarde_ocupado	segundo clique	4744	1.5777	184
+compasso_escritorio_tarde_ocupado	segunda visita	5292	1.3023	8
+compasso_escritorio_tarde_ocupado	carga	3893	1.1784	146
+compasso_escritorio_telas_manha	segundo clique	2035	0.476	73
+compasso_escritorio_telas_manha	segunda visita	1725	0.4691	207
+compasso_escritorio_telas_manha	carga	2598	0.6604	86
+compasso_escritorio_telas_noite	segundo clique	17	0.0706	2
+compasso_escritorio_telas_noite	segunda visita	979	0.2294	4
+compasso_escritorio_telas_noite	carga	550	0.1642	3
+compasso_escritorio_telas_poente	segundo clique	3532	0.8704	7
+compasso_escritorio_telas_poente	segunda visita	4272	1.0121	7
+compasso_escritorio_telas_poente	carga	3877	1.0251	8
+compasso_escritorio_telas_tarde	segundo clique	2889	0.6668	108
+compasso_escritorio_telas_tarde	segunda visita	1792	0.4927	213
+compasso_escritorio_telas_tarde	carga	1715	0.4857	87
+copa_aterro_dia	segundo clique	8618	2.6536	60
+copa_aterro_dia	segunda visita	9027	2.2877	68
+copa_aterro_dia	carga	8988	2.6158	51
+copa_aterro_noite	segundo clique	6888	1.4507	7
+copa_aterro_noite	segunda visita	6603	1.3521	5
+copa_aterro_noite	carga	7438	1.5391	6
+copa_casarao_almoco	segundo clique	6680	1.9872	68
+copa_casarao_almoco	segunda visita	7263	1.9066	73
+copa_casarao_almoco	carga	7244	2.2208	75
+copa_casarao_mesa	segundo clique	7268	2.2249	58
+copa_casarao_mesa	segunda visita	6991	1.6665	42
+copa_casarao_mesa	carga	8083	2.3126	52
+copa_casarao_tarde	segundo clique	7855	2.3274	74
+copa_casarao_tarde	segunda visita	8059	2.0732	72
+copa_casarao_tarde	carga	10003	3.0002	73
+copa_mesa	segundo clique	7117	2.7596	81
+copa_mesa	segunda visita	7965	2.5686	80
+copa_mesa	carga	8926	3.2195	76
+copa_mesa_noite	segundo clique	6011	1.5597	61
+copa_mesa_noite	segunda visita	5040	1.2767	52
+copa_mesa_noite	carga	5585	1.3574	52
+copa_torre_maquina	segundo clique	217	0.1579	68
+copa_torre_maquina	segunda visita	186	0.1314	95
+copa_torre_maquina	carga	199	0.134	65
+copa_torre_tarde	segundo clique	7436	1.9683	9
+copa_torre_tarde	segunda visita	7870	1.7746	6
+copa_torre_tarde	carga	9527	2.4729	10
+cozinha_noite	segundo clique	951	0.2896	45
+cozinha_noite	segunda visita	1225	0.3525	57
+cozinha_noite	carga	1279	0.3659	74
+cozinha_noite_mesa	segundo clique	599	0.1894	7
+cozinha_noite_mesa	segunda visita	679	0.1948	4
+cozinha_noite_mesa	carga	846	0.2322	4
+cozinha_risoto_noite	segundo clique	320	0.102	3
+cozinha_risoto_noite	segunda visita	455	0.1198	3
+cozinha_risoto_noite	carga	816	0.2015	5
+demo_day_auditorio	segundo clique	512	0.3673	49
+demo_day_auditorio	segunda visita	430	0.2134	22
+demo_day_auditorio	carga	639	0.6483	59
+demo_day_coxia	segundo clique	8636	2.2439	64
+demo_day_coxia	segunda visita	9810	2.4795	160
+demo_day_coxia	carga	9591	2.5523	156
+empresa_cafe_manha	segundo clique	8168	2.2571	48
+empresa_cafe_manha	segunda visita	8499	1.964	51
+empresa_cafe_manha	carga	10184	2.8479	46
+empresa_cafe_noite	segundo clique	5474	1.2317	98
+empresa_cafe_noite	segunda visita	6785	1.4917	37
+empresa_cafe_noite	carga	7003	1.5527	49
+empresa_cafe_tarde	segundo clique	275	0.2312	103
+empresa_cafe_tarde	segunda visita	272	0.2873	112
+empresa_cafe_tarde	carga	317	0.3861	95
+empresa_cafe_tarde_balcao	segundo clique	6883	1.8036	10
+empresa_cafe_tarde_balcao	segunda visita	7783	1.731	17
+empresa_cafe_tarde_balcao	carga	8173	1.9551	14
+escritorio_chegada_perto	segundo clique	5153	1.7145	132
+escritorio_chegada_perto	segunda visita	2347	0.8024	117
+escritorio_chegada_perto	carga	3065	0.9287	119
+escritorio_festa_bolo	segundo clique	6582	2.2182	34
+escritorio_festa_bolo	segunda visita	7346	1.8166	34
+escritorio_festa_bolo	carga	6883	1.9551	34
+escritorio_interior_festa	segundo clique	5231	1.4402	34
+escritorio_interior_festa	segunda visita	5844	1.5592	34
+escritorio_interior_festa	carga	5268	1.4806	34
+escritorio_interior_manha	segundo clique	4625	1.8024	215
+escritorio_interior_manha	segunda visita	5756	1.6052	147
+escritorio_interior_manha	carga	3757	1.1296	136
+escritorio_interior_manha_ocupado	segundo clique	4726	1.9588	213
+escritorio_interior_manha_ocupado	segunda visita	5287	1.4531	150
+escritorio_interior_manha_ocupado	carga	3408	1.0485	86
+escritorio_interior_noite	segundo clique	978	0.4592	129
+escritorio_interior_noite	segunda visita	1216	0.5424	125
+escritorio_interior_noite	carga	581	0.3856	123
+escritorio_interior_noite_ocupado	segundo clique	958	0.4714	138
+escritorio_interior_noite_ocupado	segunda visita	1210	0.5457	125
+escritorio_interior_noite_ocupado	carga	420	0.3867	122
+escritorio_interior_poente_ocupado	segundo clique	4430	1.8494	213
+escritorio_interior_poente_ocupado	segunda visita	4647	1.2103	150
+escritorio_interior_poente_ocupado	carga	4632	1.1551	120
+escritorio_interior_tarde	segundo clique	4723	1.6826	161
+escritorio_interior_tarde	segunda visita	3224	1.3415	204
+escritorio_interior_tarde	carga	3032	1.383	160
+escritorio_interior_tarde_ocupado	segundo clique	4163	1.8518	213
+escritorio_interior_tarde_ocupado	segunda visita	4992	1.3295	150
+escritorio_interior_tarde_ocupado	carga	3377	1.0227	147
+escritorio_interior_vazio	segundo clique	3789	0.9804	35
+escritorio_interior_vazio	segunda visita	4747	1.1151	43
+escritorio_interior_vazio	carga	3883	1.1147	48
+escritorio_manha_bancada	segundo clique	4066	1.3084	133
+escritorio_manha_bancada	segunda visita	2622	0.7259	149
+escritorio_manha_bancada	carga	3179	0.9125	126
+escritorio_manha_quadro	segundo clique	2505	0.7112	85
+escritorio_manha_quadro	segunda visita	2429	0.8263	151
+escritorio_manha_quadro	carga	2525	0.9365	129
+escritorio_medica	segundo clique	3634	1.053	119
+escritorio_medica	segunda visita	2151	0.5819	118
+escritorio_medica	carga	2238	0.6486	125
+escritorio_medica_mesa	segundo clique	4497	1.4777	107
+escritorio_medica_mesa	segunda visita	2791	0.8896	117
+escritorio_medica_mesa	carga	2492	0.9862	106
+escritorio_noite_bancada	segundo clique	0	0.0018	1
+escritorio_tarde_bancada	segundo clique	3554	0.9163	87
+escritorio_tarde_bancada	segunda visita	2472	0.7156	152
+escritorio_tarde_bancada	carga	3125	0.9612	146
+escritorio_tarde_quadro	segundo clique	2573	0.7293	75
+escritorio_tarde_quadro	segunda visita	2412	0.8138	148
+escritorio_tarde_quadro	carga	3020	1.0618	131
+favor_academia_estudio	segundo clique	7741	2.1662	46
+favor_academia_estudio	segunda visita	8367	1.9103	50
+favor_academia_estudio	carga	9443	2.5197	25
+favor_academia_estudio_noite	segundo clique	7491	1.643	7
+favor_academia_estudio_noite	segunda visita	7571	1.5859	25
+favor_academia_estudio_noite	carga	5636	1.3196	6
+favor_academia_recepcao_manha	segundo clique	7903	2.1716	70
+favor_academia_recepcao_manha	segunda visita	8211	1.9077	59
+favor_academia_recepcao_manha	carga	9023	2.4103	56
+favor_academia_recepcao_noite	segundo clique	5094	1.2112	8
+favor_academia_recepcao_noite	segunda visita	6808	1.4279	5
+favor_academia_recepcao_noite	carga	6361	1.3644	10
+favor_academia_recepcao_tarde	segundo clique	7679	2.1793	27
+favor_academia_recepcao_tarde	segunda visita	8039	1.8761	34
+favor_academia_recepcao_tarde	carga	9338	2.5488	47
+favor_aterro_abrigo	segundo clique	8210	2.3682	40
+favor_aterro_abrigo	segunda visita	8390	1.9847	38
+favor_aterro_abrigo	carga	9473	2.5328	31
+favor_aterro_abrigo_exposicao	segundo clique	7564	2.2225	49
+favor_aterro_abrigo_exposicao	segunda visita	8128	1.9272	51
+favor_aterro_abrigo_exposicao	carga	10062	2.8006	51
+favor_aterro_abrigo_noite	segundo clique	3500	0.9987	8
+favor_aterro_abrigo_noite	segunda visita	6168	1.2883	5
+favor_aterro_abrigo_noite	carga	6344	1.3306	5
+favor_cine_cabine_g3	segundo clique	1216	0.3627	4
+favor_cine_cabine_g3	segunda visita	1982	0.4358	3
+favor_cine_cabine_g3	carga	2333	0.49	4
+favor_cine_foyer	segundo clique	5561	1.344	13
+favor_cine_foyer	segunda visita	6088	1.4123	18
+favor_cine_foyer	carga	8015	1.6576	16
+favor_cine_foyer_noite	segundo clique	3210	0.882	3
+favor_cine_foyer_noite	segunda visita	5262	1.1241	5
+favor_cine_foyer_noite	carga	5386	1.1598	5
+favor_cine_plateia_g3	segundo clique	78	0.0592	2
+favor_cine_plateia_g3	segunda visita	349	0.0982	4
+favor_cine_plateia_g3	carga	409	0.1052	4
+favor_cine_sala_acesa	segundo clique	2149	0.4747	4
+favor_cine_sala_acesa	segunda visita	2565	0.6009	4
+favor_cine_sala_acesa	carga	2853	0.6721	4
+favor_cine_sala_acesa_noite	segundo clique	2154	0.4761	4
+favor_cine_sala_acesa_noite	segunda visita	2536	0.5892	4
+favor_cine_sala_acesa_noite	carga	2715	0.6238	4
+favor_cine_sala_acesa_publico	segundo clique	2348	0.5154	4
+favor_cine_sala_acesa_publico	segunda visita	2569	0.6003	4
+favor_cine_sala_acesa_publico	carga	2892	0.6915	4
+favor_cine_sala_escura	segundo clique	10	0.022	2
+favor_cine_sala_escura	segunda visita	84	0.0322	2
+favor_cine_sala_escura	carga	90	0.034	4
+favor_cine_sala_escura_noite	segundo clique	6	0.0212	2
+favor_cine_sala_escura_publico	segundo clique	6	0.0212	2
+favor_cine_sala_projecao	segundo clique	2095	0.4892	3
+favor_cine_sala_projecao	segunda visita	2499	0.597	4
+favor_cine_sala_projecao	carga	217	0.2718	2
+favor_cine_sala_projecao_publico	segundo clique	2097	0.5081	7
+favor_cine_sala_projecao_publico	segunda visita	2438	0.5754	4
+favor_cine_sala_projecao_publico	carga	209	0.2678	2
+favor_cozinha_mesa_g3	segundo clique	4021	0.9552	6
+favor_cozinha_mesa_g3	segunda visita	3562	0.8986	6
+favor_cozinha_mesa_g3	carga	2886	0.8552	6
+favor_cozinha_mesa_g3_noite	segundo clique	1237	0.3449	3
+favor_cozinha_mesa_g3_noite	segunda visita	1938	0.4654	4
+favor_cozinha_mesa_g3_noite	carga	111	0.2304	17
+favor_galeria_artistas_g3	segundo clique	6605	1.9491	19
+favor_galeria_artistas_g3	segunda visita	7782	1.7973	25
+favor_galeria_artistas_g3	carga	3399	1.1901	10
+favor_galeria_artistas_g3_noite	segundo clique	4291	1.0665	5
+favor_galeria_artistas_g3_noite	segunda visita	6966	1.4484	4
+favor_galeria_artistas_g3_noite	carga	903	0.6731	4
+favor_galeria_balcao	segundo clique	6447	1.7265	11
+favor_galeria_balcao	segunda visita	6953	1.5597	5
+favor_galeria_balcao	carga	2745	1.0413	5
+favor_galeria_balcao_g3	segundo clique	432	0.1953	3
+favor_galeria_balcao_g3	segunda visita	1467	0.3365	4
+favor_galeria_balcao_g3	carga	5	0.1409	2
+favor_galeria_balcao_g3_noite	segundo clique	328	0.1779	3
+favor_galeria_balcao_g3_noite	segunda visita	1318	0.3029	3
+favor_galeria_balcao_g3_noite	carga	32	0.127	2
+favor_galeria_balcao_noite	segundo clique	4835	1.1376	6
+favor_galeria_balcao_noite	segunda visita	6556	1.3469	5
+favor_galeria_balcao_noite	carga	5554	1.2337	6
+favor_galeria_bancada	segundo clique	6691	1.8024	9
+favor_galeria_bancada	segunda visita	6936	1.5655	5
+favor_galeria_bancada	carga	5074	1.3469	6
+favor_galeria_bancada_noite	segundo clique	4602	1.0862	4
+favor_galeria_bancada_noite	segunda visita	6459	1.3315	4
+favor_galeria_bancada_noite	carga	1025	0.6768	3
+favor_galeria_corredor	segundo clique	7106	2.1024	21
+favor_galeria_corredor	segunda visita	7674	1.7292	20
+favor_galeria_corredor	carga	5879	1.5802	20
+favor_galeria_corredor_noite	segundo clique	5408	1.5025	12
+favor_galeria_corredor_noite	segunda visita	6744	1.4406	6
+favor_galeria_corredor_noite	carga	2599	0.9195	7
+favor_galeria_oficina_g3	segundo clique	6743	1.8947	29
+favor_galeria_oficina_g3	segunda visita	7187	1.705	34
+favor_galeria_oficina_g3	carga	4547	1.3711	36
+favor_galeria_oficina_g3_noite	segundo clique	3654	0.9826	5
+favor_galeria_oficina_g3_noite	segunda visita	6182	1.3124	6
+favor_galeria_oficina_g3_noite	carga	3537	0.9621	10
+favor_mercado_atelie	segundo clique	5653	1.5525	17
+favor_mercado_atelie	segunda visita	6158	1.4627	29
+favor_mercado_atelie	carga	3444	1.12	29
+favor_mercado_atelie_noite	segundo clique	2696	0.8227	5
+favor_mercado_atelie_noite	segunda visita	4838	1.1178	4
+favor_mercado_atelie_noite	carga	973	0.6065	4
+favor_mercado_salao	segundo clique	6719	1.8337	9
+favor_mercado_salao	segunda visita	7025	1.6121	5
+favor_mercado_salao	carga	5418	1.4252	6
+favor_mercado_salao_noite	segundo clique	5108	1.2359	6
+favor_mercado_salao_noite	segunda visita	6780	1.57	5
+favor_mercado_salao_noite	carga	2607	0.8971	5
+favor_pontes_fazer_g3	segundo clique	7210	1.9543	44
+favor_pontes_fazer_g3	segunda visita	7696	2.1505	86
+favor_pontes_fazer_g3	carga	7456	1.9451	48
+favor_pontes_fazer_g3_noite	segundo clique	3653	0.9394	94
+favor_pontes_fazer_g3_noite	segunda visita	6579	1.5486	58
+favor_pontes_fazer_g3_noite	carga	2580	0.8039	30
+favor_pontes_sala_fazer	segundo clique	6439	1.7669	82
+favor_pontes_sala_fazer	segunda visita	7125	1.7134	64
+favor_pontes_sala_fazer	carga	5089	1.4083	55
+favor_pontes_sala_fazer_noite	segundo clique	3977	0.9885	10
+favor_pontes_sala_fazer_noite	segunda visita	5956	1.3221	34
+favor_pontes_sala_fazer_noite	carga	4616	1.09	117
+favor_pontes_sala_janela	segundo clique	7237	1.9485	18
+favor_pontes_sala_janela	segunda visita	7976	1.7463	26
+favor_pontes_sala_janela	carga	8677	2.1307	35
+favor_pontes_sala_janela_noite	segundo clique	3620	0.9706	32
+favor_pontes_sala_janela_noite	segunda visita	6271	1.3432	61
+favor_pontes_sala_janela_noite	carga	3269	0.9211	52
+favor_pontes_sala_plantao	segundo clique	6958	1.908	22
+favor_pontes_sala_plantao	segunda visita	7777	1.6935	25
+favor_pontes_sala_plantao	carga	8557	2.1271	49
+favor_pontes_sala_plantao_noite	segundo clique	3563	0.9622	31
+favor_pontes_sala_plantao_noite	segunda visita	6280	1.3444	61
+favor_pontes_sala_plantao_noite	carga	2840	0.8653	43
+favor_republica_cozinha	segundo clique	2987	0.6703	31
+favor_republica_cozinha	segunda visita	3065	0.7085	101
+favor_republica_cozinha	carga	2480	0.5383	67
+favor_republica_cozinha_noite	segundo clique	638	0.1658	4
+favor_republica_cozinha_noite	segunda visita	939	0.2337	5
+favor_republica_cozinha_noite	carga	634	0.1538	4
+favor_republica_porta	segundo clique	6697	1.6764	6
+favor_republica_porta	segunda visita	7020	1.5093	6
+favor_republica_porta	carga	7848	1.8011	8
+favor_republica_porta_noite	segundo clique	4709	1.0913	4
+favor_republica_porta_noite	segunda visita	6892	1.3322	4
+favor_republica_porta_noite	carga	3682	0.9351	3
+gente_metro	segundo clique	1978	0.6047	4
+gente_metro	segunda visita	2882	0.7097	4
+gente_metro	carga	669	0.4501	3
+gente_onibus	segundo clique	6083	1.6387	47
+gente_onibus	segunda visita	6465	1.525	13
+gente_onibus	carga	2927	0.9714	44
+gente_padaria_balcao	segundo clique	6731	1.9423	46
+gente_padaria_balcao	segunda visita	7654	1.6971	44
+gente_padaria_balcao	carga	4048	1.2663	18
+gente_padaria_mesa	segundo clique	7086	1.9442	38
+gente_padaria_mesa	segunda visita	9203	2.0866	55
+gente_padaria_mesa	carga	9301	2.7212	76
+gente_padaria_noite	segundo clique	6000	1.3862	14
+gente_padaria_noite	segunda visita	7273	1.5762	6
+gente_padaria_noite	carga	7279	1.6864	24
+gente_padaria_salao_dia	segundo clique	10497	5.8975	201
+gente_padaria_salao_dia	segunda visita	12239	4.1537	208
+gente_padaria_salao_dia	carga	11528	6.5578	196
+gente_padaria_salao_noite	segundo clique	9425	3.9626	223
+gente_padaria_salao_noite	segunda visita	10215	3.9784	211
+gente_padaria_salao_noite	carga	10528	5.0874	231
+gente_padaria_tarde	segundo clique	8473	2.534	54
+gente_padaria_tarde	segunda visita	8682	2.023	38
+gente_padaria_tarde	carga	8682	2.0727	13
+joice_casa_chuva	segundo clique	6603	1.9043	63
+joice_casa_chuva	segunda visita	5260	1.3393	60
+joice_casa_chuva	carga	4311	1.3365	28
+joice_casa_chuva_noite	segundo clique	3659	0.9103	142
+joice_casa_chuva_noite	segunda visita	4453	0.9598	30
+joice_casa_chuva_noite	carga	4714	1.081	109
+joice_casa_dia	segundo clique	6523	2.0211	49
+joice_casa_dia	segunda visita	5406	1.3971	44
+joice_casa_dia	carga	7141	2.0501	36
+joice_casa_noite	segundo clique	2422	0.6478	38
+joice_casa_noite	segunda visita	3756	0.8455	26
+joice_casa_noite	carga	1704	0.5396	25
+joice_casa_tarde	segundo clique	5104	1.4686	11
+joice_casa_tarde	segunda visita	4271	1.1348	6
+joice_casa_tarde	carga	5208	1.4294	8
+joice_casa_vela	segundo clique	651	0.2449	71
+joice_casa_vela	segunda visita	265	0.1165	12
+joice_casa_vela	carga	325	0.192	75
+joice_chao_dia	segundo clique	7691	2.352	73
+joice_chao_dia	segunda visita	8704	2.0816	76
+joice_chao_dia	carga	7777	2.4079	73
+joice_chao_noite	segundo clique	4269	1.0199	11
+joice_chao_noite	segunda visita	6176	1.3832	14
+joice_chao_noite	carga	2455	0.7585	3
+joice_chao_tarde	segundo clique	6690	1.9073	12
+joice_chao_tarde	segunda visita	7164	1.6698	8
+joice_chao_tarde	carga	6455	1.8819	8
+joice_escrivaninha	segundo clique	2781	1.1233	27
+joice_escrivaninha	segunda visita	1922	0.5654	15
+joice_escrivaninha	carga	1176	0.362	11
+joice_escrivaninha_noite	segundo clique	1532	0.4655	23
+joice_escrivaninha_noite	segunda visita	1592	0.4598	13
+joice_escrivaninha_noite	carga	778	0.2818	9
+joice_escrivaninha_tarde	segundo clique	2624	1.0512	29
+joice_escrivaninha_tarde	segunda visita	1868	0.5424	17
+joice_escrivaninha_tarde	carga	1398	0.4159	10
+joice_sofa_apagao	segundo clique	192	0.1793	9
+joice_sofa_apagao	segunda visita	230	0.1305	70
+joice_sofa_apagao	carga	245	0.1494	76
+joice_sofa_chuva	segundo clique	797	0.2212	61
+joice_sofa_chuva	segunda visita	1020	0.2779	122
+joice_sofa_chuva	carga	869	0.2499	142
+joice_sofa_chuva_noite	segundo clique	833	0.3049	174
+joice_sofa_chuva_noite	segunda visita	961	0.2653	99
+joice_sofa_chuva_noite	carga	904	0.2542	71
+joice_sofa_vela	segundo clique	722	0.2704	125
+joice_sofa_vela	segunda visita	803	0.2963	106
+joice_sofa_vela	carga	917	0.3024	69
+joice_tapete_dia	segundo clique	7487	2.3163	76
+joice_tapete_dia	segunda visita	8004	2.0283	58
+joice_tapete_dia	carga	9801	3.0216	46
+joice_tapete_noite	segundo clique	5095	1.2458	59
+joice_tapete_noite	segunda visita	5906	1.3303	21
+joice_tapete_noite	carga	6534	1.4503	14
+joice_tapete_tarde	segundo clique	6939	2.0593	86
+joice_tapete_tarde	segunda visita	5243	1.4062	8
+joice_tapete_tarde	carga	8248	1.7983	10
+laboratorio_dia	segundo clique	4832	1.2752	28
+laboratorio_dia	segunda visita	5246	1.2894	34
+laboratorio_dia	carga	4691	1.2935	34
+laboratorio_dia_ativo	segundo clique	2781	0.8052	82
+laboratorio_dia_ativo	segunda visita	2923	0.9036	133
+laboratorio_dia_ativo	carga	2882	0.9566	116
+laboratorio_monitor	segundo clique	1729	0.4172	4
+laboratorio_monitor	segunda visita	2102	0.5248	4
+laboratorio_monitor	carga	2261	0.5745	5
+laboratorio_noite	segundo clique	1112	0.3324	17
+laboratorio_noite	segunda visita	1538	0.4032	9
+laboratorio_noite	carga	1762	0.4294	10
+laboratorio_noite_ativo	segundo clique	1212	0.411	86
+laboratorio_noite_ativo	segunda visita	1180	0.3234	6
+laboratorio_noite_ativo	carga	802	0.201	53
+laboratorio_visita_dia	segundo clique	5410	1.5625	22
+laboratorio_visita_dia	segunda visita	5543	1.4403	34
+laboratorio_visita_dia	carga	4107	1.1411	34
+laboratorio_visita_noite	segundo clique	1371	0.3858	4
+laboratorio_visita_noite	segunda visita	1456	0.4018	4
+laboratorio_visita_noite	carga	739	0.2838	8
+mostra_auditorio	segundo clique	6416	2.0223	10
+mostra_auditorio	segunda visita	7656	2.0216	6
+mostra_auditorio	carga	6396	1.6509	7
+mostra_palco	segundo clique	5914	1.8217	9
+mostra_palco	segunda visita	7980	3.466	220
+mostra_palco	carga	6182	1.6352	7
+quarto_manha	segundo clique	704	0.9523	210
+quarto_manha	segunda visita	729	0.7746	201
+quarto_manha	carga	725	0.7025	150
+quarto_manha_cabeceira	segundo clique	5719	1.6739	41
+quarto_manha_cabeceira	segunda visita	8046	10.4427	123
+quarto_manha_cabeceira	carga	3996	1.1693	46
+quarto_noite	segundo clique	593	0.5363	203
+quarto_noite	segunda visita	537	0.4002	161
+quarto_noite	carga	512	0.3468	119
+quarto_noite_mesa	segundo clique	244	0.106	8
+quarto_noite_mesa	segunda visita	3703	7.6165	243
+quarto_noite_mesa	carga	134	0.0623	3
+refeitorio_almoco_sonia	segundo clique	6870	1.9052	36
+refeitorio_almoco_sonia	segunda visita	8089	1.8865	33
+refeitorio_almoco_sonia	carga	9232	2.5422	34
+refeitorio_noite	segundo clique	5934	1.2945	6
+refeitorio_noite	segunda visita	6806	1.4581	5
+refeitorio_noite	carga	6875	1.4715	6
+refeitorio_noite_ocupado	segundo clique	4826	1.1086	5
+refeitorio_noite_ocupado	segunda visita	6448	1.3624	4
+refeitorio_noite_ocupado	carga	2677	0.8442	5
+refeitorio_tarde	segundo clique	7395	1.9671	68
+refeitorio_tarde	segunda visita	7816	1.7924	43
+refeitorio_tarde	carga	7211	1.9116	49
+refeitorio_tarde_ocupado	segundo clique	7574	2.0183	44
+refeitorio_tarde_ocupado	segunda visita	7700	1.7538	60
+refeitorio_tarde_ocupado	carga	6863	1.7842	42
+refeitorio_tarde_perto	segundo clique	6988	2.025	83
+refeitorio_tarde_perto	segunda visita	7652	1.8022	73
+refeitorio_tarde_perto	carga	6634	1.8251	71
+refeitorio_torre_mesa	segundo clique	7310	2.1257	73
+refeitorio_torre_mesa	segunda visita	7749	1.9514	81
+refeitorio_torre_mesa	carga	8193	2.3846	76
+refeitorio_torre_mesa_meio	segundo clique	7523	2.192	81
+refeitorio_torre_mesa_meio	segunda visita	8005	1.9714	76
+refeitorio_torre_mesa_meio	carga	7472	2.1391	69
+refeitorio_torre_noite	segundo clique	4681	1.0726	5
+refeitorio_torre_noite	segunda visita	6949	1.4638	4
+refeitorio_torre_noite	carga	3962	0.9886	5
+refeitorio_torre_noite_ocupado	segundo clique	4270	1.0212	5
+refeitorio_torre_noite_ocupado	segunda visita	6742	1.4393	5
+refeitorio_torre_noite_ocupado	carga	4851	1.0961	5
+refeitorio_torre_tarde	segundo clique	7889	2.2185	65
+refeitorio_torre_tarde	segunda visita	7705	1.8331	68
+refeitorio_torre_tarde	carga	6810	1.8938	80
+refeitorio_torre_tarde_ocupado	segundo clique	7133	1.9885	66
+refeitorio_torre_tarde_ocupado	segunda visita	7846	1.8656	79
+refeitorio_torre_tarde_ocupado	carga	8368	2.2838	50
+sala_arquivo_mesa	segundo clique	5572	1.5242	41
+sala_arquivo_mesa	segunda visita	6705	1.5452	99
+sala_arquivo_mesa	carga	5954	1.5971	69
+sala_arquivo_tarde	segundo clique	5680	1.4552	72
+sala_arquivo_tarde	segunda visita	7387	1.7961	142
+sala_arquivo_tarde	carga	7846	2.3426	59
+sala_reunioes_manha	segundo clique	4021	1.2327	96
+sala_reunioes_manha	segunda visita	1969	0.7032	123
+sala_reunioes_manha	carga	2191	0.8947	175
+sala_reunioes_mesa_manha	segundo clique	2520	0.8401	100
+sala_reunioes_mesa_manha	segunda visita	2394	0.7465	83
+sala_reunioes_mesa_manha	carga	1835	0.6101	99
+sala_reunioes_mesa_noite	segundo clique	4117	1.0361	60
+sala_reunioes_mesa_noite	segunda visita	6080	1.4057	45
+sala_reunioes_mesa_noite	carga	5882	1.3261	32
+sala_reunioes_mesa_tarde	segundo clique	2505	0.8891	113
+sala_reunioes_mesa_tarde	segunda visita	2392	0.7914	89
+sala_reunioes_mesa_tarde	carga	1569	0.6139	87
+sala_reunioes_noite	segundo clique	4145	1.0526	33
+sala_reunioes_noite	segunda visita	6294	1.4569	67
+sala_reunioes_noite	carga	5646	1.3055	79
+sala_reunioes_tarde	segundo clique	4014	1.2464	111
+sala_reunioes_tarde	segunda visita	2073	0.7627	109
+sala_reunioes_tarde	carga	2086	0.8684	101
+sala_reunioes_tarde_equipe	segundo clique	6725	2.1802	149
+sala_reunioes_tarde_equipe	segunda visita	7516	1.7844	34
+sala_reunioes_tarde_equipe	carga	9608	2.7459	33
+sala_servidores	segundo clique	222	0.5017	204
+sala_servidores	segunda visita	124	0.2347	206
+sala_servidores	carga	222	0.5094	203
+sala_servidores_neide	segundo clique	442	0.5711	202
+sala_servidores_neide	segunda visita	323	0.3121	202
+sala_servidores_neide	carga	403	0.5346	200
+saude_atendimento_dia	segundo clique	7435	1.9469	8
+saude_atendimento_dia	segunda visita	8597	1.8969	7
+saude_atendimento_dia	carga	5799	1.3556	8
+saude_atendimento_noite	segundo clique	10437	6.0861	12
+saude_atendimento_noite	segunda visita	7187	1.6359	5
+saude_atendimento_noite	carga	3643	0.9001	3
+saude_consultorio_mesa_noite	segundo clique	4048	1.0462	59
+saude_consultorio_mesa_noite	segunda visita	6811	1.5565	74
+saude_consultorio_mesa_noite	carga	2649	0.8643	107
+saude_consultorio_noite	segundo clique	4524	1.0724	66
+saude_consultorio_noite	segunda visita	6811	1.577	58
+saude_consultorio_noite	carga	2493	0.8691	68
+saude_recepcao_dia	segundo clique	7189	2.0324	50
+saude_recepcao_dia	segunda visita	8158	1.8268	49
+saude_recepcao_dia	carga	4215	1.146	26
+saude_recepcao_noite	segundo clique	5100	1.1638	19
+saude_recepcao_noite	segunda visita	7416	1.6132	5
+saude_recepcao_noite	carga	1597	0.7292	3
+startup_coworking_aberto	segundo clique	6620	1.7632	84
+startup_coworking_aberto	segunda visita	7985	1.7541	34
+startup_coworking_aberto	carga	3671	1.2887	116
+startup_coworking_chegada	segundo clique	3037	1.2276	149
+startup_coworking_chegada	segunda visita	2224	1.0728	151
+startup_coworking_chegada	carga	3505	1.3987	155
+startup_coworking_janela	segundo clique	910	1.8118	177
+startup_coworking_janela	segunda visita	884	1.5533	184
+startup_coworking_janela	carga	893	1.82	159
+startup_coworking_janela_noite	segundo clique	824	1.1042	149
+startup_coworking_janela_noite	segunda visita	792	0.9822	160
+startup_coworking_janela_noite	carga	806	1.2149	153
+startup_coworking_janela_tarde	segundo clique	872	1.3774	137
+startup_coworking_janela_tarde	segunda visita	859	1.1401	117
+startup_coworking_janela_tarde	carga	852	1.2728	127
+startup_coworking_manha	segundo clique	6525	1.7381	84
+startup_coworking_manha	segunda visita	7847	1.7248	34
+startup_coworking_manha	carga	4638	1.3994	116
+startup_coworking_mesa_noite	segundo clique	2206	0.6926	29
+startup_coworking_mesa_noite	segunda visita	5052	1.0798	28
+startup_coworking_mesa_noite	carga	71	0.4251	23
+startup_coworking_mesa_tarde	segundo clique	5114	1.3493	7
+startup_coworking_mesa_tarde	segunda visita	6010	1.3056	6
+startup_coworking_mesa_tarde	carga	2832	1.0183	6
+startup_coworking_noite	segundo clique	2750	0.8317	25
+startup_coworking_noite	segunda visita	5674	1.2054	4
+startup_coworking_noite	carga	468	0.6017	173
+startup_coworking_parede	segundo clique	2607	0.8744	134
+startup_coworking_parede	segunda visita	2451	0.9326	121
+startup_coworking_parede	carga	3253	1.1114	163
+startup_coworking_parede_tarde	segundo clique	6270	1.668	7
+startup_coworking_parede_tarde	segunda visita	7703	1.6709	6
+startup_coworking_parede_tarde	carga	5425	1.4416	6
+startup_coworking_tarde	segundo clique	5776	1.4685	84
+startup_coworking_tarde	segunda visita	7125	1.5416	6
+startup_coworking_tarde	carga	3859	1.2119	116
+startup_mesa_visita_noite	segundo clique	1952	0.6587	32
+startup_mesa_visita_noite	segunda visita	4871	1.0508	28
+startup_mesa_visita_noite	carga	161	0.4299	23
+startup_sala_vidro_dia	segundo clique	5676	1.3394	60
+startup_sala_vidro_dia	segunda visita	4665	1.2258	55
+startup_sala_vidro_dia	carga	5734	1.5854	66
+startup_sala_vidro_noite	segundo clique	2087	0.5179	3
+startup_sala_vidro_noite	segunda visita	2912	0.6665	4
+startup_sala_vidro_noite	carga	2249	0.5503	4
+torre_cab_dia	segundo clique	5130	1.272	13
+torre_cab_dia	segunda visita	5721	1.4077	12
+torre_cab_dia	carga	3795	1.0462	10
+torre_cab_noite	segundo clique	848	0.3071	3
+torre_cab_noite	segunda visita	1428	0.3961	5
+torre_cab_noite	carga	845	0.3025	3
+torre_reuniao_dia	segundo clique	2625	0.6195	67
+torre_reuniao_dia	segunda visita	1555	0.4845	95
+torre_reuniao_dia	carga	1737	0.5347	108
+torre_reuniao_ilha	segundo clique	3052	0.7724	78
+torre_reuniao_ilha	segunda visita	2267	0.6874	143
+torre_reuniao_ilha	carga	2433	0.7854	151
+torre_reuniao_mesa	segundo clique	4106	1.231	83
+torre_reuniao_mesa	segunda visita	2047	0.4832	39
+torre_reuniao_mesa	carga	2045	0.5233	122
+transito_manha_ponto	segundo clique	4712	1.7622	82
+transito_manha_ponto	segunda visita	5353	3.9381	241
+transito_manha_ponto	carga	3797	1.5281	79
+transito_noite	segundo clique	1382	1.7975	103
+transito_noite	segunda visita	5006	11.4633	228
+transito_noite	carga	1213	1.7737	123
+varal_corda	segundo clique	6561	1.842	50
+varal_corda	segunda visita	7346	1.6904	45
+varal_corda	carga	7208	1.8617	39
+varal_corda_noite	segundo clique	3040	0.9311	25
+varal_corda_noite	segunda visita	5898	1.2116	8
+varal_corda_noite	carga	4074	1.0548	31

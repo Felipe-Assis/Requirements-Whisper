@@ -1,23 +1,29 @@
 cena	o que tinha	commit	o que foi feito	situação
-Aterro, toda visita e descanso do Corporativo (s02 a s08)	mar com barca num sistema (MarVivo) e nuvens, copas, sombra e aves noutro (RwAmbiente); um desligava o outro	b4c7f2d6 (mar); 64ae3dbc e dbe8f3a1 (ambiente)	uma composição só no RwAmbiente: água, barca, bondinho, céu, copas, sombra no calçamento, aves, lampiões e recuo da árvore e do poste com a câmera	feito
-Aterro, Pão de Açúcar	cabo pintado, sem bondinho	nunca teve	duas cabines no cabo, uma sobe e a outra desce, param nas estações; luz à noite; sobe na narração da semana 6	feito
+Aterro, toda visita e descanso do Corporativo (s02 a s08)	mar com barca num sistema (MarVivo) e nuvens, copas, sombra e aves noutro (RwAmbiente); um desligava o outro	b4c7f2d6 (mar); 64ae3dbc e dbe8f3a1 (ambiente)	uma composição só no RwAmbiente: água, barca, bondinho, céu, copas, sombra no calçamento, aves, lampiões e recuo da árvore e do poste com a câmera	652c9082
+Aterro, Pão de Açúcar	cabo pintado, sem bondinho	nunca teve	duas cabines no cabo, uma sobe e a outra desce, param nas estações; luz à noite; sobe na narração da semana 6	652c9082
 Praça, orla, Aterro e Pontes, depois do primeiro clique	tudo se mexia na chegada	64ae3dbc	o fundo com nome é o próprio lugar vivo; continua no clique, na segunda visita, ao carregar e com a câmera	293a7fb3
 Instituto, casarão, torre, café e empresa nas cenas da história	nuvens e folhas nas chegadas, arte parada na história	64ae3dbc	rw_fachada usa o lugar vivo no mesmo corte	293a7fb3
 Praça, tarde	sol no chão como gesto à parte, só na chegada	64ae3dbc	virou camada do lugar (mov_praca_tarde_longe)	293a7fb3
-Orla, mar ao fundo	nunca se mexeu no fundo de conversa, só nas ilustrações	b4c7f2d6	água de RwAmbiente, com a mesma onda do Aterro	feito
-Campo do campeonato (chegada, beira, gol, mar)	nunca teve movimento	-	céu, água, copas, sombra no gramado, bondinho no cabo que a arte já mostra	em teste
-Terraço da startup, dia e poente	nunca teve movimento	-	céu, água, plantas, pétalas, aves e bondinho	em teste
-Terraço à noite e plano da mureta	lâmpadas e folhas no aberto; só penumbra na mureta	dbe8f3a1	bondinho aceso nos dois; água e folhas na mureta	em teste
-Jardim da Joice, dia, noite e chuva	nunca teve; na chuva não caía água e havia sol no chão	-	folhas, céu e sombra; dia nublado sem mancha de sol, com chuva caindo	em teste
-Feira na praça (vazia e ocupada, dia e noite)	nunca teve; a praça de mesmo lugar se mexia	64ae3dbc	céu, copas, pétalas, sombra no chão	em teste
-Copa e abrigo do Aterro	nunca teve	-	folhas; nuvens só na copa, porque no abrigo a arte mostra a chuva que acabou de passar	em teste
+Orla, mar ao fundo	nunca se mexeu no fundo de conversa, só nas ilustrações	b4c7f2d6	água de RwAmbiente, com a mesma onda do Aterro	652c9082
+Campo do campeonato (chegada, beira, gol, mar)	nunca teve movimento	-	céu, água, copas, sombra no gramado, bondinho no cabo que a arte já mostra	bfe51114
+Terraço da startup, dia e poente	nunca teve movimento	-	céu, água, plantas, pétalas, aves e bondinho	bfe51114
+Terraço à noite e plano da mureta	lâmpadas e folhas no aberto; só penumbra na mureta	dbe8f3a1	bondinho aceso nos dois; água e folhas na mureta	bfe51114
+Jardim da Joice, dia, noite e chuva	nunca teve; na chuva não caía água e havia sol no chão	-	folhas, céu e sombra; dia nublado sem mancha de sol, com chuva caindo	bfe51114
+Feira na praça (vazia e ocupada, dia e noite)	nunca teve; a praça de mesmo lugar se mexia	64ae3dbc	céu, copas, pétalas, sombra no chão	bfe51114
+Copa e abrigo do Aterro	nunca teve	-	folhas; nuvens só na copa, porque no abrigo a arte mostra a chuva que acabou de passar	bfe51114
 Portão do campus (transicao_campus)	arte sem uso no jogo	-	nada: nenhuma cena a mostra	sem ação
 Palco da mostra	interno	-	passa para evo/acabamento	repassado
 Largo da ladeira à noite	-	91f22e5d	coberto por evo/ar-ladeira	repassado
-Terraço e todo lugar de tempo livre com luz da hora	a luz só era escolhida na chegada: quem chegava antes das 19h ficava no pôr do sol às 19h50	-	ao cobrar o tempo da ação, o lugar passa à luz da hora com quem está em cena (im_luz_do_local)	em teste
-Lugares abertos à noite, lampiões	a troca do céu apagava o halo do poste e das luzes do morro	64ae3dbc	o clarão da arte volta por cima do céu limpo	feito
-Ilustrações da orla com a Joice (tarde e noite, todas as roupas)	só o mar se mexia; folhas e nuvens paradas	b4c7f2d6	folhas, palmeira e nuvens na mesma peça do mar; a Joice não muda um ponto	em teste
-Foto da Joice na orla (j2_orla) e ilustração da praça (encontro_praca)	inteiras paradas	nunca teve	água, nuvem, copa e palmeira na orla; flores, copas e palmeiras na praça	em teste
-Rua e calçada do Pontes (favores 14 e 20)	paradas, com a entrada viva logo antes	64ae3dbc	copas, ipê, palmeira, vasos e varal	em teste
-Janela do ônibus na orla de Botafogo, tarde	só a palmeira de perto saía; cabo vazio	dbe8f3a1	duas cabines de dia no cabo pintado	em teste
+Terraço e todo lugar de tempo livre com luz da hora	a luz só era escolhida na chegada: quem chegava antes das 19h ficava no pôr do sol às 19h50	-	ao cobrar o tempo da ação, o lugar passa à luz da hora com quem está em cena (im_luz_do_local)	15171fa9
+Lugares abertos à noite, lampiões	a troca do céu apagava o halo do poste e das luzes do morro	64ae3dbc	o clarão da arte volta por cima do céu limpo	652c9082
+Ilustrações da orla com a Joice (tarde e noite, todas as roupas)	só o mar se mexia; folhas e nuvens paradas	b4c7f2d6	folhas, palmeira e nuvens na mesma peça do mar; a Joice não muda um ponto	d2b7f4dd
+Foto da Joice na orla (j2_orla) e ilustração da praça (encontro_praca)	inteiras paradas	nunca teve	água, nuvem, copa e palmeira na orla; flores, copas e palmeiras na praça	d2b7f4dd
+Rua e calçada do Pontes (favores 14 e 20)	paradas, com a entrada viva logo antes	64ae3dbc	copas, ipê, palmeira, vasos e varal	bfe51114
+Janela do ônibus na orla de Botafogo, tarde	só a palmeira de perto saía; cabo vazio	dbe8f3a1	duas cabines de dia no cabo pintado	bfe51114
 Mapa da cidade	cabine pintada, parada	-	nada: é tela de uso e a cabine faz parte da arte	sem ação
+Ponto de ônibus à noite (com e sem o ônibus), cena do beijo	arte parada; só o galho de perto cobria o quadro	-	copas, primavera e canteiro balançam; ônibus, lampiões e abrigo ficam firmes	a91ab06b
+Mesa da feira, dia e noite	plano de conversa parado, com a feira viva logo antes	-	flores, palmeiras e canteiros; as duas nuvens pequenas do dia ficam paradas	a91ab06b
+Terraço com o varal apagado (cena e joguinho da lâmpada)	parado, com o terraço aceso vivo	dbe8f3a1	plantas, água e bondinho; fios e lâmpadas apagados não se mexem	a91ab06b
+Terraço à noite, topo do morro	uma borda reta no brilho, entre duas colunas de cintilação do varal	dbe8f3a1	o topo pisca por inteiro	a91ab06b
+Teste terraco_diurno, 18h (semanas 1 e 6)	falha: o teste espera startup_terraco_dia e o jogo mostra startup_terraco_poente	4990b207	encaixe: em game/tests/terraco_diurno.rpy, trocar (1, 18, "dia") e (6, 18, "dia") por "poente"	não mexi; anterior à frente
+Teste evo_objetos::feira (com e sem movimento)	falha igual no evo/junta puro; o teste pula do quarto para a feira e a primeira sincronização da camada da frente parece levar as flores junto (causa não provada)	anterior à frente	encaixe: conferir se no jogo, com transições desligadas, o objeto próximo some ao sair de um lugar com frente própria	não mexi

@@ -39,7 +39,16 @@ Os nomes antigos continuam definidos em `ui/styles/passagens.rpy`, porque a `evo
 
 **Na versão final (sobre `1e1973ac`):**
 
-@@FINAL@@
+| Prova | Resultado |
+|---|---|
+| Compilação e lint | limpos |
+| `evo_ligacoes` | passa inteira |
+| `cronologia_semanal` | passa |
+| `evo_sabado` | passa |
+| `evo_tempo::dias_das_cenas` | passa |
+| `evo_tempo::painel_do_tempo_livre` (novo: 3 rotas, semanas 1, 4 e 7) | passa; olhei as 18 capturas |
+
+Depois dessas provas entrou uma linha só, que tira o botão "Consultar" de cima do painel da Startup. Repeti o caso do painel com ela; as outras suítes, não.
 
 **Antes das duas últimas junções:** `evo_tempo` inteira passou sobre `263ad525`. `evo_ligacoes_percurso::percurso_com_joice` passou nos 5 casos sobre `7828f361`. Sobre `0fc223c8` passaram também: evo_gente_saude, rede, evo_retomada, cidade_viva, autosave_marcos, evo_mar, agenda_semanal, joice_projetos, evo_corporativo, encontros_semana7, ponta_a_ponta, rotas, evo_final, evo_notebook, evo_revisao, mapa_presenca, joice_tintas, revisao_aprendizagem, finais, namoro e jogos_convivencia.
 
@@ -81,4 +90,51 @@ Nenhum pedido a outra frente. Em `encaixes.md` não havia linha aberta desta fre
 
 ## Commits
 
-@@COMMITS@@
+```
+0641881c Ponha o encontro, as tintas, os momentos e a rede na regra das passagens
+cfd24163 Abra e feche o painel de tempo livre sobre um lugar em todas as semanas
+f7881871 Compare os horários do encontro com os de antes da ligação e solte o ponteiro da mochila
+6d854ab6 Guarde o lugar da conversa da sexta à noite antes das tintas
+040bd644 Acuse no teste o dia e a hora que voltam em cada rota
+b463eb9b Ponha o fim de semana na ordem e cada mensagem na hora da cena
+3374e320 Mantenha no celular o dia em que a semana termina
+```
+
+Junções: `0fc223c8`, `263ad525`, `7828f361` e `1e1973ac` (`d0195a9f`, quatro conflitos: ficaram o dia e a hora desta frente e os cortes, a luz e o cartão da costura).
+
+# Segunda entrega: os quatro achados do Astra
+
+Branch `evo/relogio` em `7ce224da`, sobre `evo/junta` `459569bf`. Modelo claude-opus-5-6, esforço high. Uma partida por vez, na vaga `relogio`.
+
+| Achado | O que mudou | Teste novo, no código antigo |
+|---|---|---|
+| **1. Tintas repetidas na mesma sexta** | `tintas_pode()` recusa a semana que já teve o convite. Vale no caminho, na saída e em casa. A segunda chance fica para outra sexta | `recusar_e_encerrar_no_lugar` (caso da recusa no mapa) e `recusar_nao_tranca` falhavam |
+| **2. Resumo no preto** | Sem trajeto, `im_ir_para_casa` e `im_voltar_ao_trabalho` repõem o fundo do lugar (`im_fundo_do_lugar`), sem a chegada animada. O texto da volta ao casarão também sai sobre o lugar | `recusar_e_encerrar_no_lugar`: 3 de 3 falhavam (casarão e cozinha da república) |
+| **3. Tintas no epílogo** | A chamada saiu de `encontro_antes_do_fim` | `epilogo_nao_volta_para_sexta`: 3 de 3 falhavam, uma por rota |
+| **4. Hora no Papo** | `papo_sem_hora` só liga para Ivo e Joana. Davi e Joice levam 21h, ou a hora empurrada pelo namoro no domingo | `o_fim_de_semana_em_ordem`: 5 de 14 falhavam |
+
+**Por que tirar a chamada do epílogo, em vez de pôr uma condição:** o epílogo começa às 14h sem dia (Saúde), às 22h de quinta (Startup) ou às 19h10 da segunda seguinte (Corporativo). A cena é de sexta às 17h10, então nunca caberia. Saiu junto o retorno `_joice_tintas_fim`: um save feito dentro das tintas do epílogo não volta a esse ponto.
+
+## Prova
+
+- **Passaram inteiras:** lint, evo_tempo, joice_tintas, intermissoes, finais, namoro, jogos_conversas.
+- **`evo_mensagens`:** passou com os percursos da Startup e do Corporativo, nos três jeitos (cheio, vazio e namoro). Na cópia, tirei a Saúde dos percursos.
+- **`epilogo_vivo`:** 1 falha na primeira rodada, em `quarto_gestos_teclado_e_toque(maior=False)`. O clique que reabre a moldura logo depois do Esc não pegou. Passou nas quatro repetições com a mesma versão (o caso sozinho e três vezes a suíte) e nas duas sem as minhas mudanças. Parece intermitente; não achei a causa e não mexi no teste.
+- **Python:** 86 módulos; 79 passam e os mesmos 7 param só por arquivo ausente em `docs/`. `test_full_catalog` não rodou.
+
+`jogos_conversas` cobrava a regra antiga, com toda mensagem de jogo sem hora. Atualizei quatro conferências para a regra nova. Em `finais`, saiu o preparo que evitava as tintas no epílogo.
+
+## Para decidir
+
+No convite das 21h, o alto da conversa de Joice diz "desenhando na sombra". A frase já existia; a hora, que agora aparece, deixa a contradição à vista. Não mexi.
+
+## Textos e commits
+
+Nenhum texto novo para tradução.
+
+```
+7ce224da Confira a hora nova das mensagens de jogo no teste das conversas
+15a3ae99 Mostre o lugar antes do resumo quando não há trajeto
+f410fd7c Ponha a hora da cena nas mensagens de jogo de Davi e Joice
+059c28ce Ofereça as tintas uma vez por sexta e nunca no epílogo
+```
