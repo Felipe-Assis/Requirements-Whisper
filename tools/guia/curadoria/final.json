@@ -50,7 +50,8 @@
       "sala": "Seu quarto",
       "luz": "noite",
       "texto": [
-        "O mural, o celular e o notebook guardam o que ficou das oito semanas. Você mexe em cada um se quiser, sem pressa.",
+        "O mural, o celular e o notebook guardam o que ficou das oito semanas. Você mexe em cada um se quiser, sem pressa. Também dá para ver um curta com imagens da partida, prender uma no mural e mandar para alguém.",
+        "Se você deixou um bilhete na mesa, dias depois chega uma mensagem da equipe: o papel ganhou mais uma linha. E quem já terminou duas histórias pode ajudar Bia com um lembrete que a clínica mandou ao GranaGo sem perguntar a ela.",
         "Quando a luz apaga, o celular acende mais uma vez. É o portal de vagas, com um dos estágios que você ainda não fez."
       ],
       "quadros": [
@@ -64,6 +65,26 @@
         {
           "quadro": "saude/01573",
           "legenda": "No escuro, outra vaga aparece na tela do celular."
+        },
+        {
+          "quadro": "suites/final_curta.png",
+          "legenda": "O curta do seu estágio, com as imagens desta partida."
+        },
+        {
+          "quadro": "suites/final_mural.png",
+          "legenda": "A imagem escolhida, presa no mural do quarto."
+        },
+        {
+          "quadro": "suites/final_bilhete.png",
+          "legenda": "O bilhete no monitor, para quem chegar na segunda."
+        },
+        {
+          "quadro": "suites/final_mesa.png",
+          "legenda": "Dias depois, a mensagem da equipe sobre o papel."
+        },
+        {
+          "quadro": "suites/final_bia.png",
+          "legenda": "Três empresas, um registro e uma regra para escrever."
         }
       ]
     }
@@ -101,7 +122,7 @@
         ],
         [
           "Despedida com plano de correção",
-          "O estágio termina com falha crítica ou sem demonstração, e você leva um plano do que corrigir primeiro."
+          "O estágio termina com falha crítica ou sem demonstração e letra C ou D, e você leva um plano do que corrigir primeiro."
         ]
       ]
     },

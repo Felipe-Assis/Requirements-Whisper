@@ -271,6 +271,7 @@ init 999 python in autopiloto:
     def _aplicar_prefs():
         # Texto instantâneo e sem transições: o percurso fica rápido e as
         # telas são as mesmas. desligar() devolve os valores anteriores.
+        # RW_AUTOPILOTO_EFEITOS=1 joga com transições e animações, como na partida de verdade.
         prefs = store._preferences
         ap.prefs_antigas = (prefs.text_cps, prefs.transitions, prefs.afm_enable)
         # Uma preferência de outra partida não pode pular o mapa que o teste pediu.
@@ -278,7 +279,7 @@ init 999 python in autopiloto:
         if ap.mapa != "pular":
             store.persistent.im_pular = False
         prefs.text_cps = 0
-        prefs.transitions = 0
+        prefs.transitions = 2 if os.environ.get("RW_AUTOPILOTO_EFEITOS") else 0
         prefs.afm_enable = False
         ap.autosave_antigo = config.has_autosave
         config.has_autosave = False
@@ -707,6 +708,7 @@ init 999 python in autopiloto:
             "interacoes": ap.interacoes,
             "escolhas": ap.escolhas,
             "segundos": round(time.time() - ap.inicio, 1),
+            "efeitos": bool(store.im_animacoes_ligadas()),
             "erros": ap.erros,
             "imagens_ausentes": ap.imagens_ausentes,
             "imagens_nao_encontradas": ap.imagens_nao_encontradas,
