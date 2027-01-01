@@ -250,7 +250,7 @@ label convivencia_sergio_feira:
     menu (tipo="conversa"):
         "O que te chamou atenção?":
             favor_sergio "Essa emenda aqui. A pessoa deixou a junção aparecendo, nem tentou fingir que nunca tinha quebrado."
-        "Duvido que você consiga olhar sem pôr preço":
+        "Duvido que você consiga olhar sem procurar defeito":
             favor_sergio "Consigo. Às vezes demora uns cinco minutos, aí eu acho uma coisa de que eu gosto e perco o rigor."
     $ g2_passeio_camera("sergio_feira", 2)
     $ renpy.dynamic("cv_lembranca")
@@ -491,7 +491,7 @@ label convivencia_sonia_cafe:
     saude_npc_recepcao "Hoje o café veio numa xícara de verdade! No balcão, quando eu lembro de beber, já esfriou."
     $ g2_passeio_camera("sonia_cafe", 1)
     menu (tipo="conversa"):
-        "E hoje vai ser o quê?":
+        "O que você pediu hoje?":
             saude_npc_recepcao "Café pequeno e um pedaço de bolo. Mas só se eu puder comer sentada, hein?"
         "Tá conseguindo tomar o café em paz dessa vez?":
             saude_npc_recepcao "Agora eu tô. Não vou sair de uma fila pra ficar resolvendo lista no intervalo."

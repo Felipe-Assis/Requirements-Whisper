@@ -47,7 +47,7 @@
         "opcoes": [
           {"texto": "Precisa passar por todas essas fases mesmo?", "efeito": "Emily explica cada etapa, e Daiana completa: envolver o time em todas e consultar o roteiro de entrevista e o formulário dos stakeholders."},
           {"texto": "Já deu muito problema por pularem uma etapa?", "efeito": "Daiana conta que projetos que pularam testes e documentação só tiveram problemas depois."},
-          {"texto": "Vocês trabalham com sprint ou é tudo de uma vez?", "efeito": "Robert responde que o time adapta: princípios ágeis com boa documentação e sprints de duas semanas."}
+          {"texto": "Como vocês organizam essas fases? É com sprint?", "efeito": "Robert responde que o time adapta: princípios ágeis com boa documentação e sprints de duas semanas."}
         ]
       },
       "cobre": []
@@ -167,7 +167,7 @@
       "escolha": {
         "pergunta": "Sobre o que você quer conversar?",
         "opcoes": [
-          {"texto": "Nos outros projetos de vocês também era essa correria?", "efeito": "Joseph diz que cada time é único, e César conta que gosta de resolver problemas desde pequeno."},
+          {"texto": "Vocês já pegaram muito projeto? Como foi que entraram nessa?", "efeito": "Joseph diz que cada time é único, e César conta que gosta de resolver problemas desde pequeno."},
           {"texto": "Tem alguma ferramenta nova que vale a pena testar?", "efeito": "César gosta de um framework de testes novo, e Joseph fica cético."},
           {"texto": "E depois do expediente, como vocês desligam a cabeça?", "efeito": "Joseph cozinha e César corre."},
           {"texto": "Como é que vocês fazem pra não esquecer metade das tarefas?", "efeito": "Joseph recomenda um checklist, e César prefere mini-metas diárias."},
