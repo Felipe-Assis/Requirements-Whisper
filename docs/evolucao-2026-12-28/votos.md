@@ -904,3 +904,11 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Me parece q ainda esta abrindo novas janelas em desktop 2 ao inves de desktop 1, se pudesse ja abrir sem foco e minimizado tbm....
 
 **Feito.** No máximo dois jogos de teste ao mesmo tempo, com prioridade baixa (arquivo `.limite`, lido pelo `vez.sh`). A troca de Desktop agora vale também quando o comando tem `timeout` na frente. Minimizado não: a janela fora do Desktop em uso já não aparece, e um jogo minimizado pode parar de desenhar e falhar no teste.
+
+## Força total, sem perder os planos, 01/01/2027
+
+> Parei de jogar, pode retomar e continuar full speed com o maximo de subagentes q precisar, sem economia de recursos
+
+> Lembrando-se dos planos ja passados e aprovados para nao se perder ou haver regressao
+
+**Em andamento.** O limite de dois testes saiu. Duas frentes conferem cada item aprovado contra a versão conjunta: uma na história, nas mecânicas e nas telas; outra nas cenas, no movimento, na luz e no som.
