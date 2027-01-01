@@ -8,6 +8,8 @@ label cam25_palco:
     $ show_clock = False
     $ inventory_enabled = False
     $ renpy.scene()
+    # Folha, nuvem e luz se mexem sozinhas: presas no mesmo instante, as fotos comparam só o enquadramento.
+    $ rw_movimento_pausar("teste", 12.0)
     show bg escritorio_interior_tarde
     # renpy.show direto e com o arquivo do sprite: sem respiração e sem piscar,
     # para as fotos serem comparáveis.
@@ -130,7 +132,9 @@ init python:
         renpy._cam25_fotos[rodada, linha] = renpy.screenshot_to_bytes(None)
 
     def cam25_igual(rodada, linha):
-        return renpy._cam25_fotos[rodada, linha] == renpy._cam25_fotos["ref", linha]
+        # Sem animações o jogo mostra a ilustração original: essas rodadas têm a sua própria referência.
+        base = {"sem_movimento": "ref_sem_movimento", "sem_transicoes": "ref_sem_transicoes"}.get(rodada, rodada if rodada.startswith("ref") else "ref")
+        return renpy._cam25_fotos[rodada, linha] == renpy._cam25_fotos[base, linha]
 
 testsuite camera25d:
     enabled False
@@ -151,11 +155,11 @@ testsuite camera25d:
             persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._cam25_prefs
 
     testcase quadros:
-        parameter rodada = ["ref", "normal", "sem_movimento", "sem_transicoes"]
+        parameter rodada = ["ref", "normal", "ref_sem_movimento", "sem_movimento", "ref_sem_transicoes", "sem_transicoes"]
         $ cam25_rodada = rodada
-        $ persistent.vida_movimento = rodada != "sem_movimento"
-        $ _preferences.transitions = 0 if rodada == "sem_transicoes" else 2
-        $ cam25_ligada = rodada != "ref"
+        $ persistent.vida_movimento = not rodada.endswith("sem_movimento")
+        $ _preferences.transitions = 0 if rodada.endswith("sem_transicoes") else 2
+        $ cam25_ligada = not rodada.startswith("ref")
         run Jump("cam25_prova")
         pause until "Antes da prova."
         advance until "Quadro neutro."
@@ -168,14 +172,12 @@ testsuite camera25d:
             assert eval cam25_estado() == cam25_alvo(0.18, 1.2)
         pause 0.8
         $ cam25_foto(cam25_rodada, "foco")
-        if eval cam25_rodada in ("ref", "sem_movimento"):
+        if eval not cam25_ligada or cam25_rodada == "sem_movimento":
             assert eval cam25_igual(cam25_rodada, "foco")
             assert eval not cam_ativo and cam25_estado() is None
         else:
             assert eval not cam25_igual(cam25_rodada, "foco")
             assert eval cam_ativo and cam25_estado() == cam25_alvo(0.18, 1.2)
-        if eval cam25_rodada == "sem_transicoes":
-            assert eval renpy._cam25_fotos["sem_transicoes", "foco"] == renpy._cam25_fotos["normal", "foco"]
         advance until "Depois da câmera."
         assert eval not cam_ativo
         pause 0.8
@@ -189,9 +191,7 @@ testsuite camera25d:
         advance until "Câmera 2D depois da 2.5D."
         pause 0.3
         $ cam25_foto(cam25_rodada, "camera_2d")
-        # Sem movimento, cam_foco também não age: a referência não vale aqui.
-        if eval cam25_rodada != "sem_movimento":
-            assert eval cam25_igual(cam25_rodada, "camera_2d")
+        assert eval cam25_igual(cam25_rodada, "camera_2d")
         advance until "Outra cena."
         pause 0.3
         $ cam25_foto(cam25_rodada, "outra")
@@ -275,8 +275,6 @@ testsuite camera25d:
         $ cam25_modo = modo
         run Jump("cam25_fundos")
         pause until eval cam25_passo == "antes"
-        # O quarto se mexe por dentro: parado, a foto compara só o enquadramento.
-        $ rw_movimento_parar("teste")
         pause 0.8
         $ renpy._cam25_base = cam25_fundo_base()
         $ cam25_foto("ref", "fundo")
@@ -288,7 +286,6 @@ testsuite camera25d:
         assert eval cam25_fundo_base() == renpy._cam25_base
         $ cam25_foto("fundos", "fundo")
         assert eval cam25_igual("fundos", "fundo")
-        $ rw_movimento_seguir("teste")
 
     # Qualquer ordem entre as duas câmeras termina no quadro neutro, tanto com
     # o jogador esperando o movimento quanto clicando no meio dele.
