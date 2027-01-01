@@ -1,0 +1,364 @@
+Cena	Grupo	Quem cobre
+abertura_atalho	A	evo_abertura · os_dois_caminhos_chegam_iguais
+scene_1_quarto_curriculo_legado	C	Legado defensivo · ver análise do portal
+scene_1_quarto_vaga_legado	C	Legado defensivo · ver análise do portal
+scene_17b_teste_contado	A	evo_ligacoes_percurso · percurso (ultima) + r01-saude
+scene_18_2_codificacao_final	A	evo_ligacoes_percurso · percurso (ultima) + r01-saude
+curta_estagio	A	evo_final · h05_do_filme_ao_coracao
+curta_estagio_escolha	A	evo_final · h05_do_filme_ao_coracao
+finais_pose_feliz	A	finais_telas · desfecho_e_quadros (cheio)
+creditos_finais	B	r01-corporativo
+empresas_caso	A	evo_final · j04_caso_inteiro
+empresas_regra_escrever	A	evo_final · j04_caso_inteiro
+favor_historia_acesso	A	evo_gente · prova-gente.labels + r03-saude
+favor_historia_mostra	A	revisao_percursos · saude-A + r02-corporativo
+favor_historia_mostra_cena	A	revisao_percursos · saude-A + r02-corporativo
+favor_historia_prova	A	revisao_percursos · saude-A + r01-startup
+favor_historia_prova_cena	A	revisao_percursos · saude-A + r01-startup
+favor_historia_concurso_joice	A	revisao_percursos · saude-D + r01-startup
+favor_historia_concurso_joice_cena	A	revisao_percursos · saude-D + r01-startup
+favor_historia_feira	A	revisao_percursos · startup-B + r02-startup
+favor_historia_feira_cena	A	revisao_percursos · startup-B + r02-startup
+favor_cineclube_sombras	A	revisao_percursos · corporativo-C + r06-corporativo
+favor_historia_cineclube	A	revisao_percursos · corporativo-C + r01-saude
+favor_historia_cineclube_cena	A	revisao_percursos · corporativo-C + r01-saude
+favor_historia_varal_chuva	A	revisao_percursos · startup-B + r01-corporativo
+favor_historia_varal_chuva_cena	A	revisao_percursos · startup-B + r01-corporativo
+favor_historia_campus_avesso	A	revisao_percursos · saude-D + r01-saude
+favor_historia_campus_avesso_cena	A	revisao_percursos · saude-D + r01-saude
+favor_historia_foto_joice	A	revisao_percursos · startup-E + r01-saude
+favor_historia_foto_joice_cena	A	revisao_percursos · startup-E + r01-saude
+favor_jardim_escolher_nome	A	revisao_percursos · startup-G + r01-saude
+favor_jardim_joice	A	revisao_percursos · startup-G + r01-saude
+favor_jardim_joice_cena	A	revisao_percursos · startup-G + r01-saude
+foto_joice_camera	A	revisao_percursos · startup-E + evo_fotos + r01-saude
+foto_joice_camera_tirar	A	revisao_percursos · startup-E + evo_fotos + r01-saude
+favor_historia_portfolio	A	revisao_percursos · startup-B + r01-corporativo
+favor_historia_catalogo	A	revisao_percursos · startup-B + r01-corporativo
+favor_historia_academia	A	revisao_percursos · startup-B + r01-corporativo
+favor_historia_voluntariado	A	revisao_percursos · corporativo-C + r01-startup
+favor_historia_animais	A	revisao_percursos · corporativo-C + r01-corporativo
+favor_historia_animais_cena	A	revisao_percursos · corporativo-C + r01-corporativo
+g2_passeio_na_rua	A	revisao_percursos · corporativo-C + r03-saude
+copa_consultar	B	evo_ineditas
+copa_encontro_conferir	A	revisao_percursos · corporativo-F + r04-corporativo
+copa_encontro_remarcar	A	revisao_percursos · corporativo-F + r05-saude
+copa_encontro_retorno	A	revisao_percursos · corporativo-F + r05-saude
+copa_outra_voz	B	evo_ineditas
+copa_visita_publica	A	campeonato · mapa_varal_e_consulta_publica
+favor_historia_versoes_joice	A	revisao_percursos · saude-H + r01-saude
+favor_historia_versoes_joice_cena	A	revisao_percursos · saude-H + r01-saude
+favor_versoes_joice_conferir	A	revisao_percursos · saude-H + r04-saude
+favor_versoes_joice_recados	A	revisao_percursos · saude-H + r04-saude
+favor_versoes_joice_recuperar	A	revisao_percursos · saude-H + r01-saude
+favor_conta_sopa_caminho	A	revisao_percursos · corporativo-I + r04-saude
+favor_conta_sopa_chamar	A	revisao_percursos · corporativo-I + r01-startup
+favor_conta_sopa_chamar_joice	A	revisao_percursos · corporativo-I + r01-startup
+favor_conta_sopa_conferir	A	revisao_percursos · corporativo-I + r04-saude
+favor_conta_sopa_procurar	A	revisao_percursos · corporativo-I + r01-saude
+favor_conta_sopa_regras	A	revisao_percursos · corporativo-I + r04-saude
+favor_historia_conta_sopa	A	revisao_percursos · corporativo-I + r01-saude
+favor_historia_conta_sopa_cena	A	revisao_percursos · corporativo-I + r01-saude
+favor_camisas_chamar	A	revisao_percursos · corporativo-I + r04-saude
+favor_camisas_conferir	A	revisao_percursos · corporativo-I + r04-saude
+favor_camisas_procurar	A	revisao_percursos · corporativo-I + r01-corporativo
+favor_camisas_quem_costura	A	revisao_percursos · corporativo-I + r01-corporativo
+favor_camisas_sobra	A	revisao_percursos · corporativo-I + r05-saude
+favor_historia_camisas	A	revisao_percursos · corporativo-I + r01-corporativo
+favor_historia_camisas_cena	A	revisao_percursos · corporativo-I + r01-corporativo
+favor_historia_plaquinha	A	revisao_percursos · corporativo-I + r01-saude
+favor_historia_plaquinha_cena	A	revisao_percursos · corporativo-I + r01-saude
+favor_plaquinha_coleira	A	revisao_percursos · corporativo-I + r01-startup
+favor_plaquinha_conferir	A	revisao_percursos · corporativo-I + r04-corporativo
+favor_plaquinha_folheto	A	revisao_percursos · corporativo-I + r04-corporativo
+favor_plaquinha_procurar	A	revisao_percursos · corporativo-I + r01-saude
+favor_historia_pagina_joice	A	revisao_percursos · saude-J + r01-corporativo
+favor_historia_pagina_joice_cena	A	revisao_percursos · saude-J + r01-corporativo
+pagina_joice_abrir	A	revisao_percursos · saude-J + r05-corporativo
+pagina_joice_bilhetes	A	revisao_percursos · saude-J + r05-corporativo
+pagina_joice_cor	A	revisao_percursos · saude-J + r05-corporativo
+pagina_joice_jogo	A	revisao_percursos · saude-J + r01-corporativo
+pagina_joice_olhos	A	revisao_percursos · saude-J + r02-startup
+pagina_joice_painel	A	revisao_percursos · saude-J + r05-corporativo
+pagina_joice_robo	A	revisao_percursos · saude-J + r05-corporativo
+pagina_joice_sombra	A	revisao_percursos · saude-J + r01-corporativo
+pagina_joice_tulipas	A	revisao_percursos · saude-J + r05-corporativo
+encontro_adiar	A	namoro · segundo_encontro_antes_do_desfecho / recusar_a_ultima_ocasiao_encerra
+encontro_atividade	A	namoro_lugares · do_lugar_ao_sim + r05-corporativo
+encontro_chegada	A	namoro_lugares · do_lugar_ao_sim + r05-corporativo
+encontro_joice	A	namoro · segundo_encontro_antes_do_desfecho / recusar_a_ultima_ocasiao_encerra + r05-corporativo
+encontro_ligacao	A	namoro_ponto · cada_resposta_e_quem_liga + r05-corporativo
+encontro_lugar	A	namoro_lugares · do_lugar_ao_sim + r05-corporativo
+encontro_oferecer	A	namoro · segundo_encontro_antes_do_desfecho / recusar_a_ultima_ocasiao_encerra + r05-corporativo
+encontro_ponto	A	namoro_ponto · cada_resposta_e_quem_liga + r05-corporativo
+encontro_repara	A	namoro_lugares · do_lugar_ao_sim + r05-corporativo
+encontro_responder	A	namoro · segundo_encontro_antes_do_desfecho / recusar_a_ultima_ocasiao_encerra + r05-corporativo
+encontro_sim	A	namoro_lugares · do_lugar_ao_sim + r05-corporativo
+namoro_apoio_entrega	A	namoro · momentos_de_casal / namoro_iniciado_na_semana_7_recebe_apoio
+namoro_bom_dia	A	namoro · momentos_de_casal / namoro_iniciado_na_semana_7_recebe_apoio
+namoro_brinde	B	evo_ineditas
+namoro_equipe	A	namoro · momentos_de_casal / namoro_iniciado_na_semana_7_recebe_apoio
+namoro_fim_de_semana	A	namoro · momentos_de_casal / namoro_iniciado_na_semana_7_recebe_apoio
+namoro_palmeiras	B	evo_ineditas
+favor_historia_robo	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r01-corporativo
+favor_robo_laje	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r03-saude
+favor_robo_laje_vista	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r03-saude
+favor_robo_largo	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r03-saude
+favor_robo_largo_jogo	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r03-saude
+favor_robo_mural	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r04-corporativo
+favor_robo_sala	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r01-corporativo
+favor_robo_sala_jogo	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r01-saude
+favor_robo_turno	A	evo_robo + evo_ladeira · missao_na_ultima_semana + r03-saude
+foto_aviso	A	evo_camera · bloqueios
+foto_mostra_co_dev	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_co_legado	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_co_mentora	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_co_qualidade	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_ai	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_coding	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_management	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_project	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_quality	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_requirements	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_security	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_developer_test	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_joice	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_npc_roommate	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_ceo	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_estudante	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_mentora	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_mobile	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_qualidade	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_mostra_st_techlead	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_responde_co_dev	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_responde_developer_coding	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_retorno	A	evo_fotos · cada_pessoa_repara_numa_coisa
+foto_retorno_fim	A	evo_fotos · cada_pessoa_repara_numa_coisa
+gente_caminho_ademar	A	evo_gente · prova-gente.labels + r01-saude
+gente_caminho_dora	A	evo_gente · prova-gente.labels + r01-corporativo
+gente_caminho_iara	A	evo_gente · prova-gente.labels
+gente_caminho_italo	A	evo_gente · prova-gente.labels + r03-startup
+gente_caminho_nair	A	evo_gente · prova-gente.labels
+gente_caminho_nara	A	evo_gente · prova-gente.labels + r01-startup
+gente_caminho_sergio	A	evo_gente · prova-gente.labels + r01-corporativo
+convivencia_sergio_placar	A	evo_gente · prova-gente.labels + r07-saude
+gente_convite	A	evo_gente · prova-gente.labels + r05-saude
+gente_convite_joice	A	evo_gente · prova-gente.labels + r05-saude
+gente_jogo_despedida	A	evo_gente · prova-gente.labels + r04-corporativo
+gente_jogo_lance	A	evo_gente · prova-gente.labels + r04-corporativo
+gente_jogo_momento	A	evo_gente · prova-gente.labels + r05-saude
+gente_recado_jogo	A	evo_gente · prova-gente.labels + r05-saude
+convivencia_academia_turma	A	evo_gente · prova-gente.labels
+convivencia_ademar_quadro	A	evo_gente · prova-gente.labels + r06-corporativo
+convivencia_ivo_amendoeira	A	evo_gente · prova-gente.labels + r03-saude
+convivencia_joana_livro	A	evo_gente · prova-gente.labels + r04-startup
+convivencia_joana_sessao	A	evo_gente · prova-gente.labels + r04-startup
+convivencia_nara_janela_1	A	evo_gente · prova-gente.labels + r06-saude
+convivencia_nara_janela_2	A	evo_gente · prova-gente.labels
+convivencia_nara_janela_3	A	evo_gente · prova-gente.labels + r06-saude
+convivencia_nina_titulo	A	evo_gente · prova-gente.labels + r06-saude
+convivencia_primos_bandejao	A	evo_gente · prova-gente.labels
+convivencia_sergio_moldura	A	evo_gente · prova-gente.labels + r01-corporativo
+gente_joana_na_sala	A	evo_gente · prova-gente.labels
+gente_nara_pedido	A	evo_gente · prova-gente.labels + r06-saude
+gente_opiniao_ademar	B	r05-corporativo + evo_ineditas
+gente_opiniao_italo	B	evo_ineditas
+gente_opiniao_ivo	A	evo_gente · prova-gente.labels + r02-saude
+gente_opiniao_joana	B	evo_ineditas
+gente_opiniao_nara	B	r06-saude + evo_ineditas
+gente_opiniao_nina	A	evo_gente · prova-gente.labels + r06-saude
+gente_parada	A	evo_gente · prova-gente.labels + r01-corporativo
+gente_retomada	A	evo_gente · prova-gente.labels
+convivencia_ademar_padaria	A	evo_gente · prova-gente.labels + r01-saude
+convivencia_dora_padaria	A	evo_gente · prova-gente.labels + r01-corporativo
+convivencia_rafa_padaria	A	evo_gente · prova-gente.labels
+gente_recado_catalogo_duvida	A	evo_gente · prova-gente.labels
+gente_recado_catalogo_medidas	A	evo_gente · prova-gente.labels
+gente_recado_ficha	A	evo_gente · prova-gente.labels
+gente_recado_recebido	A	evo_gente · prova-gente.labels
+gente_recado_receita_guto	A	evo_gente · prova-gente.labels + r02-startup
+gente_recado_receita_nair	A	evo_gente · prova-gente.labels
+gente_recado_zine_nara	A	evo_gente · prova-gente.labels
+gente_recado_zine_sergio	A	evo_gente · prova-gente.labels + r07-corporativo
+ladeira_desafio	A	evo_voltas · brincadeiras / parar / desafios + r03-saude
+ladeira_despedida	A	evo_voltas · brincadeiras / parar / desafios + r03-saude
+ladeira_encontro_co_solicitante	A	evo_ladeira · encontro_acontece_uma_vez / pingo_no_pombo + r02-corporativo
+ladeira_encontro_npc_roommate	A	evo_ladeira · encontro_acontece_uma_vez / pingo_no_pombo
+ladeira_pingo_no_pombo	A	evo_ladeira · encontro_acontece_uma_vez / pingo_no_pombo + r03-saude
+ladeira_pular	A	evo_voltas · brincadeiras / parar / desafios + r03-saude
+ladeira_volta_1	A	evo_voltas · brincadeiras / parar / desafios + r03-saude
+ladeira_volta_2	A	evo_voltas · brincadeiras / parar / desafios
+ladeira_volta_3	A	evo_voltas · brincadeiras / parar / desafios
+ladeira_volta_4	A	evo_voltas · brincadeiras / parar / desafios
+convivencia_ademar_galeria	B	r06-corporativo + evo_ineditas
+convivencia_aline_galeria	B	r08-saude + evo_ineditas
+convivencia_aline_orla	B	r07-startup + evo_ineditas
+convivencia_antonio_cafe	A	convivencia · rw_cv_encontro + r01-saude
+convivencia_antonio_orla	A	convivencia · rw_cv_encontro + r01-saude
+convivencia_bento_aterro	A	convivencia · rw_cv_encontro + r01-corporativo
+convivencia_celia_galeria	B	r03-saude + evo_ineditas
+convivencia_celina_praca	A	convivencia · rw_cv_encontro + r01-saude
+convivencia_danilo_cafe_reabertura	A	convivencia · rw_cv_encontro
+convivencia_dora_feira	B	r01-corporativo
+convivencia_guto_praca	A	convivencia · rw_cv_encontro + r08-corporativo
+convivencia_helena_cafe	B	r02-corporativo
+convivencia_iara_cine	B	r01-corporativo
+convivencia_italo_cafe	B	r03-startup + evo_ineditas
+convivencia_ivo_praca	B	r02-saude
+convivencia_joana_cafe	B	r03-startup + evo_ineditas
+convivencia_lia_praca	B	r04-saude + evo_ineditas
+convivencia_nair_galeria	A	convivencia · rw_cv_encontro + r09-startup
+convivencia_nara_aterro	A	convivencia · rw_cv_encontro + r01-startup
+convivencia_nina_cafe	A	convivencia · rw_cv_encontro + r06-saude
+convivencia_nina_cine	A	convivencia · rw_cv_encontro + r06-saude
+convivencia_rayane_orla	B	r02-startup
+convivencia_rosangela_praca	A	cidade_compasso · passeio_da_supervisora + r02-corporativo
+convivencia_sergio_feira	A	convivencia · rw_cv_encontro + r01-saude
+im_corporativo_mentoria_2	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_mentoria_3	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_mentoria_4	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_mentoria_5	A	evo_tempo_livre_corporativo · responde + r04-corporativo
+im_corporativo_s1_ajudar_co_dev	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s1_conversar_co_mentora	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s1_conversar_co_supervisora	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s1_descansar_cafe	B	r03-corporativo
+im_corporativo_s1_descansar_refeitorio	B	r04-corporativo
+im_corporativo_s1_observar_central	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s2_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s2_conversar_co_mentora	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s2_descansar_aterro	B	r01-corporativo
+im_corporativo_s2_descansar_refeitorio	B	r02-corporativo
+im_corporativo_s3_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s3_conversar_co_mentora	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s3_conversar_co_supervisora	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s3_estudar_arquivo	B	r02-corporativo
+im_corporativo_s3_observar_central	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s4_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r04-corporativo
+im_corporativo_s4_conversar_co_mentora	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s4_descansar_refeitorio	B	r01-corporativo
+im_corporativo_s4_observar_central	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s5_ajudar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s5_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s5_conversar_co_legado	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s5_conversar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s5_conversar_co_solicitante	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s5_conversar_co_supervisora	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s5_descansar_aterro	B	r04-corporativo
+im_corporativo_s5_descansar_refeitorio	B	r03-corporativo
+im_corporativo_s5_estudar_arquivo	B	r02-corporativo
+im_corporativo_s6_ajudar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s6_conversar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s6_conversar_co_solicitante	A	evo_tempo_livre_corporativo · responde + r04-corporativo
+im_corporativo_s6_conversar_co_supervisora	A	evo_tempo_livre_corporativo · responde + r04-corporativo
+im_corporativo_s6_descansar_aterro	B	r02-corporativo
+im_corporativo_s6_estudar_arquivo	B	r03-corporativo
+im_corporativo_s7_ajudar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s7_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s7_conversar_co_qualidade	A	evo_tempo_livre_corporativo · responde + r02-corporativo
+im_corporativo_s7_descansar_aterro	B	r04-corporativo + evo_ineditas
+im_corporativo_s7_descansar_cafe	B	r05-corporativo + evo_ineditas
+im_corporativo_s7_descansar_refeitorio	B	r01-corporativo
+im_corporativo_s7_estudar_arquivo	B	r01-corporativo
+im_corporativo_s7_observar_central	A	evo_tempo_livre_corporativo · responde + r03-corporativo
+im_corporativo_s8_conversar_co_dev	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_corporativo_s8_descansar_cafe	B	r02-corporativo
+im_corporativo_s8_observar_central	A	evo_tempo_livre_corporativo · responde + r01-corporativo
+im_saude_fio_developer_ai_3	B	r04-saude + evo_ineditas
+im_saude_fio_developer_management_3	B	r04-saude + evo_ineditas
+im_saude_fio_developer_project_3	B	r04-saude + evo_ineditas
+im_saude_fio_developer_quality_3	B	r04-saude + evo_ineditas
+im_saude_fio_developer_security_3	B	r04-saude + evo_ineditas
+im_saude_fio_developer_test_2	B	r02-saude
+im_saude_fio_developer_test_3	A	gestos_figurinos_retornos · encontro_real + r02-saude
+im_saude_mentoria_2	A	gestos_figurinos_npcs · encontro_posterior_roupa_de_retorno + r02-saude
+im_saude_mentoria_3	A	mentoria_saude_sonia + r02-saude
+im_saude_mentoria_4	B	r02-saude
+im_saude_mentoria_5	A	gestos_figurinos_npcs · encontro_posterior_roupa_de_retorno + r03-saude
+im_saude_retorno_celia	A	evo_saude · retorno_na_recepcao + r03-saude
+im_saude_retorno_ivo	A	evo_saude · retorno_na_recepcao + r02-saude
+im_saude_s1_estudar_sala_reunioes	B	r01-saude
+im_saude_s2_ajudar_developer_coding	B	r01-saude
+im_saude_s2_estudar_sala_reunioes	B	r01-saude
+im_saude_s3_estudar_sala_reunioes	B	r02-saude
+im_saude_s3_observar_ambulatorio	B	r02-saude
+im_saude_s4_estudar_sala_reunioes	B	r02-saude
+im_saude_ajudar_developer_coding	B	r02-saude
+im_saude_s5_estudar_sala_reunioes	B	r01-saude
+im_saude_ajudar_developer_security	B	r02-saude
+im_saude_s6_estudar_sala_reunioes	B	r02-saude
+im_saude_s6_observar_ambulatorio	B	r03-saude
+im_saude_s7_ajudar_developer_test	B	r01-saude
+im_saude_s7_conversar_developer_security	B	r02-saude
+im_saude_s7_conversar_doutora_1	B	r01-saude
+im_saude_s7_ensaio	A	temas_ataque · conversas_opcionais + r02-saude
+im_saude_s8_observar_ambulatorio	B	r01-saude
+im_startup_mentoria_3	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_mentoria_4	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_mentoria_5	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r04-startup
+im_startup_retorno_italo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_descansar_cafe	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s1_ajudar_st_mobile	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s1_conversar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s1_conversar_st_mentora	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s1_conversar_st_mobile	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s2_ajudar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s2_conversar_st_qualidade	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s2_conversar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s2_estudar_sala_vidro	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s2_observar_bandejao	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s3_conversar_st_estudante	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s3_conversar_st_mobile	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s3_observar_bandejao	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s4_conversar_st_estudante	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s4_conversar_st_mentora	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s4_conversar_st_qualidade	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s4_observar_bandejao	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s5_ajudar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s5_conversar_st_qualidade	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s5_estudar_sala_vidro	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s5_observar_bandejao	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s6_ajudar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r05-startup
+im_startup_s6_ajudar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s6_conversar_st_estudante	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s6_conversar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s6_estudar_sala_vidro	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s6_observar_cafe	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s7_ajudar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r05-startup
+im_startup_s7_ajudar_st_mobile	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r04-startup
+im_startup_s7_conversar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s7_conversar_st_estudante	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s8_ajudar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s8_conversar_st_ceo	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s8_conversar_st_estudante	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_startup_s8_conversar_st_mentora	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r02-startup
+im_startup_s8_conversar_st_mobile	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s8_conversar_st_qualidade	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s8_conversar_st_techlead	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r01-startup
+im_startup_s8_observar_bandejao	A	evo_tempo_livre · toda_cena_tem_escolha_e_toda_opcao_volta + r03-startup
+im_corporativo_s5_robo_da_fila	A	temas_restantes + evo_tempo_livre_corporativo + r01-corporativo
+im_startup_s7_conselho	A	temas_restantes + evo_tempo_livre + r03-startup
+jogos_papo_partida	A	jogos_conversas · joice_frescobol_e_depois + r01-startup
+jogos_papo_ingrid	A	jogos_conversas · papos_uma_vez + r02-corporativo
+jogos_papo_ivo	A	jogos_conversas · papos_uma_vez + r02-saude
+jogos_papo_joana	A	jogos_conversas · papos_uma_vez + r03-startup
+jogos_papo_michelle	A	jogos_conversas · papos_uma_vez + r01-saude
+louca_segunda_corporativo	A	jogos_conversas · pausa_do_trabalho
+louca_segunda_saude	A	jogos_conversas · pausa_do_trabalho
+louca_segunda_startup	A	jogos_conversas · pausa_do_trabalho
+louca_nivel_1	A	jogos_conversas · cozinha_por_nivel
+louca_nivel_2	A	jogos_conversas · cozinha_por_nivel
+louca_nivel_3	A	jogos_conversas · cozinha_por_nivel
+louca_nivel_4	A	jogos_conversas · cozinha_por_nivel
+louca_nivel_5	A	jogos_conversas · cozinha_por_nivel
+jogos_papo_davi	A	jogos_conversas · recados_guardados
+jogos_recado_ivo	A	jogos_conversas · recados_guardados
+jogos_recado_joana	A	jogos_conversas · recados_guardados
+joice_semana_6	A	joice_percurso · oito_encontros_nas_tres_rotas + r01-saude
+joice_tintas	A	joice_tintas + r04-saude
+joice_tintas_mesa	A	joice_tintas + r05-corporativo
+ligacao_rafa_s5_subiu	A	evo_ligacoes · agora_nao_em_todas + r01-corporativo
+mar_joice	A	evo_mar · mar_teste_joice
+co_16b_contencao	A	evo_ligacoes_percurso · percurso (ultima) + r01-corporativo
+st_16b_teste_contado	A	evo_ligacoes_percurso · percurso (ultima) + r01-startup
+ligacao_de_volta	A	evo_ligacoes · recentes_e_ligar_de_volta + r01-corporativo
+vo_conversa_corporativo_dia	B	r01-corporativo
