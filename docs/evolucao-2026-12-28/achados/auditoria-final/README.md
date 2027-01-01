@@ -92,3 +92,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 1h07 | `revisao_percursos` **passou** no lote 26 (`c2a77492`): 23 casos em 51 min; 18 de 18 lugares, 22 de 22 favores e 8 de 8 condicionais alcançados | repetir na versão final; lote 26 completo, 15 de 15 |
 | 01/01, 1h07 | `evo_celular` falha só na altura das respostas da Tainá: a tela está certa, o limite do teste supunha uma linha | com `evo/perguntas` |
 | 01/01, 1h09 | Largo da ladeira à noite: o vento redesenha acesa a janela que devia apagar; a área da folha cobre os 24 grupos de janelas | com `evo/ar-ladeira`, junto dos recortes |
+| 01/01, 1h13 | Ladeira: [parecer completo](rev-ladeira/relatorio.md). Novos: folhas e pétalas contra o vento das nuvens e do varal; sala do Pontes ainda parada. Custo por quadro dentro do limite; movimento desligado não altera nenhum pixel | com `evo/ar-ladeira` |
