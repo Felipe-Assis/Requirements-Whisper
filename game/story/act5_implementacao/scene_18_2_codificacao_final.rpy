@@ -186,7 +186,9 @@ label scene_18_2_codificacao_final:
     $ set_available('all')
     "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}" id scene_18_2_codificacao_final_fa8893ef
 
-    call fecha_semana() from _fecha_scene_18_2_codificacao_final
+    call fecha_semana("sa_6") from _fecha_scene_18_2_codificacao_final
     "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}" id scene_18_2_codificacao_final_eb34320e
+    hide ultima_imagem
+    with dissolve
 
     return

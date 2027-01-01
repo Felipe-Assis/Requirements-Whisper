@@ -66,7 +66,9 @@ label scene_9_retorno_casa_sem2:
 
     "{i}Você marca a página do plantão para achar fácil na segunda. Fecha o notebook e só então percebe que ainda está com a mochila em cima da cama.{/i}"
 
-    call fecha_semana() from _fecha_scene_9_retorno_casa_sem2
+    call fecha_semana("sa_2") from _fecha_scene_9_retorno_casa_sem2
     "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou." id scene_9_retorno_casa_sem2_ad4e6b4e
+    hide ultima_imagem
+    with dissolve
 
     return

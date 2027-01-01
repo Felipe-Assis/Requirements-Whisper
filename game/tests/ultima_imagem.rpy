@@ -18,6 +18,13 @@ init python:
 testsuite ultima_imagem:
     testcase cartao:
         parameter caso = [
+            ("saude", "scene_18_2_codificacao_final", 6, "sa_6", "cadastro de pacientes", ""),
+            ("saude", "scene_18_codificacao_implementacao", 6, "sa_6", "cadastro de pacientes", ""),
+            ("saude", "scene_15_aniversario_surpresa", 4, "sa_4", "bolo de aniversário", ""),
+            ("saude", "scene_13_retorno_casa_sem3", 3, "sa_3", "Recusar", ""),
+            ("saude", "scene_9_retorno_casa_sem2", 2, "sa_2", "Histórico perdido", ""),
+            ("corporativo", "co_16_codificacao", 6, "co_6", "Perfil errado", ""),
+            ("startup", "st_15_gestao", 5, "st_5", "Retenção semanal", ""),
             ("startup", "st_03_casa_sem1", 1, "st_1", "Lanche · 19h40", ""),
             ("startup", "st_08_casa_sem2", 2, "st_2", "Caderno da Bia", "confere no caderno"),
             ("startup", "st_12_casa_sem3", 3, "st_3", "Registros do servidor", "nos registros do servidor"),
@@ -46,6 +53,8 @@ testsuite ultima_imagem:
         $ player_name = "Alex"
         $ chosen_job = caso[0]
         $ rw_ui_cartao = ""
+        if eval caso[3] == "co_6":
+            $ co_registrar("co_reg_transicao")
         if eval caso[3] == "sa_7":
             $ pista_ganhar("saude_p_memoria")
         $ autopiloto.ligar(caso[0], "primeira", mapa="pular")
@@ -57,13 +66,14 @@ testsuite ultima_imagem:
         # A imagem e a frase são as desta semana, e o leitor de tela lê a pista.
         assert eval caso[4] in rw_ui_leitura()
         assert eval caso[5] in rw_ui_cartao
-        assert eval not caso[3] or ("_noite" in ultima_lugar(caso[3])) == (caso[3] not in ("st_6", "co_5"))
+        assert eval renpy.loadable(ultima_lugar(caso[3]))
+        assert eval ("_noite" in ultima_lugar(caso[3])) == (caso[3] not in ("st_6", "co_5", "co_6"))
         screenshot rw_insp.cap("ultima_imagem_" + caso[1])
         $ rw_ui_cartao = None
 
     # Cada imagem sozinha, com a letra normal e a maior: nada pode passar da caixa de texto.
     testcase desenhos:
-        parameter nome = ["sa_1", "sa_5", "sa_7", "st_1", "st_2", "st_3", "st_4", "st_6", "st_7", "co_1", "co_2", "co_3", "co_4", "co_5", "co_7"]
+        parameter nome = [r + "_" + str(n) for r in ("sa", "st", "co") for n in range(1, 8)]
         parameter maior = [False, True]
         if not screen "main_menu":
             run MainMenu(confirm=False)

@@ -8,12 +8,17 @@
 init python:
     ULTIMAS = {
         "sa_1": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_2": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_3": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_4": "images/bg/profundidade/quarto_noite_mesa.webp",
         "sa_5": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_6": "images/bg/profundidade/quarto_noite_mesa.webp",
         "sa_7": "images/bg/profundidade/escritorio_noite_bancada.webp",
         "st_1": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_2": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_3": "images/planos/startup_mesa_noite_fundo.webp",
         "st_4": "images/planos/startup_mesa_noite_fundo.webp",
+        "st_5": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_6": "images/planos/startup_janela_fundo.webp",  # sexta, 15h50
         "st_7": "images/planos/startup_mesa_noite_fundo.webp",
         "co_1": "images/bg/compasso_escritorio_noite.png",
@@ -21,6 +26,7 @@ init python:
         "co_3": "images/bg/compasso_escritorio_noite.png",
         "co_4": "images/bg/compasso_escritorio_noite.png",
         "co_5": "images/bg/compasso_escritorio_noite.png",
+        "co_6": "images/bg/compasso_escritorio_noite.png",
         "co_7": "images/bg/compasso_escritorio_noite.png",
     }
     ULTIMA_TINTA, ULTIMA_FRACA = "#35434a", "#53606966"
@@ -130,8 +136,22 @@ init python:
         tam = 32 if texto_maior_ativo() else 27
         if nome == "sa_1":
             return [(_ultima_papel(__("Entrevista"), [("%d." % n, None) for n in range(1, 5)], h=560, passo=100), 960, 325)]
+        if nome == "sa_2":
+            folha = _ultima_papel(__("Plantão"), [(__("Histórico perdido"), None), (__("Salvar automaticamente"), None),
+                ("", None), ("", None)], w=780)
+            marcador = Solid("#bb4c40", xysize=(48, 130))
+            return [(folha, 960, 330), (marcador, 1240, 88)]
+        if nome == "sa_3":
+            folha = _ultima_papel(__("Fagerström"), [(__("Pontuação"), __("Resultado")), ("11", __("Recusar"))], h=420, passo=104)
+            return [(folha, 910, 330), (Transform("images/items/caneta.png", zoom=.22), 1260, 446)]
+        if nome == "sa_4":
+            bolo = Image("images/frente/escritorio_festa_bolo.webp", alt=__("O bolo de aniversário entre os balões e o cartão da equipe."))
+            return [(Transform(bolo, zoom=.55), 1000, 330)]
         if nome == "sa_5":
             return [(_ultima_mensagem(), 960, 330)]
+        if nome == "sa_6":
+            ficha = Image("images/artifacts/cadastro_screen.png", alt=__("ByeByeFumo aberto no formulário de cadastro de pacientes."))
+            return [(Transform(ficha, xysize=(1100, 590), fit="contain"), 960, 325)]
         if nome == "sa_7":
             return [(_ultima_memoria(tam), 960, 330)]
         if nome == "st_1":
@@ -146,6 +166,12 @@ init python:
         if nome == "st_4":
             return [(Transform(Image("images/artifacts/st_painel_metricas.png", alt=__("Painel do GranaGo: 1.000 cadastros e 22% de retenção em 30 dias.")),
                 xysize=(1100, 590), fit="contain"), 960, 325)]
+        if nome == "st_5":
+            def slide(titulo, tamanho):
+                return Fixed(Solid("#f4efff"), Solid("#5836ad", ysize=14),
+                    Text(titulo, style="miudo_titulo", size=tamanho, color="#462689", align=(.5, .5)),
+                    xysize=(tamanho * 14, tamanho * 8))
+            return [(slide(__("Downloads"), tam), 560, 390), (slide(__("Retenção semanal"), tam + 25), 1250, 310)]
         if nome == "st_6":
             return [(_ultima_quadro(tam), 960, 325)]
         if nome == "st_7":
@@ -167,6 +193,9 @@ init python:
             return [(folha, 800, 325), (_ultima_caneca(470, faixa=True), 1290, 400)]
         if nome == "co_5":
             return [(_ultima_rfc(tam), 960, 325)]
+        if nome == "co_6":
+            return [(_ultima_papel(__("Testes do Compasso"), [(__("Três espaços"), __("Recusado")),
+                (__("Perfil errado"), "?")], w=780, h=420, passo=104), 960, 330)]
         if nome == "co_7":
             nomes = [__(NOME_CO_MENTORA), __(NOME_CO_LEGADO), __(NOME_CO_QUALIDADE), __(NOME_CO_DEV), player_name]
             return [(_ultima_papel(__("Janela de mudança"), [(__("Sexta, 23h30"), None)] + [(n, None) for n in nomes], w=700, h=610, passo=76), 960, 325)]
