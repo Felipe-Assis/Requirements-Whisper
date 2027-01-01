@@ -27,3 +27,7 @@ Terraço com o varal apagado (cena e joguinho da lâmpada)	parado, com o terraç
 Terraço à noite, topo do morro	uma borda reta no brilho, entre duas colunas de cintilação do varal	dbe8f3a1	o topo pisca por inteiro	a91ab06b
 Teste terraco_diurno, 18h (semanas 1 e 6)	falha: o teste espera startup_terraco_dia e o jogo mostra startup_terraco_poente	4990b207	encaixe: em game/tests/terraco_diurno.rpy, trocar (1, 18, "dia") e (6, 18, "dia") por "poente"	não mexi; anterior à frente
 Teste evo_objetos::feira (com e sem movimento)	falha igual no evo/junta puro; o teste pula do quarto para a feira e a primeira sincronização da camada da frente parece levar as flores junto (causa não provada)	anterior à frente	encaixe: conferir se no jogo, com transições desligadas, o objeto próximo some ao sair de um lugar com frente própria	não mexi
+Aterro, fala do bondinho (semana 6)	a fala podia terminar com as duas cabines atrás dos morros	652c9082	com as duas escondidas, uma entra no vão; cabine à vista não salta	9bbc0b7aa
+Terraço (dia e poente) e campo, cabos do bondinho	ponta de baixo solta no céu: 5 px no terraço, 1 a 2 px no campo	bfe51114	mesma curva prolongada até sob a encosta; máscara 0 nas pontas	9bbc0b7aa
+Abrigo e Copa do Aterro	vento em duas camadas (RwAmbiente e RwPlano)	junção com evo/acabamento	medido: 15% a 20% a mais no vão de dia, na proporção da folhagem de fora; nada à noite	fica como está
+Teste evo_gestos::a_palmeira_passa_uma_vez	falha igual no evo/junta puro: a água atrás da palmeira agora segue	evo/acabamento	água, cabo e reflexo fora da conta	1835f49f4

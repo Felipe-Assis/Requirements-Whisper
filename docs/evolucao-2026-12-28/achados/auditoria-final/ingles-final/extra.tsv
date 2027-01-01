@@ -1,0 +1,77 @@
+1	scene_4_retorno_casa_6320f3ac	{i}Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco.{/i}
+2	scene_9_retorno_casa_sem2_ad4e6b4e	{i}Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou.{/i}
+3	scene_13_retorno_casa_sem3_5c1b70b4	{i}Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar.{/i}
+4	scene_17_tarde_estudos_tecnicos_3ea72cf3	{i}Fim da Semana 5{/i}
+5	scene_18_codificacao_implementacao_78ea3e49	{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}
+6	scene_19_testes_seguranca_ae69a02b	Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade].
+7	favor_historia_mostra_cena_49f663b4	Isso é uma seta ou sujeira?
+8	favor_historia_mostra_cena_cbb9a49b	E se eu devolver em outra sala?
+9	favor_historia_mostra_cena_2dc3d7d0	Então falta um lugar pra escrever a sala.
+10	favor_historia_mostra_cena_80642bce	Isso podia tá no cartaz. Eu ia errar.
+11	favor_historia_mostra_cena_6027d01e	Eu tenho um guarda-chuva em casa que até hoje não sei de quem é!
+12	favor_historia_concurso_joice_cena_0211a99f	Posso ver o desenho anterior?
+13	favor_historia_concurso_joice_cena_28b969de	Por que você tirou justo essa linha?
+14	favor_historia_concurso_joice_cena_13cdb6f0	Tenho.
+15	favor_historia_varal_chuva_cena_0ca97a99	Então são três coisas mudando na mesma janela.
+16	favor_historia_campus_avesso_cena_94547678	Oi! Eu não quero aparecer na foto, tá?
+17	ladeira_desafio_e4b469e6	Ainda não tenho recorde.
+18	ladeira_desafio_21381f4b	Ainda não tenho recorde de dupla.
+19	ladeira_desafio_a9691f1b	Ainda não tenho recorde nesse.
+20	ladeira_desafio_c2b1d68c	Fiz [pontos] no Cabe Mais Um.
+21	ladeira_desafio_1dcc2a0e	O melhor que a gente conseguiu foi [pontos] pontos.
+22	ladeira_desafio_c118c94e	No do pombo eu já fiz [pontos] pontos!
+23	ladeira_desafio_8bded081	Meu melhor foi [pontos].
+24	ladeira_desafio_30e94373	O máximo que a gente fez foi [pontos].
+25	ladeira_desafio_f49705fb	Meu recorde é [pontos].
+26	im_corporativo_s5_observar_central_a7abcce5	E já sabe o que fazer quando entrar.
+27	im_corporativo_s5_observar_central_a3a8e12b	Pois é. E ainda ocupava uma linha inteira.
+28	im_corporativo_s7_observar_central_b5f7ceb4	Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!
+29	im_corporativo_s7_observar_central_19de9dd1	Esses três tão lindos! Dá vinte segundos cada, no máximo.
+30	im_corporativo_s7_observar_central_0f2782fb	Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!
+31	im_corporativo_s7_observar_central_9d1661a0	Sexta à tarde eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras.
+32	im_corporativo_s7_observar_central_c7524768	Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel.
+33	im_corporativo_s7_observar_central_d35a5dc9	E tem acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã.
+34	im_corporativo_s7_observar_central_04664802	Tô na pausa treinando, chefe. É diferente!
+35	im_corporativo_s8_observar_central_a8eb4365	Você é da equipe do Compasso, né?
+36	im_corporativo_s8_observar_central_f53c0f30	E esse Compasso muda o quê pra gente?
+37	im_corporativo_s8_observar_central_a095980b	Gasto uns segundos pra fechar, mas aí o pessoal lê a solução sem ligar, né?
+38	im_corporativo_s8_observar_central_8a320f6c	Então vai tocar menos telefone. E a gente escreve a solução naqueles modelos, né?
+39	im_corporativo_s8_observar_central_09266465	Só que ninguém aqui viu os tais modelos de descrição. E às quatro da manhã quem cai na tela nova é a gente.
+40	im_corporativo_s8_observar_central_32a86df9	Segunda, quando vocês sentarem com a [NOME_CO_SUPERVISORA], fala da noite. A gente também atende.
+41	im_saude_s2_observar_ambulatorio_5516895e	Boa tarde. A doutora mandou eu vir hoje, mas eu esqueci a carteira em casa.
+42	im_saude_s2_observar_ambulatorio_5204eb3b	Eu moro longe. Se eu voltar pra buscar, hoje eu não chego mais.
+43	im_saude_s3_observar_ambulatorio_40ca1507	De novo, doutora? Desde o começo?
+44	im_saude_s5_observar_ambulatorio_867a1c1f	Eu cheguei antes daquela moça. Por que ela vai entrar primeiro?
+45	im_startup_descansar_cafe_6ffd764e	Esse é por conta da casa. Tá com cara de quem precisa.
+46	im_startup_descansar_cafe_485dd5ad	Dá, mas não liga, não. Nesse horário, metade de quem entra aqui tá com essa cara.
+47	im_startup_descansar_cafe_5b54060c	Imagina! Toma com calma, que ninguém vai te pedir a mesa. E, se quiser, o pão de queijo saiu agora.
+48	biblioteca_livro_que_nao_existe_92b2df8b	Achei o autor no catálogo, mas esse título, não. Que assunto você precisa cobrir?
+49	biblioteca_livro_que_nao_existe_176222af	Mas a IA me deu até o número da página! Eu já citei no trabalho. É sobre fila em posto de saúde, pra amanhã.
+50	biblioteca_livro_que_nao_existe_79688368	Sobre isso a gente tem. Estante quatro, e dois artigos que dá pra abrir daqui. Vem, eu te mostro como procurar pelo assunto.
+51	biblioteca_livro_que_nao_existe_386ea229	Você ouviu, né? Isso já aconteceu com você?
+52	biblioteca_livro_que_nao_existe_a606a63f	Vou fazer isso hoje mesmo. Ainda tenho mais seis pra conferir.
+53	biblioteca_livro_que_nao_existe_2b6a62c3	Tinha até número de página! Quem inventa número de página?
+54	momento_o_pudim_080d697a	Esse é o Rachaí, ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo pra uma IA.
+55	momento_o_pudim_23c90446	São quatro almoços de vinte reais e um pudim de oito. Fala pra ele quem comeu o pudim.
+56	momento_o_pudim_aca15540	Eu só tinha testado com quatro almoços iguais. Nem pensei em testar com alguém pedindo uma coisa a mais. Você usaria mesmo assim?
+57	momento_o_pudim_00c0a7c2	Então hoje ninguém pede sobremesa!
+58	momento_o_pudim_438df75d	É, ele até anota de quem é o pudim. Só não usa isso na conta.
+59	momento_o_pudim_ed165f6a	Pra dividir igual, entre nós quatro, ele serve. Mas pra passar pra outras pessoas eu ia ter que ler o que ele fez, e eu não li nada.
+60	momento_o_aviso_67d7c5ea	Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!
+61	momento_o_aviso_283acfd0	Esse aqui não é nosso, não. Que bom que você trouxe, eu já aviso o pessoal.
+62	momento_o_aviso_93d9f6e1	Era falso mesmo? Eu ia botar a senha! Ainda bem que você apareceu.
+63	momento_o_aviso_73ace442	Nossa, eu nem li o endereço! Vou passar na secretaria antes da aula.
+64	momento_o_aviso_262a417d	Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou.
+65	story/act1_descoberta/scene_3_reuniao_inicial.rpy	Como vocês organizam essas fases? É com sprint?
+66	story/act2_levantamento/scene_6_entrevista_stakeholders.rpy	Sobre álcool, cigarro e outras drogas, tem coisa faltando na ficha?
+67	story/act2_levantamento/scene_8_cafe_informal.rpy	Vocês já pegaram muito projeto? Como foi que entraram nessa?
+68	story/act2_levantamento/scene_8_cafe_informal.rpy	Faço os dois. Reviso o meu e ainda peço outra opinião
+69	story/act3_especificacao/scene_11_almoco_equipe.rpy	Curti essa ideia da IA! Tem algo bom pra eu ler?
+70	story/act3_especificacao/scene_11_almoco_equipe.rpy	Quais ataques eu devia aprender a reconhecer primeiro?
+71	story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	Começar pelo que mais ajuda quem usa, mesmo que dê trabalho.
+72	story/intermissoes/convivencia.rpy	Duvido que você consiga olhar sem procurar defeito
+73	story/intermissoes/convivencia.rpy	O que você pediu hoje?
+74	story/intermissoes/presenca_elenco.rpy	às vezes eu fico com medo de perguntar o óbvio. vc não?
+75	story/intermissoes/saude/comum.rpy	Ele chegou a saber que a senhora virou médica?
+76	story/rota_corporativo/co_10_almoco.rpy	Já ouvi falar de post-mortem. O que é isso?
+77	story/rota_startup/st_07_social.rpy	[NOME_ST_QUALIDADE], o que você fazia antes daqui?

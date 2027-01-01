@@ -129,3 +129,7 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | Conferência dos planos aprovados (história, mecânicas, telas e textos): 1.506 itens, 1.385 certos, 93 parciais, 24 trocados por voto posterior, 4 só em frente por juntar, nenhum perdido. Matriz em `planos-historia/matriz.tsv`. | Jorge e o placar corrigidos em `4ce6f52e`; vozes, inglês e quadro da senha já estão com as frentes |
 | 01/01/2027 | Revisões de lugares abertos e de luz nas pessoas: quatro correções pedidas em cada (`rev-abertos`, `rev-luz-gente`) | com os autores |
 | 01/01/2027 | 27 pontos de 20 suítes devolviam o limite de tempo a 5 s e a saída do jogo herdava esse limite, dando falha sem caso reprovado | corrigido em `ec375e57`, repetição no lote 39 |
+| 01/01/2027 | Conferência visual final: 427 linhas, três faltas (foto final da Saúde, copa parada em dez recortes, saguão do elevador). Matriz em `planos-visual/matriz.tsv`; conferidor em `game/tests/conferir_fundos.rpy`. | frente `evo/janelas` |
+| 01/01/2027 | Segunda visita e carga dos interiores: 253 de 254 vivos no lote 34; o restante estourou tempo com a máquina cheia | repetir na versão final em partes (`RW_PARTE`) |
+| 01/01/2027 | Lugares abertos: borda espelhada no Aterro com a câmera no extremo, rede do gol ondulando e barca sumindo com o movimento desligado | com `evo/abertos` |
+| 01/01/2027 | `evo_gestos::a_palmeira_passa_uma_vez` exige janela parada e reprova a vida nova do vidro | teste atualizado em `evo/abertos` |
