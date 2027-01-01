@@ -22,7 +22,7 @@ init python:
         def __init__(self, arquivo, parado=None, **properties):
             super(RwVivo, self).__init__(**properties)
             self.arquivo = arquivo
-            self.parado = parado or (bg_cobrir(arquivo) if arquivo.startswith("images/bg/") else Image(arquivo))
+            self.parado = parado or (bg_cobrir(arquivo) if arquivo.startswith(("images/bg/", "images/evolucao/jogos/bg/")) else Image(arquivo))
 
         def _equals(self, outro):
             return type(self) is type(outro) and self.arquivo == outro.arquivo
@@ -87,14 +87,16 @@ init python:
                         modelo.texture(Image(figura))
                     modelo.uniform("u_rw_onde", tuple(float(n) for n in onde))
                     for chave, valor in valores.items():
-                        if chave not in ("ate", "gestos"):
+                        if chave not in ("ate", "gestos", "bonde"):
                             modelo.uniform("u_rw_" + chave, valor)
-                    self.modelos.append((modelo, int(x), int(y), int(w), int(h), valores.get("gestos")))
-            for i, (modelo, x, y, w, h, gestos) in enumerate(self.modelos):
+                    self.modelos.append((modelo, int(x), int(y), int(w), int(h), valores))
+            for i, (modelo, x, y, w, h, valores) in enumerate(self.modelos):
                 if tempo is None and RW_VIVOS[self.arquivo][i][0] != "figura":
                     continue
-                if gestos:
-                    modelo.uniform("u_rw_gesto", tuple(rw_gesto_desde(g, self.nasceu) for g in gestos))
+                if "gestos" in valores:
+                    modelo.uniform("u_rw_gesto", tuple(rw_gesto_desde(g, self.nasceu) for g in valores["gestos"]))
+                if "bonde" in valores:
+                    modelo.uniform("u_rw_vapor", (rw_bondinho(tempo),) + valores["bonde"])
                 # O ruído do vapor não fecha ciclo: recomeça uma vez por hora, e não a cada dez minutos.
                 modelo.uniform("u_rw_tempo", (tempo or 0.) % 3600)
                 modelo.uniform("u_rw_desde", self.desde)
@@ -347,6 +349,8 @@ init python:
             vec2 n = p / vec2(1600.0, 900.0);
             vec3 m = texture2D(tex1, n).rgb;
             float t = u_rw_tempo, k = floor(n.x * 23.0), alto = step(n.y, 0.3) * step(0.2, n.x);
+            // O topo aceso do morro fica entre duas colunas do varal: pisca por inteiro.
+            k = distance(p, vec2(1155.0, 205.0)) < 50.0 ? 16.0 : k;
             vec2 o = m.r * rw_folha(n, t) * mix(0.0023, 0.0016, alto);
             o.y += m.r * alto * rw_brisa(t) * 0.0035 * sin(t * 0.9 + n.x * 5.0);
             o.x += m.g * (1.0 - smoothstep(0.515, 0.527, n.y)) * (sin(n.y * 420.0 + t * 1.8) + 0.6 * sin(n.y * 190.0 - t * 1.1)) * 0.0014;
@@ -413,6 +417,11 @@ init python:
         "palmeira": """
             vec4 k = texture2D(tex1, v_tex_coord + vec2(0.0469 * smoothstep(0.3, 3.3, u_rw_desde), 0.0));
             gl_FragColor = vec4(texture2D(tex0, v_tex_coord).rgb * (1.0 - k.a) + k.rgb, 1.0) * texture2D(tex2, v_tex_coord).r;""",
+        # As duas cabines do Pão de Açúcar no cabo que a arte já tem. boca e feixe = as duas vias; pano.x = 1 com a luz acesa.
+        "bondinho": """
+            float noite = u_rw_pano.x;
+            vec4 c = rw_cabine(p, u_rw_boca, 1.0 - u_rw_vapor.x, u_rw_vapor.y, u_rw_vapor.z, noite);
+            gl_FragColor = rw_sobre(c, rw_cabine(p, u_rw_feixe, u_rw_vapor.x, u_rw_vapor.y, u_rw_vapor.z, noite));""",
         # Gota no piso molhado: dois anéis em perspectiva.
         "gota": """
             float r = length((p - u_rw_boca.xy) * vec2(1.0, 2.9)), a = 0.0;
@@ -455,7 +464,7 @@ init python:
         renpy.register_shader("rw.vivo_" + _rw_efeito, private_uniforms=True, variables=RW_VIVO_VARIAVEIS, vertex_200="""
             // Pela posição: efeito sem imagem própria não recebe coordenada de textura.
             v_tex_coord = a_position.xy / u_model_size;
-        """, fragment_functions=RW_VIVO_FUNCOES, fragment_300="""
+        """, fragment_functions=RW_VIVO_FUNCOES + (RW_BONDINHO if _rw_efeito == "bondinho" else ""), fragment_300="""
             vec2 p = u_rw_onde.xy + v_tex_coord * u_rw_onde.zw;
         """ + _rw_corpo)
 

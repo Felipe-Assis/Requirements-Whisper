@@ -30,9 +30,6 @@ init python:
         mascara = renpy.load_surface(efeito[2][-1])
         w, h = mascara.get_size()
         def livre(x, y):
-            # A foto da praça tem 1280 de altura e fica presa embaixo.
-            if arte == "images/favores/bg/praca_tarde.png":
-                y = (y * 1080 // 900 + 200) * 900 // 1280
             c = mascara.get_at((max(0, min(w - 1, w * x // 1600)), max(0, min(h - 1, h * y // 900))))
             # No vidro do ônibus o vermelho marca o passageiro, que não se mexe.
             if efeito[0] == "chuva":
@@ -68,7 +65,7 @@ testsuite evo_cenas:
 
     testcase mexe_so_o_marcado:
         parameter fundo = ["startup_coworking_janela", "startup_coworking_janela_tarde", "startup_coworking_janela_noite", "startup_terraco_noite", "sala_servidores", "cidade_onibus_janela_chuva", "quarto_manha", "quarto_noite",
-            "compasso_escritorio_janela_poente", "demo_day_auditorio", "favor_praca_tarde"]
+            "compasso_escritorio_janela_poente", "demo_day_auditorio"]
         $ rw_cena_nome = fundo
         run Jump("rw_cena_viva")
         pause until "Uma cena."

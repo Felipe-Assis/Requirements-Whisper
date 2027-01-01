@@ -35,8 +35,8 @@ image favor_animal pingo_deitado = "images/favores/animais/pingo_deitado.png"
 image favor_animal pingo_guia = "images/favores/animais/pingo_guia.png"
 image favor_animal pingo_sentado = "images/favores/animais/pingo_sentado.png"
 
-# Dia nublado do jardim: o mesmo fundo, mais frio e escuro, como o mapa faz à noite (sem arte nova).
-image bg favor_jardim_joice_chuva = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#c4d2dc") * SaturationMatrix(0.7) * BrightnessMatrix(-0.1))
+# Dia nublado do jardim: o mesmo desenho, frio e escuro, sem sol no chão (tools/movimento/mascaras.py jardim).
+image bg favor_jardim_joice_chuva = Transform("images/favores/bg/jardim_joice_chuva.webp", xysize=(1920, 1080), fit="cover")
 
 # x do centro e y do pé em 1920x1080; zoom sobre o arquivo (1536 de largura). Não cobre texto nem portas.
 # Animais pequenos e no piso, sempre no mesmo chão (não sobem nem descem com o tamanho do texto: parte do
