@@ -18,8 +18,8 @@ init 890 python:
             lista.insert(0, ("vista", vidro, (arquivo, "images/movimento/mov_nuvens.webp"), {"corte": corte}))
             if piso:
                 lista.insert(1, ("projecao", piso, (arquivo,), {"corte": corte, "pano": (vidro[0] + vidro[2] * .5, 0.)}))
-        if nome in _rw_noite:
-            lista.append(("cidade", _rw_noite[nome], (arquivo,), {"corte": corte}))
+        for x, y, rx, ry in _rw_noite.get(nome, ()):
+            lista.append(("cidade", (x - rx, y - ry, 2 * rx, 2 * ry), (arquivo,), {"corte": corte}))
         RW_VIVOS[arquivo] = lista
         for nome in nomes.split():
             if so_dia:
@@ -34,8 +34,8 @@ init 890 python:
         "sala_arquivo_tarde", "cafe_esquina_manha", "cafe_esquina_tarde", "cafe_esquina_noite",
         "sala_reunioes_manha", "sala_reunioes_tarde"}
     _rw_janelas = {
-        "escritorio_medica_mesa": ((967, 125, 440, 316), (298, 297, 270, 266)),
-        "escritorio_medica": ((1055, 207, 320, 260), (320, 340, 316, 185)),
+        "escritorio_medica_mesa": ((967, 125, 440, 316), (320, 349, 225, 216)),
+        "escritorio_medica": ((1055, 207, 320, 260), (410, 396, 220, 85)),
         "escritorio_interior_tarde": ((468, 28, 1110, 401), (164, 463, 833, 437)),
         "startup_coworking_chegada": ((978, 0, 622, 465), (0, 481, 1450, 419)),
         "startup_coworking_parede": ((1020, 25, 580, 421), (542, 525, 1058, 375)),
@@ -63,12 +63,19 @@ init 890 python:
         _rw_janelas["sala_reunioes_" + _hora] = ((981, 47, 415, 320), None)
         _rw_janelas["compasso_escritorio_quadro_" + _hora] = ((808, 0, 792, 362), None)
         _rw_janelas["cafe_esquina_" + _hora] = ((686, 0, 914, 452), (390, 652, 993, 248))
+    # Centro e raios de cada janela acesa, medidos na pintura. Não incluem
+    # o poste do laboratório, o Cristo no alto do morro ou o varal da cozinha.
     _rw_noite = {
-        "campus_sala_noite": (0, 208, 490, 192), "cozinha_noite_mesa": (1247, 284, 245, 94),
-        "favor_republica_cozinha_noite": (0, 118, 348, 201), "cozinha_risoto_noite": (0, 125, 308, 165),
-        "quarto_noite_mesa": (1230, 254, 365, 173), "laboratorio_noite_ativo": (1124, 210, 476, 197),
-        "compasso_escritorio_janela_noite": (0, 140, 772, 255), "compasso_escritorio_telas_noite": (567, 131, 1033, 214),
-        "escritorio_noite_bancada": (950, 279, 650, 180), "cafe_esquina_noite": (712, 115, 888, 319),
+        "campus_sala_noite": [(298, 306, 12, 16), (418, 310, 8, 17), (462, 310, 7, 14)],
+        "cozinha_noite_mesa": [(1289, 345, 4, 6), (1348, 332, 5, 6), (1459, 326, 5, 6)],
+        "favor_republica_cozinha_noite": [(75, 272, 3, 5), (117, 302, 3, 4), (211, 295, 3, 4)],
+        "cozinha_risoto_noite": [(73, 177, 3, 4), (162, 187, 3, 4), (276, 182, 3, 4)],
+        "quarto_noite_mesa": [(1351, 330, 6, 8), (1468, 363, 7, 11), (1533, 388, 11, 15)],
+        "laboratorio_noite_ativo": [(1424, 310, 5, 9), (1438, 310, 4, 9), (1527, 347, 5, 13)],
+        "compasso_escritorio_janela_noite": [(112, 359, 6, 8), (195, 369, 7, 8), (267, 363, 6, 13)],
+        "compasso_escritorio_telas_noite": [(1064, 336, 7, 7), (1161, 263, 3, 3), (1281, 320, 6, 7)],
+        "escritorio_noite_bancada": [(1266, 365, 4, 7), (1382, 342, 4, 7), (1408, 340, 4, 7)],
+        "cafe_esquina_noite": [(807, 273, 7, 12), (1384, 278, 6, 10), (1571, 258, 9, 14)],
     }
 
     # Na Saúde o sol cruza a sala da direita para a esquerda. Na mesa de

@@ -235,16 +235,18 @@ init python:
             vec2 o = vec2(8. * sin(t * 1.35 + p.x * .006) + 3., 4. * sin(t * 1.1 + p.x * .009));
             vec3 f = texture2D(tex0, rw_na_arte(n - g * o / vec2(1600., 900.), u_rw_corte)).rgb;
             float nuvem = smoothstep(-.35, .8, sin(p.x * .003 - t * .45 + p.y * .001));
-            float luz = smoothstep(.31, .76, c.r);
-            float k = clamp((f.g - c.g) * .92, -.24, .24) - .22 * nuvem;
+            float luz = smoothstep(.855, .965, c.r) * smoothstep(.74, .90, c.g) * smoothstep(.002, .031, c.r - c.b);
+            float k = clamp((f.g - c.g) * .47, -.045, .045) - .093 * nuvem;
             vec2 m = smoothstep(vec2(0.), vec2(.16), min(v_tex_coord, 1. - v_tex_coord));
-            gl_FragColor = vec4(c * (1. + k * vec3(1., .96, .83)), 1.) * (m.x * m.y * luz);""",
+            gl_FragColor = vec4(c * (1. + k), 1.) * (m.x * m.y * luz);""",
         "cidade": """
             vec3 c = texture2D(tex0, rw_na_arte(p / vec2(1600., 900.), u_rw_corte)).rgb;
-            float grupo = rw_grao(floor(p / vec2(16., 12.)));
-            float brilho = smoothstep(.12, .34, c.r) * smoothstep(.00, .13, c.r - c.b);
-            float luz = smoothstep(.78, .96, sin(u_rw_tempo * (.19 + .12 * grupo) + grupo * 31.));
-            gl_FragColor = vec4(c * (1. - .72 * luz), 1.) * brilho;""",
+            float grupo = rw_grao(u_rw_onde.xy);
+            vec2 d = v_tex_coord * 2. - 1.;
+            float vidro = 1. - smoothstep(.64, 1., dot(d, d));
+            float brilho = smoothstep(.17, .48, c.r) * smoothstep(.03, .16, c.r - c.b);
+            float luz = smoothstep(.71, .93, sin(u_rw_tempo * (.19 + .12 * grupo) + grupo * 31.));
+            gl_FragColor = vec4(c * .44, 1.) * (brilho * vidro * luz);""",
         # Reflexo difuso no vidro ou no piso. A mancha não ultrapassa o recorte.
         "claridade": """
             vec2 d = v_tex_coord * 2. - 1.;
