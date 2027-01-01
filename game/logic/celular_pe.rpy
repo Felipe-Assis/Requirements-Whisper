@@ -18,14 +18,17 @@ init python:
         """Só o navegador de um aparelho de toque pode ficar em pé."""
         return bool(renpy.emscripten) and renpy.variant("touch")
 
-    def celular_pe_ao_lado(nome, dados):
+    def celular_pe_ao_lado(nome, escopo):
         """A mesma tela também mostra coisas fora do aparelho: arrumação, mapa em tela cheia, recado de quem liga."""
+        # Na primeira interação a tela ainda não foi montada, e os parâmetros dela estão só em _args e _kwargs.
+        dados = {**(escopo.get("_kwargs") or {}), **escopo}
+        lid = dados.get("lid") or next(iter(escopo.get("_args") or ()), None)
         return bool((nome == "celular_inicio" and dados.get("arr")) or (nome == "app_mapa" and dados.get("cheio"))
-                    or (nome == "ligacao_tocando" and LIGACOES[dados["lid"]].get("texto"))
+                    or (nome == "ligacao_tocando" and LIGACOES.get(lid, {}).get("texto"))
                     or dados.get("aparelho") == "notebook")
 
-    def celular_pe_estado():
-        """O que a página precisa saber. O centro vai de 0 a 1; None pede a tela inteira à vista."""
+    def celular_pe_onde():
+        """Centro do aparelho, de 0 a 1, e o texto do botão de guardar. Sem centro, a tela inteira fica à vista."""
         # Quem decide é a tela modal da frente: uma folha ou pergunta por cima do aparelho usa a largura toda.
         telas = [renpy.get_screen(tag, layer="screens") for tag in renpy.get_showing_tags("screens", sort=True)]
         frente = next((t for t in reversed(telas) if t and t.modal), None)
@@ -33,12 +36,18 @@ init python:
         centro = CELULAR_PE_TELAS.get(nome)
         if centro is not None and celular_pe_ao_lado(nome, frente.scope):
             centro = None
+        # O botão de guardar fica ao lado do aparelho. Em pé, a página o mostra embaixo.
+        guarda = centro is not None and nome == "celular_inicio" and not frente.scope.get("folha")
+        return centro, __("Guardar o celular") if guarda else None
+
+    def celular_pe_estado(onde=None):
+        """O que a página precisa saber."""
+        centro, guardar = onde or celular_pe_onde()
         return {
             "modo": persistent.rw_celular_pe,
             "centro": centro,
             "pequeno": bool(renpy.variant("small")),
-            # O botão de guardar fica ao lado do aparelho. Em pé, a página o mostra embaixo.
-            "guardar": __("Guardar o celular") if centro is not None and nome == "celular_inicio" and not frente.scope.get("folha") else None,
+            "guardar": guardar,
             "textos": {
                 "deite": __("Deite o celular: o jogo fica maior."),
                 "dica": __("Com o seu celular em pé, o celular do jogo fica maior."),
@@ -51,7 +60,15 @@ init python:
     def celular_pe_avisar():
         import emscripten
         import json
-        estado = json.dumps(celular_pe_estado())
+        try:
+            estado = celular_pe_estado()
+        except Exception as erro:
+            # Um aviso à página não pode derrubar a partida. Em desenvolvimento e nos testes, o erro aparece.
+            if config.developer:
+                raise
+            renpy.write_log("Celular em pé: %r", erro)
+            estado = celular_pe_estado((None, None))
+        estado = json.dumps(estado)
         # renpy.session não entra no jogo salvo nem volta no tempo.
         if renpy.session.get("celular_pe") != estado:
             renpy.session["celular_pe"] = estado
