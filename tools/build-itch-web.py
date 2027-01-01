@@ -21,6 +21,8 @@ import zipfile
 
 from PIL import Image
 
+from web_retoma import corrige_pacote
+
 
 RUNTIME_URL = 'https://www.renpy.org/dl/8.5.3/renpy-8.5.3-web.zip'
 # https://www.renpy.org/dl/8.5.3/checksums.txt
@@ -223,7 +225,8 @@ def main():
         if build.returncode:
             print((build.stdout + build.stderr)[-12000:], flush=True)
             build.check_returncode()
-        archive_path = web.with_suffix('.zip')
+        archive_path = stage / 'web-retoma.zip'
+        corrige_pacote(web.with_suffix('.zip'), archive_path)
         with zipfile.ZipFile(archive_path) as archive:
             entries = [p for p in archive.infolist() if not p.is_dir()]
             if archive.testzip() or 'index.html' not in archive.namelist() or 'game.zip' not in archive.namelist():
