@@ -1,12 +1,3 @@
-# Os parâmetros das suítes são lidos no init: a lista precisa nascer antes delas.
-init -10 python:
-    def rw_interiores():
-        # RW_PARTE="2/4" roda só o segundo quarto dos lugares, para dividir a suíte entre execuções.
-        import json, os
-        parte, de = (int(x) for x in os.environ.get("RW_PARTE", "1/1").split("/"))
-        with renpy.file("data/vida_lugares.json") as arquivo:
-            return sorted(b for b, d in json.load(arquivo).items() if d["grupo"] == "interiores")[parte - 1::de]
-
 # No pico da rajada, o deslocamento do primeiro e do último pixel
 # deve continuar nulo. A última parte da dobra amortece antes do limite.
 init 2 python:
@@ -106,7 +97,8 @@ testsuite vida_lugares:
         $ _test.timeout = 45
 
     testcase movimento:
-        parameter fundo = rw_interiores()
+        # RW_PARTE="2/4" roda só o segundo quarto dos lugares. O motor lê esta linha antes do init.
+        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")[(lambda p: slice(int(p[0]) - 1, None, int(p[1])))(__import__("os").environ.get("RW_PARTE", "1/1").split("/"))]
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
         run Jump("rw_cena_viva")
@@ -153,7 +145,8 @@ testsuite vida_retorno:
         $ _test.timeout = 45
 
     testcase volta:
-        parameter fundo = rw_interiores()
+        # RW_PARTE="2/4" roda só o segundo quarto dos lugares. O motor lê esta linha antes do init.
+        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")[(lambda p: slice(int(p[0]) - 1, None, int(p[1])))(__import__("os").environ.get("RW_PARTE", "1/1").split("/"))]
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
         run Jump("rw_plano_visita")
