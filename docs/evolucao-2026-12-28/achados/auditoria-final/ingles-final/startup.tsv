@@ -1,0 +1,1325 @@
+1	story/rota_startup/estado_startup.rpy:154	MVP e ciclo curto
+2	story/rota_startup/estado_startup.rpy:154	O ciclo de vida continua inteiro: descobrir, especificar, construir, testar, lançar, medir. Numa startup cada volta dura pouco. MVP é a menor versão que resolve um problema real e gera aprendizado com usuários; é pequeno no escopo, não na qualidade. Em app, cada versão passa pela revisão das lojas.
+3	story/rota_startup/estado_startup.rpy:154	Peça um episódio recente: quem, o que aconteceu, qual a consequência. Pergunta que oferece solução esconde o problema. Troque adjetivos (\"fácil\", \"moderno\") por tarefa e resultado observável. Em conflito, pergunte o resultado esperado por cada pessoa e procure o objetivo comum.
+4	story/rota_startup/estado_startup.rpy:154	Funcional: o que o sistema faz (testa executando). Não funcional: qualidade com medida, como \"até 2 s em 95% das vezes no 4G\". Restrição: regra externa, como LGPD, lojas e Open Finance. Ideia a validar: hipótese que ainda precisa de evidência.
+5	story/rota_startup/estado_startup.rpy:154	História: \"Como (quem), quero (ação), para (benefício)\". Critério: dado (situação com valores), quando (ação), então (resultado verificável). Caso limite: o que muda fora do caminho principal, como cancelar a exclusão e manter o total em R$ 100.
+6	story/rota_startup/estado_startup.rpy:154	Antes de codar, leia com um checklist: falta algo (ausente)? dá para entender de dois jeitos (ambíguo)? contradiz outra regra (inconsistente)? dá para testar? Corrigir no documento custa uma tarde; em produção, custa um lançamento.
+7	story/rota_startup/estado_startup.rpy:154	Mudança de escopo se negocia
+8	story/rota_startup/estado_startup.rpy:154	Pedido novo no meio do caminho não se aceita nem se recusa no impulso. Explique o impacto no que já foi combinado, ofereça caminhos (base primeiro, ou investigar e renegociar a data) e registre o acordo com quem pediu.
+9	story/rota_startup/estado_startup.rpy:154	Capacidade, riscos e métricas
+10	story/rota_startup/estado_startup.rpy:154	Capacidade é finita: escolha o que atende a necessidade confirmada. Risco precisa de dono, gatilho e plano. Métrica de produto mostra se a vida de quem usa melhorou (retenção, total conferido); downloads e número de funcionalidades são métricas de vaidade.
+11	story/rota_startup/estado_startup.rpy:154	Dados financeiros: LGPD e Open Finance
+12	story/rota_startup/estado_startup.rpy:154	Dado financeiro é dado pessoal de alto risco. Guarde só o necessário, com finalidade e prazo; apague quando a pessoa excluir a conta. Open Finance funciona por consentimento na instituição, com prazo e revogação; o app nunca pede senha do banco. Tokens ficam no cofre do sistema do celular.
+13	story/rota_startup/estado_startup.rpy:198	Ouvido de produto
+14	story/rota_startup/estado_startup.rpy:198	Pediu um episódio concreto e esclareceu \"fácil\" antes do feedback.
+15	story/rota_startup/estado_startup.rpy:198	Dado, quando, então
+16	story/rota_startup/estado_startup.rpy:198	Escolheu o critério e o caso limite antes do feedback.
+17	story/rota_startup/estado_startup.rpy:198	Lupa de requisitos
+18	story/rota_startup/estado_startup.rpy:198	Achou pelo menos 2 dos 3 defeitos antes do feedback.
+19	story/rota_startup/estado_startup.rpy:198	Primeiro rascunho
+20	story/rota_startup/estado_startup.rpy:198	Guardou a escrita livre como rascunho depois da autoavaliação.
+21	story/rota_startup/estado_startup.rpy:198	Acordo possível
+22	story/rota_startup/estado_startup.rpy:198	Confirmou um acordo válido sem passar por opção ruim.
+23	story/rota_startup/estado_startup.rpy:198	Foco no MVP
+24	story/rota_startup/estado_startup.rpy:198	O primeiro plano cobriu os 2 itens necessários e a métrica foi adequada antes do feedback.
+25	story/rota_startup/estado_startup.rpy:198	Revisão que protege
+26	story/rota_startup/estado_startup.rpy:198	Começou pelos testes com PR pequeno e deixou um review adequado, antes do feedback.
+27	story/rota_startup/estado_startup.rpy:198	Guardião dos dados
+28	story/rota_startup/estado_startup.rpy:198	Acertou de primeira, sem orientação, onde guardar o token e como excluir os dados da conta.
+29	story/rota_startup/estado_startup.rpy:198	Lançamento gradual
+30	story/rota_startup/estado_startup.rpy:198	Liberou a 1.0 em etapas antes do feedback.
+31	story/rota_startup/estado_startup.rpy:198	Time GranaGo
+32	story/rota_startup/estado_startup.rpy:198	Amizade 5 ou mais com Tainá, Otávio, Davi e Lorena.
+33	story/rota_startup/estado_startup.rpy:235	A Bia lançou o bandejão por R$ 45,00 em vez de R$ 4,50. O que o aplicativo precisa permitir? O novo valor deve ser maior que zero.
+34	story/rota_startup/estado_startup.rpy:238	Confirmar a exclusão e manter o gasto se a pessoa cancelar
+35	story/rota_startup/estado_startup.rpy:238	Atualizar a lista e recalcular o total após excluir ou sincronizar
+36	story/rota_startup/estado_startup.rpy:238	Medalhas por frequência de uso
+37	story/rota_startup/estado_startup.rpy:238	Compartilhar resumo de gastos nas redes sociais
+38	story/rota_startup/estado_startup.rpy:247	Entregar na 1.0 a exclusão segura e a correção do duplicado. A importação vira investigação: no demo day, mostramos o protótipo do consentimento como próximo passo, sem dados reais e sem data prometida.
+39	story/rota_startup/estado_startup.rpy:247	Otávio investiga a parceria por uma semana agora; a data da 1.0 é renegociada, preservando a exclusão segura, o caso limite e a correção do duplicado. Se não couber antes do semestre, a importação fica para depois.
+40	story/rota_startup/evolucao_vinicius.rpy:12	{i}Quando a roda se desfaz, Vinícius fica junto das caixas de pizza. Ele alisa a nota fiscal, dobra em quatro e guarda na carteira.{/i}
+41	story/rota_startup/evolucao_vinicius.rpy:16	E ela já viu o app?
+42	story/rota_startup/evolucao_vinicius.rpy:19	E essa pizza aí, deu quanto?
+43	story/rota_startup/evolucao_vinicius.rpy:32	{i}Alguém da organização passa com um rádio e mostra três dedos. O evento atrasou: cada equipe vai ter três minutos, e não cinco.{/i}
+44	story/rota_startup/evolucao_vinicius.rpy:41	{i}Ele segura um caderno escolar de capa gasta, que não combina com o resto da roupa.{/i}
+45	story/rota_startup/evolucao_vinicius.rpy:43	{i}A página aberta tem três colunas, a lápis: ‘tem que pagar’, ‘se der’ e ‘pode esperar’.{/i}
+46	story/rota_startup/evolucao_vinicius.rpy:46	O que cabe em três minutos?
+47	story/rota_startup/evolucao_vinicius.rpy:48	O problema, quem volta a usar e a Bia com o app na mão
+48	story/rota_startup/evolucao_vinicius.rpy:50	Tá, eu conto o problema, mostro quantos voltaram e chamo a Bia. O resto vai pro ‘se der’. E não vai dar.
+49	story/rota_startup/evolucao_vinicius.rpy:51	Os oito slides, só que falando mais rápido
+50	story/rota_startup/evolucao_vinicius.rpy:53	{i}Você liga o cronômetro. Aos três minutos, ele está no quinto slide, sem fôlego, e a Bia ainda não entrou.{/i}
+51	story/rota_startup/evolucao_vinicius.rpy:55	{i}Vocês voltam ao caderno e separam os slides nas três colunas. Na primeira cabem o problema, quem volta e a Bia.{/i}
+52	story/rota_startup/evolucao_vinicius.rpy:56	O mercado e os próximos passos, que é o que investidor quer ver
+53	story/rota_startup/evolucao_vinicius.rpy:58	{i}Você faz a pergunta que ele mais ouviu na vida: e quem já usa, volta?{/i}
+54	story/rota_startup/evolucao_vinicius.rpy:69	{i}Você aponta o telão. O nome vai estar escrito atrás dele, com dois metros de altura.{/i}
+55	story/rota_startup/evolucao_vinicius.rpy:102	{i}Na primeira fila, no corredor, uma senhora filma tudo com um pote de bolo no colo.{/i}
+56	story/rota_startup/evolucao_vinicius.rpy:104	Olha lá o bolo no colo dela! Eu liguei de novo, falei que ia ter comida. Adiantou muito, né?
+57	story/rota_startup/evolucao_vinicius.rpy:106	Olha o bolo no colo dela! E o celular em pé! Eu liguei de novo, expliquei as duas coisas direitinho. Tá vendo como ela me escuta?
+58	story/rota_startup/st_01_chegada.rpy:7	{i}Segunda-feira, nove da manhã. Você desce do ônibus perto da estação de metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}
+59	story/rota_startup/st_01_chegada.rpy:18	{i}A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.{/i}
+60	story/rota_startup/st_01_chegada.rpy:19	{i}Na porta, uma mulher de cabelo cacheado preso no alto e caderno laranja na mão já sorri antes de você dizer o nome.{/i}
+61	story/rota_startup/st_01_chegada.rpy:36	Antes das apresentações, mexe nisto aqui. É um rascunho nosso, ninguém usa ainda.
+62	story/rota_startup/st_01_chegada.rpy:37	Deixa eu ver. O que eu faço?
+63	story/rota_startup/st_01_chegada.rpy:39	Prefiro conhecer as pessoas primeiro.
+64	story/rota_startup/st_01_chegada.rpy:40	Justo! O rascunho não foge.
+65	story/rota_startup/st_01_chegada.rpy:41	A gente tá em sete, então todo mundo faz um pouco de tudo. Bora conhecer o pessoal? Vamos começar por quem tem menos tempo.
+66	story/rota_startup/st_01_chegada.rpy:49	{i}Perto da janela, um homem alto, de cardigã cinza e óculos redondos, segura uma caneca esmaltada.{/i}
+67	story/rota_startup/st_01_chegada.rpy:50	Esse é o Otávio, nosso CTO e cofundador. Aproveita agora, que daqui a dez minutos ele some em outra reunião.
+68	story/rota_startup/st_01_chegada.rpy:57	Agora me dão licença, que eu tenho reunião com o investidor daqui a pouco e queria tomar esse café antes de esfriar.
+69	story/rota_startup/st_01_chegada.rpy:69	{i}Na ponta da mesa, três celulares de teste estão em pé num suporte, cada um de um tamanho. Atrás deles, um rapaz de moletom acena com um quarto celular na mão.{/i}
+70	story/rota_startup/st_01_chegada.rpy:77	Eu ouvi daqui: some antes de você responder, né? A Tainá desenhou, mas quem fez mexer fui eu.
+71	story/rota_startup/st_01_chegada.rpy:79	Eu ouvi daqui: dois almoços iguaizinhos, né? A Tainá desenhou, mas quem fez mexer fui eu.
+72	story/rota_startup/st_01_chegada.rpy:80	Esses três são de teste: um top de linha, um médio e um que trava se você olhar torto. Esse último é o que a maioria dos estudantes tem no bolso.
+73	story/rota_startup/st_01_chegada.rpy:85	{i}Do outro lado da mesa, uma mulher de óculos verde-água lê alguma coisa no tablet com a testa franzida.{/i}
+74	story/rota_startup/st_01_chegada.rpy:92	Eu leio todas, junto as que falam da mesma coisa e levo pra equipe. E já vou avisando que eu vivo perguntando “cadê a evidência?”
+75	story/rota_startup/st_01_chegada.rpy:100	Davi, mostra o app que já tá nas lojas? Explica melhor que qualquer apresentação.
+76	story/rota_startup/st_01_chegada.rpy:107	Essa da direita é o rascunho da Tainá, o que você mexeu. No app ele ainda não existe: hoje, se você lança errado, não tem como apagar.
+77	story/rota_startup/st_01_chegada.rpy:137	Era 40%%. Agora tá em 22%%. Download a gente consegue com anúncio. Pra pessoa voltar a usar, o app tem que ajudar de verdade.
+78	story/rota_startup/st_01_chegada.rpy:149	Oito semanas, sete pessoas e um celular que trava. Tranquilo.
+79	story/rota_startup/st_01_chegada.rpy:150	E o app ainda se chama GranaGo, hein! Só esse celular aqui que não vai pra frente.
+80	story/rota_startup/st_01_chegada.rpy:152	Ignora o Davi. Ou não, às vezes ele acerta.
+81	story/rota_startup/st_01_chegada.rpy:157	As avaliações dos estudantes. Quero entender o que está dando errado.
+82	story/rota_startup/st_01_chegada.rpy:161	O app em si. Quero ver como ele é construído.
+83	story/rota_startup/st_01_chegada.rpy:164	Pô, falou minha língua!
+84	story/rota_startup/st_01_chegada.rpy:165	{i}Davi já puxa o notebook e abre o projeto: pastas de telas, uma de sincronização, outra de testes com bem menos arquivos do que deveria.{/i}
+85	story/rota_startup/st_01_chegada.rpy:166	Essa pasta de testes aqui tá pedindo ajuda. Depois a gente olha junto.
+86	story/rota_startup/st_01_chegada.rpy:167	Como vocês aguentam o ritmo com tão pouca gente?
+87	story/rota_startup/st_01_chegada.rpy:171	{i}Otávio, que voltava para encher a caneca entre uma reunião e outra, responde antes da Tainá.{/i}
+88	story/rota_startup/st_01_chegada.rpy:172	A gente faz menos coisa. O que dá pra fazer direito entra, e o resto fica pra depois.
+89	story/rota_startup/st_01_chegada.rpy:181	{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no GranaGo: o café da padaria, R$ 5.{/i}
+90	story/rota_startup/st_01_chegada.rpy:183	{i}Aparece na lista. O total marca R$ 5,00. Por enquanto, tudo certo.{/i}
+91	story/rota_startup/st_01_chegada.rpy:207	Viu a parede, né? Ninguém tem coragem de tirar um post-it dali. Logo, logo a gente vai ter que escolher.
+92	story/rota_startup/st_01_chegada.rpy:210	{i}Onze e meia. A mesa comprida volta ao barulho de teclado e conversa baixa. Você ocupa um lugar perto da janela, com o beta aberto no celular e uma lista de perguntas crescendo no caderno.{/i}
+93	story/rota_startup/st_01_chegada.rpy:236	Tudo bem, depois você mexe com calma.
+94	story/rota_startup/st_01_chegada.rpy:239	Você tocou no gasto antes da lixeira. Eu também sempre tento ali primeiro.
+95	story/rota_startup/st_01_chegada.rpy:241	Foi direto na lixeira! Pelo menos o desenho dela a gente acertou.
+96	story/rota_startup/st_01_chegada.rpy:243	O almoço repetido ali, e você foi logo em outro gasto. Gostei, é assim que aparece coisa que a gente não previu.
+97	story/rota_startup/st_01_chegada.rpy:245	A lixeira fica pra outra hora, então.
+98	story/rota_startup/st_01_chegada.rpy:249	Então, o que te incomodou?
+99	story/rota_startup/st_01_chegada.rpy:250	O gasto saiu antes de eu responder.
+100	story/rota_startup/st_01_chegada.rpy:253	Isso! Ele nem esperou a sua resposta. Vou anotar com o seu nome do lado.
+101	story/rota_startup/st_01_chegada.rpy:254	São dois almoços iguais. Qual eu apaguei?
+102	story/rota_startup/st_01_chegada.rpy:257	Pois é, nem eu sei! Vou anotar com o seu nome do lado.
+103	story/rota_startup/st_01_chegada.rpy:258	Não notei nada. Posso tentar de novo?
+104	story/rota_startup/st_02_reuniao_ciclo.rpy:11	{i}Quarta-feira, dez da manhã. O aquário, como a equipe chama a salinha de vidro do coworking, mal comporta cinco pessoas e um quadro branco.{/i}
+105	story/rota_startup/st_02_reuniao_ciclo.rpy:12	{i}Antes que todo mundo se sente, a porta abre. Entra um homem de colete azul-petróleo, com o celular ainda na mão.{/i}
+106	story/rota_startup/st_02_reuniao_ciclo.rpy:17	Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo.
+107	story/rota_startup/st_02_reuniao_ciclo.rpy:32	{i}A porta de vidro fecha. Por alguns segundos, ninguém fala.{/i}
+108	story/rota_startup/st_02_reuniao_ciclo.rpy:46	{i}Tainá pega a caneta e escreve seis palavras em círculo no quadro: descobrir, especificar, construir, testar, lançar, medir.{/i}
+109	story/rota_startup/st_02_reuniao_ciclo.rpy:90	E o ciclo só termina quando a gente mede.
+110	story/rota_startup/st_02_reuniao_ciclo.rpy:102	A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade.
+111	story/rota_startup/st_02_reuniao_ciclo.rpy:102	O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.
+112	story/rota_startup/st_02_reuniao_ciclo.rpy:104	Isso! O “mínimo” é no escopo: a gente faz pouca coisa, mas o que entrar tem que ficar bem feito.
+113	story/rota_startup/st_02_reuniao_ciclo.rpy:106	O app completo, só que sem acabamento, para lançar logo.
+114	story/rota_startup/st_02_reuniao_ciclo.rpy:110	Um protótipo bonito para impressionar os investidores.
+115	story/rota_startup/st_02_reuniao_ciclo.rpy:114	E tela bonita não conserta o total errado de ninguém.
+116	story/rota_startup/st_02_reuniao_ciclo.rpy:121	Então a gente resolve um problema e vê o que aprende com quem usa o MVP?
+117	story/rota_startup/st_02_reuniao_ciclo.rpy:122	Exato. Pensa no total do mês.
+118	story/rota_startup/st_02_reuniao_ciclo.rpy:126	Anota as seis etapas aí, que a gente passa por todas elas toda semana. Se não der tempo de fazer tudo direito, a gente tira alguma coisa do MVP. E cada versão ainda passa pela revisão da loja!
+119	story/rota_startup/st_02_reuniao_ciclo.rpy:135	Fazendo junto, em par.
+120	story/rota_startup/st_02_reuniao_ciclo.rpy:138	Observando e anotando primeiro.
+121	story/rota_startup/st_02_reuniao_ciclo.rpy:141	Vendo os usuários usarem o app.
+122	story/rota_startup/st_02_reuniao_ciclo.rpy:155	{i}Meio-dia. Tainá apaga o quadro, mas deixa as seis palavras em círculo no canto.{/i}
+123	story/rota_startup/st_02_reuniao_ciclo.rpy:156	{i}Você sai do aquário pensando que, mesmo com tão poucas telas, o aplicativo precisa funcionar direito. A essa hora, em algum ônibus, alguém deve estar lançando um gasto sem saber se o total vai bater.{/i}
+124	story/rota_startup/st_03_casa_sem1.rpy:19	{i}Sexta-feira, sete e meia da noite. O ônibus de volta está cheio, mas você consegue um lugar na janela.{/i}
+125	story/rota_startup/st_03_casa_sem1.rpy:20	{i}No colo, um pacote de biscoito comprado na saída do coworking: R$ 7. Hora de cumprir o combinado com a Tainá e lançar tudo no beta.{/i}
+126	story/rota_startup/st_03_casa_sem1.rpy:23	{i}Você abre o GranaGo, toca no mais, digita 7,00, escolhe Lanche e toca em Salvar.{/i}
+127	story/rota_startup/st_03_casa_sem1.rpy:26	{i}O ônibus entra no túnel. A tela congela, com a rodinha girando.{/i}
+128	story/rota_startup/st_03_casa_sem1.rpy:27	{i}Cinco segundos. Dez. Nada. Você toca em Salvar de novo.{/i}
+129	story/rota_startup/st_03_casa_sem1.rpy:30	{i}Na saída do túnel, o sinal volta e a lista se atualiza.{/i}
+130	story/rota_startup/st_03_casa_sem1.rpy:31	{i}Lanche, R$ 7,00. Logo abaixo, de novo: Lanche, R$ 7,00. O total do mês subiu R$ 14.{/i}
+131	story/rota_startup/st_03_casa_sem1.rpy:32	{i}Você tenta apagar o segundo. Arrasta para o lado, segura o dedo em cima, abre o item. Não existe opção de excluir.{/i}
+132	story/rota_startup/st_03_casa_sem1.rpy:33	{i}É a avaliação que a Lorena leu na segunda: “lancei o almoço duas vezes e não consigo apagar”. Só que agora o lanche é seu.{/i}
+133	story/rota_startup/st_03_casa_sem1.rpy:35	{i}Você anota no celular: “Sexta, 19h40, no túnel. Sem sinal, toquei Salvar duas vezes. Dois lançamentos de R$ 7. Subiu R$ 14 em vez de R$ 7.”{/i}
+134	story/rota_startup/st_03_casa_sem1.rpy:43	{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}
+135	story/rota_startup/st_03_casa_sem1.rpy:55	{i}Embaixo, você cola a anotação do ônibus. Tem horário, lugar e o que você fez. Do jeito que a Tainá pediu.{/i}
+136	story/rota_startup/st_03_casa_sem1.rpy:75	Tem mais gente da equipe online. Talvez valha mandar uma mensagem para alguém.
+137	story/rota_startup/st_03_casa_sem1.rpy:82	{i}Na cozinha, o colega de república esquenta a janta e olha o celular ao mesmo tempo.{/i}
+138	story/rota_startup/st_03_casa_sem1.rpy:86	{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}
+139	story/rota_startup/st_03_casa_sem1.rpy:90	{i}Você conta do app e do lanche que apareceu duas vezes.{/i}
+140	story/rota_startup/st_03_casa_sem1.rpy:95	{i}Ele mostra a planilha: uma aba por mês, cores para cada categoria e uma fórmula só para dividir o aluguel da república.{/i}
+141	story/rota_startup/st_03_casa_sem1.rpy:96	{i}Você pensa nos 800 estudantes do beta. Quantos deles mantêm uma planilha escondida porque não confiam no total?{/i}
+142	story/rota_startup/st_03_casa_sem1.rpy:119	{i}Na sexta, você pega o ônibus para voltar do coworking à república.{/i}
+143	story/rota_startup/st_03_casa_sem1.rpy:124	{i}Em casa, você guarda as coisas e descansa depois da semana.{/i}
+144	story/rota_startup/st_03_casa_sem1.rpy:135	{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}
+145	story/rota_startup/st_03_casa_sem1.rpy:139	{i}Ao anoitecer, você compra um pacote de biscoito perto do metrô e vai para o ponto de ônibus.{/i}
+146	story/rota_startup/st_03_casa_sem1.rpy:158	{i}No ônibus, você abre o GranaGo para lançar o pacote de biscoito de R$ 7 que comprou nessa saída pessoal.{/i}
+147	story/rota_startup/st_03_casa_sem1.rpy:162	{i}Você toca no mais, digita 7,00, escolhe Lanche e toca em Salvar. No túnel, a tela congela; depois de esperar, você toca em Salvar outra vez.{/i}
+148	story/rota_startup/st_03_casa_sem1.rpy:167	{i}Quando o sinal volta, o lanche aparece duas vezes e o total subiu R$ 14. Arrastar, segurar e abrir o item não revela uma opção de excluir.{/i}
+149	story/rota_startup/st_03_casa_sem1.rpy:168	{i}É a avaliação que a Lorena leu na segunda, agora com o seu próprio lanche. Você anota: sábado, 19h40, no túnel, sem sinal, dois toques em Salvar e gasto duplicado.{/i}
+150	story/rota_startup/st_03_casa_sem1.rpy:215	Lanche · biscoito
+151	story/rota_startup/st_03_casa_sem1.rpy:217	Sábado · 19h40
+152	story/rota_startup/st_03_casa_sem1.rpy:246	Os dois são o mesmo biscoito: uma compra, dois lançamentos.
+153	story/rota_startup/st_03_casa_sem1.rpy:251	Total de hoje
+154	story/rota_startup/st_03_casa_sem1.rpy:252	R$ 14,00
+155	story/rota_startup/st_03_casa_sem1.rpy:261	Toque em Salvar para registrar o lanche.
+156	story/rota_startup/st_03_casa_sem1.rpy:263	O ônibus entrou no túnel e a tela parou. Toque em Salvar de novo.
+157	story/rota_startup/st_03_casa_sem1.rpy:265	O sinal voltou. Toque num dos lançamentos para apontar o repetido, ou continue.
+158	story/rota_startup/st_04_preparacao.rpy:13	{i}Segunda-feira, semana 2. O coworking ainda está meio vazio. Tem cheiro de café passado e alguém encostando a bicicleta perto do sofá.{/i}
+159	story/rota_startup/st_04_preparacao.rpy:15	{i}Na parede de vidro, [NOME_ST_QUALIDADE] colou dezenas de post-its em montinhos de cores diferentes. Cada montinho tem um número escrito à caneta.{/i}
+160	story/rota_startup/st_04_preparacao.rpy:27	Oxe, o modo escuro sempre aparece. Mas reparou no tamanho dos dois primeiros montinhos?
+161	story/rota_startup/st_04_preparacao.rpy:36	{i}Você abre o caderno no post-it de sexta. Ao lado da sua pergunta, agora cabem duas respostas.{/i}
+162	story/rota_startup/st_04_preparacao.rpy:43	Cada uma mostra um pedaço, né? Pelas avaliações eu sei o que irritou o pessoal. No painel eu vejo quantos foram embora. Agora, pra saber por que foram, eu preciso conversar com eles.
+163	story/rota_startup/st_04_preparacao.rpy:46	{i}Você lembra do sábado no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}
+164	story/rota_startup/st_04_preparacao.rpy:48	{i}Você lembra da sexta-feira no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}
+165	story/rota_startup/st_04_preparacao.rpy:57	{i}[NOME_ST_QUALIDADE] escreve um post-it novo e cola no montinho do total errado. Agora são 15.{/i}
+166	story/rota_startup/st_04_preparacao.rpy:69	{i}Vocês sentam na ponta da mesa comprida. [NOME_ST_MENTORA] abre o caderno numa página em branco e passa a caneta para você.{/i}
+167	story/rota_startup/st_04_preparacao.rpy:71	Como você prepara o roteiro?
+168	story/rota_startup/st_04_preparacao.rpy:74	Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos.
+169	story/rota_startup/st_04_preparacao.rpy:74	Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.
+170	story/rota_startup/st_04_preparacao.rpy:79	Levar o desenho da tela nova para eles aprovarem.
+171	story/rota_startup/st_04_preparacao.rpy:83	E se o desenho resolver a coisa errada, a gente só descobre depois de construir.
+172	story/rota_startup/st_04_preparacao.rpy:84	Como você ajusta o roteiro?
+173	story/rota_startup/st_04_preparacao.rpy:86	Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio.
+174	story/rota_startup/st_04_preparacao.rpy:89	Um questionário de sim ou não com a lista de funcionalidades.
+175	story/rota_startup/st_04_preparacao.rpy:99	{i}O roteiro fica curto: pedir um episódio recente, entender o que a pessoa tentava fazer, o que aconteceu e o que esperava. Os números da parede vão numa folha à parte, só para conferir.{/i}
+176	story/rota_startup/st_04_preparacao.rpy:110	{i}Perto das onze, a cafeteira da copa apita. [NOME_ST_MENTORA] e [NOME_ST_QUALIDADE] se levantam para uma pausa.{/i}
+177	story/rota_startup/st_04_preparacao.rpy:112	Na copa, o que você faz?
+178	story/rota_startup/st_04_preparacao.rpy:115	Aceita um café antes da entrevista, [NOME_ST_MENTORA]?
+179	story/rota_startup/st_04_preparacao.rpy:119	[NOME_ST_QUALIDADE], qual avaliação mais mexeu com você?
+180	story/rota_startup/st_04_preparacao.rpy:125	Fico revisando o roteiro em silêncio.
+181	story/rota_startup/st_04_preparacao.rpy:135	{i}Você guarda a folha do roteiro no notebook. Uma pergunta fica sublinhada duas vezes: \"Me conta a última vez em que isso aconteceu?\"{/i}
+182	story/rota_startup/st_05_entrevista.rpy:11	{i}O aquário do coworking pega o sol da tarde. Na mesa, um copo de água para cada um, o roteiro impresso e o caderno laranja de [NOME_ST_MENTORA].{/i}
+183	story/rota_startup/st_05_entrevista.rpy:15	Lembra que hoje a gente mais pergunta do que fala, tá? E, se ela ficar quieta pensando, espera. Dá uma vontade de completar a frase, eu sei!
+184	story/rota_startup/st_05_entrevista.rpy:21	{i}Uma estudante entra ainda de mochila, com uma garrafa d'água presa na lateral e um chaveiro de boto-cor-de-rosa balançando.{/i}
+185	story/rota_startup/st_05_entrevista.rpy:23	Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia.
+186	story/rota_startup/st_05_entrevista.rpy:39	{i}[NOME_ST_CEO] entra logo atrás, terminando uma ligação no fone sem fio.{/i}
+187	story/rota_startup/st_05_entrevista.rpy:40	Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!
+188	story/rota_startup/st_05_entrevista.rpy:46	{i}[NOME_ST_MENTORA] olha para você e faz um sinal discreto com a cabeça. A primeira pergunta é sua.{/i}
+189	story/rota_startup/st_05_entrevista.rpy:49	Como você começa?
+190	story/rota_startup/st_05_entrevista.rpy:52	[NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou?
+191	story/rota_startup/st_05_entrevista.rpy:52	Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.
+192	story/rota_startup/st_05_entrevista.rpy:55	Posso. Foi semana passada, inclusive.
+193	story/rota_startup/st_05_entrevista.rpy:57	Qual funcionalidade você mais quer: modo escuro ou medalhas?
+194	story/rota_startup/st_05_entrevista.rpy:59	Sei lá... modo escuro, acho?
+195	story/rota_startup/st_05_entrevista.rpy:64	[NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou?
+196	story/rota_startup/st_05_entrevista.rpy:65	Ah, isso eu conto. Foi semana passada.
+197	story/rota_startup/st_05_entrevista.rpy:67	Você usaria mais se a tela tivesse menos botões?
+198	story/rota_startup/st_05_entrevista.rpy:69	Acho que sim, né?
+199	story/rota_startup/st_05_entrevista.rpy:75	Tá. Então deixa eu contar o que aconteceu semana passada.
+200	story/rota_startup/st_05_entrevista.rpy:82	Quando o sinal voltou, o almoço tava lá duas vezes! E o total, com R$ 20 a mais!
+201	story/rota_startup/st_05_entrevista.rpy:86	Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!
+202	story/rota_startup/st_05_entrevista.rpy:110	{i}O ônibus, o sinal caindo, o toque repetido. Foi assim com o seu lanche de sábado.{/i}
+203	story/rota_startup/st_05_entrevista.rpy:112	{i}O ônibus, o sinal caindo, o toque repetido. É a mesma história do seu lanche de sexta.{/i}
+204	story/rota_startup/st_05_entrevista.rpy:119	Pergunto o que ela precisa conseguir fazer naquela situação.
+205	story/rota_startup/st_05_entrevista.rpy:119	Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.
+206	story/rota_startup/st_05_entrevista.rpy:121	Naquela hora? Apagar o almoço repetido, sem medo de apagar o certo. E ver o total voltar ao normal.
+207	story/rota_startup/st_05_entrevista.rpy:125	Anoto \"o app deve ser fácil\" e deixo o time decidir.
+208	story/rota_startup/st_05_entrevista.rpy:131	O que precisa acontecer para o problema que você contou não se repetir?
+209	story/rota_startup/st_05_entrevista.rpy:136	Troco por \"moderno e intuitivo\", que soa mais profissional.
+210	story/rota_startup/st_05_entrevista.rpy:148	{i}Você escreve a regra no roteiro e lê em voz alta para conferir:{/i}
+211	story/rota_startup/st_05_entrevista.rpy:149	\"A pessoa pode excluir um gasto lançado por engano, com uma confirmação antes, e vê o total do mês atualizado.\"
+212	story/rota_startup/st_05_entrevista.rpy:157	Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!
+213	story/rota_startup/st_05_entrevista.rpy:159	A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. O pessoal do fundo adora esse tipo de coisa!
+214	story/rota_startup/st_05_entrevista.rpy:163	E medalha não paga almoço!
+215	story/rota_startup/st_05_entrevista.rpy:167	{i}Os dois olham para você. [NOME_ST_MENTORA] não diz nada, mas o caderno dela está aberto numa página com uma palavra circulada: \"objetivo\".{/i}
+216	story/rota_startup/st_05_entrevista.rpy:169	Como você conduz a discordância?
+217	story/rota_startup/st_05_entrevista.rpy:172	Pergunto o que cada um espera e proponho decidir pelo que têm em comum.
+218	story/rota_startup/st_05_entrevista.rpy:172	Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.
+219	story/rota_startup/st_05_entrevista.rpy:177	Fico com o [NOME_ST_CEO]: ele decide o que vai para o demo day.
+220	story/rota_startup/st_05_entrevista.rpy:183	Como você recomeça?
+221	story/rota_startup/st_05_entrevista.rpy:185	Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum.
+222	story/rota_startup/st_05_entrevista.rpy:188	Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance.
+223	story/rota_startup/st_05_entrevista.rpy:191	Descartar? Assim, sem conversar?
+224	story/rota_startup/st_05_entrevista.rpy:201	Eu quero abrir o app e confiar no número. Saber quanto sobra até a bolsa cair.
+225	story/rota_startup/st_05_entrevista.rpy:205	Ué! Então vocês dois querem a mesma coisa! Ela quer poder confiar no total, e você quer que ela volte a usar.
+226	story/rota_startup/st_05_entrevista.rpy:211	Ah! Então não fui só eu que larguei!
+227	story/rota_startup/st_05_entrevista.rpy:214	{i}Você registra as duas coisas no roteiro, uma embaixo da outra:{/i}
+228	story/rota_startup/st_05_entrevista.rpy:215	Prioridade: total confiável, com exclusão segura do gasto lançado por engano.\nHipótese a investigar: importar gastos do banco, que depende do consentimento da pessoa.
+229	story/rota_startup/st_05_entrevista.rpy:216	Então a gente começa acertando o total, combinado? E a ideia de ligar o app ao banco fica pra gente investigar com calma.
+230	story/rota_startup/st_05_entrevista.rpy:221	Anota meu número. Se precisar conferir alguma coisa, me chama.
+231	story/rota_startup/st_05_entrevista.rpy:227	{i}Bia põe a mochila nas costas e sai. Vinícius vai logo depois, já com o telefone na mão.{/i}
+232	story/rota_startup/st_05_entrevista.rpy:239	{i}Você relê o roteiro. Na margem, três anotações: pedir o episódio, trocar o adjetivo por tarefa e resultado, e procurar o objetivo comum quando as pessoas discordam.{/i}
+233	story/rota_startup/st_06_classificacao.rpy:12	{i}Terça de manhã. As anotações da entrevista viraram uma pilha de post-its amarelos, cada um com uma frase curta. Na parede de vidro ainda sobram post-its da rodada passada.{/i}
+234	story/rota_startup/st_06_classificacao.rpy:19	{i}[NOME_ST_MENTORA] recolhe os post-its antigos e escreve com caneta para vidro, em letra grande:{/i}
+235	story/rota_startup/st_06_classificacao.rpy:23	Funcional · Não funcional · Restrição (lei, lojas, parceiros) · Ideia a validar
+236	story/rota_startup/st_06_classificacao.rpy:36	{i}[NOME_ST_MENTORA] te entrega o primeiro post-it.{/i}
+237	story/rota_startup/st_06_classificacao.rpy:37	\"Excluir um gasto lançado por engano, com confirmação, e ver o total atualizado.\"
+238	story/rota_startup/st_06_classificacao.rpy:39	Em qual coluna vai este post-it?
+239	story/rota_startup/st_06_classificacao.rpy:42	Funcional: é um comportamento que o app executa.
+240	story/rota_startup/st_06_classificacao.rpy:42	Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.
+241	story/rota_startup/st_06_classificacao.rpy:47	Não funcional, porque é sobre a qualidade do total.
+242	story/rota_startup/st_06_classificacao.rpy:51	O que você faz com o post-it?
+243	story/rota_startup/st_06_classificacao.rpy:53	Coloco o post-it na coluna que permite testar do jeito certo.
+244	story/rota_startup/st_06_classificacao.rpy:56	Ideia a validar.
+245	story/rota_startup/st_06_classificacao.rpy:68	{i}Segundo post-it, com a letra apressada de quem anotou durante a entrevista:{/i}
+246	story/rota_startup/st_06_classificacao.rpy:69	\"A lista de gastos deve abrir rápido no 4G.\"
+247	story/rota_startup/st_06_classificacao.rpy:71	Como você classifica?
+248	story/rota_startup/st_06_classificacao.rpy:74	Não funcional, e precisa de número: abrir em até 2 segundos em 95% das vezes, num celular de entrada com 4G.
+249	story/rota_startup/st_06_classificacao.rpy:74	A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.
+250	story/rota_startup/st_06_classificacao.rpy:79	Funcional. O pedido é que o app abra a lista de gastos quando a pessoa quiser consultar.
+251	story/rota_startup/st_06_classificacao.rpy:88	Não funcional. Se a lista abrir \"rápido\", já dá para saber se o app atendeu ao pedido.
+252	story/rota_startup/st_06_classificacao.rpy:100	{i}O terceiro post-it é o mais disputado da entrevista.{/i}
+253	story/rota_startup/st_06_classificacao.rpy:101	\"Importar gastos do banco automaticamente.\"
+254	story/rota_startup/st_06_classificacao.rpy:104	Onde ele entra?
+255	story/rota_startup/st_06_classificacao.rpy:107	Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD.
+256	story/rota_startup/st_06_classificacao.rpy:107	A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.
+257	story/rota_startup/st_06_classificacao.rpy:112	Funcional obrigatório da 1.0, porque o CEO pediu.
+258	story/rota_startup/st_06_classificacao.rpy:122	Descartar, porque a [NOME_ST_ESTUDANTE] não quer.
+259	story/rota_startup/st_06_classificacao.rpy:136	{i}Os outros post-its vão mais rápido. O modo escuro vai para ideia a validar. \"Apagar a conta e os dados\" vai para funcional, com um post-it de restrição ao lado: LGPD e regras das lojas.{/i}
+260	story/rota_startup/st_06_classificacao.rpy:143	{i}Depois do almoço, a luz entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}
+261	story/rota_startup/st_06_classificacao.rpy:149	\"[NOME_ST_ESTUDANTE] achou confuso.\"
+262	story/rota_startup/st_06_classificacao.rpy:154	Como você reage ao comentário?
+263	story/rota_startup/st_06_classificacao.rpy:157	Me mostra como você anotaria?
+264	story/rota_startup/st_06_classificacao.rpy:161	{i}[NOME_ST_QUALIDADE] apaga a frase e escreve outra:{/i}
+265	story/rota_startup/st_06_classificacao.rpy:162	\"[NOME_ST_ESTUDANTE] procurou o botão de apagar na lista e não achou.\"
+266	story/rota_startup/st_06_classificacao.rpy:165	Posso mandar mensagem para a [NOME_ST_ESTUDANTE] confirmar onde foi?
+267	story/rota_startup/st_06_classificacao.rpy:169	(da mesa ao lado) Pode e deve! Quando fica uma dúvida dessas, a gente volta a falar com o stakeholder. Manda pra ela!
+268	story/rota_startup/st_06_classificacao.rpy:179	{i}Você reescreve a anotação:{/i}
+269	story/rota_startup/st_06_classificacao.rpy:184	É só uma anotação, depois eu lembro.
+270	story/rota_startup/st_06_classificacao.rpy:198	{i}No fim da tarde, vocês três param na frente da parede.{/i}
+271	story/rota_startup/st_06_classificacao.rpy:211	{i}Você tira uma foto da parede para o notebook. Os post-its de exclusão e de total confiável estão na coluna mais cheia.{/i}
+272	story/rota_startup/st_07_social.rpy:14	{i}Quinta-feira, fim de expediente. [NOME_ST_MOBILE] fecha o notebook com um estalo e aponta para a escada.{/i}
+273	story/rota_startup/st_07_social.rpy:35	{i}[NOME_ST_TECHLEAD] alcança você antes da escada, com um bloquinho na mão.{/i}
+274	story/rota_startup/st_07_social.rpy:36	Um minuto só. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel, e eu fiquei curioso com uma coisa.
+275	story/rota_startup/st_07_social.rpy:37	Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor.
+276	story/rota_startup/st_07_social.rpy:42	Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta.
+277	story/rota_startup/st_07_social.rpy:49	{i}Vocês descem a escada. O cheiro de pão de queijo chega antes do balcão.{/i}
+278	story/rota_startup/st_07_social.rpy:56	{i}Vocês sentam numa mesinha perto da janela. Três cafés, uma cesta de pão de queijo e um celular de teste que [NOME_ST_MOBILE] não larga nem aqui.{/i}
+279	story/rota_startup/st_07_social.rpy:59	Sobre o que você puxa conversa?
+280	story/rota_startup/st_07_social.rpy:62	[NOME_ST_MOBILE], lembra do primeiro app que você fez?
+281	story/rota_startup/st_07_social.rpy:66	Três colegas usaram. Três! E um deles achou um bug no primeiro dia: se a prova valia zero, o app travava.
+282	story/rota_startup/st_07_social.rpy:68	Nem me passou pela cabeça testar com zero! Até hoje tem gente que usa meus apps de um jeito que eu nunca testei.
+283	story/rota_startup/st_07_social.rpy:71	[NOME_ST_QUALIDADE], dar aula te ajudou aqui também?
+284	story/rota_startup/st_07_social.rpy:75	E sabe que corrigir redação ensina a ler requisito? Eu lia e pensava, será que essa frase diz mesmo o que parece? Dá pra entender de dois jeitos? E cadê a prova do que a pessoa tá dizendo?
+285	story/rota_startup/st_07_social.rpy:80	Qual app de banco mais irrita vocês?
+286	story/rota_startup/st_07_social.rpy:85	{i}Os dois riem juntos, cada um lembrando de uma tela pior que a outra.{/i}
+287	story/rota_startup/st_07_social.rpy:92	Falando em bug, amanhã eu abro um PR. Pequeno, prometo.
+288	story/rota_startup/st_07_social.rpy:93	Pequeno de verdade?
+289	story/rota_startup/st_07_social.rpy:109	Sábado tem partida online. Isso conta como descanso, né?
+290	story/rota_startup/st_07_social.rpy:110	Depende de quanto você grita no microfone.
+291	story/rota_startup/st_07_social.rpy:114	Os dois esperam sua resposta.
+292	story/rota_startup/st_07_social.rpy:122	Topo a partida online de sábado.
+293	story/rota_startup/st_07_social.rpy:128	Vou descansar no fim de semana.
+294	story/rota_startup/st_07_social.rpy:130	Tá certo! Do jeito que foi essa semana, eu também tô precisando.
+295	story/rota_startup/st_07_social.rpy:131	Melhor resposta da mesa, inclusive.
+296	story/rota_startup/st_07_social.rpy:140	{i}A cesta esvazia. Lá fora, os postes de Botafogo acendem um por um.{/i}
+297	story/rota_startup/st_07_social.rpy:142	Bora? Amanhã tem conversa diária às dez, e eu quero chegar antes do café acabar.
+298	story/rota_startup/st_08_casa_sem2.rpy:10	{i}Sexta à noite. Em casa, você confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}
+299	story/rota_startup/st_08_casa_sem2.rpy:15	{i}O celular vibra antes de você fechar o caderno.{/i}
+300	story/rota_startup/st_08_casa_sem2.rpy:23	{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}
+301	story/rota_startup/st_08_casa_sem2.rpy:24	{i}As anotações da semana estão ali, em ordem:{/i}
+302	story/rota_startup/st_08_casa_sem2.rpy:30	{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}
+303	story/rota_startup/st_08_casa_sem2.rpy:40	{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}
+304	story/rota_startup/st_08_casa_sem2.rpy:45	(mensagem) lembra do caderno que vc viu hj? Achei a página do almoço duplicado
+305	story/rota_startup/st_08_casa_sem2.rpy:48	(mensagem) oi! Lembrei de uma coisa depois da entrevista. Olha isso aqui
+306	story/rota_startup/st_08_casa_sem2.rpy:50	{i}Chega uma foto: um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3.{/i}
+307	story/rota_startup/st_08_casa_sem2.rpy:51	(mensagem) é aqui que eu confiro quando o app erra, toda noite. Minha colega de república tb faz isso
+308	story/rota_startup/st_08_casa_sem2.rpy:57	{i}Ela lança no app e toda noite confere tudo de novo no caderno. Solução de contorno: o que a pessoa inventa quando o sistema não dá conta.{/i}
+309	story/rota_startup/st_08_casa_sem2.rpy:67	(mensagem) Fiquei curioso com uma coisa. Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor.
+310	story/rota_startup/st_08_casa_sem2.rpy:71	Sábado, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar.
+311	story/rota_startup/st_08_casa_sem2.rpy:74	Sexta, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar.
+312	story/rota_startup/st_08_casa_sem2.rpy:82	{i}Você abre os slides da disciplina de Engenharia de Software. Na aula de elicitação, a lista de técnicas parecia simples: entrevista, questionário, observação, análise de documentos.{/i}
+313	story/rota_startup/st_08_casa_sem2.rpy:83	{i}Na prática, elas se misturaram na mesma semana. As 37 avaliações apontaram onde cavar. A entrevista explicou por quê. E o caderno da [NOME_ST_ESTUDANTE] mostrou o que ela faz quando ninguém está olhando.{/i}
+314	story/rota_startup/st_08_casa_sem2.rpy:85	A foto do caderno da [NOME_ST_ESTUDANTE] ficou no Papo. São duas na mesma república conferindo as contas do app no papel.
+315	story/rota_startup/st_08_casa_sem2.rpy:94	{i}Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. “Posso ver onde você anota?”{/i}
+316	story/rota_startup/st_09_historias.rpy:12	{i}Segunda-feira da semana 3. O coworking ainda está meio vazio, e o cheiro de café passado vem da copa.{/i}
+317	story/rota_startup/st_09_historias.rpy:17	{i}Na parede de vidro, os post-its da semana passada continuam no lugar. No topo da coluna \"funcional\", um papel coral: excluir um gasto lançado por engano.{/i}
+318	story/rota_startup/st_09_historias.rpy:24	Embaixo vão os critérios de aceitação. É com eles que a Lorena vai dizer se o cartão ficou pronto.
+319	story/rota_startup/st_09_historias.rpy:28	E é com eles que eu não invento moda. Bom dia, gente!
+320	story/rota_startup/st_09_historias.rpy:35	\"O app deve mostrar o total do mês atualizado rapidamente e deixar a pessoa excluir gastos facilmente, sem perder dados.\"
+321	story/rota_startup/st_09_historias.rpy:37	Pô, parece ótimo.
+322	story/rota_startup/st_09_historias.rpy:44	\"Rapidamente\" era minha palavra favorita. Era.
+323	story/rota_startup/st_09_historias.rpy:51	O que a Bia contou
+324	story/rota_startup/st_09_historias.rpy:51	\"O almoço tava lá duas vezes! E o total, com R$ 20 a mais! Fui procurar onde apagava e não achei.\"
+325	story/rota_startup/st_09_historias.rpy:54	O começo e o fim são iguais nas três: \"Como estudante, quero... para voltar a confiar no total.\" O que vai no meio?
+326	story/rota_startup/st_09_historias.rpy:55	Agrupar os gastos iguais numa linha só.
+327	story/rota_startup/st_09_historias.rpy:58	A lista fica mais arrumada, né? Só que são dois almoços na mesma linha, e o total continua somando os dois.
+328	story/rota_startup/st_09_historias.rpy:59	Esconder da lista o gasto repetido.
+329	story/rota_startup/st_09_historias.rpy:62	Aí ele some da lista, mas o total ainda inclui os dois. E a Bia nem consegue mais achar o repetido.
+330	story/rota_startup/st_09_historias.rpy:63	Confirmar qual gasto sai da conta.
+331	story/rota_startup/st_09_historias.rpy:63	Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.
+332	story/rota_startup/st_09_historias.rpy:68	O cartão
+333	story/rota_startup/st_09_historias.rpy:68	Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total.
+334	story/rota_startup/st_09_historias.rpy:72	{i}Tainá escreve a história num cartão novo. Embaixo, deixa um espaço em branco com o título \"Critérios\".{/i}
+335	story/rota_startup/st_09_historias.rpy:80	A Bia gastou R$ 100 esse mês, contando os R$ 20 do almoço. Ela vai excluir o almoço, tá? Em que momento eu confiro no teste se o total caiu pra R$ 80?
+336	story/rota_startup/st_09_historias.rpy:81	Assim que ela responde que sim.
+337	story/rota_startup/st_09_historias.rpy:81	Antes da resposta, nada foi excluído, e o total continua em R$ 100. Depois do sim, a pessoa espera ver R$ 80 na hora, sem abrir o aplicativo de novo.
+338	story/rota_startup/st_09_historias.rpy:83	Assim que ela toca na lixeira.
+339	story/rota_startup/st_09_historias.rpy:86	Mano, se tocar na lixeira já desconta, pra que é que eu pergunto?
+340	story/rota_startup/st_09_historias.rpy:87	Assim que ela abre o app de novo.
+341	story/rota_startup/st_09_historias.rpy:90	Aí a linha some e o total continua cobrando o almoço. É a reclamação da loja, só que agora com teste passando!
+342	story/rota_startup/st_09_historias.rpy:94	Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.
+343	story/rota_startup/st_09_historias.rpy:111	Aproveitei o domingo e fiz um protótipo rapidinho da confirmação. Olha só.
+344	story/rota_startup/st_09_historias.rpy:120	{i}Na da direita, a mesma lista escurecida e uma caixa no meio: \"Excluir Almoço, R$ 20,00?\". Dois botões: Cancelar e Excluir.{/i}
+345	story/rota_startup/st_09_historias.rpy:140	Bia pergunta: e se eu tocar em Excluir e depois cancelar?
+346	story/rota_startup/st_09_historias.rpy:142	O gasto permanece e o total continua R$ 100. Confirmo isso com a Bia.
+347	story/rota_startup/st_09_historias.rpy:142	Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.
+348	story/rota_startup/st_09_historias.rpy:146	O gasto some, mas o total só atualiza quando ela reabrir a tela.
+349	story/rota_startup/st_09_historias.rpy:151	Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia.
+350	story/rota_startup/st_09_historias.rpy:165	{i}No cartão, embaixo do primeiro critério, entra o segundo: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante cancelar a exclusão, o gasto continua na lista e o total continua R$ 100.\"{/i}
+351	story/rota_startup/st_09_historias.rpy:170	Organizar a ordem do total, dos lançamentos e das ações.
+352	story/rota_startup/st_09_historias.rpy:172	Manter a disposição atual.
+353	story/rota_startup/st_09_historias.rpy:178	Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?
+354	story/rota_startup/st_09_historias.rpy:193	{i}Tainá manda os dois critérios para a Bia. A resposta chega em poucos minutos.{/i}
+355	story/rota_startup/st_09_historias.rpy:203	{i}Tainá arrasta o cartão para a coluna \"Pronto para desenvolver\". Davi faz um barulho de vitória baixinho.{/i}
+356	story/rota_startup/st_09_historias.rpy:210	O que você responde ao Davi?
+357	story/rota_startup/st_09_historias.rpy:216	Hoje prefiro revisar os critérios por conta própria, mas amanhã topo.
+358	story/rota_startup/st_09_historias.rpy:229	{i}Meio-dia. O cartão coral está sozinho na coluna nova, com dois critérios e uma pergunta aberta embaixo.{/i}
+359	story/rota_startup/st_09_historias.rpy:233	{i}À tarde, você e Davi ligam a confirmação à lista de verdade. Ela aparece na terceira tentativa.{/i}
+360	story/rota_startup/st_09_historias.rpy:242	Se a gente só esconder
+361	story/rota_startup/st_09_historias.rpy:242	Almoço, hoje: R$ 20\nÔnibus, ontem: R$ 5\nTotal do mês: R$ 45
+362	story/rota_startup/st_09_historias.rpy:247	Faz de conta que a gente só escondeu o almoço repetido. Olhando essa tela, o que a Bia não consegue saber?
+363	story/rota_startup/st_09_historias.rpy:248	Quanto ela gastou no almoço de hoje.
+364	story/rota_startup/st_09_historias.rpy:251	Esse ela sabe. Tá na primeira linha, vinte reais.
+365	story/rota_startup/st_09_historias.rpy:253	Quanto ela gastou no mês inteiro.
+366	story/rota_startup/st_09_historias.rpy:253	As linhas somam R$ 25, e o total diz R$ 45. Enquanto os dois números não combinam, a Bia não sabe quanto gastou no mês.
+367	story/rota_startup/st_09_historias.rpy:255	Quanto ela gastou no ônibus de ontem.
+368	story/rota_startup/st_09_historias.rpy:258	O ônibus tá ali, na segunda linha. Esse valor ela consegue conferir.
+369	story/rota_startup/st_09_historias.rpy:260	Vinte e cinco nas linhas, quarenta e cinco no total. É essa conta que o cartão tem que consertar.
+370	story/rota_startup/st_09_historias.rpy:265	Pega o papel e soma as linhas. Depois olha o total embaixo.
+371	story/rota_startup/st_09_historias.rpy:273	Antes de excluir
+372	story/rota_startup/st_09_historias.rpy:273	Almoço: R$ 20\nÔnibus: R$ 20\nMercado: R$ 60\nTotal do mês: R$ 100
+373	story/rota_startup/st_09_historias.rpy:278	Olha esse mês: almoço e ônibus custaram vinte cada. A Bia pede pra excluir o almoço e responde que sim. Qual resultado prova que deu certo?
+374	story/rota_startup/st_09_historias.rpy:279	Ficaram almoço e mercado, total de R$ 80.
+375	story/rota_startup/st_09_historias.rpy:282	O total bate certinho. Só que quem sumiu foi o ônibus, e o almoço continua lá.
+376	story/rota_startup/st_09_historias.rpy:284	Ficou só o mercado, total de R$ 60.
+377	story/rota_startup/st_09_historias.rpy:287	Esse levou os dois gastos de vinte embora. Ela só pediu um.
+378	story/rota_startup/st_09_historias.rpy:289	Ficaram ônibus e mercado, total de R$ 80.
+379	story/rota_startup/st_09_historias.rpy:289	Dois gastos podem ter o mesmo valor. Conferir quem ficou na lista, além do total, mostra se saiu o gasto que a pessoa pediu.
+380	story/rota_startup/st_09_historias.rpy:295	Volta no papel e tira só o que ela pediu. Vê quem sobra, depois faz a conta.
+381	story/rota_startup/st_10_almoco.rpy:14	{i}Terça é dia de marmita coletiva na copa do coworking. Cada pessoa traz um prato, e a mesa comprida vira um bufê improvisado.{/i}
+382	story/rota_startup/st_10_almoco.rpy:16	{i}Tem arroz de forno, farofa de banana, salada de feijão-fradinho e um bolo de cenoura que ninguém assume ter trazido.{/i}
+383	story/rota_startup/st_10_almoco.rpy:26	E aí, revisou os critérios? Depois do almoço a gente liga a confirmação na lista. Falei que eu ia cobrar!
+384	story/rota_startup/st_10_almoco.rpy:31	{i}A mesa se divide sozinha em duas rodas. Numa ponta, Otávio e Davi falam de mensagens de celular. Na outra, Tainá e Lorena riem de alguma avaliação da loja.{/i}
+385	story/rota_startup/st_10_almoco.rpy:35	Com Otávio e Davi.
+386	story/rota_startup/st_10_almoco.rpy:56	{i}Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.{/i}
+387	story/rota_startup/st_10_almoco.rpy:60	Como vocês resolviam a mensagem duplicada?
+388	story/rota_startup/st_10_almoco.rpy:64	Davi, você usaria SMS banking hoje?
+389	story/rota_startup/st_10_almoco.rpy:75	Com Tainá e Lorena.
+390	story/rota_startup/st_10_almoco.rpy:85	Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\".
+391	story/rota_startup/st_10_almoco.rpy:92	E eu saí da sala de aula pelo mesmo motivo, só que com redação.
+392	story/rota_startup/st_10_almoco.rpy:97	E o que você sacou depois de ouvir tanta reclamação?
+393	story/rota_startup/st_10_almoco.rpy:101	E na hora de testar, você mostra onde a pessoa tem que tocar?
+394	story/rota_startup/st_10_almoco.rpy:104	Eu peço pra pessoa fazer uma coisa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Aí fico quietinha, só olhando, e vou anotando onde ela trava.
+395	story/rota_startup/st_10_almoco.rpy:105	O difícil é ficar quieta. Dá uma vontade de apontar o botão! Mas, oxe, se eu fizer isso eu estrago o teste.
+396	story/rota_startup/st_10_almoco.rpy:118	Time! Não posso ficar, só vim pegar farofa.
+397	story/rota_startup/st_10_almoco.rpy:120	Notícia quente: consegui reunião com um fundo na semana que vem! Eles querem ver tração!
+398	story/rota_startup/st_10_almoco.rpy:122	{i}Ele enche o prato, acena com o garfo e sai falando ao telefone antes que alguém responda.{/i}
+399	story/rota_startup/st_10_almoco.rpy:133	{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}
+400	story/rota_startup/st_10_almoco.rpy:138	Vamos acertar esse total primeiro e ver se o pessoal volta a usar o app. Aí sim a gente tem o que mostrar pro fundo.
+401	story/rota_startup/st_10_almoco.rpy:142	{i}Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.{/i}
+402	story/rota_startup/st_10_almoco.rpy:143	Davi, quem trouxe esse bolo?
+403	story/rota_startup/st_10_almoco.rpy:145	{i}Davi mastiga devagar e não responde. Ninguém assume de novo.{/i}
+404	story/rota_startup/st_10_almoco.rpy:153	{i}Uma e meia. Os pratos voltam para as mochilas, e a equipe volta para a mesa longa do andar de cima.{/i}
+405	story/rota_startup/st_10_almoco.rpy:155	{i}[NOME_ST_MOBILE] leva o café para a mesa. Você lê os critérios no cartão e ele mexe no protótipo até a confirmação aparecer na lista.{/i}
+406	story/rota_startup/st_11_inspecao.rpy:16	{i}Quarta à tarde. A luz entra pelas janelas em arco e deixa os post-its com cor de bala.{/i}
+407	story/rota_startup/st_11_inspecao.rpy:38	\"RF03: O app deve alertar o estudante quando ele gastar muito.\"
+408	story/rota_startup/st_11_inspecao.rpy:40	Qual é o defeito do RF03?
+409	story/rota_startup/st_11_inspecao.rpy:42	Ambíguo: \"muito\" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês.
+410	story/rota_startup/st_11_inspecao.rpy:42	Muito perto do limite não define um ponto de disparo verificável. Estabelecer uma referência no orçamento mensal permite à estudante e à equipe conferir quando o aviso deve aparecer.
+411	story/rota_startup/st_11_inspecao.rpy:46	Inconsistente com outro requisito.
+412	story/rota_startup/st_11_inspecao.rpy:51	Releio com a pergunta do checklist que encaixa e corrijo a frase.
+413	story/rota_startup/st_11_inspecao.rpy:55	Está bom, o dev escolhe o limite.
+414	story/rota_startup/st_11_inspecao.rpy:65	{i}Lorena reescreve: \"RF03: O app deve alertar a pessoa quando os gastos do mês atingirem 80%% do orçamento que ela definiu.\"{/i}
+415	story/rota_startup/st_11_inspecao.rpy:70	Esse aqui é o nosso cartão de segunda. Olha com carinho.
+416	story/rota_startup/st_11_inspecao.rpy:75	Ao excluir um gasto, ele é removido da lista.
+417	story/rota_startup/st_11_inspecao.rpy:78	Lê o RF05 aqui em cima. O que falta nele?
+418	story/rota_startup/st_11_inspecao.rpy:79	Falta dizer em que tela fica o botão.
+419	story/rota_startup/st_11_inspecao.rpy:81	Onde fica o botão a gente resolve no desenho da tela.
+420	story/rota_startup/st_11_inspecao.rpy:82	Falta dizer o que acontece ao cancelar.
+421	story/rota_startup/st_11_inspecao.rpy:82	A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.
+422	story/rota_startup/st_11_inspecao.rpy:84	Falta dizer como editar esse gasto.
+423	story/rota_startup/st_11_inspecao.rpy:86	Editar é mudar o valor. Essa regra aqui fala de tirar o gasto da lista.
+424	story/rota_startup/st_11_inspecao.rpy:89	O aplicativo pede confirmação. Se a pessoa confirmar, o gasto sai e o total é refeito. Se cancelar, nada muda.
+425	story/rota_startup/st_11_inspecao.rpy:90	O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais.
+426	story/rota_startup/st_11_inspecao.rpy:95	Do jeito que tava, o principal da conversa com a Bia ficava de fora.
+427	story/rota_startup/st_11_inspecao.rpy:99	\"RF08: Gastos excluídos ficam guardados para sempre para métricas.\"
+428	story/rota_startup/st_11_inspecao.rpy:100	\"RNF02: Ao excluir a conta, os dados financeiros do estudante são apagados em até 15 dias.\"
+429	story/rota_startup/st_11_inspecao.rpy:102	O que há de errado com o RF08 e o RNF02?
+430	story/rota_startup/st_11_inspecao.rpy:104	Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio.
+431	story/rota_startup/st_11_inspecao.rpy:104	RF08 e RNF02 impõem destinos incompatíveis aos dados. A equipe precisa resolver finalidade e prazo com a pessoa responsável, em vez de implementar uma regra ignorando a outra.
+432	story/rota_startup/st_11_inspecao.rpy:117	Não é problema, métrica é importante para o demo day.
+433	story/rota_startup/st_11_inspecao.rpy:133	(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Semana que vem a gente define finalidade e prazo.
+434	story/rota_startup/st_11_inspecao.rpy:154	E põe os números, viu? Se você escrever só \"corrigir o valor\", eu vou testar como? Agora, se me disser que é pra passar de R$ 45 pra R$ 4,50, aí eu consigo conferir.
+435	story/rota_startup/st_11_inspecao.rpy:174	Ficou pendente, tudo bem. Escrever requisito do zero é outra coisa, né?
+436	story/rota_startup/st_11_inspecao.rpy:181	{i}Lá fora já escureceu. As luminárias pendentes acendem só sobre a mesa longa, e os outros lugares estão vazios.{/i}
+437	story/rota_startup/st_11_inspecao.rpy:182	{i}O documento tem dois requisitos corrigidos, um bloqueado esperando o Otávio e o pedido novo da Bia em forma de rascunho.{/i}
+438	story/rota_startup/st_11_inspecao.rpy:191	O que você diz à Lorena antes de ir?
+439	story/rota_startup/st_11_inspecao.rpy:193	Esse checklist salvou a gente, [NOME_ST_QUALIDADE].
+440	story/rota_startup/st_11_inspecao.rpy:196	Que canseira! Mas valeu a pena.
+441	story/rota_startup/st_11_inspecao.rpy:202	inspeção até 19h30
+442	story/rota_startup/st_11_inspecao.rpy:206	{i}Sete e meia. Você fecha o notebook com a sensação de que leu o mesmo documento de um jeito diferente.{/i}
+443	story/rota_startup/st_11_inspecao.rpy:218	Olha só: a Bia tocou sem querer e cancelou. O que tá escrito no RF05 pra essa hora?
+444	story/rota_startup/st_11_inspecao.rpy:219	O RF05 manda tirar o gasto.
+445	story/rota_startup/st_11_inspecao.rpy:222	Ele fala de quem exclui. A Bia cancelou.
+446	story/rota_startup/st_11_inspecao.rpy:224	O RF05 manda manter o gasto.
+447	story/rota_startup/st_11_inspecao.rpy:227	É o que a gente quer. Mas procura essa frase no RF05.
+448	story/rota_startup/st_11_inspecao.rpy:229	O RF05 deixa isso em aberto.
+449	story/rota_startup/st_11_inspecao.rpy:229	O RF05 fala de quem exclui um gasto. O que acontece com quem cancela não está escrito, e cada pessoa da equipe completaria essa parte de um jeito.
+450	story/rota_startup/st_11_inspecao.rpy:236	Lê o papel de novo, palavra por palavra. Depois olha onde tá o dedo da Bia.
+451	story/rota_startup/st_12_casa_sem3.rpy:12	{i}Sexta à noite. Em casa, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.{/i}
+452	story/rota_startup/st_12_casa_sem3.rpy:13	{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}
+453	story/rota_startup/st_12_casa_sem3.rpy:15	{i}Você abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}
+454	story/rota_startup/st_12_casa_sem3.rpy:22	{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}
+455	story/rota_startup/st_12_casa_sem3.rpy:24	{i}No ônibus, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.{/i}
+456	story/rota_startup/st_12_casa_sem3.rpy:27	{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}
+457	story/rota_startup/st_12_casa_sem3.rpy:34	{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}
+458	story/rota_startup/st_12_casa_sem3.rpy:38	{i}Na disciplina, inspeção parecia burocracia: uma lista de defeitos para decorar antes da prova.{/i}
+459	story/rota_startup/st_12_casa_sem3.rpy:40	{i}Na GranaGo, você pensa logo na Bia. Quanto é \"muito\" para quem vive com a bolsa dela? E, do jeito que o RF05 estava escrito, o almoço podia sumir mesmo que ela cancelasse.{/i}
+460	story/rota_startup/st_12_casa_sem3.rpy:44	{i}No fim do documento está o seu rascunho, do jeito que ficou na quarta. Você relê devagar.{/i}
+461	story/rota_startup/st_12_casa_sem3.rpy:45	Seu requisito:
+462	story/rota_startup/st_12_casa_sem3.rpy:47	Seu critério de aceitação:
+463	story/rota_startup/st_12_casa_sem3.rpy:49	{i}Uma dúvida aparece: e se a Bia corrigir um gasto de um mês que já fechou? O total daquele mês muda também, ou só o do mês atual?{/i}
+464	story/rota_startup/st_12_casa_sem3.rpy:50	{i}Você anota a pergunta para levar à Bia na segunda. Melhor perguntar do que adivinhar.{/i}
+465	story/rota_startup/st_12_casa_sem3.rpy:52	{i}No fim do documento, o pedido da Bia continua esperando: corrigir o valor de um gasto. O exercício ficou pendente.{/i}
+466	story/rota_startup/st_12_casa_sem3.rpy:53	Retomar o rascunho agora?
+467	story/rota_startup/st_12_casa_sem3.rpy:55	Retomar o rascunho agora
+468	story/rota_startup/st_12_casa_sem3.rpy:59	{i}Você salva o requisito e o critério para mostrar à Tainá.{/i}
+469	story/rota_startup/st_12_casa_sem3.rpy:60	{i}Uma dúvida fica: e se a Bia corrigir um gasto de um mês que já fechou? Você anota para perguntar na segunda.{/i}
+470	story/rota_startup/st_12_casa_sem3.rpy:62	{i}Ainda não fechou, mas o rascunho está mais perto. Segunda você mostra para a Tainá do jeito que está.{/i}
+471	story/rota_startup/st_12_casa_sem3.rpy:64	{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}
+472	story/rota_startup/st_12_casa_sem3.rpy:72	{i}Junto vem uma foto do monitor dela, com a lista colada na borda.{/i}
+473	story/rota_startup/st_12_casa_sem3.rpy:82	{i}Embaixo da foto, Davi responde com um emoji de lupa, e Tainá com um coração coral.{/i}
+474	story/rota_startup/st_12_casa_sem3.rpy:85	Semana que vem começa a arquitetura. Talvez valha falar com alguém antes.
+475	story/rota_startup/st_13_arquitetura.rpy:15	{i}Segunda-feira, semana 4. A luz da manhã entra pelas janelas em arco e bate num desenho novo na parede de vidro, feito com caneta azul.{/i}
+476	story/rota_startup/st_13_arquitetura.rpy:16	{i}Otávio está ao lado dele, caneca na mão, com a calma de quem espera a água do café ferver.{/i}
+477	story/rota_startup/st_13_arquitetura.rpy:25	Trouxe três celulares de teste e um carregador. Se é pra quebrar o app, que seja aqui e não no ônibus.
+478	story/rota_startup/st_13_arquitetura.rpy:31	{i}Você mostra à [NOME_ST_MENTORA] a pergunta do mês fechado. Ela manda a pergunta para [NOME_ST_ESTUDANTE]. A resposta chega antes de o café esfriar.{/i}
+479	story/rota_startup/st_13_arquitetura.rpy:32	Olha aí! Ela quer que mude o total do mês em que gastou, não o de agora.
+480	story/rota_startup/st_13_arquitetura.rpy:46	{i}Você acompanha as setas: celular, fila, funções, banco. Num canto, uma caixa tracejada diz “Instituição parceira (Open Finance)”, ligada por uma linha pontilhada.{/i}
+481	story/rota_startup/st_13_arquitetura.rpy:59	Agora, o bug. Lembra do horário que você me passou na sua segunda semana?
+482	story/rota_startup/st_13_arquitetura.rpy:63	{i}Você lembra do túnel, do lanche de R$ 7 e do total que subiu R$ 14 de uma vez.{/i}
+483	story/rota_startup/st_13_arquitetura.rpy:65	{i}Você lembra das anotações sobre o ônibus e o sinal que some no túnel.{/i}
+484	story/rota_startup/st_13_arquitetura.rpy:68	Olha. Vou lançar o mesmo café nos dois celulares e cortar a rede só na volta.
+485	story/rota_startup/st_13_arquitetura.rpy:77	Agora escolhe você onde o sinal cai.
+486	story/rota_startup/st_13_arquitetura.rpy:81	{i}Davi corta a rede na volta, igual no túnel: o banco recebe o café, a resposta se perde, o app reenvia e o banco recebe o café outra vez. O total salta de R$ 5 para R$ 10.{/i}
+487	story/rota_startup/st_13_arquitetura.rpy:102	Como evitar o gasto duplicado?
+488	story/rota_startup/st_13_arquitetura.rpy:105	Bloquear lançamentos quando o celular estiver sem internet.
+489	story/rota_startup/st_13_arquitetura.rpy:111	Faço cada lançamento ter uma identidade própria desde o celular.
+490	story/rota_startup/st_13_arquitetura.rpy:114	O celular cria um id único por gasto já no lançamento e o servidor ignora reenvios com esse id.
+491	story/rota_startup/st_13_arquitetura.rpy:119	O servidor apaga gastos com o mesmo valor e a mesma data.
+492	story/rota_startup/st_13_arquitetura.rpy:130	O id nasce no celular, antes do primeiro envio. Se o mesmo pedido chegar três vezes, o servidor vê que já conhece aquele id e devolve a mesma resposta, sem criar gasto novo.
+493	story/rota_startup/st_13_arquitetura.rpy:140	{i}Otávio apaga metade do quadro e desenha quatro caixas. Em cima de cada uma, um nome: Estudante, Gasto, Categoria, Consentimento.{/i}
+494	story/rota_startup/st_13_arquitetura.rpy:146	Como guardar o valor do gasto?
+495	story/rota_startup/st_13_arquitetura.rpy:149	Texto, do jeito que aparece na tela: “R$ 20,00”.
+496	story/rota_startup/st_13_arquitetura.rpy:154	Guardo em centavos inteiros e formato só na tela.
+497	story/rota_startup/st_13_arquitetura.rpy:154	Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.
+498	story/rota_startup/st_13_arquitetura.rpy:165	Número inteiro em centavos: R$ 20,00 vira 2000.
+499	story/rota_startup/st_13_arquitetura.rpy:168	Exato! Guardar dinheiro em float é que nem medir farinha com régua, sempre sobra um pouquinho. Em centavos é tudo número inteiro, e a conta fecha.
+500	story/rota_startup/st_13_arquitetura.rpy:169	E a vírgula só aparece na tela. Fechou.
+501	story/rota_startup/st_13_arquitetura.rpy:177	Se a gente nem precisa de um dado, pra que correr o risco de guardar e depois ele vazar?
+502	story/rota_startup/st_13_arquitetura.rpy:183	{i}A manhã termina com o quadro cheio de setas e uma pilha de post-its sobre a mesa. Davi já abriu o projeto da fila de sincronização.{/i}
+503	story/rota_startup/st_13_arquitetura.rpy:191	{i}Depois do almoço, a porta da escada bate. Vinícius entra com o celular ainda na orelha, encerra a ligação e abre os braços.{/i}
+504	story/rota_startup/st_13_arquitetura.rpy:221	Como você conduz o pedido do Vinícius?
+505	story/rota_startup/st_13_arquitetura.rpy:224	Incluir a importação e manter o prazo, sem falar de capacidade.
+506	story/rota_startup/st_13_arquitetura.rpy:234	Recusar o pedido, porque a especificação já está fechada.
+507	story/rota_startup/st_13_arquitetura.rpy:237	Ué, o documento virou contrato com o universo agora? Não dá mais nem pra conversar? O pessoal do fundo vai perguntar de novo!
+508	story/rota_startup/st_13_arquitetura.rpy:242	Propor “base primeiro”: exclusão segura e duplicado na 1.0. A importação vira investigação.
+509	story/rota_startup/st_13_arquitetura.rpy:242	Base primeiro preserva a exclusão segura e a correção do duplicado na entrega. A importação fica como investigação e protótipo de consentimento; o custo é adiar o recurso sem prometer integração pronta.
+510	story/rota_startup/st_13_arquitetura.rpy:243	{i}Acordo proposto: entregar na 1.0 a exclusão segura e a correção do duplicado. A importação vira investigação: no demo day, mostramos o protótipo do consentimento como próximo passo, sem dados reais e sem data prometida.{/i}
+511	story/rota_startup/st_13_arquitetura.rpy:247	E eu entrego a base sem cortar teste.
+512	story/rota_startup/st_13_arquitetura.rpy:251	Confirmar o acordo com Vinícius, Davi e Tainá.
+513	story/rota_startup/st_13_arquitetura.rpy:254	Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada.
+514	story/rota_startup/st_13_arquitetura.rpy:254	Investigar a parceria agora reduz a incerteza da importação. O custo é renegociar a data da entrega, preservando a exclusão segura, o caso limite e a correção do duplicado, sem prometer tudo no mesmo prazo.
+515	story/rota_startup/st_13_arquitetura.rpy:255	{i}Acordo proposto: Otávio investiga a parceria por uma semana agora; a data da 1.0 é renegociada, preservando a exclusão segura, o caso limite e a correção do duplicado. Se não couber antes do semestre, a importação fica para depois.{/i}
+516	story/rota_startup/st_13_arquitetura.rpy:284	{i}Vinícius já sai atendendo outra ligação. Tainá cola um post-it com o acordo no quadro, ao lado do cartão “Importação bancária (investigar)”.{/i}
+517	story/rota_startup/st_13_arquitetura.rpy:293	{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}
+518	story/rota_startup/st_13_arquitetura.rpy:298	Antes de ir embora, você...
+519	story/rota_startup/st_13_arquitetura.rpy:301	Valeu pela paciência com aquele bug, [NOME_ST_TECHLEAD].
+520	story/rota_startup/st_13_arquitetura.rpy:304	Já te contaram do internet banking por SMS que eu ajudei a fazer em 2004? A mensagem chegava duas vezes, e o saldo também.
+521	story/rota_startup/st_13_arquitetura.rpy:307	[NOME_ST_MOBILE], como vai ser essa fila de sincronização?
+522	story/rota_startup/st_13_arquitetura.rpy:313	Vou registrar a decisão antes que eu esqueça.
+523	story/rota_startup/st_13_arquitetura.rpy:329	{i}Você guarda o notebook na mochila. No quadro, o desenho de Otávio continua lá: celular, fila, funções, banco. E, agora, um número para cada pedido.{/i}
+524	story/rota_startup/st_13_arquitetura.rpy:337	Café · da esquina
+525	story/rota_startup/st_13_arquitetura.rpy:338	Um café no túnel
+526	story/rota_startup/st_13_arquitetura.rpy:338	Sinal firme
+527	story/rota_startup/st_13_arquitetura.rpy:338	Sinal cai na volta
+528	story/rota_startup/st_13_arquitetura.rpy:338	O pedido vai chegar nos dois. A resposta só volta em um. Quanto vai dar o total no túnel?
+529	story/rota_startup/st_13_arquitetura.rpy:338	R$ 0, o café se perde
+530	story/rota_startup/st_13_arquitetura.rpy:338	R$ 5, um café
+531	story/rota_startup/st_13_arquitetura.rpy:338	R$ 10, dois cafés
+532	story/rota_startup/st_13_arquitetura.rpy:338	Antes do café
+533	story/rota_startup/st_13_arquitetura.rpy:338	Lista vazia nos dois. Vou lançar um café de cinco.
+534	story/rota_startup/st_13_arquitetura.rpy:338	Lançar o café
+535	story/rota_startup/st_13_arquitetura.rpy:338	Guardado e confirmado
+536	story/rota_startup/st_13_arquitetura.rpy:338	Guardado, sem resposta
+537	story/rota_startup/st_13_arquitetura.rpy:338	O servidor guardou os dois. Só que o da direita não ficou sabendo.
+538	story/rota_startup/st_13_arquitetura.rpy:338	O app tenta de novo
+539	story/rota_startup/st_13_arquitetura.rpy:338	Um café, R$ 5
+540	story/rota_startup/st_13_arquitetura.rpy:338	Dois cafés, R$ 10
+541	story/rota_startup/st_13_arquitetura.rpy:338	Pra ele, não chegou. Aí ele manda outra vez, e o servidor guarda outra vez.
+542	story/rota_startup/st_14_comemoracao.rpy:11	{i}Da calçada já dá para ouvir a música lá em cima. Quem passa olha para o terraço e sorri.{/i}
+543	story/rota_startup/st_14_comemoracao.rpy:19	{i}Você sobe a escada do casarão até o terraço, onde a equipe já se juntou.{/i}
+544	story/rota_startup/st_14_comemoracao.rpy:21	{i}Ninguém comprou anúncio. Foi boca a boca, de república em república. Vinícius encomendou pizza e chamou todo mundo para o terraço do casarão.{/i}
+545	story/rota_startup/st_14_comemoracao.rpy:23	{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}
+546	story/rota_startup/st_14_comemoracao.rpy:31	Oxe, liguei e ninguém atendeu. Agora é guaraná quente pra todo mundo.
+547	story/rota_startup/st_14_comemoracao.rpy:33	Primeiro, obrigada. Segundo, você ouviu ou adivinhou?
+548	story/rota_startup/st_14_comemoracao.rpy:41	A pizza chega em vinte minutos. Até lá, todo mundo ajuda a deixar isso aqui com cara de festa!
+549	story/rota_startup/st_14_comemoracao.rpy:47	E alguém pode pegar os copos pra mim? Tem gente chegando e nenhum copo na mesa!
+550	story/rota_startup/st_14_comemoracao.rpy:49	Como você ajuda na festa?
+551	story/rota_startup/st_14_comemoracao.rpy:52	Monto a playlist com o Davi.
+552	story/rota_startup/st_14_comemoracao.rpy:55	{i}Vocês discutem cada faixa como se fosse code review. A playlist final tem forró, rock nacional e uma trilha de videogame que só Davi reconhece.{/i}
+553	story/rota_startup/st_14_comemoracao.rpy:57	Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo.
+554	story/rota_startup/st_14_comemoracao.rpy:62	{i}Você pega o quadro branco portátil e escreve, com letra grande: “Valeu, beta testers!”. Embaixo, os nomes de quem mais mandou feedback. A Bia em primeiro.{/i}
+555	story/rota_startup/st_14_comemoracao.rpy:63	Oxe... Você leu as avaliações pra montar isso?
+556	story/rota_startup/st_14_comemoracao.rpy:64	{i}Lorena tira os óculos e passa a mão nos olhos.{/i}
+557	story/rota_startup/st_14_comemoracao.rpy:67	Preparo o guaraná com gelo e os copos para todo mundo.
+558	story/rota_startup/st_14_comemoracao.rpy:71	{i}Você desce correndo, pega as duas fôrmas e volta a tempo de salvar o guaraná.{/i}
+559	story/rota_startup/st_14_comemoracao.rpy:73	{i}Você puxa o balde de gelo que trouxe da cozinha.{/i}
+560	story/rota_startup/st_14_comemoracao.rpy:74	{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da GranaGo foi numa mesa de bar, com o app desenhado num guardanapo.{/i}
+561	story/rota_startup/st_14_comemoracao.rpy:84	{i}A pizza chega. Alguém derruba guaraná no deck, alguém ri alto demais, e por alguns minutos ninguém fala de prazo.{/i}
+562	story/rota_startup/st_14_comemoracao.rpy:93	{i}Perto do guarda-corpo, Lorena olha o celular, depois a festa, e fala baixinho para você e Otávio:{/i}
+563	story/rota_startup/st_14_comemoracao.rpy:116	O que você diz no brinde?
+564	story/rota_startup/st_14_comemoracao.rpy:119	“Aos mil, e aos que vão continuar usando.”
+565	story/rota_startup/st_14_comemoracao.rpy:124	É isso aí. Quantos desses mil vão continuar usando? É esse número que eu quero ver.
+566	story/rota_startup/st_14_comemoracao.rpy:125	{i}Otávio ergue a caneca esmaltada, cheia de guaraná, e Lorena faz um sinal de positivo do outro lado do terraço.{/i}
+567	story/rota_startup/st_14_comemoracao.rpy:127	“Ao time que me recebeu tão bem.”
+568	story/rota_startup/st_14_comemoracao.rpy:133	{i}Tainá bate o copo no seu com força demais. Um pouco de guaraná cai no seu tênis, e ninguém se importa.{/i}
+569	story/rota_startup/st_14_comemoracao.rpy:135	“Ao próximo bug que a gente vai achar antes do usuário.”
+570	story/rota_startup/st_14_comemoracao.rpy:141	{i}Davi solta um “uhuuul” de quem não tem certeza se o bug é dele.{/i}
+571	story/rota_startup/st_14_comemoracao.rpy:143	Aos mil! E aos próximos!
+572	story/rota_startup/st_14_comemoracao.rpy:157	{i}Mais tarde, a música baixa e a equipe se espalha pelos puffs. Você vai até o guarda-corpo pegar um pouco de vento. Otávio já está lá.{/i}
+573	story/rota_startup/st_14_comemoracao.rpy:166	E pelo seu jeito, você sabe do que eu tô falando. Pega um pedaço de pizza pra viagem e vai.
+574	story/rota_startup/st_14_comemoracao.rpy:168	{i}Ele bate de leve no guarda-corpo, como quem encerra o assunto, e volta para a mesa da pizza.{/i}
+575	story/rota_startup/st_14_comemoracao.rpy:177	{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos['lampada']['numero']] de dezesseis.{/i}
+576	story/rota_startup/st_14_comemoracao.rpy:178	{i}Em casa, você tira o tênis e se joga na cama. O celular vibra.{/i}
+577	story/rota_startup/st_14_comemoracao.rpy:181	(mensagem) égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein? 😂
+578	story/rota_startup/st_14_comemoracao.rpy:185	Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou.
+579	story/rota_startup/st_14_comemoracao.rpy:186	Ninguém piscou porque não tem ninguém da gente na foto, Davi!
+580	story/rota_startup/st_14_comemoracao.rpy:190	{i}Você ri. Mais de mil cadastros. Quantos vão voltar? A pergunta da Lorena ficou com você.{/i}
+581	story/rota_startup/st_14_comemoracao.rpy:191	{i}Talvez valha mandar uma mensagem para alguém da equipe antes de dormir.{/i}
+582	story/rota_startup/st_14_comemoracao.rpy:209	{i}O varal pisca duas vezes e apaga inteiro. Sobram as luminárias da parede e a cidade lá embaixo.{/i}
+583	story/rota_startup/st_14_comemoracao.rpy:218	Achar a lâmpada queimada com o time.
+584	story/rota_startup/st_14_comemoracao.rpy:228	{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}
+585	story/rota_startup/st_14_comemoracao.rpy:232	Leva a queimada, se quiser. Eu guardo a minha primeira até hoje.
+586	story/rota_startup/st_14_comemoracao.rpy:235	Deixar com [NOME_ST_TECHLEAD].
+587	story/rota_startup/st_14_comemoracao.rpy:242	{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e joga a lâmpada queimada no lixo.{/i}
+588	story/rota_startup/st_15_gestao.rpy:15	{i}Segunda-feira, semana 5. O aquário do coworking cheira a café recém-passado. É o planejamento do último ciclo antes do lançamento: faltam três semanas.{/i}
+589	story/rota_startup/st_15_gestao.rpy:69	Vou mandar o plano pra ela.
+590	story/rota_startup/st_15_gestao.rpy:78	Antes de fechar, deixa eu mostrar pra quem vai usar.
+591	story/rota_startup/st_15_gestao.rpy:85	(mensagem) Medalha e post nas redes? Égua. Medalha não paga almoço.
+592	story/rota_startup/st_15_gestao.rpy:87	(mensagem) E se eu tocar em Excluir sem querer? Aí eu volto pro caderno.
+593	story/rota_startup/st_15_gestao.rpy:89	(mensagem) Consigo apagar, mas o total não muda? Aí não adianta nada.
+594	story/rota_startup/st_15_gestao.rpy:95	Refaço o plano com os dois itens que a Bia confirmou como necessidade.
+595	story/rota_startup/st_15_gestao.rpy:95	Confirmação/cancelamento e lista/total atendem ao problema confirmado da estudante. Priorizar esses dois itens usa as vagas para restaurar a confiança nos gastos; medalhas e compartilhamento ficam para outra rodada.
+596	story/rota_startup/st_15_gestao.rpy:119	Como tratar os riscos destas três semanas?
+597	story/rota_startup/st_15_gestao.rpy:122	Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora.
+598	story/rota_startup/st_15_gestao.rpy:122	Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.
+599	story/rota_startup/st_15_gestao.rpy:132	Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um.
+600	story/rota_startup/st_15_gestao.rpy:135	Listar na planilha tudo que pode dar errado, sem dizer quem cuida de cada risco.
+601	story/rota_startup/st_15_gestao.rpy:139	Oxe, quem é que vai abrir uma planilha de sessenta linhas? Se a gente nem combinar quem vai cuidar de cada risco, vai ficar por isso mesmo.
+602	story/rota_startup/st_15_gestao.rpy:147	{i}Tainá escreve três linhas no quadro:{/i}
+603	story/rota_startup/st_15_gestao.rpy:160	{i}A porta de vidro se abre. Vinícius entra com o notebook debaixo do braço.{/i}
+604	story/rota_startup/st_15_gestao.rpy:170	{i}O painel aparece no telão: cadastros subindo depois da festa dos mil. Ao lado, a retenção de 30 dias, parada em 22%%.{/i}
+605	story/rota_startup/st_15_gestao.rpy:183	Que métrica Vinícius deve mostrar no demo day?
+606	story/rota_startup/st_15_gestao.rpy:186	Quantos downloads o app já teve desde que chegou às lojas.
+607	story/rota_startup/st_15_gestao.rpy:190	Cadê a evidência de que a pessoa voltou?
+608	story/rota_startup/st_15_gestao.rpy:192	Escolho um número que mostre se o estudante voltou e confiou no total.
+609	story/rota_startup/st_15_gestao.rpy:192	Retorno ao aplicativo e confiança no total observam se a necessidade da estudante foi atendida. Downloads ou quantidade de funções podem crescer sem que ela consiga conferir seus gastos.
+610	story/rota_startup/st_15_gestao.rpy:194	Olha aí, é isso que todo fundo me pergunta! Se o pessoal confia na conta e volta a usar o app.
+611	story/rota_startup/st_15_gestao.rpy:196	A retenção semanal e quantos estudantes fecharam o mês com o total conferido.
+612	story/rota_startup/st_15_gestao.rpy:201	Quantas funcionalidades a equipe conseguiu entregar no aplicativo.
+613	story/rota_startup/st_15_gestao.rpy:231	Aprovado. Escreve no quadro, Lorena.
+614	story/rota_startup/st_15_gestao.rpy:249	{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}
+615	story/rota_startup/st_15_gestao.rpy:257	{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}
+616	story/rota_startup/st_15_gestao.rpy:261	{i}No notebook da mesa tem um papel preso com fita. É o seu brinde do terraço: “[_st_brinde]”{/i}
+617	story/rota_startup/st_15_gestao.rpy:266	Olha o que entrou no ciclo: [st_av_itens]. A definição de pronto vale pra esses cartões, e os adiados continuam fora dessa entrega.
+618	story/rota_startup/st_15_gestao.rpy:271	Como você responde à Tainá?
+619	story/rota_startup/st_15_gestao.rpy:274	“Para falar a verdade, dá um frio na barriga. Mas o plano ajudou.”
+620	story/rota_startup/st_15_gestao.rpy:277	Obrigada por falar. Agora a gente pode ver o que dá pra mudar.
+621	story/rota_startup/st_15_gestao.rpy:280	“Tudo tranquilo!”
+622	story/rota_startup/st_15_gestao.rpy:300	{i}Em casa, você abre o notebook e relê o plano do dia. Dois itens. Parecia pouco de manhã; agora parece a escolha certa.{/i}
+623	story/rota_startup/st_15_gestao.rpy:304	{i}Na disciplina, você estudou gerência de projeto montando cronogramas. Hoje foi preciso dizer não para as medalhas, explicar o motivo e escolher um número que mostre se a vida da Bia melhorou.{/i}
+624	story/rota_startup/st_15_gestao.rpy:307	{i}Antes de dormir, você pega o celular. Na lista de contatos, você para no nome do [NOME_ST_MOBILE]. Ele ficou com os dois cartões e a data de envio às lojas.{/i}
+625	story/rota_startup/st_15_gestao.rpy:313	{i}O resto da semana segue o plano combinado na segunda.{/i}
+626	story/rota_startup/st_15_gestao.rpy:328	(mensagem) Gente, escutem isso! É a Claire, de Toronto. Ela faz intercâmbio aqui na UG e mora com a gente na república.
+627	story/rota_startup/st_15_gestao.rpy:333	{i}Tainá põe no viva-voz e deixa o celular no meio da mesa. Davi, que já estava na porta, volta para ouvir.{/i}
+628	story/rota_startup/st_15_gestao.rpy:334	(mensagem de voz) Oi, Bia! Aqui é a Claire, do quarto de cima. Eu baixei o aplicativo dos gastos, aquele que você me mostrou.
+629	story/rota_startup/st_15_gestao.rpy:335	(mensagem de voz) Mas tem um botão que eu não entendi. Ele fala: lançar gasto. Eu procurei no dicionário. Lançar é jogar longe!
+630	story/rota_startup/st_15_gestao.rpy:336	(mensagem de voz) Eu não quero jogar o meu dinheiro longe, Bia. Eu quero guardar!
+631	story/rota_startup/st_15_gestao.rpy:338	Mano... Esse botão fui eu que escrevi. E ela tá certa, né? Eu nunca tinha parado pra pensar nisso.
+632	story/rota_startup/st_15_gestao.rpy:340	Oxe, nem eu! E você, quando chegou aqui, entendeu esse “lançar” de primeira?
+633	story/rota_startup/st_15_gestao.rpy:341	Estranhei, mas não falei nada.
+634	story/rota_startup/st_15_gestao.rpy:342	Ai, e eu te pedindo pra lançar tudo o que você gastasse, logo na primeira semana! Da próxima vez me para na hora, tá?
+635	story/rota_startup/st_15_gestao.rpy:343	Entendi, mas também nunca parei para pensar.
+636	story/rota_startup/st_15_gestao.rpy:344	É que aqui todo mundo fala assim o dia inteiro. Aí parece que lá fora todo mundo fala também.
+637	story/rota_startup/st_15_gestao.rpy:345	Eu perguntaria que palavra ela usaria.
+638	story/rota_startup/st_15_gestao.rpy:346	Isso! E sem dar sugestão, viu? Se eu chego com três nomes prontos, ela escolhe um só pra me agradar.
+639	story/rota_startup/st_15_gestao.rpy:349	Só que por enquanto foi uma pessoa. Vou anotar e levar essa dúvida pro clube, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão.
+640	story/rota_startup/st_15_gestao.rpy:351	Só que por enquanto foi uma pessoa. Vou anotar e perguntar pra mais gente, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão.
+641	story/rota_startup/st_15_gestao.rpy:352	{i}Tainá vai guardar o celular, e chega mais um áudio.{/i}
+642	story/rota_startup/st_15_gestao.rpy:353	(mensagem de voz) Ah! Hoje tem bolo aqui em casa. Traz café?
+643	story/rota_startup/st_15_gestao.rpy:354	Esse eu acho que não era pra gente. Alguém avisa a Bia, senão ela esquece o café!
+644	story/rota_startup/st_16_codificacao.rpy:13	{i}Semana 6, terça-feira. O coworking ainda está meio vazio. Alguém deixou a bicicleta encostada no sofá verde, e o cheiro de café vem da copa.{/i}
+645	story/rota_startup/st_16_codificacao.rpy:14	{i}No quadro Kanban, um cartão tem o seu nome: \"Excluir gasto com confirmação\". Ele acaba de sair de \"Pronto para desenvolver\" e entrar em \"Fazendo\".{/i}
+646	story/rota_startup/st_16_codificacao.rpy:25	Pera aí, que olheira é essa? Toma, peguei um café forte na copa. E hoje é só um PR pequeno, nada de maratona.
+647	story/rota_startup/st_16_codificacao.rpy:45	Se fosse uma obra, você ia começar pela fundação e deixar a pintura pro fim. E nesse cartão aqui, por onde você começa?
+648	story/rota_startup/st_16_codificacao.rpy:47	Como você implementa o cartão?
+649	story/rota_startup/st_16_codificacao.rpy:50	Escrevo primeiro os testes para ver se R$ 100 vira R$ 80 ao excluir e fica em R$ 100 ao cancelar. Abro um PR pequeno.
+650	story/rota_startup/st_16_codificacao.rpy:50	Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.
+651	story/rota_startup/st_16_codificacao.rpy:54	E PR pequeno eu reviso hoje mesmo. Fechou.
+652	story/rota_startup/st_16_codificacao.rpy:56	Vou direto para o código para ganhar tempo e depois testo a exclusão no celular do Davi.
+653	story/rota_startup/st_16_codificacao.rpy:62	Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações.
+654	story/rota_startup/st_16_codificacao.rpy:70	Calma. Ninguém escreveu código ainda, então trocar de caminho agora sai barato.
+655	story/rota_startup/st_16_codificacao.rpy:73	O que você ajusta no plano?
+656	story/rota_startup/st_16_codificacao.rpy:76	Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão.
+657	story/rota_startup/st_16_codificacao.rpy:86	{i}Você abre o editor e escreve o primeiro teste antes de qualquer linha da tela.{/i}
+658	story/rota_startup/st_16_codificacao.rpy:87	\"Dado um total de R$ 100 com um almoço de R$ 20, quando a estudante confirma a exclusão, o almoço sai da lista e o total passa a R$ 80.\"
+659	story/rota_startup/st_16_codificacao.rpy:88	\"Dado o mesmo total, quando a estudante toca em Excluir e depois em Cancelar, o almoço continua na lista e o total continua em R$ 100.\"
+660	story/rota_startup/st_16_codificacao.rpy:89	{i}Você roda os dois. Vermelho e vermelho. Justo: a função ainda nem existe.{/i}
+661	story/rota_startup/st_16_codificacao.rpy:96	Tenho duas versões aqui. Antes de eu rodar, me dá um palpite.
+662	story/rota_startup/st_16_codificacao.rpy:102	Sem escolher, fica a antiga, que é a que tá no meu PR. Dá pra trocar depois.
+663	story/rota_startup/st_16_codificacao.rpy:103	Na versão antiga, o erro tá na hora de remover: ela tira da lista e só depois pergunta.
+664	story/rota_startup/st_16_codificacao.rpy:104	Agora tenta você. Abre a confirmação e cancela. Depois confirma, tenta desfazer e compara os resultados desses casos na versão candidata.
+665	story/rota_startup/st_16_codificacao.rpy:107	Reler a pergunta da aula antes de abrir a bancada.
+666	story/rota_startup/st_16_codificacao.rpy:109	Na margem da folha você lê: “A tela diz que cancelou. O que a lista e o total da Bia mostram?”
+667	story/rota_startup/st_16_codificacao.rpy:111	Na margem da folha você lê: “O que acontece com o almoço e com o total quando eu comparo a lista antes e depois de cancelar?”
+668	story/rota_startup/st_16_codificacao.rpy:112	Abrir a bancada.
+669	story/rota_startup/st_16_codificacao.rpy:139	{i}Aos poucos, a exclusão toma forma. Pouco depois do meio-dia, o teste de confirmar fica verde. O de cancelar continua vermelho, e você escreve isso no PR: esperar a resposta fica para depois.{/i}
+670	story/rota_startup/st_16_codificacao.rpy:141	{i}Aos poucos, a exclusão toma forma. Primeiro o caminho de confirmar, depois o de cancelar. Pouco depois do meio-dia, os dois testes ficam verdes.{/i}
+671	story/rota_startup/st_16_codificacao.rpy:142	{i}O valor segue em centavos, como Otávio pediu na semana da arquitetura: 10000 menos 2000 dá 8000. Nenhum centavo some no caminho.{/i}
+672	story/rota_startup/st_16_codificacao.rpy:143	{i}O PR fecha com quatro arquivos e menos de cem linhas: a função, a caixa de confirmação, os testes e o texto do botão.{/i}
+673	story/rota_startup/st_16_codificacao.rpy:151	{i}Depois do almoço, a luz entra pelas janelas em arco. Davi gira a cadeira na sua direção.{/i}
+674	story/rota_startup/st_16_codificacao.rpy:163	{i}Você abre o diff. São seis arquivos, e a lógica do id está clara. Até que uma linha chama sua atenção:{/i}
+675	story/rota_startup/st_16_codificacao.rpy:164	log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)
+676	story/rota_startup/st_16_codificacao.rpy:165	{i}Você procura nos testes. Só tem um: o celular envia o lançamento uma vez, e o servidor guarda um gasto.{/i}
+677	story/rota_startup/st_16_codificacao.rpy:174	No PR do Davi
+678	story/rota_startup/st_16_codificacao.rpy:174	log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTeste: um envio, um gasto guardado.
+679	story/rota_startup/st_16_codificacao.rpy:176	Que comentário você deixa no PR do Davi?
+680	story/rota_startup/st_16_codificacao.rpy:179	No log, descrição e valor. No teste, dois gastos.
+681	story/rota_startup/st_16_codificacao.rpy:182	Sem o e-mail, o log ainda conta onde a Bia almoça e quanto ela gasta.
+682	story/rota_startup/st_16_codificacao.rpy:183	E dois gastos são dois almoços de verdade. Isso o servidor já sabe guardar.
+683	story/rota_startup/st_16_codificacao.rpy:185	No log, e-mail e estado. No teste, um envio que não chega.
+684	story/rota_startup/st_16_codificacao.rpy:190	Com o e-mail ali, qualquer um da equipe sabe de quem é cada linha.
+685	story/rota_startup/st_16_codificacao.rpy:191	Um envio só não testa o reenvio. No túnel da Bia, chegaram os dois.
+686	story/rota_startup/st_16_codificacao.rpy:193	No log, id e estado. No teste, um envio repetido.
+687	story/rota_startup/st_16_codificacao.rpy:193	O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.
+688	story/rota_startup/st_16_codificacao.rpy:196	O Davi lê isso e já sabe o que tirar do log e o que testar. Dá vontade de mandar emoldurar esse comentário.
+689	story/rota_startup/st_16_codificacao.rpy:206	Antes de pôr qualquer coisa no log, pensa se você mostraria aquilo pra Bia. Se não mostraria, deixa de fora.
+690	story/rota_startup/st_16_codificacao.rpy:209	{i}Mais tarde, chega uma notificação: Davi revisou o seu PR.{/i}
+691	story/rota_startup/st_16_codificacao.rpy:215	E eu vi que você explicou na descrição por que o teste tá vermelho. Eu aprovo, mas ele fica ali, me olhando.
+692	story/rota_startup/st_16_codificacao.rpy:217	Como você responde ao review do Davi?
+693	story/rota_startup/st_16_codificacao.rpy:220	\"Valeu, ajustei o nome.\"
+694	story/rota_startup/st_16_codificacao.rpy:223	Fechou! Aprovado.
+695	story/rota_startup/st_16_codificacao.rpy:225	Explico por que escolhi o nome e pergunto o que ele acha.
+696	story/rota_startup/st_16_codificacao.rpy:227	{i}Você responde que a função decide entre excluir e manter o gasto. Com o nome excluirGasto(), quem lê pensaria que ela sempre exclui.{/i}
+697	story/rota_startup/st_16_codificacao.rpy:231	Ajusto sem responder.
+698	story/rota_startup/st_16_codificacao.rpy:235	\"Ajustei. E lembrei do clube: no leitor de tela, a lixeira dizia só 'botão'.\"
+699	story/rota_startup/st_16_codificacao.rpy:240	Põe o nome e o valor no rótulo: \"Excluir Almoço, R$ 20\". Aprovado com louvor.
+700	story/rota_startup/st_16_codificacao.rpy:251	Antes de mandar os dois PRs pra Lorena, vem cá comigo. A gente sempre dá uma conferida nesse quadro primeiro.
+701	story/rota_startup/st_16_codificacao.rpy:257	Bem visto! Faltou um teste pra esse critério. Vamos fazer um cartão pra Lorena escrever o teste semana que vem, quando for montar o plano.
+702	story/rota_startup/st_16_codificacao.rpy:273	Me passa os dois PRs, que eu trouxe o celular perfeito pra isso.
+703	story/rota_startup/st_16_codificacao.rpy:274	{i}Ela tira da bolsa um Android de entrada, com a tela trincada no canto e pouca memória.{/i}
+704	story/rota_startup/st_16_codificacao.rpy:293	{i}As luminárias acendem sobre a mesa longa. Lorena testa em silêncio e anota cada passo no tablet.{/i}
+705	story/rota_startup/st_16_codificacao.rpy:299	{i}O papel do seu brinde continua no notebook, já com uma mancha de café num canto.{/i}
+706	story/rota_startup/st_16_codificacao.rpy:301	Eu falei que ia imprimir.
+707	story/rota_startup/st_16_codificacao.rpy:303	Esse eu não deixo ninguém tirar daí.
+708	story/rota_startup/st_16_codificacao.rpy:311	Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço sumiu do mesmo jeito.
+709	story/rota_startup/st_16_codificacao.rpy:316	O resto passou. Pus no relatório que quem cancela perde o gasto, com o passo a passo.
+710	story/rota_startup/st_16_codificacao.rpy:318	E o leitor de tela fala \"Excluir Almoço, R$ 20\". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber.
+711	story/rota_startup/st_16_codificacao.rpy:327	Isso o teste de vocês já tinha avisado de manhã. Tá escrito, então não é surpresa. Mas continua sendo defeito.
+712	story/rota_startup/st_16_codificacao.rpy:329	Os testes da manhã já tinham pegado o cancelamento antes de chegar na Lorena. Sobrou tempo até pra eu errar o meu log.
+713	story/rota_startup/st_16_codificacao.rpy:334	E olha que ninguém precisou virar a noite! Com os testes e um PR pequeno assim, deu tempo até de revisar tudo.
+714	story/rota_startup/st_16_codificacao.rpy:359	{i}Em casa, você deixa a mochila na cadeira e abre o beta no celular.{/i}
+715	story/rota_startup/st_16_codificacao.rpy:360	{i}Você lembra do lanche de R$ 7 que apareceu duas vezes quando o sinal voltou. Agora tem um teste no PR para conferir isso.{/i}
+716	story/rota_startup/st_16_codificacao.rpy:365	{i}Os dois recibos da cozinha ainda estão na sua cabeça. Você abre os contatos da equipe. Quem costuma dividir as contas de casa pelo celular?{/i}
+717	story/rota_startup/st_16_codificacao.rpy:387	No túnel
+718	story/rota_startup/st_16_codificacao.rpy:387	A Bia lançou um almoço.\nO celular enviou duas vezes.
+719	story/rota_startup/st_16_codificacao.rpy:392	Cada envio chega no servidor com um código. Depois do túnel, o que você quer encontrar lá?
+720	story/rota_startup/st_16_codificacao.rpy:393	Códigos A7 e A7, um gasto.
+721	story/rota_startup/st_16_codificacao.rpy:393	Os dois envios são do mesmo almoço, então levam o mesmo código. O servidor reconhece a repetição e guarda um gasto só.
+722	story/rota_startup/st_16_codificacao.rpy:396	Então é esse o teste que falta. E no log, id e estado do envio já bastam pra gente achar o erro.
+723	story/rota_startup/st_16_codificacao.rpy:397	Códigos A7 e A7, dois gastos.
+724	story/rota_startup/st_16_codificacao.rpy:400	O código é o mesmo, e o servidor guardou duas vezes. É o almoço dobrado de novo.
+725	story/rota_startup/st_16_codificacao.rpy:402	Códigos A7 e B2, dois gastos.
+726	story/rota_startup/st_16_codificacao.rpy:405	Com dois códigos diferentes, o servidor entende que são dois almoços. Ela almoçou uma vez.
+727	story/rota_startup/st_16_codificacao.rpy:411	Vai por partes. Quantas vezes ela almoçou? Depois compara os códigos.
+728	story/rota_startup/st_16_codificacao.rpy:418	Aos mil, e aos que vão continuar usando.
+729	story/rota_startup/st_16_codificacao.rpy:418	Ao time que me recebeu tão bem.
+730	story/rota_startup/st_16_codificacao.rpy:418	Ao próximo bug que a gente vai achar antes do usuário.
+731	story/rota_startup/st_16b_duas_noites.rpy:23	Boa tarde, pessoal! Para tudo rapidinho, que eu preciso mostrar uma coisa. Eu programei!
+732	story/rota_startup/st_16b_duas_noites.rpy:31	{i}Otávio põe a caneca na mesa, bem devagar.{/i}
+733	story/rota_startup/st_16b_duas_noites.rpy:32	Você programou.
+734	story/rota_startup/st_16b_duas_noites.rpy:40	Pô, isso eu não sabia. A gente nunca perguntou.
+735	story/rota_startup/st_16b_duas_noites.rpy:50	Vinícius vira a tela para você.
+736	story/rota_startup/st_16b_duas_noites.rpy:52	Ia, sim. Eu também ficaria abrindo o banco toda hora
+737	story/rota_startup/st_16b_duas_noites.rpy:54	Antes eu ia querer saber o que ele faz com o meu telefone
+738	story/rota_startup/st_16b_duas_noites.rpy:59	Como assim, vendo?
+739	story/rota_startup/st_16b_duas_noites.rpy:60	Aqui, ó. O dela e o de todo mundo. É só apertar em \"Quem se inscreveu\".
+740	story/rota_startup/st_16b_duas_noites.rpy:71	{i}Vinícius olha o número no alto da tela. São duzentos e doze inscritos.{/i}
+741	story/rota_startup/st_16b_duas_noites.rpy:98	Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda.
+742	story/rota_startup/st_16b_duas_noites.rpy:100	{i}A IA põe a senha em um minuto. A página inicial agora pede senha.{/i}
+743	story/rota_startup/st_16b_duas_noites.rpy:106	Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois.
+744	story/rota_startup/st_16b_duas_noites.rpy:114	Tirar do ar, ver na hospedagem quem abriu a lista e chamar a Tainá.
+745	story/rota_startup/st_16b_duas_noites.rpy:114	Primeiro, a lista para de ficar exposta. Depois é preciso saber o que aconteceu enquanto ela esteve aberta, sem apagar o que ajuda a descobrir. E quem decide sobre os dados das pessoas precisa estar na conversa.
+746	story/rota_startup/st_16b_duas_noites.rpy:121	Já passei por isso com uma planilha. Primeiro eu vi como cortar o acesso. Depois fui ver o que guardar pra entender o que tinha acontecido e quem eu precisava avisar.
+747	story/rota_startup/st_16b_duas_noites.rpy:122	O que você responde a Otávio?
+748	story/rota_startup/st_16b_duas_noites.rpy:124	Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá.
+749	story/rota_startup/st_16b_duas_noites.rpy:129	{i}Davi tira o app do ar. No lugar fica um recado curto: \"Voltamos quando estiver pronto. Dúvidas, fale com o Vinícius\", com o telefone dele.{/i}
+750	story/rota_startup/st_16b_duas_noites.rpy:164	A ideia. O aviso entra na lista de pedidos e é refeito com teste e com alguém que leia o código.
+751	story/rota_startup/st_16b_duas_noites.rpy:164	O protótipo já mostrou que o problema existe. Para ir ao ar com dado de verdade, alguém precisa entender o código, testar e responder por ele. Pode ser com ajuda de IA.
+752	story/rota_startup/st_16b_duas_noites.rpy:167	O código. Vai para o GranaGo, e vocês revisam só a parte dos telefones.
+753	story/rota_startup/st_16b_duas_noites.rpy:173	Nada. E fica combinado que só quem programa usa IA para criar app.
+754	story/rota_startup/st_16b_duas_noites.rpy:182	O que você responde a Davi?
+755	story/rota_startup/st_16b_duas_noites.rpy:184	Alguém leu, testou e responde pelo código. O aviso da bolsa pode ser refeito assim, mais para a frente.
+756	story/rota_startup/st_16b_duas_noites.rpy:205	Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis.
+757	story/rota_startup/st_16b_duas_noites.rpy:206	E conta também o que ainda falta descobrir. O Otávio tá olhando os acessos.
+758	story/rota_startup/st_16b_duas_noites.rpy:210	Eu assino. Fui eu que pedi o telefone delas.
+759	story/rota_startup/st_16b_duas_noites.rpy:214	{i}Na lista de pedidos, você lê: \"Aviso da bolsa. 212 inscrições no protótipo\".{/i}
+760	story/rota_startup/st_16b_duas_noites.rpy:216	{i}Antes das seis, a mensagem sai para as 212 pessoas. O resto da sexta é só responder.{/i}
+761	story/rota_startup/st_16b_duas_noites.rpy:223	(mensagem) Onze acessos. Nove são nossos.
+762	story/rota_startup/st_17_testes_seguranca.rpy:14	{i}Semana 7, quarta-feira. Falta uma semana para o começo do semestre. No quadro Kanban, a coluna \"Revisão\" está cheia e a \"Fazendo\" quase vazia.{/i}
+763	story/rota_startup/st_17_testes_seguranca.rpy:23	{i}Lorena já está na mesa longa, com o tablet apoiado numa pilha de livros e três celulares de teste em fila. Otávio, na ponta, lê alguma coisa com a caneca na mão.{/i}
+764	story/rota_startup/st_17_testes_seguranca.rpy:29	{i}Você conta à [NOME_ST_QUALIDADE] como era ser o robô da [NOME_YASMIN]. Ela escrevia BOTA e você tinha que descobrir onde deixar o pote de lápis.{/i}
+765	story/rota_startup/st_17_testes_seguranca.rpy:30	Oxe, eu tenho um desses aqui! Tá escrito ‘confere o total’. Se eu não botar o valor que eu espero, qualquer número serve.
+766	story/rota_startup/st_17_testes_seguranca.rpy:35	Anotei o que falta na sua bancada de exclusão. Tem que rodar os três casos nessa versão antes de dizer que passou. Os testes do PR ficam à parte.
+767	story/rota_startup/st_17_testes_seguranca.rpy:37	E tá escrito no plano: na versão que vai pra loja, quem cancela ainda perde o gasto. Consertar isso ficou pra depois.
+768	story/rota_startup/st_17_testes_seguranca.rpy:41	{i}Ela vira o tablet. Na tela, um triângulo dividido em três faixas.{/i}
+769	story/rota_startup/st_17_testes_seguranca.rpy:48	O teste de carga é seu. Quarta que vem o semestre começa, e eu fiz a conta com o Otávio: num dia comum são três mil lançamentos. Na quarta, a gente espera trinta mil.
+770	story/rota_startup/st_17_testes_seguranca.rpy:54	Meta da lista
+771	story/rota_startup/st_17_testes_seguranca.rpy:54	Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço.
+772	story/rota_startup/st_17_testes_seguranca.rpy:56	A meta quer dizer o seguinte: de cada cem vezes que alguém abre a lista, só cinco podem passar de dois segundos. E isso num celular baratinho, no 4G.
+773	story/rota_startup/st_17_testes_seguranca.rpy:57	Como montar o teste de carga?
+774	story/rota_startup/st_17_testes_seguranca.rpy:60	Trinta mil no dia, medindo o tempo.
+775	story/rota_startup/st_17_testes_seguranca.rpy:65	Espalhado, o banco nem sente. O problema é todo mundo chegar na mesma hora.
+776	story/rota_startup/st_17_testes_seguranca.rpy:68	Trinta mil no almoço, medindo o tempo.
+777	story/rota_startup/st_17_testes_seguranca.rpy:68	O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.
+778	story/rota_startup/st_17_testes_seguranca.rpy:71	Isso! A gente simula a quantidade que espera receber bem na hora do almoço. E com a meta dá pra conferir o resultado sem ficar discutindo se foi rápido ou devagar.
+779	story/rota_startup/st_17_testes_seguranca.rpy:74	Três mil por hora, contando os erros.
+780	story/rota_startup/st_17_testes_seguranca.rpy:77	Três mil a gente já recebe num dia comum. E se a lista ficar lenta sem dar erro, esse teste nem percebe.
+781	story/rota_startup/st_17_testes_seguranca.rpy:88	{i}O teste roda enquanto vocês seguem com a lista. Às 10h40, no meio do almoço simulado, o gráfico do banco encosta no teto.{/i}
+782	story/rota_startup/st_17_testes_seguranca.rpy:106	A importação bancária ainda é só um protótipo, fica de fora da 1.0. Mesmo assim, antes de programar, eu já quero saber onde a gente vai guardar a chave de acesso.
+783	story/rota_startup/st_17_testes_seguranca.rpy:114	O acordo com a Bia
+784	story/rota_startup/st_17_testes_seguranca.rpy:114	A senha do banco fica com ela. O token do aplicativo só abre o extrato, e só pelo tempo combinado.
+785	story/rota_startup/st_17_testes_seguranca.rpy:116	Onde guardar o token de acesso da importação bancária?
+786	story/rota_startup/st_17_testes_seguranca.rpy:119	Na área de chaves do sistema.
+787	story/rota_startup/st_17_testes_seguranca.rpy:122	Num arquivo de texto do aplicativo.
+788	story/rota_startup/st_17_testes_seguranca.rpy:125	Esse arquivo é texto comum, sem proteção nenhuma. Se alguém ler uma cópia dele, pode ver o extrato da Bia.
+789	story/rota_startup/st_17_testes_seguranca.rpy:127	No nosso servidor, com a senha dela.
+790	story/rota_startup/st_17_testes_seguranca.rpy:130	Aí a gente teria que pedir a senha. O Open Finance existe justamente pra ninguém precisar dela.
+791	story/rota_startup/st_17_testes_seguranca.rpy:136	Isso. Essa área é o cofre do celular, feito pra guardar chave. E, se a Bia perder o aparelho, ela revoga no banco, e a chave não abre mais nada.
+792	story/rota_startup/st_17_testes_seguranca.rpy:141	{i}Seu celular vibra. É a Bia.{/i}
+793	story/rota_startup/st_17_testes_seguranca.rpy:155	O que acontece quando a Bia apaga a conta?
+794	story/rota_startup/st_17_testes_seguranca.rpy:158	Apagar a conta e os dados financeiros no prazo do RNF02, revogar os consentimentos que houver, guardar só o que a lei exige e explicar isso à Bia.
+795	story/rota_startup/st_17_testes_seguranca.rpy:158	Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.
+796	story/rota_startup/st_17_testes_seguranca.rpy:163	Desativar a conta da Bia e continuar usando os gastos dela para medir como o pessoal usa o aplicativo.
+797	story/rota_startup/st_17_testes_seguranca.rpy:169	Apagar a conta e os gastos só do celular da Bia, onde ela abre o aplicativo para conferir o total do mês.
+798	story/rota_startup/st_17_testes_seguranca.rpy:179	Como fica a exclusão de conta?
+799	story/rota_startup/st_17_testes_seguranca.rpy:182	Apago nos dois lugares, revogo o consentimento, se houver, e confirmo para a Bia.
+800	story/rota_startup/st_17_testes_seguranca.rpy:187	Somem, sim. A conta e os gastos são apagados em até 15 dias, e qualquer autorização de banco é cancelada junto. O app vai mostrar isso antes de você confirmar.
+801	story/rota_startup/st_17_testes_seguranca.rpy:217	{i}O teste de carga, agora no volume do almoço, acaba de terminar: o banco chega ao limite de conexões. Otávio anota o ajuste na fila da semana que vem.{/i}
+802	story/rota_startup/st_17_testes_seguranca.rpy:218	{i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, confere o total.{/i}
+803	story/rota_startup/st_17_testes_seguranca.rpy:220	{i}Às 15h20, ela para.{/i}
+804	story/rota_startup/st_17_testes_seguranca.rpy:230	{i}Você manda uma mensagem pro [NOME_ST_MOBILE] contando o que aconteceu com o total.{/i}
+805	story/rota_startup/st_17_testes_seguranca.rpy:231	A Lorena achou um erro: o gasto entra na lista, mas o total só muda depois de fechar e abrir o app
+806	story/rota_startup/st_17_testes_seguranca.rpy:234	(mensagem) pô, eu vi isso no domingo. vc até perguntou. eu botei a culpa no túnel
+807	story/rota_startup/st_17_testes_seguranca.rpy:236	(mensagem) pô, eu vi isso no sábado. vc até perguntou. eu botei a culpa no túnel
+808	story/rota_startup/st_17_testes_seguranca.rpy:238	{i}Você vira a tela pra [NOME_ST_QUALIDADE] ler.{/i}
+809	story/rota_startup/st_17_testes_seguranca.rpy:239	Ele viu? Primeiro eu brigo com o túnel, segundo eu brigo com ele.
+810	story/rota_startup/st_17_testes_seguranca.rpy:240	Como você ataca o bug do modo avião?
+811	story/rota_startup/st_17_testes_seguranca.rpy:243	Peço à Lorena para reproduzirmos juntos.
+812	story/rota_startup/st_17_testes_seguranca.rpy:247	{i}Na terceira tentativa vocês veem o padrão: a sincronização termina, mas a tela do total não fica sabendo. Ela só calcula quando abre.{/i}
+813	story/rota_startup/st_17_testes_seguranca.rpy:248	{i}Você faz o total recalcular quando a sincronização termina e escreve um teste para esse caminho. Às 18h, o bandejão aparece e o total sobe na hora.{/i}
+814	story/rota_startup/st_17_testes_seguranca.rpy:252	Peço ao Otávio para olhar os logs da sincronização comigo.
+815	story/rota_startup/st_17_testes_seguranca.rpy:257	{i}Os logs mostram que o gasto chega ao servidor e volta confirmado. O problema está no celular: a tela do total não escuta o fim da sincronização.{/i}
+816	story/rota_startup/st_17_testes_seguranca.rpy:258	{i}Você faz o total recalcular nesse momento e escreve um teste para esse caminho. Às 18h, o bug está corrigido.{/i}
+817	story/rota_startup/st_17_testes_seguranca.rpy:262	Tento resolver por conta própria até tarde.
+818	story/rota_startup/st_17_testes_seguranca.rpy:263	{i}Você mergulha no código. Lorena vai embora às 18h, Otávio logo depois. A luz laranja some das janelas.{/i}
+819	story/rota_startup/st_17_testes_seguranca.rpy:267	ficou até tarde sozinho
+820	story/rota_startup/st_17_testes_seguranca.rpy:271	{i}Às 20h, o bug continua lá. Debaixo da sua caneca tem um post-it da Lorena: “Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz junto”.{/i}
+821	story/rota_startup/st_17_testes_seguranca.rpy:277	(mensagem) Ainda aí? Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz o erro junto.
+822	story/rota_startup/st_17_testes_seguranca.rpy:281	{i}Você fecha o notebook e pega a mochila. O bug fica para amanhã, agora com companhia.{/i}
+823	story/rota_startup/st_17_testes_seguranca.rpy:284	Rodar o teste que você pediu na semana passada
+824	story/rota_startup/st_17_testes_seguranca.rpy:286	{i}A Lorena tinha acabado de escrever o teste do C4. Ele falha em três segundos, sempre no mesmo passo: a sincronização termina e a tela do total não fica sabendo.{/i}
+825	story/rota_startup/st_17_testes_seguranca.rpy:287	{i}Às 16h, o total sobe na hora e o teste fica verde. Ele fica no conjunto de testes de vez.{/i}
+826	story/rota_startup/st_17_testes_seguranca.rpy:291	Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail
+827	story/rota_startup/st_17_testes_seguranca.rpy:297	{i}Você faz o total recalcular nesse momento e escreve um teste para esse caminho. Enquanto isso, Otávio abre o relatório de falhas do app.{/i}
+828	story/rota_startup/st_17_testes_seguranca.rpy:300	{i}Às 18h, o bug está corrigido e o relatório de falhas passa a mandar só o tipo do erro e a versão do app.{/i}
+829	story/rota_startup/st_17_testes_seguranca.rpy:317	{i}Em casa, você pensa na pergunta da Bia. Uma frase curta, de quem só quer ter certeza.{/i}
+830	story/rota_startup/st_17_testes_seguranca.rpy:318	{i}Na faculdade, você estudou a LGPD para uma prova. Hoje precisou dela para responder a uma estudante que queria saber se os gastos somem mesmo.{/i}
+831	story/rota_startup/st_17_testes_seguranca.rpy:320	{i}Você abre o Papo para reler a resposta que mandou à [NOME_ST_ESTUDANTE]. Lá estão os quinze dias que ela vai contar para as amigas.{/i}
+832	story/rota_startup/st_17_testes_seguranca.rpy:359	{i}Tainá lê o texto da página e aprova. À tarde, com o post-it \"enviar hoje\" um dia atrasado no monitor, Davi envia a 1.0 para as lojas.{/i}
+833	story/rota_startup/st_17_testes_seguranca.rpy:361	{i}Tainá lê o texto da página e aprova. À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas.{/i}
+834	story/rota_startup/st_17_testes_seguranca.rpy:363	{i}Na quinta de manhã, Tainá lê o texto da página e aprova. À tarde, Davi envia a 1.0 para as lojas.{/i}
+835	story/rota_startup/st_17_testes_seguranca.rpy:372	Ensaio do teste
+836	story/rota_startup/st_17_testes_seguranca.rpy:372	Meta: 95 em cada 100 aberturas em até 2 segundos.\nNo almoço, com trinta mil: 92 em cada 100.\nNenhum erro.
+837	story/rota_startup/st_17_testes_seguranca.rpy:374	Bora montar do jeito da quarta: trinta mil, quase tudo no almoço, olhando o tempo da lista.
+838	story/rota_startup/st_17_testes_seguranca.rpy:378	Faz de conta que o resultado foi esse aqui. Quantas aberturas faltaram pra bater a meta?
+839	story/rota_startup/st_17_testes_seguranca.rpy:379	Cinco em cada cem.
+840	story/rota_startup/st_17_testes_seguranca.rpy:382	Cinco é a folga que a meta já dá. A pergunta é quanto faltou pra chegar nela.
+841	story/rota_startup/st_17_testes_seguranca.rpy:384	Três em cada cem.
+842	story/rota_startup/st_17_testes_seguranca.rpy:384	A meta pede 95 aberturas no prazo em cada 100, e o ensaio teve 92. Faltaram 3. A lista não cumpriu a meta, mesmo sem nenhum erro.
+843	story/rota_startup/st_17_testes_seguranca.rpy:386	Oito em cada cem.
+844	story/rota_startup/st_17_testes_seguranca.rpy:389	Oito passaram dos dois segundos, é verdade. Mas a meta não pede cem em cem.
+845	story/rota_startup/st_17_testes_seguranca.rpy:391	Três. Então não passou, mesmo sem dar erro nenhum. O teste de verdade roda à tarde, depois dos outros.
+846	story/rota_startup/st_17_testes_seguranca.rpy:396	Põe os dois números lado a lado: o que a meta pede e o que o ensaio deu.
+847	story/rota_startup/st_17_testes_seguranca.rpy:405	Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso.
+848	story/rota_startup/st_17_testes_seguranca.rpy:409	O celular tá com outra pessoa, e o token ainda tá guardado nele. O que acontece quando o app pedir o extrato?
+849	story/rota_startup/st_17_testes_seguranca.rpy:410	O banco entrega até o prazo vencer.
+850	story/rota_startup/st_17_testes_seguranca.rpy:413	O prazo é o máximo que ela deixou. Ela pode encerrar antes.
+851	story/rota_startup/st_17_testes_seguranca.rpy:415	O banco pede a senha, e o app envia.
+852	story/rota_startup/st_17_testes_seguranca.rpy:418	Que senha? O app nunca teve a senha dela. Essa ficou com a Bia.
+853	story/rota_startup/st_17_testes_seguranca.rpy:420	O banco recusa a consulta ao extrato.
+854	story/rota_startup/st_17_testes_seguranca.rpy:420	Revogar encerra a autorização no banco. O token pode continuar guardado no celular, mas deixa de abrir o extrato.
+855	story/rota_startup/st_17_testes_seguranca.rpy:426	Olha a última coisa que ela fez, lá no banco. O extrato mora lá, não no celular.
+856	story/rota_startup/st_18_lancamento.rpy:14	{i}Semana 8, segunda-feira. A última.{/i}
+857	story/rota_startup/st_18_lancamento.rpy:15	{i}Alguém pendurou uma folha no quadro Kanban, escrita à mão com caneta coral: \"1.0\". Embaixo, a palavra \"quarta\", sublinhada duas vezes.{/i}
+858	story/rota_startup/st_18_lancamento.rpy:40	Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre.
+859	story/rota_startup/st_18_lancamento.rpy:43	Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?
+860	story/rota_startup/st_18_lancamento.rpy:45	Os cadastros do dia começarem a subir.
+861	story/rota_startup/st_18_lancamento.rpy:48	Com calouro chegando, cadastro sobe de qualquer jeito. E ele não mostra se a lista ficou lenta no almoço.
+862	story/rota_startup/st_18_lancamento.rpy:50	A terça inteira passar sem falhas.
+863	story/rota_startup/st_18_lancamento.rpy:53	Terça ainda não tem calouro. Em 2009 também tava tudo calmo quando eu publiquei, numa sexta, às seis da tarde. Às sete, o sistema caiu.
+864	story/rota_startup/st_18_lancamento.rpy:55	O almoço de quarta passar sem lentidão.
+865	story/rota_startup/st_18_lancamento.rpy:55	O almoço de quarta é o primeiro pico com os calouros. Aumentar só depois dele, olhando falhas e tempo da lista, deixa a equipe parar antes que mais gente receba o problema.
+866	story/rota_startup/st_18_lancamento.rpy:70	Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%% e fica assim até passar o almoço de quarta. Se tiver tudo certo, a gente aumenta, sem mandar versão nova.
+867	story/rota_startup/st_18_lancamento.rpy:73	{i}Às 11h, chega o primeiro e-mail: a loja da Apple aprovou a 1.0.{/i}
+868	story/rota_startup/st_18_lancamento.rpy:75	{i}Às 11h20, o segundo. A loja do Google pede uma coisa antes de aprovar: o caminho para excluir a conta precisa estar dentro do app.{/i}
+869	story/rota_startup/st_18_lancamento.rpy:92	Mando o passo a passo com as telas. Às vezes o revisor só não achou.
+870	story/rota_startup/st_18_lancamento.rpy:94	{i}Às 16h, a loja do Google aprova. Às 17h, a 1.0 começa a sair e a exclusão nova é ligada para 10%% de quem já atualizou.{/i}
+871	story/rota_startup/st_18_lancamento.rpy:99	{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo. A 1.0 começa a sair logo depois, com a exclusão nova ligada para 10%% de quem atualiza.{/i}
+872	story/rota_startup/st_18_lancamento.rpy:104	{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}
+873	story/rota_startup/st_18_lancamento.rpy:113	{i}Quarta-feira, meio-dia. Primeiro dia do semestre.{/i}
+874	story/rota_startup/st_18_lancamento.rpy:118	{i}No painel, a linha de cadastros faz uma curva para cima perto do almoço. Em uma hora, chegam oito vezes mais cadastros do que num dia comum.{/i}
+875	story/rota_startup/st_18_lancamento.rpy:133	{i}Às 12h40 o pico passa, e ninguém precisou fazer nada. É a melhor coisa que pode acontecer num pico.{/i}
+876	story/rota_startup/st_18_lancamento.rpy:137	{i}Às 12h15, o tempo de abertura da lista sobe de 2 para 6 segundos.{/i}
+877	story/rota_startup/st_18_lancamento.rpy:142	{i}Otávio aplica o limite de conexões nas funções. Vinte minutos depois, a lista volta a abrir em 1,6 segundo.{/i}
+878	story/rota_startup/st_18_lancamento.rpy:147	pico do semestre sem o ajuste
+879	story/rota_startup/st_18_lancamento.rpy:170	{i}Quarta à noite. Em casa, você deixa a roupa de amanhã em cima da cadeira.{/i}
+880	story/rota_startup/st_18_lancamento.rpy:188	{i}O auditório é pequeno, e as cadeiras ainda vão sendo ocupadas. No telão, a logo da aceleradora. Perto do palco, gente de fundo de investimento com caderno no colo.{/i}
+881	story/rota_startup/st_18_lancamento.rpy:190	{i}Bia aceitou contar a história dela no palco e encontra vocês na entrada do auditório.{/i}
+882	story/rota_startup/st_18_lancamento.rpy:197	A Claire veio! Falei que hoje era o lançamento, e ela perguntou o que vocês iam jogar longe.
+883	story/rota_startup/st_18_lancamento.rpy:207	Antes do pitch, quem você ajuda?
+884	story/rota_startup/st_18_lancamento.rpy:210	Ensaio a fala da Bia com a Tainá.
+885	story/rota_startup/st_18_lancamento.rpy:218	Confiro o painel de métricas com o Otávio.
+886	story/rota_startup/st_18_lancamento.rpy:223	{i}Vocês conferem os números um por um. Batem.{/i}
+887	story/rota_startup/st_18_lancamento.rpy:225	Testo o celular da demo com o Davi.
+888	story/rota_startup/st_18_lancamento.rpy:230	Trocadilho de palco: esse app não dá branco, dá saldo.
+889	story/rota_startup/st_18_lancamento.rpy:232	Reviso com a Lorena se os slides têm contraste e legenda.
+890	story/rota_startup/st_18_lancamento.rpy:239	Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré
+891	story/rota_startup/st_18_lancamento.rpy:262	{i}As luzes baixam. Vinícius sobe ao palco.{/i}
+892	story/rota_startup/st_18_lancamento.rpy:285	{i}É a métrica que vocês combinaram na semana 5, no aquário. Na plateia, alguém anota.{/i}
+893	story/rota_startup/st_18_lancamento.rpy:288	{i}Na primeira fila, uma investidora levanta a mão: \"E os calouros que entraram ontem?\"{/i}
+894	story/rota_startup/st_18_lancamento.rpy:290	{i}A investidora fecha o caderno e sorri. Vinícius nem olha para o slide.{/i}
+895	story/rota_startup/st_18_lancamento.rpy:320	Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só.
+896	story/rota_startup/st_18_lancamento.rpy:322	Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e tiraram o botão do ar no mesmo dia. Eu prefiro assim!
+897	story/rota_startup/st_18_lancamento.rpy:324	O botão de apagar ainda não tá bom. Eu liguei ontem, e eles sabem. Por enquanto, eu anoto no papel.
+898	story/rota_startup/st_18_lancamento.rpy:326	Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e à noite já tava arrumado!
+899	story/rota_startup/st_18_lancamento.rpy:335	nenhum módulo demonstrado
+900	story/rota_startup/st_18_lancamento.rpy:344	A Lorena me contou que, lá na bancada de vocês, ainda falta conferir uma coisa. Obrigada por deixar claro que isso é separado do app que eu uso todo dia.
+901	story/rota_startup/st_18_lancamento.rpy:355	{i}O auditório aplaude. Davi bate palma mais alto que todo mundo.{/i}
+902	story/rota_startup/st_18_lancamento.rpy:368	{i}Depois das apresentações, o projetor se apaga e as luzes voltam. A equipe se junta perto do palco, entre copos de café e crachás pendurados.{/i}
+903	story/rota_startup/st_18_lancamento.rpy:379	A gente achou uma falha crítica na demo. Tem uma hora em que o app perde um lançamento ou muda o que tava lá. Vamos corrigir isso primeiro e aí a gente testa tudo de novo.
+904	story/rota_startup/st_18_lancamento.rpy:394	No relatório eu vou pôr só o que a gente conseguiu mostrar nos ensaios, tá? Pode ter coisa que você estudou na aula ou que até já saiu no app e que a gente não chegou a testar aqui.
+905	story/rota_startup/st_18_lancamento.rpy:440	Nas férias você vem almoçar com a gente, combinado? Ainda falta descobrir quem é que traz aquele bolo de cenoura.
+906	story/rota_startup/st_18_lancamento.rpy:459	{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}
+907	story/rota_startup/st_18_lancamento.rpy:461	{i}Você abre um dos gastos. Ainda não dá para apagar. No caderno, ao lado do nome da [NOME_ST_ESTUDANTE], você escreve “avisar quando voltar”.{/i}
+908	story/rota_startup/st_18_lancamento.rpy:463	{i}A exclusão continua com uma pessoa em cada dez. Você deixa uma pergunta no caderno para a equipe de suporte. Mais alguém teve o mesmo problema que a [NOME_ST_ESTUDANTE]?{/i}
+909	story/rota_startup/st_18_lancamento.rpy:465	{i}A exclusão já chegou a todo mundo. Você se lembra dos dois celulares da [NOME_ST_QUALIDADE] de manhã e das três vezes que ela repetiu o mesmo teste em cada um.{/i}
+910	story/rota_startup/st_18_lancamento.rpy:469	{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}
+911	story/rota_startup/st_18_lancamento.rpy:471	{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}
+912	story/rota_startup/st_18_lancamento.rpy:472	{i}Você abre as notas daquela noite e encontra a hora exata, 19h40, ao lado dos dois toques em Salvar. Foi com essa anotação que o [NOME_ST_TECHLEAD] achou os dois pedidos no servidor.{/i}
+913	story/rota_startup/st_18_lancamento.rpy:475	{i}O celular vibra de novo. Dessa vez é o grupo da equipe. Você ainda tem tempo de responder antes de dormir.{/i}
+914	story/rota_startup/st_18_lancamento.rpy:481	{i}Fim da Semana 8.{/i}
+915	story/rota_startup/st_18_lancamento.rpy:498	Sozinho, vinte e quatro vezes. Alguém vai ter que escolher uma.
+916	story/rota_startup/st_18_lancamento.rpy:506	{i}[NOME_ST_CEO] apoia o celular na cadeira da primeira fila, aperta o botão e corre.{/i}
+917	story/rota_startup/st_18_lancamento.rpy:510	Deixar que [NOME_ST_MENTORA] escolha
+918	story/rota_startup/st_18_lancamento.rpy:530	Faz de conta que já é quarta, meio-dia. Tá ligada pra 10%%, e a lista dessa gente ficou lenta. O que você faz primeiro?
+919	story/rota_startup/st_18_lancamento.rpy:531	Desligo a exclusão nova até achar a causa.
+920	story/rota_startup/st_18_lancamento.rpy:531	Desligar a novidade é o que dá para fazer na hora, sem esperar a loja. Com a lista de volta, a equipe procura a causa.
+921	story/rota_startup/st_18_lancamento.rpy:533	Mantenho os 10% até a próxima medição.
+922	story/rota_startup/st_18_lancamento.rpy:536	Até lá é gente parada na fila, com a bandeja na mão, esperando a lista abrir.
+923	story/rota_startup/st_18_lancamento.rpy:538	Mando uma correção e espero a loja aprovar.
+924	story/rota_startup/st_18_lancamento.rpy:541	A loja pode levar dias, mano. E não dá pra dar F5 no celular de ninguém.
+925	story/rota_startup/st_18_lancamento.rpy:547	Olha o papel. Tem uma coisa que a gente consegue fazer sem depender da loja.
+926	story/rota_startup/st_aviso.rpy:11	Se alguém ligar falando da bolsa, não é a gente.
+927	story/rota_startup/st_aviso.rpy:11	Seu telefone ficou visível de quarta à noite até hoje à tarde.
+928	story/rota_startup/st_aviso.rpy:11	Encontramos uma instabilidade e já resolvemos.
+929	story/rota_startup/st_aviso.rpy:18	Você deixou seu nome e seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. Hoje nós descobrimos que qualquer pessoa com o link conseguia ver essa lista desde quarta à noite. À tarde fechamos o acesso e tiramos o aplicativo do ar.
+930	story/rota_startup/st_aviso.rpy:18	Quem viu a lista pode ligar fingindo que é da GranaGo. O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento.
+931	story/rota_startup/st_aviso.rpy:18	Ainda não sabemos se alguém copiou a lista. O Otávio está conferindo os acessos, e a gente escreve de novo quando terminar.
+932	story/rota_startup/st_aviso.rpy:18	Dúvidas: responda a esta mensagem.\nVinícius, GranaGo
+933	story/rota_startup/st_aviso.rpy:23	Aviso para as 212 pessoas
+934	story/rota_startup/st_aviso.rpy:23	Sexta, semana 6
+935	story/rota_startup/st_aviso.rpy:23	Enviado antes das 18h
+936	story/rota_startup/st_aviso.rpy:23	Rascunho para assinar
+937	story/rota_startup/st_aviso.rpy:27	Já ligaram para uma pessoa em nosso nome, falando da bolsa. Se ligarem para você, desligue. Nós não ligamos.
+938	story/rota_startup/st_aviso.rpy:27	Na quinta de manhã, a lista de telefones foi aberta duas vezes por alguém de fora. Não sabemos quem foi, nem se a lista foi copiada.
+939	story/rota_startup/st_aviso.rpy:31	O acesso está fechado desde a tarde de sexta.\n\nDúvidas: responda a esta mensagem.\nVinícius, GranaGo
+940	story/rota_startup/st_aviso.rpy:32	Segundo aviso para as 212 pessoas
+941	story/rota_startup/st_aviso.rpy:32	Quarta, semana 7
+942	story/rota_startup/st_aviso.rpy:44	O resto eu já escrevi. Só não consigo começar. Como é que se começa um negócio desses?
+943	story/rota_startup/st_aviso.rpy:47	Qual é a primeira frase?
+944	story/rota_startup/st_aviso.rpy:49	“Se alguém ligar falando da bolsa, não é a gente.”
+945	story/rota_startup/st_aviso.rpy:51	Começa pelo que a pessoa pode fazer agora. Gostei.
+946	story/rota_startup/st_aviso.rpy:52	“Seu telefone ficou visível de quarta à noite até hoje à tarde.”
+947	story/rota_startup/st_aviso.rpy:54	Dói de ler. Então deve ser essa mesmo.
+948	story/rota_startup/st_aviso.rpy:55	“Encontramos uma instabilidade e já resolvemos.”
+949	story/rota_startup/st_aviso.rpy:57	Se fosse o seu telefone, você entendia?
+950	story/rota_startup/st_aviso.rpy:59	Trocar a primeira frase.
+951	story/rota_startup/st_aviso.rpy:61	Deixar essa e contar tudo logo embaixo.
+952	story/rota_startup/st_aviso.rpy:62	Então o segundo parágrafo tem que explicar sem enrolar.
+953	story/rota_startup/st_aviso.rpy:74	(mensagem) Ah, e ligaram hoje cedo pra Rayane, que mora comigo e também tava na lista. \"Aqui é da GranaGo, é sobre a bolsa.\"
+954	story/rota_startup/st_aviso.rpy:76	(mensagem) Ela falou \"vocês avisaram que não ligam\" e desligou na cara. Tô orgulhosa.
+955	story/rota_startup/st_aviso.rpy:78	(mensagem) Ela desconfiou, mas ficou na dúvida. Me ligou antes de responder.
+956	story/rota_startup/st_aviso.rpy:80	(mensagem) Ela já tinha falado o nome do banco quando estranhou. Desligou a tempo.
+957	story/rota_startup/st_aviso.rpy:81	(mensagem) Pode contar pros outros, ela deixou. Só não põe o nome dela.
+958	story/rota_startup/st_aviso.rpy:84	Terminei de olhar os acessos. Aqueles dois que não eram nossos vieram do mesmo lugar, na quinta de manhã.
+959	story/rota_startup/st_aviso.rpy:85	Não sei dizer quem abriu a lista. Mas agora eu posso confirmar que alguém de fora abriu.
+960	story/rota_startup/st_aviso.rpy:89	(mensagem) Então vou escrever pra elas de novo. Comecei com \"nosso sistema\", mas apaguei. Se fosse comigo, eu ia querer saber o que aconteceu com o meu telefone.
+961	story/rota_startup/st_aviso.rpy:91	(mensagem) O que vem primeiro?
+962	story/rota_startup/st_aviso.rpy:92	“Já ligaram em nosso nome. Desligue.”
+963	story/rota_startup/st_aviso.rpy:94	(mensagem) Isso. Quem ler uma linha só já sabe o que fazer.
+964	story/rota_startup/st_aviso.rpy:95	“Alguém de fora abriu a lista.”
+965	story/rota_startup/st_aviso.rpy:97	(mensagem) Justo. Foi o que mais me perguntaram, e eu não vou esconder no meio.
+966	story/rota_startup/st_aviso.rpy:99	{i}Minutos depois, o segundo aviso sai para as 212 pessoas. Vinícius passa o almoço respondendo uma por uma.{/i}
+967	story/rota_startup/st_bastao.rpy:4	Teste sem internet. O almoço duplicava quando o sinal caía.
+968	story/rota_startup/st_bastao.rpy:4	Aplique a correção antes do pico do meio-dia.
+969	story/rota_startup/st_bastao.rpy:4	Espere trinta dias para dizer se os calouros voltaram.
+970	story/rota_startup/st_bastao.rpy:4	Peça para a Bia contar um dia. Opinião ela dá por educação.
+971	story/rota_startup/st_bastao.rpy:11	Passou pelo túnel com o teste aberto. Deu um lançamento só.
+972	story/rota_startup/st_bastao.rpy:11	Ficou a tarde toda atrás de um gasto repetido. Só repetia sem internet.
+973	story/rota_startup/st_bastao.rpy:11	Aplicou o ajuste às dez. Meio-dia passou e ninguém reparou.
+974	story/rota_startup/st_bastao.rpy:11	Deixou o ajuste para depois do almoço. A lista ficou lenta uns vinte minutos.
+975	story/rota_startup/st_bastao.rpy:11	Perguntaram se os calouros voltaram. Respondeu “em trinta dias”, sem tremer.
+976	story/rota_startup/st_bastao.rpy:11	Comemorou os calouros na primeira semana. O Otávio pediu para esperar trinta dias.
+977	story/rota_startup/st_bastao.rpy:11	Pediu para a Bia contar o último dia ruim. Saiu com duas folhas anotadas.
+978	story/rota_startup/st_bastao.rpy:11	Perguntou à Bia se ela gostava da tela. Ela disse que sim, né. Vão conversar de novo.
+979	story/rota_startup/st_bastao.rpy:40	{i}Vocês passam no casarão para guardar o celular da demo. A sua mesa já está quase vazia.{/i}
+980	story/rota_startup/st_bastao.rpy:41	Segunda tem gente nova nessa cadeira. Quer deixar um papel no monitor? Cabem dois avisos.
+981	story/rota_startup/st_bastao.rpy:43	Deixar dois avisos.
+982	story/rota_startup/st_bastao.rpy:51	{i}Você cola o papel no canto do monitor. A fita segura de primeira.{/i}
+983	story/rota_startup/st_bastao.rpy:52	Ficou bom. Quem chega lê o de cima antes.
+984	story/rota_startup/st_bastao.rpy:54	Então fica sem papel. Eu conto de boca o que eu lembrar.
+985	story/rota_startup/st_bastao.rpy:55	Prefiro que a pessoa descubra do jeito dela.
+986	story/rota_startup/st_bastao.rpy:56	Também funciona. Foi assim que você aprendeu metade.
+987	story/rota_startup/st_bia_texto.rpy:12	Bia corrigiu o bandejão de R$ 45,00 para R$ 4,50. O valor mudou na lista, e o total continuou em R$ 105,00.
+988	story/rota_startup/st_bia_texto.rpy:43	Vi que você completou! Vou testar com o bandejão e te conto.
+989	story/rota_startup/st_bia_texto.rpy:43	Recebi! Vou testar com o bandejão e te conto.
+990	story/rota_startup/st_bia_texto.rpy:43	Viu? Isso só apareceu quando ela usou. Comigo também é assim.
+991	story/rota_startup/st_bia_texto.rpy:48	Li de novo e ainda não sei se o meu texto responde isso.
+992	story/rota_startup/st_bia_texto.rpy:48	Tranquilo! Eu também fiquei um tempão olhando. Se acontecer de novo, eu te mando.
+993	story/rota_startup/st_bia_texto.rpy:48	Dizer que não sabe também ajuda. O caso fica guardado no notebook.
+994	story/rota_startup/st_bia_texto.rpy:52	O meu texto ainda não fala do total.
+995	story/rota_startup/st_bia_texto.rpy:52	Tá certo! Quando você escrever, me manda que eu testo com o bandejão.
+996	story/rota_startup/st_bia_texto.rpy:52	Bom você ter visto. O caso fica guardado no notebook.
+997	story/rota_startup/st_bia_texto.rpy:55	Entendi. Vou fazer a conta com essa frase do lado e te digo se deu pra usar.
+998	story/rota_startup/st_bia_texto.rpy:55	Boa. Deixa ela testar. Se não servir, ela conta.
+999	story/rota_startup/st_bia_texto.rpy:72	Você não escreveu nesta semana.
+1000	story/rota_startup/st_bia_texto.rpy:76	Você deixou o caso guardado.
+1001	story/rota_startup/st_bia_texto.rpy:78	Você ainda não sabe se o texto responde ao caso.
+1002	story/rota_startup/st_bia_texto.rpy:80	Você viu que nenhuma frase fala do total.
+1003	story/rota_startup/st_bia_texto.rpy:82	Você manteve o texto. A frase que responde à Bia:
+1004	story/rota_startup/st_bia_texto.rpy:83	Semana 3\n{antigo}\n\nSemana 5, depois do caso da Bia\n{novo}\n\nO caso\n{caso}
+1005	story/rota_startup/st_bia_texto.rpy:85	Meu requisito e o caso da Bia
+1006	story/rota_startup/st_bia_texto.rpy:85	Conversa com a Bia
+1007	story/rota_startup/st_bia_texto.rpy:85	Duas versões guardadas
+1008	story/rota_startup/st_bia_texto.rpy:85	Caso guardado
+1009	story/rota_startup/st_bia_texto.rpy:99	A Bia mandou um caso sobre corrigir gasto, e a nossa regra ainda tá no rascunho.
+1010	story/rota_startup/st_bia_texto.rpy:101	A Bia mandou um caso sobre corrigir gasto. A gente ainda não tem essa regra escrita.
+1011	story/rota_startup/st_bia_texto.rpy:103	Quer escrever agora?
+1012	story/rota_startup/st_bia_texto.rpy:104	Escrevo agora, com o caso dela do lado.
+1013	story/rota_startup/st_bia_texto.rpy:106	Hoje não. Guarda o caso no notebook.
+1014	story/rota_startup/st_bia_texto.rpy:108	Pronto, guardei no notebook. Depois você vê com calma.
+1015	story/rota_startup/st_bia_texto.rpy:112	Égua, a Tainá me mostrou a regra que você escreveu!
+1016	story/rota_startup/st_bia_texto.rpy:112	Hoje corrigi o bandejão no rascunho do Davi, de 45 pra 4,50. O valor mudou, mas o total continuou em 105.
+1017	story/rota_startup/st_bia_texto.rpy:112	A sua regra fala disso?
+1018	story/rota_startup/st_bia_texto.rpy:115	Eu disse que levava o seu texto. Ela leu e voltou com um caso.
+1019	story/rota_startup/st_bia_texto.rpy:115	Ver o caso ao lado do meu texto
+1020	story/rota_startup/st_bia_texto.rpy:115	Deixar guardado
+1021	story/rota_startup/st_bia_texto.rpy:120	Tá bom. O caso fica no notebook, junto com o seu texto.
+1022	story/rota_startup/st_bia_texto.rpy:141	Sem problema. O caso fica guardado no notebook.
+1023	story/rota_startup/st_bia_texto.rpy:169	Nenhuma frase fala do total.
+1024	story/rota_startup/st_bia_texto.rpy:169	Não sei ainda.
+1025	story/rota_startup/st_bia_texto.rpy:174	A sua regra fala do total?
+1026	story/rota_startup/st_bia_texto.rpy:175	Marque a frase que responde à Bia.
+1027	story/rota_startup/st_bia_texto.rpy:199	Marcada: 
+1028	story/rota_startup/st_bia_texto.rpy:216	Completar o texto
+1029	story/rota_startup/st_bia_texto.rpy:217	Responder à Bia assim
+1030	story/rota_startup/st_bia_texto.rpy:226	O jogo não corrige o seu texto. Ele guarda o que você concluir.
+1031	story/rota_startup/st_bia_texto.rpy:228	Então falta uma parte. Você pode completar agora.
+1032	story/rota_startup/st_bia_texto.rpy:230	A Bia mandou mais uma coisa: a conta que ela fez, no pé da tela. Olha de novo o seu texto com essa conta do lado.
+1033	story/rota_startup/st_bia_texto.rpy:231	Leia de novo com o caso ao lado: por essa frase, a Bia saberia o que esperar do total?
+1034	story/rota_startup/st_bia_texto.rpy:234	Celular da Bia
+1035	story/rota_startup/st_bia_texto.rpy:242	corrigido, era R$ 45,00
+1036	story/rota_startup/st_bia_texto.rpy:242	sebo do campus
+1037	story/rota_startup/st_bia_texto.rpy:242	Transporte
+1038	story/rota_startup/st_bia_texto.rpy:242	ônibus
+1039	story/rota_startup/st_bia_texto.rpy:257	Conta da Bia
+1040	story/rota_startup/st_bia_texto.rpy:268	Ao confirmar a correção, ...
+1041	story/rota_startup/st_bia_texto.rpy:278	Completar o requisito
+1042	story/rota_startup/st_bia_texto.rpy:278	Escrever o requisito
+1043	story/rota_startup/st_bia_texto.rpy:279	Escrito na semana 3
+1044	story/rota_startup/st_bia_texto.rpy:279	O caso da Bia
+1045	story/rota_startup/st_bia_texto.rpy:302	O que falta dizer sobre o total?
+1046	story/rota_startup/st_bia_texto.rpy:333	Tab sai do campo. Para guardar, use o botão ou Ctrl + Enter.
+1047	story/rota_startup/st_bia_texto.rpy:338	Voltar ao caso
+1048	story/rota_startup/st_bia_texto.rpy:341	Guardar e responder à Bia
+1049	story/rota_startup/st_leitura.rpy:13	Celular da Bia. Ela tocou em Cancelar ao excluir Almoço, R$ 20.
+1050	story/rota_startup/st_letra.rpy:6	toque no gasto.
+1051	story/rota_startup/st_letra.rpy:6	toque na lixeira ao lado do gasto.
+1052	story/rota_startup/st_letra.rpy:6	(não falar do recibo repetido)
+1053	story/rota_startup/st_letra.rpy:6	Se o mesmo recibo aparecer duas vezes, escolha o de baixo.
+1054	story/rota_startup/st_letra.rpy:6	(parar por aqui)
+1055	story/rota_startup/st_letra.rpy:6	Depois, confirme em Excluir.
+1056	story/rota_startup/st_letra.rpy:29	Para apagar um gasto,
+1057	story/rota_startup/st_letra.rpy:37	Toquei no almoço de baixo e ele ficou marcado, bonito. Tá, e agora eu faço o quê? Aqui não diz.
+1058	story/rota_startup/st_letra.rpy:38	Toquei no gasto e ele ficou marcado, bonito. Tá, e agora eu faço o quê? Aqui não diz.
+1059	story/rota_startup/st_letra.rpy:40	Achei a lixeira! Só que o almoço repetido tem duas, e a frase não diz qual. Tô com o dedo parado aqui.
+1060	story/rota_startup/st_letra.rpy:42	Toquei na de baixo e ele perguntou se eu quero mesmo apagar. E agora? Sua frase acabou aqui, vou esperar.
+1061	story/rota_startup/st_letra.rpy:43	Apagou o de baixo. Oitenta reais, certinho! E olha que eu li com o celular numa mão e a outra segurando a barra.
+1062	story/rota_startup/st_letra.rpy:57	Cópia com a ajuda
+1063	story/rota_startup/st_letra.rpy:62	Como apagar um gasto
+1064	story/rota_startup/st_letra.rpy:62	Ajuda do GranaGo, semana 8
+1065	story/rota_startup/st_letra.rpy:62	Lida pela Bia no ponto de ônibus
+1066	story/rota_startup/st_letra.rpy:78	O botão continua desligado. Vamos aproveitar a cópia de teste pra ver se a ajuda explica como apagar um gasto?
+1067	story/rota_startup/st_letra.rpy:80	Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto.
+1068	story/rota_startup/st_letra.rpy:81	A Bia vai ler no ponto de ônibus, com uma mão. Ela me prometeu fazer só o que estiver escrito.
+1069	story/rota_startup/st_letra.rpy:88	Mandei na cópia de teste. À noite ela te mostra.
+1070	story/rota_startup/st_letra.rpy:100	Ah, e chegou a cópia com a sua ajuda! Eu vou fazer só o que tá escrito, hein? Nem uma vírgula a mais.
+1071	story/rota_startup/st_letra.rpy:115	Essa eu consigo explicar pra minha mãe. Pode publicar!
+1072	story/rota_startup/st_letra.rpy:117	Deixa assim que eu completo pra Tainá: escrevo embaixo onde eu parei. Amanhã ela arruma.
+1073	story/rota_startup/st_letra.rpy:138	E o recibo repetido?
+1074	story/rota_startup/st_letra.rpy:138	E quando o app perguntar?
+1075	story/rota_startup/st_letra.rpy:151	Mandar para a Bia
+1076	story/rota_startup/st_letra.rpy:166	Sua frase
+1077	story/rota_startup/st_letra.rpy:177	Ei, quem toca sou eu! Você escreve, eu obedeço.
+1078	story/rota_startup/st_letra.rpy:177	Deixar assim
+1079	story/rota_startup/st_letra.rpy:177	Trocar um pedaço
+1080	story/rota_startup/st_plantao.rpy:8	Desligar o botão Excluir e avisar a Bia.
+1081	story/rota_startup/st_plantao.rpy:8	Corrigir no mesmo dia e repetir os testes.
+1082	story/rota_startup/st_plantao.rpy:8	Esperar mais relatos, com o botão ligado para 1 em cada 10 pessoas.
+1083	story/rota_startup/st_plantao.rpy:28	O botão Excluir foi desligado depois da ligação da Bia. O resto da 1.0 continua no ar.
+1084	story/rota_startup/st_plantao.rpy:28	Ainda não dá para apagar um gasto.
+1085	story/rota_startup/st_plantao.rpy:34	Almoço das 12h40
+1086	story/rota_startup/st_plantao.rpy:34	Almoço das 12h41
+1087	story/rota_startup/st_plantao.rpy:35	Cancelar mantém o gasto, e a pergunta diz a hora de cada almoço.
+1088	story/rota_startup/st_plantao.rpy:35	Dois gastos iguais no mesmo minuto ainda ficam com o mesmo nome.
+1089	story/rota_startup/st_plantao.rpy:35	A Lorena ainda repete os passos da Bia nesta versão.
+1090	story/rota_startup/st_plantao.rpy:54	Gastos da Bia · cópia
+1091	story/rota_startup/st_plantao.rpy:83	Você viu o problema acontecer.
+1092	story/rota_startup/st_plantao.rpy:83	O gasto saiu da lista assim que a pergunta abriu, e cancelar não trouxe de volta. O total foi de R$ 100 para R$ 80.
+1093	story/rota_startup/st_plantao.rpy:84	Cancelar funciona: o almoço ficou. O que falta é dizer qual almoço, porque os dois aparecem iguais na pergunta.
+1094	story/rota_startup/st_plantao.rpy:86	Não foi isso que a Bia fez.
+1095	story/rota_startup/st_plantao.rpy:86	Reponha os gastos, toque na lixeira do segundo almoço e cancele.
+1096	story/rota_startup/st_plantao.rpy:88	A pergunta abriu.
+1097	story/rota_startup/st_plantao.rpy:88	Olhe a lista e o total atrás dela. Depois faça o que a Bia fez: cancele.
+1098	story/rota_startup/st_plantao.rpy:89	Ainda não aconteceu nada.
+1099	story/rota_startup/st_plantao.rpy:89	Use o celular ao lado como a Bia usou. É uma cópia: os gastos dela não mudam.
+1100	story/rota_startup/st_plantao.rpy:95	O que foi publicado\nVersão {v}, para 1 em cada 10 pessoas.\n\nO que a Bia encontrou\n{achou}\n\nO que você decidiu\n{decidiu}
+1101	story/rota_startup/st_plantao.rpy:95	Cancelou a exclusão, e o gasto sumiu. O total foi de R$ 100,00 para R$ 80,00.
+1102	story/rota_startup/st_plantao.rpy:95	Dois almoços iguais, e a pergunta não dizia qual seria apagado.
+1103	story/rota_startup/st_plantao.rpy:99	Plantão da semana 8
+1104	story/rota_startup/st_plantao.rpy:99	Quarta, depois do pico
+1105	story/rota_startup/st_plantao.rpy:99	Escrito a partir do que você fez
+1106	story/rota_startup/st_plantao.rpy:119	(chamada) Oi! O botão de excluir chegou pra mim! Só que eu toquei, desisti, cancelei... e o almoço sumiu mesmo assim! O total caiu pra R$ 80.
+1107	story/rota_startup/st_plantao.rpy:121	(chamada) Oi! O botão de excluir chegou pra mim! Ele me perguntou se eu quero apagar o almoço. Mas eu tenho dois almoços de R$ 20. Qual dos dois é?
+1108	story/rota_startup/st_plantao.rpy:123	O que você diz à Bia?
+1109	story/rota_startup/st_plantao.rpy:125	Me conta passo a passo. Vou repetir aqui.
+1110	story/rota_startup/st_plantao.rpy:127	Você fez certo em ligar. Quantas pessoas já têm isso, Davi?
+1111	story/rota_startup/st_plantao.rpy:128	(chamada) Fico aqui na linha, tá? Tô na fila do bandejão mesmo.
+1112	story/rota_startup/st_plantao.rpy:138	(chamada) Toquei na lixeira do segundo almoço. Aí eu desisti e cancelei. Depois olhei a lista e o total.
+1113	story/rota_startup/st_plantao.rpy:155	Pô, é a versão antiga. Ela tira da lista e só depois pergunta.
+1114	story/rota_startup/st_plantao.rpy:157	Mano, o cancelar tá certinho. É a pergunta que não diz qual almoço.
+1115	story/rota_startup/st_plantao.rpy:158	Nove em cada dez pessoas ainda não receberam o botão. Dá pra desligar, e dá pra trocar sem passar pela loja: as duas versões e o texto da pergunta já tão no servidor.
+1116	story/rota_startup/st_plantao.rpy:160	E agora?
+1117	story/rota_startup/st_plantao.rpy:161	Desligar o botão Excluir hoje e avisar a Bia.
+1118	story/rota_startup/st_plantao.rpy:163	Pronto, desliguei. Agora ninguém mais corre o risco de perder um gasto assim. Só que, por enquanto, quem quiser apagar um gasto também não vai conseguir.
+1119	story/rota_startup/st_plantao.rpy:164	Eu escrevo pra Bia. Sem \"instabilidade\", pode deixar.
+1120	story/rota_startup/st_plantao.rpy:165	{i}Chega a resposta da [NOME_ST_ESTUDANTE]. Ela quer mostrar como ficou a lista no celular dela. Vocês combinam de se encontrar à noite no ponto de ônibus.{/i}
+1121	story/rota_startup/st_plantao.rpy:166	Corrigir hoje e repetir os mesmos testes.
+1122	story/rota_startup/st_plantao.rpy:168	Bora! Eu troco e a Lorena repete os passos da Bia. Os mesmos, na mesma ordem.
+1123	story/rota_startup/st_plantao.rpy:169	E segue em um pra dez até passar. Se passar tudo, amanhã cedo vai pra todo mundo.
+1124	story/rota_startup/st_plantao.rpy:170	{i}Você avisa à [NOME_ST_ESTUDANTE] que vai ter uma correção hoje. Ela quer testar no celular dela e combina de encontrar você à noite no ponto de ônibus.{/i}
+1125	story/rota_startup/st_plantao.rpy:171	Esperar mais relatos antes de mexer.
+1126	story/rota_startup/st_plantao.rpy:173	É uma escolha. Com uma ligação só, a gente não sabe se é ela ou se é todo mundo.
+1127	story/rota_startup/st_plantao.rpy:174	Eu fico de olho no suporte. Mas alguém avisa a Bia, né? Ela tá esperando na fila.
+1128	story/rota_startup/st_plantao.rpy:175	{i}Você avisa à [NOME_ST_ESTUDANTE] que o botão vai ficar ligado como está. Ela vai usar o caderno e mostrar a tela a você à noite, no ponto de ônibus.{/i}
+1129	story/rota_startup/st_plantao.rpy:192	{i}Sete e quarenta, no ponto de ônibus. A Bia chega com a mochila na frente e o celular já desbloqueado.{/i}
+1130	story/rota_startup/st_plantao.rpy:200	Amanhã eu subo naquele palco. Agora eu posso falar do botão de excluir também!
+1131	story/rota_startup/st_plantao.rpy:202	Prefiro sem botão do que com botão que me assusta. Amanhã eu conto isso no palco, posso?
+1132	story/rota_startup/st_plantao.rpy:205	Amanhã eu subo naquele palco. Se me perguntarem do botão, eu vou falar a verdade, tá?
+1133	story/rota_startup/st_plantao.rpy:222	{i}Quinta-feira, nove da manhã. Lorena chega com um celular em cada mão.{/i}
+1134	story/rota_startup/st_plantao.rpy:223	Repeti os passos da Bia três vezes, nos dois. Cancelei, e ficou tudo no lugar. Confirmei, e saiu só o que eu pedi.
+1135	story/rota_startup/st_plantao.rpy:225	Agora sim, vai pra todo mundo! São nove da manhã e a equipe inteira tá acordada pra acompanhar. Depois daquela sexta eu aprendi!
+1136	story/rota_startup/st_plantao.rpy:240	O botão de excluir sumiu daqui. O almoço que foi embora era o repetido, por sorte. Vocês me avisam quando o botão voltar?
+1137	story/rota_startup/st_plantao.rpy:241	O botão de excluir sumiu, mas os meus gastos estão certos. Vocês me avisam quando ele voltar?
+1138	story/rota_startup/st_plantao.rpy:245	Olha a lista atrás da pergunta. Eu nem respondi, e ele já saiu.
+1139	story/rota_startup/st_plantao.rpy:247	Foi bem assim que eu perdi o outro. Esse eu lanço de novo, pode deixar.
+1140	story/rota_startup/st_plantao.rpy:248	Continua igual por aqui, com um almoço a menos. Eu tô anotando no papel enquanto isso.
+1141	story/rota_startup/st_plantao.rpy:250	Viu? São dois almoços, e ele não diz qual é.
+1142	story/rota_startup/st_plantao.rpy:252	E agora, foi o certo? Não dá pra saber! Toca em Desfazer.
+1143	story/rota_startup/st_plantao.rpy:253	Continua igual por aqui. Pode testar. Eu tô anotando no papel enquanto isso.
+1144	story/rota_startup/st_plantao.rpy:256	Abriu a pergunta, e o gasto continua na lista, tá vendo? Agora cancela.
+1145	story/rota_startup/st_plantao.rpy:258	Olha aí, agora ele diz qual almoço é! Cancela, pra você ver.
+1146	story/rota_startup/st_plantao.rpy:259	Esse não é almoço, mas ele também diz direitinho qual é. Cancela.
+1147	story/rota_startup/st_plantao.rpy:261	Cancelou, e o gasto ficou. Brigada por terem mexido nisso hoje!
+1148	story/rota_startup/st_plantao.rpy:264	Esse eu queria mesmo apagar, era o repetido. E o total bateu!
+1149	story/rota_startup/st_plantao.rpy:266	Esse era o das 12h40, o primeiro. O repetido é o outro! Toca em Desfazer.
+1150	story/rota_startup/st_plantao.rpy:267	Opa, esse não era pra sair! Toca em Desfazer.
+1151	story/rota_startup/st_plantao.rpy:269	Voltou. Ufa!
+1152	story/rota_startup/st_plantao.rpy:271	Dessa vez eu cancelo, e o gasto fica. Testa aí: toca na lixeira e cancela.
+1153	story/rota_startup/st_plantao.rpy:272	Agora ele diz qual almoço é, com a hora. Testa aí: toca na lixeira e cancela.
+1154	story/rota_startup/st_plantao.rpy:280	Lançamento da 1.0
+1155	story/rota_startup/st_plantao.rpy:285	A versão {v} chegou a 1 em cada 10 pessoas
+1156	story/rota_startup/st_plantao.rpy:290	Quem ainda não recebeu continua como estava, sem o botão Excluir.
+1157	story/rota_startup/st_plantao.rpy:297	Bia · agora há pouco
+1158	story/rota_startup/st_plantao.rpy:298	“Cancelei, e o almoço sumiu mesmo assim.”
+1159	story/rota_startup/st_plantao.rpy:298	“Tenho dois almoços iguais. Qual ele vai apagar?”
+1160	story/rota_startup/st_plantao.rpy:299	Nenhum outro relato até agora.
+1161	story/rota_startup/st_plantao.rpy:300	Repetir o que a Bia fez
+1162	story/rota_startup/st_plantao.rpy:318	Tocou na lixeira do segundo almoço
+1163	story/rota_startup/st_plantao.rpy:318	Desistiu e cancelou
+1164	story/rota_startup/st_plantao.rpy:318	Olhou a lista e o total
+1165	story/rota_startup/st_plantao.rpy:329	O botão Decidir abre depois que você repetir os passos.
+1166	story/rota_startup/st_plantao.rpy:333	Repor os gastos
+1167	story/rota_startup/st_plantao.rpy:334	Decidir o que fazer
+1168	story/rota_startup/st_plantao.rpy:338	Repor
+1169	story/rota_startup/st_plantao.rpy:351	Devolver
+1170	story/rota_startup/st_rafa_cozinha.rpy:7	[NOME_NPC_ROOMMATE] pagou
+1171	story/rota_startup/st_rafa_cozinha.rpy:7	Você pagou
+1172	story/rota_startup/st_rafa_cozinha.rpy:41	Escolha o que foi.
+1173	story/rota_startup/st_rafa_cozinha.rpy:43	O valor precisa ser maior que zero.
+1174	story/rota_startup/st_rafa_cozinha.rpy:45	Esse gasto já está na lista.
+1175	story/rota_startup/st_rafa_cozinha.rpy:47	Confira: no recibo está {valor}.
+1176	story/rota_startup/st_rafa_cozinha.rpy:85	Abriu o GranaGo
+1177	story/rota_startup/st_rafa_cozinha.rpy:87	Lançou {nome}, {valor}
+1178	story/rota_startup/st_rafa_cozinha.rpy:89	Tocou em Excluir em {nome}, {valor}
+1179	story/rota_startup/st_rafa_cozinha.rpy:91	Tocou em Cancelar
+1180	story/rota_startup/st_rafa_cozinha.rpy:93	Confirmou a exclusão de {nome}
+1181	story/rota_startup/st_rafa_cozinha.rpy:95	Tocou em Desfazer
+1182	story/rota_startup/st_rafa_cozinha.rpy:96	O total foi de {antes} para {depois}
+1183	story/rota_startup/st_rafa_cozinha.rpy:114	Agora voltou, porque você lançou de novo. Mas ele sumiu sem ninguém mandar. Não quer contar isso pra alguém do trabalho?
+1184	story/rota_startup/st_rafa_cozinha.rpy:116	Ué, cadê o {nome}? Eu vi você cancelar!
+1185	story/rota_startup/st_rafa_cozinha.rpy:118	Não, pera. Foi 62 mesmo, tá aqui no recibo. Cancela!
+1186	story/rota_startup/st_rafa_cozinha.rpy:120	Esse não, o mercado! Cancela aí.
+1187	story/rota_startup/st_rafa_cozinha.rpy:122	Mercado, 62. Gás, 38. Os recibos tão aí na mesa.
+1188	story/rota_startup/st_rafa_cozinha.rpy:125	Cancelou e ficou tudo aí. Boa! Só que ele não diz que o mercado fui eu que paguei. Dá pra pôr isso?
+1189	story/rota_startup/st_rafa_cozinha.rpy:127	Era pra cancelar! Toca em Desfazer, ou lança de novo.
+1190	story/rota_startup/st_rafa_cozinha.rpy:129	Lançou os dois? Ih, acho que o mercado foi 60. Apaga ele, que a gente põe de novo.
+1191	story/rota_startup/st_rafa_cozinha.rpy:131	Falta um. Um fui eu que paguei, o outro foi você.
+1192	story/rota_startup/st_rafa_cozinha.rpy:132	São dois: o mercado, que fui eu, e o gás, que foi você.
+1193	story/rota_startup/st_rafa_cozinha.rpy:141	{i}Na cozinha, [NOME_NPC_ROOMMATE] separa dois recibos amassados do lado do fogão.{/i}
+1194	story/rota_startup/st_rafa_cozinha.rpy:142	Fiz o mercado e você pagou o gás. Lança aí no seu aplicativo, pra gente dividir?
+1195	story/rota_startup/st_rafa_cozinha.rpy:144	Boa. Vou abrir a cópia de teste.
+1196	story/rota_startup/st_rafa_cozinha.rpy:146	Hoje não. Divide na sua planilha?
+1197	story/rota_startup/st_rafa_cozinha.rpy:149	Beleza. A planilha nunca me deixou na mão. Só me deixou acordado.
+1198	story/rota_startup/st_rafa_cozinha.rpy:171	Você anotou tudo isso enquanto mexia?
+1199	story/rota_startup/st_rafa_cozinha.rpy:172	{i}O aplicativo anotou. Você só disse o que esperava. Amanhã, o Davi vê.{/i}
+1200	story/rota_startup/st_rafa_cozinha.rpy:174	Então por hoje vai na planilha mesmo. Você me deve doze reais.
+1201	story/rota_startup/st_rafa_cozinha.rpy:177	Tá vendo? Na planilha, se sumir, fui eu que apaguei.
+1202	story/rota_startup/st_rafa_cozinha.rpy:178	{i}Ele divide na planilha: cinquenta para cada um. Você deve doze reais.{/i}
+1203	story/rota_startup/st_rafa_cozinha.rpy:183	Paguei 62, você pagou 38. Dá cinquenta pra cada, então você me deve doze. Bateu com a planilha!
+1204	story/rota_startup/st_rafa_cozinha.rpy:185	{i}No caderno, você escreve o pedido dele: “mostrar quem pagou”. Não é defeito. É uma coisa que ninguém tinha perguntado.{/i}
+1205	story/rota_startup/st_rafa_cozinha.rpy:187	Deixa, eu fecho na planilha. Deu doze pra você me pagar.
+1206	story/rota_startup/st_rafa_cozinha.rpy:205	{i}Quarta-feira, nove e meia. Davi lê o seu relato de pé, com a mochila ainda nas costas.{/i}
+1207	story/rota_startup/st_rafa_cozinha.rpy:206	Problema marcado na República
+1208	story/rota_startup/st_rafa_cozinha.rpy:206	Esperava: 
+1209	story/rota_startup/st_rafa_cozinha.rpy:206	Sua resposta
+1210	story/rota_startup/st_rafa_cozinha.rpy:208	Mano, com os passos eu consigo repetir. Bora consertar?
+1211	story/rota_startup/st_rafa_cozinha.rpy:210	Bora. Primeiro repete igual, depois a gente mexe.
+1212	story/rota_startup/st_rafa_cozinha.rpy:211	Fechou. Eu toco, você olha o total.
+1213	story/rota_startup/st_rafa_cozinha.rpy:212	Mostra onde ele apaga antes da resposta.
+1214	story/rota_startup/st_rafa_cozinha.rpy:213	{i}Davi aponta uma linha: a função tira o gasto da lista na hora de abrir a pergunta. A resposta só chega depois.{/i}
+1215	story/rota_startup/st_rafa_cozinha.rpy:214	Tá aqui, ó. Agora roda, que eu quero ver isso acontecendo.
+1216	story/rota_startup/st_rafa_cozinha.rpy:222	Trocado! Agora ele só tira da lista depois que a pessoa confirma. Pus o seu relato no PR, com os passos e tudo.
+1217	story/rota_startup/st_rafa_cozinha.rpy:225	Então fica como tá. Deixo o seu relato preso no cartão, pra ninguém dizer que não sabia.
+1218	story/rota_startup/st_rafa_cozinha.rpy:246	Tá bom, vai. Talvez eu aposente a planilha. Talvez!
+1219	story/rota_startup/st_rafa_cozinha.rpy:248	Bateu com a planilha. Mas eu vou manter as duas até o fim do mês, tá?
+1220	story/rota_startup/st_rafa_cozinha.rpy:255	O gasto continuar na lista.
+1221	story/rota_startup/st_rafa_cozinha.rpy:255	O aplicativo avisar antes de apagar.
+1222	story/rota_startup/st_rafa_cozinha.rpy:255	Não sei dizer. Só achei estranho.
+1223	story/rota_startup/st_rafa_cozinha.rpy:273	Agora cancela. Vai, coragem.
+1224	story/rota_startup/st_rafa_cozinha.rpy:275	Cancelou e ficou!
+1225	story/rota_startup/st_rafa_cozinha.rpy:276	Paguei 62, você pagou 38. Dá cinquenta pra cada, então você me deve doze. Tenta apagar o mercado e desistir, igual ontem.
+1226	story/rota_startup/st_rafa_cozinha.rpy:310	Cópia de teste corrigida
+1227	story/rota_startup/st_rafa_cozinha.rpy:321	Marcar problema
+1228	story/rota_startup/st_rafa_cozinha.rpy:336	O que foi?
+1229	story/rota_startup/st_rafa_cozinha.rpy:356	Os dois últimos números são os centavos.
+1230	story/rota_startup/st_rafa_cozinha.rpy:382	Os passos foram guardados enquanto você usava o aplicativo.
+1231	story/rota_startup/st_rafa_cozinha.rpy:391	O que você esperava que acontecesse?
+1232	story/rota_startup/st_rafa_cozinha.rpy:407	Sair sem registrar
+1233	story/rota_startup/st_rafa_cozinha.rpy:408	Guardar para mostrar ao Davi
+1234	story/rota_startup/st_sabado.rpy:7	Danilo · Copa do Aterro
+1235	story/rota_startup/st_sabado.rpy:7	Acertar a página de inscrição com o Tomás e o Renato.
+1236	story/rota_startup/st_sabado.rpy:7	Se você não for: os três acertam sem você, e o Danilo conta depois.
+1237	story/rota_startup/st_sabado.rpy:7	Acertou a página da copa com Danilo, Tomás e Renato.
+1238	story/rota_startup/st_sabado.rpy:7	Passou no Aterro e saiu antes de a página ficar pronta.
+1239	story/rota_startup/st_sabado.rpy:7	A página ficou pronta com o botão “Enviar pedido”.
+1240	story/rota_startup/st_sabado.rpy:7	Guto · Cozinha da República
+1241	story/rota_startup/st_sabado.rpy:7	República, térreo
+1242	story/rota_startup/st_sabado.rpy:7	Cozinhar com a Lia. O Guto jura que é coisa pequena.
+1243	story/rota_startup/st_sabado.rpy:7	Se você não for: a Lia ajuda, e o Guto conta depois.
+1244	story/rota_startup/st_sabado.rpy:7	Cozinhou com Guto, Lia e {nome}.
+1245	story/rota_startup/st_sabado.rpy:7	Passou na cozinha e saiu antes de o jantar ficar pronto.
+1246	story/rota_startup/st_sabado.rpy:7	O jantar saiu para sete. A Lia salvou o arroz.
+1247	story/rota_startup/st_sabado.rpy:54	Você foi
+1248	story/rota_startup/st_sabado.rpy:56	Você ficou em casa
+1249	story/rota_startup/st_sabado.rpy:56	E descansou.
+1250	story/rota_startup/st_sabado.rpy:60	Sábado da semana 4
+1251	story/rota_startup/st_sabado.rpy:60	Aterro e República, 15h
+1252	story/rota_startup/st_sabado.rpy:60	O que você viveu e o que te contaram
+1253	story/rota_startup/st_sabado.rpy:79	{i}Sábado, onze e meia. [NOME_NPC_ROOMMATE] bate na porta aberta, de café na mão, com dois recados.{/i}
+1254	story/rota_startup/st_sabado.rpy:80	O Guto e a Lia, que usam a nossa cozinha, vão fazer uma comida às três. Ele perguntou se você ajuda.
+1255	story/rota_startup/st_sabado.rpy:81	E deixaram um papel na portaria. É de um tal de Danilo, da copa do Aterro. Tão procurando quem ajude com uma página. Às três também.
+1256	story/rota_startup/st_sabado.rpy:90	Vai lá. Eu fico de olho nas panelas. De longe.
+1257	story/rota_startup/st_sabado.rpy:92	Boa. Eu ponho o papel do Danilo de volta no mural, alguém pega.
+1258	story/rota_startup/st_sabado.rpy:94	Tá certo. Sábado também serve pra isso.
+1259	story/rota_startup/st_sabado.rpy:95	descansou no sábado
+1260	story/rota_startup/st_sabado.rpy:147	Enquanto isso, na República
+1261	story/rota_startup/st_sabado.rpy:150	Guto, isso aí não é arroz. É cimento.
+1262	story/rota_startup/st_sabado.rpy:151	É arroz de personalidade! Passa a água.
+1263	story/rota_startup/st_sabado.rpy:162	Enquanto isso, no Aterro
+1264	story/rota_startup/st_sabado.rpy:165	Ficou ‘Enviar pedido’. Pô, se o botão disser que tem vaga e aí não tiver, vão achar que é caô!
+1265	story/rota_startup/st_sabado.rpy:166	E eu nunca mais copio a mesma resposta dezoito vezes!
+1266	story/rota_startup/st_sabado.rpy:181	saiu torta pq eu tava segurando a panela com a outra mão 😂 Sobrou arroz e tem um prato com o seu nome
+1267	story/rota_startup/st_sabado.rpy:182	Áudio: a cozinha inteira rindo.
+1268	story/rota_startup/st_sabado.rpy:184	o Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta
+1269	story/rota_startup/st_sabado.rpy:185	Áudio: o Danilo rindo da própria foto.
+1270	story/rota_startup/st_sabado.rpy:187	{i}O celular vibra na cama. É o [NOME_NPC_ROOMMATE], com foto.{/i}
+1271	story/rota_startup/st_sabado.rpy:189	Abrir a foto.
+1272	story/rota_startup/st_sabado.rpy:194	Ver depois.
+1273	story/rota_startup/st_sabado.rpy:195	{i}A mensagem fica no Papo, com a foto do lado de fora.{/i}
+1274	story/rota_startup/st_sabado.rpy:206	{i}Domingo de manhã. Guto está na cozinha, com uma panela de molho desde ontem.{/i}
+1275	story/rota_startup/st_sabado.rpy:207	Você é do quarto do lado do [NOME_NPC_ROOMMATE], né? A Lia salvou o arroz ontem. Eu guardei um prato pra você, com o seu nome e tudo.
+1276	story/rota_startup/st_sabado.rpy:210	Que bom! Me conta como foi.
+1277	story/rota_startup/st_sabado.rpy:211	Eram pra ser três pessoas. Foram sete. Eu só convidei quatro, não sei explicar a conta.
+1278	story/rota_startup/st_sabado.rpy:212	Na próxima eu fico com as panelas.
+1279	story/rota_startup/st_sabado.rpy:213	Fechado! Na próxima eu fico só com o convite. Que é onde mora o perigo.
+1280	story/rota_startup/st_sabado.rpy:223	{i}À tarde, a chuva empurra você para o abrigo do Aterro. Um rapaz de prancheta acena. É o Danilo, o do papel.{/i}
+1281	story/rota_startup/st_sabado.rpy:224	Tu mora com o [NOME_NPC_ROOMMATE], né? Ele falou de tu. Ontem a página ficou pronta! Falta conferir com calma, e isso eu guardei pra semana que vem.
+1282	story/rota_startup/st_sabado.rpy:227	Quero. Me mostra como ficou.
+1283	story/rota_startup/st_sabado.rpy:229	Aí, ó: ‘Enviar pedido’. Do lado, ‘recebido ainda não é confirmado’. Semana que vem a gente tenta quebrar ela juntos.
+1284	story/rota_startup/st_sabado.rpy:230	Conta comigo na semana que vem.
+1285	story/rota_startup/st_sabado.rpy:232	Fechou! Leva água, que o Tomás esquece.
+1286	story/rota_startup/st_sabado.rpy:233	Não sei se vou conseguir.
+1287	story/rota_startup/st_sabado.rpy:234	Tranquilo. A gente confere do mesmo jeito, e a mesa continua ali.
+1288	story/rota_startup/st_sabado.rpy:265	Agenda · sábado da semana 4
+1289	story/rota_startup/st_sabado.rpy:266	Os dois começam às 15h. Só dá para ir a um. O outro acontece sem você.
+1290	story/rota_startup/st_sabado.rpy:290	Ficar em casa e descansar
+1291	story/rota_startup/st_sabado.rpy:291	Marque um dos dois
+1292	story/rota_startup/st_sabado.rpy:291	Ir ao Aterro com o Danilo
+1293	story/rota_startup/st_sabado.rpy:291	Cozinhar com o Guto
+1294	story/rota_startup/st_telas.rpy:37	Pode responder o que quiser. Mas espia o total ali em cima.
+1295	story/rota_startup/st_telas.rpy:39	E aí? Olha a lista e o total antes de me responder.
+1296	story/rota_startup/st_telas.rpy:41	Abriu, mas ainda não apagou. Procura mais um pouco.
+1297	story/rota_startup/st_telas.rpy:43	Vai lá. Dessa vez, guarda o total na cabeça antes de tocar em qualquer coisa.
+1298	story/rota_startup/st_telas.rpy:44	O almoço entrou duas vezes. Tenta apagar um deles e me diz o que achou estranho.
+1299	story/rota_startup/st_tunel.rpy:19	{i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi leva o celular da demo com as duas mãos, como quem carrega um bolo.{/i}
+1300	story/rota_startup/st_tunel.rpy:22	{i}No túnel, o sinal some. Você lança um café de R$ 5 e toca em Salvar. Quando a luz volta, aparece um café só.{/i}
+1301	story/rota_startup/st_tunel.rpy:25	\"Boa tarde, eu sou o Vinícius.\" Ou \"Boa tarde, meu nome é Vinícius\"? Gente, qual dos dois?
+1302	story/rota_startup/st_tunel.rpy:26	O que sair primeiro.
+1303	story/rota_startup/st_tunel.rpy:27	Pô. O túnel.
+1304	story/rota_startup/st_tunel.rpy:33	Oxe. Ninguém vai lançar nada?
+1305	story/rota_startup/st_tunel.rpy:34	Eu tô com as mãos ocupadas.
+1306	story/rota_startup/st_tunel.rpy:35	{i}Lorena olha para você.{/i}
+1307	story/rota_startup/st_tunel.rpy:36	E aí, vai arriscar um café?
+1308	story/rota_startup/st_tunel.rpy:43	Eu também ia.
+1309	story/rota_startup/st_tunel.rpy:45	{i}Você vira o celular para baixo. Dá para ouvir o ônibus inteiro rangendo.{/i}
+1310	story/rota_startup/st_tunel.rpy:49	{i}A tarde volta de uma vez pelas janelas. O celular vibra na sua mão.{/i}
+1311	story/rota_startup/st_tunel.rpy:57	Veja bem...
+1312	story/rota_startup/st_tunel.rpy:58	Não estraga.
+1313	story/rota_startup/st_tunel.rpy:60	Posso voltar a ficar nervoso?
+1314	story/rota_startup/st_tunel.rpy:61	Agora pode.
+1315	story/rota_startup/st_tunel.rpy:93	Sem sinal
+1316	story/rota_startup/st_tunel.rpy:96	Café, cinco reais. É só tocar em Salvar.
+1317	story/rota_startup/st_tunel.rpy:98	Parou no meio. Foi assim que começou, né?
+1318	story/rota_startup/st_tunel.rpy:98	Parou no meio. É bem aqui que a Bia tocava de novo.
+1319	story/rota_startup/st_tunel.rpy:98	Esperar
+1320	story/rota_startup/st_tunel.rpy:100	E aí?
+1321	story/rota_startup/st_tunel.rpy:100	Mostrar para a Lorena
+1322	story/rota_startup/st_tunel.rpy:117	R$ 5,00
+1323	story/rota_startup/st_tunel.rpy:118	Confirmado agora.
+1324	story/rota_startup/st_tunel.rpy:130	Enviando… sem confirmação ainda.
+1325	story/rota_startup/st_tunel.rpy:131	Tentar de novo

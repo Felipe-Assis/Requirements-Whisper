@@ -21,7 +21,6 @@
 - A primeira entrega inclui salvar o histórico automaticamente e calcular a escala HAD.
 - Começar a programação com a equipe.
 - O cadastro de pacientes já tem código.
-- Falta conferir o que acontece com a ficha se a rede cair.
 - Testar o sistema e revisar a segurança.
 - A [NOME_DOUTORA_2] testou a ficha com a rede caindo. Só o fim da última resposta não voltou.
 - A equipe terminou a semana de testes e segurança. (no lugar da anterior, para quem não passou pelo teste da rede)
@@ -96,3 +95,21 @@ Ficaram como estavam: “desenho de Joice”, a assinatura, e “O desenho é de
 - “uma mensagem da [NOME_JOICE]”, “Ouvir a mensagem da [NOME_JOICE]”, “Na sala da [NOME_JOICE]” e “Abrir o caderno da Joice” (`joice.rpy`)
 
 Nenhuma destas linhas está em `game/data/voz_cena.json`. As duas com tradução já tinham `id` fixo.
+
+## Terceira rodada de "Onde eu parei"
+
+- Falta testar com a médica o que acontece com a ficha se a rede cair. (no lugar de "Falta conferir o que acontece com a ficha se a rede cair.")
+
+Falas novas do painel, depois de 72 horas, com a semana já andando. Estão em `RETOMADA_VOLTA`, em `game/logic/retomada.rpy`, e **ainda não têm voz**:
+
+| Quem | Fala | ID de voz |
+|---|---|---|
+| Emily | Que bom te ver de novo! Se precisar lembrar de alguma coisa, suas anotações estão no notebook. | `semana_bc391dc4` |
+| Tainá | Oi! Que bom que você voltou. Se esqueceu de algum detalhe, dá uma olhada no seu notebook. | `semana_d8e28896` |
+| Valéria | Que bom ver você de novo. Antes de continuar, dê uma olhada nas suas anotações. | `semana_1bd2f45f` |
+
+Fala com voz publicada para regravar (não mudei as palavras):
+
+| Quem | Hoje | Sugestão |
+|---|---|---|
+| Valéria, abertura da semana 6, `semana_24afd18a`, `game/logic/agenda_semanal.rpy:47` | Vamos mexer no código do legado. Devagar e sem perder histórico. | Nesta semana vamos mexer na camada entre o Compasso e o SGC. Devagar e sem perder histórico. |

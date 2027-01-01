@@ -1,0 +1,939 @@
+﻿1	{i}Your phone buzzes on the table. It’s a message from [recado_nome].{/i}
+2	Talk to [NOME_SAUDE_NPC_IVO] before leaving
+3	Wrap up the observation here
+4	Listen to how [NOME_SAUDE_NPC_CELIA] finds the controls again
+5	Save the conversation for another day
+6	Go over the tasks with [NOME_ST_NPC_ITALO]
+7	{n} of 90 minutes. {consequencia}
+8	\n\nHow I took part: {modo}\nIdea I chose: {ideia}
+9	\nRevision observed: {n}.
+10	\nTest case: {caso}. Observed result: {resultado}.
+11	\nItems selected: {n}. Coverage checked: {cobertura} of {total} required items.
+12	Agree with the team on when to pick up “[uni_item]” again.
+13	Stick with the current plan.
+14	Confirm this week’s plans
+15	Decide later
+16	{i}You get to the study room with ninety minutes to spare. Someone left a pad of sticky notes by an open book. You haven’t decided whether to stay yet.{/i}
+17	{i}The yellow tab sticks out of the book. Whatever you decide to do tonight, you know where to pick up next time.{/i}
+18	{i}You missed the session you booked. The absence stays on your calendar. You can set up another time when you next talk.{/i}
+19	{i}Your evening on campus comes to an end and you head home.{/i}
+20	{n} min available · ends at {hora}
+21	{i}You close your notebook, get a drink of water and rest for an hour.{/i}
+22	Watch [cinema_titulo]
+23	Catch this screening another time
+24	Watch Maré de Estrelas
+25	Check how the print fits the screen with Celina
+26	Just carry on with the projection booth tour
+27	{i}The screen goes dark. That’s where the print they got ends.{/i}
+28	Deal. We’ll keep it that way for Maré de Estrelas and the alternate screenings.
+29	Rita’s stays intact. That’s the cut she put together and approved.
+30	{i}On the second monitor, Wednesday’s test run log sits open beside the test plan.{/i}
+31	Go ahead and fill up your water bottle. Just keep the drawings on this side of the table, away from the water.
+32	Remind me about [pl_titulo!t]
+33	Continue without a reminder
+34	{i}You have some free time now. Check the map to see who’s where and what you can do there. Check how long each activity takes, too. You won’t have time for everything.{/i}
+35	{i}Helping someone, observing and studying all take energy. Rest when you need to recharge. You can learn everything the internship requires even if you skip all these activities.{/i}
+36	{i}It’s been a tough week. You have less free time today.{/i}
+37	{i}In the test run, tapping the duplicate lunch doesn’t open anything. The app shows a medal and lunch still counts twice toward the total.{/i}
+38	{i}In the test run, the duplicate lunch disappears the moment you tap Delete. No confirmation, no undo.{/i}
+39	{i}In the test run, the app asks before deleting. The entry disappears, but the total stays at R$ 100.00.{/i}
+40	You pick up the draft saved on your laptop. Edit the fields and press the button to continue.
+41	Write in your own words. Keep it short if you like. You’ll review the draft yourself afterward.
+42	Draft saved with your confirmation. The game can’t judge what you meant. The next step would be to review it with your team and the person who made the request.
+43	Draft saved as pending. There’s an empty field or one of the four points still needs checking.
+44	{i}The “Get a hint” button is still right there. It suggests one way forward and explains why. The choice is yours.{/i}
+45	Stay at the study room table
+46	Go to the lab bench · within the same 60 min
+47	Go back to the bench where the reminder disappeared · within the same 60 min
+48	Study in the usual room · 45 min
+49	Use the library · same 45 min
+50	{i}[campus_nome] is on campus to meet with students. You open your notebook on the table and agree to talk for forty-five minutes.{/i}
+51	{i}[campus_nome] stops by the group’s table, drops a backpack on the next chair and sits down with you.{/i}
+52	{i}You open your notebook to the note you made and pass it to [campus_nome].{/i}
+53	{i}You read what’s on the page together: [campus_observacao!q]{/i}
+54	{i}Together, you check the first recorded use on the sheet.{/i}
+55	{i}You describe a problem without naming anyone. You want to understand how the theory helps explain what you saw.{/i}
+56	Read at the same table · same 45 min
+57	{i}You spend the session reading. Every so often, one of you points out a passage to the other.{/i}
+58	Catch up · same 45 min
+59	{i}You set your notebooks aside and compare notes on the week. Turns out you both ate lunch standing up at least once.{/i}
+60	{i}You agree to meet in the library during next week’s free time. The visit is still optional. It’ll show up on the map along with how long it takes.{/i}
+61	Call it a day without setting up another meeting
+62	{i}After the favor, someone offers you a little music player they had tucked away. Keep it and you can choose from the tracks you find along the way.{/i}
+63	Take the player
+64	{i}The player’s in your backpack. Open it to choose a track you found along the way. It won’t change your volume settings.{/i}
+65	Pick it up later
+66	{i}The player will be there whenever you want it. Just open Player on your phone.{/i}
+67	{i}[objeto_nome] looks for a pen to jot something down.{/i}
+68	Lend the pen
+69	{i}You take the blue pen out of your backpack and hand it to [objeto_nome].{/i}
+70	Keep my pen
+71	{i}[objeto_nome] finds another pen among their things and the conversation goes on.{/i}
+72	{i}[objeto_nome] finishes writing and holds the pen out to you.{/i}
+73	{i}You put the pen back in your backpack.{/i}
+74	I put three tickets on the test bench. Compare the old closing process with the new one. Then run RN-07 and check the history for ticket 48215. It’s 72 hours without a reply. The northern region’s time zone is outside the scope of this RFC.
+75	All four cases passed in this version. Only the ticket we picked changed. When RN-07 ran, the message came up with “system” as the author. I’ll send Ingrid the test run as an attachment.
+76	I saved the results. We still need to run the old closing process for comparison. I’ll note that and the other cases we missed in the attachment. Now for the PR.
+77	I saved the tests you ran. I’ll list what’s left to test in this version in the attachment. Now for the PR.
+78	Now try bypassing the screen. Can Edson open someone else’s ticket? Can the agent get into another department or see the audit trail? I want to see if the system blocks them and logs who tried.
+79	Here on the bench, the system blocked and logged all three attempts. We still need to follow the regression test plan for the RFC.
+80	There’s still a permission we either haven’t checked or that let the wrong person through. I noted it in the attachment. Let’s get back to reviewing the RFC.
+81	Wellington’s sample lets me check what shows up on each side. I’ll enter the reason for reopening it, just like I did on my phone.
+82	It’s back to In progress, and the previous solution is still there. Now the help desk has a reason to investigate.
+83	That’s what I needed to know. What happened when you tried to use it? We’ve written it down, but we still need to check with you that the VPN is working again.
+84	We didn’t reopen any tickets this time. What [NOME_CO_SOLICITANTE] told us stays in the test plan. We can check the attachment for what’s left to test.
+85	I changed the rule in three copies. Can you figure out whether each one closes early, late or right on time?
+86	Bring it on. I’ll figure it out in a few tests.
+87	Later. I’ve got a review to finish.
+88	Next copy.
+89	I’ll save that on my laptop.
+90	Stop here.
+91	In the alternate flow we discussed, the CPF can wait. Name, date of birth and mother’s name are still required. Let’s check that in the copy.
+92	We still need to ask the clinic whether the CPF can be left blank. Write down the question. We’re not making up a rule just to get a green test.
+93	That came out of your afternoon at the front desk. Here you can check whether a form goes through without a CPF.
+94	Remember what else you saw at the front desk? We needed to keep what people had already typed. That’s the draft. Here we’ll check what happens after they tap Save.
+95	Remember what you saw at the front desk? We need to show whose registration is still incomplete. If the form doesn’t go through here, they’ll have to write the name down on paper again.
+96	You can rearrange the three steps. Check whether the record got saved before the system rejected it. Each test starts from the same copy.
+97	I checked the log. The new record went in just once, and the rejected ones didn’t touch the old records. That was on the bench, though. The module tests are still on the list.
+98	The system rejected the form, but the record stayed in the copy. I noted where it got saved. Let’s go over the order of the steps.
+99	I wrote down what’s still pending from the test run. We can keep reviewing the module, but the bench tests haven’t passed yet.
+100	{i}You call the clinical team to settle the question about provisional registration before putting the test steps in order.{/i}
+101	Yes, patients can come in without a CPF. We need three things to open a provisional record: name, date of birth and mother’s name. The CPF can wait until the next visit.
+102	I’ve noted the clinical team’s confirmation in the alternate flow. A missing ID shouldn’t be treated as a duplicate.
+103	First we check the details, then we look for an existing record, and only then do we save it. I ran all five cases in that order. See the trace on the bench? You still need to go to Review delivery and include this revision in the demo.
+104	Remind me about the untested criterion on the traceability board
+105	{i}[NOME_DEVELOPER_REQUIREMENTS] turns the laptop toward you. [NOME_DEVELOPER_QUALITY] reads along and nods.{/i}
+106	{i}Now I can see what goes into the calculation and what the result should be. That’s enough to write a test.{/i}
+107	{i}[NOME_ST_QUALIDADE] runs a finger down the lines of the document. [NOME_ST_MENTORA] rereads the last one and nods.{/i}
+108	{i}What if they cancel? I need to spell out that the expense list and the total both stay the same in that case.{/i}
+109	{i}[NOME_CO_QUALIDADE] goes back to the message from [NOME_CO_SUPERVISORA], compares it with the document and lets her shoulders drop.{/i}
+110	{i}Now I know whose call it is. I won’t have to make up the rule when it’s time to code it.{/i}
+111	Oh, before I go! Our second test with the first years is on Friday. Did you see the new “Cancel change” button on the test room calendar?
+112	Nobody’s tested it yet. It takes about twenty minutes and it’s totally optional. Want to take a look with me?
+113	Check the room calendar with [NOME_ST_QUALIDADE].
+114	Leave it to [NOME_ST_QUALIDADE].
+115	Okay. I’ll check the room calendar myself before Friday.
+116	Say the room’s booked for Thursday at 6:30 pm. Someone asks to move it to 7 pm, then changes their mind halfway through.
+117	Before you run it, take a guess. What’s left? And what would be left if there hadn’t been a booking to begin with?
+118	No problem. I’ll check the room calendar myself before Friday.
+119	It ran, but we still need to verify the fix in both situations. I’ll mark it as pending. I’m not telling [NOME_ST_MOBILE] we’ve tested the change yet.
+120	Look at that. With the 6:30 booking, the team’s version said Canceled and lost the time slot. Without a booking it passed just fine.
+121	If we’d only tested it without a booking, we’d have thought everything was fine.
+122	The fixed version keeps the 6:30 slot, and if there’s no booking, it stays that way. We just didn’t see the bug happen. Next time, run the old version first. It only shows up with a booking.
+123	And you called it on your first try.
+124	You thought something else would happen, didn’t you? That’s why I like to ask first. It’s easier to spot when things go wrong.
+125	Remember the worksheet from class? What do Cancel on an expense and Cancel change on a booking have in common?
+126	Both have to leave things exactly as they were before the request.
+127	Right! If the room was already booked, it stays booked. If there was no booking, there still isn’t one.
+128	Both always delete the item. Only the button changes.
+129	Then lunch and the room booking would both be gone. We just saw the opposite.
+130	If there was a booking, it has to stay. If there wasn’t one, there still shouldn’t be one.
+131	In both cases the message on the screen is enough. I don’t need to check the list.
+132	The message said “Canceled.” What about the list? The room calendar? That’s where you’ll see whether everything’s back the way it was.
+133	Do the same thing next time you test a Cancel button somewhere else. Once the prompt closes, check the list to see if everything’s as it was. The message alone won’t tell you.
+134	{i}[NOME_DEVELOPER_QUALITY] leads the activity as a guest in the open class. Today’s examples draw on her experience in quality assurance.{/i}
+135	[uni_convite] The examples are fictional. You can try out an idea without revealing anything about your internship project.
+136	{i}Each sheet on the table lets you experiment, compare results and save what you saw. You have time for one today.{/i}
+137	You’ve worked through all the sheets. Today you can review what you saved and choose what to take back to your internship.
+138	{i}All the sheets are in your notebook. Reviewing one won’t create another note. Preparing an idea makes it available to help with your next task.{/i}
+139	{i}You save an idea from class. You still need a real situation to try it out in. The worksheet hasn’t changed your internship project.{/i}
+140	{i}You close your notebook. The session took up your class time and counts toward attendance. Your notes stay as they were.{/i}
+141	{i}You set the sheet aside without saving a note. The session took up your class time and counts toward attendance. You can start fresh on the sheet another night.{/i}
+142	You turn on your laptop and open your résumé. Before you look at the listings, it needs an update.
+143	Three new internships went up on the portal today.
+144	{i}Opening: mobile development intern at GranaGo. Its app, also called GranaGo, helps college students track their monthly expenses.{/i}
+145	{i}Opening: intern at Grupo Vértice, an electric utility. Join the team that maintains SGC, the company’s internal ticketing system since 2008.{/i}
+146	You click Send. A little later, a reply lands in your inbox.
+147	You can go over this guide again anytime in Preferences.
+148	And don’t go taking just any job for the money, okay? There’s more in the drawer.
+149	The heat’s here already. The tourists aren’t.
+150	The bakery’s already delivered the bread to everyone on the street. In here, that alarm clock is yours.
+151	You asked me to wake you up, remember? I’m not leaving till I hear both feet hit the floor.
+152	One.
+153	One again.
+154	There you go! Coffee’s ready.
+155	It works. It’s just that nobody at home uses it.
+156	I used the last of the coffee. Can you put it on the list?
+157	Next to it is his spreadsheet with the household bills. He’s penciled a question mark next to March.
+158	(voice message) And don’t go taking just any job for the money, okay? There’s more in the drawer.
+159	{i}There isn’t. I saw the drawer at Christmas.{/i}
+160	{i}Three internships go up on the portal today. Eight weeks, with a stipend. If I get one, will it cover March?{/i}
+161	{i}What if they ask me what I’ve done so far? A dish schedule that ended up holding the shopping list.{/i}
+162	You pack your notepad and blue pen too, just in case.
+163	You’ve got butterflies, but you’re excited about working on a project that could make a difference in people’s lives.
+164	It’s a big challenge. You’d be doing everything from gathering requirements with healthcare professionals to building dashboards and integrating a mobile app.
+165	You’d learn all that while helping the people who care for the Institute’s patients.
+166	At a startup, what you’re working on today could change in an instant.
+167	With such a small team and so many ideas to try, could you learn and grow faster?
+168	It’s an established company. You think about the benefits, the stability and what it would be like to work there.
+169	It might be a good way to get a feel for how big teams work day to day.
+170	Hi! If you’re unsure about a deadline or can’t find a document, come see me. Oh, and I come around to get everyone for the daily stand-up. Nobody escapes!
+171	{i}You point out the sticky note on the floor to [NOME_DEVELOPER_REQUIREMENTS], who puts it back on the board. It’s a reminder about today’s kickoff meeting.{/i}
+172	{i}That was a lot of introductions in a short time. You’ve got four names down and you’re hoping the rest come back to you.{/i}
+173	{i}The afternoon starts with passwords, folders on the drive and a Trello board with more columns than you expected. You drag the bar all the way to the right. Two more.{/i}
+174	Institute front desk
+175	It’s the Institute’s front desk. Can you put them on speaker for me? [NOME_DEVELOPER_PROJECT], pull up that photo of the registration form.
+176	Hello, is this the team building the system? I’ve lost everything again!
+177	What do you ask?
+178	What were you doing at the time?
+179	Registering a patient. Then a woman came up to the desk and I got up to help her. When I got back, where’d it all go?
+180	What came up on the screen?
+181	It said my session had expired. I signed back in and the form was blank. All I did was get up to help someone!
+182	Has this happened before?
+183	That’s twice today! I get up to help somebody, I come back and the form’s blank.
+184	Look at the photo. Show me where it went missing.
+185	Where did the details disappear from? Tap the photo of the screen.
+186	{i}You point to a spot in the photo and ask if that’s where it happened.{/i}
+187	Yes, right there. Name, date of birth, mother’s name. I’d typed it all in.
+188	Did you get a chance to hit Save?
+189	I didn’t have time.
+190	Save? I never got that far. It vanished before that, with everything filled in.
+191	So it was before you hit Save. Did you see a record number come up?
+192	I barely got a look.
+193	Yes, that message! It pops up and everything I typed disappears.
+194	And did you get to save it before that message came up?
+195	Well, I’d better type it all in again. I’ve got people waiting. Bye now!
+196	Poor thing. Keep that call in mind. I’m going to bring it up at the meeting.
+197	{i}Nobody’s quite sure where to sit. The chair closest to the door is the last to go. It’s yours.{/i}
+198	I do! I keep track of where we are in the project so I know if there’s time to try a new idea without holding everything else up.
+199	That’s how we organize our work here. Then we go back and listen to the people using it.
+200	Take today’s call. The receptionist lost an entire registration. When could someone have prevented that?
+201	When we talked to users, before building it
+202	I think so too. Spend an afternoon next to her and you’ll see she’s constantly getting up to help people.
+203	In the specification, by writing down what happens if someone stops halfway
+204	If it’s written down, I know what to check. If it isn’t, what am I supposed to test?
+205	During testing, by leaving a form half finished
+206	I’d have caught it, sure. But by then the system would’ve been built and someone would’ve had to redo the work.
+207	We could’ve caught it at several points. The earlier we catch it, the less we have to redo.
+208	Do we really need to go through all those phases?
+209	Has skipping a step ever caused serious trouble?
+210	Do you work in sprints or do it all in one go?
+211	Can I make a suggestion? If we find out later we got the database design wrong, we’ll have to change the code too. Let’s model everything in {i}DBDiagram{/i} before we start coding.
+212	By diving right in. I’ll be asking for help, though
+213	I like to watch first and take lots of notes
+214	Either way. I’ll go wherever you need me!
+215	{i}Everyone’s hand goes up before she’s finished asking the question. Yours goes up too, out of reflex.{/i}
+216	{i}Someone brings over the thermos and cups make their way around the table. The meeting carries on over coffee.{/i}
+217	It sure does. Fixing it takes time and money, and we could lose people’s trust too. That’s why encryption and access control are part of the architecture from the start on ByeByeFumo.
+218	{i}The trip home flies by as you go over your first day at the office in your head.{/i}
+219	(app message) Hi, [player_name]! Congrats on your first day 🙂 Let me know if you need anything. Tomorrow we start getting ready for the stakeholder interviews. Could you take a look at the clinical questionnaire on the team drive?
+220	{i}You reread “Let me know if you need anything.” You needed something about six times today and nobody complained.{/i}
+221	{i}You take a quick shower. You’re hungry before the towel’s dry.{/i}
+222	{i}You chat a little longer, then head back to your room.{/i}
+223	{i}In bed, you pick up your phone again and jot down a quick reminder:{/i}
+224	{i}Traffic’s crawling even more slowly than usual. You go over the notes on your phone again. Questions about features, workflows, constraints and what a typical day at the Institute looks like.{/i}
+225	Oh, so you came in with your questions ready to go!
+226	Get coffee for yourself and [NOME_DEVELOPER_REQUIREMENTS]?
+227	Hey, thanks! I’m glad you came to have coffee with me. I needed that today.
+228	Today you’re coming with me to interview [NOME_DOUTORA_1] and [NOME_DOUTORA_2]. They’re both doctors at the Institute and they use the system every day.
+229	Ask them to walk you through a day seeing patients. Where does the system help? When does it get in the way?
+230	{i}You cross the campus square on the way to the Institute. Halfway across, you’ve rehearsed your first question in your head. The rest of the way to the door, you try to say it without looking at your notes.{/i}
+231	{i}At the Institute, a secretary takes you and [NOME_DEVELOPER_REQUIREMENTS] to the doctors’ office. Shelves packed with folders, two desks covered in papers and a window overlooking the garden.{/i}
+232	{i}The doctors, your stakeholders, arrive a little later with a stack of patient records and the look of people who’ve worked more than a few long shifts.{/i}
+233	{i}You open the interview guide and medical history form on your laptop. Here’s your chance to listen closely and find out what they need.{/i}
+234	{i}As the doctors sort through the stack of records, [NOME_DEVELOPER_REQUIREMENTS] leans in toward you.{/i}
+235	What we still need to find out
+236	Where the system gets in the way.\nWho it happens to.\nWhat gets lost.
+237	(quietly) See those three things we need to find out? What would you ask first?
+238	What gives you the most trouble with the system?
+239	Oh, where do I start? It freezes, it asks me to log in again... Some days I give up and switch to paper.
+240	{i}You write down “freezes and asks for login.” But at what point in the visit? And what did she lose?{/i}
+241	What new feature would help you most when seeing patients?
+242	Exporting the report as a PDF. I use it in meetings with the directors.
+243	{i}You write down the request. It came with a solution, but she hasn’t told you what problem it would solve.{/i}
+244	Can you walk me through the last visit when it got in the way?
+245	A recent incident shows who was affected, what happened and how it disrupted care. That helps uncover the need before anyone suggests features or screens.
+246	I spent two days checking paper records to get the figures right. Two days!
+247	See why it was worth asking about that day? Now we know where the system got in the way, who was seeing the patient and even what got lost.
+248	There we go! Just hearing about that shift tells us who was seeing the patient, where the system got in the way and what got lost.
+249	{i}You make a note to save automatically as people type, show required fields before saving and log who changed each detail and when.{/i}
+250	{i}While you’re at it, you ask them to walk you through a typical day too.{/i}
+251	{i}As you talk, the doctors compare notes on what the system needs most urgently.{/i}
+252	I’d start with the alerts, but let’s not forget the reports.
+253	I agree with [NOME_DOUTORA_1]. We can’t do without reports.
+254	I agree with [NOME_DOUTORA_2]. We miss having alerts every single day.
+255	{i}You go back to the registration form with [NOME_DOUTORA_2].{/i}
+256	“A more practical registration process.”
+257	What do you ask next?
+258	What takes the most time when you register a patient?
+259	Asking what the form needs to let the doctor do turns a vague word like “practical” into results you can observe, without dictating a screen design.
+260	Would having fewer fields on the screen solve it?
+261	Which one would you drop? I need the phone number when someone misses an appointment.
+262	{i}You still don’t know which fields she uses during each visit.{/i}
+263	Practical how? More modern and nicer to look at?
+264	Well, nice is always good, right? But it’s not the color of the screen that slows me down.
+265	{i}Now you’ve got three words in your notebook. Practical, modern, nice. Everyone on the team will read them a different way.{/i}
+266	{i}You check the clinical questionnaire to make the most of the time left.{/i}
+267	What else do you want to find out?
+268	How do you keep patient histories up to date?
+269	Have you run into any problems with the questions about alcohol, cigarettes and other drugs?
+270	{i}You finish with questions about automated scoring (HAD, AUDIT, Fagerström), app integration, backups and following patients over time.{/i}
+271	{i}At the end, the doctors stand up and reach for their phones.{/i}
+272	{i}[NOME_DEVELOPER_REQUIREMENTS] heads off to another meeting. You agree to meet back at the office.{/i}
+273	{i}On your way back through campus, you stop at a bench in the square and read over your notes. The interview went well beyond the questions you’d prepared. Almost everything important came from the stories they told.{/i}
+274	{i}Before you get back, you highlight the main points on your laptop.{/i}
+275	{i}Both doctors turn back to the stack of records. [NOME_DEVELOPER_REQUIREMENTS] leans in again with an example.{/i}
+276	Imagine this was their answer
+277	“Oh, that system freezes all the time. It drives me crazy!”
+278	(quietly) What can we put in our notes from that alone?
+279	When it freezes during the appointment.
+280	(quietly) Did you hear when it happened? All I heard was that it keeps freezing.
+281	Which part of the form gets lost.
+282	(quietly) Maybe something does get lost. Nobody’s said so, though.
+283	How much the freezing bothers them.
+284	All we know is that the system freezes and it bothers them. We still need to hear when it happened, who it happened to and which field was lost. That’s what the next question should get at.
+285	(quietly) Exactly. Ask what happened the last time it froze. Let’s see if she tells us when it was, who it happened to and what got lost.
+286	{i}You ask about the last visit the system disrupted.{/i}
+287	(quietly) Check your notes for a time, a person or a field on the form. Find any?
+288	{i}[NOME_DOUTORA_1] shows her colleague a form and [NOME_DEVELOPER_REQUIREMENTS] takes the opportunity.{/i}
+289	Two ways to read “practical”
+290	The designer removed the phone number.\nThe programmer filled in the address using the postal code.
+291	(quietly) Say the team’s already gone ahead and built it. How do we find out if either one got it right?
+292	Ask which one she prefers.
+293	(quietly) Then she’s choosing between two guesses we made. What if it’s something else entirely?
+294	See where she loses time on the form.
+295	Both changes are guesses the team made. Seeing where the doctor loses time on the form tells you what she meant by that word.
+296	Put both changes on the screen.
+297	(quietly) And there goes the phone number. Nobody even asked us to take it out.
+298	(quietly) Go ahead and ask her that, then.
+299	{i}You ask what takes the most time during registration.{/i}
+300	(quietly) We came up with both changes ourselves, remember? Who can tell us what’s slowing registration down?
+301	{i}Back at the office, you find [NOME_DEVELOPER_REQUIREMENTS] reviewing notes on the computer.{/i}
+302	I’m glad you asked for an example right away. I had to give you a hint when she said “practical,” but look how much we can check already.
+303	If someone tells you a screen has to be “fast” or “easy,” ask what they need to do on it. That’s a good place to start.
+304	I think I did what I could, but I’m open to feedback.
+305	Don’t worry. Nobody gets everything the first time. We’ll follow up on what we missed next time we talk.
+306	Only if it’s quick. It’s been a long day...
+307	Item 1: “Calculate smoking exposure in pack-years from the number of cigarettes smoked per day and the number of years smoked.”
+308	1 of 3 · How would you classify this item?
+309	Nonfunctional requirement.
+310	Functional requirement.
+311	Calculating pack-years is something the system does. It takes in smoking data and produces a result. That makes it a functional requirement. You can test it by running the calculation.
+312	The doctor’s wish.
+313	Review your classification:
+314	It’s functional. It describes an action the system performs, with an input and a result.
+315	Item 2
+316	Open the patient record in under 2 seconds, even with 100 people using the system.
+317	Item 2: “Open the patient record in under 2 seconds, even with 100 people using the system.”
+318	2 of 3 · How would you classify this item?
+319	Nonfunctional. It specifies how long opening the record can take.
+320	The time limit describes how well the system performs an existing function. It’s a nonfunctional requirement. To check it, measure the time under the specified conditions.
+321	Right! We can measure performance. We know how many people will be using the system at once and how long the record can take to open.
+322	Functional. The system opens the record.
+323	Opening the record is the function, yes. Now look at what we’re measuring. How long does it take to open with all those people using the system at once? That’s performance.
+324	A wish. The team would like it to open quickly.
+325	Item 3, something [NOME_DOUTORA_2] said on the way out: “Make the home screen a nice green. It goes with healthcare.”
+326	3 of 3 · How would you classify this item?
+327	A nonfunctional requirement about appearance.
+328	A wish to follow up on later.
+329	The doctors haven’t confirmed that their color preference meets a patient care need. Recording it as a wish keeps an opinion from becoming mandatory without validation.
+330	It’s a wish. I’ll write it down and check with the doctors before making it a requirement.
+331	We’ll go through the whole list later. I want to see what we can test already.
+332	{i}You save the file and get up to stretch your legs. It’s only midafternoon and the smell of coffee has reached your desk.{/i}
+333	An item from another list
+334	Show how many people have been waiting for more than 30 minutes.
+335	This one has a number and a time too. Is it the same kind as the last one?
+336	Different. It counts people waiting.
+337	The thirty minutes refer to the people waiting. The item describes what the system displays, so it’s functional. It doesn’t set a response time.
+338	Same. Thirty minutes is its time limit.
+339	Time limit for what? Whether the calculation takes one second or ten, those thirty minutes are still there.
+340	Different. The front desk just likes to know how long the line is.
+341	It’s more than that! Without it, someone could be forgotten in the waiting room.
+342	The system counts the people waiting and shows the total. That’s a function, even with those thirty minutes in the request.
+343	Who do those thirty minutes belong to? The system or the people waiting?
+344	{i}Midafternoon, after reviewing the requirements, you notice a few teammates have gathered in the office café.{/i}
+345	Were your other projects this hectic too?
+346	Any new tools worth trying out?
+347	How do you switch off after work?
+348	How do you keep from forgetting half your tasks?
+349	I made a dish schedule and it ended up holding the shopping list
+350	{i}You tell them about the dish schedule you made for the apartment. Nobody at home uses it. The shopping list covers it on the fridge. They both laugh.{/i}
+351	{i}One story leads to another. Between laughs, you trade stories about how you found each bug and what you did to fix it.{/i}
+352	I like to swap. I check yours, you check mine
+353	I’d rather look at mine first. I learn from my mistakes
+354	A bit of both, depending on the day, right?
+355	{i}[NOME_DEVELOPER_AI] comes into the break room to fill a water bottle and catches the end of the conversation.{/i}
+356	{i}[NOME_DEVELOPER_CODING] promises to think about it. [NOME_DEVELOPER_AI] laughs and heads back to the office.{/i}
+357	{i}When it’s time to head back, [NOME_DEVELOPER_CODING] is already at the door. [NOME_DEVELOPER_TEST] is still trying to coax enough coffee out of the thermos to cover the bottom of the cup.{/i}
+358	{i}The coffee woke you up. You head back to your desk with a few ideas to try and a good sense of who to ask for a second opinion if any of them go wrong.{/i}
+359	{i}On the way back, you thought about [NOME_DOUTORA_2]’s shift and typed a question you’d missed in the interview into your phone.{/i}
+360	{i}Interview day draws to a close. The bus is so packed you have to take off your backpack to squeeze through the turnstile.{/i}
+361	{i}The lights along the avenue slip past the window. You try to remember the words [NOME_DOUTORA_2] used when she told you about losing the patient history on her shift.{/i}
+362	{i}When a seat finally opens up, you sit down and type a question that’s just occurred to you into your phone.{/i}
+363	{i}You read carefully:{/i}
+364	{i}You separate two accounts you’d written on the same line. In one, the history disappeared when the system froze. In the other, an entry changed and nobody knew who’d changed it.{/i}
+365	{i}At the top of the next page, you copy the question you wrote on the way home. “What was on the screen when it froze?” Underneath it you add another. “When you opened it again, what was still there?”{/i}
+366	{i}You mark the page about the shift so you can find it on Monday. Only when you close your laptop do you notice your backpack’s still on the bed.{/i}
+367	{i}Thursday of Week 3. After Tuesday’s study group, you’re back at the office. Today the team will write use cases and review the specification.{/i}
+368	{i}Thursday of Week 3. You get to the office early to write your first use cases and review the specification with the team.{/i}
+369	First, take a look at this draft I put together from the interview notes. If I leave a vague word in here, how will we know what to put in the use case?
+370	Heitor, could you take a look at my entity diagram? I wasn’t sure about the dependencies between modules.
+371	Have you ever seen a system crash over something silly?
+372	When a task’s boring, how do you get the team excited about it?
+373	You know, what I’m learning in college is actually helping me here.
+374	Share what I saw at the clinic’s front desk. They wrote down a patient’s name on paper because he had no CPF
+375	So his name’s on that piece of paper, but if we look him up in the system, he’s nowhere to be found. I’ve seen an entire registration process grind to a halt over something like that.
+376	On paper? How’s the doctor supposed to find him in the system? I’ve seen registration come to a standstill because nobody thought about what to do without a CPF.
+377	{i}You add alternate flow FA1 to UC1, including the step where it starts and how it ends. You note the source alongside it. Observation at the front desk.{/i}
+378	{i}The team’s comments are in the draft. All that’s left is the final read-through of the use cases you agreed on in the chat.{/i}
+379	I’d love to get my head around microservices.
+380	Honestly, I’m still learning all this.
+381	Could you teach me how to automate tests sometime?
+382	Is AI actually helping in hospitals already?
+383	Just validate the data first. If the wrong stuff goes in, how can you trust the AI’s prediction?
+384	Today I just want to eat and listen to you all.
+385	How do you keep from running into the same bug again?
+386	What kind of attack do you see most often?
+387	Let me tell you about my dish schedule. It was a disaster.
+388	Oh, you have to tell that one! It’s different hearing it from someone who was there. Would you tell the rest of the team later?
+389	{i}Lunch winds down as [NOME_DEVELOPER_QUALITY] scrapes the bottom of her flan cup. Across the table, someone’s still trying to negotiate a spoonful.{/i}
+390	{i}Back at your desk, you open this morning’s draft and send the use cases to [NOME_DEVELOPER_QUALITY], just as she asked before lunch.{/i}
+391	{i}While [NOME_DEVELOPER_QUALITY] reads the use cases, you and [NOME_DEVELOPER_REQUIREMENTS] open the specification. The first thing she does is pull a chair up next to yours.{/i}
+392	{i}You open the requirements document together and start going through it line by line.{/i}
+393	{i}You notice the document doesn’t specify which fields are required or how to check for a duplicate CPF, as [NOME_DOUTORA_1] requested in the interview. You fill in the details and flag the change as an improvement.{/i}
+394	{i}[NOME_DEVELOPER_TEST] and [NOME_DEVELOPER_AI] come back from the cafeteria together and pull two chairs up to the bench.{/i}
+395	RF05A · 1 of 4
+396	The system must automatically calculate the HAD score based on the points assigned to the patient’s answers.
+397	Two people are going to code this separately. Where might their calculations come out different?
+398	The name of the scale on the screen.
+399	It says HAD right there. They’ll both get that part right.
+400	When a patient stops halfway through the questionnaire.
+401	Without a rule for unanswered questions, two implementations could calculate the HAD score differently. Document this exception and confirm the rule before defining the calculation.
+402	The day the questionnaire is filled out.
+403	The date doesn’t count toward the score. The answers do.
+404	Remember UC5? We agreed you can save halfway through. So when do you get a score? What shows up if there’s a missing answer? That’s what we need to know.
+405	{i}She’s still reading RF06 when [NOME_DEVELOPER_AI] points to the form.{/i}
+406	RF06 · 2 of 4
+407	The system must let users record the patient’s history of other psychoactive substance use as specified on the medical history form.
+408	Hang on. What if the patient uses a substance that isn’t on the form? What does the text tell us to do then?
+409	It calls for an “other” field.
+410	I like it, let’s do it! Now show me where it says we’ll have that field, because I can’t find it.
+411	It says to leave it out.
+412	It doesn’t say that. Besides, we’d be missing part of the patient’s history.
+413	It tells us to check the form.
+414	The text just says to use the form. If the substance isn’t on it, the person writing the code won’t know what to do.
+415	Exactly! I was going to add an “other” field. What if the person coding it only lets you pick from the list?
+416	This one’s more detailed. It even gives us the ranges. How do we check that the calculation gets each one right?
+417	RF08A · 3 of 4
+418	0 to 2: very low\n3 and 4: low\n5: moderate\n6 and 7: high\n8 to 10: very high
+419	What if the person writing the code put “less than 2” instead of “up to 2”? Which test catches that?
+420	Score of 2, expecting very low.
+421	Each range starts and ends at a specific number. Those are the first places a calculation error will show up, well before you’d see it in the middle of a range.
+422	That’ll catch it! It’s usually at the boundaries that the calculation goes wrong.
+423	Score of 1, expecting very low.
+424	One comes before two either way. The test passes and the mistake’s still there.
+425	Score of 4, expecting low.
+426	Four’s still in the low range. Nobody touched that end.
+427	Put the boundary values in the acceptance criterion. Two and three, four and five, five and six, seven and eight. And an invalid value like eleven, which the system must reject.
+428	I’ll note the revision on the sheet. When we get to testing, I’ll check those cases. So far all we’ve done is write the criterion. Nobody’s run the test yet.
+429	{i}[NOME_DEVELOPER_QUALITY] arrives with the use cases she asked for, already covered in notes.{/i}
+430	Have you gotten to response time yet? Can I take a look with you?
+431	Perfect timing! Pull up a chair. See if you can spot anything we missed.
+432	Let me have a look! If a requirement seems off or doesn’t fit, we’ve still got time to take it out before it makes more work for the team.
+433	DR01 · 4 of 4
+434	Registration forms and patient records must open in under 2 seconds for at least 95% of requests, with up to 100 concurrent users.
+435	Say I get 1.4 seconds and [NOME_DEVELOPER_REQUIREMENTS] gets 2.6. What does this wording leave up to us when we run the measurement?
+436	How long the screen can take.
+437	It gives us the limit, right? Two seconds for both screens.
+438	What each person does in the system.
+439	The time, percentage and maximum number of people are all there. What’s missing is what those people do during the measurement. That changes the result.
+440	Exactly! I measure it one way, she measures it another, and we can’t compare results.
+441	How many people can use it at once.
+442	That number’s on the page too. Up to 100.
+443	I’ll ask at the Institute what counts as a “normal load.” I want to know what it’s like at peak times so our measurements reflect how they use it.
+444	{i}You work through the rest of the requirements with the checklist, filling in gaps, clearing up ambiguities and replacing technical terms with language the people using the system will understand.{/i}
+445	Look at this one. “The system must display animated 3D charts.” Who asked for that?
+446	It didn’t come up in the interviews. I’d remember! Let me check which version it first appeared in.
+447	Good thing you caught that early.
+448	I’m scared I’ll never get all this right.
+449	It’s tedious, but I see the point.
+450	(group message) Loved the review! One of these days I’ll automate part of that checklist with AI. Just wait and see!
+451	It doesn’t have to be perfect. We’ll go over it together later and check with her.
+452	Request from the clinical team: When a patient misses a follow-up appointment, the clinician handling the case wants to be notified that same day to try to reschedule before the patient drops out of treatment.
+453	specification by tonight
+454	{i}[NOME_DEVELOPER_TEST] turns the sheet over and draws two screens.{/i}
+455	A made-up scale just for testing
+456	Question 1: 2 points\nQuestion 2: blank\nQuestion 3: 1 point
+457	On screen A, a blank counts as zero. Screen B only shows the total once every question has an answer. What do you see on each screen?
+458	Screen A waits. B shows 3.
+459	You’ve got them switched around. A puts a zero in the blank, so it’s already got a total.
+460	Screen A shows 3. So does B.
+461	Right for A, because the blank became a zero. What about B? It’s still waiting for an answer.
+462	Screen A shows 3. B waits.
+463	The rule for blank answers changes the result. Screen A adds 2, 0 and 1. Screen B waits for all the answers and doesn’t show a score yet.
+464	Same form, two results. So which one do I approve? The way it’s written, both pass.
+465	Nobody got the math wrong. The rule was missing. That’s what we call missing information.
+466	Take one screen at a time. On A, put a zero in the blank and add up the points.
+467	Want to try it with that report I was going to put together?
+468	Two test records
+469	Record 03. Substance: alcohol\nRecord 08. Substance: other, “beer”
+470	Imagine the form already has a list and an “other” field. Only 03 showed up in the alcohol report. Where’d the beer go? What do we change in the requirement?
+471	Remove the “other” field from the form.
+472	Then anyone who uses something that isn’t on the list disappears again.
+473	Put examples next to each name.
+474	Beer is alcohol, but the person filling out the form didn’t recognize the term on the list. Examples help them find the right category and the free-text field is still there for everything else.
+475	Replace the list with a free-text field.
+476	I’d write it one way, you’d write it another and the numbers would never add up.
+477	What if we put beer, wine and cachaça next to alcohol? Then people will know which box to check.
+478	Beer did have a place on that list. So why couldn’t the person filling it out find it?
+479	RF08A · test plan for 2, 3, 7 and 8
+480	We’re planning to test those four numbers. If just one result comes out wrong, which mistake could slip through?
+481	5 comes up as high.
+482	Check which scores are in the plan. If 5 is the only one that comes out wrong, none of those four tests will catch it.
+483	3 comes up as very low.
+484	Three’s on the test list. We’d catch that right away.
+485	8 comes up as high.
+486	Eight’s in the plan. That test would go red.
+487	What about 5? It’s the only number in its range, so it’s both the start and the end. We left it out of the plan. I’ll add it too.
+488	Cross the four numbers in the plan off the table. What’s left?
+489	Measurement results
+490	One person opened the patient record 100 times.\nAll 100 took 1 second each.
+491	We need 95%% in under 2 seconds. I want to check the upper limit, with a hundred people at once. Here it took 1 second every time. Can we sign off on it?
+492	Pass. All 100 were within the time limit.
+493	All hundred times, yes. But it was one person doing it over and over. At the limit we’ve got a hundred people at once.
+494	Fail. It exceeded the required 95%.
+495	Going over 95%% is good! That’s the minimum.
+496	Still open. Only one person was using it.
+497	The requirement applies to as many as 100 people at once. This measurement involved just one person, so it doesn’t tell us what happens at the limit.
+498	Right, just one person. What if a hundred log in at once? Let’s agree on what they’ll each do and which tool we’ll use to measure it.
+499	Look at the 100 on the sheet and the 100 in the requirement. A hundred of what?
+500	{i}Besides helping with audits and presentations, the documentation lets the team look up past decisions, prepare tests and make changes to the system safely.{/i}
+501	(group message) The document looks great, everyone! Thanks for helping with the review. Next week we’ll start talking about architecture.
+502	{i}Before putting your phone away, you reread the line about two seconds that came up in the inspection. You still need to ask the people writing the code what it means to them.{/i}
+503	{i}On the break, [NOME_DEVELOPER_PROJECT] opens a prototype he built to try out the idea of keeping versions and hands you the mouse. There’s just one name on the patient list.{/i}
+504	Patient Zero. Just made him up. Take a look at his record.
+505	{i}Two visits. At the first, he smoked ten cigarettes a day. At the second, three.{/i}
+506	Delete it.
+507	{i}You click the trash can and confirm. The list is empty.{/i}
+508	Now give me Zero back.
+509	Register him again. I even remember how much he smoked.
+510	{i}You type “Patient Zero.” Same name, different record number. Visits: none.{/i}
+511	That’s a different Zero. Where are the dates? Who saw him?
+512	{i}You cancel the registration and open the original record’s history.{/i}
+513	Look in the history with the active records filter off.
+514	{i}You uncheck “Active only.” There’s Zero, with the same record number and both visits.{/i}
+515	Check the latest version.
+516	{i}The last row says “Inactive” and shows the time you clicked. You open the previous version and choose “Restore.”{/i}
+517	{i}Zero’s back on the list. Ten cigarettes at the first visit, three at the second. A new line in the history logs the restoration.{/i}
+518	And if I need to know who deleted it tomorrow, I’ll be able to see that too.
+519	{i}He points to your name on the line above.{/i}
+520	{i}[NOME_DEVELOPER_AI]’s phone buzzes on the table. He turns it face down without looking.{/i}
+521	Forty alerts. Just today. Guess who had the brilliant idea of sending one every time the tests run?
+522	{i}You flip the phone back over. Between two “All clear” alerts from this morning sits a “Tests interrupted.” Nobody opened it.{/i}
+523	Oops, missed that one. So did everybody else. Want to fix this before next week’s batch of tests?
+524	Passing tests stay on the dashboard. But if the system accepts a form it should’ve rejected, let us know right away.
+525	What if the test machine stops responding? It retries automatically five minutes later.
+526	Alert us the first time it goes down. That gives us time to find another machine.
+527	Deal. If it comes back on its own, we’ll already have dropped what we were doing. But we get a head start on switching machines.
+528	Only alert us if the second attempt fails too.
+529	Good call. If it comes back on its own, nobody has to stop. If it stays down, we lose five minutes.
+530	There. You can leave your phone face up now.
+531	{i}The phone buzzes. “Test machine not responding.” [NOME_DEVELOPER_AI] puts down his cup and opens the list of available machines.{/i}
+532	There’s one free. Hold my coffee?
+533	{i}Just as he finishes booking the other machine, the first one comes back on its own. The tests pass. The coffee’s cold.{/i}
+534	Got the booking canceled. Now how about a little more of that coffee?
+535	{i}The coffee’s half gone and not a single phone’s buzzed. [NOME_DEVELOPER_AI] opens the dashboard and points to two lines five minutes apart.{/i}
+536	Look at that. The test machine stopped responding just as I poured my coffee. Everything passed on the second try.
+537	I would’ve dropped my cup and run off looking for another machine.
+538	{i}The room empties out. [NOME_DEVELOPER_CODING] is still at the board with an email open and not a word written.{/i}
+539	{i}You test it at 8 pm. The 10th. At 9 pm, the 11th.{/i}
+540	How do you start the report?
+541	With the steps, what I expected and what came up
+542	Steps, expected result, actual result. Anyone can reproduce it without asking me. They don’t even have to like me.
+543	“The date conversion is wrong. Please fix it”
+544	{i}He types it, reads it aloud and stares at the sentence.{/i}
+545	That’s just a longer way to say “do it over.”
+546	{i}The person reading this won’t know the date, the time or what should’ve appeared. You replace the sentence with three parts. Steps, expected result and actual result.{/i}
+547	Send the fix straight away without explaining the problem
+548	{i}You ask if it works in Manaus, an hour behind Rio. He opens his mouth, then closes it.{/i}
+549	Yeah... I was going to send those four lines and he’d have no idea I’d only thought about our time zone.
+550	{i}You can include the fix, but it goes at the end. First come the steps, the expected result and the actual result.{/i}
+551	{i}On the board: book a follow-up for the 10th at 9:30 pm. Expected: the 10th. Actual: the 11th. Only happens from 9 pm onward.{/i}
+552	There’s still the part that doesn’t fit the template.
+553	Tell him what you liked about the library
+554	Sign it with just your name, no job title
+555	{i}[NOME_DEVELOPER_CODING] clears a space between the pizza boxes and sets a pot wrapped in a dish towel on the counter.{/i}
+556	(message) heard the system went live! And there’s risotto too. guess which bit of news I care about more lol
+557	(message) ask your coworker if his recipe says the broth has to be hot, ’cause [NOME_SAUDE_NPC_RECEPCAO]’s does now
+558	(message) save me a tub! And congrats, seriously. You’ve spent eight weeks talking about those people like they’re family
+559	(message) yay! I’ll wash it before I give it back, promise 😅
+560	(message) you sure did! And I liked hearing about it
+561	At the end he wrote, “Thanks for explaining.” Four years later. I read it three times. On the fourth, I went to chop onions.
+562	What worries me is opening this code a year from now and finding we can’t touch it without bringing the whole thing down. I don’t care what’s in fashion. It has to hold up and we have to be able to understand it.
+563	{i}The discussion heats up. On the board, boxes and arrows link registration, patient records, scoring scales and reports as the arguments pile up.{/i}
+564	With a monolith I’ve got fewer dependencies to sort out at the start. It’s easier to deploy and debug too.
+565	{i}You sketch the modules, the database and the paths patient data takes on your laptop and project it for the group. The discussion turns to your diagram.{/i}
+566	Have you written down the acceptance criteria for the architecture yet? We need easy integration, test coverage, monitoring and automatic rollback.
+567	{i}Two in the afternoon. One box on the board has already moved four times and nobody will own up to drawing one of the arrows. The coffee’s gone.{/i}
+568	{i}A video call comes in from the Institute midafternoon. [NOME_DEVELOPER_PROJECT] puts it up on the big screen.{/i}
+569	Good afternoon, everyone. I’ll be quick. I’m due at the clinic soon.
+570	{i}Everyone turns to you. How will you handle the request?{/i}
+571	How do you handle [NOME_DOUTORA_1]’s request?
+572	Agree to the integration and keep the deadline without discussing team capacity.
+573	{i}Promising everything without checking capacity just puts the problem off until the night before delivery. Think it over.{/i}
+574	Say no because integration wasn’t in the specification.
+575	{i}The doctor will still spend hours copying numbers. What could you work out with her?{/i}
+576	Deliver autosave and scoring first. Look into integration next round.
+577	Delivering autosave and scoring first protects the work and testing you agreed on. The integration stays on the list to investigate. The trade-off is putting off the new feature without promising a date.
+578	All right. I’ll stick with the spreadsheets for now, but I want to be part of that investigation.
+579	Proposed agreement: The first delivery keeps autosave for patient histories and automatic scoring. Next round, the team and [NOME_DOUTORA_1] will look into integrating Adeus Cigarro before estimating a date.
+580	[NOME_DOUTORA_1] and [NOME_DEVELOPER_CODING] review the note.
+581	Confirm the agreement with both of them.
+582	Review the agreement before confirming.
+583	Look into integration now and renegotiate the first delivery date.
+584	Looking into integration now clarifies API access, permissions and the effort involved. It delays the first delivery while keeping autosave and scoring in scope. You’ll renegotiate the date afterward. The investigation doesn’t guarantee that integration is feasible.
+585	Proposed agreement: The team will look into integrating Adeus Cigarro now. [NOME_DOUTORA_1] agrees to delay the first delivery. You’ll agree on a new date only after the investigation, keeping both autosave and scoring.
+586	{i}The call ends and the meeting board reappears on the big screen.{/i}
+587	{i}You close your laptop but leave your notebook open to the diagram. Beside that arrow, you’ve written “ask again tomorrow.”{/i}
+588	{i}After Friday lunch, the office starts to fill up again.{/i}
+589	{i}He’s in the server room and won’t be back until late afternoon.{/i}
+590	Leave the cake to me. I’ll go to the bakery.
+591	Oh, good! I was starting to think we’d have to sing Happy Birthday without a cake. Everyone’s going to love this!
+592	{i}You go to the bakery on the corner and come back with a cake in an unmarked box.{/i}
+593	Want to chip in? I’ll get the snacks.
+594	Love it! Send your Pix key to the group so everyone can pitch in.
+595	{i}The money comes through in minutes. You come back with two bags.{/i}
+596	What if we all sign a card for him?
+597	Love this song! Now how am I supposed to dance and eat a brigadeiro at the same time?
+598	Wow, I haven’t seen those pictures in ages! Put them up. We’ll get a good laugh out of them.
+599	It’s going to be great! Look at that. Everyone found a way to help in the end.
+600	{i}A chair scrapes across the floor. People spring out from every corner of the room, arms wide open.{/i}
+601	Happy birthday! Come here, give me a hug! Wishing you all the happiness in the world!
+602	Happy birthday! I don’t want to hear a word about bugs today. Who’s going to pass me a brigadeiro?
+603	And I didn’t see a thing ahead of time. Absolutely nothing.
+604	{i}You remember the message he hid at lunch. “Happy birthday, son. Coming over for dinner?” Now the “ordinary day” makes sense.{/i}
+605	Happy birthday! You’ve helped me so much here.
+606	Someone’s got to test that cake. I volunteer.
+607	Happy birthday! Someone crashed your party and it didn’t even show up in the log.
+608	{i}The conversation carries on over a table covered in empty cups and crumbs. Someone asks for one more photo before you put everything away.{/i}
+609	{i}By the door, [NOME_DEVELOPER_SECURITY] has already hugged you twice. The third time, you both burst out laughing.{/i}
+610	Found the moment we startled him! Look at that hand on his chest.
+611	You can keep it. Just don’t put it on my ID badge.
+612	{i}You open your laptop and make a note about the look of surprise on [NOME_DEVELOPER_SECURITY]’s face. That’s the part of the day you most want to remember.{/i}
+613	{i}You close the laptop, still thinking about all the laughter.{/i}
+614	Help me hide everyone? Then we’ll check from the door and the water cooler to see if he’ll be able to spot anybody.
+615	Hide the team with [NOME_DEVELOPER_QUALITY].
+616	Let everyone find their own spot.
+617	{i}A little after nine, the sun hits the middle of the whiteboard. You tilt your head to read the first line. Across the table, two more heads tilt.{/i}
+618	{i}A black umbrella hangs by the door. There’s a list of names on the tag. Next to yours it says “no answer.”{/i}
+619	{i}A black umbrella hangs by the door with a tag that reads “Owner reached on the fifth call.”{/i}
+620	Good morning, everyone. Shall we go over the schedule and the project risks? I know you want to get back to the code, but deciding what comes first is just as important as writing it.
+621	{i}The project schedule comes up on the projector. Eight weeks from elicitation to deployment. A few critical tasks are highlighted in red. Others have lower priority and can wait until the end.{/i}
+622	I think we’re doing fine without rushing too much.
+623	I think we’re falling behind.
+624	It feels like we’re redoing a lot of work.
+625	We are. Some tasks are taking too long.
+626	We can still make it, but let’s keep an eye on it.
+627	I could set up an automatic update showing what’s moved forward and what’s still pending, if you like.
+628	Some deadlines have room to spare. We could tighten them up.
+629	Start with what matters most, even if it’s hard.
+630	Knock out the quick ones first to show some progress.
+631	Pair everyone up so we can help each other.
+632	Autosave for medical histories
+633	Automatic HAD scoring with an alert for missing answers
+634	Animated 3D charts on the dashboard
+635	Integration with the Adeus Cigarro app
+636	That’s it! One slot for autosaving patient histories, the other for HAD scoring. If an answer’s missing, the system tells you.
+637	And the rest doesn’t disappear. It stays in the backlog with a note about why.
+638	One of those two got left out. What do we tell [NOME_DOUTORA_2] when she asks why an extra came first?
+639	{i}You rework the plan together. Autosave and HAD scoring get the two slots. Everything else goes back into the backlog.{/i}
+640	We could have a quick chat every day.
+641	Great. If we talk every day, we’ll find out sooner when something’s going wrong.
+642	Let’s write down the risks and go over them every week.
+643	I trust the team. We’ll deal with problems as they come up.
+644	Put it all on the wiki, everyone! Anyone joining later needs to know how we settled on those deadlines. To me, project management documentation counts toward quality too.
+645	{i}There are two questions at the end of the material. You open your notebook to write down your answers.{/i}
+646	An acceptance criterion needs to let you compare what you observe with what you expected. Making it objective and measurable keeps the decision from coming down to personal taste or impressions.
+647	Right! You can test it. A Fagerström score of 11 must be rejected, no matter what anyone prefers.
+648	Not quite. Looks good to whom? With that criterion, nobody knows whether 11 should go through.
+649	Try again. If the form accepts a Fagerström score of 11, the test needs to catch it. Adding another line to the document won’t help.
+650	In a code review, someone else examines the change to spot defects and make the code easier to understand. It complements testing and goes beyond adding comments or measuring performance.
+651	Right! Whoever wrote the validation code might’ve overlooked a form without a CPF. Someone else reading the code could spot the missing case.
+652	Try again. A comment can explain what a function does. In a review, someone else reads the changes and can ask what happens if the CPF is blank.
+653	Not quite. Timing a search measures performance. In a review, a teammate reads the search code.
+654	In TDD, a test spells out the expected behavior first. Then you write the code to make it pass. Testing only at the end doesn’t guide implementation in the same way.
+655	Right! Start with the test. Try registering the same patient record twice, for instance. Only then do you write the code to prevent duplicates.
+656	You’ve got the order reversed. First write a test that expects the duplicate to be rejected. Then make the code pass it.
+657	Try again. A report tells you what went wrong. In TDD, the test comes before the code that makes it pass.
+658	Maintainability is about how much effort it takes to understand, fix and extend software. Efficiency measures resource use. Portability concerns moving to a different environment.
+659	Right! If the registration rule changes tomorrow, how much work will it take to find the right piece of code and fix it?
+660	Try again. A search can be fast and still be a nightmare to fix. The answer is maintainability.
+661	Try again. Portability means you can move the system to another environment. How easy it is to fix is a matter of maintainability.
+662	{i}There’s barely enough room in the margin to write out “maintainability.”{/i}
+663	{i}You save the two extra questions for another day and check the answers you’ve marked so far.{/i}
+664	{i}You turn the sheet sideways. There’s still room between the last answer and the edge for a little math.{/i}
+665	{i}At the bottom of the page, you tally up your correct answers in pencil. [total_acertos] out of [total_perguntas].{/i}
+666	{i}You close your laptop with a full page of notes.{/i}
+667	{i}You circle the ones you missed and leave room next to each one for an example from the project.{/i}
+668	{i}You go back to the first question you missed. In the margin, you write down what you want to ask the team.{/i}
+669	I’ll ask [NOME_DEVELOPER_QUALITY] where to start with quality assurance.
+670	I’ll ask [NOME_DEVELOPER_AI] to show me a little machine learning.
+671	For now, I’ll do some research on my own.
+672	By the way, since you’re here, want to build the traceability board for our first delivery with me? We’ll link each criterion to the requirement it came from and the test that covers it.
+673	C3 has no test... Good catch! I’ll write one today that tries to open the history with a front desk account. It’ll be in the pipeline tomorrow.
+674	Board checked. Next week the whole suite runs in the pipeline.
+675	{i}You save your notes as “study_final.” There’s already a “study_final.” You add a 2 and close your laptop.{/i}
+676	(message) Found a way to get the group summaries done a lot faster! I’ll tell you on Monday 🙂
+677	Someone came in without a CPF? Ask at the front desk before changing the registration. Nobody makes up a number.
+678	A registration came up with no CPF and the person at your desk walked across the square to ask at the front desk.
+679	They got stuck on a registration without a CPF and almost typed in a random number. Then they asked at the front desk. Took a while, but it worked.
+680	Lost the connection? The draft comes back. Check the last answer. It might be cut off.
+681	The connection dropped during a test. They went straight to the last answer and sure enough, it was cut off.
+682	They saw an answer cut off and spent the morning hunting for a bug. [NOME_DOUTORA_2] explained that all they had to do was ask again.
+683	Changed registration? Test with over a thousand records. With ten, everything passes.
+684	They changed registration and ran it with a thousand and one records before deploying. [NOME_DEVELOPER_TEST] was grinning from ear to ear.
+685	They changed registration and tested with ten records. [NOME_DEVELOPER_TEST] asked about the other thousand. They ran it all again.
+686	Updating the system? Call [NOME_DOUTORA_1] first and ask about her shifts.
+687	They called [NOME_DOUTORA_1] before updating. She was on duty, so they put it off until the next day.
+688	They scheduled the update without checking who was on duty. [NOME_DOUTORA_1] called and they changed the date just in time.
+689	patients without a CPF
+690	the answer that comes back cut off
+691	testing with over a thousand records
+692	days on duty
+693	{i}You cross the square to pick up what’s left. All that’s on your desk is the monitor and a pad of paper.{/i}
+694	Somebody new gets this desk on Monday. What do you wish someone had told you on day one?
+695	Write two reminders. By the third one they’ll be looking at their phone.
+696	{i}You stick the paper on the monitor. [NOME_DEVELOPER_REQUIREMENTS] presses down a loose corner.{/i}
+697	Like this. Just the way you said it. Don’t shorten it.
+698	Just the two original records. A rejection leaves nothing behind.
+699	The original two plus the blank record, because it was saved.
+700	It depends entirely on the message on the screen.
+701	In the copy used for form B, the record count went from [_sa_antes] to [_sa_depois].
+702	This time we checked before saving, so form B never made it in.
+703	What do we do about the record that stayed in there?
+704	Go back to the bench and change the order.
+705	Make a note that it’s still pending.
+706	Want to see how the order makes a difference? I set them up side by side. We’ll put the same form through both.
+707	Want to try it too? Change the order on the bench, try saving without a name and count the records. Then decide which sequence to take with you.
+708	Try it on the bench.
+709	I’ve seen enough. Let’s move on.
+710	That’s going into the repository as a test. If anyone changes the order, I want to know the same day.
+711	{i}Monday of Week 6, ten past two. Everyone’s back from lunch and the meeting room screen is already on.{/i}
+712	(on the call) The note. The whole thing.
+713	{i}Joseph stops typing.{/i}
+714	With people’s names?
+715	(on the call) What do I do today, then? Spend the whole night writing the summaries all over again?
+716	For now, use your own note. That one’s right. We’ll write a rule for this and figure out how to test it.
+717	Dra. Nathalia is waiting for your answer.
+718	I have. It didn’t occur to me until afterward
+719	(on the call) So I wasn’t the only one. Doesn’t fix anything, but that’s a relief, you know?
+720	Not yet, but that could’ve been me
+721	How about we test with a made-up record? Then we can see where it goes wrong without exposing anyone’s details.
+722	{i}You finish the day with the request in your notes and head home.{/i}
+723	{i}You take the record to a test environment at the Institute that only the care team can access. You can keep it intact there.{/i}
+724	The last line’s the same on both sides.
+725	Right. Either way, somebody has to check.
+726	{i}Dra. Nathalia stays on the call.{/i}
+727	Already sent outside the Institute
+728	14 notes with ages, neighborhoods, jobs and group meeting days.
+729	So what’s the first thing she should do today?
+730	Carry on without including patients’ names.
+731	Tell the data protection officer.
+732	Health data has already left the Institute. The person responsible for protecting it needs to know what was sent to decide what to do next. The doctor also needs a way to request the tool properly. Just saying “no” won’t help.
+733	Switch to a model run by the Institute.
+734	What about the five o’clock group in the meantime?
+735	(on the call) I’ll do it by hand for now, then. I won’t paste anything into another chat until somebody tells me where it’s okay.
+736	The request
+737	The system suggests a summary.
+738	Help me write this. The doctor needs to check the summary against her note. What can I put here that we can test?
+739	Every summary warns that it may contain errors.
+740	Every summary gets 95% of its statements right.
+741	Every sentence shows where it came from.
+742	The doctor needs to check the summary against her note. Showing the relevant passage alongside each sentence lets her see where it came from. Sentences without a source are flagged, and you can test that.
+743	That’s how we caught the mistake about the patch, remember? We had the note open next to the summary.
+744	(on the call) And it only goes into the patient record after I sign it. Until then, it’s a draft.
+745	I added that too. The record will show when AI helped and who signed off.
+746	Say she switched tools and deleted the conversation. How do we know those fourteen notes are gone from there too?
+747	From the new tool she’s using.
+748	Switching tools changes where the next text goes. What about what she already sent?
+749	From confirmation by whoever stored them.
+750	Switching tools and clearing the screen tell us nothing about what happened to the copies she sent. Only whoever stored them can confirm that. The data protection officer needs to know they were sent.
+751	From the conversation disappearing off the screen.
+752	She saw the conversation disappear from her screen. Could she see what was still stored at the other end?
+753	That’s why the data protection officer needs to know today. It’s up to her to decide what happens next.
+754	Think about the fourteen she’s already sent. We’ll get to the next ones later.
+755	Test record
+756	Summary: “Attends the Wednesday group. Lives alone.”\nNote: “Attends the Wednesday group.”
+757	Which sentence does the screen flag as having no source?
+758	The one about him living alone.
+759	The screen checks the note for each sentence. The one about the group is right there. The one about living alone isn’t, so the screen flags it.
+760	The one about the Wednesday group.
+761	That one’s in the note, word for word.
+762	Neither. They both match.
+763	Look for “alone” in the note. Where is it?
+764	The AI added that one on its own. And the screen flagged it right away.
+765	Run your finger along the note, one sentence at a time.
+766	Before you choose
+767	Question {a} of {b}
+768	Next question
+769	Back to the conversation
+770	Previous question
+771	I’ve seen enough
+772	{i}After a good night’s sleep, you get to the office early with one goal in mind. Finish the patient registration module and make it as good as you can.{/i}
+773	Take it slow now. Review one piece at a time. Sometimes one little detail is all it takes to break registration.
+774	Want to go over it together? I’m around. I might catch a bug you missed!
+775	{i}You open the PR (pull request) in the version control system for the final review.{/i}
+776	{i}After submitting your work for review, you open the module listing. The bench keeps the sequence and tests you tried. Your laptop has the list of things you still need to check.{/i}
+777	Yesterday’s bugs were fixed in the review. You earned the ‘Bug-Free Code’ badge. It’s in your inventory.
+778	You covered the essentials in your review. There are still open issues in the diff.
+779	Can you go back a step? I want to write down how you got there.
+780	I saw why you did it that way in the PR. I didn’t even have to track you down to ask.
+781	{i}You relax your shoulders and lift your hands off the keyboard for a moment.{/i}
+782	Let’s get to it. I need to be able to read this code later. It has to run well and be secure. If you get stuck, come find me. Just don’t give me a quick hack or a copy-and-paste job!
+783	{i}Name, ID, date of birth, mother’s name. Four lines on paper. On the screen, each one asks what happens if it’s left blank.{/i}
+784	Excellent! I could show this code to the rest of the team as an example. Just watch the time. We’re cutting it close.
+785	{i}You open the patient list. Your laptop holds the results of the registration test run and the list of things you still need to check.{/i}
+786	{i}It’s dark by the time you leave the office, exhausted, with your laptop in your backpack. There’s still part of the module to finish...{/i}
+787	{i}At home, you open your laptop at your desk and keep going without a break, one coffee after another.{/i}
+788	{i}It’s past three in the morning when the last test turns green. You close your laptop, but your mind won’t switch off.{/i}
+789	pulled an all-nighter
+790	{i}You decide to get some rest and wake up early so you can take your time with the review at the office.{/i}
+791	{i}When the alarm goes off, it feels like you’ve just gone to bed. The module’s in, but you can barely keep your eyes open. [NOME_DEVELOPER_TEST] has already posted in the group about bugs that need fixing.{/i}
+792	{i}You think back over the code you wrote in the early hours. You were so tired and in such a hurry to finish that you didn’t even notice the mistakes slipping through.{/i}
+793	{i}In an exam room in the old wing, [NOME_DEVELOPER_TEST] opens the test version on a laptop and runs the network cable over to the wall.{/i}
+794	The data protection officer and I have spoken to all fourteen. One just wanted to know whether the computer thought he’d manage to quit.
+795	Doctor, today I’m sixty years old and I’ve been smoking since I was fifteen.
+796	Sixty, with that beard? All right. Have a seat.
+797	You’ve seen a record disappear in here, right? Then I don’t need to explain.
+798	You’ve only heard me complain. You didn’t see it happen. I was typing, the patient was talking, and there it was. A blank form.
+799	Stay by the cable, then. Don’t tell me when you’re going to pull it. Nobody warned me that day.
+800	About twenty a day. Used to be more.
+801	I’ve quit twice. The second time I lasted three months.
+802	Unplug the network cable
+803	Wait for one more answer
+804	I started again at a party. A friend offered me one.
+805	The worst time is right after breakfast.
+806	Uh-oh. It stopped.
+807	Now for the worst part. Close everything and open it again.
+808	No way. You close it.
+809	Plug the cable back in and reopen the system
+810	{i}The system takes a few seconds to open.{/i}
+811	{i}She runs her finger down the screen, line by line.{/i}
+812	It’s here. Just missing the end of that last one.
+813	How long was the longest stretch?
+814	Three months, doctor.
+815	At a party, a fr... a friend?
+816	A friend. Offered me one.
+817	After brea... after what?
+818	After breakfast, doctor.
+819	Just one question. Last time I had to go through the whole visit again and fill in three or so answers from memory.
+820	Just one question. Last time it was the whole visit.
+821	{i}Her coffee’s gone cold. She drinks it anyway.{/i}
+822	I wrote down “came back.” Did everything come back?
+823	Almost. The end of the last sentence didn’t.
+824	I asked that one again. Took no time.
+825	Good. I’ll put it in the log just like that, with the time.
+826	Everything came back.
+827	Not everything. I had to ask again to get the end of the last answer.
+828	I’ll put “almost,” then, with the time.
+829	What if the connection’s down all afternoon?
+830	Then nothing new gets saved. A warning comes up on the screen and the clinician takes notes on paper.
+831	I’ve got paper. What I didn’t have was the warning.
+832	Testing the draft when the connection drops
+833	Week 7, Dra. Nathalia’s office. Test patient.
+834	What gets saved
+835	Everything typed up to the time shown next to “Saved at.” The last answer may be cut off when it comes back.
+836	What doesn’t get saved
+837	Anything typed after that time.
+838	Anything the patient said that nobody typed in.
+839	Anything new while the connection’s down.
+840	A draft doesn’t count as a completed visit. She still has to finish it.
+841	[NOME_DEVELOPER_PROJECT] was going to ask what got saved. Now it’s in writing.
+842	Can I keep this version today?
+843	Not today, doctor. Next week.
+844	Next week. Okay. I’ll hold you to it.
+845	{i}Ten past nine in the morning. At the testing table, [NOME_DEVELOPER_QUALITY] already has the checklist open. Beside her, [NOME_DEVELOPER_SECURITY] is checking who can access the system.{/i}
+846	[NOME_DEVELOPER_TEST] came in this morning talking about the game at the Aterro. The way he went on about those two touches, I thought he’d scored!
+847	{i}You tell [NOME_DEVELOPER_QUALITY] about playing a robot in Centro and getting a one-word command. WALK.{/i}
+848	How far? Look, if I give that test to two people, one’ll stop at the door and the other’ll go all the way out to the street!
+849	Remember those four pairs and the rule about rejecting 11 that we wrote down during the inspection? The sheet tells us what to test. Having it written down doesn’t mean it passed, right?
+850	Let’s take our time with the checklist today. When you’re that tired it’s easy to skip a test without noticing.
+851	Before the checklist, look at this. Same form in the old system and ours. I’m going to cut the connection on both.
+852	All three fields came back. This afternoon [NOME_DOUTORA_2] will do the typing in her office. We’ll check with her how to show what’s missing.
+853	The fields came back, but we’re still missing an answer. Let’s take it in as a draft. This afternoon [NOME_DOUTORA_2] will do the typing in her office.
+854	It passed here on the bench. This afternoon [NOME_DOUTORA_2] will do the typing in her office.
+855	{i}The report shows 82%% coverage. The gaps are on the report screens.{/i}
+856	Over 80%%. Now open up the reports section with me. I want to see what we haven’t tested.
+857	{i}Login locks after five attempts and the recovery link expires in an hour.{/i}
+858	{i}The copy opens in the test environment with all the records intact.{/i}
+859	[NOME_DOUTORA_1]’s research reports export patient data. What should the team do?
+860	Anonymize before export. Remove names, CPFs and contact details, then check whether anyone can still be identified from the remaining data.
+861	The research report needs the indicators. It doesn’t need to identify patients. Removing names, CPFs and contact details reduces exposure. A password alone leaves those details in the file.
+862	Password-protect the exported file.
+863	Someone changed a patient’s weight in the medical record. How can you tell who did it?
+864	Check the audit log for the user, date, field and previous value.
+865	The log links the change to the user, time, field and previous value. Comparing backups can show what changed, but on its own it can’t tell you who made the change.
+866	Exactly. Traceability has to be a requirement for patient records. We need to know who changed the data and when.
+867	Restore yesterday’s backup and compare.
+868	Ask in the medical team’s group chat.
+869	What if there’s a data breach tomorrow?
+870	Follow the response plan. Contain the breach, assess the impact and notify the Institute, affected patients and, if there’s significant risk, the ANPD.
+871	A response plan sets out how to contain a breach, assess its impact and notify those affected. Everyone knows who’s responsible for what, so the team can act without improvising or hiding the incident.
+872	Fix the problem right away and only tell people if they ask.
+873	We don’t have a plan yet, but we’ll figure it out when it happens.
+874	At least you said so. I’ll make a note that we still need to put a plan together. It has to be ready before deployment.
+875	Please keep the checklist up to date. Anything we can fix now reduces the risk when we go live.
+876	{i}You find some good practices on the forums. Checking with the team about how they apply to your code could still get you to a fix sooner.{/i}
+877	Remind [NOME_DEVELOPER_SECURITY] about the shared password. The front desk signs in with the doctor’s password
+878	{i}Together, you write to [NOME_DOUTORA_2] without pointing fingers. Everyone at the front desk will have a separate login with access to scheduling and registration.{/i}
+879	{i}Early in the afternoon, the fix passes the tests and goes up for review.{/i}
+880	a whole day hunting bugs
+881	{i}You unlocked the ‘Bug and Vulnerability Hunter’ achievement!{/i}
+882	{i}Team rating: Excellent! The ‘Taking Privacy Seriously’ achievement has been added to your inventory.{/i}
+883	{i}You move the files to the wiki before going on.{/i}
+884	{i}The team fixes the underlying issue and runs the suite again. This time it passes.{/i}
+885	Do it now. If the update goes wrong, that copy could save the project and even our jobs. Always record the backup hash.
+886	{i}The backup takes fifteen minutes. Only then do you resume the checks.{/i}
+887	Share what I saw in the server room. Nobody’s ever restored this backup. Ask for a restore test first
+888	{i}In twenty minutes, [NOME_DEVELOPER_PROJECT] and [NOME_DEVELOPER_SECURITY] restore the copy in staging. The entire database is there, but the backup didn’t include the folder of scanned test results.{/i}
+889	If the server went down tomorrow, we’d lose the attached test results. I added the folder and scheduled a monthly restore test.
+890	Count me in! We always have coffee before a deployment. Just let me grab the checklist!
+891	{i}Over coffee, someone remembers the animated 3D charts. “Who asked for those again?” Everyone looks at each other over their cups. Nobody’s ever owned up to it.{/i}
+892	{i}You earned the ‘DevOps Vision’ badge. It’s in your inventory.{/i}
+893	{i}Your phone buzzes. It’s [NOME_DOUTORA_1], eager for news about the deployment.{/i}
+894	{i}Everything’s ready... until a critical bug turns up in the final test. The system freezes when you register more than 1,000 patients.{/i}
+895	Just like at the stand-up. One number. What was the last count that passed?
+896	{i}A thousand patients pass. One thousand and one, and it freezes.{/i}
+897	That’s the point where it changes, then. Nobody touch anything else.
+898	I’ve got the risk document open. Let me look for the patient limit...
+899	{i}She scrolls to the end of the list. The number isn’t there.{/i}
+900	Nothing. So we’ll find out now and write it down. How many pass?
+901	A thousand pass. A thousand and one freezes it.
+902	One at a time, everyone. What have we actually seen happen?
+903	Okay, we know that. What do we still need to find out?
+904	Why.
+905	{i}In staging, the team tracks down the slow query, fixes it and runs the test again with over a thousand patients. [NOME_DEVELOPER_REQUIREMENTS] tells [NOME_DOUTORA_1] the team will go live as soon as they confirm the result.{/i}
+906	Share what I saw. The test server restarts every night and no test has run for more than a day
+907	{i}The fix takes twenty minutes. The test server no longer restarts overnight and now has a memory alert.{/i}
+908	{i}The dashboard turns green. For about two seconds nobody says a word, waiting for it to change its mind. ByeByeFumo is live. The dashboard stays green.{/i}
+909	We shipped it, but the report went out with that registration issue still open. We’ll show them both tomorrow, okay?
+910	It even passed with a thousand and one! I’m so proud to work with you all!
+911	{i}You earned the ‘Critical Bug Fixed’ badge. It’s in your inventory.{/i}
+912	{i}You earned the ‘Teamwork’ badge. It’s in your inventory.{/i}
+913	{i}You earned the ‘Resilience’ badge. It’s in your inventory.{/i}
+914	deployment day
+915	{i}On the last day, you can hear a mouse click from the far end of the office. The first slide of the presentation appears on the wall, vanishes and comes back again.{/i}
+916	Remember those five cases? Your sequence is in the notebook. I’ll show them which records made it into the copy and why the rejected ones stayed out.
+917	I’ve pulled together the open items from your bench. In the presentation we’ll show what we checked and what we still need to test again.
+918	{i}After lunch off campus, the team takes the bus back to the Institute. Every time the driver brakes, someone catches a teammate’s backpack. [NOME_DEVELOPER_REQUIREMENTS] uses a red light to rehearse the first question.{/i}
+919	{i}You get off the bus still wondering what the doctors will ask to see first. The team regroups at the entrance to the Institute and heads down the hall.{/i}
+920	{i}In the hallway, a grandmother pauses the story she’s telling her grandson to wish the team luck.{/i}
+921	We’re here! [NOME_DOUTORA_1] and [NOME_DOUTORA_2] are right over there. If they ask about registration, what can we show them today?
+922	{i}You open the delivery page on your laptop, notes beside it. The two doctors follow the system demo on the screen at the front of the room.{/i}
+923	[NOME_DEVELOPER_TEST], I’m not giving it back this time! I told you I’d hold you to it.
+924	This one’s yours, doctor.
+925	About Adeus Cigarro, I’ll admit I was upset at the time. But autosave and scoring really were more urgent. Now I’d like to set a date to look into that integration.
+926	Please give me advance notice next time you update the system. I need to plan around my shifts.
+927	Thanks for listening to us talk about what a shift is like. Even when we still have questions, it’s good to be able to talk without rushing.
+928	You ran and checked what’s in the report yourself.
+929	You checked part of it with the team, and the report says so.
+930	We don’t have a passing case to show yet, and the report says so.
+931	I’ve already noted the next step. [_sa_prox]
+932	{i}On the way out, the team stops at the Institute’s front desk.{/i}
+933	{i}The receptionist who called you that first afternoon gets up to help a woman, comes back and looks at the screen.{/i}
+934	Look! I got up, I came back and the form’s still here!
+935	I’ll put my phone on the counter and let it take the pictures on its own. Twenty-four of them. Setting timers I can do.
+936	Choose the team photo
+937	{i}[NOME_DEVELOPER_CODING] props up the phone, presses the button and runs. Nobody there had ever seen [NOME_DEVELOPER_CODING] run.{/i}
+938	Let [NOME_DEVELOPER_REQUIREMENTS] choose
+939	{i}[NOME_DEVELOPER_CODING] presses the button and runs. The phone takes twenty-four pictures. In nearly every one, someone’s laughing or has their eyes closed.{/i}
