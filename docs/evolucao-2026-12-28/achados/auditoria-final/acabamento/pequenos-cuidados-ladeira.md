@@ -5,3 +5,4 @@
 - Janela — rajada na cortina e na roupa; à noite, também a lâmpada de dentro.
 - Balcão — rajada e pétala; à noite, rajada e lâmpada.
 - Chão de giz — rajada na sombra da copa.
+- Sala do Pontes — rajada na árvore, nos canteiros e no varal da rua, e na sombra de folha que entra pela porta, nos cinco planos, de dia e à noite.
