@@ -187,3 +187,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | `evo_alerta` com a máquina cheia: luz parada por 29 s na medida | era o medidor: a foto levava mais que os 50 ms entre chamadas e o jogo não tinha vez para desenhar. Com folga entre as fotos e medida por ciclos, 11 de 11 com 13 jogos abertos e processador em 100%, pulso de 2,8 a 3,0 s |
 | 01/01/2027 | `fachadas_progresso` repetida com o teste corrigido | 106 de 106 |
 | 01/01/2027 | Dez lugares quietos (`b15e1367c`) | fotos olhadas: mesma composição, luz saindo de fonte que já estava na cena; conferências da junção sem achado |
+| 01/01/2027 | Lugares quietos, entrega final `3e0ae89ad` (junta em `b15e1367c`) | 28 medidos: 18 já se mexiam, 10 ganharam luz; `vida_lugares` e `vida_retorno` nas quatro partes e mais oito suítes passaram; o teste novo acusa a versão antiga. Relatório em `lugares-quietos.md` |
+| 01/01/2027 | Bateria final sobre `814ed0e35`: partidas | as 14 concluídas chegaram ao epílogo com 8 de 8 registros, 0 erros e 0 faltas, duas delas com animações. `saude:primeira` caiu na abertura com código 127, sem registro no jogo nem no Windows, e passou inteira na repetição |
+| 01/01/2027 | Pacote do navegador 2.0.0 (de `814ed0e35`) | 663 de 1.000 arquivos e 458,2 de 500 MB; falta olhar no navegador |
