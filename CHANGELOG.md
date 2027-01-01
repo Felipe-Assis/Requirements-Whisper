@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 10:31 -03 | Claude Code (coordenação) e revisão rev-viagens | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 02889d578 (evo/junta) | Seis potências de base negativa trocadas nos efeitos de alerta, fio de vapor, gota, reflexo e esteira do barco; teste tools/test_sombreadores.py barra a volta; lote 64 em teste
 2027-01-01 10:23 -03 | Claude Code (coordenação) e frente janelas | Claude Opus 5.6 | — | e2e89e22a → d3f368fa6 (evo/junta) | Os 43 quadros de viagem ganham movimento (rua, alça, folha, água, luz de poste) e oito artes ganham luz de fim de tarde; três quadros de sol alto saem do sorteio das 17h30 às 19h; revisão independente pedida ao GPT-6.3-Astra
 2027-01-01 10:14 -03 | Claude Code (coordenação) e frente ineditas | GPT-6.3-Astra | — | cccb417a9, f90158411, 68fc82833 → 847ce6ae9 (evo/junta) | Piloto de teste que prefere cena não visitada e suíte evo_ineditas (21 casos); das 363 cenas fora do lote 59, 361 têm prova de percurso e 2 são defensivas
 2027-01-01 09:58 -03 | Claude Code (coordenação) e frente alerta | Claude Opus 5.6 | — | 75aa409d7 → 8ac8249b6, 38ff13f4e (evo/junta) | Luz vermelha de pulso lento na sala dos servidores durante o incidente do Corporativo e no quadro da Chave geral; pulso em 1,3 por escolha da coordenação; lote 62 em teste
