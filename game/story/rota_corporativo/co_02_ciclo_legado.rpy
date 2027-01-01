@@ -7,7 +7,6 @@ label co_02_ciclo_legado:
     $ set_available()
     $ set_time(14, 0)
 
-    play music music_office_concentrated_1 fadein 1.5
     scene bg torre_reuniao_dia
     with fade
 
@@ -40,7 +39,7 @@ label co_02_ciclo_legado:
     show co_qualidade ilha_neutral at corp_tela
     show co_legado ilha_neutral at corp_tela
     $ cam25_foco(0.40, y=0.40, z=1.10, t=0)
-    with corp_corte
+    with corte_de_plano
     $ cam25_sai(3.0)
     co_qualidade "Agora a minha parte. Aqui a gente usa o ITIL, que é um conjunto de boas práticas para operar serviços de TI. A gente não usa inteiro, só o pedaço que serve."
     co_qualidade "Incidente é quando alguma coisa parou e precisa voltar a funcionar. Problema é a causa, e a mesma causa pode dar em vários incidentes."
@@ -135,7 +134,6 @@ label co_02_ciclo_legado:
     hide co_qualidade
     hide co_legado
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg sala_servidores
@@ -172,11 +170,7 @@ label co_02_ciclo_legado:
     with dissolve
     co_qualidade "Se não está registrado, não aconteceu. Agora aconteceu."
 
-    $ advance_minutes(60)
-    hide co_mentora
-    hide co_legado
-    hide co_qualidade
-    with dissolve
+    call tempo_passa(60, sai=("co_mentora", "co_legado", "co_qualidade")) from _tempo_co_02
     "{i}Às cinco e meia, a equipe deixa a sala gelada. Você sai com as mãos frias e a cabeça cheia de siglas que, pela primeira vez, fazem sentido.{/i}"
 
     return

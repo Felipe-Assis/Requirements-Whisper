@@ -57,6 +57,7 @@ define RW_AMBIENTES = {
     "republica": {
         "cam": (650, 545, 1240), "fim": (768, 440, 1500), "chega": 2.0,
         "perto": (.70, -60, 24, 300), "alto": (.45, 40, 12, 900), "sombra": -300,
+        "nuvem_tarde": (0.98, 0.90, 0.845),
         "solta": [("petala", (110, 260, 560, 520), (850, 915), 12, (8, 12)),
                   ("folha", (20, 40, 380, 150), (880, 930), 4, (9, 13))],
         "aves": (30, 120),
@@ -171,6 +172,7 @@ define RW_AMBIENTES_ARTE = {
     "images/bg/cafe_esquina_exterior_dia.png": ("cafe", False),
     "images/bg/cafe_esquina_exterior_noite.png": ("cafe", True),
     "images/bg/republica_exterior_manha.png": ("republica", False),
+    "images/bg/republica_exterior_tarde.png": ("republica", False),
     "images/bg/republica_exterior_noite.png": ("republica", True),
     "images/bg/bandejao_exterior_dia.png": ("bandejao", False),
     "images/bg/bandejao_exterior_noite.png": ("bandejao", True),
@@ -275,6 +277,10 @@ define RW_VIVOS = {
     "images/cgs/j1_chuva.png": [("gota", (700, 450, 170, 90), (), {"boca": (785.0, 497.0, 0.0, 0.0), "ate": 4.0})],
     "images/planos/terraco_mureta_fundo.webp": [("penumbra", (0, 0, 1600, 900), ("images/movimento/gesto_festa.webp",), {"gestos": ("festa_baixa", "festa_volta")})],
     "images/bg/escritorio_interior_tarde_ocupado.png": [
+        ("sol_recua", (0, 0, 1600, 900), ("images/movimento/gesto_sol_tarde.webp",), {"gestos": ("sol", "sol")}),
+        ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
+    ],
+    "images/bg/escritorio_interior_poente_ocupado.webp": [
         ("sol_recua", (0, 0, 1600, 900), ("images/movimento/gesto_sol_tarde.webp",), {"gestos": ("sol", "sol")}),
         ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
     ],

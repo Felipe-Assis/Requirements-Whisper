@@ -69,12 +69,11 @@ label st_sabado_semana4:
     $ im_semana_atual = 4
     $ set_available("all")
     $ cam25_corta()
-    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     $ set_time(11, 30)
-    play music music_home_dreamy fadein 1.0
+    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     scene bg quarto_manha
     show npc_roommate retorno at sa_lugar(right_zoom)
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Sábado, onze e meia. [NOME_NPC_ROOMMATE] bate na porta aberta, de café na mão, com dois recados.{/i}"
     npc_roommate "O Guto e a Lia, que usam a nossa cozinha, vão fazer uma comida às três. Ele perguntou se você ajuda."
     npc_roommate "E deixaram um papel na portaria. É de um tal de Danilo, da copa do Aterro. Tão procurando quem ajude com uma página. Às três também."
@@ -110,7 +109,7 @@ label st_sabado_semana4:
         call st_sabado_foto from _st_sabado_foto
     call st_sabado_domingo from _st_sabado_domingo
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -122,7 +121,7 @@ label st_sabado_visita(alvo):
     $ favor_iniciar(alvo["favor"])
     $ localidades_conteudo_limpar()
     scene expression "bg " + favor_sala_bg(_st_info["poi"], 4) as bg
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     call expression alvo["label"] pass (etapa=alvo["arg"]) from _st_sabado_favor
     $ _st_foi = _return
     $ localidades_conteudo_limpar()
@@ -173,7 +172,7 @@ label st_sabado_foto:
     $ localidades_conteudo_limpar()
     $ set_time(20, 30)
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     # Uma conversa só do Rafa, mesmo quando ele manda as duas fotos.
     if "guto" in st_sabado_faltou():
         $ conversa_entregar("npc_roommate", "chega:st_sabado", "npc_roommate", __("saiu torta pq eu tava segurando a panela com a outra mão 😂 Sobrou arroz e tem um prato com o seu nome"), foto="images/startup/sabado_jantar.webp")
@@ -199,7 +198,7 @@ label st_sabado_domingo:
     if "guto" in st_sabado_faltou():
         scene bg favor_republica_cozinha
         show favor_guto neutral at jantar_guto(30)
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         $ cam25_foco(0.55, 0.34, 1.08, t=2.4)
         "{i}Domingo de manhã. Guto está na cozinha, com uma panela de molho desde ontem.{/i}"
         favor_guto "Você é do quarto do lado do [NOME_NPC_ROOMMATE], né? A Lia salvou o arroz ontem. Eu guardei um prato pra você, com o seu nome e tudo."
@@ -217,7 +216,7 @@ label st_sabado_domingo:
         $ cam25_corta()
         scene expression "bg " + favor_sala_bg("favor_aterro", 4) as bg
         show copa_danilo a_papel at planos_pessoa(1310, 1105, 0.62)
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}À tarde, a chuva empurra você para o abrigo do Aterro. Um rapaz de prancheta acena. É o Danilo, o do papel.{/i}"
         copa_danilo "Tu mora com o [NOME_NPC_ROOMMATE], né? Ele falou de tu. Ontem a página ficou pronta! Falta conferir com calma, e isso eu guardei pra semana que vem."
         call convivencia_trocar_contato("copa_danilo") from _st_sabado_contato_danilo

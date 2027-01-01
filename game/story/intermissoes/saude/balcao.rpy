@@ -11,7 +11,7 @@ label sa_balcao_convite:
     $ sa_balcao_saida, sa_balcao_ponto, sa_balcao_ficha, sa_balcao_faltam = "", "", {}, []
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at sa_balcao_perto(520)
     $ cam25_foco(0.4, 0.4, z=1.08, t=0)
-    with corte_com_gente
+    with corte_de_plano
     if saude_telefone_ponto:
         "{i}Você se apresenta e conta que atendeu a ligação dela outro dia.{/i}"
         saude_npc_recepcao "Ah, bem que eu conheço essa voz! Então senta aqui, que hoje quem digita é você."
@@ -24,7 +24,7 @@ label sa_balcao_convite:
             saude_npc_recepcao "Pode ficar aí, então. Só não repara na bagunça."
             $ cam25_sai(0)
             show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at clinica_recepcionista()
-            with corte_com_gente
+            with corte_de_plano
             return
 
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
@@ -83,7 +83,7 @@ label sa_balcao_convite:
     hide saude_npc_recepcao
     $ cam25_sai(0)
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
-    with corte_com_gente
+    with corte_de_plano
     return
 
 
@@ -91,7 +91,7 @@ label sa_balcao_requisito:
     "{i}Na saída, a [NOME_DEVELOPER_REQUIREMENTS] espera perto das cadeiras, com o notebook aberto no braço. Ela atravessou a praça para saber como foi.{/i}"
     show developer_requirements thinking at sa_balcao_perto(480)
     $ cam25_foco(0.2, 0.4, z=1.08, t=0)
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "E aí, sobreviveu? Eu refiz a ficha deles aqui. Me mostra: onde foi que ela te atrapalhou?"
     window hide
     call screen sa_apontar(_("Onde a ficha atrapalhou? Toque no lugar."), ("cpf", "aviso"), aviso=_("Sua sessão expirou. Entre de novo."), papel=_("Papel no monitor: “Cadastro pendente. Falta CPF.”"))
@@ -133,5 +133,5 @@ label sa_balcao_requisito:
     hide screen sa_folha
     hide developer_requirements
     $ cam25_sai(0)
-    with corte_com_gente
+    with corte_de_plano
     return

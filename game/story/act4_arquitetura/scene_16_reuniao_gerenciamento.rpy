@@ -4,9 +4,8 @@ default flag_risco = ""
 label scene_16_reuniao_gerenciamento:
     $ set_available("developer_project", "developer_security")
 
-    play music music_office_focused fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     play sound "audio/effects/ambiente_reuniao.ogg"
     $ set_time(9, 0)
@@ -66,16 +65,19 @@ label scene_16_reuniao_gerenciamento:
         "Como você responde sobre o prazo?"
         "Sim, algumas tarefas estão demorando mais do que o previsto.":
             show developer_coding thinking at sa_lugar(right_zoom2)
+            with dissolve
             developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data." id scene_16_reuniao_gerenciamento_e03ba09c
             show developer_management thinking at sa_lugar(left_zoom)
             developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
         "Ainda está sob controle, mas precisamos de atenção redobrada.":
             show developer_ai positive at sa_lugar(left_zoom_2)
+            with dissolve
             developer_ai "Se quiserem, eu faço um aviso automático pra mostrar o que já andou e o que ainda tá pendente." id scene_16_reuniao_gerenciamento_db5de1d2
             show developer_management base_positive at sa_lugar(left_zoom)
             developer_management "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência." id scene_16_reuniao_gerenciamento_1e7ea4e5
         "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time.":
             show developer_test enthusiastic at sa_lugar(right_zoom2)
+            with dissolve
             developer_test "Gosto assim! Têm mais cenário de teste pra mim? Eu topo." id scene_16_reuniao_gerenciamento_f13fa2e8
             show developer_management serious at sa_lugar(left_zoom)
             developer_management "Só cuidado pra não encurtar demais e depois faltar tempo pra testar." id scene_16_reuniao_gerenciamento_cb567fab
@@ -88,13 +90,14 @@ label scene_16_reuniao_gerenciamento:
     scene bg escritorio_manha_bancada
     show developer_coding mesa neutral at sa_lugar(left_zoom)
     show developer_ai positive at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.18, t=4.0)
     developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora." id scene_16_reuniao_gerenciamento_dfb9f2e5
     $ cam25_sai()
     developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela." id scene_16_reuniao_gerenciamento_9c2929bb
     hide developer_coding
     hide developer_ai
+    with dissolve
 
     menu (tipo="trabalho"):
         "Como você sugere organizar o trabalho da equipe?"
@@ -102,18 +105,21 @@ label scene_16_reuniao_gerenciamento:
             $ flag_prioridade = "impacto"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)
+            with dissolve
             developer_management "Faz sentido. A gente entrega o que mais importa e já mostra resultado." id scene_16_reuniao_gerenciamento_f0064e3c
             developer_requirements "Só que esses requisitos têm que ficar bem refinados, senão a gente vai fazer duas vezes!" id scene_16_reuniao_gerenciamento_7271463c
         "Atacar primeiro as tarefas mais rápidas para mostrar progresso.":
             $ flag_prioridade = "entregaveis_rapidos"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa serious at sa_lugar(left_zoom)
+            with dissolve
             developer_management "Entregar rápido anima o time. Mas não dá pra perder de vista o que é mais crítico." id scene_16_reuniao_gerenciamento_8c10f9c4
             developer_requirements "Cuidado pra tarefa grande não ficar toda pro final, hein?" id scene_16_reuniao_gerenciamento_07cb1939
         "Dividir o time em duplas para que todos avancem juntos, equilibrando desafios.":
             $ flag_prioridade = "colaborativo"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa positive at sa_lugar(left_zoom)
+            with dissolve
             developer_management "Gosto da ideia. Em dupla, um ensina o outro." id scene_16_reuniao_gerenciamento_5570f4dc
             developer_requirements "Gostei também, ninguém fica com o peso todo nas costas!" id scene_16_reuniao_gerenciamento_1d4fd908
 
@@ -148,25 +154,28 @@ label scene_16_reuniao_gerenciamento:
 
     hide developer_management
     hide developer_requirements
-    with dissolve
 
     # Decisão estratégica (com flag de risco)
     scene bg escritorio_manha_quadro
     show developer_management serious at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho"):
         "Como lidar com riscos e imprevistos?"
         "Planejar reuniões rápidas diárias para monitorar e ajustar o plano.":
             $ flag_risco = "daily"
             show developer_management serious at sa_lugar(left_zoom)
+            with None
             show developer_requirements positive at sa_lugar(right_zoom)
+            with dissolve
             developer_management "Ótimo. Se a gente se falar todo dia, dá pra descobrir mais cedo quando alguma coisa não tá indo bem." id scene_16_reuniao_gerenciamento_4386b88c
             developer_requirements "Surgiu dúvida, a gente já resolve na hora!" id scene_16_reuniao_gerenciamento_5deaa2ba
         "Criar um documento de riscos e revisá-lo semanalmente.":
             $ flag_risco = "documento"
             $ disponivel_developer_project = False
             show developer_management thinking at sa_lugar(left_zoom)
+            with None
             show developer_project serious at sa_lugar(right_zoom)
+            with dissolve
             developer_management "Boa. Toda semana a gente olha de novo, e ninguém esquece os pontos críticos." id scene_16_reuniao_gerenciamento_aea5f17b
             developer_project "Cada um anota o risco da própria tarefa. A minha, por exemplo, é a cópia dos dados. Se ela falhar, o que a gente perde?" id scene_16_reuniao_gerenciamento_60b255ed
             hide developer_project
@@ -174,7 +183,9 @@ label scene_16_reuniao_gerenciamento:
         "Confiar no time para resolver problemas conforme eles aparecem.":
             $ flag_risco = "ad_hoc"
             show developer_management thinking at sa_lugar(left_zoom)
+            with None
             show developer_requirements serious at sa_lugar(right_zoom)
+            with dissolve
             developer_management "O time é bom, eu confio. Só não quero a gente vivendo de apagar incêndio." id scene_16_reuniao_gerenciamento_76d4dc7a
             developer_requirements "A experiência ajuda, mas eu ainda prefiro ter um plano." id scene_16_reuniao_gerenciamento_b285190f
 
@@ -185,13 +196,14 @@ label scene_16_reuniao_gerenciamento:
     call almoco_sonia from _s16_almoco_sonia
 
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     play sound "audio/effects/xicara_cafe.ogg"
     $ set_time(14, 30)
     "{i}Horas depois, já à tarde, o time faz uma pausa para um café rápido e revisão das decisões.{/i}"
 
     show developer_requirements positive at sa_lugar(left_zoom)
     show developer_management thinking at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.36, 1.12, t=6.0)
     developer_requirements "Cronograma fechado! Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema." id scene_16_reuniao_gerenciamento_85a7ae80
     developer_management "Vamos manter esse ritmo. Se alguma coisa travar, me chama e eu vejo quem pode resolver."
@@ -204,9 +216,8 @@ label scene_16_reuniao_gerenciamento:
     hide developer_quality with dissolve
     call joice_cel_sa_s5 from _jc_gancho_sa_s5
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_tarde_bancada
-    with dissolve
+    with passa_o_tempo
     "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}" id scene_16_reuniao_gerenciamento_2eb52837
 
     return

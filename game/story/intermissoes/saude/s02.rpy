@@ -18,6 +18,7 @@ label im_saude_abertura_2:
 label im_saude_s2_ajudar_developer_coding:
     # O README (sem pista)
     show developer_coding neutral at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_CODING] está cercado de janelas de terminal. Na tela do meio, o repositório do ByeByeFumo no GitLab, ainda quase vazio.{/i}"
     developer_coding "Chegou na hora certa. O lint tá configurado, o modelo de mensagem de commit tá pronto... Falta a parte que eu mais adio."
     developer_coding "O README. Pra ser exato, a seção 'Como rodar o projeto'."
@@ -58,6 +59,7 @@ label im_saude_s2_estudar_sala_reunioes:
     # Fluxo alternativo e exceção (saude_extra_fluxos)
     "{i}Você se senta no fundo da sala de reuniões com o material sobre casos de uso. No quadro branco, sobrou um canto livre.{/i}"
     show developer_project thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}[NOME_DEVELOPER_PROJECT] levanta, pega um pincel e desenha uma linha reta com uma seta no fim. Depois, dois desvios.{/i}"
     developer_project "Caminho principal: o paciente chega, tem documento, é cadastrado."
@@ -70,6 +72,7 @@ label im_saude_s2_estudar_sala_reunioes:
     $ cam25_sai()
     developer_project "Pode ficar com o desenho. Eu apago amanhã."
     hide developer_project
+    with dissolve
     "{i}Você tira uma foto do quadro e resume tudo no notebook.{/i}"
     return
 
@@ -104,6 +107,7 @@ label im_saude_s2_observar_ambulatorio:
             "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}"
 label sa_balcao_papeis:
     show doutora_2 neutral at clinica_enquadramento(center_zoom)
+    with dissolve
     "{i}A [NOME_DOUTORA_2] passa pelo balcão com uma pasta debaixo do braço e vê você ali.{/i}"
     doutora_2 "Ah, você veio! Viu os papéis?"
     show doutora_2 serious at clinica_enquadramento(center_zoom)
@@ -113,6 +117,7 @@ label sa_balcao_papeis:
     $ cam25_sai()
     "{i}Você lembra da [NOME_DOUTORA_1] na entrevista, falando de paciente duplicado. Agora você sabe de onde ele vem.{/i}"
     hide doutora_2
+    with dissolve
     "{i}No caderno, você escreve: 'Paciente sem documento: a recepção anota no papel e o cadastro fica para depois. Três papéis no monitor.' Sem o nome de ninguém.{/i}"
     "{i}Na entrevista, ninguém falou desses papéis. Eles só aparecem para quem fica olhando.{/i}"
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao
@@ -127,6 +132,7 @@ label sa_balcao_papeis:
 label im_saude_s2_conversar_doutora_1:
     # Dra. Michelle: o dado alterado sem registro
     show doutora_1 neutral at clinica_enquadramento(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     doutora_1 "Que bom que você veio. Eu queria mesmo falar com alguém da equipe sem a sala cheia."
     $ cam25_sai(3.5)

@@ -31,7 +31,7 @@ testsuite ultima_imagem:
             ("corporativo", "co_15_gestao", 5, "co_5", "Aprovação do CAB", "Quem decide é o CAB"),
             ("corporativo", "co_17_testes_seguranca", 7, "co_7", "Janela de mudança", "lista do vigia"),
             ("saude", "scene_4_retorno_casa", 1, "sa_1", "Entrevista", "ainda está em branco"),
-            ("saude", "scene_17_tarde_estudos_tecnicos", 5, "", "resumos do grupo", ""),
+            ("saude", "scene_17_tarde_estudos_tecnicos", 5, "sa_5", "resumos do grupo", ""),
             ("saude", "scene_19_testes_seguranca", 7, "sa_7", "Memória do servidor", "reinicia toda madrugada")]
         python hide:
             import renpy.test.testsettings as ts
@@ -63,7 +63,7 @@ testsuite ultima_imagem:
 
     # Cada imagem sozinha, com a letra normal e a maior: nada pode passar da caixa de texto.
     testcase desenhos:
-        parameter nome = ["sa_1", "sa_7", "st_1", "st_2", "st_3", "st_4", "st_6", "st_7", "co_1", "co_2", "co_3", "co_4", "co_5", "co_7"]
+        parameter nome = ["sa_1", "sa_5", "sa_7", "st_1", "st_2", "st_3", "st_4", "st_6", "st_7", "co_1", "co_2", "co_3", "co_4", "co_5", "co_7"]
         parameter maior = [False, True]
         if not screen "main_menu":
             run MainMenu(confirm=False)

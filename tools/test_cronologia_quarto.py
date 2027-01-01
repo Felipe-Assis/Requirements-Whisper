@@ -33,7 +33,7 @@ class CronologiaQuartoTests(unittest.TestCase):
 
     def test_aniversario_chega_ao_fim_do_dia_antes_dos_fundos_noturnos(self):
         frames = self.fundos("game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
-            "    play music music_home_dreamy fadein 1.2", '    "{i}Mais tarde, em casa')
+            "    $ flag_festa_seguranca = True", '    "{i}Mais tarde, em casa')
         self.assertEqual([("bg escritorio_noite_bancada", 19, 10), ("bg quarto_noite", 19, 10)], frames)
 
     def test_codificacao_conserva_17_e_12_minutos_antes_dos_fundos(self):
@@ -48,16 +48,17 @@ class CronologiaQuartoTests(unittest.TestCase):
         self.ns["set_time"](14, 0)
         frames = self.fundos("game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
             "    # Reflexão e aprendizado final", '    "{i}De volta ao quarto')
-        self.assertEqual([("bg onibus_tarde", 14, 0), ("bg quarto_manha", 14, 0)], frames)
+        # Os dois primeiros são os ramos de sol_baixo(): só um aparece no jogo.
+        self.assertEqual([("bg onibus_tarde", 14, 0), ("bg onibus_dia", 14, 0), ("bg quarto_manha", 14, 0)], frames)
 
     def test_startup_codificacao_define_hora_antes_do_fade(self):
         frames = self.fundos("game/story/rota_startup/st_16_codificacao.rpy",
-            "    play music music_home_reflecting fadein 1.5", '    $ set_available("all")')
+            "call im_intermissao(6) from _im_startup_s6", '    $ set_available("all")')
         self.assertEqual([("bg quarto_noite", 21, 30)], frames)
 
     def test_startup_lancamento_define_hora_antes_do_fade(self):
         frames = self.fundos("game/story/rota_startup/st_18_lancamento.rpy",
-            "    play music music_home_reflecting fadein 1.5", '    $ set_available("all")')
+            "call st_bastao_papel from _st18_bastao_papel", '    $ set_available("all")')
         self.assertEqual([("bg quarto_noite", 22, 0)], frames)
 
     def test_helper_considera_19_horas_noturnas(self):

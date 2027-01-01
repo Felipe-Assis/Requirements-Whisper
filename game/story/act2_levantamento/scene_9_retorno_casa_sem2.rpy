@@ -7,9 +7,8 @@ label scene_9_retorno_casa_sem2:
         "{i}Na volta, você relembrou o plantão da [NOME_DOUTORA_2] e anotou no celular uma pergunta que ficou faltando na entrevista.{/i}"
     else:
         $ time_at_least(21, 0)
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (dissolve if im_animacoes_ligadas() else None)
+        with fade
 
         $ advance_minutes(35)
         "{i}O dia da entrevista chega ao fim. O ônibus vem tão cheio que você precisa tirar a mochila das costas para passar pela roleta.{/i}"
@@ -18,16 +17,15 @@ label scene_9_retorno_casa_sem2:
 
         # Do lado de dentro: a cidade corre nas janelas.
         scene bg onibus_noite
-        with corte_de_plano
+        with fade
         "{i}Pela janela passam as luzes da avenida. Você tenta lembrar as palavras da [NOME_DOUTORA_2] quando contou que perdeu o histórico no plantão.{/i}" id scene_9_retorno_casa_sem2_a08b19ca
         "{i}Quando finalmente sobra um lugar, você se senta e anota no celular uma pergunta que só agora veio à cabeça.{/i}" id scene_9_retorno_casa_sem2_458c45b5
         $ advance_minutes(25)
         call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
 
 
-    play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}Já no seu quarto, você coloca a mochila sobre a cama, abre o notebook e revisa cada anotação feita ao longo do dia.{/i}"
     scene bg quarto_noite_mesa
@@ -68,14 +66,7 @@ label scene_9_retorno_casa_sem2:
 
     "{i}Você marca a página do plantão para achar fácil na segunda. Fecha o notebook e só então percebe que ainda está com a mochila em cima da cama.{/i}"
 
-    play music music_home_dreamy fadein 1.0
-    scene black
-    with fade
-
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana() from _fecha_scene_9_retorno_casa_sem2
     "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou." id scene_9_retorno_casa_sem2_ad4e6b4e
 
     return

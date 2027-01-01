@@ -20,7 +20,7 @@ testsuite planos_startup:
         $ rw_ps_pref = _preferences.transitions
         $ _preferences.transitions = 2 if ligadas else 0
         run Function(renpy.show, "bg startup_coworking_tarde")
-        assert eval st_anda("longe", "corredor").context.context["t"] == (1.1 if im_animacoes_ligadas() else 0)
+        assert eval ("t" in st_anda("longe", "corredor").context.context) == bool(im_animacoes_ligadas())
         $ _preferences.transitions = rw_ps_pref
 
     testcase lugar_em_cenario_de_save_antigo:

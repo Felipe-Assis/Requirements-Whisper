@@ -11,7 +11,6 @@ label joice_semana_5_noite:
             "Esperar a chuva aliviar aqui (usa o resto da tarde)":
                 "{i}A tarde vai embora sem avisar. Vocês dividem o biscoito, discutem se nuvem tem lado e, quando você olha de novo, já é noite.{/i}"
                 hide joice
-                with dissolve
                 $ cam25_sai(0)
                 $ jc_espera_a_noite()
                 $ joice_sentar()
@@ -41,7 +40,7 @@ label joice_semana_5_noite:
             if not _return:
                 scene bg joice_sofa_apagao
                 show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro
-                with dissolve
+                with corte_de_plano
                 jump joice_espera_a_luz
         "Esperar a luz voltar no sofá":
             label joice_espera_a_luz:
@@ -50,13 +49,12 @@ label joice_semana_5_noite:
                 $ jc_passa_tempo(20)
                 scene bg joice_sofa_chuva_noite
                 show expression joice_sprite("neutral") as joice at joice_enquadramento()
-                with dissolve
+                with passa_o_tempo
                 "{i}Lá fora, a chuva vai virando pingo.{/i}"
                 return
     scene bg joice_sofa_vela
-    with dissolve
     show joice desenha_neutral at joice_enquadramento(), jc_na_vela
-    with dissolve
+    with corte_de_plano
     $ cam25_foco(0.42, 0.34, z=1.10, t=3.0)
     "{i}[NOME_JOICE] ajeita os joelhos, apoia o caderno neles e começa a riscar. Ela olha para a sala, olha para você. Para o papel, quase nunca.{/i}"
     joice "Não mexe. Tô desenhando a arara. Sua cara tá fazendo a sombra."
@@ -68,10 +66,9 @@ label joice_semana_5_noite:
     $ jc_passa_tempo(30)
     "{i}Meia hora depois, a geladeira volta a fazer barulho e a sala acende. [NOME_JOICE] olha para a lâmpada como quem olha para uma visita que chegou cedo.{/i}"
     hide joice
-    with dissolve
     scene bg joice_sofa_chuva_noite
     show expression joice_sprite("positive") as joice at joice_enquadramento()
-    with dissolve
+    with passa_o_tempo
     joice "Deixa a vela acesa mais um pouco. Eu sei que a luz voltou, mas tava tão bom assim..."
     "{i}Lá fora, a chuva vai virando pingo.{/i}"
     return

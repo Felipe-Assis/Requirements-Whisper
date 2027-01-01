@@ -83,6 +83,12 @@ label evo_camera_palco:
     "Hora de voltar."
     return
 
+label evo_camera_ilustracao:
+    $ cg_mostrar("s4")
+    "A luz mudou."
+    "Hora de voltar."
+    return
+
 label evo_camera_tempo_livre:
     # co_02_ciclo_legado mantém a caixa de fala aberta na semana 1.
     $ chosen_job = "corporativo"
@@ -615,8 +621,8 @@ testsuite evo_camera:
         assert eval ator not in foto_destinos(f)
 
     testcase ilustracao:
-        $ cg_mostrar("s4")
-        assert eval cg_ativa == "s4"
+        run Jump("evo_camera_ilustracao")
+        pause until eval cg_ativa == "s4" and renpy.get_screen("say") is not None
         run Function(foto_abrir)
         pause until screen "foto_visor"
         assert eval not foto_rostos()

@@ -5,7 +5,6 @@ label st_05_entrevista:
     $ set_available("st_techlead", "st_mobile", "st_qualidade")
     $ set_time(14, 0)
 
-    play music music_office_relaxed fadein 1.0
     scene bg casarao_reuniao_dia
     with fade
 
@@ -17,7 +16,7 @@ label st_05_entrevista:
 
     $ advance_minutes(5)
     play sound "audio/effects/abrindo_porta.ogg"
-    show st_estudante thinking at st_anda("porta", "entrada", 1.4)
+    show st_estudante thinking at st_anda("porta", "entrada")
     with dissolve
     "{i}Uma estudante entra ainda de mochila, com uma garrafa d'água presa na lateral e um chaveiro de boto-cor-de-rosa balançando.{/i}"
     $ cam25_foco(0.28, 0.38, 1.12, t=2.2)
@@ -31,7 +30,6 @@ label st_05_entrevista:
     # Todo mundo se senta; Vinícius fica de pé, perto da janela.
     hide st_mentora
     hide st_estudante
-    with dissolve
     scene bg casarao_reuniao_mesa
     show st_estudante sentada at st_lugar("frente")
     show st_mentora sentada at st_lugar("lado")

@@ -13,6 +13,8 @@ init python:
             return "aterro_parque_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "dia")
         if bg.startswith("startup_coworking_"):
             return "startup_coworking_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
+        if bg.startswith("startup_terraco_"):
+            return "startup_terraco_" + ("noite" if time_period() == "noite" else "poente" if sol_baixo() else "dia")
         if bg.startswith("cafe_esquina_") and bg != "cafe_esquina_chuva":
             return "cafe_esquina_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
         if bg.startswith("cafe_casarao_"):
@@ -144,7 +146,7 @@ init python:
     def cenario_fachada(lugar):
         # Fachadas diurnas compartilhadas entre manhã/tarde; noite tem arte própria.
         if lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"):
-            periodo = "noite" if time_period() == "noite" else ("manha" if lugar == "republica" else "dia")
+            periodo = "noite" if time_period() == "noite" else ("dia" if lugar != "republica" else "tarde" if sol_baixo() else "manha")
             return "images/bg/%s_exterior_%s.png" % (lugar, periodo)
         if lugar == "praca_campus" and "feira" in _favor_sala_bg_dia("favor_praca", store.im_semana_atual):
             return None
@@ -154,7 +156,9 @@ init python:
             return "images/bg/aterro_parque_%s.png" % ("dia" if time_period() == "manha" else time_period())
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
-        return "images/bg/%s_%s.png" % (base, time_period()) if base else None
+        # A arte da tarde do casarão é de pôr do sol.
+        periodo = "manha" if lugar == "casarao" and time_period() == "tarde" and not sol_baixo() else time_period()
+        return "images/bg/%s_%s.png" % (base, periodo) if base else None
 
     def cenario_clinico(op):
         if current_route() != "saude":

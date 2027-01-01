@@ -79,6 +79,7 @@ label im_saude_conversar_doutora_2:
 label im_saude_fio_developer_requirements_1:
     # O caderno de frases
     show developer_requirements neutral at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_REQUIREMENTS] escreve num caderninho de capa verde. Quase tudo ali está entre aspas.{/i}"
     call objeto_emprestimo_caneta("developer_requirements") from _objeto_caneta_saude
     developer_requirements "Reparou nas aspas? Quando tem aspas, foi a própria pessoa que falou, palavra por palavra."
@@ -104,6 +105,7 @@ label im_saude_fio_developer_requirements_1:
 label im_saude_fio_developer_requirements_2:
     # Antes dos requisitos
     show developer_requirements campo_neutral at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     developer_requirements "Sabe onde eu aprendi a fazer entrevista? Nem foi na faculdade. Foi atendendo telefone, três anos no suporte!"
@@ -128,6 +130,7 @@ label im_saude_fio_developer_requirements_2:
 label im_saude_fio_developer_requirements_3:
     # Dizer não com cuidado
     show developer_requirements serious at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_REQUIREMENTS] acaba de desligar uma chamada. Respira fundo antes de olhar para você.{/i}"
     developer_requirements "Pedido novo. Urgente, claro! E não cabe no que a gente combinou."
     $ cam25_foco(0.5, 0.32, 1.18)
@@ -154,6 +157,7 @@ label im_saude_fio_developer_requirements_3:
 label im_saude_fio_developer_ai_1:
     # O modelo de recaída
     show developer_ai positive at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     developer_ai "Posso te mostrar uma ideia? Promete não rir."
     $ cam25_sai(3.5)
@@ -177,6 +181,7 @@ label im_saude_fio_developer_ai_1:
 label im_saude_fio_developer_ai_2:
     # IA e palavra vaga
     show developer_ai retorno at sa_lugar(center_zoom)
+    with dissolve
     "{i}A jaqueta jeans está aberta sobre a camiseta ocre. [NOME_DEVELOPER_AI] puxa uma cadeira para mostrar o teste que fez.{/i}"
     developer_ai "Ontem à noite eu fiz um teste. Pedi pra uma assistente de IA revisar uns requisitos de exemplo."
     developer_ai "E botei um lá de propósito: 'O sistema deve ser rápido'. Queria ver se ela reclamava."
@@ -200,6 +205,7 @@ label im_saude_fio_developer_ai_2:
 label im_saude_fio_developer_ai_3:
     # O hackathon
     show developer_ai thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     developer_ai "Ficou sabendo do hackathon? O time da [NOME_DEVELOPER_QUALITY] ganhou. De novo!"
@@ -226,6 +232,7 @@ label im_saude_fio_developer_ai_3:
 label im_saude_fio_developer_coding_1:
     # Risoto e revisão
     show developer_coding neutral at sa_lugar(center_zoom)
+    with dissolve
     developer_coding "Já fez risoto? Mas risoto de verdade, não aquele de pacote."
     developer_coding "Não dá pra jogar o caldo todo de uma vez. É uma concha, mexe, espera secar, aí vem outra. São quarenta minutos prestando atenção."
     menu (tipo="conversa"):
@@ -248,6 +255,7 @@ label im_saude_fio_developer_coding_1:
 label im_saude_fio_developer_coding_2:
     # A sexta-feira
     show developer_coding retorno at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}De cardigã azul-petróleo e camisa clara, [NOME_DEVELOPER_CODING] apoia a caneca.{/i}"
     $ cam25_sai(3.5)
@@ -271,6 +279,7 @@ label im_saude_fio_developer_coding_2:
 label im_saude_fio_developer_coding_3:
     # Por que eu sou chato
     show developer_coding thinking at sa_lugar(center_zoom)
+    with dissolve
     developer_coding "Posso te contar uma coisa? Não me orgulho muito dela."
     developer_coding "Uns anos atrás eu tinha um estagiário, bom, esforçado. E eu revisava o código dele com uma palavra só: 'refazer'."
     developer_coding "Eu achava que ele ia descobrir o porquê sozinho. Em dois meses ele pediu pra sair. Disse que não sabia o que eu queria."
@@ -296,6 +305,7 @@ label im_saude_fio_developer_coding_3:
 label im_saude_fio_developer_management_1:
     # Gerente aos 28
     show developer_management thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     developer_management "Sabe com quantos anos eu virei gerente? Vinte e oito! O [NOME_DEVELOPER_CODING] já programava há mais tempo do que eu."
@@ -318,6 +328,7 @@ label im_saude_fio_developer_management_1:
 label im_saude_fio_developer_management_2:
     # O quadro
     show developer_management retorno at sa_lugar(center_zoom)
+    with dissolve
     "{i}Hoje [NOME_DEVELOPER_MANAGEMENT] trocou a camiseta listrada por uma camisa verde com bolso. A prancheta continua junto dele.{/i}"
     "{i}[NOME_DEVELOPER_MANAGEMENT] mostra no celular o quadro da equipe. Cada pessoa tem uma linha. Na coluna 'Fazendo', nunca há mais de dois cartões.{/i}"
     developer_management "Já reparou na regra? São dois cartões em andamento por pessoa, nem um a mais."
@@ -339,6 +350,7 @@ label im_saude_fio_developer_management_2:
 label im_saude_fio_developer_management_3:
     # O guarda-chuva
     show developer_management thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}[NOME_DEVELOPER_MANAGEMENT] guarda o celular com um suspiro. A tela ainda mostrava um e-mail com três pontos de exclamação.{/i}"
     $ cam25_sai(3.5)
@@ -366,6 +378,7 @@ label im_saude_fio_developer_management_3:
 label im_saude_fio_developer_quality_1:
     # Professora
     show developer_quality positive at sa_lugar(center_zoom)
+    with dissolve
     developer_quality "Antes de trabalhar com QA eu dava aula, sabia? Matemática, no ensino médio, pra seis turmas."
     developer_quality "Logo no começo eu percebi uma coisa. Quando o aluno tava com pressa, pulava uma parte da conta e era ali que ele se enrolava."
     menu (tipo="conversa"):
@@ -388,6 +401,7 @@ label im_saude_fio_developer_quality_1:
 label im_saude_fio_developer_quality_2:
     # O pudim
     show developer_quality retorno at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}[NOME_DEVELOPER_QUALITY] chega com um cardigã terracota sobre a blusa clara e o caderno de sempre debaixo do braço.{/i}"
@@ -414,6 +428,7 @@ label im_saude_fio_developer_quality_2:
 label im_saude_fio_developer_quality_3:
     # Qualidade não é fase
     show developer_quality serious at sa_lugar(center_zoom)
+    with dissolve
     developer_quality "Sabe por que eu vou nas reuniões desde a primeira do projeto? Tem muita gente que acha que eu só devia aparecer na semana de testes."
     $ cam25_foco(0.5, 0.32, 1.18)
     developer_quality "Num emprego antigo era assim. Eu recebia o sistema pronto e uma lista de requisitos que ninguém conseguia testar."
@@ -438,6 +453,7 @@ label im_saude_fio_developer_quality_3:
 label im_saude_fio_developer_project_1:
     # O guardanapo
     show developer_project thinking at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}[NOME_DEVELOPER_PROJECT] desenha num guardanapo de papel. Duas caixas, uma linha entre elas, um traço e um tridente na ponta.{/i}"
     $ cam25_sai(3.5)
@@ -460,6 +476,7 @@ label im_saude_fio_developer_project_1:
 label im_saude_fio_developer_project_2:
     # Versionar o histórico
     show developer_project retorno at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_PROJECT] afrouxa o blazer azul-marinho e mostra uma anotação no celular.{/i}"
     developer_project "Uma pergunta: se a médica corrige o peso do paciente, o que o sistema faz com o peso antigo?"
     menu (tipo="conversa"):
@@ -482,6 +499,7 @@ label im_saude_fio_developer_project_2:
 label im_saude_fio_developer_project_3:
     # Falar pouco
     show developer_project thinking at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_PROJECT] tira do bolso um tabuleiro de xadrez dobrável, com uma partida pela metade.{/i}"
     menu (tipo="conversa"):
         "Perguntar se ele joga muito":
@@ -506,6 +524,7 @@ label im_saude_fio_developer_project_3:
 label im_saude_fio_developer_security_1:
     # Devagar
     show developer_security serious at sa_lugar(center_zoom)
+    with dissolve
     "{i}[NOME_DEVELOPER_SECURITY] fala devagar, como quem escolhe cada palavra.{/i}"
     developer_security "As pessoas acham que eu sou lento. Eu sou é devagar, e de propósito."
     developer_security "No meu primeiro incidente, invadiram um servidor, e todo mundo correu pra 'limpar' a máquina."
@@ -528,6 +547,7 @@ label im_saude_fio_developer_security_1:
 label im_saude_fio_developer_security_2:
     # O bonsai
     show developer_security retorno at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}O colete de bolsos está aberto sobre a camiseta cinza. [NOME_DEVELOPER_SECURITY] pega o celular para mostrar uma foto.{/i}"
     $ cam25_sai(3.5)
@@ -550,6 +570,7 @@ label im_saude_fio_developer_security_2:
 label im_saude_fio_developer_security_3:
     # A planilha no e-mail
     show developer_security serious at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     developer_security "Você já deve ter reparado que eu insisto muito nessa história de dado de paciente. Vou te contar por quê."
     developer_security "Num emprego antigo, uma colega mandou uma planilha pro e-mail errado. Tinha nome, telefone e diagnóstico de quatrocentas pessoas."
@@ -574,6 +595,7 @@ label im_saude_fio_developer_security_3:
 label im_saude_fio_developer_test_1:
     # Corrida
     show developer_test enthusiastic at sa_lugar(center_zoom)
+    with dissolve
     developer_test "Hoje eu corri dez quilômetros antes das seis da manhã! E ainda achei dois casos de teste no caminho."
     menu (tipo="conversa"):
         "Perguntar como se acha caso de teste correndo":
@@ -595,6 +617,7 @@ label im_saude_fio_developer_test_1:
 label im_saude_fio_developer_test_2:
     # A base apagada
     show developer_test serious at sa_lugar(center_zoom)
+    with dissolve
     developer_test "Já te contei que eu apaguei uma base de dados? Foi só metade, na verdade, mas na hora parecia que tinha sido tudo."
     developer_test "Eu achei que era a base de testes, e era a de produção! Os dois terminais eram idênticos."
     show developer_test thinking
@@ -617,6 +640,7 @@ label im_saude_fio_developer_test_2:
 label im_saude_fio_developer_test_3:
     # Quem quebra
     show developer_test retorno at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}De moletom aberto e jeans, [NOME_DEVELOPER_TEST] já está com o celular na mão, pronto para inventar outro teste.{/i}"
     $ cam25_sai(3.5)
@@ -642,6 +666,7 @@ label im_saude_fio_developer_test_3:
 label im_saude_fio_doutora_2_1:
     # Por que o tabagismo
     show doutora_2 neutral at sa_lugar(center_zoom)
+    with dissolve
     doutora_2 "Quer saber por que eu escolhi tabagismo? Todo mundo pergunta. Não é a área mais charmosa, eu sei."
     doutora_2 "Meu avô parou de fumar sete vezes. Sete! A família inteira já tinha desistido de acreditar."
     show doutora_2 positive at sa_lugar(center_zoom)
@@ -662,6 +687,7 @@ label im_saude_fio_doutora_2_1:
 label im_saude_fio_doutora_2_2:
     # O café do plantão
     show doutora_2 neutral at sa_lugar(center_zoom)
+    with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}A [NOME_DOUTORA_2] segura uma caneca enorme de café com as duas mãos.{/i}"
@@ -682,6 +708,7 @@ label im_saude_fio_doutora_2_2:
 label im_saude_fio_doutora_2_3:
     # A tela verdinha
     show doutora_2 retorno at sa_lugar(center_zoom)
+    with dissolve
     "{i}Sem o jaleco, de camisa azul-clara, [NOME_DOUTORA_2] aproveita a pausa fora das consultas para rever os avisos da tela com você.{/i}"
     doutora_2 "Lembra da tela verdinha que eu pedi de brincadeira? Então, tem uma história por trás."
     show doutora_2 retorno_thinking

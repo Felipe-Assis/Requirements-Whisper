@@ -37,7 +37,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Ela retira a fita do cartão vazio e o vira para usar como rascunho.{/i}"
         $ cg_retirar(animar=False)
         $ favor_historia_pessoa("aline", "neutral", lugar=ALINE_PERTO)
-        with g3_passagem
+        with corte_de_plano
         call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))
         if _return is False:
             favor_aline "Sem problema. Quando a gente decidir, eu respondo pra Rosa."
@@ -127,7 +127,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         # A chave saiu do gancho: corta para a bancada, ao nosso lado.
         $ g3_plano("favor_pontes_fazer_g3")
         $ favor_historia_pessoa("aline", "caderno", lugar=ALINE_BANCADA)
-        with g3_passagem
+        with corte_de_plano
         $ cam25_foco(0.45, 0.4, 1.06, t=3.0)
         "{i}Aline separa papel e cola para este caderno. Você compara a dobra antes de colar; uma borda fica ligeiramente torta.{/i}"
         $ cam25_foco(0.4, 0.3, 1.14, t=1.8, desfoque=3)

@@ -35,7 +35,7 @@ label favor_historia_portfolio(etapa="preparar"):
         favor_nara "Eu gosto da arara. Só queria que vissem os outros desenhos também."
         $ cg_retirar(animar=False)
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
-        with g3_passagem
+        with corte_de_plano
         call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Ainda não foi publicado"))
         if _return is False:
             favor_nara "Eu guardo como rascunho, e a placa fica como tava."

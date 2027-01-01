@@ -5,14 +5,13 @@ label st_02_reuniao_ciclo:
     call cidade_trajeto("republica", "casarao", hora=(10, 0)) from _cv_st_quarta
     $ set_time(10, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg casarao_reuniao_dia
     with fade
 
     "{i}Quarta-feira, dez da manhã. O aquário, como a equipe chama a salinha de vidro do coworking, mal comporta cinco pessoas e um quadro branco.{/i}"
     "{i}Antes que todo mundo se sente, a porta abre. Entra um homem de colete azul-petróleo, com o celular ainda na mão.{/i}"
 
-    show st_ceo neutral at st_anda("porta", "perto", 1.4)
+    show st_ceo neutral at st_anda("porta", "perto")
     with dissolve
     st_ceo "Pessoal, dois minutinhos, prometo! E você chegou agora, né? Eu sou o Vinícius, o CEO. Boas-vindas à revolução do trocado!"
     st_ceo "Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo."
@@ -55,6 +54,7 @@ label st_02_reuniao_ciclo:
     hide st_techlead
     hide st_mobile
     hide st_mentora
+    with dissolve
     show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at corp_artefato zorder 45
     with dissolve
     st_mentora "Esse é o nosso quadro. São cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto."

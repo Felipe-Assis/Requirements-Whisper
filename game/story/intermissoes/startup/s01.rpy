@@ -9,7 +9,7 @@
 # que é o ponto de partida.
 label im_startup_abertura_1:
     scene bg startup_coworking_manha
-    with dissolve
+    with fade
     show st_mentora neutral at planos_posicao(center_zoom)
     with dissolve
     st_mentora "Sexta, três da tarde, e a semana já rendeu! Aqui a tarde de sexta é livre, cada um escolhe o que fazer com ela."

@@ -68,6 +68,7 @@ init python:
 # Semana 5, na reunião sobre o comitê. A Ingrid está na ponta da mesa, sentada.
 label co_anexo_comite:
     show co_qualidade mesa_thinking at corp_mesa(1500, 190, 0.48)
+    with dissolve
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Falta o anexo de perfis. No protótipo, o [NOME_CO_SOLICITANTE] digitou o 48214, que é do Financeiro, e a tela recusou."
     co_qualidade "Esse ensaio basta para liberar a mudança de perfis?"
@@ -99,6 +100,7 @@ label co_anexo_montar:
         return
     $ co_farol_iniciar()
     show co_qualidade neutral at corp_pos(1010, 0.64)
+    with dissolve
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Agora o anexo de perfis. Vai para o comitê o que a bancada mostrou nesta versão."
     $ cam25_sai()
@@ -220,6 +222,7 @@ label co_anexo_corrigir:
     call screen av_documento_tela(co_anexo_documento(co_anexo_provar("atomico"), correcao=True))
     window auto
     show co_qualidade neutral at corp_pos(640, 0.68)
+    with dissolve
     $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Recusou nos dois, e o 48214 ficou igual. Este papel vai junto do outro, sem apagar nada."
     hide co_dev

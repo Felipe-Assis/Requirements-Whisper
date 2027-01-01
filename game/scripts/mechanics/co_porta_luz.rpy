@@ -11,7 +11,7 @@ label co_minijogo_porta_luz:
     $ set_time(7, 15)
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha
-    with corp_corte
+    with corte_de_plano
     window hide
     call screen co_porta_tela
     window auto

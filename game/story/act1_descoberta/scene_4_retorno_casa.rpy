@@ -7,9 +7,8 @@ label scene_4_retorno_casa:
         "{i}O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.{/i}"
     else:
         # Transição: ônibus/cidade à noite
-        play music music_streets_focused fadein 1.8
         scene bg transito_noite
-        with (dissolve if im_animacoes_ligadas() else None)
+        with fade
 
         # A câmera anda devagar do ponto para a porta do ônibus.
         $ cam25_foco(0.54, 0.4, z=1.10, t=8.0, desfoque=0.0)
@@ -26,9 +25,8 @@ label scene_4_retorno_casa:
 
 
     # Chegando em casa
-    play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}" id scene_4_retorno_casa_4c537678
     # Da cama para a escrivaninha: o notebook, a luminária e o quarto ao fundo.
@@ -59,6 +57,7 @@ label scene_4_retorno_casa:
     $ papo_guardar("developer_requirements", "chega:sa_s1_emily")
     "{i}Você relê o “Se precisar, me chama”. Hoje você precisou umas seis vezes e ninguém reclamou.{/i}"
     hide developer_requirements
+    with dissolve
     $ add_friendship_point("developer_requirements", 1)
     $ advance_minutes(2)
 
@@ -68,9 +67,8 @@ label scene_4_retorno_casa:
 
     # Pequena transição de tempo
     "{i}Você toma um banho rápido. A fome chega antes de a toalha secar.{/i}" id scene_4_retorno_casa_815554b9
-    play music music_home_dreamy fadein 1.5
     scene bg cozinha_noite
-    with dissolve
+    with fade
     $ advance_minutes(20)
     "{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}" id scene_4_retorno_casa_5e3a40e0
     scene bg cozinha_noite_mesa
@@ -80,12 +78,13 @@ label scene_4_retorno_casa:
     npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!" id scene_4_retorno_casa_d48278f8
     call escolher_nome_rafael from _s4_nome_rafael
     call convivencia_trocar_contato("npc_roommate")
-    $ cam25_sai()
     hide npc_roommate
+    with dissolve
+    $ cam25_sai()
     "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}" id scene_4_retorno_casa_054ba4dc
 
     scene bg quarto_noite
-    with dissolve
+    with fade
     $ advance_minutes(5)
 
     "{i}Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:{/i}"
@@ -96,10 +95,7 @@ label scene_4_retorno_casa:
     "Por agora, é hora de descansar."
     $ advance_minutes(10)
 
-    stop music fadeout 1.5
-    scene black
-    show ultima_imagem sa_1
-    with fade
+    call fecha_semana("sa_1") from _fecha_scene_4_retorno_casa
     "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco." id scene_4_retorno_casa_6320f3ac
     hide ultima_imagem
     with dissolve

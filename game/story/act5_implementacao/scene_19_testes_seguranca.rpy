@@ -5,9 +5,8 @@ default s19_pontos_maturidade = 0
 label scene_19_testes_seguranca:
     $ set_available("developer_management", "developer_requirements", "developer_project")
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     $ set_time(9, 0)
     $ advance_minutes(10)
@@ -47,7 +46,7 @@ label scene_19_testes_seguranca:
         else:
             developer_test "Rodei de novo um caso na sequência guardada e comparei as fichas de antes e de depois. Tá tudo no notebook. Ajuda, mas hoje ainda tem os testes de acesso e de segurança."
         hide developer_test
-        with None
+        with dissolve
 
     # C07: de manhã, na mesa, o rascunho passa. A Dra. Nathalia digita à tarde (saude_ficha_volta).
     if not renpy.is_skipping():
@@ -93,14 +92,14 @@ label scene_19_testes_seguranca:
                 $ testes_realizados.append("integracao")
                 $ checklist_opcoes.remove("integracao")
                 show developer_quality mesa positive at sa_lugar(left_zoom)
-                with corte_com_gente
+                with corte_de_plano
                 developer_quality "Boa escolha! Aqui a gente pega o erro na conversa entre os módulos: o relatório que não exporta, a notificação que não chega." id scene_19_testes_seguranca_59d071e0
                 hide developer_quality with dissolve
             "Validação de permissões" if "permissoes" in checklist_opcoes:
                 $ testes_realizados.append("permissoes")
                 $ checklist_opcoes.remove("permissoes")
                 show developer_security thinking at sa_lugar(right_zoom)
-                with corte_com_gente
+                with corte_de_plano
                 if rast_lacuna_achada("saude_rast_acesso"):
                     developer_security "A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Esse tem que corrigir logo."
                 else:
@@ -111,7 +110,7 @@ label scene_19_testes_seguranca:
                 $ testes_realizados.append("injeção")
                 $ checklist_opcoes.remove("injeção")
                 show developer_security enthusiastic at sa_lugar(right_zoom)
-                with dissolve
+                with corte_de_plano
                 developer_security "Achou um campo vulnerável a SQL Injection. Anota, que esse a gente corrige já!" id scene_19_testes_seguranca_4fa433cf
                 $ vulnerabilidades += 1
                 hide developer_security with dissolve
@@ -218,17 +217,18 @@ label scene_19_testes_seguranca:
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."
-    $ cam25_sai()
     hide developer_quality
 
     show developer_security thinking at sa_lugar(right_zoom)
+    with dissolve
+    $ cam25_sai()
     developer_security "Mantenham o checklist atualizado, por favor. O que a gente conseguir resolver agora já diminui o risco na hora de publicar." id scene_19_testes_seguranca_26108af3
     hide developer_security
 
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
     $ telas_etapa = "teste" if rast_lacuna_achada("saude_rast_acesso") else "teste_falha"
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     $ time_at_least(14, 0)
     play sound "audio/effects/ambiente_reuniao.ogg"
     "{i}À tarde, o time se reúne para debater as vulnerabilidades e bugs encontrados, documentando as correções e discutindo oportunidades de melhoria contínua.{/i}"
@@ -237,11 +237,14 @@ label scene_19_testes_seguranca:
     # escrito, a falha nem chegou; sem ele, aparece agora.
     if rast_lacuna_achada("saude_rast_acesso"):
         show developer_test confident at sa_lugar(right_zoom2)
+        with dissolve
         developer_test "Boa notícia! Lembra do teste do quadro? Ele pegou a recepção abrindo o histórico inteiro, e o [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
         hide developer_test
+        with dissolve
     else:
         show developer_security serious at sa_lugar(right_zoom)
         show developer_test thinking at sa_lugar(right_zoom2)
+        with dissolve
         $ cam25_foco(0.68, 0.36, 1.18)
         developer_security "Antes do almoço eu rodei a revisão de papéis. A falha mais séria é que o perfil da recepção abre o histórico de saúde inteiro. Diagnóstico, escalas, tudo."
         $ cam25_foco(0.48, 0.36, 1.18)
@@ -250,23 +253,29 @@ label scene_19_testes_seguranca:
         developer_test "Já escrevi o teste que faltava. Agora ele roda em todo commit, e a correção só entra se ele passar."
         hide developer_security
         hide developer_test
+        with dissolve
 
     # Pequena ramificação: pedir ajuda
     menu (tipo="trabalho"):
         "Enfrenta dificuldade para corrigir uma falha crítica. O que faz?"
         "Chama [NOME_DEVELOPER_CODING] para revisar código seguro.":
             show developer_coding serious at sa_lugar(right_zoom2)
+            with dissolve
             developer_coding "Vamos ver isso junto, linha por linha. Nessa parte eu também prefiro mais alguém olhando." id scene_19_testes_seguranca_80efaa9a
             hide developer_coding
+            with dissolve
         "Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança.":
             show developer_ai thinking at sa_lugar(left_zoom)
+            with dissolve
             developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!" id scene_19_testes_seguranca_c246f349
             hide developer_ai
+            with dissolve
         "Procura documentação e fóruns especializados.":
             "{i}Você encontra boas práticas nos fóruns. Para chegar à correção mais rápido, ainda vale conferir com a equipe como elas se aplicam ao código de vocês.{/i}" id scene_19_testes_seguranca_5c92d38c
         "Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica" (tipo="pista") if pista_tem("saude_p_papeis"):
             $ pista_usar("saude_p_papeis")
             show developer_security thinking at sa_lugar(right_zoom)
+            with dissolve
             if rast_lacuna_achada("saude_rast_acesso"):
                 developer_security "A senha emprestada... O teste garante que o perfil da recepção não abre o histórico. Mas se a recepção entra com a senha da doutora, o teste passa e o problema continua."
             else:
@@ -275,6 +284,7 @@ label scene_19_testes_seguranca:
             "{i}Vocês escrevem juntos para a [NOME_DOUTORA_2], sem culpar ninguém: cada pessoa da recepção vai ter login próprio, com agenda e cadastro.{/i}"
             $ add_friendship_point("developer_security", 0.5)
             hide developer_security
+            with dissolve
 
     $ rw_gesto("sol")
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
@@ -285,11 +295,10 @@ label scene_19_testes_seguranca:
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.
     call im_intermissao(7) from _im_saude_s7
     $ time_at_least(19, 10)
-    play music music_office_relaxed fadein 1.0
 
     # Fechamento: Reflexão e estatísticas
     scene bg escritorio_interior_noite_ocupado
-    with fade
+    with passa_o_tempo
     "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
 
     # Feedback final e conquistas
@@ -313,18 +322,14 @@ label scene_19_testes_seguranca:
     # Se ainda couber, chega mais um: o sonho de César só faz sentido antes da implantação.
     $ recados_entregar()
 
-    window hide
-    pause 1.1
-    window show
-
     if pista_tem("saude_p_memoria"):
         # A resposta vem no travamento da semana 8.
-        show ultima_imagem sa_7
-        with dissolve
+        call fecha_semana("sa_7") from _fecha_scene_19_testes_seguranca
         "{i}Fim da Semana 7\n\nO servidor de testes ainda reinicia toda madrugada. Ninguém sabe o que isso esconde.{/i}"
         hide ultima_imagem
         with dissolve
     else:
+        call fecha_semana() from _fecha_scene_19_testes_seguranca_1
         "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}" id scene_19_testes_seguranca_5b9c180d
 
     return

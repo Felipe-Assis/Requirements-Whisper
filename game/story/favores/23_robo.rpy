@@ -50,7 +50,7 @@ label favor_robo_sala:
     $ cam25_sai(0)
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_LADO)
     show yasmin neutral at ROBO_YASMIN
-    with g3_passagem
+    with corte_de_plano
     yasmin "Quer brincar de robô? Era pra ser no computador, mas tão usando!" id favor_robo_sala_761353a0
     favor_aline "Só tem um, e hoje é dia de prestação de contas." id favor_robo_sala_e43562ec
     yasmin "Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?" id favor_robo_sala_4905584b
@@ -175,7 +175,7 @@ label favor_robo_turno:
     show yasmin neutral at ROBO_YASMIN_LADO
     show samuel neutral at ROBO_SAMUEL
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_LARGO)
-    with g2_entra
+    with dissolve
     return
 
 
@@ -203,7 +203,7 @@ label favor_robo_laje:
     # A coleira fica no mosquetão da guia que o Bento segura.
     $ g2_animal("pingo_sentado", 1131, 752, 0.185)
     $ g2_bento("guia_neutral", 1230, 775, 0.42)
-    with g2_entra
+    with dissolve
     if game_hour < 17:
         favor_bento "Dei uma fugida. Tenho vinte minutos e um cachorro."
     else:
@@ -285,14 +285,14 @@ label favor_robo_laje_vista:
 
 label favor_robo_mural:
     $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_MURAL)
-    with g2_entra
+    with dissolve
     favor_aline "Olha o que apareceu hoje. Eu só emprestei a tachinha."
     $ renpy.show("robo_mural", what=robo_mural())
-    with g2_troca
+    with dissolve
     "{i}Na cortiça, a tira da sala, com o cartão do varal riscado. Do lado, um bilhete a caneta.{/i}"
     "{i}[robo_bilhete!ti]{/i}"
     $ renpy.hide("robo_mural")
-    with g2_troca
+    with dissolve
     favor_aline "Já tem gente de outra rua sendo robô. Eu nem fico mais no xis."
     menu (tipo="conversa"):
         "Alguém ainda se perde?":

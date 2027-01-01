@@ -2,9 +2,8 @@ label scene_15_aniversario_surpresa:
     # Tempo livre da semana 4: almoço estendido de sexta (11h30-15h).
     call im_intermissao(4) from _im_saude_s4
     $ set_available()
-    play music music_office_relaxed fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
 
     $ time_at_least(15, 0)
     "{i}Depois do almoço de sexta, o escritório começa a encher de novo.{/i}"
@@ -13,8 +12,10 @@ label scene_15_aniversario_surpresa:
     "{i}Você percebe que a equipe está querendo organizar algo especial, mas ninguém se prontificou ainda.{/i}"
 
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Gente, acho que ninguém lembrou do bolo... Se der tempo, dá pra improvisar alguma coisa." id scene_15_aniversario_surpresa_fc3d49d3
     show developer_ai positive at sa_lugar(right_zoom)
+    with dissolve
     developer_ai "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?" id scene_15_aniversario_surpresa_f41995c2
 
     "{i}Você decide ajudar com a surpresa.{/i}"
@@ -25,17 +26,18 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_requirements", 1)
             play sound "audio/effects/cell_vibration.ogg"
             show developer_quality positive at sa_lugar(center_zoom)
+            with dissolve
             developer_quality "Ah, que bom! Eu já tava achando que a gente ia cantar parabéns sem bolo. O pessoal vai adorar!" id scene_15_aniversario_surpresa_80875d3c
             $ inventario.append("bolo")
             hide developer_quality with dissolve
             $ advance_minutes(20)
             $ cidade_mostrar("campus")
-            with cidade_corte()
+            with fade
             "{i}Você vai à padaria da esquina e volta com o bolo numa caixa sem nome.{/i}"
             scene bg escritorio_interior_tarde_ocupado
             show developer_requirements thinking at sa_lugar(left_zoom)
             show developer_ai positive at sa_lugar(right_zoom)
-            with cidade_corte()
+            with fade
         "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.":
             $ add_friendship_point("developer_security", 1)
             $ add_friendship_point("developer_ai", 1)
@@ -46,18 +48,20 @@ label scene_15_aniversario_surpresa:
             hide developer_ai with dissolve
             $ advance_minutes(20)
             $ cidade_mostrar("campus")
-            with cidade_corte()
+            with fade
             "{i}O dinheiro cai em poucos minutos. Você volta da rua com duas sacolas.{/i}"
             scene bg escritorio_interior_tarde_ocupado
             show developer_requirements thinking at sa_lugar(left_zoom)
-            with cidade_corte()
+            with fade
         "Sugiro fazer cartões de parabéns assinados por toda a equipe.":
             $ add_friendship_point("developer_security", 2)
             $ add_friendship_point("developer_project", 1)
             show developer_project confident at sa_lugar(center_zoom)
+            with dissolve
             developer_project "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar." id scene_15_aniversario_surpresa_63a0e290
             $ inventario.append("cartão")
             hide developer_project
+            with dissolve
 
     "{i}Com a comemoração se aproximando, você pode escolher mais uma ação para incrementar a surpresa:{/i}"
     menu (tipo="conversa"):
@@ -65,17 +69,20 @@ label scene_15_aniversario_surpresa:
         "Baixar uma playlist divertida para animar a sala.":
             play sound "audio/effects/ambiente_reuniao.ogg"
             show developer_test enthusiastic at sa_lugar(center_zoom)
+            with dissolve
             developer_test "Essa música é boa! Agora, como é que eu vou dançar e comer brigadeiro ao mesmo tempo?" id scene_15_aniversario_surpresa_0cdc10ce
             $ add_friendship_point("developer_test", 1)
             hide developer_test
         "Providenciar balões e enfeites coloridos.":
             show developer_quality positive at sa_lugar(center_zoom)
+            with dissolve
             developer_quality "Ai, adorei! Com balão já fica com cara de festa." id scene_15_aniversario_surpresa_1d070892
             $ add_friendship_point("developer_quality", 1)
             hide developer_quality
         "Preparar uma apresentação de slides com fotos engraçadas da equipe.":
             hide developer_requirements
             show developer_coding positive at sa_lugar(left_zoom)
+            with dissolve
             developer_coding "Nossa, faz tempo que eu não vejo essas fotos! Pode pôr, vai dar pra rir bastante." id scene_15_aniversario_surpresa_3e8d94f5
             $ add_friendship_point("developer_coding", 1)
             hide developer_coding
@@ -83,11 +90,12 @@ label scene_15_aniversario_surpresa:
     show developer_requirements positive at sa_lugar(left_zoom)
     developer_requirements "Vai ficar demais! Olha só, no fim todo mundo achou um jeito de ajudar." id scene_15_aniversario_surpresa_cfa1e7b2
     hide developer_requirements
+    with dissolve
 
     # TRANSIÇÃO VISUAL PARA O ESCRITÓRIO DECORADO
     play sound "audio/effects/ambiente_reuniao.ogg"
     scene bg escritorio_interior_festa
-    with fade
+    with passa_o_tempo
     "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}" id scene_15_aniversario_surpresa_cf020e1e
     call scene_15_shiu from _jl_scene_15_shiu
     # A mesa do bolo em primeiro plano e a porta lá no fundo, por onde ele chega.
@@ -113,6 +121,7 @@ label scene_15_aniversario_surpresa:
     show developer_test enthusiastic at sa_lugar(right_zoom)
     show developer_quality positive at sa_lugar(right_zoom2)
     show developer_coding positive at sa_lugar(left_zoom)
+    with dissolve
     developer_ai "Parabéns, [NOME_DEVELOPER_SECURITY]!"
     developer_test "Tudo de bom, cara! E nenhum sistema invadido esse ano!" id scene_15_aniversario_surpresa_65ddeecd
     developer_quality "Feliz aniversário! Vem cá, deixa eu te dar um abraço! Muita felicidade, viu?" id scene_15_aniversario_surpresa_23f06b60
@@ -144,25 +153,29 @@ label scene_15_aniversario_surpresa:
             show developer_security enthusiastic at sa_lugar(center_zoom)
             developer_security "Valeu, de verdade. É muito bom trabalhar com você." id scene_15_aniversario_surpresa_71fa9fc7
             hide developer_security
+            with dissolve
         "Brinco sobre 'testar o bolo' para garantir qualidade.":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality positive at sa_lugar(right_zoom)
+            with dissolve
             developer_quality "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério." id scene_15_aniversario_surpresa_9a810cff
             hide developer_quality
+            with dissolve
         "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe.":
             $ add_friendship_point("developer_ai", 1)
             show developer_ai positive at sa_lugar(left_zoom)
+            with dissolve
             developer_ai "Nossa, essa é piada de deploy em sexta à noite!" id scene_15_aniversario_surpresa_0db112cd
             hide developer_ai
+            with dissolve
 
     "{i}A conversa continua entre copos vazios e farelos na mesa. Alguém pede mais uma foto antes de guardar tudo.{/i}"
 
     $ flag_festa_seguranca = True
 
-    play music music_home_dreamy fadein 1.2
     $ time_at_least(19, 10)
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     "{i}Na porta, [NOME_DEVELOPER_SECURITY] já abraçou você duas vezes. Na terceira, vocês dois caem na risada.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
 
     # Em casa, a equipe volta a poder escrever.
@@ -185,12 +198,7 @@ label scene_15_aniversario_surpresa:
     "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
     call ligacao_heitor_s4 from _s15_ligacao_heitor
 
-    scene black
-    with fade
-    window hide
-    pause 1.2
-    window show
-
+    call fecha_semana() from _fecha_scene_15_aniversario_surpresa
     "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}" id scene_15_aniversario_surpresa_cbb316fc
 
     return

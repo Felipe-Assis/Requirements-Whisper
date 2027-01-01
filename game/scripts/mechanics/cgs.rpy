@@ -27,22 +27,6 @@ init python:
             return False
         return renpy.loadable(dados["arquivo"])
 
-    def cg_transicao():
-        # Sem dissolve com "Transições: desligadas" ou sem movimento.
-        if _preferences.transitions == 0 or not persistent.vida_movimento:
-            return None
-        return cg_troca
-
-    def cg_troca(old_widget=None, new_widget=None):
-        """A ilustração traz a própria pessoa pintada: com alguém em cena, o dissolve misturaria as
-        duas figuras e mostraria mãos em dobro. Aí a passagem é por um escuro curto."""
-        gente = []
-        for quadro in (old_widget, new_widget):
-            if quadro is not None:
-                quadro.visit_all(lambda d: gente.append(d) if isinstance(d, RostoVivo) else None)
-        efeito = Fade(0.16, 0.02, 0.34, color="#12191d") if gente else Dissolve(0.4)
-        return efeito(old_widget=old_widget, new_widget=new_widget)
-
     def cg_mostrar(cid):
         # Devolve True se a CG entrou. Arte ausente não derruba a cena: o
         # roteiro segue sem ela e o teste de entrega (tests/cgs.rpy) reprova.
@@ -62,9 +46,7 @@ init python:
         store.cg_ativa = cid
         if cid not in store.cg_vistas:
             store.cg_vistas.append(cid)
-        trans = cg_transicao()
-        if trans:
-            renpy.with_statement(Dissolve(CGS[cid]["entrada"]) if CGS[cid].get("entrada") else trans)
+        renpy.with_statement(Dissolve(CGS[cid]["entrada"]) if CGS[cid].get("entrada") else corte_de_plano)
         return True
 
     def cg_trocar(cid):
@@ -76,13 +58,12 @@ init python:
         store.cg_ativa = cid
         if cid not in store.cg_vistas:
             store.cg_vistas.append(cid)
-        if cg_transicao():
-            renpy.with_statement(Dissolve(0.4))
+        renpy.with_statement(dissolve)
         return True
 
     def cg_retirar(animar=True, restaurar=True):
         # Faça antes qualquer troca de sprite que deva aparecer na saída: a
-        # transição dissolve direto para o estado final da cena.
+        # passagem abre direto no estado final da cena.
         # A camada também conta: a arte pode ficar nela sem o marcador.
         if not store.cg_ativa and not renpy.get_showing_tags("cg"):
             return
@@ -92,9 +73,8 @@ init python:
             for tela in store.cg_telas_ocultas:
                 renpy.show_screen(tela)
         store.cg_telas_ocultas = []
-        trans = cg_transicao() if animar else None
-        if trans:
-            renpy.with_statement(trans)
+        if animar:
+            renpy.with_statement(corte_de_plano)
 
     # Fora de save e rollback: só os testes leem. Num percurso normal fica vazia.
     cg_guarda_disparos = []

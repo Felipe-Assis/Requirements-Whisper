@@ -22,7 +22,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         else:
             $ g2_bento("retorno_neutral", 1330, 1110, 0.63, zorder=42)
             $ g2_cam25_animal(0.28, 0.54, 1.16, t=0)
-        with g2_entra
+        with corte_de_plano
         if etapa == "retorno":
             $ g2_cam25_animal(0.62, 0.36, 1.05, t=3.4)
     elif etapa == "continuidade":
@@ -54,7 +54,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         $ cg_retirar()
         $ g2_animal("pingo_deitado", 520, 736, 0.22)
         $ g2_bento("neutral")
-        with g2_entra
+        with dissolve
         call screen favor_folha(_("Apresentar sem apertar o passo"), [(_("Informações que permanecem visíveis"), _("Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado."))], [("rotina", _("Começar por um pouco do dia de Jujuba"), _("Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.")), ("encontro", _("Começar pelo convite a um encontro acompanhado"), _("Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais."))], origem=_("Página local · sem envio, cobrança ou adoção"), imagem=favor_historia_asset("bento_folhetos", "artefatos"))
         if _return is False:
             favor_bento "Sem pressa. Os cartões ficam aqui até a gente decidir."
@@ -128,7 +128,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         $ g2_animal("pingo_deitado", 520, 736, 0.22)
         $ g2_bento_pose("bento_sentado", g2_bento_cadeira, zorder=42)
         $ g2_cam25_animal(0.38, 0.46, 1.10, t=2.4)
-        with g2_entra
+        with corte_de_plano
         "{i}Bento deixa os papéis que insistem em abrir e puxa uma cadeira.{/i}"
         $ g2_cam25_animal(0.14, 0.44, 1.18, t=2.6)
         favor_bento "Quem tava precisando sentar um pouco hoje era eu."
@@ -161,7 +161,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             # Um save antigo pode voltar aqui ainda com o fundo da porta.
             $ g2_corte(None if plano_nome().startswith("pontes_rua") else "pontes_rua")
             $ g2_bento_pose("bento_passeio", g2_passeio_perto)
-            with g2_entra
+            with corte_de_plano
             $ cam25_foco(0.60, 0.40, 1.04, t=2.4)
             favor_bento "É sempre assim. Passou por aqui, ele para pra cheirar esse mesmo canto."
             $ cam25_foco(0.48, 0.52, 1.14, t=2.6)
@@ -181,6 +181,6 @@ label favor_historia_animais_cena(etapa="preparar"):
 label g2_passeio_na_rua:
     $ g2_corte("pontes_rua")
     $ g2_bento_pose("bento_passeio", g2_passeio_longe)
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.52, 0.46, 1.06, t=3.0)
     return

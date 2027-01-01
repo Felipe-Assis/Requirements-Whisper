@@ -48,12 +48,6 @@ translate english scene_1_quarto_1cfa7337:
     # "Tudo pronto. Agora é só sair no horário combinado."
     "Tudo pronto. Agora é só sair no horário combinado."
 
-# game/story/act1_descoberta/scene_1_quarto.rpy:168
-translate english scene_1_quarto_a20cefa7:
-
-    # "..."
-    "..."
-
 translate english strings:
 
     # game/story/act1_descoberta/scene_1_quarto.rpy:68
