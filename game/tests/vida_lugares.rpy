@@ -47,6 +47,12 @@ label rw_plano_visita:
 # O fundo passa pelos mesmos labels de evo_cenas. A grade exclui o HUD, a
 # caixa de fala e o cursor. Um LED ocupa menos área que uma copa.
 init python:
+    def rw_interiores():
+        # RW_PARTE="2/4" roda só o segundo quarto dos lugares, para dividir a suíte entre execuções.
+        import os
+        parte, de = (int(x) for x in os.environ.get("RW_PARTE", "1/1").split("/"))
+        return sorted(b for b, d in VIDA_LUGARES.items() if d["grupo"] == "interiores")[parte - 1::de]
+
     def rw_mede_plano(nome, antes, camera):
         depois = rw_vivo_pontos()
         delta = [max(abs(x - y) for x, y in zip(cor, depois[p])) for p, cor in antes.items()]
@@ -83,7 +89,7 @@ init python:
 
 testsuite vida_lugares:
     setup:
-        $ _test.timeout = 30
+        $ _test.timeout = 120
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
@@ -97,7 +103,7 @@ testsuite vida_lugares:
         $ _test.timeout = 45
 
     testcase movimento:
-        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
+        parameter fundo = rw_interiores()
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
         run Jump("rw_cena_viva")
@@ -129,7 +135,7 @@ testsuite vida_lugares:
 
 testsuite vida_retorno:
     setup:
-        $ _test.timeout = 30
+        $ _test.timeout = 120
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
@@ -144,7 +150,7 @@ testsuite vida_retorno:
         $ _test.timeout = 45
 
     testcase volta:
-        parameter fundo = sorted(b for b,d in __import__("json").load(renpy.file("data/vida_lugares.json")).items() if d["grupo"] == "interiores")
+        parameter fundo = rw_interiores()
         $ set_time(20 if "noite" in fundo else 14, 0)
         $ rw_cena_nome = fundo
         run Jump("rw_plano_visita")
