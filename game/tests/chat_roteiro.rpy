@@ -120,7 +120,7 @@ testsuite chat_roteiro:
         # Continuar responde do jeito da pessoa e a lista de assuntos volta.
         click id "chat_assunto_despedida"
         pause until eval chat_roteiro_opcoes("st_mobile")
-        assert "Então eu chamo mesmo, hein?"
+        assert "vou cobrar esse trocadilho"
         click id "chat_escolha_continuar"
         pause until eval len(chat_history) == 4 and not chat_roteiro_pendente("st_mobile")
         assert eval "trocadilho" in chat_history[-1][1]
