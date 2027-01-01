@@ -196,6 +196,7 @@ testsuite vida_retorno:
         $ hud_avisos_limpar()
     before testcase:
         $ _preferences.text_cps = 0
+        $ persistent.texto_maior = False
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
     teardown:
