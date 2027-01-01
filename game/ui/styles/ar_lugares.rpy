@@ -20,7 +20,8 @@ init 2 python:
             if "cidade" not in tipos:
                 for x, y, rx, ry in dados.get("pontos", ()):
                     lista.append(("cidade", (x - rx, y - ry, 2 * rx, 2 * ry), (self.arquivo,), {"corte": corte}))
-            if "pano" in dados and not {"tecido", "copa"} & tipos:
+            # A máscara da copa também pode trazer a cortina; só então o tecido já anda.
+            if "pano" in dados and not any(e[0] == "tecido" or e[0] == "copa" and e[3]["pano"][1] for e in lista):
                 x, y, x1, y1 = dados["pano"]
                 lista.append(("tecido", (10*x, 10*y, 10*(x1-x), 10*(y1-y)), (self.arquivo,), {"corte": corte}))
             if "vaos" in dados and tipos == {"vapor"}:
