@@ -54,3 +54,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 31/12, 23h04 | Lote dos interiores `59b7b322` devolvido: venezianas verdes entortam com o vento e sobra contorno cinza na parede do consultório ([imagem](provas/acabamento-59b-defeitos.jpg)) | com `evo/acabamento` |
 | 31/12, 23h00 | Lugares abertos continuam vivos depois do clique em `293a7fb3`, medido pela frente | entra depois de `evo/costura-cena` e dos interiores |
 | 31/12, 23h04 | A chegada não toca de novo na segunda visita do mesmo período | **decisão:** fica assim; repetir cansa, e o lugar já fica vivo sem ela |
+| 31/12, 23h07 | **Auditoria visual concluída** ([relatório](visual/relatorio.md), [70 itens](visual/auditoria.tsv)): 46 certos, 1 evoluiu, 19 parciais, 3 efeitos prontos que ninguém chama, 1 trocado por voto. Nenhum efeito aprovado sumiu por inteiro. Nos números finais, 3.860 de 5.515 falas em plano parado | repetir na versão final, com joguinhos, objetos na mão, transições e navegador |
+| 31/12, 23h10 | Sem dono até aqui: 11 telas de monitor sem conteúdo, última imagem da semana 5 da Startup, telas pretas no fim de cinco semanas, letra em 12 arquivos, três efeitos sem uso | com `evo/pontas-visuais` |
+| 31/12, 23h10 | Os quatro fundos do campo do campeonato estão parados, e o voto pedia movimento | com `evo/abertos` |
