@@ -108,10 +108,14 @@ init 10 python hide:
     """)
     # Ar livre no fim da tarde.
     luzes((.975, .945, .925), 1, (33, 21, 8), .13, .4, .1, 1.8, """
-        favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde
+        favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde empresa_exterior_tarde
+        favor_orla_poente empresa_exterior_poente cafe_esquina_exterior_poente
+        academia_exterior_poente bandejao_exterior_poente galeria_exterior_poente fachada_instituto_poente
     """)
     luzes((.975, .94, .92), -1, (33, 21, 8), .13, .4, .1, 1.8, """
         praia_areia_tarde aterro_parque_tarde gente_campo_mar ladeira_laje_dourada
+        praia_areia_poente
+        aceleradora_exterior_poente cineclube_exterior_poente mercado_exterior_poente torre_vertice_exterior_poente
     """)
     # Ladeira dourada: o sol vem de trás do morro, no meio do largo. A escada e a birosca ficam à direita dele; a janela, à esquerda.
     luzes((.95, .885, .885), -1, (34, 19, 7), .15, .42, .1, 1.3, """
@@ -198,7 +202,7 @@ init 10 python hide:
     """)
     # Rua à noite com luz quente em volta: praça, jardim e largo.
     luzes((.93, .865, .84), -1, (31, 21, 6), .15, .24, .15, 1.0, """
-        favor_praca_noite cidade_calcada_noite favor_praca_feira_noite
+        favor_praca_noite cidade_calcada_noite favor_praca_feira_noite empresa_exterior_noite
         favor_praca_feira_ocupada_noite favor_jardim_joice_noite pontes_calcada_noite
     """)
     luzes((.93, .865, .84), 1, (31, 21, 6), .15, .24, .15, 1.0, """
@@ -291,7 +295,7 @@ init 10 python hide:
         gente_campo_beira gente_campo_gol
     """)
     luzes((.97, .975, .985), -1, (28, 23, 12), .12, .34, .15, 1.8, """
-        praia_areia_manha aterro_parque_dia
+        praia_areia_manha aterro_parque_dia empresa_exterior_manha
     """)
     # Dia nublado ou de chuva: claro e sem sol.
     luzes((.94, .95, .975), 1, (13, 13, 14), .09, .1, .3, 1.0, """

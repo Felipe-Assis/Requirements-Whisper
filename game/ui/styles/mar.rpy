@@ -145,6 +145,7 @@ init -1 python:
     MAR_LUZ = {
         "manha": ((366., 1610., 120., 7.5), (1., .98, .92)),
         "tarde": ((366., 1600., 150., 7.5), (1., .97, .88)),
+        "poente": ((366., 1600., 150., 7.5), (1., .87, .68)),
         "noite": ((366., 1420., 190., 8.5), (1., .78, .42)),
         "orla": ((354., 856., 60., 7.), (1., .80, .45)),
     }
@@ -177,7 +178,7 @@ init -1 python:
             if not renpy.loadable(self.beira):
                 return
             # Compilar antes do desenho permite voltar à ilustração se o driver recusar.
-            areia = self.luz in ("manha", "tarde", "noite")
+            areia = self.luz in ("manha", "tarde", "poente", "noite")
             programas = (self.programa, "rw.ceu_areia" if areia else "rw.foto_orla")
             renpy.display.draw.shader_cache.get(programas)
             m = Model(size=(1920, 1080))
@@ -192,8 +193,9 @@ init -1 python:
                     m.shader("rw.ceu_areia").texture("images/movimento/mov_nuvens.webp")
                     m.texture("images/evolucao/cidade/praia_areia_manha.png")
                     m.uniform("u_rw_noite", float(self.luz == "noite"))
-                    m.uniform("u_rw_nuvem", (1., .96, .91) if self.luz == "tarde" else (1., 1., 1.))
+                    m.uniform("u_rw_nuvem", {"tarde": (1., .96, .91), "poente": (.98, .90, .845)}.get(self.luz, (1., 1., 1.)))
                     m.uniform("u_mar_tarde", float(self.luz == "tarde"))
+                    m.uniform("u_mar_poente", float(self.luz == "poente"))
             self.modelo = m
 
         def render(self, width, height, st, at):
@@ -228,6 +230,8 @@ init -1 python:
             return self.modelo.render(1920, 1080, 0, 0)
 
     def mar_vivo(luz="manha"):
+        if luz == "poente":
+            return MarVivo(luz, "images/evolucao/cidade/praia_areia_poente.webp")
         return MarVivo(luz, "images/evolucao/cidade/praia_areia_%s.png" % luz)
 
     def mar_aterro():
@@ -376,6 +380,7 @@ init 1 python:
         uniform sampler2D tex3;
         uniform float u_rw_noite;
         uniform float u_mar_tarde;
+        uniform float u_mar_poente;
         uniform vec3 u_rw_nuvem;
         uniform vec4 u_rw_perto;
         uniform vec4 u_rw_alto;
@@ -386,7 +391,8 @@ init 1 python:
         vec2 praia = v_tex_coord * vec2(1672., 941.);
         if (praia.y < 300. && praia.x > 360.) {
             vec3 fundo = gl_FragColor.rgb;
-            vec3 dia = (u_mar_tarde + u_rw_noite > .5) ? texture2D(tex3, v_tex_coord).rgb : fundo;
+            // No poente o céu de manhã só delimita onde podem passar nuvens.
+            vec3 dia = (u_mar_tarde + u_mar_poente + u_rw_noite > .5) ? texture2D(tex3, v_tex_coord).rgb : fundo;
             float ceu = smoothstep(.82, .90, dia.b) * smoothstep(.08, .15, dia.b - dia.r);
             if (ceu > 0.) {
                 vec3 limpo = mix(fundo, dia + vec3(.055, .035, .0) * (1. - praia.y / 300.), u_mar_tarde);

@@ -709,6 +709,8 @@ init 999 python in autopiloto:
             "escolhas": ap.escolhas,
             "segundos": round(time.time() - ap.inicio, 1),
             "efeitos": bool(store.im_animacoes_ligadas()),
+            # O perfil é novo a cada partida: o que o motor já viu é o que ela visitou.
+            "cenas_visitadas": sorted(l for l in renpy.get_all_labels() if not l.startswith("_") and renpy.seen_label(l)),
             "erros": ap.erros,
             "imagens_ausentes": ap.imagens_ausentes,
             "imagens_nao_encontradas": ap.imagens_nao_encontradas,
