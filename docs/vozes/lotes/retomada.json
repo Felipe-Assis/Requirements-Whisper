@@ -17,11 +17,14 @@
  {"id": "semana_dd067f54", "quem": "co_mentora", "trechos": [["determination", "Vamos transformar o que ouvimos em histórias e critérios."], ["amusement", "Reabertura de chamado vai render conversa!"]], "telefone": false},
  {"id": "semana_26b12dc3", "quem": "co_mentora", "trechos": [["contentment", "Nesta semana vamos abrir o desenho do sistema antigo com a equipe."], ["awe", "Tem muita coisa ligada a ele!"]], "telefone": false},
  {"id": "semana_347b353f", "quem": "co_mentora", "trechos": [["contentment", "Semana de planejamento."], ["determination", "Toda mudança passa pelo comitê! Então dependência e risco precisam estar no papel."]], "telefone": false},
- {"id": "semana_24afd18a", "quem": "co_mentora", "trechos": [["determination", "Vamos mexer no código do legado!"], ["fear", "Devagar e sem perder histórico."]], "telefone": false},
+ {"id": "semana_568a81f8", "quem": "co_mentora", "trechos": [["determination", "Nesta semana vamos mexer na camada entre o Compasso e o ésse gê cê."], ["contemplation", "Devagar e sem perder histórico."]], "telefone": false},
  {"id": "semana_04bbde82", "quem": "co_mentora", "trechos": [["contentment", "Nesta semana vamos testar os perfis e as permissões e fazer os testes de regressão."], ["affection", "Vamos com calma, que é fácil deixar passar alguma coisa no sistema antigo."]], "telefone": false},
  {"id": "semana_206dd2be", "quem": "co_mentora", "trechos": [["enthusiasm", "Chegou a janela de implantação!"], ["affection", "Plano de volta pronto e o resto a gente faz com calma."]], "telefone": false},
  {"id": "semana_b2883d3b", "quem": "st_mentora", "trechos": [["amusement", "Era um almoço só, lembra?"], ["determination", "Essa semana a gente escreve como apagar o repetido sem mexer no outro."]], "telefone": false},
  {"id": "semana_71c16854", "quem": "st_mentora", "trechos": [["enthusiasm", "Vamos levar o caso do almoço pro quadro nessa semana!"]], "telefone": false},
  {"id": "semana_970a9f87", "quem": "developer_requirements", "trechos": [["contemplation", "Fiquei pensando na sua pergunta."], ["confusion", "Se alguém deixar uma resposta em branco, o que a gente faz com o formulário?"]], "telefone": false},
- {"id": "semana_3cade7cb", "quem": "co_mentora", "trechos": [["pride", "Você deixou uma boa pergunta pra central!"], ["contemplation", "Sem ninguém escrever a solução, dá pra dizer que o chamado foi resolvido?"]], "telefone": false}
+ {"id": "semana_3cade7cb", "quem": "co_mentora", "trechos": [["pride", "Você deixou uma boa pergunta pra central!"], ["contemplation", "Sem ninguém escrever a solução, dá pra dizer que o chamado foi resolvido?"]], "telefone": false},
+ {"id": "semana_bc391dc4", "quem": "developer_requirements", "trechos": [["enthusiasm", "Que bom te ver de novo!!"], ["affection", "Se precisar lembrar de alguma coisa suas anotações estão no notebook."]], "telefone": false},
+ {"id": "semana_d8e28896", "quem": "st_mentora", "trechos": [["enthusiasm", "Oi! Que bom que você voltou!!"], ["affection", "Se esqueceu de algum detalhe dá uma olhada no seu notebook."]], "telefone": false},
+ {"id": "semana_1bd2f45f", "quem": "co_mentora", "trechos": [["contentment", "Que bom ver você de novo!"], ["affection", "Antes de continuar dê uma olhada nas suas anotações."]], "telefone": false}
 ]

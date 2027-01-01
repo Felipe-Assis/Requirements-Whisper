@@ -71,7 +71,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_quality "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!" id scene_11_almoco_equipe_e9f46732
                     hide developer_quality
-                "Tenho curiosidade sobre microsserviços e coisas novas.":
+                "Eu queria entender esse negócio de microsserviço.":
                     $ add_friendship_point("developer_project", 1)
                     if get_friendship_point("developer_project") >= 4:
                         show developer_project positive at refeitorio_meio
@@ -83,7 +83,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_ai "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa." id scene_11_almoco_equipe_84bfdcde
                     hide developer_ai
-                "Na verdade, ainda estou aprendendo sobre o assunto.":
+                "Olha, eu ainda tô aprendendo isso tudo.":
                     if get_friendship_point("developer_coding") >= 4:
                         show developer_coding neutral at refeitorio_perto
                         developer_coding "Relaxa, você aprende rápido. Eu te passo uns materiais que usei no começo da carreira." id scene_11_almoco_equipe_91e45d9d
@@ -123,7 +123,7 @@ label scene_11_almoco_equipe:
             developer_ai "Eu tava falando de usar IA pra prever demanda e deixar os fluxos do Instituto mais rápidos. Já pensou?" id scene_11_almoco_equipe_1c84959a
             menu (tipo="conversa"):
                 "Sobre o que quer conversar?"
-                "Quero aprender mais sobre testes automatizados.":
+                "Me ensina a automatizar teste um dia desses?":
                     $ add_friendship_point("developer_test", 1)
                     if get_friendship_point("developer_test") >= 5:
                         show developer_test confident at refeitorio_perto
@@ -136,7 +136,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_coding "Código de teste também segue o padrão, hein. Qualquer dúvida, me chama." id scene_11_almoco_equipe_2c509335
                     hide developer_coding
-                "Tenho curiosidade sobre IA aplicada à saúde.":
+                "Curti essa ideia da IA! Tem algo bom pra eu ler?":
                     $ add_friendship_point("developer_ai", 1)
                     if get_friendship_point("developer_ai") >= 4:
                         show developer_ai positive at refeitorio_meio
@@ -149,7 +149,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_project "Só valida os dados antes. Se entrar coisa errada, como é que você vai confiar na previsão da IA?" id scene_11_almoco_equipe_0ec69cc2
                     hide developer_project
-                "Prefiro só ouvir e aproveitar o clima descontraído.":
+                "Hoje eu só quero comer e ouvir vocês.":
                     show developer_ai thinking at refeitorio_meio
                     developer_ai "Justo! Come em paz, então." id scene_11_almoco_equipe_ffe6f0ac
                     show developer_test positive at refeitorio_perto
@@ -183,7 +183,7 @@ label scene_11_almoco_equipe:
             developer_security "E a maioria era bobagem: permissão errada, senha fraca." id scene_11_almoco_equipe_0e10cce9
             menu (tipo="conversa"):
                 "O que você comenta?"
-                "Pergunto como evitar esses bugs no futuro.":
+                "E como é que vocês não caem de novo no mesmo bug?":
                     $ add_friendship_point("developer_quality", 1)
                     if get_friendship_point("developer_quality") >= 5:
                         show developer_quality enthusiastic at refeitorio_perto
@@ -196,7 +196,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_test "É verdade! E anota todo caso de erro, que depois fica muito mais fácil de corrigir." id scene_11_almoco_equipe_9b8961bc
                     hide developer_test
-                "Quero saber sobre ataques de segurança mais comuns.":
+                "Quais ataques eu devia aprender a reconhecer primeiro?":
                     $ add_friendship_point("developer_security", 1)
                     if get_friendship_point("developer_security") >= 4:
                         show developer_security serious at refeitorio_meio
@@ -209,7 +209,7 @@ label scene_11_almoco_equipe:
                     with dissolve
                     developer_ai "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar." id scene_11_almoco_equipe_9d4794ba
                     hide developer_ai
-                "Conto o que deu errado na minha escala de louça.":
+                "Deixa eu contar da minha escala de louça. Deu tudo errado.":
                     if get_friendship_point("developer_quality") >= 4:
                         show developer_quality positive at refeitorio_perto
                         developer_quality "Ah, mas esse você tem que contar! É bem diferente ouvir de quem tava lá. Você topa contar pro resto do time depois?" id scene_11_almoco_equipe_5d1cb5d4

@@ -40,61 +40,13 @@ init python:
         lista = store.co_bastao_rascunho
         store.co_bastao_rascunho = [a for a in lista if a != aviso] if aviso in lista else (lista + [aviso])[:2]
 
-    def co_bastao_alt(aviso):
-        lista = store.co_bastao_rascunho
-        lugar = "" if aviso not in lista else __("Primeiro aviso. ") if lista[0] == aviso else __("Segundo aviso. ")
-        return lugar + renpy.substitute(__(CO_BASTAO[aviso]["aviso"]))
-
 # O papel ainda na mão, na ordem. Fica no save: quem salva no meio volta com ele escrito.
 default co_bastao_rascunho = []
 
 screen co_bastao_bilhete():
     modal True
     zorder 60
-    $ escolhidos = co_bastao_rascunho
-    $ tam = 32 if texto_maior_ativo() else 27
-    add Solid("#05080bb8")
-    frame:
-        style "nb_painel"
-        pos (90, 110)
-        xsize 1080
-        padding (44, 34)
-        vbox:
-            spacing 16
-            text _("Para quem chegar na segunda") style "nb_titulo"
-            text _("Escolha dois avisos. O primeiro fica em cima.") style "nb_dica" size tam
-            for i, aviso in enumerate(CO_BASTAO_ORDEM):
-                textbutton CO_BASTAO[aviso]["aviso"]:
-                    id ("co_bastao_" + aviso)
-                    style "painel_botao"
-                    xfill True
-                    text_size tam
-                    text_xmaximum 900
-                    selected (aviso in escolhidos)
-                    sensitive (aviso in escolhidos or len(escolhidos) < 2)
-                    default_focus (i == 0)
-                    action Function(ui_manter_tela, co_bastao_marcar, aviso)
-                    alt co_bastao_alt(aviso)
-    fixed:
-        pos (1250, 110)
-        xysize (580, 660)
-        at Transform(rotate=2.0, rotate_pad=False)
-        frame:
-            background pal_caixa("#fffcf4", "#5e5444", 3)
-            padding (34, 34)
-            xysize (580, 660)
-            vbox:
-                spacing 24
-                text _("Oi! Esta mesa era minha.") style "nb_documento_titulo" size (tam + 5)
-                for aviso in escolhidos:
-                    text CO_BASTAO[aviso]["aviso"] style "nb_documento_texto" size tam xmaximum 510
-    textbutton _("Colar no monitor"):
-        id "co_bastao_colar"
-        style "painel_principal"
-        text_size (tam + 3)
-        pos (1250, 850)
-        sensitive (len(escolhidos) == 2)
-        action Return(list(escolhidos))
+    use bilhete_da_mesa("co_bastao_", [(a, CO_BASTAO[a]["aviso"]) for a in CO_BASTAO_ORDEM], co_bastao_rascunho, co_bastao_marcar)
 
 label co_18_sua_mesa:
     $ set_time(18, 40)

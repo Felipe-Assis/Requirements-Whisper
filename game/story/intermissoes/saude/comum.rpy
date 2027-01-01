@@ -87,10 +87,10 @@ label im_saude_fio_developer_requirements_1:
     developer_requirements "Olha essa aqui, de um projeto antigo: 'Perdi tudo de novo e ninguém acredita em mim.' Foi uma recepcionista que me disse, quase chorando."
     developer_requirements "E no relatório da equipe virou 'usuária relata instabilidade ao salvar'. Tá correto, mas quem lê isso não sente nada."
     menu (tipo="conversa"):
-        "Perguntar por que a dor importa num requisito":
+        "Mas por que guardar até a parte triste?":
             show developer_requirements serious
             developer_requirements "Porque isso muda a ordem da fila. 'Instabilidade' todo mundo vai deixando pro fim. Agora, 'perdi tudo de novo', ninguém tem coragem de deixar pra depois."
-        "Perguntar se copiar tudo não toma tempo demais":
+        "Copiar tudo assim não toma tempo demais?":
             show developer_requirements positive
             developer_requirements "Uns cinco minutos, na hora. E me economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'"
     show developer_requirements neutral
@@ -116,10 +116,10 @@ label im_saude_fio_developer_requirements_2:
     $ cam25_sai()
     developer_requirements "Quem liga pro suporte conta o que deu errado. O requisito, a gente é que tem que descobrir."
     menu (tipo="conversa"):
-        "Perguntar como ela tirava o requisito disso":
+        "E como você tirava o requisito disso?":
             show developer_requirements campo_neutral
             developer_requirements "Eu fazia uma pergunta só: 'o que você tava tentando fazer?'. E a resposta quase nunca era sobre a tela vermelha."
-        "Perguntar se ela sente falta do suporte":
+        "Você sente falta do suporte?":
             show developer_requirements campo_neutral
             developer_requirements "Da pressa, não. Das pessoas eu sinto um pouco. Lá eu ouvia a reclamação inteira, antes de alguém transformar em documento."
     show developer_requirements campo_positive
@@ -139,10 +139,10 @@ label im_saude_fio_developer_requirements_3:
     $ cam25_sai()
     developer_requirements "Hoje eu mostro a troca: 'se isso entrar agora, aquilo ali sai da entrega. Qual dos dois vale mais pra você?'"
     menu (tipo="conversa"):
-        "Perguntar se a pessoa não fica chateada mesmo assim":
+        "Mas a pessoa não fica chateada do mesmo jeito?":
             show developer_requirements neutral
             developer_requirements "Às vezes fica. Só que fica chateada com a escolha, e quem escolheu foi ela. Comigo ela continua falando."
-        "Perguntar o que ela faz quando a pessoa quer tudo":
+        "E quando a pessoa quer tudo?":
             show developer_requirements neutral
             developer_requirements "Peço pra ela me dizer o que vem primeiro, vou anotando e marco até onde dá pra ir. Geralmente, quando ela vê a lista que acabou de montar, a gente se entende."
     show developer_requirements positive
@@ -164,10 +164,10 @@ label im_saude_fio_developer_ai_1:
     "{i}No celular dele, um rabisco: setas, caixas e a palavra RECAÍDA bem grande no meio.{/i}"
     developer_ai "É um modelo que avisa a médica antes do paciente recair. Sono, humor, cigarro por dia... a IA olha isso tudo e acende um alerta!"
     menu (tipo="conversa"):
-        "Perguntar de onde viriam esses dados":
+        "E de onde vêm esses dados todos?":
             show developer_ai thinking
             developer_ai "Do app, do prontuário... Pô, só que o prontuário a gente ainda vai construir, e o app ainda não manda nada."
-        "Perguntar se os pacientes concordariam com isso":
+        "Os pacientes iam topar uma coisa dessas?":
             show developer_ai thinking
             developer_ai "Putz, o consentimento. Ninguém assinou nada dizendo que o sono dele podia virar alerta."
     show developer_ai concentrated
@@ -188,10 +188,10 @@ label im_saude_fio_developer_ai_2:
     show developer_ai retorno_thinking
     developer_ai "Ela devolveu assim: 'O sistema deve responder rapidamente às solicitações do usuário.' Trocou rápido por rapidamente! Eu ainda não sei o que medir."
     menu (tipo="conversa"):
-        "Perguntar o que faltava na frase":
+        "Mas o que faltava na frase?":
             show developer_ai retorno_thinking
             developer_ai "Pô, rápido pra quem? Fazendo o quê, em quantos segundos? Não tem como testar 'rápido'."
-        "Perguntar se ele desistiu da IA por isso":
+        "Aí você desistiu da IA?":
             show developer_ai retorno_positive
             developer_ai "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora!"
     show developer_ai retorno_positive
@@ -212,10 +212,10 @@ label im_saude_fio_developer_ai_3:
     $ cam25_sai()
     developer_ai "E o nosso app funcionava melhor, sério! Tinha até teste automatizado."
     menu (tipo="conversa"):
-        "Perguntar o que o outro time fez de diferente":
+        "O que o time dela fez de diferente?":
             show developer_ai concentrated
             developer_ai "Eles começaram contando o problema de uma pessoa de verdade, com nome e história. Em três minutos o júri já tinha entendido pra que servia."
-        "Dizer que funcionar melhor devia contar mais":
+        "Ué, funcionar melhor devia contar mais":
             show developer_ai concentrated
             developer_ai "Eu também achava. Só que, se ninguém entende pra que serve, ninguém nem chega a ver que funciona."
     show developer_ai positive
@@ -236,10 +236,10 @@ label im_saude_fio_developer_coding_1:
     developer_coding "Já fez risoto? Mas risoto de verdade, não aquele de pacote."
     developer_coding "Não dá pra jogar o caldo todo de uma vez. É uma concha, mexe, espera secar, aí vem outra. São quarenta minutos prestando atenção."
     menu (tipo="conversa"):
-        "Perguntar o que risoto tem a ver com código":
+        "Tá, mas o que risoto tem a ver com código?":
             show developer_coding thinking
             developer_coding "Tudo. Revisar código é igualzinho. Se alguém me manda duas mil linhas de uma vez, eu não reviso nada, eu passo o olho e aprovo."
-        "Dizer que nunca teve paciência para cozinhar":
+        "Eu nunca tive paciência pra cozinhar":
             show developer_coding thinking
             developer_coding "Então você vai sofrer com revisão. Brincadeira... Mais ou menos. Revisão também é de concha em concha."
     show developer_coding serious
@@ -265,10 +265,10 @@ label im_saude_fio_developer_coding_2:
     developer_coding "Às nove, nenhuma farmácia conseguia fechar venda. Às dez a gente foi atrás do gerente que aprovou, e ele tava num casamento, sem celular."
     developer_coding "A gente passou o fim de semana inteiro tentando voltar a versão. Ninguém tinha ensaiado como é que volta."
     menu (tipo="conversa"):
-        "Perguntar o que mudou depois disso":
+        "E o que mudou depois disso?":
             show developer_coding retorno_positive
             developer_coding "Deploy agora é de manhã, com todo mundo acordado e um jeito de desfazer que já foi testado. Parece óbvio, né? Eu só achei óbvio depois."
-        "Perguntar se ele ficou com medo de deploy":
+        "Ficou com medo de deploy?":
             show developer_coding retorno_thinking
             developer_coding "Medo, não. Mas antes de subir qualquer coisa eu pergunto como é que volta."
     show developer_coding retorno_positive
@@ -284,10 +284,10 @@ label im_saude_fio_developer_coding_3:
     developer_coding "Uns anos atrás eu tinha um estagiário, bom, esforçado. E eu revisava o código dele com uma palavra só: 'refazer'."
     developer_coding "Eu achava que ele ia descobrir o porquê sozinho. Em dois meses ele pediu pra sair. Disse que não sabia o que eu queria."
     menu (tipo="conversa"):
-        "Perguntar o que ele faz diferente hoje":
+        "E hoje, o que você faz diferente?":
             show developer_coding serious
             developer_coding "Hoje todo comentário meu leva o motivo junto: 'troca esse nome, porque ninguém vai saber que x é a idade do paciente'."
-        "Dizer que essa conversa deve ter custado":
+        "Isso deve ter custado, né?":
             show developer_coding serious
             developer_coding "Custou, e ainda custa. Mas eu prefiro contar do que fazer de novo."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
@@ -313,10 +313,10 @@ label im_saude_fio_developer_management_1:
     $ cam25_sai()
     developer_management "O [NOME_DEVELOPER_PROJECT] ficou quieto. Duas semanas depois a gente tava refazendo tudo, do jeito que ele teria sugerido se eu tivesse perguntado."
     menu (tipo="conversa"):
-        "Perguntar como ele decide hoje":
+        "E hoje, como você decide?":
             show developer_management serious
             developer_management "Eu pergunto antes, e pra quem entende do assunto, mesmo que seja o mais quieto da sala. Depois eu decido, e a responsabilidade é minha."
-        "Perguntar se ainda se sente inseguro":
+        "Ainda bate insegurança?":
             show developer_management serious
             developer_management "Toda semana. A diferença é que hoje eu falo. Quando eu escondia, acabava decidindo mal."
     developer_management "Eles sabem muito mais do que eu. O que eu sei é pra quem perguntar cada coisa."
@@ -333,10 +333,10 @@ label im_saude_fio_developer_management_2:
     "{i}[NOME_DEVELOPER_MANAGEMENT] mostra no celular o quadro da equipe. Cada pessoa tem uma linha. Na coluna 'Fazendo', nunca há mais de dois cartões.{/i}"
     developer_management "Já reparou na regra? São dois cartões em andamento por pessoa, nem um a mais."
     menu (tipo="conversa"):
-        "Perguntar se isso não deixa a equipe mais lenta":
+        "Isso não deixa a equipe mais lenta?":
             show developer_management retorno_thinking
             developer_management "Parece, mas é assim que as coisas terminam. Quando eu deixava seis pra cada um, chegava sexta com trinta cartões em andamento e nenhum pronto."
-        "Perguntar o que acontece quando chega algo urgente":
+        "E quando chega uma coisa urgente?":
             show developer_management retorno_thinking
             developer_management "Alguém para um cartão e escreve por quê. Se a urgência entra e nada sai, o trabalho só acumula."
     $ cam25_foco(0.5, 0.32, 1.18)
@@ -360,10 +360,10 @@ label im_saude_fio_developer_management_3:
         developer_management "É a diretoria do Instituto. O sistema acabou de entrar no ar e já querem saber da próxima versão."
     developer_management "Sou eu que respondo a esses e-mails. Parte do meu trabalho é resolver isso com a diretoria antes que comecem a cobrar vocês também."
     menu (tipo="conversa"):
-        "Perguntar o que ele responde para a diretoria":
+        "O que você responde pra eles?":
             show developer_management serious
             developer_management "Com número: o que já tá pronto, o que falta, quanto a equipe entrega por semana. Quando eles veem o número, a ansiedade diminui."
-        "Perguntar quem protege o próprio gerente":
+        "E quem protege você?":
             show developer_management serious
             developer_management "Boa pergunta. Eu corro no domingo, e tenho uma colega de outra empresa que escuta as minhas reclamações. Recomendo as duas coisas."
     developer_management "Prazo apertado eu ainda consigo negociar com eles. Agora, se vocês se esgotarem, aí eu não sei o que fazer."
@@ -382,10 +382,10 @@ label im_saude_fio_developer_quality_1:
     developer_quality "Antes de trabalhar com QA eu dava aula, sabia? Matemática, no ensino médio, pra seis turmas."
     developer_quality "Logo no começo eu percebi uma coisa. Quando o aluno tava com pressa, pulava uma parte da conta e era ali que ele se enrolava."
     menu (tipo="conversa"):
-        "Perguntar por que ela trocou a sala de aula pelo software":
+        "Por que trocou a sala de aula pelo software?":
             show developer_quality thinking
             developer_quality "O sistema de notas da escola fechou a média errada da turma inteira, e fui eu que achei o erro. Gostei de achar!"
-        "Perguntar se ela ainda pensa como professora":
+        "Você ainda pensa como professora?":
             show developer_quality thinking
             developer_quality "O tempo todo. Se alguém me diz 'era óbvio', eu já penso: óbvio pra quem?"
     show developer_quality serious
@@ -413,10 +413,10 @@ label im_saude_fio_developer_quality_2:
     $ cam25_sai()
     developer_quality "O paciente recebia a confirmação, aparecia lá no dia 2 de março, e cadê a consulta? Ninguém tinha nada marcado."
     menu (tipo="conversa"):
-        "Perguntar como ninguém percebeu por dois anos":
+        "Dois anos! Como é que ninguém percebeu?":
             show developer_quality retorno_thinking
             developer_quality "Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que a pessoa digitasse."
-        "Perguntar como ela achou o erro":
+        "E como foi que você achou?":
             show developer_quality retorno_thinking
             developer_quality "Lendo a regra da data. Ela dizia 'dia entre 1 e 31' e mais nada."
     developer_quality "E ninguém tinha escrito que não podia, né?"
@@ -436,10 +436,10 @@ label im_saude_fio_developer_quality_3:
     $ cam25_sai()
     developer_quality "Eu achava o problema e ouvia: 'agora não dá mais pra mudar'."
     menu (tipo="conversa"):
-        "Perguntar o que ela faz nas reuniões do começo":
+        "E o que você fica fazendo lá no começo?":
             show developer_quality serious
             developer_quality "Eu repito a mesma pergunta: 'como é que a gente vai saber que isso tá certo?'. Se ninguém sabe responder, o requisito ainda não tá pronto."
-        "Perguntar se a equipe estranhou no começo":
+        "O pessoal não estranhou?":
             show developer_quality positive
             developer_quality "Estranhou, até o primeiro mês sem bug grave em produção. Depois disso começaram a me chamar!"
     developer_quality "Hoje eu prefiro perguntar logo no começo, enquanto ainda dá pra mudar."
@@ -459,10 +459,10 @@ label im_saude_fio_developer_project_1:
     $ cam25_sai(3.5)
     "{i}Ele vira o guardanapo para você e espera.{/i}"
     menu (tipo="conversa"):
-        "Perguntar o que é o tridente":
+        "O que é esse tridente?":
             show developer_project confident
             developer_project "Quer dizer 'muitos'. Um paciente, muitos atendimentos."
-        "Perguntar por que só duas caixas":
+        "Por que só duas caixas?":
             show developer_project confident
             developer_project "Porque essas duas vêm primeiro. O resto a gente pendura nelas."
     developer_project "O paciente tem muitos atendimentos, e cada atendimento é de um paciente só. O resto é detalhe."
@@ -502,9 +502,9 @@ label im_saude_fio_developer_project_3:
     with dissolve
     "{i}[NOME_DEVELOPER_PROJECT] tira do bolso um tabuleiro de xadrez dobrável, com uma partida pela metade.{/i}"
     menu (tipo="conversa"):
-        "Perguntar se ele joga muito":
+        "Você joga muito?":
             developer_project "Já joguei mais, campeonato e tudo, na adolescência. Hoje é só uma partida por semana, por correspondência."
-        "Perguntar de quem é a vez":
+        "E de quem é a vez?":
             show developer_project confident
             developer_project "Minha. Faz três dias."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
@@ -534,10 +534,10 @@ label im_saude_fio_developer_security_1:
     $ cam25_sai()
     developer_security "E a gente nunca soube por onde a pessoa entrou."
     menu (tipo="conversa"):
-        "Perguntar o que devia ter sido feito":
+        "O que vocês deviam ter feito?":
             show developer_security serious
             developer_security "Primeiro isolar e copiar tudo. Depois investigar, e só no fim limpar. Tem que ser nessa ordem."
-        "Perguntar se a invasão se repetiu":
+        "E a invasão se repetiu?":
             show developer_security serious
             developer_security "Se repetiu. Três semanas depois."
     developer_security "Na pressa de limpar o servidor, a gente acabou apagando justamente o que precisava pra investigar."
@@ -555,10 +555,10 @@ label im_saude_fio_developer_security_2:
     developer_security "Esse aí tem doze anos. Era do meu avô."
     developer_security "Toda semana eu tiro um ou dois galhos. Se eu esqueço um mês, ele cresce torto e não volta mais."
     menu (tipo="conversa"):
-        "Perguntar se dá para comparar com o trabalho dele":
+        "Dá pra comparar com o seu trabalho?":
             show developer_security retorno_thinking
             developer_security "Dá, sim. Permissão de acesso cresce igualzinho. Alguém precisa entrar num sistema por uma semana, e depois ninguém lembra de tirar."
-        "Perguntar se ele não fica com pena de cortar":
+        "Você não fica com pena de cortar?":
             show developer_security retorno_thinking
             developer_security "No começo eu ficava. Mas o galho que eu não corto tira força do resto. Com acesso esquecido acontece a mesma coisa."
     developer_security "Se a gente não revisar os acessos, daqui a pouco a pessoa consegue entrar até onde não devia."
@@ -579,10 +579,10 @@ label im_saude_fio_developer_security_3:
     $ cam25_sai()
     developer_security "Eu ajudei a ligar pra cada paciente, um por um, pra avisar. A gente levou duas semanas."
     menu (tipo="conversa"):
-        "Perguntar o que ele aprendeu com as ligações":
+        "E o que as pessoas diziam quando você ligava?":
             show developer_security serious
             developer_security "Uma senhora me perguntou se o patrão dela ia ver. E eu não sabia responder."
-        "Perguntar o que mudou na empresa depois":
+        "A empresa mudou alguma coisa depois?":
             show developer_security serious
             developer_security "Nunca mais saiu planilha de paciente por e-mail. Devia ter sido sempre assim."
     hide developer_security
@@ -598,10 +598,10 @@ label im_saude_fio_developer_test_1:
     with dissolve
     developer_test "Hoje eu corri dez quilômetros antes das seis da manhã! E ainda achei dois casos de teste no caminho."
     menu (tipo="conversa"):
-        "Perguntar como se acha caso de teste correndo":
+        "Como é que se acha caso de teste correndo?":
             show developer_test confident
             developer_test "Correndo, a cabeça fica solta. Aí eu imagino alguém usando o sistema e fazendo justo o que não devia."
-        "Perguntar se ele não prefere dormir mais":
+        "Mas você não prefere dormir mais?":
             show developer_test confident
             developer_test "Prefiro! Só que a minha cabeça pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento."
     show developer_test thinking
@@ -623,10 +623,10 @@ label im_saude_fio_developer_test_2:
     show developer_test thinking
     developer_test "Eu lembro do silêncio. Fiquei uns cinco segundos olhando pra tela, sem respirar."
     menu (tipo="conversa"):
-        "Perguntar como eles recuperaram":
+        "E como vocês recuperaram?":
             show developer_test serious
             developer_test "Com o backup da noite anterior. A gente perdeu meio dia de cadastro, e eu liguei pra cada pessoa que tinha cadastrado alguma coisa."
-        "Perguntar se ele levou bronca":
+        "Levou bronca?":
             show developer_test serious
             developer_test "O chefe só perguntou: 'o que a gente muda pra isso não acontecer de novo?'. Foi pior que bronca."
     $ cam25_foco(0.5, 0.32, 1.18)
@@ -647,10 +647,10 @@ label im_saude_fio_developer_test_3:
     developer_test "Quer saber qual é o meu teste favorito? Idade: duzentos anos!"
     developer_test "Tem também CPF com letra, nome com emoji, data de nascimento no ano que vem... E colar um texto de três páginas no campo 'telefone'."
     menu (tipo="conversa"):
-        "Perguntar se alguém de verdade faria isso":
+        "Mas alguém de verdade faria isso?":
             show developer_test retorno_thinking
             developer_test "Faria, mas sem querer. A pessoa cola o que já tava copiado, o gato pisa no teclado..."
-        "Perguntar se ele não está procurando problema":
+        "Você não tá procurando problema, não?":
             show developer_test retorno_positive
             developer_test "Tô! É isso mesmo que eu faço. Melhor eu achar agora do que a médica achar com o paciente na frente dela."
     show developer_test retorno_positive
@@ -672,9 +672,9 @@ label im_saude_fio_doutora_2_1:
     show doutora_2 positive at sa_lugar(center_zoom)
     doutora_2 "E na sétima deu certo. Sabe o que mudou? Uma enfermeira do posto ligava pra ele toda semana, só pra perguntar como ele tava."
     menu (tipo="conversa"):
-        "Perguntar se ele chegou a saber que ela virou médica por isso":
+        "Ele chegou a saber que a senhora virou médica?":
             doutora_2 "Soube! Ele foi na minha formatura, sem cigarro no bolso, e chorou mais do que eu."
-        "Perguntar o que aquela enfermeira fazia de especial":
+        "O que essa enfermeira fazia de tão especial?":
             doutora_2 "Ela não esquecia dele, só isso. Parece pouco, mas pra quem tá tentando parar é quase tudo."
     show doutora_2 serious at sa_lugar(center_zoom)
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
@@ -695,9 +695,9 @@ label im_saude_fio_doutora_2_2:
     $ cam25_sai()
     doutora_2 "Sabe como é plantão? Eu esqueço de almoçar, esqueço de beber água... E às vezes eu esqueço um exame pendente."
     menu (tipo="conversa"):
-        "Perguntar como ela faz para não esquecer hoje":
+        "E hoje, como a senhora faz pra não esquecer?":
             doutora_2 "É post-it no monitor, lembrete no celular e sorte. Essa parte da sorte é que me preocupa."
-        "Perguntar se foi por isso que ela pediu notificações":
+        "Foi por isso que a senhora pediu as notificações?":
             doutora_2 "Foi. A [NOME_DOUTORA_1] acha que é pressa minha, mas é cansaço. Cansada eu não lembro de nada."
     show doutora_2 serious at sa_lugar(center_zoom)
     doutora_2 "Se no plantão eu esqueço até o almoço, o sistema não pode ficar dependendo da minha memória."
@@ -715,9 +715,9 @@ label im_saude_fio_doutora_2_3:
     doutora_2 "O Dr. Paulo, aqui do Instituto, é daltônico. Pra ele, vermelho e verde são quase a mesma cor."
     doutora_2 "E no sistema antigo o paciente atrasado ficava com o nome em vermelho, só isso, sem nada escrito."
     menu (tipo="conversa"):
-        "Perguntar como ele se virava":
+        "E como ele se virava?":
             doutora_2 "Ele pedia pra recepção ler a lista pra ele. Todo dia! E nunca reclamou, a gente é que demorou pra perceber."
-        "Perguntar o que ela gostaria no lugar":
+        "O que a senhora queria ver no lugar do vermelho?":
             doutora_2 "Uma palavrinha do lado do nome: 'Atrasado', 'Exame pendente'. A cor pode até continuar, mas sozinha não serve."
     $ cam25_foco(0.5, 0.32, 1.18)
     doutora_2 "Se o aviso for só a cor, o Dr. Paulo não vê. Escreve o que é, tá?"

@@ -32,6 +32,7 @@ testsuite evo_sobre:
         assert "Built with Higgs Audio v3 licensed from Boson AI USA, Inc."
         assert eval renpy.loadable("licencas/higgs-audio-v3.txt") and renpy.loadable("licencas/NOTICE.txt")
         assert eval CREDITOS_BOSON[2] in renpy.file("licencas/higgs-audio-v3.txt").read().decode("utf-8")
+        assert eval all("Powered by Stability AI" in t for t in (creditos_alt("sons"), renpy.file("licencas/NOTICE.txt").read().decode("utf-8")))
         assert eval CREDITOS_BOSON[0] in renpy.file("licencas/higgs-audio-v3.txt").read().decode("utf-8")
         keysym "K_ESCAPE"
         pause until not screen "about"

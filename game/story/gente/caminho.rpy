@@ -45,7 +45,7 @@ label gente_caminho_ademar(desl):
     "{i}O ônibus para no sinal. [NOME_FAVOR_ADEMAR] aponta um prédio lá fora.{/i}"
     favor_ademar "Ali era um cinema! Setecentos lugares. Agora é garagem. Toda vez que eu passo, eu aponto. Hoje tem alguém olhando."
     menu (tipo="conversa"):
-        "Qual foi o último filme que o senhor viu lá?":
+        "O senhor ainda lembra de algum filme que viu ali?":
             favor_ademar "Não lembro do filme. Lembro da fila! Dobrava a esquina, choveu, e ninguém foi embora."
         "O prédio ainda tem cara de cinema":
             favor_ademar "Tem, não tem? Olha a curva da fachada. Hoje sai carro por onde saía a gente chorando."

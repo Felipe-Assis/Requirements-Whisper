@@ -57,8 +57,8 @@ def agenda():
     quem, dentro = "", False
     for n, linha in enumerate((RAIZ / "game" / AGENDA).read_text("utf-8").splitlines(), 1):
         if m := re.match(r"    AGENDA_FALAS_(\w+) = \{", linha):
-            dentro = m[1] in ("SEMANA", "FATO")
-        if m := re.match(r'\s+"(\w+)": [{(]', linha):
+            dentro = m[1] in ("SEMANA", "VOLTA", "FATO")
+        if m := re.match(r'\s+"(\w+)": [{(_]', linha):
             quem = orienta.get(m[1], "")
         if dentro and (m := re.search(r'_\("([^"]+)"\)', linha)):
             yield Trecho(n, (), quem, m[1], m.start(1), "semana_" + md5(m[1].encode()).hexdigest()[:8], False)

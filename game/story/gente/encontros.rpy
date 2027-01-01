@@ -322,7 +322,7 @@ label gente_opiniao_ademar:
     menu (tipo="conversa"):
         "Vou pedir para subirem o endereço":
             favor_ademar "Pede, sim. E olha… põe ali o ponto onde eu desço do ônibus. Aí eu já sei chegar."
-        "O senhor gosta de futebol?":
+        "O senhor gosta de ver jogo também?":
             show favor_ademar alternativo_reacao
             favor_ademar "Gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela."
     show favor_ademar alternativo_neutral

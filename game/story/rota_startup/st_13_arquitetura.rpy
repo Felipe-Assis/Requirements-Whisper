@@ -298,19 +298,19 @@ label st_13_negociacao:
     menu (tipo="conversa"):
         "Antes de ir embora, você..."
 
-        "Agradeço ao Otávio pela paciência em reproduzir o bug.":
+        "Valeu pela paciência com aquele bug, [NOME_ST_TECHLEAD].":
             $ add_friendship_point("st_techlead", 1)
             st_techlead "Eu que agradeço, você anotou o horário! Sem isso eu tava procurando até agora."
             st_techlead "Já te contaram do internet banking por SMS que eu ajudei a fazer em 2004? A mensagem chegava duas vezes, e o saldo também."
             st_techlead "A versão certa da história é a seguinte: a gente apanhou três meses, até que cada SMS ganhou um número. Se chegasse de novo, o sistema respondia “já feito”. Igual ao que a gente desenhou hoje de manhã."
 
-        "Pergunto ao Davi como ele vai montar a fila de sincronização.":
+        "[NOME_ST_MOBILE], como vai ser essa fila de sincronização?":
             $ add_friendship_point("st_mobile", 1)
             show st_mobile sentado at st_lugar("lado")
             st_mobile "Cada lançamento entra na fila com o id dele, e o app tenta enviar. Se falhar, ele vai esperando um pouco mais a cada tentativa."
             st_mobile "E só sai da fila quando o servidor confirma. Amanhã a gente pareia nisso, bora?"
 
-        "Vou direto registrar a decisão no documento.":
+        "Vou registrar a decisão antes que eu esqueça.":
             show st_mentora neutral at st_lugar("atras")
             with dissolve
             st_mentora "Já tá registrando? Daqui a seis meses isso vai valer ouro."

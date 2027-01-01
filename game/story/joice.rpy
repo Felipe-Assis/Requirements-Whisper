@@ -5,9 +5,9 @@ label joice_apresentacao:
     $ joice_intro_vista = True
     $ joice_entrada_semana = 1
     $ joice_apresentar()
-    "{i}Antes de escolher uma vaga, você vê uma mensagem de [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
+    "{i}Antes de escolher uma vaga, você vê uma mensagem da [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
     menu:
-        "Ouvir a mensagem de [NOME_JOICE]":
+        "Ouvir a mensagem da [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
             joice "(mensagem) é hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer"
@@ -481,7 +481,7 @@ label joice_semana_7:
     $ joice_aproxima()
     joice "Hoje eu queria sair sem os desenhos, e fiquei com medo de não ter assunto. Engraçado, né? A gente começa a achar que é só aquilo que tá fazendo."
     menu (tipo="conversa"):
-        "Perguntar uma coisa que não tenha relação com trabalho":
+        "Se você tivesse a tarde livre, ia pra onde?":
             $ joice_escolha = "passear"
             show expression joice_sprite("neutral") as joice at joice_enquadramento()
             joice "Um lugar pra passar uma tarde? Uma feira de coisa antiga! Nem é pra comprar. Eu ia querer descobrir quem resolveu desenhar cada coisa daquele jeito."
@@ -491,11 +491,11 @@ label joice_semana_7:
                     joice "Eu vou junto. Levo a canga, e você escolhe onde tem sombra."
                 "Em casa, sem ninguém me chamar":
                     joice "Também vale. Nesse dia eu nem mando mensagem, mando no dia seguinte."
-        "Dizer que você gosta da companhia mesmo sem novidades":
+        "Eu gosto de ficar aqui, nem que seja só olhando as folhas":
             $ joice_escolha = "pausa"
             show expression joice_sprite("positive") as joice at joice_enquadramento()
             joice "Eu também gosto. Até olhar folha fica melhor com você aqui."
-        "Falar do estágio e perguntar se ela quer mudar de assunto":
+        "Posso te contar uma do estágio? Se você cansar, me corta":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_passeio_projeto
             joice "Gostei de ouvir. Agora vamos deixar o projeto lá e escolher por onde a gente volta?"
@@ -510,7 +510,7 @@ label joice_semana_7:
 
 label joice_semana_8:
     if im_local == "joice_casa":
-        "{i}Na sala de [NOME_JOICE], a mesa de criação está arrumada para uma pequena comemoração. Os desenhos continuam no mural; os copos ganharam espaço entre eles.{/i}"
+        "{i}Na sala da [NOME_JOICE], a mesa de criação está arrumada para uma pequena comemoração. Os desenhos continuam no mural; os copos ganharam espaço entre eles.{/i}"
     else:
         "{i}[NOME_JOICE] aparece no campus com uma roupa de comemoração e uma sacola pequena. Trouxe um lanche para dividir na mesa.{/i}"
     joice "Terminei uma sequência dos meus estudos! Ainda não é uma coleção pronta, mas já é um pedaço do caminho, e eu queria comemorar."
@@ -606,7 +606,7 @@ label joice_olhar_caderno:
     if not renpy.loadable("images/evolucao/joice/caderno_colecao.png"):
         return
     menu (tipo="conversa"):
-        "Abrir o caderno de Joice":
+        "Abrir o caderno da Joice":
             $ joice_caderno_visto.add(im_semana_atual)
             window hide
             call screen joice_caderno

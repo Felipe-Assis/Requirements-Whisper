@@ -1,4 +1,4 @@
-# Monitores acesos (M05): conteúdo certo para a etapa da história, só dentro da tela, e o botão que desliga.
+# Monitores acesos (M05): conteúdo certo para a etapa da história, só dentro da tela, mesmo sem movimento.
 label rw_telas_cena:
     window hide
     $ renpy.scene()
@@ -30,6 +30,15 @@ init python:
                         if not q or not renpy.loadable(RW_TELAS_PASTA + q["folha"]) or luz > 8:
                             faltas.append((arte, momento, tela, chave))
         return faltas
+
+    def rw_conteudo_fixo(vivo, pontos):
+        # Compare com a arte vazia. Uma tela congelada pode coincidir com a primeira
+        # amostra em movimento se a etapa só tiver um quadro.
+        def amostra(d):
+            tela = renpy.render_to_surface(d, st=1., resize=True)
+            w, h = tela.get_size()
+            return {(x, y): tela.get_at((w*x//1600, h*y//900))[:3] for x, y in pontos}
+        return amostra(vivo.parado), amostra(vivo)
 
     def rw_telas_iguais(antes, depois):
         """Fora das telas a luz só muda de leve; dentro delas o conteúdo muda. (mudou dentro, mudou muito fora)"""
@@ -102,6 +111,12 @@ testsuite evo_monitores:
         # O que se lê no painel e no monitor da frente está na lista que a tradução alcança.
         assert eval {f[0] for q in RW_TELAS["quadros"].values() for l in q.get("textos", ()) for f in l} == set(RW_TELAS_TEXTOS)
 
+    testcase cafe_servido:
+        $ persistent.vida_movimento = False
+        $ rw_copo = rw_vivo(CENARIO_PLANOS["copa_torre_maquina"]["meio"])
+        $ rw_vazio, rw_cheio = rw_conteudo_fixo(rw_copo, [(922, 546)])
+        assert eval rw_cheio != rw_vazio and not rw_copo.falhou
+
     testcase acende_e_para:
         parameter caso = [("escritorio_interior_manha_ocupado", "papel"), ("escritorio_interior_tarde_ocupado", "codigo"), ("escritorio_interior_tarde_ocupado", "teste_falha"),
             ("escritorio_interior_tarde_ocupado", "decisao"), ("escritorio_interior_tarde_ocupado", "falha"), ("escritorio_interior_tarde_ocupado", "corrigido"),
@@ -130,7 +145,10 @@ testsuite evo_monitores:
         pause 0.5
         screenshot rw_insp.cap("%s_%s_parado" % caso[:2])
         $ rw_tela_d = rw_vivo_pontos()
-        $ rw_tela_mexeu, rw_tela_acendeu = rw_telas_iguais(rw_tela_a, rw_tela_b), rw_telas_iguais(rw_tela_a, rw_tela_d)
+        pause 0.8
+        assert eval rw_vivo_pontos() == rw_tela_d
+        $ rw_tela_mexeu = rw_telas_iguais(rw_tela_a, rw_tela_b)
+        $ rw_tela_acendeu = rw_telas_iguais(*rw_conteudo_fixo(rw_movimento_ativo(), rw_tela_d))
         $ print("TELAS", caso, rw_tela_mexeu, rw_tela_acendeu)
         # Um grão da poeira do sol pode cair num ponto medido; luz vazando mudaria dezenas.
         assert eval rw_tela_acendeu[0] > 0 and rw_tela_mexeu[1] <= 2

@@ -43,10 +43,10 @@ label im_saude_ajudar_developer_coding:
     developer_coding "Espera aí. Se ele reinicia todo dia, ninguém sabe como ele fica depois de dois, três dias ligado."
     developer_coding "Pode ter alguma coisa enchendo a memória aos poucos, e a gente nunca vê, porque o reinício limpa antes."
     menu (tipo="conversa"):
-        "Perguntar se não é melhor desligar a rotina agora":
+        "Não é melhor desligar essa rotina agora?":
             developer_coding "Com a entrega chegando, e sem saber o que essa rotina segura em pé? Não vou mexer no escuro."
             developer_coding "Se eu desligo hoje e amanhã o servidor cai no meio dos testes do [NOME_DEVELOPER_TEST], ninguém vai me agradecer pela descoberta."
-        "Perguntar o que ele vai fazer com isso":
+        "E o que você vai fazer com isso?":
             developer_coding "Anotar, com o gráfico, a rotina e o horário. Do jeito que a gente achou, porque daqui a um mês eu já vou lembrar errado."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Ele cria um cartão no quadro: 'Reinício das 3h: o que cresce durante o dia?'. Põe na coluna de depois do deploy.{/i}"
@@ -122,9 +122,9 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Até abrir histórico. Com senha de médica, abre o de qualquer um."
     developer_security "Ninguém empresta senha por maldade. Se emprestou, é sinal de que o perfil de alguém não deixa trabalhar."
     menu (tipo="conversa"):
-        "Perguntar se isso não é caso de advertência":
+        "Isso não é caso de advertência?":
             developer_security "Se eu brigo com a recepção, amanhã ela arruma outra senha. Se eu conserto o perfil, ela usa a dela."
-        "Perguntar o que ele vai fazer agora":
+        "E agora, o que você vai fazer?":
             developer_security "Vou conferir o log mais uma vez. Quero ter certeza do que aconteceu antes de falar que foi alguém da recepção."
             developer_security "Primeiro eu anoto o que vi, do jeito que tava. Depois isso entra na revisão dos papéis de acesso."
     if pista_tem("saude_p_papeis"):

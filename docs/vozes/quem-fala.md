@@ -81,7 +81,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Dra. Michelle (`doutora_1`) | 17 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 17 |
 | Dra. Nathalia (`doutora_2`) | 25 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 21, `intermissoes/saude/mentoria_encontros.rpy` 4 |
 | Edson (`co_solicitante`) | 15 |  | Corporativo, Todas | `interiores/ladeira.rpy` 1, `ligacoes.rpy` 8, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 3 |
-| Emily (`developer_requirements`) | 41 |  | Saúde | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 17, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
+| Emily (`developer_requirements`) | 42 |  | Saúde | `logic/agenda_semanal.rpy` 9, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 17, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
 | Guto (`favor_guto`) | 6 |  | Todas | `favores/05_jantar.rpy` 3, `intermissoes/convivencia.rpy` 3 |
 | Heitor (`developer_project`) | 9 |  | Saúde, Todas | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_14_discussao_arquitetura.rpy` 1, `intermissoes/saude/s02.rpy` 2, `ligacoes.rpy` 5 |
 | Helena Duarte (`favor_helena`) | 11 |  | Todas | `favores/01_mostra.rpy` 6, `favores/02_prova.rpy` 3, `intermissoes/convivencia.rpy` 2 |
@@ -110,9 +110,9 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Seu Ivo (`saude_npc_ivo`) | 7 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 3, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Sérgio (`favor_sergio`) | 7 |  | Todas | `favores/11_catalogo.rpy` 6, `intermissoes/convivencia.rpy` 1 |
 | Sônia (`saude_npc_recepcao`) | 15 |  | Saúde, Todas | `encontros_semana7.rpy` 2, `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 2, `intermissoes/saude/s02.rpy` 4, `ligacoes.rpy` 5 |
-| Tainá (`st_mentora`) | 33 |  | Startup | `logic/agenda_semanal.rpy` 9, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
+| Tainá (`st_mentora`) | 34 |  | Startup | `logic/agenda_semanal.rpy` 10, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
 | Tomás Azevedo (`copa_tomas`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
-| Valéria (`co_mentora`) | 17 |  | Corporativo | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
+| Valéria (`co_mentora`) | 18 |  | Corporativo | `logic/agenda_semanal.rpy` 9, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
 | Vinícius (`st_ceo`) | 30 |  | Startup, Todas | `ligacoes.rpy` 12, `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
 | Vó (`vo`) | 56 |  | Todas | `act1_descoberta/scene_1_quarto.rpy` 1, `vo.rpy` 55 |
 | Yasmin (`yasmin`) | 96 |  | Todas | `data/robo_tiras.rpy` 37, `favores/23_robo.rpy` 26, `interiores/ladeira.rpy` 33 |

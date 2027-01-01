@@ -53,12 +53,12 @@ label presenca_elenco_conversa(semana):
         developer_test "Meu caderno tá cheio de seta. Toda vez que eu escrevo ‘funciona’, preciso voltar e perguntar: funciona como?"
         $ papo_guardar(pe_cid, "presenca_developer_test:1")
         menu (tipo="conversa"):
-            "Também fico com medo de perguntar uma coisa óbvia.":
-                $ papo_responder(pe_cid, "presenca_developer_test:2", _("Também fico com medo de perguntar uma coisa óbvia."))
+            "às vezes eu fico com medo de perguntar o óbvio. vc não?":
+                $ papo_responder(pe_cid, "presenca_developer_test:2", _("às vezes eu fico com medo de perguntar o óbvio. vc não?"))
                 developer_test "Eu ainda fico. Mas, quando eu pergunto, quase sempre tem mais alguém querendo saber"
                 $ papo_guardar(pe_cid, "presenca_developer_test:3")
-            "Quero levar um exemplo concreto na próxima conversa.":
-                $ papo_responder(pe_cid, "presenca_developer_test:4", _("Quero levar um exemplo concreto na próxima conversa."))
+            "segunda eu levo um exemplo do que aconteceu":
+                $ papo_responder(pe_cid, "presenca_developer_test:4", _("segunda eu levo um exemplo do que aconteceu"))
                 developer_test "Leva! Conta como tava no começo e o que aconteceu no fim. Se vc só disser que ficou ótimo, eu vou querer saber o que funcionou"
                 $ papo_guardar(pe_cid, "presenca_developer_test:5")
         developer_test "Só não vai transformar o descanso em tarefa, hein? O exemplo pode esperar até segunda"
@@ -71,12 +71,12 @@ label presenca_elenco_conversa(semana):
         developer_ai "e vc, como é que explicaria o projeto pra ele?"
         $ papo_guardar(pe_cid, "presenca_developer_ai:3")
         menu (tipo="conversa"):
-            "Ajuda quem atende a achar a informação":
-                $ papo_responder(pe_cid, "presenca_developer_ai:4", _("Ajuda quem atende a achar a informação"))
+            "é pra achar a ficha sem revirar a recepção toda":
+                $ papo_responder(pe_cid, "presenca_developer_ai:4", _("é pra achar a ficha sem revirar a recepção toda"))
                 developer_ai "aí sim, sem nenhuma sigla"
                 $ papo_guardar(pe_cid, "presenca_developer_ai:5")
-            "Eu levaria ele para ver a recepção":
-                $ papo_responder(pe_cid, "presenca_developer_ai:6", _("Eu levaria ele para ver a recepção"))
+            "eu levava ele lá pra ver a fila da recepção":
+                $ papo_responder(pe_cid, "presenca_developer_ai:6", _("eu levava ele lá pra ver a fila da recepção"))
                 developer_ai "vrdd, isso explica melhor do que eu"
                 $ papo_guardar(pe_cid, "presenca_developer_ai:7")
         developer_ai "vou mandar pra ele agora. Boa noite"
@@ -87,8 +87,8 @@ label presenca_elenco_conversa(semana):
         developer_requirements "Ficou alguma coisa que você queria perguntar e não sabia como?"
         $ papo_guardar(pe_cid, "presenca_developer_requirements:2")
         menu (tipo="conversa"):
-            "Ficou":
-                $ papo_responder(pe_cid, "presenca_developer_requirements:3", _("Ficou"))
+            "ficou, só não sei nem por onde começar":
+                $ papo_responder(pe_cid, "presenca_developer_requirements:3", _("ficou, só não sei nem por onde começar"))
                 developer_requirements "Traz assim mesmo na segunda"
                 $ papo_guardar(pe_cid, "presenca_developer_requirements:4")
             "Hoje não":
@@ -101,12 +101,12 @@ label presenca_elenco_conversa(semana):
         st_mobile "fiquei pensando no botão de confirmação. Quem toca ali tem que saber o que vai acontecer, sem adivinhar o que eu programei"
         $ papo_guardar(pe_cid, "presenca_st_mobile:1")
         menu (tipo="conversa"):
-            "Eu perguntaria à Bia o que ela espera ver.":
-                $ papo_responder(pe_cid, "presenca_st_mobile:2", _("Eu perguntaria à Bia o que ela espera ver."))
+            "pergunta pra Bia o que ela espera ver quando tocar ali":
+                $ papo_responder(pe_cid, "presenca_st_mobile:2", _("pergunta pra Bia o que ela espera ver quando tocar ali"))
                 st_mobile "boa! Vou guardar a pergunta e não vou responder por ela"
                 $ papo_guardar(pe_cid, "presenca_st_mobile:3")
-            "Eu escreveria um exemplo antes de mexer na tela.":
-                $ papo_responder(pe_cid, "presenca_st_mobile:4", _("Eu escreveria um exemplo antes de mexer na tela."))
+            "bota um exemplo no papel antes de mexer na tela":
+                $ papo_responder(pe_cid, "presenca_st_mobile:4", _("bota um exemplo no papel antes de mexer na tela"))
                 st_mobile "com o valor antes e depois, né? Pq se a gente discordar no papel, ainda dá pra apagar fácil"
                 $ papo_guardar(pe_cid, "presenca_st_mobile:5")
         st_mobile "mas só na segunda. Hj o único botão que eu aperto é o do micro-ondas kkk"
@@ -117,8 +117,8 @@ label presenca_elenco_conversa(semana):
         st_techlead "Quando você acha um erro, o que anota primeiro?"
         $ papo_guardar(pe_cid, "presenca_st_techlead:2")
         menu (tipo="conversa"):
-            "O que eu toquei antes de quebrar.":
-                $ papo_responder(pe_cid, "presenca_st_techlead:3", _("O que eu toquei antes de quebrar."))
+            "Onde eu toquei logo antes de dar erro":
+                $ papo_responder(pe_cid, "presenca_st_techlead:3", _("Onde eu toquei logo antes de dar erro"))
                 st_techlead "Isso. É a parte que eu nunca consigo adivinhar."
                 $ papo_guardar(pe_cid, "presenca_st_techlead:4")
             "Tiro uma foto da tela.":
@@ -145,12 +145,12 @@ label presenca_elenco_conversa(semana):
         co_dev "tô tentando explicar uma mudança sem começar pelo desenho da arquitetura. Pô, é mais difícil do que fazer o desenho"
         $ papo_guardar(pe_cid, "presenca_co_dev:1")
         menu (tipo="conversa"):
-            "Começa por quem vai usar.":
-                $ papo_responder(pe_cid, "presenca_co_dev:2", _("Começa por quem vai usar."))
+            "começa pelo que a pessoa vai conseguir fazer":
+                $ papo_responder(pe_cid, "presenca_co_dev:2", _("começa pelo que a pessoa vai conseguir fazer"))
                 co_dev "o que a pessoa vai conseguir fazer depois da mudança... Tá. O desenho entra quando ajudar a explicar isso"
                 $ papo_guardar(pe_cid, "presenca_co_dev:3")
-            "Começa pelo que não pode parar.":
-                $ papo_responder(pe_cid, "presenca_co_dev:4", _("Começa pelo que não pode parar."))
+            "o que tem que continuar funcionando de qualquer jeito?":
+                $ papo_responder(pe_cid, "presenca_co_dev:4", _("o que tem que continuar funcionando de qualquer jeito?"))
                 co_dev "boa, vou anotar isso logo. Eu tava aqui todo empolgado com o desenho e já ia esquecendo que a central não pode parar 😅"
                 $ papo_guardar(pe_cid, "presenca_co_dev:5")
         co_dev "valeu! Agora chega de slide por hj"

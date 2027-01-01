@@ -47,6 +47,15 @@ init 13 python:
                 return __("Você terminou a semana {n}.").format(n=n)
         return __("Você anotou no notebook: {titulo}.").format(titulo=c["feito"])
 
+    def retomada_linhas(r):
+        """Por último, Ficou no meio e Vem agora. O que falta combinar na agenda ou rever passa na frente da frase da semana."""
+        c = r["contexto"]
+        aconteceu, meio, vem = c.get("historia") or ("", "", "")
+        if c["pendencia"]:
+            # Marco gravado antes desta versão trazia o trabalho da semana no lugar da conversa com a mentoria.
+            meio, vem = c["pendencia"], __("Conferir a agenda com a mentoria.") if c["proxima_semana"] else r["proximo"]
+        return aconteceu or retomada_feito(c), meio, vem or r["proximo"]
+
     def retomada_montar(slot, agora=None):
         """Dados da tela, tirados do espaço carregado. A fala usa a partida já aberta."""
         r = partida_resumo(slot)
@@ -54,16 +63,16 @@ init 13 python:
             return None
         c = r["contexto"]
         r["quem"] = r["fala"] = ""
+        r["linhas"] = retomada_linhas(r) if c else ()
         # Só a partida antiga mostra a foto. Montada na tela, o motor a leria sempre, por previsão.
         r["foto"] = Null() if c else Crop((0, 60, 1080, 440), Transform(partida_foto(slot), xysize=(1080, 608)))
         salvo_em = partida_dados(slot).get("_ctime")
         # Na primeira semana não há fala: a pessoa pode ainda não conhecer quem orienta. No epílogo, a da oitava
         # semana anunciaria a implantação que já passou.
         if c and c["rota"] and c["semana_concluida"] != 8 and retomada_ausente(salvo_em, _retomada_time.time() if agora is None else agora):
-            semana = c["proxima_semana"] or c["semana"]
-            if semana in AGENDA_FALAS_SEMANA[c["rota"]]:
+            r["fala"] = retomada_fala(c)
+            if r["fala"]:
                 r["quem"] = AGENDA_MENTORES[c["rota"]]
-                r["fala"] = agenda_fala_abertura(semana, c["rota"])
                 r["voz_id"] = "semana_" + _retomada_hash.md5(r["fala"].encode("utf-8")).hexdigest()[:8]
                 r["voz_pendente"] = 10
         return r
@@ -149,7 +158,7 @@ screen retomada_painel(r):
                 elif c:
                     text r["rota"] style "nb_dica" size (tam - 4)
             if c:
-                for rotulo, texto in ((_("Por último"), retomada_feito(c)), (_("Ficou no meio"), c["pendencia"]), (_("Vem agora"), r["proximo"])):
+                for rotulo, texto in zip((_("Por último"), _("Ficou no meio"), _("Vem agora")), r["linhas"]):
                     if texto:
                         vbox:
                             spacing 2

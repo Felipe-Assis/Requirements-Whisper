@@ -161,14 +161,14 @@ testsuite encontros_semana7:
         assert eval len(LOJA_FRASES["acao"]) == 67 and len(LOJA_FRASES["acao"]) <= LOJA_LIMITE < len(LOJA_FRASES["xampu"])
 
     testcase extensoes_cada_escolha:
-        parameter caso = [("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("Com os passos", "diga o que gostou"), {"joseph_relato": "passos", "joseph_recado": "gostou"}),
-                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("favor corrigir", "só com o próprio nome"), {"joseph_relato": "curto", "joseph_recado": "nome"}),
-                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("correção pronta", "diga o que gostou"), {"joseph_relato": "correcao", "joseph_recado": "gostou"}),
+        parameter caso = [("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("Com os passos", "o que você gostou"), {"joseph_relato": "passos", "joseph_recado": "gostou"}),
+                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("favor corrigir", "só com o seu nome"), {"joseph_relato": "curto", "joseph_recado": "nome"}),
+                          ("saude", "evolucao_joseph_renan", "escritorio_tarde_quadro", ("correção pronta", "o que você gostou"), {"joseph_relato": "correcao", "joseph_recado": "gostou"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("O problema, quem volta",), {"st_pitch_corte": "essencial"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("falando mais rápido",), {"st_pitch_corte": "rapido"}),
                           ("startup", "evolucao_vinicius_caderno", "demo_day_coxia", ("O mercado e os próximos",), {"st_pitch_corte": "mercado"}),
                           ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("já viu o app",), {}),
-                          ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("quanto deu a pizza",), {}),
+                          ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("deu quanto",), {}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Guarda uma cópia",), {"co_kaua_agenda": "cuidado"}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Reescreve tudo",), {"co_kaua_agenda": "reescrever"}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Tira a linha",), {"co_kaua_agenda": "apagar"})]

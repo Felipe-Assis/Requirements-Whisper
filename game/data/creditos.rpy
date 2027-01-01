@@ -23,7 +23,7 @@ define CREDITOS = (
     ("sons", _("Música e sons"), (
         (_("Trilhas do jogo"), _("Geradas com ACE-Step 1.5 (MIT).")),
         (_("Outras músicas"), _("“A Poem for You”, Ziggy · “This Will Work Out”, Shinto · “Closer”, Ian Post · “Crossing”, Kyle Preston · “Elastic Vibe”, Ziv Moran · “Stay Focused”, Evgeny Bardyuzha · “Polaroid Pictures”, Evert Z · “Tech No Ledge”, Peter Spacey · “Moving On (As Long as in the Heart Remix)”, Loya · “Opening”, Magiksolo")),
-        (_("Ambientes e efeitos"), _("Gerados com Stable Audio 3 Small-SFX, da Stability AI, ou criados por programas do próprio projeto.")),
+        (_("Ambientes e efeitos"), _("Gerados com Stable Audio 3 Small-SFX (Powered by Stability AI) ou criados por programas do próprio projeto.")),
     )),
     ("programas", _("Letras e programas"), (
         (_("Motor"), _("Feito com {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only]. O motor traz programas livres com várias licenças, entre elas a MIT e a LGPL. A lista e o código de cada um estão {a=https://www.renpy.org/l/license}nesta página{/a}, em inglês.")),

@@ -65,10 +65,10 @@ label convivencia_nina_cafe:
     favor_nina "Hoje não tem peça pra experimentar. Eu até trouxe um retalho meu na bolsa, mas prometi que no intervalo eu não trabalho."
     $ g2_passeio_camera("nina_cafe", 1)
     menu (tipo="conversa"):
-        "Você também gosta de costurar para si?":
+        "E pra você, gosta de costurar também?":
             favor_nina "Gosto, quando eu faço só porque quero usar. Tô pensando numa saia com uns bolsos enormes."
             favor_nina "Sabe bolso que só cabe uma chave? Esse não! Eu quero bolso de sair sem bolsa. Eu levo isso muito a sério."
-        "Eu escolheria um salgado e guardaria o retalho":
+        "Eu ia de salgado. Deixa o retalho pra depois":
             favor_nina "Finalmente um conselho que cabe no meu intervalo! Vou seguir."
             favor_nina "Só não me deixa inventar de 'olhar uma costura rapidinho' depois do café."
     $ g2_passeio_camera("nina_cafe", 2)
@@ -89,10 +89,10 @@ label convivencia_nina_cine:
     favor_nina "Gosto quando a história deixa uma pergunta no ar. Só não gosto quando o som é tão ruim que a gente nem ouve qual era a pergunta."
     $ g2_passeio_camera("nina_cine", 1)
     menu (tipo="conversa"):
-        "Você prefere sair discutindo o final?":
+        "Você gosta de ficar na porta discutindo o final também?":
             favor_nina "Muito. Mesmo quando parece que eu e a outra pessoa vimos dois filmes diferentes na mesma tela."
             favor_nina "E se tiver um banco lá fora, melhor ainda. Se a gente fica em pé, mal começa a conversar e já tá todo mundo indo embora."
-        "Eu gosto de terminar a sessão em silêncio":
+        "Eu saio sem falar nada até a esquina":
             favor_nina "Também vale. Dá pra guardar a primeira impressão sem ter que defender uma tese na porta."
             favor_nina "Depois, se quiser, me manda uma cena que ficou na cabeça. Uma só já dá conversa."
     $ g2_passeio_camera("nina_cine", 2)
@@ -112,10 +112,10 @@ label convivencia_aline_galeria:
     favor_aline "Quero uma imagem que a pessoa tenha vontade de deixar perto da mesa dela. Mas eu só sei escolher as que eu botaria na minha."
     $ g2_passeio_camera("aline_galeria", 1)
     menu (tipo="conversa"):
-        "Qual detalhe te fez parar nesta?":
+        "O que foi que você viu nessa aí?":
             favor_aline "Essa janela torta. Parece que alguém abriu pra ouvir a rua, e nem ligou se a casa tava arrumada."
             favor_aline "Pronto, você perguntou uma coisa e eu descobri por que tô parada aqui há tanto tempo."
-        "Você pode contar por que escolheu, junto do presente":
+        "Põe um bilhete junto contando por que foi essa":
             favor_aline "Ah, posso escrever uma dedicatória. Eu conto por que escolhi essa aqui e deixo a pessoa gostar do jeito dela."
             favor_aline "E nada de escrever no verso sem perguntar pra galeria. Já aprendi a desconfiar das minhas ideias com cola."
     return
@@ -127,10 +127,10 @@ label convivencia_aline_orla:
     favor_aline "Desde aquele sábado, eu tô tentando guardar também um tempo pra não organizar nada pra ninguém."
     $ g2_passeio_camera("aline_orla", 1)
     menu (tipo="conversa"):
-        "Como está sendo?":
+        "E tá dando certo?":
             favor_aline "No começo eu fazia uma lista de coisas pra descansar. Aí virou mais uma lista pra cumprir."
             favor_aline "Agora eu tento começar sentando. O resto eu vejo depois."
-        "Podemos ficar um pouco olhando a água":
+        "Dá licença que eu vou olhar a água também":
             favor_aline "Boa. E se eu tiver alguma ideia agora, me lembra que eu vim aqui pra olhar a água."
             "{i}Vocês passam um momento sem preencher o silêncio.{/i}"
     $ g2_passeio_camera("aline_orla", 2)
@@ -146,7 +146,7 @@ label convivencia_guto_praca:
         "O que você está lendo?":
             favor_guto "Um romance emprestado. Eu disse que devolvia logo, então eu tô fugindo da pessoa com muita educação."
             favor_guto "Vou terminar. Tô gostando da história, aí vou devagar."
-        "Qual vai ser a próxima invenção na cozinha?":
+        "Se o pombo ganhar, o que você vai fazer de janta?":
             favor_guto "Quero aprender uma massa que dê pra fazer sem ocupar todas as panelas da casa."
             favor_guto "Essa semana eu não encaro receita que enche a pia antes de encher o prato."
     $ g2_passeio_camera("guto_praca", 2)
@@ -192,9 +192,9 @@ label convivencia_ademar_galeria:
     favor_ademar "Quero levar uma pra pôr perto da mesa, lá em casa. Hoje eu tô comprando pra mim mesmo, sem ocasião nenhuma."
     $ g2_passeio_camera("ademar_galeria", 1)
     menu (tipo="conversa"):
-        "Qual das duas combina mais com a sua mesa?":
+        "Qual delas o senhor já imaginou perto da mesa?":
             favor_ademar "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como a impressão fica com aquela luz."
-        "Gosto da que parece uma conversa interrompida":
+        "Eu gosto da outra. Parece que alguém saiu no meio do papo":
             favor_ademar "Você também viu isso? Tem uma cadeira meio virada. Parece que a pessoa só levantou pra atender a porta."
     $ g2_passeio_camera("ademar_galeria", 2)
     favor_ademar "No cinema a história já vem escolhida. Aqui quem escolhe sou eu, e eu vou demorar."
@@ -209,7 +209,7 @@ label convivencia_antonio_orla:
         "O que veio no pote?":
             favor_malu "Uma sobra muito bem tratada. O bom de cozinhar demais é que hoje eu agradeço a mim mesmo por ontem."
             favor_malu "O ruim é comer a mesma coisa até nem saber mais se é gostosa."
-        "Você costuma vir aqui?":
+        "Sempre dá pra fugir pra cá depois da academia?":
             favor_malu "Quando eu consigo sair sem trazer conversa de trabalho comigo. Eu gosto de ouvir os barcos e errar o nome deles."
             favor_malu "Não repara, não. Pra mim, todo barco acaba se chamando 'aquele ali'."
     $ g2_passeio_camera("antonio_orla", 2)
@@ -227,10 +227,10 @@ label convivencia_antonio_cafe:
     favor_malu "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula."
     $ g2_passeio_camera("antonio_cafe", 1)
     menu (tipo="conversa"):
-        "Uma música calma para desacelerar":
+        "Põe uma bem calma no fim, pra ir relaxando":
             favor_malu "Boa. Se eu começar a marcar o tempo no ponto de ônibus, viro instrutor de novo sem querer."
             favor_malu "Vou deixar uma bem lenta no fim, só pro corpo entender o recado."
-        "Uma música para cantar junto":
+        "Precisa ter uma pra cantar junto":
             favor_malu "Ih, eu vou acabar cantando no ônibus! Pelo menos no primeiro refrão eu prometo cantar baixinho."
             favor_malu "Depois me manda a sua. Pode ser qualquer uma de que você goste, não precisa impressionar ninguém."
     $ g2_passeio_camera("antonio_cafe", 2)
@@ -250,7 +250,7 @@ label convivencia_sergio_feira:
     menu (tipo="conversa"):
         "O que te chamou atenção?":
             favor_sergio "Essa emenda aqui. A pessoa deixou a junção aparecendo, nem tentou fingir que nunca tinha quebrado."
-        "Você consegue passear sem avaliar tudo?":
+        "Duvido que você consiga olhar sem procurar defeito":
             favor_sergio "Consigo. Às vezes demora uns cinco minutos, aí eu acho uma coisa de que eu gosto e perco o rigor."
     $ g2_passeio_camera("sergio_feira", 2)
     $ renpy.dynamic("cv_lembranca")
@@ -269,10 +269,10 @@ label convivencia_bento_aterro:
     favor_bento "Hoje eu saí de bobeira, sem nada marcado. É a segunda árvore que eu paro só porque a sombra tava boa."
     $ g2_passeio_camera("bento_aterro", 1)
     menu (tipo="conversa"):
-        "Você também precisa passear sem organizar passeio?":
-            favor_bento "Preciso muito. Eu gosto de falar dos bichos, mas também tenho outros talentos. Escolher banco, por exemplo. Nisso eu sou brabo!"
+        "Tava precisando sair sem ter hora pra voltar, né?":
+            favor_bento "Tava precisando muito. Eu gosto de falar dos bichos, mas também tenho outros talentos. Escolher banco, por exemplo. Nisso eu sou brabo!"
             favor_bento "Esse aqui perde ponto, que o vento leva o guardanapo. Mas olha essa vista, pô! A coitada tá se esforçando."
-        "Qual é a melhor parte deste caminho?":
+        "Qual pedaço do Aterro você mais gosta?":
             favor_bento "É o pedaço que não tem rua pra atravessar! Dá pra pensar numa coisa até o fim sem ficar procurando sinal."
             favor_bento "Hoje eu tô pensando no que vou fazer de janta. Nada chique."
     $ g2_passeio_camera("bento_aterro", 2)
@@ -292,7 +292,7 @@ label convivencia_nara_aterro:
     favor_nara "A sombra muda mais rápido do que eu desenho. Acho que ela sabe e tá fazendo de propósito!"
     $ g2_passeio_camera("nara_aterro", 1)
     menu (tipo="conversa"):
-        "Você pode guardar só um pedaço dela":
+        "Pega só um pedacinho, antes que ela fuja":
             favor_nara "É o que eu vou fazer. Só uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro."
         "Posso olhar o desenho?":
             favor_nara "Pode. Só não procura a árvore certa, que eu já misturei três. Isso aqui não serve de mapa."
@@ -326,9 +326,9 @@ label convivencia_iara_cine:
     favor_iara "Tô vendo se dá tempo de pegar o último ônibus quando o filme acabar. Agora eu olho o horário do ônibus antes até de ver qual é o filme."
     $ g2_passeio_camera("iara_cine", 1)
     menu (tipo="conversa"):
-        "Você prefere um filme curto?":
+        "Com esse horário, melhor um curta, né?":
             favor_iara "Gosto de curta quando dá tempo de contar a história. Tem filme comprido que eu nem vejo passar, mas depois ainda tem aquele caminho todo até em casa."
-        "O que você gosta de reparar na tela?":
+        "Na hora do filme, no que você fica reparando?":
             favor_iara "Na luz das janelas. É uma distração bem específica. Às vezes eu preciso rever uma fala porque fiquei olhando a parede."
     $ g2_passeio_camera("iara_cine", 2)
     favor_iara "Se a gente for na mesma sessão, depois me conta o que eu perdi olhando uma janela."
@@ -340,7 +340,7 @@ label convivencia_lia_praca:
     favor_lia "Saí da cozinha e passei uma hora inteira sem pensar em onde guardar panela. Tô comemorando!"
     $ g2_passeio_camera("lia_praca", 1)
     menu (tipo="conversa"):
-        "Com o que você gosta de ocupar essa hora?":
+        "Uma hora só sua! O que tá dando vontade de fazer?":
             favor_lia "Andar sem pegar o caminho mais curto. Tem uma rua que eu adoro e só descobri porque errei a saída."
         "A cozinha vai sobreviver sem você":
             favor_lia "Espero que sim. E, se ninguém achar uma tampa, eles que investiguem."
@@ -360,9 +360,9 @@ label convivencia_helena_cafe:
     favor_helena "Pode sentar. Hoje eu tô lendo por gosto, não tem questão escondida na última página."
     $ g2_passeio_camera("helena_cafe", 1)
     menu (tipo="conversa"):
-        "O que faz você abandonar um livro?":
+        "Quando é que a senhora larga um livro pela metade?":
             favor_helena "Quando eu percebo que só tô lendo pra poder dizer que terminei. Eu já tenho compromisso demais, a estante não precisa ser mais um."
-        "Você consegue ler com esse barulho?":
+        "A senhora consegue ler com esse barulho?":
             favor_helena "Consigo, até alguém começar uma história interessante na mesa do lado. Aí eu perco a concentração com muita dignidade."
     $ g2_passeio_camera("helena_cafe", 2)
     favor_helena "Guarda algum assunto de que você goste fora do estágio. Quando as entregas acabarem, você vai ter tempo pra ele."
@@ -374,7 +374,7 @@ label convivencia_nair_galeria:
     favor_nair "Tô procurando uma moldura. O desenho é pequeno, mas eu quero olhar de longe sem ele sumir na parede."
     $ g2_passeio_camera("nair_galeria", 1)
     menu (tipo="conversa"):
-        "Uma moldura clara deixaria o desenho aparecer":
+        "Nessa clara aqui, dá pra ver o desenho de longe?":
             favor_nair "Vou pôr do lado pra comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho."
         "Onde ele vai ficar?":
             favor_nair "Perto da cadeira onde eu tomo café, que é onde eu tenho tempo de olhar. Enfeitar só a passagem, pra quê?"
@@ -395,9 +395,9 @@ label convivencia_celina_praca:
     favor_celina "Se você ouvir um estalo, hoje é o banco da praça. Minha cabeça ainda quer saber de onde vem cada barulho."
     $ g2_passeio_camera("celina_praca", 1)
     menu (tipo="conversa"):
-        "Você consegue assistir a um filme sem trabalhar?":
+        "No cinema dos outros você consegue desligar um pouco?":
             favor_celina "Consigo, mas nos primeiros cinco minutos eu fico pensando no som. Depois uma cena me pega e eu lembro por que gosto disso."
-        "Hoje o som está vindo das árvores":
+        "Hoje o som tá vindo das árvores":
             favor_celina "E não fui eu que tive que ligar! Essa parte é excelente."
     $ g2_passeio_camera("celina_praca", 2)
     $ renpy.dynamic("cv_lembranca")
@@ -417,9 +417,9 @@ label convivencia_tomas_orla:
     copa_tomas "Hoje eu saí sem a prancheta. Andei um quarteirão inteiro com a mão vazia, achando que tinha esquecido alguma coisa!"
     $ g2_passeio_camera("tomas_orla", 1)
     menu (tipo="conversa"):
-        "O que você faz quando não está organizando jogo?":
+        "Sem jogo pra organizar, você vem aqui fazer o quê?":
             copa_tomas "Eu ando ouvindo música. O problema é que, do nada, eu tô apostando corrida comigo mesmo."
-        "Você também gosta de jogar sem organizar?":
+        "E quando é outra pessoa que organiza, é bom só jogar?":
             copa_tomas "Pô, me amarro mais ainda! Eu quero é chegar e jogar. Outra pessoa que decida onde fica a garrafa d'água."
     $ g2_passeio_camera("tomas_orla", 2)
     copa_tomas "Hoje eu só tô de olho num horário, o do pôr do sol. Esse ninguém me pede pra remarcar."
@@ -431,9 +431,9 @@ label convivencia_danilo_cafe:
     copa_danilo "Tô num dilema brabo aqui, entre dois bolos. O futuro do meu café depende disso!"
     $ g2_passeio_camera("danilo_cafe", 1)
     menu (tipo="conversa"):
-        "Qual é o seu critério?":
+        "O que vai desempatar esses dois bolos?":
             copa_danilo "O que me der mais vontade. Se eu começar a montar planilha, pode tomar a caneta da minha mão."
-        "Podemos pedir dois pedaços e dividir":
+        "Pede os dois e a gente divide, que tal?":
             copa_danilo "Já é! Só deixa eu ver o tamanho antes, pra não prometer metade de uma lasca."
     $ g2_passeio_camera("danilo_cafe", 2)
     call convivencia_danilo_cafe_lembranca
@@ -463,9 +463,9 @@ label convivencia_renato_galeria:
     copa_renato "Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso!" id convivencia_renato_galeria_c4595ebe
     $ g2_passeio_camera("renato_galeria", 1)
     menu (tipo="conversa"):
-        "Qual imagem te segurou aqui?":
+        "Qual delas quase ganhou legenda?":
             copa_renato "Aquela porta entreaberta ali. Parece que rolou alguma coisa fora do quadro. Já inventei a novela inteira."
-        "Você pode guardar a impressão só para você":
+        "Guarda essa só pra você. Eu não conto":
             copa_renato "É a ideia. Se eu soltar um 'pessoal, atualização rápida', você me vira pra outra parede."
     $ g2_passeio_camera("renato_galeria", 2)
     copa_renato "Bora dar um rolé? Juro que não faço cobertura ao vivo."
@@ -477,7 +477,7 @@ label convivencia_rafa_praca:
     npc_roommate "Eu tava indo direto pra casa, juro! Aí vi um banco na sombra e ninguém me cronometrando."
     $ g2_passeio_camera("rafa_praca", 1)
     menu (tipo="conversa"):
-        "Você está lendo alguma coisa boa?":
+        "Tá lendo alguma coisa boa?":
             npc_roommate "Tô! Comprei no impulso, e agora quero comentar com gente que nem começou a ler."
         "Já decidiu o que vai jantar?":
             npc_roommate "Ainda não. Se eu falar 'qualquer coisa', me segura! Isso sempre acaba em mercado."
@@ -491,9 +491,9 @@ label convivencia_sonia_cafe:
     saude_npc_recepcao "Hoje o café veio numa xícara de verdade! No balcão, quando eu lembro de beber, já esfriou."
     $ g2_passeio_camera("sonia_cafe", 1)
     menu (tipo="conversa"):
-        "Qual é a sua escolha aqui?":
+        "O que você pediu hoje?":
             saude_npc_recepcao "Café pequeno e um pedaço de bolo. Mas só se eu puder comer sentada, hein?"
-        "Está conseguindo descansar um pouco?":
+        "Tá conseguindo tomar o café em paz dessa vez?":
             saude_npc_recepcao "Agora eu tô. Não vou sair de uma fila pra ficar resolvendo lista no intervalo."
     $ g2_passeio_camera("sonia_cafe", 2)
     saude_npc_recepcao "Senta, se tiver tempo. Aqui dá pra terminar uma frase sem atender outra chamada no meio."
@@ -505,7 +505,7 @@ label convivencia_ivo_praca:
     saude_npc_ivo "Tô tentando descobrir o nome dessa árvore. Se eu chamar só de 'a da sombra boa', vai ser difícil procurar depois."
     $ g2_passeio_camera("ivo_praca", 1)
     menu (tipo="conversa"):
-        "Podemos procurar a plaquinha":
+        "Será que tem uma plaquinha por aqui?":
             saude_npc_ivo "Boa. Mas sem perder o banco, hein? Essa sombra é disputada."
         "A da sombra boa já é um ótimo começo":
             saude_npc_ivo "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui."
@@ -520,9 +520,9 @@ label convivencia_celia_galeria:
     saude_npc_celia "Quero um cartão bonito, mas com espaço pra escrever. Tem uns que já dizem tudo e ainda ocupam a folha inteira."
     $ g2_passeio_camera("celia_galeria", 1)
     menu (tipo="conversa"):
-        "Para alguém que gosta de receber cartas?":
+        "Quem vai ganhar esse cartão?":
             saude_npc_celia "É pra uma pessoa que guarda os bilhetes dentro dos livros. Uma hora ela acha de novo e me telefona rindo."
-        "O cartão mais simples deixa espaço para a sua mensagem":
+        "Olha o espaço que sobrou pra escrever nesse aqui":
             saude_npc_celia "Então é esse aqui. A figura fica de um lado, e do outro eu ainda consigo contar uma novidade."
     $ g2_passeio_camera("celia_galeria", 2)
     saude_npc_celia "E você, guarda algum bilhete? Tem papel pequeno que toma conta da gaveta."
@@ -534,9 +534,9 @@ label convivencia_joana_cafe:
     st_npc_joana "Parei num trecho que eu quero reler com calma. E nem é difícil, é que a frase é boa mesmo."
     $ g2_passeio_camera("joana_cafe", 1)
     menu (tipo="conversa"):
-        "Você prefere ler aqui ou em casa?":
+        "Aqui dá pra ler com mais calma que em casa?":
             st_npc_joana "Aqui eu consigo esquecer o monte de coisa que deixei em cima da mesa. Em casa fica tudo me olhando."
-        "Você gosta de conversar sobre o que lê?":
+        "Você gosta de comentar essas frases com alguém?":
             st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar, que eu também tô descobrindo."
     $ g2_passeio_camera("joana_cafe", 2)
     st_npc_joana "Depois me indica alguma coisa de que você gostou. Conto, crônica, o que tiver ficado na cabeça."
@@ -549,9 +549,9 @@ label convivencia_rayane_orla:
     st_npc_rayane "Hoje não tem entrega! Nenhuma! Encostei a bicicleta e vim descansar um pouco."
     $ g2_passeio_camera("rayane_orla", 1)
     menu (tipo="conversa"):
-        "Você ainda gosta de pedalar por passeio?":
+        "E pedalar sem a mochila de entrega, você gosta?":
             st_npc_rayane "Gosto, se eu puder parar quando quiser. Agora mesmo achei uma paisagem ótima pra não fazer nada."
-        "Qual é seu caminho favorito por aqui?":
+        "Sem pressa, qual caminho você pega pra voltar?":
             st_npc_rayane "O que tem menos gente brigando por espaço. Gosto de voltar com a perna cansada e a cabeça tranquila."
     $ g2_passeio_camera("rayane_orla", 2)
     st_npc_rayane "Da próxima vez, pode perguntar de outra coisa além do celular. Eu tenho até história em que a bateria não acaba."
@@ -563,10 +563,10 @@ label convivencia_italo_cafe:
     st_npc_italo "Saí da aula ainda pensando na discussão, aí bateu a fome. Vou comer antes de voltar a discutir sozinho."
     $ g2_passeio_camera("italo_cafe", 1)
     menu (tipo="conversa"):
-        "Conseguiu chegar a alguma conclusão?":
+        "Chegou em alguma conclusão?":
             st_npc_italo "Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça. Semana que vem eu tento de novo."
             st_npc_italo "Posso pensar um pouco e te responder depois? Se eu tentar falar agora, vou esquecer a pergunta que eu queria fazer."
-        "Escolheu um lanche ou continua discutindo as opções?":
+        "Tá debatendo até com o cardápio agora?":
             st_npc_italo "Fui descoberto! Vou pegar o primeiro que me deu vontade, antes que eu invente outra reunião."
     $ g2_passeio_camera("italo_cafe", 2)
     st_npc_italo "Senta um pouco? Prometo uma conversa que não vale nota."

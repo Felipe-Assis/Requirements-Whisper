@@ -37,7 +37,7 @@ label louca_nunca:
         "{i}[NOME_NPC_ROOMMATE] está encostado na pia, com o celular na mão. Atrás dele, a pilha de louça de verdade.{/i}"
         npc_roommate "Nem olha pra pia. Eu tô treinando."
     menu (tipo="conversa"):
-        "Por que você gosta desse jogo?":
+        "Por que lavar louça no celular é tão melhor?":
             npc_roommate "Porque acaba. A louça daqui não acaba nunca, já reparou?"
             npc_roommate "Em semana de prova eu jogava no ônibus. Chegava em casa e até lavava um prato."
         "Ficar olhando uma rodada":

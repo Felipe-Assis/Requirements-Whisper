@@ -13,10 +13,10 @@ label evolucao_vinicius_lata:
     st_ceo "Ih, me pegou no flagra! Eu guardo toda nota, e nem é pra contabilidade. É mania de família."
     st_ceo "Minha mãe contava as moedas na mesa da cozinha, no fim do mês, e as notas ficavam numa lata de biscoito. Eu achava que toda casa tinha uma."
     menu (tipo="conversa"):
-        "Perguntar se ela já viu o app":
+        "E ela já viu o app?":
             $ add_friendship_point("st_ceo", 1)
             st_ceo "Instalou no primeiro dia! E me ligou pra dizer que faltava um lugar pra anotar o que pode esperar. Eu ri, mas hoje acho que ela tava certa."
-        "Perguntar quanto deu a pizza":
+        "E essa pizza aí, deu quanto?":
             $ add_friendship_point("st_ceo", 1)
             st_ceo "Mais do que eu queria e menos do que eu ia te dizer. Minha mãe ia gostar dessa pergunta, é a primeira coisa que ela pergunta sobre tudo."
     show st_ceo neutral at st_lugar("caixa")

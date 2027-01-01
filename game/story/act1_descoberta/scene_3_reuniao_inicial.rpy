@@ -77,7 +77,7 @@ label scene_3_reuniao_inicial:
     with dissolve
     menu (tipo="conversa"):
         "Você deseja perguntar algo?"
-        "Qual a importância de cada fase para o sucesso do projeto?":
+        "Precisa passar por todas essas fases mesmo?":
             $ add_friendship_point("developer_requirements", 1)
             developer_requirements "Uma depende da outra. Se a gente entende errado no começo, o erro vai passando de fase em fase, e lá na frente dá muito mais trabalho consertar." id scene_3_reuniao_inicial_3e91d59b
             show developer_quality mesa positive at reuniao_meio
@@ -85,7 +85,7 @@ label scene_3_reuniao_inicial:
             developer_quality "Isso, e a equipe tá em todas. Na elicitação, por exemplo, a gente confere o roteiro de entrevista e o formulário dos stakeholders, pra ver se faltou alguma coisa." id scene_3_reuniao_inicial_43090c33
             hide developer_quality
             with dissolve
-        "E se uma etapa não for bem feita, o que pode acontecer?":
+        "Já deu muito problema por pularem uma etapa?":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality mesa serious at reuniao_meio
             with dissolve
@@ -93,7 +93,7 @@ label scene_3_reuniao_inicial:
             developer_requirements "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo." id scene_3_reuniao_inicial_7d844e92
             hide developer_quality
             with dissolve
-        "Vocês usam métodos ágeis ou tradicionais?":
+        "Como vocês organizam essas fases? É com sprint?":
             $ add_friendship_point("developer_management", 1)
             developer_management "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo." id scene_3_reuniao_inicial_1e23a1ad
             developer_requirements "É. Mudar no meio do caminho pode, só não pode virar bagunça." id scene_3_reuniao_inicial_4bca6749
@@ -147,17 +147,17 @@ label scene_3_reuniao_inicial:
     $ cam25_sai()
     menu (tipo="conversa"):
         "Como você responde?"
-        "Prefiro aprender fazendo, mas gosto de pedir dicas.":
+        "Pondo a mão na massa. Mas vou pedir ajuda, hein":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding mesa serious at reuniao_perto
             with dissolve
             developer_coding "Faz bem. Se travar em alguma coisa, me chama e a gente olha o código junto." id scene_3_reuniao_inicial_a3b9d649
             hide developer_coding
             with dissolve
-        "Gosto de observar e anotar tudo antes de tentar.":
+        "Eu gosto de olhar primeiro e ir anotando tudo":
             $ add_friendship_point("developer_requirements", 1)
             developer_requirements "Adoro gente organizada! Nesse começo, anotar tudo ajuda muito." id scene_3_reuniao_inicial_94edb7e6
-        "Posso ajudar no que for preciso!":
+        "Tanto faz. Onde precisarem de mim, eu vou!":
             $ add_friendship_point("developer_test", 1)
             show developer_test mesa confident at reuniao_meio
             with dissolve

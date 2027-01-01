@@ -47,11 +47,11 @@ label evolucao_joseph_renan:
     $ cam25_foco(0.50, 0.30, 1.16, t=1.6)
     developer_coding "Falta a parte que não cabe no modelo."
     menu (tipo="conversa"):
-        "Sugerir que ele diga o que gostou na biblioteca":
+        "Fala pra ele o que você gostou na biblioteca":
             $ joseph_recado = "gostou"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
             developer_coding "Os nomes das funções são ótimos, dá pra ler sem manual. Eu passei dois meses sem dizer uma coisa dessas pra ele. Vou escrever agora."
-        "Sugerir que ele assine só com o próprio nome":
+        "Assina só com o seu nome, sem cargo":
             $ joseph_recado = "nome"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
             developer_coding "Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder pra mim, eu tô ali. Se quiser falar só do defeito, também serve."

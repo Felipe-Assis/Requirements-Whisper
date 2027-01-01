@@ -146,10 +146,10 @@ label im_startup_s5_conversar_st_mobile:
     "{i}Na tela dele, uma pasta chamada “medalhas”. Dentro, doze ícones desenhados à mão: um cofrinho, um foguete, um pão de queijo dourado.{/i}"
     st_mobile "Eu fiz doze medalhas. Doze! Tem até uma pra quem lança o bandejão cinco dias seguidos."
     menu (tipo="conversa"):
-        "Rio junto: o pão de queijo dourado é bom demais.":
+        "Esse pão de queijo dourado é bom demais!":
             show st_mobile neutral at planos_posicao(left_zoom)
             st_mobile "Né? Levei uma tarde nesse pão de queijo! Tem até brilho."
-        "Lembro que as medalhas não morreram, só foram para depois.":
+        "Mas as medalhas não morreram, só ficaram pra depois.":
             show st_mobile thinking at planos_posicao(left_zoom)
             st_mobile "Pra depois, eu sei, eu sei. Eu tava na sala."
     show st_mobile neutral at planos_posicao(left_zoom)

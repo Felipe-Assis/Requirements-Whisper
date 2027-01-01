@@ -64,10 +64,10 @@ label im_saude_s4_conversar_doutora_1:
     $ cam25_sai()
     doutora_1 "Eu prefiro ouvir um 'ainda não sei' do que ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):
-        "Perguntar para que servem os números da pilha":
+        "Esses números aí são de quê?":
             doutora_1 "São da pesquisa do Instituto: recaídas por mês, por faixa de idade e por estágio de motivação."
             doutora_1 "Se um número sai errado aqui, sai errado num artigo. Com o meu nome em cima!"
-        "Comentar que copiar tudo à mão deve tomar muito tempo":
+        "Copiar tudo isso à mão deve levar uma vida":
             doutora_1 "São duas horas toda sexta. No mês, dá oito horas em que eu não atendo ninguém."
             doutora_1 "Por isso eu pedi a integração. Pode parecer capricho, mas enquanto eu copio número eu não estou atendendo ninguém."
     show doutora_1 retorno_positive
