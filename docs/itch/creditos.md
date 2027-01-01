@@ -9,7 +9,7 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 3. **"Elastic Vibe"**: o nome do arquivo diz Ziv Moran; a etiqueta diz "Elastic Vibe by Possible Light". Os créditos usam o nome do arquivo.
 4. **Despertador. Resolvido em 31/12/2026.** O som antigo, sem origem registrada, deu lugar a um bip feito por `tools/audio/despertador.py`. O antigo continua em `game/audio/effects`, fora dos pacotes.
 5. **Higgs Audio v3 e jogo aberto ao público.** A licença permite pesquisa e uso não comercial e exige contrato para uso comercial. A seção III inclui na lista de usos comerciais "any use made available to end users outside Your organization", com a condição de o fim principal ser comercial. O jogo é gratuito e educativo. Mantenha sem preço, anúncio ou doação, e na dúvida escreva para contact@boson.ai antes de publicar.
-6. **Stable Audio 3 Small-SFX.** A licença dos pesos não veio com o modelo; o MIT da pasta vale só para o código. Leia em https://huggingface.co/stabilityai/stable-audio-3-small-sfx e veja se ela pede uma frase de crédito.
+6. **Stable Audio 3 Small-SFX.** Lida em 01/01/2027: a ficha do modelo aponta para a Stability AI Community License (https://stability.ai/community-license-agreement), gratuita abaixo de US$ 1 milhão por ano. O cadastro é pedido para uso comercial; o jogo não tem preço, anúncio nem doação. A frase “Powered by Stability AI” está na tela Sobre, e o aviso, em `game/licencas/NOTICE.txt`. Se o jogo passar a ter receita, faça antes o cadastro.
 
 ## Vozes
 
