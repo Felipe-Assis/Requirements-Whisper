@@ -55,7 +55,7 @@ testsuite evo_publicacao:
         run Jump("st_17_testes_seguranca")
         pause until eval rw_publicacao.em("Fim da Semana 7") is not None
         assert eval st_bug_adiado == (escolha == "Tento resolver por conta própria")
-        assert eval rw_publicacao.em("Ainda tem gente online") is False and rw_publicacao.em("Fim da Semana 7") is True
+        assert eval rw_publicacao.em("Na faculdade, você estudou a LGPD") is False and rw_publicacao.em("Fim da Semana 7") is True
 
     testcase granago_no_ar:
         parameter (conta, trecho) = [(True, "Às 16h, a loja do Google aprova"), (False, "Davi termina o ajuste no fim da tarde")]
@@ -71,8 +71,8 @@ testsuite evo_publicacao:
         $ rw_publicacao.preparar("saude", 8, lambda: rw_fase_produto("saude", 8)["desde"] == 8)
         $ autopiloto.ligar("saude", "primeira", mapa="pular")
         run Jump("scene_20_deploy_final")
-        pause until eval rw_publicacao.em_volta("Deploy realizado com sucesso")
-        assert eval rw_publicacao.em_volta("Deploy realizado com sucesso") == (False, True)
+        pause until eval rw_publicacao.em_volta("O ByeByeFumo está no ar")
+        assert eval rw_publicacao.em_volta("O ByeByeFumo está no ar") == (False, True)
 
     testcase compasso_no_ar:
         parameter acordo = ["investigar_agora", ""]
@@ -89,7 +89,7 @@ testsuite evo_publicacao:
         parameter (rota, semana, cena, trecho) = [
             ("startup", 7, "st_17_testes_seguranca", "Davi envia a 1.0 para as lojas"),
             ("startup", 8, "st_18_lancamento", "Às 16h, a loja do Google aprova"),
-            ("saude", 8, "scene_20_deploy_final", "Deploy realizado com sucesso"),
+            ("saude", 8, "scene_20_deploy_final", "O ByeByeFumo está no ar"),
             ("corporativo", 8, "co_18_implantacao_avaliacao", "às 3h52, o Compasso é ligado")]
         python:
             st_d17_exclusao = True

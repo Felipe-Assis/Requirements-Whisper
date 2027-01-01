@@ -56,11 +56,18 @@ init python:
         semana, dia = cel_semana(), cel_dia_atual()
         return semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1] if dia == "livre" else dia
 
+    def chamada_dia(cid):
+        """(semana, dia) de uma das CHAMADAS nesta partida; None se ela não está prevista."""
+        chamada = CHAMADAS[cid]
+        if chamada["rota"] not in (None, current_route()):
+            return None
+        return chamada["dia"]() if callable(chamada["dia"]) else chamada["dia"]
+
     def ligacao_dia_ocupado(lid):
         """Se hoje é de outra pessoa: já ligou, ainda vai ligar ou tem encontro marcado. Continuar a própria ligação pode."""
         hoje = ligacao_hoje()
-        encontro = store.encontro_marcado
-        if encontro and (encontro["semana"], encontro["hora"].split("_")[0]) == hoje:
+        # Entre o tempo livre e o fim de semana a história não diz o dia: pode ser o mesmo da última ligação.
+        if hoje[1] is None or any(chamada_dia(c) == hoje for c in CHAMADAS):
             return True
         rota = route_contact_ids()
         if any(l != lid and ligacao_falta(l) and (LIGACOES[l]["cid"] in rota or LIGACOES[l]["cid"] == "npc_roommate")

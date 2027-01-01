@@ -173,6 +173,11 @@ init 1 python:
         return (semana in (5, 6) and ligacao_dia_livre(semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1]) and "pedido" not in getattr(store, "gente_copa", {}) and gente_na_copa()
                 and favor_historia_valor("copa_aterro", "convite") != "recusado")
 
+    def gente_copa_dia():
+        """(semana, dia) em que Tomás deve ligar, enquanto ele ainda não ligou."""
+        semana = chat_semana_contexto()
+        return (semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1]) if gente_copa_pode_pedir(semana) else None
+
     def gente_pode_convidar(cid):
         rota = GENTE_CONVIDAVEIS.get(cid)
         if (rota is None or rota not in ("", current_route()) or not gente_no_jogo() or gente_copa.get("feito")
