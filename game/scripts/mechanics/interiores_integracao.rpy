@@ -39,7 +39,7 @@ screen interior_observar(evidencia):
         focus_mask True
         hovered SetScreenVariable("foco", True)
         unhovered SetScreenVariable("foco", False)
-        alt (_("Examinar {nome}").format(nome=dado["nome"]))
+        alt (__("Examinar {nome}").format(nome=__(dado["nome"])))
         action SetScreenVariable("aberto", True)
     if foco and not aberto:
         frame:

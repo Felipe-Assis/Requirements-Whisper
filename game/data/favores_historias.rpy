@@ -231,7 +231,7 @@ init python:
         escolhas = favor_estado(favor_id).get("escolhas", {})
         if favor_id == "mostra":
             formato = {"mesa": _("o semicírculo em volta da mesa"), "seta": _("a seta grande"), "dupla": _("os dois lugares de fala")}.get(escolhas.get("formato"), _("a composição apresentada"))
-            return _("No mural da Maré dá para ver {formato} e os créditos do grupo. Ainda falta decidir se dá para fazer a devolução em outra sala.").format(formato=formato)
+            return __("No mural da Maré dá para ver {formato} e os créditos do grupo. Ainda falta decidir se dá para fazer a devolução em outra sala.").format(formato=__(formato))
         if favor_id == "prova":
             return _("Helena conservou sua primeira resposta ao lado dos comentários. A optativa terminou sem substituir a avaliação do estágio.")
         if favor_id == "concurso_joice":

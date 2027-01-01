@@ -170,7 +170,7 @@ screen st_fluxo_notebook(fase="rastro"):
                         else:
                             $ resultados = [(sid, rot, st_fluxo_simular(rodada_de, sid)) for sid, rot in ST_FLUXO_SITUACOES]
                             $ passou_tudo = all(res[0] for _sid, _rot, res in resultados)
-                            text (_("Resultado de “{c}”: {n} de 3 passaram.").format(c=dict(ST_FLUXO_CORRECOES)[rodada_de], n=sum(1 for _s, _r, res in resultados if res[0]))) style "st_app_texto" size tam id "st_fluxo_placar"
+                            text (__("Resultado de “{c}”: {n} de 3 passaram.").format(c=__(dict(ST_FLUXO_CORRECOES)[rodada_de]), n=sum(1 for _s, _r, res in resultados if res[0]))) style "st_app_texto" size tam id "st_fluxo_placar"
                             for sid, rot, res in resultados:
                                 frame:
                                     style "miudo_cartao"
@@ -179,7 +179,7 @@ screen st_fluxo_notebook(fase="rastro"):
                                     vbox:
                                         spacing 4
                                         text ((_("Passou") if res[0] else _("Falhou")) + " · " + rot) style "st_app_texto" size tam bold True id ("st_fluxo_sit_" + sid)
-                                        text (_("Total: {o} (esperado {e}). ").format(o=st_gastos_dinheiro(res[1]), e=st_gastos_dinheiro(res[2])) + res[3]) style "miudo_meta" size (tam - 4)
+                                        text (__("Total: {o} (esperado {e}). ").format(o=st_gastos_dinheiro(res[1]), e=st_gastos_dinheiro(res[2])) + __(res[3])) style "miudo_meta" size (tam - 4)
             hbox:
                 xfill True
                 use st_fluxo_botao(_("Sair da bancada"), Return(False), wid="st_fluxo_sair", tam=tam)

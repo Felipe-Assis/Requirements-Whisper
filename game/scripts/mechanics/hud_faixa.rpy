@@ -316,7 +316,7 @@ init 10 python:
             if favor_id in FAVORES:
                 f = FAVORES[favor_id]
                 if evento == "concluido":
-                    autosave_solicitar(_("Favor concluído · {nome}").format(nome=__(f["titulo"])))
+                    autosave_solicitar(__("Favor concluído · {nome}").format(nome=__(f["titulo"])))
                 hud_avisar({"tipo": "conquista", "rotulo": _("Favor aceito") if evento == "aceito" else _("Favor concluído"),
                             "titulo": "", "nome": __(f["titulo"]), "icone": f["icone"],
                             "cor": HUD_FAVOR_CORES.get(favor_id, "#44505c")})
@@ -330,7 +330,7 @@ init 10 python:
         if evento == "recebido":
             aviso = {"tipo": "entrada", "titulo": _("Na mochila"), "voo": img is not None}
         elif evento == "emprestado":
-            detalhe = _("Devolver até a semana {n}").format(n=registro.get("prazo")) if registro.get("prazo") else ""
+            detalhe = __("Devolver até a semana {n}").format(n=registro.get("prazo")) if registro.get("prazo") else ""
             aviso = {"tipo": "emprestimo", "titulo": _("Emprestado"), "detalhe": detalhe, "voo": img is not None}
         elif evento == "devolvido":
             aviso = {"tipo": "saida", "titulo": _("Devolvido"), "voo": False}
@@ -364,8 +364,8 @@ init 10 python:
         for limite in (5, 10):
             if pessoas >= limite:
                 marcos.append({"id": "marco_pessoas_%d" % limite,
-                               "title": _("{n} pessoas conhecidas").format(n=limite),
-                               "desc": _("Contatos que você realmente conheceu nesta partida.")})
+                               "title": __("{n} pessoas conhecidas").format(n=limite),
+                               "desc": __("Contatos que você realmente conheceu nesta partida.")})
         return marcos
 
     def _hud_cartao_projeto(c):
@@ -434,7 +434,7 @@ init 10 python:
         if not novos:
             return
         store.hud_conquistas_vistas = store.hud_conquistas_vistas | set(c["id"] for c in novos)
-        autosave_solicitar(_("Conquista · {nome}").format(nome=__(novos[0]["title"])))
+        autosave_solicitar(__("Conquista · {nome}").format(nome=__(novos[0]["title"])))
         na_fila = set(a.get("conquista_id") for a in hud_fila.itens)
         for c in novos:
             if c["id"] in na_fila:
@@ -497,7 +497,7 @@ screen hud_local():
                     yalign 0.5
                     spacing 2
                     text hud_curto(local["nome"]) style "hud_texto" size hud_tam(21)
-                    text (_("Semana {n}").format(n=local["semana"]) + (" · " + hud_curto(local["lugar"], 30) if local["lugar"] else "")):
+                    text (__("Semana {n}").format(n=local["semana"]) + (" · " + hud_curto(local["lugar"], 30) if local["lugar"] else "")):
                         style "hud_dica" size hud_tam(17)
 
 screen hud_mensagens():
@@ -509,7 +509,7 @@ screen hud_mensagens():
         idle_background Solid("#0f1a22d9")
         hover_background Solid("#29505ce6")
         action Show("notebook_registros")
-        alt (_("Notebook, {n} mensagens novas").format(n=novas) if novas else _("Notebook, sem mensagens novas"))
+        alt (__("Notebook, {n} mensagens novas").format(n=novas) if novas else __("Notebook, sem mensagens novas"))
         # Conjunto dos sprites reais da mochila: notebook atrás, celular por cima em leve diagonal.
         fixed:
             xysize (78, 66)
@@ -633,7 +633,7 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
                         text a["delta"] style "hud_texto" color cor size hud_tam(20) bold True
                     if a["nome"]:
                         text a["nome"] style "hud_texto" size hud_tam(18)
-                    text _("{a} → {d} de 10").format(a=a["antes"], d=a["depois"]) style "hud_dica" size hud_tam(16)
+                    text __("{a} → {d} de 10").format(a=a["antes"], d=a["depois"]) style "hud_dica" size hud_tam(16)
                 elif tipo == "texto":
                     null height 8
                     text a["nome"] style "hud_texto" size hud_tam(19)
@@ -648,7 +648,7 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
                     if a.get("laco"):
                         text _("Chegou a 10 de 10: laço firme") style "hud_dica" size hud_tam(16) bold True
                     else:
-                        text _("Total {t} de 10").format(t=a["total"]) style "hud_dica" size hud_tam(16)
+                        text __("Total {t} de 10").format(t=a["total"]) style "hud_dica" size hud_tam(16)
                 else:
                     text (sinal + " " + __(a["titulo"])) style "hud_texto" color cor size hud_tam(18) bold True prefer_emoji False
                     text hud_curto(a["nome"]) style "hud_texto" size hud_tam(21)
@@ -671,7 +671,7 @@ screen hud_conquista_splash(a, w=HUD_COLUNA_W):
                 yalign 0.5
                 spacing 4
                 xsize (w - 108)
-                text (__(a["rotulo"]) if a.get("rotulo") else _("Conquista · {origem}").format(origem=__(a["titulo"]))) style "hud_dica" size hud_tam(17)
+                text (__(a["rotulo"]) if a.get("rotulo") else __("Conquista · {origem}").format(origem=__(a["titulo"]))) style "hud_dica" size hud_tam(17)
                 text a["nome"] style "hud_texto" size hud_tam(23) bold True
 
 screen hud_avisos():

@@ -135,9 +135,9 @@ init python:
         documentos = []
         for semana, memoria in sorted(getattr(store, "joice_previas", {}).get(rota, {}).items()):
             origem = _("Bancada atual no momento da conversa") if memoria["origem"] == "bancada" else _("Cópia demonstrada")
-            corpo = _("{origem} · revisão {revisao}\n\n{comentario}\n\nA conversa não executou testes nem alterou a bancada ou a entrega.").format(
-                origem=origem, revisao=memoria["revisao"], comentario=memoria["comentario"])
+            corpo = __("{origem} · revisão {revisao}\n\n{comentario}\n\nA conversa não executou testes nem alterou a bancada ou a entrega.").format(
+                origem=__(origem), revisao=memoria["revisao"], comentario=__(memoria["comentario"]))
             documentos.append({"id": "joice_previa_%s_%s" % (rota, semana),
-                "titulo": _("Conversa sobre a interface · semana {n}").format(n=semana),
-                "origem": NOME_JOICE, "estado": _("Prévia compartilhada"), "corpo": corpo})
+                "titulo": __("Conversa sobre a interface · semana {n}").format(n=semana),
+                "origem": NOME_JOICE, "estado": __("Prévia compartilhada"), "corpo": corpo})
         return documentos

@@ -152,7 +152,7 @@ screen music_player(origem=None):
                 vbox:
                     xsize lista_w
                     spacing 14
-                    text (_("Músicas encontradas nesta partida ({n})").format(n=len(faixas))) style "nb_secao" size tam substitute False
+                    text (__("Músicas encontradas nesta partida ({n})").format(n=len(faixas))) style "nb_secao" size tam substitute False
                     viewport:
                         id "player_lista"
                         ysize (560 if maior or pequeno else 640)
