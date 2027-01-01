@@ -322,12 +322,16 @@ testsuite figurinos:
         advance until eval rw_figurino_visivel(rw_figurino_caso)
         assert eval rw_figurino_visivel(rw_figurino_caso)
         if eval indice == 19:
-            advance until screen "choice"
-            click "Deixar a troca de contato para outra ocasião"
             advance until eval renpy.showing(("npc_roommate", "retorno_thinking"))
             assert eval renpy.showing(("npc_roommate", "retorno_thinking"))
             advance until eval renpy.showing(("npc_roommate", "retorno_positive"))
             assert eval renpy.showing(("npc_roommate", "retorno_positive"))
+            advance until screen "choice"
+            click "Fael"
+            pause until not screen "choice"
+            advance until screen "choice"
+            assert eval NOME_NPC_ROOMMATE == "Fael"
+            click "Deixar a troca de contato para outra ocasião"
 
 # Só produz capturas quando chamada explicitamente. Destino vem de rw_insp.cap.
 testsuite inspecao_figurinos:
