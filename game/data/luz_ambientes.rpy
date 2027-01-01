@@ -154,7 +154,7 @@ init 890 python:
         rw_claridade((345, 602, 765, 298), (.095, .059, .028)))
     rw_luz_local("cozinha_noite_mesa", "bg/profundidade/cozinha_noite_mesa.webp",
         rw_claridade((205, 138, 391, 310), (.15, .096, .052)),
-        rw_claridade((350, 470, 860, 410), (.074, .046, .018)))
+        rw_claridade((350, 430, 900, 430), (.17, .107, .044)))
     rw_luz_local("favor_republica_cozinha_noite", "favores/bg/republica_cozinha_noite.png",
         rw_claridade((314, 125, 440, 359), (.167, .098, .042)),
         rw_claridade((450, 570, 745, 330), (.066, .040, .016)))
@@ -180,9 +180,35 @@ init 890 python:
     rw_luz_local("escritorio_noite_bancada", "bg/profundidade/escritorio_noite_bancada.webp",
         rw_claridade((725, 512, 305, 90), (.18, .105, .046)))
     rw_luz_local("compasso_escritorio_janela_noite", "planos/compasso_janela_noite_fundo.webp",
-        rw_claridade((0, 280, 670, 289), (.023, .045, .08)))
+        rw_claridade((0, 280, 670, 289), (.056, .11, .195)))
     rw_luz_local("compasso_escritorio_telas_noite", "planos/compasso_telas_noite_fundo.webp",
         rw_claridade((455, 202, 741, 291), (.025, .049, .097)))
+
+    # Com a tela apagada, só os balizadores iluminam o corredor e o lambri. A fala cobre os dois de baixo.
+    for _nome, _arte in (("favor_cine_sala_escura favor_cine_sala_escura_noite", "cine_sala_escura"),
+            ("favor_cine_sala_escura_publico", "cine_sala_escura_publico")):
+        rw_luz_local(_nome, "favores/bg/%s.png" % _arte,
+            rw_claridade((1040, 270, 560, 560), (.205, .103, .049)),
+            rw_claridade((1290, 270, 310, 440), (.10, .052, .024)))
+    # No contraplano se vê a luz do projetor no visor da cabine.
+    rw_luz_local("favor_cine_plateia_g3", "planos/g3/cine_plateia_fundo.webp",
+        rw_claridade((790, 60, 440, 270), (.19, .15, .085)),
+        rw_claridade((1200, 370, 400, 360), (.19, .095, .046)))
+    rw_luz_local("favor_cine_cabine_g3", "planos/g3/cine_cabine_fundo.webp",
+        rw_claridade((640, 320, 420, 300), (.19, .115, .05)),
+        rw_claridade((0, 330, 210, 190), (.085, .12, .17)),
+        rw_claridade((0, 50, 260, 280), (.15, .085, .042)))
+    rw_luz_local("favor_galeria_balcao_g3", "planos/g3/galeria_balcao_fundo.webp",
+        rw_claridade((120, 420, 1300, 240), (.205, .17, .11)),
+        rw_claridade((1130, 60, 270, 320), (.19, .165, .115)))
+    rw_luz_local("favor_galeria_balcao_g3_noite", "planos/g3/galeria_balcao_fundo_noite.webp",
+        rw_claridade((120, 420, 1300, 240), (.21, .134, .058)),
+        rw_claridade((1130, 60, 270, 320), (.19, .13, .065)))
+    # O monitor bate na parede atrás de quem atende; o basculante fosco só clareia.
+    rw_luz_local("saude_atendimento_noite", "evolucao/interiores/saude_atendimento_noite.png",
+        rw_claridade((780, 270, 520, 330), (.08, .135, .19)),
+        rw_claridade((1190, 90, 410, 170), (.08, .12, .19)),
+        rw_claridade((130, 540, 800, 260), (.14, .15, .15)))
 
     # No saguão o sol entra pela fachada e a luz da cabine bate no piso polido.
     rw_luz_local("transicao_elevador", "bg/transicao_elevador.png",
