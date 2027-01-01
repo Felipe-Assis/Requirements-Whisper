@@ -106,6 +106,15 @@ testsuite joice_tintas:
     testcase quando_cabe:
         $ rw_tintas.teste_quando_cabe()
 
+    testcase edson_guarda_lugar_na_oito:
+        # Na sexta da semana 8, a mensagem de Edson chega mais tarde e sem perguntar se cabe.
+        $ rw_tintas.base(pontos=4)
+        $ chosen_job, agenda_semana_atual, im_semana_atual, rw_conversas = "corporativo", 8, 8, {}
+        $ im_fim = (18, 0)
+        assert eval tintas_na_sexta(8)
+        $ recados_entregar("jogos_joice")
+        assert eval tintas_pode() and recados_cabe() and not tintas_na_sexta(8)
+
     testcase misturas:
         $ rw_tintas.teste_misturas()
 
