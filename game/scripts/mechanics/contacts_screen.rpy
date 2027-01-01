@@ -5,7 +5,7 @@ default selected_contact_description = ""
 define CEL_RECADOS = {
     "joice": (_("na mesa do campus, com o caderno"), _("cortando molde"), _("caçando botão verde"),
               _("passando desenho a limpo"), _("esperando a chuva dar uma trégua"), _("com desenho espalhado pela casa"),
-              _("desenhando na sombra"), _("arrumando a mesa de costura")),
+              _("terminando mais um desenho"), _("arrumando a mesa de costura")),
     "npc_roommate": (_("fazendo café"), _("na planilha"), _("lavando a louça, juro"), _("de pijama até tarde"),
                      _("procurando a chave"), _("fugindo da pia"), _("estudando para a prova"), _("fazendo café de novo")),
     "developer_requirements": (_("relendo as perguntas da entrevista"), _("marcando o que ficou pendente"),

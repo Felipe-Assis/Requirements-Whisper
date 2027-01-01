@@ -47,8 +47,6 @@ label encontro_antes_do_fim:
     $ renpy.dynamic("ef_antes")
     $ ef_antes = len(encontros_feitos)
     $ joice_pontos_acertar()
-    if tintas_pode():
-        call joice_tintas from _joice_tintas_fim
     if encontro_situacao() == "pode":
         call encontro_oferecer(ultima=True) from _encontro_oferecer_fim
     if encontro_marcado:

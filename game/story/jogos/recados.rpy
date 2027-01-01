@@ -14,13 +14,13 @@ label jogos_fim_de_semana(semana, manha=None):
     $ jogos_recado = jogos_recado_da_semana(semana, manha)
     if not jogos_recado:
         return
-    # O dia e a hora valem só aqui. No Papo, a mensagem fica sem hora.
+    # O dia e a hora valem só aqui. Seu Ivo e Joana escrevem cedo, sem a história dizer a hora: no Papo, ficam sem ela.
     if jogos_recado in ("jogos_recado_ivo", "jogos_recado_joana"):
         $ cena_dia(cozinha_manha_seguinte() if semana == 7 else "sabado")
         $ cena_hora(8, 30)
+        $ papo_sem_hora = True
     $ jogos_relogio = show_clock
     $ show_clock = False
-    $ papo_sem_hora = True
     $ cam25_corta()
     call expression jogos_recado from _jogos_recado_cena
     scene black

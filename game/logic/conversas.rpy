@@ -1,7 +1,7 @@
 # A chave da conversa é o contato ou o grupo. O ID da entrega é local à conversa.
 default rw_conversas = {}
 default rw_conversas_lidas = set()
-# Na virada da semana o relógio ainda marca a cena anterior: a mensagem fica sem hora no Papo.
+# Ligado quando a história não diz a hora da mensagem (jogos_fim_de_semana).
 default papo_sem_hora = False
 
 init python:

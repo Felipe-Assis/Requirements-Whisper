@@ -297,10 +297,10 @@ testsuite evo_tempo:
             ("startup", 1, None, ()), ("corporativo", 2, "namoro", (("chega:namoro_bom_dia", "domingo", 420),)),
             ("startup", 3, "domingo_manha", ()), ("startup", 4, "convite", ()), ("startup", 4, "namoro", ()),
             ("corporativo", 5, "domingo_manha", (("chega:rafa_formula", "domingo", 1360),)), ("startup", 5, "convite", (("chega:joice_tintas1", "sexta", 1030),)),
-            ("startup", 6, "sabado_noite", ()), ("saude", 6, "domingo_manha", ()),
+            ("startup", 6, "sabado_noite", ()), ("startup", 6, None, (("chega:jogos_davi", "domingo", 1260),)), ("saude", 6, "domingo_manha", ()),
             ("startup", 7, "sabado_noite", (("chega:namoro_apoio", "sabado", 1410),)),
             ("saude", 7, "domingo_manha", (("chega:namoro_apoio", "domingo", 1340),)),
-            ("corporativo", 7, "namoro", (("chega:namoro_apoio", "sabado", 1360),)), ("saude", 5, None, (("Baixei um jogo de pombo", "sabado", 510),))]
+            ("corporativo", 7, "namoro", (("chega:namoro_apoio", "sabado", 1360), ("chega:jogos_joice", "domingo", 1260))), ("saude", 5, None, (("Baixei um jogo de pombo", "sabado", 510),))]
         $ rw_lig_preparar(caso[0], caso[1])
         $ joice_projetos, amizade_joice, tintas_feita, tintas_convites, tintas_cor = {}, 10 if caso[2] else 0, False, 0, None
         $ namoro_estado, namoro_reacoes_vistas, encontro_avisado, st_sabado = "namoro" if caso[2] == "namoro" else None, [], False, None
@@ -323,6 +323,8 @@ testsuite evo_tempo:
         # Só o expediente em que a equipe repara no namoro fica sem dia.
         assert eval not [l for l in rw_t_vistos if l[0] == caso[1] and l[1] is None and not l[3].startswith("22_um_convite")]
         assert eval not [m for m in caso[3] if not any(m[0] in l[4] and l[1:3] == m[1:] for l in rw_t_vistos)]
+        # No Papo, só Seu Ivo e Joana escrevem sem hora.
+        assert eval {c for c in rw_conversas for m in conversa_mensagens(c) if m["hora"] is None} <= {"saude_npc_ivo", "st_npc_joana"}
         if eval caso[2] in ("convite", "sabado_noite", "domingo_manha"):
             assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
         # O convite da sexta não cancela o sábado de Guto e Danilo.
@@ -366,6 +368,32 @@ testsuite evo_tempo:
         advance until screen "im_resumo" timeout 60
         assert eval not renpy.showing("black") and not renpy.showing("bg " + rw_t_antes)
         screenshot rw_insp.cap("painel_fim_%s_%d" % (rota, semana), False)
+
+    # Quem recusa as tintas e encerra sem sair do lugar: uma oferta só, e o resumo sobre o lugar.
+    testcase recusar_e_encerrar_no_lugar:
+        parameter caso = [("startup", 4, None, False), ("startup", 3, "favor_republica_cozinha", False), ("startup", 3, "favor_republica_cozinha", True)]
+        $ rw_tintas.base()
+        $ chosen_job, persistent.im_pular, rw_conversas, im_semana_atual = caso[0], False, {}, 0
+        run Call("rw_teste_painel", caso[1])
+        advance until screen "im_abertura_cartao" timeout 20
+        if eval caso[3]:
+            $ set_time(17, 10)
+        click id "im_abrir_mapa"
+        if eval caso[3]:
+            advance until screen "choice" timeout 30
+            click "Dizer que hoje não dá"
+        advance until screen "im_mapa" timeout 30
+        $ im_local = caso[2] or im_local
+        $ rw_t_antes = im_local
+        click id "im_encerrar"
+        if eval not caso[3]:
+            advance until screen "choice" timeout 30
+            click "Dizer que hoje não dá"
+        advance until screen "im_resumo" timeout 30
+        assert eval tintas_convites == 1
+        assert eval renpy.showing("bg " + im_poi_bg(rw_t_antes, caso[1])) and not renpy.showing("black")
+        assert eval not renpy.get_screen("conteudos_localidades")
+        screenshot rw_insp.cap("resumo_no_lugar_%s_%d_%s" % (caso[0], caso[1], caso[3]), False)
 
     testcase dias_e_pancadas:
         python:
