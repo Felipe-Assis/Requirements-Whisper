@@ -57,7 +57,7 @@ testsuite colega_jantar:
         screenshot rw_insp.cap("colega_abertura", maior)
         advance until "Sete? Como assim, sete?"
         assert eval renpy.get_say_image_tag() == "favor_lia" and rw_colega_com("favor_lia", "favor_guto")
-        advance until "Era sete! Acabou de subir."
+        advance until "Agora são sete!"
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")
         advance until screen "choice"
         click "Recusar este favor"
