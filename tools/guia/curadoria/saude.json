@@ -119,7 +119,7 @@
         "opcoes": [
           {"texto": "O que mais atrapalha vocês no sistema?", "efeito": "Vem uma lista de reclamações, sem dizer com quem foi nem o que se perdeu. Nathalia nem sabe por onde começar. Emily mostra uma resposta dessas e pergunta o que dá para anotar."},
           {"texto": "Como foi o último atendimento que ele atrapalhou?", "efeito": "Nathalia conta do histórico perdido e Michelle dos dados alterados sem registro; é o melhor caminho."},
-          {"texto": "Que função ajudaria mais no atendimento?", "efeito": "Michelle já responde com a solução, um relatório em PDF, e o problema continua sem nome."}
+          {"texto": "Que função nova ajudaria mais no atendimento de vocês?", "efeito": "Michelle já responde com a solução, um relatório em PDF, e o problema continua sem nome."}
         ]
       },
       "cobre": []
