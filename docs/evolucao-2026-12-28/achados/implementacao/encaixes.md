@@ -413,3 +413,4 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **Acabamento das cenas** (voto de 31/12, 21h35): `evo/ar-ladeira` (Opus) e `evo/acabamento` (Astra), a partir de `evo/costura-cena`. Página de antes e depois em movimento no fim.
 - [ ] **Auditoria independente** (voto de 31/12, 21h55): visual (Opus) e história, sistemas e junções (Astra), sobre `evo/junta`. Repetir na versão final.
 - [ ] **Mesmo lugar, mesmos efeitos em todos os planos:** sala dos servidores sem luz piscando no plano da Neide. Com `evo/acabamento`, com guarda em teste.
+- [ ] **Piso de acabamento em todas as cenas** (voto de 31/12, 22h05): tabela por fundo do que a arte mostra e do que se mexe, com teste que reprova a cena abaixo do piso. Com `evo/acabamento`; a ladeira segue em `evo/ar-ladeira`.

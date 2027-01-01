@@ -861,3 +861,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Varal balançando ocasionalemnte com o vento, etc, seja criativo nesses pequenos ajustes que passam um cuidado e carinho com a composicao das cenas, mantendo a essencia mais tornando mais detalhada e cuidada
 
 **Fixado.** Além do movimento de fundo, cada lugar importante ganha de um a três acontecimentos pequenos e raros, próprios dele, sem virar ciclo. A essência e a composição ficam.
+
+### O mesmo cuidado em todas as cenas (31/12, 22h05)
+
+> mas essas diretrizes precisam ser consistentes e ter nas outras cenas tambem, caso contrario nao passa no teste de consistencia e uma fica mais detalhada do q a outra, lembre-se. pequenos movimentos, alguma fumaça, iluminação, céu, vento, transicao, mar, reflexo, etc
+
+**Fixado.** O acabamento vale para todas as cenas, não só para a ladeira e os lugares mais vistos. O que a arte mostra, se mexe: céu, folha, pano, fumaça, luz, água e reflexo. Cena abaixo do piso reprova no teste de consistência.
