@@ -89,3 +89,5 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h56 | `colega_jantar` explicado: o teste procurava frase antiga, já corrigida nos dois lados | fechado |
 | 01/01, 0h56 | `compatibilidade_continuidade` exige saves preparados na versão antiga e vem desligado por padrão; saves antigos não precisam funcionar | fora do lote, não é defeito |
 | 01/01, 0h56 | `revisao_percursos` (lote 27) caiu na preparação com "Possible infinite loop", com o processador em 100% | repetir sozinho; causa não confirmada |
+| 01/01, 1h15 | `revisao_percursos` **passou** no lote 26 (`c2a77492`): 23 casos em 51 min; 18 de 18 lugares, 22 de 22 favores e 8 de 8 condicionais alcançados | repetir na versão final; lote 26 completo, 15 de 15 |
+| 01/01, 1h15 | `evo_celular` falha só na altura das respostas da Tainá: a tela está certa, o limite do teste supunha uma linha | com `evo/perguntas` |
