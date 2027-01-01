@@ -170,7 +170,6 @@ class WebPackageTest(unittest.TestCase):
 
 
 class SoundTest(unittest.TestCase):
-    @unittest.skipUnless(importlib.util.find_spec('soundfile'), 'Precisa do soundfile; veja docs/itch-release.md.')
     @unittest.skipUnless(shutil.which('node'), 'o carregador roda em JavaScript')
     def test_resumed_download_never_joins_different_files(self):
         from web_retoma import CARREGADOR
@@ -210,6 +209,7 @@ class SoundTest(unittest.TestCase):
                 self.assertEqual('', saida.stderr)
                 self.assertEqual([arquivo, pedidos], json.loads(saida.stdout))
 
+    @unittest.skipUnless(importlib.util.find_spec('soundfile'), 'Precisa do soundfile; veja docs/itch-release.md.')
     def test_sounds_keep_name_rate_channels_and_length(self):
         import soundfile
         with tempfile.TemporaryDirectory() as directory:
