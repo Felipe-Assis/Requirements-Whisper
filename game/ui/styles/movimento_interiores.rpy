@@ -348,8 +348,9 @@ init python:
         "corre": """
             float a = fract(u_rw_tempo / u_rw_feixe.w), b = fract(a + 0.5), k = smoothstep(0.0, 1.0, abs(2.0 * a - 1.0)), v = u_rw_feixe.z * u_rw_feixe.w;
             vec2 q = p - u_rw_feixe.xy, tela = vec2(1600.0, 900.0);
-            // Lida sempre para o lado da fuga: o ponto nunca cai fora da arte.
-            vec3 c = mix(texture2D(tex0, (u_rw_feixe.xy + q * exp(-v * a)) / tela).rgb, texture2D(tex0, (u_rw_feixe.xy + q * exp(-v * b)) / tela).rgb, k);
+            // Lida sempre para o lado da fuga. Com a fuga à esquerda da arte (metrô à noite), a rua se espelha na borda.
+            vec2 ua = (u_rw_feixe.xy + q * exp(-v * a)) / tela, ub = (u_rw_feixe.xy + q * exp(-v * b)) / tela;
+            vec3 c = mix(texture2D(tex0, vec2(abs(ua.x), ua.y)).rgb, texture2D(tex0, vec2(abs(ub.x), ub.y)).rgb, k);
             gl_FragColor = vec4(c, 1.0) * texture2D(tex1, p / tela).b;""",
         # As manchas de sol andam com a copa. tex0 = a própria imagem; tex1 = claridade do sol e onde ela vale.
         "sol": """

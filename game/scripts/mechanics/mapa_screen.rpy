@@ -400,6 +400,8 @@ init python:
     def im_transicao_viva(desl):
         """O mesmo quadro com a vida do lugar (data/vida_viagens.rpy). A câmera é a da viagem, e não a do plano da cidade."""
         fixo, img = im_transicao_fundo(desl), desl.get("imagem") or ""
+        if not renpy.loadable(img):
+            return fixo
         pid = img[len("images/cidade/"):-len(".webp")] if img.startswith("images/cidade/") else None
         if pid not in CIDADE_PLANOS:
             chave = "viagem/" + img[len("images/"):]

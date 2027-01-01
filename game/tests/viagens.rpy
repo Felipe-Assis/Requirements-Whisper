@@ -168,6 +168,20 @@ testsuite viagens:
         keysym "K_RETURN"
         pause until "Fim da viagem."
 
+    testcase sem_arquivo_fica_o_mapa:
+        # A imagem que falta não pode voltar pela arte da cidade nem pelas texturas do movimento.
+        parameter imagem = ["images/cidade/campus_manha.webp", "images/bg/transicao_campus.png"]
+        python hide:
+            existe = renpy.loadable
+            renpy.loadable = lambda nome, *a, **k: nome != store.imagem and existe(nome, *a, **k)
+            try:
+                store.rw_vi_falta = im_transicao_viva({"imagem": store.imagem})
+                store.rw_vi_mapa = im_transicao_fundo({"imagem": None})
+            finally:
+                renpy.loadable = existe
+        assert eval type(rw_vi_falta) is type(rw_vi_mapa) and not isinstance(rw_vi_falta, RwVivo)
+        assert eval rw_vi_falta == rw_vi_mapa
+
     testcase sem_movimento_fica_a_mesma_imagem:
         parameter modo = [(2, False), (0, True)]
         parameter numero = [0, 4, 13, 18, 20, 29, 42]
