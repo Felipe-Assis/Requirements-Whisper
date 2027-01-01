@@ -57,7 +57,7 @@ label ligacao_rafa_s5:
         "Ir até a janela":
             $ cam25_foco(0.62, 0.34, 1.14, t=2.0)
             "{i}Do outro lado da rua, [NOME_NPC_ROOMMATE] está encostado no balcão da padaria, com um telefone de fio no ouvido. Ele levanta o saco de pão.{/i}"
-            npc_roommate "(telefone) Tá me vendo? Sou eu, o do pão. Saí sem a chave e sem o celular, os dois." id lig_rafa_03
+            npc_roommate "(telefone) Tá me vendo? Sou eu, o cara do pão. Saí sem a chave e sem o celular, os dois." id lig_rafa_03
             $ cam25_sai()
         "\"Já tô descendo.\"":
             npc_roommate "(telefone) Já? Você nem perguntou nada! E se fosse golpe? Não, desce, desce, que o pão tá esfriando." id lig_rafa_04
@@ -104,7 +104,7 @@ label ligacao_lorena_s4:
     menu (tipo="conversa"):
         "A música está mais alta do que ela."
         "\"O quê?\"":
-            st_qualidade "(telefone) Gelo! Ge-lo! O da cozinha!" id lig_lorena_02
+            st_qualidade "(telefone) Gelo! Geeelo! O da cozinha!" id lig_lorena_02
         "\"Quanto gelo?\"":
             st_qualidade "(telefone) Não tô ouvindo nada! Se você ouviu, traz!" id lig_lorena_03
         "\"Já tô subindo.\"":
@@ -218,7 +218,7 @@ label ligacao_vinicius_s7:
         "\"[NOME_ST_CEO], você ligou errado.\"":
             # Quem avisa logo só ouviu a parte da comida: a filmagem fica de fora na despedida.
             $ ligacoes["vinicius_s7"] = "avisou"
-            st_ceo "(telefone) Errado como, mãe? Pera aí, deixa eu ver pra quem eu... Ai, meu Deus. Eu te chamei de mãe, né?" id lig_vinicius_02
+            st_ceo "(telefone) Errado como, mãe? Peraí, deixa eu ver pra quem eu... Ai, meu Deus. Eu te chamei de mãe, né?" id lig_vinicius_02
         "Deixar ele falar":
             st_ceo "(telefone) Não é piquenique, mãe, é uma apresentação. Eu guardei lugar na frente pra você, no corredor." id lig_vinicius_03
             st_ceo "(telefone) E se for filmar, vira o celular de lado. De lado, mãe. Na formatura eu fiquei parecendo uma porta." id lig_vinicius_04

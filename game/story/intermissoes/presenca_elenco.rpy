@@ -53,8 +53,8 @@ label presenca_elenco_conversa(semana):
         developer_test "Meu caderno tá cheio de seta. Toda vez que eu escrevo ‘funciona’, preciso voltar e perguntar: funciona como?"
         $ papo_guardar(pe_cid, "presenca_developer_test:1")
         menu (tipo="conversa"):
-            "eu também fico com medo de perguntar o óbvio":
-                $ papo_responder(pe_cid, "presenca_developer_test:2", _("eu também fico com medo de perguntar o óbvio"))
+            "às vezes eu fico com medo de perguntar o óbvio. vc não?":
+                $ papo_responder(pe_cid, "presenca_developer_test:2", _("às vezes eu fico com medo de perguntar o óbvio. vc não?"))
                 developer_test "Eu ainda fico. Mas, quando eu pergunto, quase sempre tem mais alguém querendo saber"
                 $ papo_guardar(pe_cid, "presenca_developer_test:3")
             "segunda eu levo um exemplo do que aconteceu":

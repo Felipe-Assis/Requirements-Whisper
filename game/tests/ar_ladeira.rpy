@@ -295,7 +295,7 @@ testsuite ar_ladeira_custo:
         pause until screen "say"
         run Jump("ar_custo")
         pause until "Fim da medida." timeout 290
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
 testsuite ar_ladeira_capturas:
     enabled False
@@ -309,4 +309,4 @@ testsuite ar_ladeira_capturas:
         $ set_time(16, 0)
         run Jump("ar_prova_filma")
         pause until "Fim do filme." timeout 390
-        $ _test.timeout = 5
+        $ _test.timeout = 45

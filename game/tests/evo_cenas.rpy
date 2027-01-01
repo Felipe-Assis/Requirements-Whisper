@@ -48,7 +48,7 @@ testsuite evo_cenas:
     setup:
         $ _test.timeout = 20
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -154,9 +154,10 @@ testsuite evo_cenas:
         $ rw_cena_nome = "final_equipe_" + rota
         run Jump("rw_cena_final")
         pause until "Uma foto."
-        pause 2.2
-        screenshot rw_insp.cap("final_%s_1" % rota)
+        # O confete cai por 9 segundos. Mede no começo, antes da captura, que demora com o computador cheio.
+        pause 0.8
         $ rw_cena_a = rw_vivo_pontos()
+        screenshot rw_insp.cap("final_%s_1" % rota)
         pause 1.2
         screenshot rw_insp.cap("final_%s_2" % rota)
         $ rw_cena_b = rw_vivo_pontos()

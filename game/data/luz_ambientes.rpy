@@ -163,7 +163,9 @@ init 890 python:
     for _hora in ("manha", "tarde"):
         rw_luz_local("cafe_esquina_" + _hora, "bg/cafe_esquina_%s.png" % _hora,
             rw_facho((345, 0, 1255, 900), 1520, 555, 365))
+    # Ao aproximar a câmera, a fala cobre o reflexo no piso. A luminária também bate na vitrine.
     rw_luz_local("cafe_esquina_noite", "bg/cafe_esquina_noite.png",
+        rw_claridade((310, 275, 250, 120), (.08, .048, .016)),
         rw_claridade((30, 520, 684, 380), (.11, .066, .021)))
     rw_luz_local("quarto_noite_mesa", "bg/profundidade/quarto_noite_mesa.webp",
         rw_claridade((50, 225, 680, 470), (.021, .040, .085)))

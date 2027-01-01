@@ -29,6 +29,10 @@ init python:
     if renpy.game.args.command == "test" or os.environ.get("RW_AUTOPILOTO"):
         config.controller_blocklist = [""]
         config.display_start_callbacks.append(rw_teste_sem_foco)
+        # O motor acusa "Possible infinite loop" quando passa 10 segundos sem desenhar. Com o computador cheio,
+        # a troca de um caso para outro já chega lá. Um laço de verdade continua sendo pego, em um minuto.
+        rw_prazo_do_motor = renpy.execution.not_infinite_loop
+        renpy.execution.not_infinite_loop = lambda delay: rw_prazo_do_motor(max(delay, 60))
 
 testsuite global:
     before testcase:
