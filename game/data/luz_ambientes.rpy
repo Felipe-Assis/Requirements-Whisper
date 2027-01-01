@@ -192,7 +192,8 @@ init 890 python:
     # A copa com "máscara" no cadastro (tools/movimento/janelas.py): à noite a folha é escura demais para ser achada
     # pela cor no shader. Fica acima do céu e abaixo das luzes. Nos outros planos, quem a lê é RwPlano.
     for _nome, _dados in VIDA_LUGARES.items():
-        if "máscara" not in _dados or _nome not in RW_VIVOS_FUNDOS:
+        # No ônibus a palmeira passa por cima do RwPlano que já anima a árvore do outro lado da rua.
+        if "máscara" not in _dados or _nome not in RW_VIVOS_FUNDOS or _nome == "cidade_onibus_janela_tarde":
             continue
         _arquivo = RW_VIVOS_FUNDOS[_nome]
         if any(e[0] == "copa" for e in RW_VIVOS[_arquivo]):
