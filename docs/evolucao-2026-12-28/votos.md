@@ -993,3 +993,11 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 **Proposta, à espera do voto.** Hoje a tela de título é uma imagem parada e não muda. Ideia: a mesa da varanda guarda uma lembrança de cada rota concluída (`persistent.rw_finais` já registra isso). Estudo visual pedido. Nada entra no jogo antes da resposta.
 
 **Achado na conferência:** o ícone do jogo instalado pelo navegador era o padrão do Ren'Py. Corrigido para a 2.0.1.
+
+> 2. Oito semanas para se virar no Rio é legal pq define um escopo, um limite de duraçao. acho q ajuda a enquadrar o jogo. faz sentido?
+
+**Subtítulo escolhido:** "Oito semanas para se virar no Rio".
+
+> E um novo conjunto de screen shots atualizadas do jogo, idealmente expondo partes e mecanicas diferentes
+
+**Feito.** Oito capturas em `X:/Releases/Requirements-Whisper/pagina-itch/`: rua com escolhas, mapa, robô da Yasmin, Papo, teste no GranaGo, lâmpada, Frescobol e câmera.
