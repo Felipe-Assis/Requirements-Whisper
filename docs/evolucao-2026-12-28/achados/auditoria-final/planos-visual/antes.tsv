@@ -1,0 +1,140 @@
+﻿fundo	quadros de 31-12	rotas	primeira captura por rota	fonte anterior	hoje
+(sem nome)	147	saude, startup	saude/00339.png, startup/00167.png	game/story/intermissoes/saude/s02.rpy:79	nome ausente no percurso anterior
+bandejao_exterior_dia	1	startup	startup/00365.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+bandejao_universitario_noite_ocupado	19	startup	startup/00998.png	game/story/intermissoes/startup/s05.rpy:232	catálogo
+bandejao_universitario_tarde_ocupado	231	saude, startup, corporativo	saude/00632.png, startup/00366.png, corporativo/00716.png	game/story/momentos_curtos.rpy:220	catálogo
+cafe_casarao_mesinha	20	startup	startup/00330.png	game/story/rota_startup/st_07_social.rpy:38	catálogo
+cafe_casarao_mesinha_noite	3	startup	startup/00350.png	game/story/rota_startup/st_07_social.rpy:122	catálogo
+cafe_casarao_tarde	1	startup	startup/00329.png	game/story/rota_startup/st_07_social.rpy:31	catálogo
+cafe_esquina_exterior_dia	31	saude, startup	saude/01158.png, startup/01366.png	game/story/joice_projetos.rpy:165	catálogo
+cafe_esquina_manha	9	startup	startup/01367.png	game/story/intermissoes/convivencia.rpy:515	catálogo
+cafe_esquina_tarde	11	startup	startup/01501.png	game/story/intermissoes/convivencia.rpy:543	catálogo
+cafe_torre_mesa_noite	27	corporativo	corporativo/01404.png	game/story/encontros_semana7.rpy:323	catálogo
+cafe_torre_terreo_dia	2	corporativo	corporativo/00029.png	game/story/rota_corporativo/co_01_chegada.rpy:18	catálogo
+cafe_torre_terreo_noite	38	corporativo	corporativo/01215.png	game/story/joice_projetos.rpy:254	catálogo
+campus_sala_dia	24	saude, startup, corporativo	saude/00998.png, startup/01024.png, corporativo/01025.png	game/story/momentos_curtos.rpy:350	catálogo
+campus_sala_noite	48	saude, startup, corporativo	saude/00411.png, startup/00323.png, corporativo/00255.png	game/scripts/mechanics/agenda_semanal.rpy:230	catálogo
+casarao_exterior_manha	2	startup	startup/00026.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+casarao_exterior_tarde	1	startup	startup/01351.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+casarao_reuniao_dia	16	startup	startup/00084.png	game/story/rota_startup/st_02_reuniao_ciclo.rpy:12	catálogo
+casarao_reuniao_mesa	58	startup	startup/00244.png	game/story/rota_startup/st_05_entrevista.rpy:41	catálogo
+casarao_reuniao_quadro	53	startup	startup/00090.png	game/story/rota_startup/st_02_reuniao_ciclo.rpy:33	catálogo
+central_atendimento_baia	104	corporativo	corporativo/00126.png	game/story/intermissoes/corporativo/s01.rpy:127	catálogo
+central_atendimento_manha	2	corporativo	corporativo/00217.png	game/story/rota_corporativo/co_04_preparacao.rpy:91	catálogo
+central_atendimento_noite	41	corporativo	corporativo/00420.png	game/story/intermissoes/corporativo/s02.rpy:103	catálogo
+central_atendimento_tarde	76	corporativo	corporativo/00123.png	game/story/intermissoes/corporativo/s01.rpy:118	catálogo
+cidade_aceleradora_gente	1	startup	startup/01514.png	game/scripts/mechanics/cidade_viva.rpy:124	catálogo
+cidade_calcada_noite	3	startup	startup/00354.png	game/story/rota_startup/st_07_social.rpy:137	catálogo
+cidade_campus_manha	2	saude	saude/00201.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:90	catálogo
+cidade_casarao_manha_gente	1	startup	startup/00083.png	game/scripts/mechanics/cidade_viva.rpy:157	catálogo
+cidade_casarao_noite_gente	2	startup	startup/00850.png	game/scripts/mechanics/intermissao_fluxo.rpy:194	catálogo
+cidade_casarao_tarde_gente	2	startup	startup/00562.png	game/scripts/mechanics/cidade_viva.rpy:124	catálogo
+cidade_instituto_corredor	2	saude	saude/00203.png	game/scripts/mechanics/cidade_viva.rpy:124	catálogo
+cidade_instituto_manha_gente	1	saude	saude/00202.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:100	catálogo
+cidade_metro_entrada_manha	2	corporativo	corporativo/00258.png	game/scripts/mechanics/cidade_viva.rpy:144	catálogo
+cidade_onibus_ponto_manha	2	saude, startup	saude/00414.png, startup/00082.png	game/scripts/mechanics/cidade_viva.rpy:144	catálogo
+cidade_predio_manha_gente	1	saude	saude/00415.png	game/scripts/mechanics/cidade_viva.rpy:157	catálogo
+cidade_predio_noite_gente	2	saude	saude/01144.png	game/scripts/mechanics/intermissao_fluxo.rpy:194	catálogo
+cidade_predio_tarde_gente	2	saude	saude/00778.png	game/scripts/mechanics/intermissao_fluxo.rpy:194	catálogo
+cidade_torre_elevador	1	corporativo	corporativo/00557.png	game/story/rota_corporativo/co_10_almoco.rpy:13	catálogo
+cidade_torre_manha_gente	1	corporativo	corporativo/00259.png	game/scripts/mechanics/cidade_viva.rpy:157	catálogo
+cidade_torre_noite_gente	1	corporativo	corporativo/01513.png	game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:16	catálogo
+compasso_escritorio_aberto	16	corporativo	corporativo/00034.png	game/story/rota_corporativo/co_01_chegada.rpy:43	catálogo
+compasso_escritorio_chegada	33	corporativo	corporativo/00043.png	game/story/rota_corporativo/co_01_chegada.rpy:84	catálogo
+compasso_escritorio_festa	2	corporativo	corporativo/00867.png	game/story/rota_corporativo/co_14_comemoracao.rpy:58	catálogo
+compasso_escritorio_festa_bolo	16	corporativo	corporativo/00869.png	game/story/rota_corporativo/co_14_comemoracao.rpy:69	catálogo
+compasso_escritorio_janela_manha	55	corporativo	corporativo/00481.png	game/story/rota_corporativo/co_09_historias.rpy:20	catálogo
+compasso_escritorio_janela_noite	7	corporativo	corporativo/00627.png	game/story/rota_corporativo/co_11_inspecao.rpy:194	catálogo
+compasso_escritorio_janela_poente	1	corporativo	corporativo/00626.png	game/story/rota_corporativo/co_11_inspecao.rpy:179	catálogo
+compasso_escritorio_janela_tarde	78	corporativo	corporativo/00149.png	game/story/intermissoes/corporativo/s01.rpy:38	catálogo
+compasso_escritorio_manha	9	corporativo	corporativo/01104.png	game/story/rota_corporativo/co_16b_incidente.rpy:43	catálogo
+compasso_escritorio_manha_ocupado	8	corporativo	corporativo/00199.png	game/story/rota_corporativo/co_04_preparacao.rpy:14	catálogo
+compasso_escritorio_noite	7	corporativo	corporativo/00351.png	game/story/rota_corporativo/co_06_avaliacao.rpy:173	catálogo
+compasso_escritorio_noite_ocupado	38	corporativo	corporativo/01453.png	game/story/intermissoes/corporativo/s08.rpy:14	catálogo
+compasso_escritorio_quadro_manha	33	corporativo	corporativo/01036.png	game/story/rota_corporativo/co_16_codificacao.rpy:16	catálogo
+compasso_escritorio_quadro_tarde	30	corporativo	corporativo/00328.png	game/story/rota_corporativo/co_06_avaliacao.rpy:50	catálogo
+compasso_escritorio_tarde_ocupado	101	corporativo	corporativo/00114.png	game/story/intermissoes/corporativo/s01.rpy:15	catálogo
+compasso_escritorio_telas_manha	58	corporativo	corporativo/01042.png	game/story/rota_corporativo/co_16_codificacao.rpy:38	catálogo
+compasso_escritorio_telas_noite	43	corporativo	corporativo/00955.png	game/story/rota_corporativo/co_ensaio.rpy:269	catálogo
+compasso_escritorio_telas_poente	11	corporativo	corporativo/00796.png	game/story/rota_corporativo/co_13_arquitetura.rpy:246	catálogo
+compasso_escritorio_telas_tarde	67	corporativo	corporativo/00322.png	game/story/rota_corporativo/co_06_avaliacao.rpy:22	catálogo
+copa_casarao_almoco	6	startup	startup/00527.png	game/story/rota_startup/st_10_almoco.rpy:13	catálogo
+copa_casarao_mesa	26	startup	startup/00533.png	game/story/rota_startup/st_10_almoco.rpy:43	catálogo
+copa_torre_maquina	25	corporativo	corporativo/00360.png	game/story/rota_corporativo/co_07_cafe.rpy:29	catálogo
+copa_torre_tarde	6	corporativo	corporativo/00358.png	game/story/rota_corporativo/co_07_cafe.rpy:15	catálogo
+cozinha_noite	6	saude, startup, corporativo	saude/00159.png, startup/00184.png, corporativo/00165.png	game/story/act1_descoberta/scene_4_retorno_casa.rpy:74	catálogo
+cozinha_noite_mesa	16	saude, startup, corporativo	saude/00160.png, startup/00185.png, corporativo/00166.png	game/story/act1_descoberta/scene_4_retorno_casa.rpy:79	catálogo
+cozinha_risoto_noite	9	saude	saude/01369.png	game/story/encontros_semana7.rpy:181	catálogo
+demo_day_auditorio	10	startup	startup/01515.png	game/story/rota_startup/st_18_lancamento.rpy:177	catálogo
+demo_day_coxia	49	startup	startup/01519.png	game/story/rota_startup/st_18_lancamento.rpy:196	catálogo
+empresa_cafe_tarde	4	saude	saude/00293.png	game/story/act2_levantamento/scene_8_cafe_informal.rpy:10	catálogo
+empresa_cafe_tarde_balcao	16	saude	saude/00297.png	game/story/act2_levantamento/scene_8_cafe_informal.rpy:29	catálogo
+empresa_exterior_manha	1	saude	saude/01484.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+empresa_exterior_noite	3	saude, startup, corporativo	saude/00410.png, startup/00322.png, corporativo/00254.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+empresa_exterior_tarde	2	saude	saude/00027.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+escritorio_chegada_perto	2	saude	saude/00055.png	game/story/act1_descoberta/scene_2_escritorio.rpy:117	catálogo
+escritorio_festa_bolo	13	saude	saude/00802.png	game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:98	catálogo
+escritorio_interior_festa	8	saude	saude/00794.png	game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:91	catálogo
+escritorio_interior_manha_ocupado	64	saude	saude/00190.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:49	catálogo
+escritorio_interior_noite_ocupado	6	saude	saude/01342.png	game/story/act5_implementacao/scene_19_testes_seguranca.rpy:270	catálogo
+escritorio_interior_tarde	30	saude	saude/00029.png	game/story/act1_descoberta/scene_2_escritorio.rpy:17	catálogo
+escritorio_interior_tarde_ocupado	162	saude	saude/00116.png	game/story/intermissoes/saude/comum.rpy:81	catálogo
+escritorio_manha_bancada	87	saude	saude/00197.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:80	catálogo
+escritorio_manha_quadro	43	saude	saude/00645.png	game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:26	catálogo
+escritorio_medica	6	saude	saude/00204.png	game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:13	catálogo
+escritorio_medica_mesa	236	saude	saude/00206.png	game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:25	catálogo
+escritorio_noite_bancada	28	saude	saude/00540.png	game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:268	catálogo
+escritorio_tarde_bancada	147	saude	saude/00254.png	game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:24	catálogo
+escritorio_tarde_quadro	66	saude	saude/00261.png	game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:62	catálogo
+fachada_instituto_manha	1	saude	saude/00722.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+fachada_instituto_noite	28	saude	saude/00364.png	game/story/interiores/cidade_aberta.rpy:3	catálogo
+fachada_instituto_tarde	12	saude	saude/00250.png	game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:178	catálogo
+favor_orla_noite	10	startup	startup/01142.png	game/story/intermissoes/convivencia.rpy:529	catálogo
+favor_praca_feira_ocupada	9	saude	saude/01520.png	game/story/intermissoes/convivencia.rpy:487	catálogo
+favor_praca_feira_ocupada_noite	9	saude	saude/01331.png	game/story/intermissoes/convivencia.rpy:459	catálogo
+favor_republica_cozinha_noite	138	saude, startup, corporativo	saude/01196.png, startup/01239.png, corporativo/01247.png	game/story/cartaz_sopa.rpy:61	catálogo
+laboratorio_noite_ativo	33	saude, startup, corporativo	saude/01386.png, startup/01422.png, corporativo/01438.png	game/story/interiores/rede.rpy:80	catálogo
+onibus_tarde	14	saude, startup, corporativo	saude/01531.png, startup/01591.png, corporativo/01634.png	game/story/act5_implementacao/scene_21_avaliacao_final.rpy:41	catálogo
+quarto_manha	71	saude, startup, corporativo	saude/00001.png, startup/00001.png, corporativo/00001.png	game/scripts/mechanics/portal_vagas.rpy:535	catálogo
+quarto_noite	263	saude, startup, corporativo	saude/00146.png, startup/00164.png, corporativo/00164.png	game/story/act1_descoberta/scene_4_retorno_casa.rpy:33	catálogo
+quarto_noite_mesa	89	saude, startup, corporativo	saude/00147.png, startup/00175.png, corporativo/00174.png	game/story/act1_descoberta/scene_4_retorno_casa.rpy:38	catálogo
+refeitorio_almoco_sonia	14	saude	saude/00864.png	game/story/encontros_semana7.rpy:58	catálogo
+refeitorio_tarde_ocupado	6	saude	saude/00457.png	game/story/act3_especificacao/scene_11_almoco_equipe.rpy:13	catálogo
+refeitorio_tarde_perto	13	saude	saude/00463.png	game/story/act3_especificacao/scene_11_almoco_equipe.rpy:53	catálogo
+refeitorio_torre_mesa	8	corporativo	corporativo/00562.png	game/story/rota_corporativo/co_10_almoco.rpy:48	catálogo
+refeitorio_torre_tarde_ocupado	4	corporativo	corporativo/00558.png	game/story/rota_corporativo/co_10_almoco.rpy:19	catálogo
+republica_exterior_manha	4	startup, corporativo	startup/00162.png, corporativo/00162.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+republica_exterior_noite	6	saude, startup, corporativo	saude/00143.png, startup/00173.png, corporativo/00442.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+sala_arquivo_mesa	79	corporativo	corporativo/00225.png	game/story/rota_corporativo/co_04_preparacao.rpy:123	catálogo
+sala_arquivo_tarde	74	corporativo	corporativo/00223.png	game/story/rota_corporativo/co_04_preparacao.rpy:113	catálogo
+sala_reunioes_mesa_tarde	56	saude	saude/00063.png	game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:24	catálogo
+sala_reunioes_tarde	10	saude	saude/00061.png	game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:11	catálogo
+sala_reunioes_tarde_equipe	1	saude	saude/00062.png	game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:16	catálogo
+sala_servidores	4	corporativo	corporativo/00104.png	game/story/rota_corporativo/co_02_ciclo_legado.rpy:145	catálogo
+sala_servidores_neide	35	corporativo	corporativo/00105.png	game/story/rota_corporativo/co_02_ciclo_legado.rpy:150	catálogo
+saude_recepcao_dia	7	saude	saude/01551.png	game/story/act5_implementacao/scene_21_avaliacao_final.rpy:208	catálogo
+startup_coworking_aberto	21	startup	startup/00028.png	game/story/rota_startup/st_01_chegada.rpy:18	catálogo
+startup_coworking_chegada	109	startup	startup/00040.png	game/story/rota_startup/st_01_chegada.rpy:65	catálogo
+startup_coworking_janela	74	startup	startup/00485.png	game/story/rota_startup/st_09_historias.rpy:120	catálogo
+startup_coworking_janela_tarde	35	startup	startup/01058.png	game/story/rota_startup/st_16_codificacao.rpy:139	catálogo
+startup_coworking_manha	72	startup	startup/00128.png	game/story/intermissoes/startup/s01.rpy:118	catálogo
+startup_coworking_mesa_noite	21	startup	startup/01085.png	game/story/rota_startup/st_16_codificacao.rpy:281	catálogo
+startup_coworking_mesa_tarde	110	startup	startup/00306.png	game/story/rota_startup/st_06_classificacao.rpy:149	catálogo
+startup_coworking_noite	13	startup	startup/00603.png	game/story/rota_startup/st_11_inspecao.rpy:185	catálogo
+startup_coworking_parede	137	startup	startup/00211.png	game/story/rota_startup/st_04_preparacao.rpy:27	catálogo
+startup_coworking_parede_tarde	9	startup	startup/00315.png	game/story/rota_startup/st_06_classificacao.rpy:203	catálogo
+startup_coworking_tarde	82	startup	startup/00121.png	game/story/intermissoes/startup/s01.rpy:15	catálogo
+startup_mesa_visita_noite	14	startup	startup/01397.png	game/story/encontros_semana7.rpy:249	catálogo
+startup_sala_vidro_noite	8	startup	startup/01134.png	game/story/intermissoes/startup/s06.rpy:116	catálogo
+startup_terraco_apagado	6	startup	startup/00864.png	game/story/rota_startup/st_14_comemoracao.rpy:191	catálogo
+startup_terraco_mureta	9	startup	startup/00875.png	game/story/rota_startup/st_14_comemoracao.rpy:79	catálogo
+startup_terraco_noite	56	startup	startup/00853.png	game/story/rota_startup/st_14_comemoracao.rpy:19	catálogo
+tela_conquistas	3	saude, startup, corporativo	saude/01564.png, startup/01581.png, corporativo/01624.png	game/story/epilogue/scene_epilogo_conquistas_final.rpy:7	catálogo
+torre_reuniao_dia	48	corporativo	corporativo/00066.png	game/story/rota_corporativo/co_02_ciclo_legado.rpy:14	catálogo
+torre_reuniao_ilha	65	corporativo	corporativo/00078.png	game/story/rota_corporativo/co_02_ciclo_legado.rpy:45	catálogo
+torre_reuniao_mesa	77	corporativo	corporativo/00268.png	game/story/rota_corporativo/co_05_entrevista.rpy:46	catálogo
+torre_vertice_exterior_manha	3	corporativo	corporativo/00026.png	game/story/interiores/cenarios_novos.rpy:15	catálogo
+torre_vertice_exterior_noite	20	corporativo	corporativo/01602.png	game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:315	catálogo
+transito_manha	1	saude	saude/00187.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:27	catálogo
+transito_manha_ponto	2	saude	saude/00188.png	game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:32	catálogo
+transito_tarde	2	startup	startup/01512.png	game/story/rota_startup/st_18_lancamento.rpy:167	catálogo

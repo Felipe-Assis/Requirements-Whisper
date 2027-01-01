@@ -25,3 +25,5 @@ Ponto de ônibus à noite (com e sem o ônibus), cena do beijo	arte parada; só 
 Mesa da feira, dia e noite	plano de conversa parado, com a feira viva logo antes	-	flores, palmeiras e canteiros; as duas nuvens pequenas do dia ficam paradas	a91ab06b
 Terraço com o varal apagado (cena e joguinho da lâmpada)	parado, com o terraço aceso vivo	dbe8f3a1	plantas, água e bondinho; fios e lâmpadas apagados não se mexem	a91ab06b
 Terraço à noite, topo do morro	uma borda reta no brilho, entre duas colunas de cintilação do varal	dbe8f3a1	o topo pisca por inteiro	a91ab06b
+Teste terraco_diurno, 18h (semanas 1 e 6)	falha: o teste espera startup_terraco_dia e o jogo mostra startup_terraco_poente	4990b207	encaixe: em game/tests/terraco_diurno.rpy, trocar (1, 18, "dia") e (6, 18, "dia") por "poente"	não mexi; anterior à frente
+Teste evo_objetos::feira (com e sem movimento)	falha igual no evo/junta puro; o teste pula do quarto para a feira e a primeira sincronização da camada da frente parece levar as flores junto (causa não provada)	anterior à frente	encaixe: conferir se no jogo, com transições desligadas, o objeto próximo some ao sair de um lugar com frente própria	não mexi
