@@ -188,7 +188,7 @@ testsuite evo_alerta:
     testcase em_ingles:
         $ renpy.change_language("english")
         run Jump("co_16b_incidente")
-        advance until "server room camera"
+        advance until "câmera da sala dos servidores"
         pause 1.0
         screenshot rw_insp.cap("plano_ingles")
         assert eval __("Câmera: sala dos servidores") == "Camera: server room"
