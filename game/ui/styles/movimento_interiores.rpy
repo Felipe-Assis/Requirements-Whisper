@@ -236,6 +236,11 @@ init python:
             float f = n.x * 8.0 + n.y * 5.0;
             return rw_brisa(t) * vec2(sin(t * 1.15 + f) + 0.45 * sin(t * 2.7 + f * 2.3), 0.45 * sin(t * 1.5 + f * 1.4));
         }
+        // A folha só copia folha. Perto do caixilho ela anda cada vez menos, e nenhuma cor dele entra no vidro.
+        // fonte = a máscara no dobro do deslocamento.
+        float rw_da_copa(float aqui, float fonte) {
+            return clamp(fonte / max(aqui, 0.04), 0.0, 1.0);
+        }
         // Gota que desce, para e deixa um fio. xy = desvio da imagem, z = brilho.
         vec3 rw_gota(vec2 n, float quantas, float anda, float t) {
             vec2 q = vec2(n.x * 1.78 * quantas, n.y);
@@ -366,6 +371,8 @@ init python:
             vec2 n = p / vec2(1600.0, 900.0);
             vec3 m = texture2D(tex1, n).rgb;
             vec2 o = m.r * rw_folha(n, u_rw_tempo) * u_rw_pano.x + vec2(m.g * rw_brisa(u_rw_tempo) * sin(u_rw_tempo * 0.9 + n.y * 5.0) * u_rw_pano.y, 0.0);
+            vec3 f = texture2D(tex1, n - 2.0 * o).rgb;
+            o *= rw_da_copa(max(m.r, m.g), max(f.r, f.g));
             gl_FragColor = vec4(texture2D(tex0, rw_na_arte(n - o, u_rw_corte)).rgb, 1.0) * smoothstep(0.0, 0.04, max(m.r, m.g));""",
         # Varal de lâmpadas, plantas e o reflexo da cidade na água.
         "terraco": """
@@ -377,6 +384,7 @@ init python:
             vec2 o = m.r * rw_folha(n, t) * mix(0.0023, 0.0016, alto);
             o.y += m.r * alto * rw_brisa(t) * 0.0035 * sin(t * 0.9 + n.x * 5.0);
             o.x += m.g * (1.0 - smoothstep(0.515, 0.527, n.y)) * (sin(n.y * 420.0 + t * 1.8) + 0.6 * sin(n.y * 190.0 - t * 1.1)) * 0.0014;
+            if (m.r > m.g) o *= rw_da_copa(m.r, texture2D(tex1, n - 2.0 * o).r);
             vec3 c = texture2D(tex0, rw_na_arte(n - o, u_rw_corte)).rgb;
             c *= 1.0 + m.g * smoothstep(0.0, 0.25, c.b - c.r * 0.6) * 0.30 * sin(n.x * 150.0 + t * 1.4 + 3.0 * sin(n.y * 120.0 - t * 0.9));
             c += m.b * vec3(0.30, 0.19, 0.05) * (0.15 + 0.5 * sin(t * (0.6 + rw_grao(vec2(k, 1.0))) + rw_grao(vec2(k, 2.0)) * 9.0));

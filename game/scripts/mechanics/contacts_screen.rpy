@@ -155,7 +155,7 @@ screen contact_tile(cid, conversar=None):
                         spacing 6
                         xalign 0.5
                         text "♥" size 20 color "#b3335c" yalign 0.5 prefer_emoji False
-                        text _fracao style "contato_tile_text" size (25 if _maior else 21) yalign 0.5 id ("contato_amizade_" + cid)
+                        text _fracao style "contato_tile_text" size (31 if _toque else 25 if _maior else 21) yalign 0.5 id ("contato_amizade_" + cid)
                     bar:
                         value _amizade
                         range 10
@@ -166,15 +166,17 @@ screen contact_tile(cid, conversar=None):
                         thumb None
                     # Marca escrita do máximo: não depende da cor da barra.
                     if _laco and not _par:
-                        text _("Laço firme") style "contato_tile_text" size (23 if _maior else 19) italic True xalign 0.5 id ("contato_laco_" + cid)
+                        text _("Laço firme") style "contato_tile_text" size (27 if _toque else 23 if _maior else 19) italic True xalign 0.5 id ("contato_laco_" + cid)
 
 screen contatos_lista(altura, conversar=None):
     $ maior = texto_maior_ativo()
+    $ toque = renpy.variant("touch")
+    $ rodape = 192 if toque else 170 if maior else 142
     $ ordem = [cid for cid in chat_contatos_ordem() if getattr(store, "contato_" + cid, False)]
     vbox:
         viewport:
             id "contatos_rolagem"
-            xysize (606, altura - (170 if maior else 142))
+            xysize (606, altura - rodape)
             xpos 6
             mousewheel True
             draggable True
@@ -194,14 +196,14 @@ screen contatos_lista(altura, conversar=None):
                     use contact_tile(cid, conversar)
         frame:
             style "empty"
-            background Transform("gui/celular/rodape.png", crop=(0, 160 if maior else 188, 612, 170 if maior else 142), matrixcolor=TintMatrix("#e9edf3"))
+            background Transform("gui/celular/rodape.png", crop=(0, 330 - rodape, 612, rodape), matrixcolor=TintMatrix("#e9edf3"))
             padding (28, 12, 28, 20)
             xsize 612
-            ysize (170 if maior else 142)
+            ysize rodape
             if selected_contact_description:
-                text "[selected_contact_description]" style "cel_escuro" size (25 if maior else 21)
+                text "[selected_contact_description]" style "cel_escuro" size (31 if toque else 25 if maior else 21)
             else:
-                text _("Escolha alguém para conversar. De quem está indisponível, dá para reler a conversa.") style "cel_escuro" size (25 if maior else 21) color "#3c4452"
+                text _("Escolha alguém para conversar. De quem está indisponível, dá para reler a conversa.") style "cel_escuro" size (31 if toque else 25 if maior else 21) color "#3c4452"
 
 # A lista que as cenas abrem com call screen: escolher alguém conversa e volta para a cena.
 screen contacts_screen():
@@ -432,7 +434,7 @@ screen app_papo(aparelho="celular"):
                                 xsize 122
                                 spacing 4
                                 if linha["ultima"] and linha["ultima"]["hora"]:
-                                    text linha["ultima"]["hora"] style "contato_tile_text" size (23 if maior else 19) color "#4b5160" xalign 1.0
+                                    text linha["ultima"]["hora"] style "contato_tile_text" size (31 if toque else 23 if maior else 19) color "#4b5160" xalign 1.0
                                 if linha["novas"]:
                                     frame:
                                         style "empty"

@@ -144,6 +144,10 @@
     old "Finais vistos"
     new "Endings seen"
 
+    # game/screens.rpy:661
+    old "Oito semanas para se virar no Rio"
+    new "Eight weeks to find your feet in Rio"
+
     # game/screens.rpy:631
     old "End Replay"
     new "End Replay"

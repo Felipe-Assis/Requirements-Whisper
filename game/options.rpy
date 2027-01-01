@@ -23,7 +23,7 @@ define gui.show_name = True
 
 ## The version of the game.
 
-define config.version = "2.0.1"
+define config.version = "2.0.2"
 define config.window_title = "The Requirements Whisperer · " + config.version
 
 ## Migração 8.5.3: preserva o comportamento de render do 8.3.7 EXPLICITAMENTE

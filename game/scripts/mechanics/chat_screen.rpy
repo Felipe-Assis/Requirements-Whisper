@@ -84,7 +84,7 @@ transform chat_curtida_entrada:
         yoffset 5
         easeout 0.14 alpha 1.0 yoffset 0
 
-screen chat_curtida(cid, mensagem, indice, mensagens, quem):
+screen chat_curtida(cid, mensagem, indice, mensagens, quem, toque=False):
     $ entrega = mensagem["id"]
     $ grupo = cid in CEL_GRUPOS
     $ polegar = grupo or cid in PAPO_POLEGAR
@@ -116,21 +116,27 @@ screen chat_curtida(cid, mensagem, indice, mensagens, quem):
             action Function(papo_curtir, cid, entrega)
             background (rw_placa("#ffffff", "#c0c7d2") if curti else None)
             hover_background rw_placa("#ffffff", "#17141f", foco=True)
-            xysize (44, 44)
+            xysize ((112, 112) if toque else (44, 44))
             yalign 1.0
-            xoffset -18
+            xoffset (0 if toque else -18)
             padding (0, 0)
             if curti:
-                add rw_icone(icone + "_cheio", cor, 30) align (0.5, 0.5) at (chat_curtida_entrada if hud_movimento() else Transform())
+                add rw_icone(icone + "_cheio", cor, 46 if toque else 30) align (0.5, 0.5) at (chat_curtida_entrada if hud_movimento() else Transform())
             else:
-                add rw_icone(icone, "#606978", 27) align (0.5, 0.5)
+                add rw_icone(icone, "#606978", 42 if toque else 27) align (0.5, 0.5)
 
 # Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
 # largura: o máximo do balão. Sem ela, vale a medida do celular.
 # Nas cenas de conversa ao lado do celular, o remetente identifica o contato.
 screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
+    $ toque = cid is not None and renpy.variant("touch")
     $ grupo = cid in CEL_GRUPOS
+    $ limite = largura or (460 if grupo else 510)
+    if toque and not meu:
+        # Reserve a curtida, o vão e, no grupo, o retrato do autor.
+        $ limite = (836 if largura else 572) - 120 - (60 if grupo else 0)
+    $ lado = min(420, limite - 36)
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
@@ -152,7 +158,7 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
             background rw_placa(fundo)
             padding (18, 10)
             bottom_margin 12
-            xmaximum (largura or (460 if grupo else 510))
+            xmaximum limite
             vbox:
                 spacing 4
                 if primeira or not grupo:
@@ -164,15 +170,20 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
                 if mensagem["foto"] in ("print:antes", "print:depois"):
-                    add print_imagem(mensagem["foto"], 420, 302 if mensagem["foto"] == "print:antes" else 160) alt mensagem["texto"]
+                    add print_imagem(mensagem["foto"], lado, 302 if mensagem["foto"] == "print:antes" else 160) alt mensagem["texto"]
                 elif isinstance(mensagem["foto"], dict):
-                    add foto_imagem(mensagem["foto"], 420, 420) alt mensagem["texto"] id ("chat_foto_" + str(indice))
+                    add foto_imagem(mensagem["foto"], lado, lado) alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
-                    add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
+                    add Transform(mensagem["foto"], xysize=(lado, lado), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 if mensagem["audio"] and _preferences.language is None and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"
                         id ("chat_audio_" + str(indice))
+                        if toque:
+                            yminimum 112
+                            xminimum 112
+                            text_yalign .5
+                            text_size 31
                         action Play("voice", mensagem["audio"])
                 texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
                 if chat_quando(mensagem):
@@ -182,7 +193,7 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                         # Um tique: enviada. Dois: alguém já respondeu.
                         # A Vó vê na hora, mesmo quando não escreve de volta.
                         $ lida = meu and (chat_contato_ativo == "vo" or any(m["autor"] != "user" for m in mensagens[indice + 1:]))
-                        text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
+                        text chat_quando(mensagem) style "cel_escuro" size (31 if toque else 22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
                             alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
                         if meu:
                             fixed:
@@ -192,7 +203,7 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                                 if lida:
                                     add rw_icone("visto", "#4b5160", 22) xpos 9 id ("chat_tique_lida_" + str(indice))
         if not meu:
-            use chat_curtida(cid or mensagem["autor"], mensagem, indice, mensagens, quem)
+            use chat_curtida(cid or mensagem["autor"], mensagem, indice, mensagens, quem, toque)
 
 screen chat_opcao(rotulo, acao, wid, tam):
     button:
@@ -277,7 +288,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         background Solid("#fff3cf")
                         padding (22, 8)
                         xsize 612
-                        text resumo style "cel_escuro" size (24 if maior else 20) id "chat_resumo" substitute False
+                        text resumo style "cel_escuro" size (31 if toque else 24 if maior else 20) id "chat_resumo" substitute False
             frame:
                 style "empty"
                 xsize 612

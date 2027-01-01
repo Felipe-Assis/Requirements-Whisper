@@ -1067,6 +1067,7 @@ screen app_mapa(aparelho="celular"):
     default foco = mapa_lugar_atual()
     default aberto = None
     $ est = mapa_estado_celular()
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     if cheio:
         use mapa_cheio(est, foco, aberto)
@@ -1074,13 +1075,14 @@ screen app_mapa(aparelho="celular"):
         $ voce = est["voce"]
         # Sem lugar conhecido, o recorte mostra o meio da cidade e não marca ninguém.
         $ px, py = (est["lugares"][voce]["cx"]["x"], est["lugares"][voce]["cx"]["y"]) if voce else (960, 606)
-        $ corte_x, corte_y = max(0, min(1920 - 612, px - 306)), max(0, min(1080 - 628, py - 380))
+        $ altura = 540 if toque else 628
+        $ corte_x, corte_y = max(0, min(1920 - 612, px - 306)), max(0, min(1080 - altura, py - 380))
         use celular_moldura(cel_app_nome("mapa"), cel_cor(), sub=(__("tempo livre") if im_semana_atual else cel_dia_texto()), fundo="#fdfcf7"):
             fixed:
-                xysize (612, 628)
+                xysize (612, altura)
                 fixed:
                     xysize (1920, 1080)
-                    at Transform(crop=(corte_x, corte_y, 612, 628))
+                    at Transform(crop=(corte_x, corte_y, 612, altura))
                     use im_mapa_camadas(dict(est, voce=None), None, voce, None, False)
                 if voce:
                     frame:
@@ -1091,22 +1093,26 @@ screen app_mapa(aparelho="celular"):
                         xanchor 0.5
                         text __("Você: {lugar}").format(lugar=mapa_nome_curto(voce)) style "cel_texto" size (27 if maior else 23) bold True id "mapa_voce"
             vbox:
-                pos (28, 646)
+                pos (28, altura + 18)
                 xsize 556
                 spacing 8
                 if voce:
-                    text mapa_nome_curto(voce) style "cel_escuro" size (32 if maior else 27) bold True
-                text mapa_situacao() style "cel_escuro" size (27 if maior else 23) id "mapa_situacao"
+                    text mapa_nome_curto(voce) style "cel_escuro" size (32 if maior else 31 if toque else 27) bold True
+                text mapa_situacao() style "cel_escuro" size (31 if toque else 27 if maior else 23) id "mapa_situacao"
                 textbutton _("Abrir em tela cheia"):
                     style "cel_folha_principal"
                     id "mapa_tela_cheia"
+                    if toque:
+                        yminimum 112
+                        text_yalign .5
                     xfill True
-                    text_size (28 if maior else 25)
+                    text_size (31 if toque else 28 if maior else 25)
                     default_focus True
                     action SetScreenVariable("cheio", True)
 
 
 screen mapa_cheio(est, foco, aberto):
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ livre = bool(im_semana_atual)
     key "game_menu" action SetScreenVariable("cheio", False)
@@ -1118,19 +1124,22 @@ screen mapa_cheio(est, foco, aberto):
     frame:
         style "im_barra"
         xfill True
-        ysize IM_TOPO
+        ysize (112 if toque else IM_TOPO)
         padding (40, 0)
         hbox:
             yalign 0.5
             spacing 26
             text im_hora_texto((game_hour, game_minute)) style "cel_texto" size 34 bold True yalign 0.5
-            text ((cel_dia_texto().capitalize() + ". ") if livre else "") + mapa_situacao() style "cel_texto" size (30 if maior else 26) yalign 0.5 id "mapa_barra"
+            text ((cel_dia_texto().capitalize() + ". ") if livre else "") + mapa_situacao() style "cel_texto" size (31 if toque else 30 if maior else 26) yalign 0.5 id "mapa_barra"
         textbutton _("Voltar ao celular"):
             style "cel_folha_botao"
             id "mapa_voltar"
             xalign 1.0
             yalign 0.5
-            text_size (28 if maior else 24)
+            text_size (31 if toque else 28 if maior else 24)
+            if toque:
+                yminimum 112
+                text_yalign .5
             action SetScreenVariable("cheio", False)
     $ lg = est["lugares"].get(aberto or est["voce"])
     if lg:
@@ -1144,10 +1153,11 @@ screen mapa_cheio(est, foco, aberto):
                 spacing 12
                 text _("Escolha um lugar no mapa.") style "cel_escuro" size (34 if maior else 28) bold True
                 if not livre:
-                    text mapa_quando_livre() style "cel_escuro" size (30 if maior else 26)
+                    text mapa_quando_livre() style "cel_escuro" size (31 if toque else 30 if maior else 26)
 
 
 screen mapa_cheio_cartao(est, lg):
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ livre = bool(im_semana_atual)
     $ caminho, minutos = mapa_caminho(lg["id"])
@@ -1160,23 +1170,23 @@ screen mapa_cheio_cartao(est, lg):
             spacing 12
             text mapa_nome_curto(lg["id"]) style "cel_escuro" size (40 if maior else 34) bold True id "mapa_cartao_nome"
             if mapa_quem_texto(lg):
-                text mapa_quem_texto(lg) style "cel_escuro" size (30 if maior else 26)
+                text mapa_quem_texto(lg) style "cel_escuro" size (31 if toque else 30 if maior else 26)
             if caminho:
-                text caminho style "cel_escuro" size (30 if maior else 26) bold livre id "mapa_cartao_caminho"
+                text caminho style "cel_escuro" size (31 if toque else 30 if maior else 26) bold livre id "mapa_cartao_caminho"
             if not livre:
-                text mapa_quando_livre() style "cel_escuro" size (30 if maior else 26) bold True id "mapa_cartao_quando"
+                text mapa_quando_livre() style "cel_escuro" size (31 if toque else 30 if maior else 26) bold True id "mapa_cartao_quando"
             elif minutos or lg["id"] != est["voce"]:
                 $ salas = [s for s in lg["salas"] if s["estado"] == "aberto"]
                 if not salas:
-                    text (_("Ir para casa encerra o tempo livre.") if lg["casa"] else (lg["estado"] or _("Fechado agora."))) style "cel_escuro" size (28 if maior else 24)
+                    text (_("Ir para casa encerra o tempo livre.") if lg["casa"] else (lg["estado"] or _("Fechado agora."))) style "cel_escuro" size (31 if toque else 28 if maior else 24)
                 elif not im_escolhendo:
-                    text _("Termine o que está fazendo antes de sair.") style "cel_escuro" size (28 if maior else 24)
+                    text _("Termine o que está fazendo antes de sair.") style "cel_escuro" size (31 if toque else 28 if maior else 24)
                 elif not any(im_visita_disponivel(s["id"], im_semana_atual) for s in salas):
-                    text _("Não dá tempo de ir agora.") style "cel_escuro" size (28 if maior else 24)
+                    text _("Não dá tempo de ir agora.") style "cel_escuro" size (31 if toque else 28 if maior else 24)
                 else:
                     viewport:
                         id "mapa_salas"
-                        ysize min(len(salas) * (72 if maior else 66), 430)
+                        ysize min(len(salas) * (122 if toque else 72 if maior else 66), 430)
                         mousewheel True
                         draggable True
                         pagekeys True
@@ -1193,8 +1203,11 @@ screen mapa_cheio_cartao(est, lg):
                                 textbutton (_("Ir para lá") if len(salas) == 1 else __("Ir: {sala}").format(sala=s["nome"])):
                                     style "cel_folha_principal"
                                     id ("mapa_ir_" + s["id"])
+                                    if toque:
+                                        yminimum 112
+                                        text_yalign .5
                                     xfill True
-                                    text_size (28 if maior else 25)
+                                    text_size (31 if toque else 28 if maior else 25)
                                     sensitive im_visita_disponivel(s["id"], im_semana_atual)
                                     action Function(im_ir_para, s["id"])
 

@@ -80,10 +80,13 @@ def reuse_images(archive_path, stage, sources, pending):
         with previous.open('game.zip') as source, cached_game.open('wb') as target:
             shutil.copyfileobj(source, target)
         with zipfile.ZipFile(cached_game) as inner:
-            outer_names = set(previous.namelist())
+            outer_names, inner_names = set(previous.namelist()), set(inner.namelist())
             for name, sha in sources.items():
                 if cache['sources'].get(name) != sha:
                     print('Imagem nova ou alterada, refazendo:', name)
+                    continue
+                # As regras do pacote deixam algumas imagens de fora, e o manifesto guarda o hash delas mesmo assim.
+                if name not in outer_names | inner_names:
                     continue
                 archive = previous if name in outer_names else inner
                 with archive.open(name) as source, pending[name].open('wb') as target:

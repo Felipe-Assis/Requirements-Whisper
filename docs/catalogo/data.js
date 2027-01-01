@@ -12014,7 +12014,7 @@ window.RW_MAP = {
           },
           "fechados": {
             "refeitorio": "Fechado depois das 18h",
-            "servidores": "Reservada para a janela (abre às 23h30)"
+            "servidores": "Reservada para a janela, de 0h às 4h"
           },
           "ajudar": {},
           "observar": {
@@ -12158,7 +12158,7 @@ window.RW_MAP = {
               "place": "torre_vertice",
               "state": "fechado",
               "opens_week": 7,
-              "closed_reason": "Reservada para a janela (abre às 23h30)",
+              "closed_reason": "Reservada para a janela, de 0h às 4h",
               "background": "sala_servidores",
               "people": [],
               "fixed_actions": [],

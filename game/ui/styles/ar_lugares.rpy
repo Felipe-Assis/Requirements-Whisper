@@ -158,6 +158,7 @@ init 2 python:
         if (u_pl_copa > .5) {
             float m = texture2D(tex2, n).r;
             vec2 o = m * u_pl_dia.y * rw_folha(n, t) * .0023;
+            o *= rw_da_copa(m, texture2D(tex2, n - 2. * o).r);
             c = mix(c, texture2D(tex0, n - o).rgb, smoothstep(0., .04, m));
         } else if (v > 0.) {
             vec2 vento = ar_balanca(p, vec2(.18, .36 + .28 * sin(p.x * .017 + p.y * .032)));

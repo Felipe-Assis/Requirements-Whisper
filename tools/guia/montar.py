@@ -504,7 +504,7 @@ def final():
 
 def pagina():
     textos = CURADORIA["textos"]
-    capa = webp(RAIZ / "game/gui/main_menu_cidade_2026.png", "capa.webp", 1920, 84)
+    capa = webp(RAIZ / "docs/arte/capa-joice-2027.png", "capa.webp", 1920, 84)
     menu = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
     corpo = abertura() + campanha() + cidade() + movimento() + elenco() + joice() + favores() + objetos() + atividades() + final()
     return f'''<!doctype html>
