@@ -9,6 +9,7 @@ init python:
         "largo_dia": ("favor_ladeira_largo", "", {}, None, None, None),
         "largo_dourada": ("favor_ladeira_largo", "_dourada", {}, None, None, None),
         "largo_noite": ("favor_ladeira_largo", "_noite", {}, None, None, None),
+        "despedida_noite": ("favor_ladeira_largo", "_noite", {"fim": True, "topo": 160, "giz": "inteiro", "ocultar": ("pipa",)}, (0.54, 0.65, 1.14), None, None),
         "pipa": ("favor_ladeira_largo", "", {}, (0.66, 0.2, 2.4), None, None),
         "escada_dia": ("ladeira_escada", "", {"giz": "inteiro"}, None, None, "dupla"),
         "escada_dourada": ("ladeira_escada", "_dourada", {"giz": "inteiro"}, None, None, "dupla"),
@@ -19,6 +20,7 @@ init python:
         "janela_dourada": ("ladeira_janela", "_dourada", {"aceno": True}, None, None, None),
         "balcao_dia": ("ladeira_balcao", "", {}, None, None, None),
         "janela_noite": ("ladeira_janela", "_noite", {}, None, None, None),
+        "aceno_noite": ("ladeira_janela", "_noite", {"aceno": True}, None, None, None),
         "balcao_dourada": ("ladeira_balcao", "_dourada", {}, None, None, None),
         "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
         "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
@@ -26,7 +28,7 @@ init python:
     }
 
     # O acontecimento que cada filme mostra.
-    AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
+    AR_FILMA = {"aceno_noite": "rajada", "largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
                 "laje_dia": "aves", "laje_dourada": "rajada", "laje_perto": "aves", "janela_dia": "rajada", "janela_dourada": "rajada", "balcao_dia": "petalas",
                 "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada"}
 
@@ -91,6 +93,10 @@ init python:
             renpy.show("samuel neutral", at_list=[ROBO_SAMUEL])
         if chega:
             ladeira_foco(*chega[:3], t=chega[3])
+        if nome == "despedida_noite" and not vazio:
+            # Como no corte da cena, mostre a aproximação antes de mandar a câmera voltar.
+            renpy.with_statement(corte_de_plano)
+            cam25_sai(4.0)
 
 label ar_prova_filma:
     window hide
@@ -184,6 +190,31 @@ init python:
         """O instante do último quadro desenhado pela peça."""
         return peca.modelo.uniforms["u_rw_tempo"] if peca.modelo is not None else 0.0
 
+    def ar_prova_cortina():
+        # Parte opaca do pano esquerdo, acima da mão e longe da borda.
+        def amostra(t):
+            AR_RELOGIO.agora = lambda: t
+            foto = renpy.render_to_surface(ladeira_janela("_noite", aceno=True), st=t, resize=True)
+            return [foto.get_at((x, y))[:3] for x in range(566, 636, 3) for y in range(210, 391, 3)]
+        try:
+            ar_recomeca()
+            ar_dispara("rajada")
+            antes, depois = amostra(0.0), amostra(1.8)
+            return sum(max(abs(a - b) for a, b in zip(p, q)) >= 4 for p, q in zip(antes, depois))
+        finally:
+            del AR_RELOGIO.agora
+            ar_recomeca()
+
+    def ar_prova_despedida():
+        # Centro do vidro e faixa inferior no muro, com recorte de 160 e zoom de 1,25.
+        plano = ladeira_quadro(noite=True, topo=160, fim=True, animar=True)
+        def luz(t):
+            foto = renpy.render_to_surface(plano, st=t, resize=True)
+            def linha(y):
+                return sum(sum(foto.get_at((x, y))[:3]) for x in range(635, 660, 5)) / 15.0
+            return sum(linha(y) for y in range(170, 195, 5)) / 5, linha(210)
+        return list(zip(*(luz(t) for t in (0.0, 0.5, 0.925, 1.35, 2.0))))
+
 screen ar_prova_tapa():
     frame:
         text "Tela de prova"
@@ -235,6 +266,16 @@ testsuite ar_ladeira:
         $ ar_dispara("a")
         $ AR_ACASO.limpa()
         assert eval AR_ACASO.passa("B", {"a": 5.0}, 1.0)[0] is None
+    testcase cortina_no_aceno:
+        $ pontos = ar_prova_cortina()
+        assert eval pontos > 100
+    testcase luz_da_despedida:
+        $ acendendo = ar_prova_despedida()
+        assert eval all(inicio < 60 and abs(espera - inicio) < 3 for inicio, espera, meio, fim, depois in acendendo)
+        assert eval all(abs(meio - (inicio + fim) / 2) < 5 and fim > 100 and abs(depois - fim) < 3 for inicio, espera, meio, fim, depois in acendendo)
+        $ persistent.vida_movimento = False
+        $ parada = ar_prova_despedida()
+        assert eval all(abs(v - acesa[-1]) < 5 for acesa, fixa in zip(acendendo, parada) for v in fixa)
     testcase janela_apagada:
         # Com a rajada no auge, a janela que se apaga fica apagada: o vento não traz de volta a cor acesa.
         run Start()

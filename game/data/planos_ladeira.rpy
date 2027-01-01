@@ -11,10 +11,10 @@ transform ladeira_brisa(dx, dy, t):
     ease t xoffset 0.0 yoffset 0.0
     repeat
 
-transform ladeira_acende:
-    alpha 0
+transform ladeira_acende(noite=False):
+    alpha (1.0 if noite else 0.0)
     pause 0.5
-    linear 0.85 alpha 1.0
+    linear 0.85 alpha (0.0 if noite else 1.0)
 
 transform ladeira_aceno:
     subpixel True
@@ -50,10 +50,11 @@ init python:
         if aceno:
             mao = ladeira_anoitecer(Image(pasta + "mao.webp")) if noite else Image(pasta + "mao" + luz + ".webp")
             itens.append(ladeira_aceno(mao) if persistent.vida_movimento and _preferences.transitions else mao)
-        if noite:
-            return Fixed(*itens, ladeira_anoitecer(Image(pasta + "cortina.webp")))
-        pano = pasta + "cortina" + luz + ".webp"
-        itens.append(RwAr(pano, LADEIRA_AR + "cortina" + luz, (480, 60, 760, 920), solta=2, **k) if animar else Image(pano))
+        # O pano à frente da mão segue o mesmo vento do fundo. À noite usa a máscara da arte neutra.
+        nome = "cortina" + ("" if noite else luz)
+        pano = pasta + nome + ".webp"
+        frente = RwAr(pano, LADEIRA_AR + nome, (480, 60, 760, 920), noite=noite, solta=2, **k) if animar else Image(pano)
+        itens.append(ladeira_anoitecer(frente) if noite else frente)
         return Fixed(*itens)
 
     def ladeira_balcao(luz=""):
@@ -141,9 +142,15 @@ init python:
                 risco = Transform("images/planos_g2/ladeira/giz_" + giz + ("_dourada" if dourada else "") + ".webp",
                     crop=(0, topo, 1536, 864), zoom=1.25)
                 camadas.append(ladeira_anoitecer(risco) if noite else risco)
-            if fim and nome == "casas" and not noite:
+            if fim and ((not noite and nome == "casas") or (noite and movimento and nome in ("casas", "muro"))):
                 acesa = Transform("images/planos_g2/ladeira/acesa.webp", crop=(0, topo, 1536, 864), zoom=1.25)
-                camadas.append(ladeira_recuo(ladeira_acende(acesa) if movimento else acesa, recuo))
+                # A casa já vem acesa na arte noturna. Retire a sombra só dessa janela.
+                if noite:
+                    # A última faixa do vidro está no muro, que não recua com as casas.
+                    if nome == "muro":
+                        acesa = AlphaMask(acesa, parado("muro"))
+                    acesa = Transform(acesa, matrixcolor=TintMatrix("#26336a"))
+                camadas.append(ladeira_recuo(ladeira_acende(child=acesa, noite=noite) if movimento else acesa, recuo))
         if animar:
             # A copa está mais perto de quem olha: na chegada ela passa mais depressa. Parada, já está pintada no muro.
             camadas.append(ladeira_recuo(ladeira_vivo("copa", luz, quadro, Null(1920, 1080), lugar), -130))
