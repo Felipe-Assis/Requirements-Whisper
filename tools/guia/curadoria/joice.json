@@ -1,5 +1,5 @@
 {
-  "lide": "Estudante de moda e design, Joice atravessa as oito semanas desenhando uma coleção e puxando conversa. Vocês se veem no campus, no café e na casa dela, se combinarem antes. A amizade anda no ritmo dos dois lados e não mexe em nota nenhuma do estágio.",
+  "lide": "Estudante de moda e design, Joice atravessa as oito semanas desenhando uma coleção e puxando conversa. Vocês se veem no campus, no café e na casa dela, se combinarem antes. A amizade anda no ritmo dos dois lados e não mexe na avaliação do projeto.",
   "marcos": [
     {
       "cg": "j6_campus",
@@ -184,6 +184,25 @@
           "legenda": "Quem não escolheu."
         }
       ]
+    },
+    {
+      "id": "joice-areia",
+      "titulo": "Um vestido na areia",
+      "texto": [
+        "Da semana 5 em diante, se vocês passearem na orla e não chover, Joice desenha um vestido na areia com a ponta do dedo. “Pera, falta um bolso.”",
+        "Você pode escrever o nome dela no bolso, a sua inicial, os dois ou só olhar. Depois vem a onda e deixa a areia lisa."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/areia_menu.png",
+          "legenda": "O vestido ganhou um bolso. O que vai escrito nele?"
+        },
+        {
+          "quadro": "suites/areia_onda.png",
+          "legenda": "As duas assinaturas, um instante antes da onda."
+        }
+      ],
+      "fica": "Ninguém guarda o desenho. Joice comenta o que você escreveu."
     },
     {
       "id": "joice-convite",

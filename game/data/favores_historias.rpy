@@ -203,7 +203,7 @@ init python:
         caminho = "images/characters/{}/{}.png".format(nome, expressao)
         if lugar:
             # A cena escolheu onde a pessoa está (planos_pessoa) e cuida dos objetos em volta.
-            renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[lugar])
+            config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[lugar])
             return
         renpy.hide("favor_pessoa")
         renpy.hide("favor_banco")
@@ -211,12 +211,12 @@ init python:
             banco = "images/favores/objetos/academia_banco.png"
             if renpy.loadable(caminho) and renpy.loadable(banco):
                 renpy.show("favor_banco", what=Image(banco), at_list=[favor_banco_pose], zorder=0)
-                renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[favor_malu_sentado], zorder=1)
+                config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[favor_malu_sentado], zorder=1)
                 return
             caminho = "images/characters/malu/neutral.png"
         if renpy.loadable(caminho):
             posicao = left_zoom if nome == "helena" and renpy.showing("bg mostra_auditorio") else right_zoom
-            renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[posicao])
+            config.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[posicao])
 
     def favor_nome_gato_validar(texto):
         return " ".join(str(texto).split())[:24].strip()

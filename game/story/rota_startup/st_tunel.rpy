@@ -78,7 +78,7 @@ init python:
         """O túnel escurece o ônibus e quem está nele. O celular continua aceso."""
         renpy.show(("bg", "onibus_dia"), at_list=[demoday_luz(luz)])
         for pessoa in ("st_ceo", "st_qualidade"):
-            renpy.show((pessoa, "neutral"), at_list=[st_tunel_pessoa(*ST_TUNEL_LUGAR[pessoa] + (luz,))])
+            config.show((pessoa, "neutral"), at_list=[st_tunel_pessoa(*ST_TUNEL_LUGAR[pessoa] + (luz,))])
 
 
 screen st_tunel_cafe():

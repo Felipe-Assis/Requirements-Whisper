@@ -401,6 +401,17 @@
       "icone": "estudando"
      },
      {
+      "id": "padaria",
+      "nome": "Padaria da esquina",
+      "lugar": "padaria",
+      "sub": "balcão, mesas e pão quente",
+      "bg": "gente_padaria_salao_dia",
+      "bg_noite": "gente_padaria_salao_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
       "id": "joice_campus",
       "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
@@ -684,6 +695,18 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_ladeira_largo",
+      "nome": "Rua da Ladeira · largo",
+      "lugar": "pontes",
+      "sub": "alto da ladeira · birosca aberta, com ou sem visita marcada",
+      "bg": "favor_ladeira_largo",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
       "id": "favor_joice_mesa",
       "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
@@ -829,10 +852,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -932,10 +955,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -987,10 +1010,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -1097,10 +1120,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -1868,6 +1891,17 @@
       "icone": "estudando"
      },
      {
+      "id": "padaria",
+      "nome": "Padaria da esquina",
+      "lugar": "padaria",
+      "sub": "balcão, mesas e pão quente",
+      "bg": "gente_padaria_salao_dia",
+      "bg_noite": "gente_padaria_salao_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
       "id": "joice_campus",
       "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
@@ -2151,6 +2185,18 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_ladeira_largo",
+      "nome": "Rua da Ladeira · largo",
+      "lugar": "pontes",
+      "sub": "alto da ladeira · birosca aberta, com ou sem visita marcada",
+      "bg": "favor_ladeira_largo",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
       "id": "favor_joice_mesa",
       "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
@@ -2324,10 +2370,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2445,10 +2491,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2511,10 +2557,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2549,7 +2595,7 @@
       ],
       "st_qualidade": [
        "estudando",
-       "Lorena anotando o teste com calouros"
+       "Lorena anotando o teste com o pessoal do primeiro ano"
       ],
       "st_ceo": [
        "reuniao",
@@ -2652,10 +2698,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3060,7 +3106,7 @@
   },
   "corporativo": {
    "empresa": "Grupo Vértice",
-   "produto": "SGC",
+   "produto": "Compasso no SGC",
    "team": [
     "co_mentora",
     "co_legado",
@@ -3454,6 +3500,17 @@
       "icone": "estudando"
      },
      {
+      "id": "padaria",
+      "nome": "Padaria da esquina",
+      "lugar": "padaria",
+      "sub": "balcão, mesas e pão quente",
+      "bg": "gente_padaria_salao_dia",
+      "bg_noite": "gente_padaria_salao_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
       "id": "joice_campus",
       "nome": "Mesa da Joice no campus",
       "lugar": "predio_projeto",
@@ -3737,6 +3794,18 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_ladeira_largo",
+      "nome": "Rua da Ladeira · largo",
+      "lugar": "pontes",
+      "sub": "alto da ladeira · birosca aberta, com ou sem visita marcada",
+      "bg": "favor_ladeira_largo",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
       "id": "favor_joice_mesa",
       "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
@@ -3869,10 +3938,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3953,10 +4022,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -4000,10 +4069,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -4091,10 +4160,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -4644,6 +4713,20 @@
    "interno": null,
    "predio": false
   },
+  "padaria": {
+   "nome": "Padaria da esquina",
+   "rotulo": "Padaria",
+   "bairro": "laranjeiras",
+   "ancora": [
+    340,
+    860
+   ],
+   "largura": 190,
+   "balao": "acima",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
   "casa_joice": {
    "nome": "Casa da Joice",
    "bairro": "laranjeiras",
@@ -4844,6 +4927,12 @@
    "alt": "Medalha redonda presa a uma coleira",
    "resumo": "Escolher com Bento o que a plaquinha do Pingo precisa dizer."
   },
+  "robo": {
+   "titulo": "O robô sou eu",
+   "icone": "gui/favores/robo.svg",
+   "alt": "Seta de fita sobre um quadriculado",
+   "resumo": "Fazer ao pé da letra o jogo que Yasmin escreveu para o chão da sala."
+  },
   "convite_joice": {
    "titulo": "Um convite",
    "icone": "gui/favores/convite_joice.svg",
@@ -5002,7 +5091,7 @@
     },
     {
      "id": "evento",
-     "titulo": "Acompanhar a apresentação de Joice",
+     "titulo": "Acompanhar a apresentação da Joice",
      "semana_min": 7,
      "semana_max": 7,
      "lugar": "mercado",
@@ -5610,6 +5699,39 @@
      "energia": 0
     }
    ]
+  },
+  "robo": {
+   "label": "favor_historia_robo",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Um jogo no chão da sala",
+     "semana_min": 3,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "O robô sobe a ladeira",
+     "semana_min": 4,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Um bilhete no mural",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 0,
+     "energia": 0
+    }
+   ]
   }
  },
  "FAVORES_HISTORIAS_ITENS": {
@@ -5640,7 +5762,7 @@
    "pasta": "artefatos"
   },
   "amostra_tecido": {
-   "nome": "Amostra da peça de Joice",
+   "nome": "Amostra da peça da Joice",
    "tipo": "proprio",
    "asset": "amostra_tecido"
   },
@@ -5712,7 +5834,7 @@
    "asset": "foto_joice_moldura"
   },
   "foto_joice_bilhete": {
-   "nome": "Bilhete de Joice sobre o passeio",
+   "nome": "Bilhete da Joice sobre o passeio",
    "tipo": "proprio",
    "asset": "foto_joice_bilhete"
   },
@@ -5758,7 +5880,7 @@
    "asset": "versoes_etiqueta"
   },
   "pagina_peca": {
-   "nome": "Peça que você coloriu no ateliê de Joice",
+   "nome": "Peça que você coloriu no ateliê da Joice",
    "tipo": "proprio",
    "asset": null
   },
@@ -5851,7 +5973,7 @@
     "Oi! Tô no meio de uma call, mas me conta: qual foi a última dúvida que apareceu?",
     "Quando alguém disser 'fácil', pergunta: fácil pra fazer o quê?",
     "Me dá um exemplo com números? Fica mais claro do que só usar adjetivos.",
-    "Hoje vi a Bia lançando gasto no bandejão. Observar ensina coisa que entrevista não pega.",
+    "Hoje vi a Bia lançando um gasto no bandejão. Tem detalhe que só aparece quando a gente olha. Na entrevista nem sempre a pessoa lembra de contar.",
     "Se o Vinícius pedir algo novo, não diga sim nem não ainda. Pergunta o que muda no prazo.",
     "Cansou? Descansar também tá no plano, viu.",
     "No critério, põe o dado inicial, a ação e o resultado. Sem isso, como a gente confere?",
@@ -5866,7 +5988,7 @@
     "Veja bem: antes de escolher a ferramenta, desenha o caminho do dado.",
     "Se a mesma requisição chegar de novo, dá pra repetir sem estragar nada? Aí sim eu durmo tranquilo.",
     "Pra dinheiro, eu guardo os centavos como números inteiros. Evito usar float.",
-    "Log não é diário. Não escreva nele o que você não mostraria para a Bia.",
+    "Antes de escrever uma coisa no log, pensa se você mostraria aquilo para a Bia. Se não mostraria, deixa de fora.",
     "Estou revisando um PR. Respondo com calma daqui a pouco.",
     "Em 2009 derrubei um banco de dados numa sexta. Desde então, não publico na sexta.",
     "Dado que você não guarda não vaza.",
@@ -5898,8 +6020,8 @@
     "Oxe, 'confuso' não é defeito. Confuso onde, em qual passo?",
     "Teste o caminho de cancelar também. Usuário desiste o tempo todo.",
     "O botão de excluir precisa ter nome para o leitor de tela, não só um ícone.",
-    "Cadê a evidência? Uma avaliação é um sinal; nove é um padrão.",
-    "Mês que vem tem teste de usabilidade com calouros. Quer assistir?",
+    "Me mostra as avaliações? Se uma pessoa fala disso, eu fico de olho. Agora, se já são nove com a mesma queixa, tem coisa se repetindo aí.",
+    "Mês que vem tem teste de usabilidade com o pessoal do primeiro ano. Quer assistir?",
     "Bom descanso! Amanhã eu te mostro o que achei."
    ]
   },
@@ -5960,7 +6082,7 @@
     "Tô tomando café na caneca de 2008. Ela já sobreviveu a três reestruturações.",
     "Teste de regressão é o jeito educado de dizer \"não confio na minha memória\". E faz bem.",
     "Se eu me aposentar e ninguém souber das rotinas noturnas do SGC, a culpa é minha. Me cobra.",
-    "Pergunta boba não existe. Existe pergunta que eu respondi em 2012 e esqueci de documentar."
+    "Pode perguntar, não tem nada de bobo nisso. É bem capaz de eu já ter respondido em 2012 e esquecido de anotar."
    ]
   },
   "co_dev": {
@@ -5975,7 +6097,7 @@
     "Tô ouvindo lo-fi e lendo PL/SQL. Combinação estranha, mas funciona.",
     "Me chama pra pair quando quiser. Explicar pra alguém me ajuda a achar meus próprios bugs.",
     "Camada anticorrupção parece nome de série policial, mas é só um tradutor entre dois sistemas.",
-    "Commit pequeno, mensagem clara. Aprendi do jeito difícil num PR de duas mil linhas."
+    "Agora eu faço commit pequeno e explico direitinho na mensagem o que mudei. Aprendi depois de um PR de duas mil linhas."
    ]
   },
   "co_qualidade": {
@@ -5986,7 +6108,7 @@
     "Registra o requisito, o teste e a mudança. Depois eu preciso conferir os três.",
     "RFC sem plano de rollback eu devolvo antes do CAB. Nada pessoal.",
     "Perfil se testa pelo lado do \"não\": o atendente tenta abrir a auditoria e tem que dar acesso negado.",
-    "Toda vez que acho senha em arquivo de configuração eu respiro fundo. Registra, troca, sem caça às bruxas.",
+    "Toda vez que acho uma senha no arquivo de configuração eu respiro fundo. Vamos registrar o que aconteceu e trocar a senha. Não precisa sair procurando culpado.",
     "Mudança emergencial é para restaurar serviço, não para furar fila.",
     "Tô revisando o plano de testes. Se quiser ver, vem. É menos chato do que parece.",
     "Dica de inspeção: procura o que falta, o que tem duas leituras e o que briga com outra regra.",
@@ -6015,7 +6137,7 @@
    "offline": [
     "Fala! Tô na estrada indo pra uma subestação. Se eu sumir, é falta de sinal.",
     "Meu problema é simples: quero saber o que fizeram no chamado sem ter que ligar.",
-    "Técnico de campo não abre intranet. Abre o celular. Pensa nisso.",
+    "Quando eu estou em campo, não fico abrindo a intranet. O que eu tenho na mão é o celular. Lembra disso quando for fazer a tela.",
     "Quando o chamado diz \"resolvido\" e o problema continua, eu quero poder reabrir.",
     "Pode me mandar a tela pra eu testar? Prefiro testar do que imaginar.",
     "Esse negócio de aviso no WhatsApp, se não der agora, me explica o porquê que eu entendo.",
@@ -6174,6 +6296,11 @@
    "portrait": "images/characters/copa_renato/portrait.png",
    "desc": "Cuida dos avisos da Copa do Aterro. Gosta de contar o que acontece no campo.",
    "rota": ""
+  },
+  "vo": {
+   "name": "Vó",
+   "portrait": "images/characters/vo/portrait.webp",
+   "desc": "Sua avó. Escreve pouco e manda áudio."
   }
  },
  "CGS": {
@@ -6313,6 +6440,18 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/j2_cafe_noite.png"
+  },
+  "j2_cafe_seco": {
+   "momento": "favor_historia_foto_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j2_cafe_seco.png"
+  },
+  "j2_cafe_seco_noite": {
+   "momento": "favor_historia_foto_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j2_cafe_seco_noite.png"
   },
   "j3": {
    "momento": "favor_historia_concurso_joice",
@@ -7065,6 +7204,11 @@
    "tag": "st_npc_italo",
    "cor": "#9FD3C7"
   },
+  "st_claire": {
+   "nome": "Claire",
+   "tag": null,
+   "cor": "#F2B8A0"
+  },
   "favor_helena": {
    "nome": "Helena Duarte",
    "tag": "favor_pessoa",
@@ -7139,6 +7283,46 @@
    "nome": "Joice",
    "tag": "joice",
    "cor": "#D7B46A"
+  },
+  "yasmin": {
+   "nome": "Yasmin",
+   "tag": "yasmin",
+   "cor": "#F0A35E"
+  },
+  "samuel": {
+   "nome": "Samuel",
+   "tag": "samuel",
+   "cor": "#7FC4D6"
+  },
+  "abertura_vo": {
+   "nome": "Vó",
+   "tag": null,
+   "cor": "#E8C39E"
+  },
+  "abertura_porta": {
+   "nome": "Rafa, do outro lado da porta",
+   "tag": null,
+   "cor": "#8EC07C"
+  },
+  "saude_voz_recepcao": {
+   "nome": "Recepção do Instituto",
+   "tag": null,
+   "cor": "#8FA3B8"
+  },
+  "ladeira_edson": {
+   "nome": "ladeira_nome('co_solicitante')",
+   "tag": null,
+   "cor": "#F0C987"
+  },
+  "ladeira_ademar": {
+   "nome": "ladeira_nome('favor_ademar')",
+   "tag": null,
+   "cor": "#E5C07B"
+  },
+  "ladeira_rayane": {
+   "nome": "ladeira_nome('st_npc_rayane')",
+   "tag": null,
+   "cor": "#FFB870"
   }
  },
  "versao": "1.8.2"

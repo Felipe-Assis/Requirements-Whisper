@@ -9,7 +9,6 @@ init python:
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
         planos = [mar_vivo(), mar_vivo("tarde"), mar_vivo("noite"),
-            MarVivo("aterro_parque_tarde", "images/bg/aterro_parque_tarde.png"),
             MarVivo("orla", CGS["encontro_orla"]["arquivo"]),
             MarVivo("orla_noite", CGS["encontro_orla_noite"]["arquivo"])]
         for plano in planos:
