@@ -647,8 +647,8 @@
     "favor_sergio": {
       "nome": "Sérgio",
       "matriz": "matrizes/favor_sergio.flac",
-      "sha256": "eb682ae63608acc4107c62920fa67d100cd5d5a84b95a46538355b16409946af",
-      "texto_matriz": "Aí! Acendeu! E olha que me disseram pra jogar fora!! Era só um fio solto. Pode levar, que essa aí ainda dura bastante.",
+      "sha256": "2824ce6c56a6e3d5e4b2f5799a1a1d8341b1ff2f54894cfe5820f8076b553162",
+      "texto_matriz": "Essa aqui eu consertei ontem, com calma. Quer ver? Pode ligar. Ainda dura bastante.",
       "origem": {
         "descricao": "Voz do elenco escolhida no casting do projeto. Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
         "gravacao_casting": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_sergio/base_neutra.wav",
@@ -663,9 +663,8 @@
           "motor": "Higgs Audio v3",
           "partida": "matriz anterior, no commit 7714f2c6",
           "data": "2026-12-31",
-          "rodada": 0,
-          "tentativa": 5,
-          "semente": 6458910995145792262
+          "tomada": "mz_sergio_c",
+          "motivo": "a primeira expressiva tinha trechos agudos (419 Hz) e puxava as falas para o grito"
         }
       },
       "idade_aparente": 44,

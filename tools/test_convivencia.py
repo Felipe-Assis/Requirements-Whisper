@@ -731,7 +731,7 @@ class ConvivenciaTests(unittest.TestCase):
             "guto_cine": ("Hoje quem escolheu a sessão", "Mandar um áudio pro grupo errado"),
             "lia_praca": ("Saí da cozinha e passei uma hora inteira", "E você, tá passeando ou só cortando caminho"),
             "celina_praca": ("Se você ouvir um estalo, hoje é o banco da", "Vou ficar mais um pouco aqui."),
-            "nara_aterro": ("A sombra muda mais rápido do que eu desenho.", "Eu gosto de desenhar uma coisa que não vai pra vitrine"),
+            "nara_aterro": ("A sombra anda mais rápido do que a minha mão.", "Eu gosto de desenhar uma coisa que não vai pra vitrine"),
             "antonio_orla": ("Se você veio pedir uma série de exercícios", "Uma sobra muito bem tratada"),
             "antonio_cafe": ("Tô montando uma lista de músicas", "Põe uma bem calma no fim, pra ir relaxando"),
             "bento_aterro": ("Hoje eu saí de bobeira", "É o pedaço que não tem rua pra atravessar"),
