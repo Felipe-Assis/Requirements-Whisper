@@ -35,6 +35,10 @@ MANUAIS = {
     "characters/co_dev/corrida.png": ((233, 1463, 49, 0),) * 2,
     "characters/developer_coding/corrida.png": ((229, 1485, 67, 0),) * 2,
     "characters/st_ceo/corrida.png": ((151, 1472, 63, 0),) * 2,
+    # Recortes menores: medidos já ampliados para 1536 de altura e centrados na folha de 1024.
+    "characters/joaos/atrasado.png": ((575, 1524, 66, 14),) * 2,
+    "characters/joaos/goleiro.png": ((495, 1524, 65, -45),) * 2,
+    "characters/joaos/goleiro_vinho.png": ((495, 1524, 65, -45),) * 2,
     # Agachados: a mão e o joelho também chegam perto do chão, e a medida automática não acha as solas.
     "characters/yasmin/giz.png": ((365, 1500, 91, -20), (490, 1481, 75, -35)),
     "characters/samuel/tampinha.png": ((322, 1485, 62, 25), (660, 1460, 108, -50)),

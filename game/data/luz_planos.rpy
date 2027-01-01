@@ -108,14 +108,16 @@ init 10 python hide:
     """)
     # Ar livre no fim da tarde.
     luzes((.975, .945, .925), 1, (33, 21, 8), .13, .4, .1, 1.8, """
-        favor_praca_tarde favor_orla_tarde startup_terraco_poente
+        favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde
     """)
     luzes((.975, .94, .92), -1, (33, 21, 8), .13, .4, .1, 1.8, """
         praia_areia_tarde aterro_parque_tarde gente_campo_mar ladeira_laje_dourada
     """)
-    # Ladeira dourada: o sol vem de trás do morro.
-    luzes((.95, .885, .885), 1, (34, 19, 7), .15, .42, .1, 1.3, """
+    # Ladeira dourada: o sol vem de trás do morro, no meio do largo. A escada e a birosca ficam à direita dele; a janela, à esquerda.
+    luzes((.95, .885, .885), -1, (34, 19, 7), .15, .42, .1, 1.3, """
         favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada
+    """)
+    luzes((.95, .885, .885), 1, (34, 19, 7), .15, .42, .1, 1.3, """
         ladeira_janela_dourada ladeira_rente_dourada
     """)
     # Salas de aula e laboratório à noite: lâmpadas claras no teto.
@@ -196,8 +198,8 @@ init 10 python hide:
     """)
     # Rua à noite com luz quente em volta: praça, jardim e largo.
     luzes((.93, .865, .84), -1, (31, 21, 6), .15, .24, .15, 1.0, """
-        favor_praca_noite favor_praca_feira_noite favor_praca_feira_ocupada_noite
-        favor_jardim_joice_noite pontes_calcada_noite
+        favor_praca_noite cidade_calcada_noite favor_praca_feira_noite
+        favor_praca_feira_ocupada_noite favor_jardim_joice_noite pontes_calcada_noite
     """)
     luzes((.93, .865, .84), 1, (31, 21, 6), .15, .24, .15, 1.0, """
         favor_ladeira_largo_noite ladeira_balcao_noite
@@ -281,11 +283,12 @@ init 10 python hide:
     """)
     # Ar livre de dia: sol filtrado pelas copas.
     luzes((.97, .975, .985), 1, (28, 23, 12), .12, .34, .15, 1.8, """
-        favor_praca_manha favor_praca_feira favor_praca_feira_ocupada feira_mesa favor_orla_manha
-        copa_aterro_dia favor_aterro_abrigo favor_aterro_abrigo_exposicao varal_corda
-        startup_terraco_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_pontes_entrada
-        favor_jardim_joice favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje
-        ladeira_janela ladeira_rente gente_campo_chegada gente_campo_beira gente_campo_gol
+        favor_praca_manha favor_praca_feira favor_praca_feira_ocupada cidade_calcada_manha
+        feira_mesa favor_orla_manha copa_aterro_dia favor_aterro_abrigo
+        favor_aterro_abrigo_exposicao varal_corda startup_terraco_dia cafe_esquina_exterior_dia
+        pontes_rua pontes_calcada favor_pontes_entrada favor_jardim_joice favor_ladeira_largo
+        ladeira_escada ladeira_balcao ladeira_laje ladeira_janela ladeira_rente gente_campo_chegada
+        gente_campo_beira gente_campo_gol
     """)
     luzes((.97, .975, .985), -1, (28, 23, 12), .12, .34, .15, 1.8, """
         praia_areia_manha aterro_parque_dia
@@ -294,4 +297,7 @@ init 10 python hide:
     luzes((.94, .95, .975), 1, (13, 13, 14), .09, .1, .3, 1.0, """
         escritorio_interior_vazio cafe_esquina_chuva favor_jardim_joice_chuva joice_casa_chuva
         joice_sofa_chuva
+    """)
+    luzes((.94, .95, .975), -1, (13, 13, 14), .09, .1, .3, 1.0, """
+        cidade_calcada_chuva
     """)

@@ -111,7 +111,7 @@ init 1 python:
                 renpy.show("cenario_meio", what=rw_vivo(meio), zorder=MEIO_ZORDER)
             else:
                 renpy.hide("cenario_meio")
-        sombra_sincroniza(plano_nome() if not meio else None, bool(dados and not meio))
+        sombra_sincroniza(plano_nome(), bool(dados and not meio))
 
     config.start_interact_callbacks.append(planos_sincroniza)
 

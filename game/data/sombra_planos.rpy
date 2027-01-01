@@ -51,9 +51,13 @@ init 10 python hide:
         copa_aterro_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_jardim_joice
         favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje
     """)
-    # O sol baixo vem de trás do morro: no largo a sombra cai para quem olha; na laje, para a cidade.
-    pisos((-110, 330), (26, 18, 34), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
-    pisos((110, -120), (49, 35, 60), .60, "ladeira_laje_dourada")
+    # O sol baixo vem de trás do morro: a sombra cai para quem olha, como a da bicicleta.
+    pisos((150, 330), (26, 18, 34), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
+    # Os pés encostam na mureta: a sombra corre pelo piso, rente a ela, sem subir na parede.
+    pisos((330, 96), (40, 27, 50), .60, "ladeira_laje_dourada")
+    pisos((-555, 165), (49, 41, 52), .60, "cidade_calcada_manha cidade_calcada_centro_tarde")
+    pisos((300, 110), (23, 21, 36), .36, "cidade_calcada_noite")
+    pisos((210, 78), (28, 26, 34), .36, "cidade_calcada_chuva")
     pisos((480, 156), (23, 21, 36), .60, """
         favor_praca_feira_ocupada_noite favor_praca_noite copa_aterro_noite
         pontes_rua_noite pontes_calcada_noite favor_jardim_joice_noite
@@ -84,6 +88,15 @@ init 10 python hide:
     """)
     pisos((305, 96), (50, 36, 36), .36, "demo_day_coxia transicao_elevador")
     pisos((242, 90), (26, 26, 38), .36, "sala_servidores")
+    # O móvel da frente passa por cima da sombra; os pés aparecem ao lado ou embaixo dele.
+    pisos((242, 90), (26, 26, 38), .36, """
+        sala_servidores_neide compasso_escritorio_janela_manha compasso_escritorio_janela_tarde
+        compasso_escritorio_janela_poente
+    """)
+    pisos((-242, 90), (26, 26, 38), .36, "sala_arquivo_mesa")
+    pisos((-242, 90), (10, 10, 16), .36, "compasso_escritorio_janela_noite")
+    # Só o corredor tem piso à vista na plateia.
+    pisos((200, 78), (24, 6, 12), .36, "favor_cine_plateia_g3")
     pisos((128, 58), (66, 47, 42), .36, "cafe_torre_terreo_dia")
     pisos((-480, 156), (23, 21, 36), .60, "favor_orla_noite favor_ladeira_largo_noite ladeira_balcao_noite aterro_parque_noite")
     pisos((480, 156), (23, 21, 36), .60, "favor_praca_feira_noite praia_areia_noite")
