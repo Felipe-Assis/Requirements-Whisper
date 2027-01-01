@@ -464,6 +464,7 @@ screen robo_fim(tira):
     $ t = robo_medidas()[1]
     add robo_fundo(tira)
     fixed:
+        at (jl_surge(0.20) if jl_movimento() else jl_parado)
         align (0.5, 0.45)
         fit_first True
         frame:

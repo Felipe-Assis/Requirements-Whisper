@@ -135,8 +135,10 @@ screen jl_fim_painel(titulo, linhas, imagem=None, alto=False, borda=None, prefix
     # Fim inconfundível: o jogo escurece e só resta um botão.
     $ t = 34 if texto_maior_ativo() else 29
     # alto: painel no topo e véu leve, quando o que mudou está na parte de baixo da cena.
-    add Solid("#06100e40" if alto else "#06100ec8")
+    $ entrada = jl_surge(0.20) if jl_movimento() else jl_parado
+    add Solid("#06100e40" if alto else "#06100ec8") at entrada
     frame:
+        at entrada
         style "jl_painel"
         align (0.5, 0.07 if alto else 0.5)
         xsize 1240
