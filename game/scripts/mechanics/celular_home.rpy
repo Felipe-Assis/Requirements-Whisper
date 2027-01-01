@@ -410,29 +410,34 @@ style cel_voltar is cel_botao:
     hover_background rw_placa("#101820", "#ffffff", foco=True)
 
 screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar", veu=True):
+    $ toque = renpy.variant("touch")
     $ maior = texto_maior_ativo()
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
     use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png"), veu=veu):
         use celular_hora()
         hbox:
-            pos (16, 48)
+            pos (16, 38 if toque else 48)
             spacing 10
             button:
                 style "cel_voltar"
                 padding (10, 8)
+                if toque:
+                    ysize 112
+                    xminimum 112
                 yalign 0.5
                 id voltar_id
                 alt (voltar or __("Voltar para o início"))
                 action acao_voltar
                 hbox:
+                    yalign .5
                     spacing 4
                     add rw_icone("volta", "#ffffff", 34) yalign 0.5
-                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (26 if maior else 22)
+                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (31 if toque else 26 if maior else 22)
             vbox:
                 yalign 0.5
                 xmaximum 430
-                text titulo style "cel_texto" size (34 if maior else 29) bold True id "celular_titulo" substitute False
+                text titulo style "cel_texto" size (34 if maior else 31 if toque else 29) bold True id "celular_titulo" substitute False
                 if sub:
                     text sub style "cel_texto" size (25 if maior else 21) id "celular_sub" substitute False
         fixed:
