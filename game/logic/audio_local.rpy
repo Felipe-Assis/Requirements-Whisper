@@ -566,6 +566,8 @@ init 20 python:
                  "bg fachada_instituto_noite": "bg fachada_instituto_tarde",
                  "bg empresa_cafe_tarde_balcao": "bg empresa_cafe_tarde",
                  "bg refeitorio_tarde_perto": "bg refeitorio_tarde_ocupado",
+                 "bg onibus_noite_vermelho": "bg cidade_onibus_janela_chuva",
+                 "bg transicao_onibus_noite": "bg cidade_onibus_janela_chuva",
                  "bg torre_reuniao_mesa": "bg torre_reuniao_dia"}.get(bg, bg)
         binding = RW_AUDIO["bindings"].get(alias)
         if not binding:

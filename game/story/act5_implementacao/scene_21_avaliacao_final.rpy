@@ -196,8 +196,7 @@ label scene_21_avaliacao_final:
 # Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).
 label scene_21_foto:
     $ cam25_corta()
-    scene
-    $ renpy.show("bg saude_recepcao_dia", what=cenario_cobrir("images/evolucao/interiores/saude_recepcao_dia.png"))
+    scene bg saude_recepcao_dia
     with fade
     show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)
     show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)

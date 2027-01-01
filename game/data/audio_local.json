@@ -2087,6 +2087,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg transicao_elevador": {
+      "music": "audio/local/music/corporativo.ogg",
+      "ambience": "audio/local/ambience/cine_foyer.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg refeitorio_tarde_ocupado": {
       "music": "audio/local/music/refeitorio.ogg",
       "ambience": "audio/local/ambience/refeitorio.ogg",

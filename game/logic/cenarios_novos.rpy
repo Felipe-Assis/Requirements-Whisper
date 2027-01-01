@@ -45,7 +45,10 @@ init python:
     def cenario_mostrar(fundo, montar=None):
         """Troca a cena sem perder os atributos de bg lidos pelo piso, pela câmera e pelo mapa."""
         imagem = montar(fundo) if montar else None
-        if fundo.startswith("images/"):
+        if fundo.startswith("images/cidade/"):
+            # As artes da rua são registradas com este prefixo, já com movimento e som.
+            fundo, imagem = "bg cidade_" + _cidade_nome(fundo), None
+        elif fundo.startswith("images/"):
             fundo = "bg " + fundo.rsplit("/", 1)[-1].rsplit(".", 1)[0]
         renpy.scene()
         renpy.show(fundo, what=imagem)

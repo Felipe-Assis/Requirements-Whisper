@@ -39,7 +39,7 @@ init 890 python:
     # Janela e projeção, em coordenadas do plano, sem o móvel da frente.
     _rw_3x2 = {"cozinha_noite", "favor_republica_cozinha", "favor_republica_cozinha_noite",
         "sala_arquivo_tarde", "cafe_esquina_manha", "cafe_esquina_tarde", "cafe_esquina_noite",
-        "sala_reunioes_manha", "sala_reunioes_tarde"}
+        "sala_reunioes_manha", "sala_reunioes_tarde", "transicao_elevador", "demo_day_auditorio"}
     _rw_janelas = {
         "escritorio_medica_mesa": ((967, 125, 440, 316), None),
         "escritorio_medica": ((1055, 207, 320, 260), None),
@@ -60,6 +60,7 @@ init 890 python:
         "sala_arquivo_mesa": ((1278, 0, 322, 385), (1022, 445, 442, 455)),
         "sala_arquivo_tarde": ((1164, 0, 436, 338), (172, 544, 622, 356)),
         "laboratorio_dia_ativo": ((1035, 0, 565, 380), (592, 474, 825, 363)),
+        "transicao_elevador": ((0, 0, 480, 425), (0, 440, 980, 460)),
     }
     for _nome in ("bandejao_universitario_tarde", "bandejao_universitario_tarde_ocupado"):
         _rw_janelas[_nome] = ((405, 251, 540, 145), (0, 455, 467, 445))
@@ -104,7 +105,8 @@ init 890 python:
     rw_luz_local("casarao_reuniao_mesa", "planos/casarao_mesa_fundo.webp",
         rw_facho((0, 60, 1600, 800), 1430, 195, 395))
     rw_luz_local("casarao_reuniao_quadro", "planos/casarao_quadro_fundo.webp",
-        rw_facho((510, 175, 1090, 725), 1490, 645, 290))
+        rw_facho((510, 175, 1090, 725), 1490, 645, 290),
+        rw_claridade((145, 238, 192, 168), (.055, .042, .024)))
     rw_luz_local("demo_day_coxia", "planos/demoday_coxia_fundo_dia.png",
         rw_facho((50, 45, 990, 825), 210, 885, 360), so_dia=True)
     rw_luz_local("campus_sala_dia campus_sala_estudo", "evolucao/campus/planos/sala_dia_fundo.webp",
@@ -181,3 +183,22 @@ init 890 python:
         rw_claridade((0, 280, 670, 289), (.023, .045, .08)))
     rw_luz_local("compasso_escritorio_telas_noite", "planos/compasso_telas_noite_fundo.webp",
         rw_claridade((455, 202, 741, 291), (.025, .049, .097)))
+
+    # No saguão o sol entra pela fachada e a luz da cabine bate no piso polido.
+    rw_luz_local("transicao_elevador", "bg/transicao_elevador.png",
+        rw_facho((60, 30, 1140, 790), 230, 900, 330, .75),
+        rw_claridade((1150, 545, 250, 300), (.11, .066, .026)))
+
+    # A copa com "máscara" no cadastro (tools/movimento/janelas.py): à noite a folha é escura demais para ser achada
+    # pela cor no shader. Fica acima do céu e abaixo das luzes. Nos outros planos, quem a lê é RwPlano.
+    for _nome, _dados in VIDA_LUGARES.items():
+        # No ônibus a palmeira passa por cima do RwPlano que já anima a árvore do outro lado da rua.
+        if "máscara" not in _dados or _nome not in RW_VIVOS_FUNDOS or _nome == "cidade_onibus_janela_tarde":
+            continue
+        _arquivo = RW_VIVOS_FUNDOS[_nome]
+        if any(e[0] == "copa" for e in RW_VIVOS[_arquivo]):
+            continue
+        _x, _y, _r, _b = _dados["vista"]
+        RW_VIVOS[_arquivo].insert(1 if _nome in _rw_janelas else 0, ("copa", (10 * _x, 10 * _y, 10 * (_r - _x), 10 * (_b - _y)),
+            (_arquivo, "images/movimento/vivo_janela_%s.webp" % _dados["máscara"]),
+            {"corte": (.078125, .84375) if _nome in _rw_3x2 else (0., 1.), "pano": (.0023, 0.)}))
