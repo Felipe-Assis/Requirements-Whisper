@@ -10,16 +10,22 @@ init python:
         def event(self, ev, x, y, st):
             inicio = self.drag_position
             foco = renpy.display.focus
-            if inicio is None or foco.get_grab() is not None:
+            if inicio is None or not self.draggable or foco.get_grab() is not None:
                 return super().event(ev, x, y, st)
 
+            # Em 844×390, 18 unidades do jogo são 6,5 px de tolerância ao toque.
+            import renpy.pygame as pygame
+            dx = inicio[0] - x if self.xadjustment.range else 0
+            dy = inicio[1] - y if self.yadjustment.range else 0
+            arrastou = dx * dx + dy * dy >= max(18, config.viewport_drag_radius) ** 2
+            if not arrastou and ev.type == pygame.MOUSEMOTION and any(ev.buttons):
+                return None
+
             # Alguns navegadores entregam apenas o início e o fim do gesto.
-            if renpy.map_event(ev, "viewport_drag_end"):
-                dx, dy = inicio[0] - x, inicio[1] - y
-                if dx * dx + dy * dy >= config.viewport_drag_radius ** 2:
-                    self.drag_position = None
-                    self.deslocar_inicio(inicio, (x, y))
-                    raise renpy.IgnoreEvent()
+            if arrastou and renpy.map_event(ev, "viewport_drag_end"):
+                self.drag_position = None
+                self.deslocar_inicio(inicio, (x, y))
+                raise renpy.IgnoreEvent()
 
             try:
                 return super().event(ev, x, y, st)

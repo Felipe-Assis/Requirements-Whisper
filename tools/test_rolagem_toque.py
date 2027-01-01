@@ -29,6 +29,6 @@ class RolagemToque(unittest.TestCase):
                     if nivel == recuo + 4:
                         propriedades.append(texto)
                 bloco = " ".join(propriedades)
-                if re.search(r"\bscrollbars\b", bloco) and not re.search(r"\bdraggable +True\b", bloco):
+                if re.search(r"\bscrollbars\b", bloco) and not re.search(r"""\bdraggable\s+(?:True\b|"touch"|'touch')""", bloco):
                     faltam.append(f"{arquivo.relative_to(game)}:{numero}")
         self.assertEqual(faltam, [])

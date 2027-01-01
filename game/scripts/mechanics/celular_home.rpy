@@ -805,7 +805,7 @@ screen celular_arrumar_painel(arr):
         pos (800, 60)
         xysize (1070, 960)
         mousewheel True
-        draggable True
+        draggable "touch"
         scrollbars "vertical"
         vscrollbar_unscrollable "hide"
         style_prefix "nb"

@@ -38,6 +38,19 @@ label rw_menu_com_aviso:
     hide screen chamada_recebida_aviso
     return
 
+label rw_menu_com_folha:
+    show screen leitura_papel("RF08A", "0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada")
+    menu (tipo="trabalho", coluna=LEITURA_OPCOES):
+        "Qual caso testa o limite?"
+        "Pontuação 2, esperando muito baixa.":
+            pass
+        "Pontuação 1, esperando muito baixa.":
+            pass
+        "Pontuação 4, esperando baixa.":
+            pass
+    hide screen leitura_papel
+    return
+
 testsuite menus_cobertos:
     testcase convite_do_campeonato:
         parameter maior = [False, True]
@@ -48,6 +61,8 @@ testsuite menus_cobertos:
         pause until screen "choice"
         pause .2
         assert eval rw_opcoes_cobertas() == []
+        if eval renpy.variant("touch"):
+            assert eval renpy.get_widget("choice", "choice_opcao_0").window_size[1] >= 112
         run Show("rw_tampa_resposta")
         pause until screen "rw_tampa_resposta"
         pause .2
@@ -56,3 +71,21 @@ testsuite menus_cobertos:
         $ persistent.texto_maior = False
         run MainMenu(confirm=False)
         pause until screen "main_menu"
+
+    testcase folha_acima_das_respostas:
+        if eval renpy.variant("touch"):
+            run Start()
+            pause until screen "say"
+            $ persistent.texto_maior = True
+            run Jump("rw_menu_com_folha")
+            pause until screen "choice"
+            pause .2
+            python hide:
+                folha = renpy.get_widget("leitura_papel", "leitura_folha")
+                lista = renpy.get_widget("choice", "choice_scroll")
+                topo = rw_rol_foco(lista).y
+                assert topo >= 24 + folha.window_size[1]
+                assert lista.yadjustment.range > 0
+            $ persistent.texto_maior = False
+            run MainMenu(confirm=False)
+            pause until screen "main_menu"

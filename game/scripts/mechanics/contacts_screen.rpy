@@ -76,6 +76,10 @@ style contato_tile is button:
     padding (12, 10)
     xsize 576
 
+style contato_tile:
+    variant "touch"
+    yminimum 112
+
 style contato_tile_text is cel_escuro:
     size 21
 
@@ -84,6 +88,8 @@ screen contact_tile(cid, conversar=None):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
         $ _maior = texto_maior_ativo()
+        $ _toque = renpy.variant("touch")
+        $ _tam_recado = (33 if _maior else 31) if _toque else (25 if _maior else 21)
         $ _disponivel = chat_contato_disponivel(cid)
         # Com conversa salva, quem está indisponível abre só para leitura;
         # o chat decide o envio por chat_roteiro_acessivel.
@@ -132,13 +138,13 @@ screen contact_tile(cid, conversar=None):
                     yalign 0.5
                     xsize 320
                     spacing 1
-                    text _nome style "contato_tile_text" size (29 if _maior else 25) bold True
+                    text _nome style "contato_tile_text" size ((36 if _maior else 33) if _toque else (29 if _maior else 25)) bold True
                     if _disponivel:
-                        text (_recado or _("Disponível")) style "contato_tile_text" size (25 if _maior else 21) color "#3c4452" id ("contato_recado_" + cid) substitute False
+                        text (_recado or _("Disponível")) style "contato_tile_text" size _tam_recado color "#3c4452" id ("contato_recado_" + cid) substitute False
                     else:
-                        text _("Indisponível agora") style "contato_tile_text" size (25 if _maior else 21) color "#4b5160"
+                        text _("Indisponível agora") style "contato_tile_text" size _tam_recado color "#4b5160"
                         if _reler:
-                            text _("Ver histórico") style "contato_tile_text" size (25 if _maior else 21) underline True id ("contato_reler_" + cid)
+                            text _("Ver histórico") style "contato_tile_text" size _tam_recado underline True id ("contato_reler_" + cid)
                     if _par:
                         text namoro_desde_texto().capitalize() style "contato_tile_text" size (25 if _maior else 20) color "#8a2850" id "contato_par" substitute False
                 vbox:
@@ -233,15 +239,18 @@ screen app_contatos(aparelho="celular"):
     default aba = "pessoas"
     default aberta = None
     $ maior = texto_maior_ativo()
+    $ abas = 112 if renpy.variant("touch") else 76
     use celular_moldura(cel_app_nome("ligacoes" if cel_rota() == "corporativo" else "contatos"), cel_cor()):
         vbox:
             hbox:
                 xpos 16
-                ysize 76
+                ysize abas
                 spacing 10
                 for k, nome in (("pessoas", _("Pessoas")), ("recentes", _("Recentes"))):
                     button:
                         style "cel_folha_botao"
+                        if renpy.variant("touch"):
+                            yminimum abas
                         yalign 0.5
                         xsize 285
                         id ("contatos_aba_" + k)
@@ -249,16 +258,19 @@ screen app_contatos(aparelho="celular"):
                         action SetScreenVariable("aba", k)
                         hbox:
                             xalign 0.5
+                            yalign 0.5
                             spacing 8
                             if aba == k:
                                 add rw_icone("visto", "#17141f", 26) yalign 0.5
-                            text nome style "cel_folha_botao_text"
+                            text nome style "cel_folha_botao_text":
+                                if renpy.variant("touch"):
+                                    size (34 if maior else 31)
             if aba == "pessoas":
-                use contatos_lista(782, cel_conversar)
+                use contatos_lista(858 - abas, cel_conversar)
             else:
                 viewport:
                     id "contatos_recentes"
-                    xysize (606, 770)
+                    xysize (606, 846 - abas)
                     xpos 6
                     mousewheel True
                     draggable True
@@ -365,6 +377,7 @@ screen app_papo(aparelho="celular"):
     modal True
     zorder 115
     $ maior = texto_maior_ativo()
+    $ toque = renpy.variant("touch")
     use celular_moldura(cel_app_nome("papo"), cel_cor(), cel_dia_texto()):
         viewport:
             id "papo_lista"
@@ -412,8 +425,8 @@ screen app_papo(aparelho="celular"):
                                 yalign 0.5
                                 xsize (320 if linha["ultima"] else 440)
                                 spacing 1
-                                text linha["nome"] style "contato_tile_text" size (29 if maior else 25) bold True substitute False
-                                text previa style "contato_tile_text" size (25 if maior else 21) color ("#17141f" if linha["novas"] else "#3c4452") bold bool(linha["novas"]) substitute False
+                                text linha["nome"] style "contato_tile_text" size ((36 if maior else 33) if toque else (29 if maior else 25)) bold True substitute False
+                                text previa style "contato_tile_text" size ((33 if maior else 31) if toque else (25 if maior else 21)) color ("#17141f" if linha["novas"] else "#3c4452") bold bool(linha["novas"]) substitute False
                             vbox:
                                 yalign 0.5
                                 xsize 122
