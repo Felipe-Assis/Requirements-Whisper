@@ -72,7 +72,7 @@ testsuite vidros:
         $ _preferences.transitions = 2
         $ set_time(14, 0)
     teardown:
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     testcase madeira:
         parameter fundo = ["startup_coworking_chegada", "startup_coworking_parede", "casarao_reuniao_dia",

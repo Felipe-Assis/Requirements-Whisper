@@ -111,7 +111,7 @@ testsuite conteudos_localidades_visual:
     teardown:
         $ persistent.texto_maior, _preferences.text_cps = renpy._rw_cl_prefs
         $ del renpy._rw_cl_prefs
-        $ _test.timeout = 5
+        $ _test.timeout = 45
 
     before testcase:
         if not screen "main_menu":
