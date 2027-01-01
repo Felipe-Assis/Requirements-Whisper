@@ -51,9 +51,7 @@ label im_intermissao(semana):
         return
     $ im_tocar_musica()
     # O painel abre e fecha sobre um lugar, nunca no preto: aqui, o de onde a pessoa sai.
-    $ cam25_sai(0)
-    $ im_mostrar_local({"poi": im_local})
-    $ localidades_conteudo_limpar()
+    call im_fundo_do_lugar from _im_fundo_abertura
     with fade
     call screen im_abertura_cartao(semana)
     if _return == "pular":
@@ -210,12 +208,22 @@ label im_viagem_inicial(destino, hora, minuto):
     return
 
 
+label im_fundo_do_lugar:
+    $ cam25_sai(0)
+    $ im_mostrar_local({"poi": im_local})
+    $ localidades_conteudo_limpar()
+    return
+
+
 label im_ir_para_casa:
     # "Encerrar o tempo livre" = ir para casa: mesma sequência, com a porta no
     # fim. O relógio anda; os minutos do tempo livre, não.
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_casa_info()
     if im_desl is None:
+        # Sem trajeto, a última cena pode ter terminado no preto.
+        call im_fundo_do_lugar from _im_fundo_em_casa
+        with dissolve
         if im_lugar_do_poi(im_local) == MAPA_CASA:
             $ im_registro_bloco()["retorno_apresentado"] = True
         return
@@ -242,6 +250,9 @@ label im_voltar_ao_trabalho(semana):
         # A narração da volta aparece sobre o prédio da equipe.
         $ cidade_mostrar("fachada", im_desl["para"])
         with fade
+    else:
+        call im_fundo_do_lugar from _im_fundo_no_trabalho
+        with dissolve
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
     $ im_local = ""
