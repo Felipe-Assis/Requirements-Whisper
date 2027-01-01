@@ -93,7 +93,7 @@ label scene_3_reuniao_inicial:
             developer_requirements "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo." id scene_3_reuniao_inicial_7d844e92
             hide developer_quality
             with dissolve
-        "Vocês trabalham com sprint ou é tudo de uma vez?":
+        "Como vocês organizam essas fases? É com sprint?":
             $ add_friendship_point("developer_management", 1)
             developer_management "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo." id scene_3_reuniao_inicial_1e23a1ad
             developer_requirements "É. Mudar no meio do caminho pode, só não pode virar bagunça." id scene_3_reuniao_inicial_4bca6749

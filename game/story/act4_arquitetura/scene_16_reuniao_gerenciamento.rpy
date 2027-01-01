@@ -101,7 +101,7 @@ label scene_16_reuniao_gerenciamento:
 
     menu (tipo="trabalho"):
         "Como você sugere organizar o trabalho da equipe?"
-        "Começar pelo que pesa mais, mesmo sendo difícil.":
+        "Começar pelo que mais ajuda quem usa, mesmo que dê trabalho.":
             $ flag_prioridade = "impacto"
             show developer_management thinking at sa_lugar(right_zoom)
             show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)

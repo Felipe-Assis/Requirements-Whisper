@@ -91,6 +91,22 @@ testsuite luz_ambientes:
         assert eval any(max(abs(a-b) for a,b in zip(cor, rw_vivo_b[x,y])) > 12 for (x,y),cor in rw_vivo_a.items() if x < 200 and 200 < y < 480)
         assert eval any(max(abs(a-b) for a,b in zip(cor, rw_vivo_b[x,y])) > 12 for (x,y),cor in rw_vivo_a.items() if x > 1200 and 200 < y < 480)
 
+    testcase vitrine_do_cafe_com_camera:
+        $ set_time(20, 0)
+        $ rw_cena_nome = "cafe_esquina_noite"
+        run Jump("rw_cena_camera")
+        pause until "Sem câmera."
+        advance
+        pause until "Uma cena."
+        pause 0.22
+        assert eval cam25_camera
+        # O piso fica atrás da fala. As janelas da rua não contam como luz da vitrine.
+        $ rw_vitrine = {p: cor for p, cor in rw_vivo_pontos().items() if 190 <= p[0] <= 460 and 310 <= p[1] <= 440}
+        pause 2.4
+        $ rw_mexeu = rw_mede_plano("vitrine", rw_vitrine, True)
+        $ cam25_sai(t=0)
+        assert eval rw_mexeu
+
     testcase recorte:
         parameter fundo = ["campus_sala_noite", "cozinha_noite_mesa", "favor_republica_cozinha_noite",
             "cozinha_risoto_noite", "quarto_noite_mesa", "laboratorio_noite_ativo",
