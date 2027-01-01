@@ -2015,3 +2015,10 @@ copa_renato	despedida	resposta	contato	Bora marcar uma resenha? Fica entre a gen
 copa_renato	despedida	segue	quem joga	Então eu chamo mesmo, hein?	Sem narração no meio do lanche
 copa_renato	despedida	continuação	contato	Pode chamar. Prometo não narrar. Gol é outra história.	Prometo não narrar o lanche. Gol é outra história.
 copa_renato	despedida	tchau	quem joga	Vou nessa. Até mais!	Preciso ir. Até mais, Renato!
+npc_roommate	recado_louca	baixar	quem joga	baixei o Cabe Mais Um. Deixa cmg	baixei. aposto que passo dos seus 720
+st_ceo	recado_st_frescobol	baixar	quem joga	Eu jogo Frescobol com você	Bora! Pior que três trocas não fica
+st_estudante	recado_st_pombo	baixar	quem joga	quero ver esse Xô, Pombo!	baixei. quero ver essa guerra de perto
+developer_ai	recado_sa_frescobol	baixar	quem joga	bora de Frescobol	bora! o Robert que me desculpe
+developer_coding	recado_sa_pombo	baixar	quem joga	Manda o Xô, Pombo!	Me passa esse jogo. Esse pão eu salvo
+co_dev	recado_co_frescobol	baixar	quem joga	manda o Frescobol	manda aí. prometo não contar em voz alta
+co_solicitante	recado_co_pombo	baixar	quem joga	Baixei o Xô, Pombo!	Baixei. Os pombos daqui que se cuidem

@@ -48,3 +48,9 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 31/12, 22h46 | Túnel da Startup volta com luz laranja às 14h20 | com `evo/costura-cena`, antes de juntar |
 | 31/12, 22h48 | `audio_reacoes` falhou no lote 22 e passou três vezes seguidas sozinho: falha de tempo com o computador cheio | acompanhar no lote final |
 | 31/12, 22h57 | **Correção de dois números acima.** 1.210 falas é o que falta conferir na luz, não defeito: inclui planos de dia com luz neutra. Nas 140 falas da clínica falta a camada de sombra, mas no balcão os pés ficam fora da tela. O painel da recepção hoje depende do fundo sem nome; dar o nome sem trocar a condição apagaria a TV e o botão | avisado às duas frentes |
+| 31/12, 23h04 | As três rotas foram jogadas sozinhas até o epílogo (1.881, 2.003 e 1.875 falas), sem erro. **3.892 de 5.462 falas ainda acontecem em plano parado, e 104 das 145 janelas vistas não se mexem.** Tabela por plano em [planos.tsv](visual/planos.tsv) | com `evo/acabamento`, `evo/abertos` e `evo/ar-ladeira` |
+| 31/12, 23h04 | Luz na roupa, falas com gente: noite 171 com e 385 sem; tarde ou poente 1 com e 953 sem; de dia 2.043 sem, onde pode não faltar nada | com `evo/luz-gente`, começando pela tarde |
+| 31/12, 23h04 | Aproximações de câmera que saíram junto com trocas de texto: quatro na conversa com a supervisora (Corporativo, semana 2) e duas em `co_16b`, `co_18` e `scene_17b` | com `evo/nomes-fundo` |
+| 31/12, 23h04 | Lote dos interiores `59b7b322` devolvido: venezianas verdes entortam com o vento e sobra contorno cinza na parede do consultório ([imagem](provas/acabamento-59b-defeitos.jpg)) | com `evo/acabamento` |
+| 31/12, 23h00 | Lugares abertos continuam vivos depois do clique em `293a7fb3`, medido pela frente | entra depois de `evo/costura-cena` e dos interiores |
+| 31/12, 23h04 | A chegada não toca de novo na segunda visita do mesmo período | **decisão:** fica assim; repetir cansa, e o lugar já fica vivo sem ela |
