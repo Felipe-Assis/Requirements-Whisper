@@ -355,7 +355,6 @@ tela_conquistas	-	a mesma arte o dia todo	-	-	-	nenhuma	tela das conquistas	-	ne
 torre_cab_dia	Comitê da Torre	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 torre_cab_noite	Comitê da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 transicao_elevador	-	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
-transicao_elevador_noite	-	noite	direita	teto	fria	forte	luz clara e espalhada	não	nenhuma	o plano corta acima do pé	0
 transito_botafogo_manha	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
 transito_manha	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
 transito_manha_ponto	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0

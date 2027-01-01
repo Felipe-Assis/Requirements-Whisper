@@ -144,7 +144,7 @@ init 10 python hide:
         escritorio_interior_noite escritorio_interior_noite_ocupado empresa_cafe_noite
     """)
     luzes((.93, .94, .98), 1, (11, 12, 16), .07, 0, .75, 1.3, """
-        compasso_escritorio_noite transicao_elevador_noite
+        compasso_escritorio_noite
     """)
     luzes((.94, .925, .925), 1, (19, 15, 10), .08, 0, .7, 1.8, """
         torre_cab_noite cafe_torre_terreo_noite cafe_torre_mesa_noite
