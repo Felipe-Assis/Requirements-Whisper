@@ -29,7 +29,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             hide joice
             $ localidades_conteudo_limpar()
             return False
-        "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga de [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
+        "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga da [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
         # Três distâncias: Nina perto, a peça no meio e Joice mais ao fundo.
         $ atelie_corte("livre")
         $ concurso_objeto("peca_cadeira_original", 1010, 825, 0.38)
@@ -83,7 +83,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         with corte_de_plano
         joice "Tirei a linha! Testei, desmanchei, e só aceitei depois de dormir. Agora eu quero escolher como mostrar a versão mais simples."
         $ localidades_conteudo_mostrar("atelie", "confirmar")
-        call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
+        call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final da Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
         if _return is False:
             joice "Sem pressa, a gente decide isso outro dia."
             hide joice
