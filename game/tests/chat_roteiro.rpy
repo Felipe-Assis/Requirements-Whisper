@@ -95,6 +95,11 @@ testsuite chat_roteiro:
         assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value < renpy.get_screen_variable("chat_adj", screen="chat_with_backend").range
         keysym "K_PAGEUP"
         keysym "K_PAGEUP"
+        # No toque os balões são maiores, e a mesma conversa pede mais páginas.
+        if eval renpy.variant("touch"):
+            keysym "K_PAGEUP"
+            keysym "K_PAGEUP"
+            keysym "K_PAGEUP"
         pause 0.1
         assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value == 0
         keysym "K_PAGEDOWN"
