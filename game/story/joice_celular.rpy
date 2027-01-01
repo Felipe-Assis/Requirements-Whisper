@@ -247,11 +247,11 @@ label joice_cel_co_s2:
     joice "(mensagem) molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe pq. Posso parar?"
     $ papo_guardar("joice", "chega:joice_co_s2")
     menu (tipo="conversa"):
-        "Descobrir antes por que começou":
-            $ papo_responder("joice", "joice_co_s2:eu", _("Descobre antes por que começou"))
+        "pergunta primeiro por que tiram esses dois centímetros":
+            $ papo_responder("joice", "joice_co_s2:eu", _("pergunta primeiro por que tiram esses dois centímetros"))
             joice "(mensagem) tá, vc venceu. Vou perguntar pras mais antigas daqui"
             $ papo_guardar("joice", "joice_co_s2:2")
-        "Testar numa manga só":
+        "Testa numa manga só":
             $ papo_responder("joice", "joice_co_s2:eu", _("Testa numa manga só"))
             joice "(mensagem) testei sem tirar nada. Ficou certinha! Agora quero saber pq mandaram tirar"
             $ papo_guardar("joice", "joice_co_s2:2")
@@ -287,8 +287,8 @@ label joice_cel_co_s3:
     joice "(mensagem) avisei que tem alfinete. Ela disse que toma cuidado na hora de sentar"
     $ papo_guardar("joice", "joice_co_s3:2")
     menu (tipo="conversa"):
-        "Fala para ela não usar":
-            $ papo_responder("joice", "joice_co_s3:eu", _("Fala para ela não usar"))
+        "fala pra ela não ir com esse vestido cheio de alfinete":
+            $ papo_responder("joice", "joice_co_s3:eu", _("fala pra ela não ir com esse vestido cheio de alfinete"))
             co_dev "Obrigado! Alguém aqui tem juízo."
             joice "(mensagem) vou tentar. Ela já escolheu o sapato 😅"
             $ papo_guardar("joice", "joice_co_s3:3")

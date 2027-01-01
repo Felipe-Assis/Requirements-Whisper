@@ -28,32 +28,32 @@ label scene_8_cafe_informal:
 
     menu (tipo="conversa", coluna=(1052, 760)):
         "Sobre o que você quer conversar?"
-        "Pergunto sobre experiências em projetos anteriores.":
+        "Nos outros projetos de vocês também era essa correria?":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe serious at cafe_lugar
             developer_coding "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro." id scene_8_cafe_informal_449cebc9
             show developer_test cafe enthusiastic at cafe_lugar
             developer_test "Eu entrei nessa porque desde pequeno eu adorava resolver problema. Até hoje, bug pra mim é diversão!" id scene_8_cafe_informal_a980f3c7
-        "Falo sobre tecnologia nova ou tendências.":
+        "Tem alguma ferramenta nova que vale a pena testar?":
             $ add_friendship_point("developer_test", 1)
             show developer_test cafe confident at cafe_lugar
             developer_test "Já viu aquele framework novo de teste automatizado? Viciei! O deploy fica muito mais seguro." id scene_8_cafe_informal_f566d03e
             show developer_coding cafe thinking at cafe_lugar
             developer_coding "Eu desconfio um pouco de novidade... Mas admito: quando a escolha é boa, lá na frente faz diferença." id scene_8_cafe_informal_b07a9850
-        "Prefiro perguntar sobre hobbies e vida fora do trabalho.":
+        "E depois do expediente, como vocês desligam a cabeça?":
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
             developer_coding "Eu gosto de cozinhar, acredita? Depois de um dia de deploy tenso, não tem nada melhor que um risoto." id scene_8_cafe_informal_42b8c4eb
             show developer_test cafe confident at cafe_lugar
             developer_test "Eu corro todo dia. Às vezes eu travo num problema, saio pra correr e volto com a resposta!" id scene_8_cafe_informal_e6711942
-        "Peço dicas de como não se perder com tantas tarefas.":
+        "Como é que vocês fazem pra não esquecer metade das tarefas?":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe thinking at cafe_lugar
             developer_coding "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova." id scene_8_cafe_informal_807143c1
             show developer_test cafe enthusiastic at cafe_lugar
             developer_test "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!" id scene_8_cafe_informal_eecaa9f7
-        "Conto da escala de louça que virou suporte de lista de compras.":
+        "Fiz uma escala de louça e ela virou apoio da lista de compras":
             $ add_friendship_point("developer_test", 1)
             "{i}Você conta da escala que fez para a república. Em casa, ninguém usa. A lista de compras está por cima dela na geladeira. Os dois riem.{/i}"
             show developer_test cafe enthusiastic at cafe_lugar
@@ -70,15 +70,15 @@ label scene_8_cafe_informal:
 
     menu (tipo="conversa", coluna=(1052, 760)):
         "Como você responde?"
-        "Gosto de revisar o código dos outros e receber revisão também.":
+        "Eu gosto de trocar: eu olho o seu, você olha o meu":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
             developer_coding "Boa. Quem pega o código pela primeira vez às vezes acha o erro que eu já nem vejo."
-        "Prefiro revisar meu próprio código, me faz aprender com os próprios erros.":
+        "Prefiro olhar o meu primeiro. Aprendo com os meus erros":
             $ add_friendship_point("developer_test", 1)
             show developer_test cafe confident at cafe_lugar
             developer_test "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou."
-        "O ideal é combinar os dois, né?":
+        "Um pouco de cada, dependendo do dia, né?":
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar

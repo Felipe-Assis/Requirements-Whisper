@@ -167,10 +167,10 @@
       "escolha": {
         "pergunta": "Sobre o que você quer conversar?",
         "opcoes": [
-          {"texto": "Pergunto sobre experiências em projetos anteriores.", "efeito": "Joseph diz que cada time é único, e César conta que gosta de resolver problemas desde pequeno."},
-          {"texto": "Falo sobre tecnologia nova ou tendências.", "efeito": "César gosta de um framework de testes novo, e Joseph fica cético."},
-          {"texto": "Prefiro perguntar sobre hobbies e vida fora do trabalho.", "efeito": "Joseph cozinha e César corre."},
-          {"texto": "Peço dicas de como não se perder com tantas tarefas.", "efeito": "Joseph recomenda um checklist, e César prefere mini-metas diárias."},
+          {"texto": "Nos outros projetos de vocês também era essa correria?", "efeito": "Joseph diz que cada time é único, e César conta que gosta de resolver problemas desde pequeno."},
+          {"texto": "Tem alguma ferramenta nova que vale a pena testar?", "efeito": "César gosta de um framework de testes novo, e Joseph fica cético."},
+          {"texto": "E depois do expediente, como vocês desligam a cabeça?", "efeito": "Joseph cozinha e César corre."},
+          {"texto": "Como é que vocês fazem pra não esquecer metade das tarefas?", "efeito": "Joseph recomenda um checklist, e César prefere mini-metas diárias."},
           {"texto": "Conto um perrengue engraçado que vivi em outro estágio.", "efeito": "César responde com a história de uma limpeza feita no banco de dados errado."}
         ]
       },
