@@ -13,7 +13,8 @@ evo_abertura	1	8388	47	8327	0	evo_abertura.1.txt
 evo_abertura	0	8472	61	8411	0	evo_abertura.2.txt
 preservacao_integracao	1	8388	2	8385	0	preservacao_integracao.1.txt
 preservacao_integracao	1	8472	2	8469	0	preservacao_integracao.2.txt
-preservacao_integracao	None					preservacao_integracao.3.txt
+preservacao_integracao	127	8480	2	8477	0	preservacao_integracao.3.txt
+preservacao_integracao	None					preservacao_integracao.4.txt
 evo_defeitos	0	8388	11	8377	0	evo_defeitos.1.txt
 cgs_favores_sete	0	8388	96	8292	0	cgs_favores_sete.1.txt
 evo_ladeira	0	8388	55	8333	0	evo_ladeira.1.txt
@@ -90,6 +91,7 @@ audio_direction	0	8388	11	8377	0	audio_direction.1.txt
 audio_reacoes	1	8388	18	8369	0	audio_reacoes.1.txt
 audio_reacoes	1	8472	18	8453	0	audio_reacoes.2.txt
 audio_reacoes	1	8480	18	8461	0	audio_reacoes.3.txt
+audio_reacoes	0	8480	19	8461	0	audio_reacoes.4.txt
 audio_saidas	0	8388	9	8379	0	audio_saidas.1.txt
 avatares_favores	0	8388	16	8372	0	avatares_favores.1.txt
 camera25d	1	8388	7	8356	0	camera25d.1.txt
@@ -116,7 +118,7 @@ conteudos_localidades_visual	0	8388	16	8372	0	conteudos_localidades_visual.1.txt
 corpos_favores	1	8388	58	8326	0	corpos_favores.1.txt
 corpos_favores	1	8480	58	8418	0	corpos_favores.2.txt
 corpos_favores	1	8388	58	8326	0	corpos_favores.3.txt
-corpos_favores	None					corpos_favores.4.txt
+corpos_favores	0	8480	62	8418	0	corpos_favores.4.txt
 corpos_favores_isolamento	0	8388	11	8377	0	corpos_favores_isolamento.1.txt
 destaque_nomes	0	8388	8	8380	0	destaque_nomes.1.txt
 direcao_cena	0	8388	14	8374	0	direcao_cena.1.txt
@@ -168,6 +170,8 @@ gestos_figurinos_joice	1	8388	7	8380	0	gestos_figurinos_joice.1.txt
 gestos_figurinos_joice	0	8388	8	8380	0	gestos_figurinos_joice.2.txt
 gestos_figurinos_npcs	1	8388	41	8345	0	gestos_figurinos_npcs.1.txt
 gestos_figurinos_npcs	1	8388	41	8345	0	gestos_figurinos_npcs.2.txt
+gestos_figurinos_npcs	1	8480	41	8437	0	gestos_figurinos_npcs.3.txt
+gestos_figurinos_npcs	0	8480	43	8437	0	gestos_figurinos_npcs.4.txt
 gestos_figurinos_retornos	1	8388	22	8365	0	gestos_figurinos_retornos.1.txt
 gestos_figurinos_retornos	1	8388	22	8365	0	gestos_figurinos_retornos.2.txt
 gestos_figurinos_retornos	1	8388	22	8365	0	gestos_figurinos_retornos.3.txt
@@ -180,13 +184,39 @@ informacoes_cenarios	0	8388	41	8347	0	informacoes_cenarios.1.txt
 inspecao	0	8388	27	8361	0	inspecao.1.txt
 inspecao_arte	0	8388	12	8376	0	inspecao_arte.1.txt
 inspecao_continuidade	0	8388	86	8302	0	inspecao_continuidade.1.txt
-inspecao_expressoes_figurinos	None					inspecao_expressoes_figurinos.1.txt
+inspecao_expressoes_figurinos	0	8388	108	8280	0	inspecao_expressoes_figurinos.1.txt
 inspecao_figurinos	0	8388	4	8384	0	inspecao_figurinos.1.txt
 inspecao_integracao	0	8388	31	8357	0	inspecao_integracao.1.txt
 inspecao_joice	0	8388	35	8353	0	inspecao_joice.1.txt
 inspecao_reacoes_visuais	0	8388	6	8382	0	inspecao_reacoes_visuais.1.txt
 interiores_piloto_capturas	0	8388	18	8370	0	interiores_piloto_capturas.1.txt
 jogos_conversas_capturas	0	8388	20	8368	0	jogos_conversas_capturas.1.txt
-joice_celular_fotos	None					joice_celular_fotos.1.txt
+joice_celular_fotos	0	8388	13	8375	0	joice_celular_fotos.1.txt
+localidades_cenarios	0	8388	25	8363	0	localidades_cenarios.1.txt
+localidades_finais	0	8388	11	8377	0	localidades_finais.1.txt
+looks_do_encontro	0	8388	8	8380	0	looks_do_encontro.1.txt
+mapa_ancoras_inspecao	0	8388	73	8315	0	mapa_ancoras_inspecao.1.txt
+objetos_sala_modal_salas	0	8388	24	8364	0	objetos_sala_modal_salas.1.txt
+objetos_sala_portal_real	0	8388	4	8384	0	objetos_sala_portal_real.1.txt
+paletas_interface	0	8388	10	8378	0	paletas_interface.1.txt
+quadros_cena	0	8388	6	8382	0	quadros_cena.1.txt
+r28_personagens_capturas	1	8388	40	8346	0	r28_personagens_capturas.1.txt
+reacoes_visuais	0	8388	6	8382	0	reacoes_visuais.1.txt
+rede_centro	1	8388	32	8354	0	rede_centro.1.txt
+rede_centro	1	8480	33	8446	0	rede_centro.2.txt
+revisao_apoio_novo_processo	0	8388	2	8386	0	revisao_apoio_novo_processo.1.txt
+revisao_apoio_salvar	0	8388	1	8387	0	revisao_apoio_salvar.1.txt
+revisao_arte_nov10	0	8388	3	8385	0	revisao_arte_nov10.1.txt
+rostos_vivos	0	8388	6	8382	0	rostos_vivos.1.txt
+seis_pontos_espaciais	0	8388	18	8370	0	seis_pontos_espaciais.1.txt
+temas_ataque	0	8388	13	8375	0	temas_ataque.1.txt
+terraco_diurno	1	8388	8	8378	0	terraco_diurno.1.txt
+transferencia_reserva	0	8388	23	8365	0	transferencia_reserva.1.txt
+transicoes_r24_inspecao	0	8388	6	8382	0	transicoes_r24_inspecao.1.txt
+tutorial_preferencias	0	8388	2	8386	0	tutorial_preferencias.1.txt
+ultima_imagem	None					ultima_imagem.1.txt
+varal_ensaio	0	8388	2	8386	0	varal_ensaio.1.txt
+varal_serie	None					varal_serie.1.txt
+voz_cena	1	8388	18	8367	0	voz_cena.1.txt
 evo_camera	0	8388	79	8309	0	evo_camera.1.txt
 evo_camera_sinal	0	8388	1	8387	0	evo_camera_sinal.1.txt

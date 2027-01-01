@@ -860,6 +860,19 @@ testsuite rede_centro:
         $ persistent.texto_maior = maior
         $ rw_rede_partida(modo)
 
+    testcase seta_entre_contas:
+        # Na sala 3, a seta cruzava “60 fichas” e “bloqueada” (7) e três crachás se empilhavam (22).
+        $ persistent.texto_maior = True
+        python hide:
+            import random
+            antes = store._rede_random
+            try:
+                for semente in (7, 22):
+                    store._rede_random = random.Random(semente)
+                    rw_rede_partida("tempo")
+            finally:
+                store._rede_random = antes
+
 testsuite rede:
     before testcase:
         python hide:
