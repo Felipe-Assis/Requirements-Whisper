@@ -41,8 +41,8 @@ init 10 python hide:
     pisos((590, 192), (21, 18, 35), .60, "ponto_noite ponto_noite_onibus")
     pisos((-128, 58), (66, 47, 42), .36, "cafe_torre_terreo_noite")
     pisos((302, 103), (50, 36, 45), .36, """
-        campus_sala_quadro campus_sala_quadro_noite campus_sala_dia mostra_palco mostra_auditorio atelie_livre atelie_livre_noite
-        atelie_livre_camisas atelie_livre_camisas_noite favor_mercado_salao favor_mercado_salao_noite
+        campus_sala_quadro campus_sala_quadro_noite campus_sala_dia mostra_palco mostra_auditorio atelie_livre
+        atelie_livre_camisas favor_mercado_salao favor_mercado_salao_noite
         laboratorio_noite laboratorio_visita_noite laboratorio_noite_ativo
     """)
     pisos((-302, 103), (50, 36, 45), .36, "laboratorio_dia laboratorio_visita_dia laboratorio_dia_ativo")
@@ -52,7 +52,7 @@ init 10 python hide:
         favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje
     """)
     # O sol baixo vem de trás do morro: no largo a sombra cai para quem olha; na laje, para a cidade.
-    pisos((-110, 330), (49, 35, 60), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
+    pisos((-110, 330), (26, 18, 34), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
     pisos((110, -120), (49, 35, 60), .60, "ladeira_laje_dourada")
     pisos((480, 156), (23, 21, 36), .60, """
         favor_praca_feira_ocupada_noite favor_praca_noite copa_aterro_noite
@@ -64,20 +64,18 @@ init 10 python hide:
     """)
     pisos((220, 90), (53, 39, 43), .36, """
         refeitorio_tarde_ocupado refeitorio_noite_ocupado refeitorio_tarde refeitorio_noite
-        cafe_casarao_dia cafe_casarao_tarde cafe_esquina_chuva_noite
-        favor_mercado_atelie favor_mercado_atelie_noite favor_galeria_oficina_g3
+        cafe_casarao_dia cafe_casarao_tarde
+        favor_mercado_atelie favor_galeria_oficina_g3
     """)
     pisos((-220, 90), (53, 39, 43), .36, """
         saude_recepcao_dia saude_recepcao_noite saude_atendimento_dia saude_atendimento_noite
         empresa_cafe_manha empresa_cafe_tarde empresa_cafe_noite
-        cafe_casarao_noite favor_pontes_sala_janela favor_pontes_sala_janela_noite
+        favor_pontes_sala_janela favor_pontes_sala_janela_noite
         favor_pontes_sala_fazer favor_pontes_sala_fazer_noite favor_galeria_artistas_g3_noite
         favor_pontes_fazer_g3 favor_pontes_fazer_g3_noite favor_galeria_oficina_g3_noite
-        joice_casa_vela
     """)
-    pisos((-210, 78), (53, 39, 43), .36, "cafe_esquina_manha cafe_esquina_tarde cafe_esquina_chuva")
+    pisos((-210, 78), (53, 39, 43), .36, "cafe_esquina_manha cafe_esquina_chuva")
     pisos((210, 78), (53, 39, 43), .36, """
-        cafe_esquina_noite
         favor_galeria_corredor_noite favor_cine_foyer favor_cine_foyer_noite
         favor_republica_cozinha favor_republica_cozinha_noite favor_republica_porta_noite
         joice_casa_noite cozinha_noite cozinha_noite_mesa
@@ -103,8 +101,15 @@ init 10 python hide:
     pisos((300, 103), (28, 20, 36), .36, "quarto_noite")
     # No corredor do ônibus a sombra é curta, para não subir nos bancos.
     pisos((96, 60), (40, 44, 60), .36, "onibus_dia onibus_tarde")
-    pisos((-64, 50), (40, 44, 60), .36, "onibus_noite")
+    pisos((-64, 50), (9, 10, 16), .36, "onibus_noite")
     pisos((555, 165), (74, 54, 54), .60, "praia_areia_manha praia_areia_tarde aterro_parque_dia aterro_parque_tarde")
+    # Piso escuro: a sombra precisa ser mais escura que ele para aparecer.
+    pisos((-220, 90), (13, 8, 8), .36, "joice_casa_vela")
+    pisos((-220, 90), (28, 20, 25), .36, "cafe_casarao_noite")
+    pisos((220, 90), (28, 20, 25), .36, "cafe_esquina_chuva_noite favor_mercado_atelie_noite")
+    pisos((210, 78), (28, 20, 25), .36, "cafe_esquina_noite")
+    pisos((-210, 78), (28, 20, 25), .36, "cafe_esquina_tarde")
+    pisos((302, 103), (28, 20, 25), .36, "atelie_livre_noite atelie_livre_camisas_noite")
 
 # Bancos, com ou sem gente, na escala de cada arte: os quatro pés do banco (frente esquerda, frente
 # direita, fundo direito, fundo esquerdo; o pé escondido é deduzido), a altura do assento, o corpo
