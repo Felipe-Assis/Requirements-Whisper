@@ -122,7 +122,7 @@ screen tutorial_passo(i, rever=False):
             spacing 10
             hbox:
                 xfill True
-                text (_("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (_(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5
+                text (__("Guia de uso · passo {n} de {total}").format(n=i + 1, total=len(TUTORIAL_PASSOS)) + (__(" · revisão") if rever else "")) style "nb_dica" size (tam - 6) yalign 0.5
                 textbutton _("Pular guia"):
                     style "nb_botao"
                     text_size (tam - 4)

@@ -193,7 +193,7 @@ init python:
             for bloco, registro in blocos.items():
                 for poi, acao, alvo in registro.get("acoes", []):
                     if acao in descricoes:
-                        visitas.append(_("Semana {n}: {visita}").format(n=semana, visita=descricoes[acao]))
+                        visitas.append(__("Semana {n}: {visita}").format(n=semana, visita=__(descricoes[acao])))
         if visitas:
             docs.append({"id": "cenarios_visitas", "titulo": _("Pausas e leituras"),
                          "origem": _("Tempo livre"), "estado": _("Memória das visitas, sem avaliação"),

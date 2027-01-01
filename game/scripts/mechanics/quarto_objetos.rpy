@@ -144,7 +144,7 @@ screen quarto_ambiente(oculto=None):
             pos (QUARTO_MURAL_FOTO[0] + 155, QUARTO_MURAL_FOTO[1] + 252)
             text_size epi_tam(22)
             action Function(epi_tirar_lembranca)
-            alt (_("Tirar a foto do mural: {legenda}").format(legenda=epi_legenda(lembranca["cg"])))
+            alt (__("Tirar a foto do mural: {legenda}").format(legenda=epi_legenda(lembranca["cg"])))
 
 screen quarto_objetos(alvo):
     modal True
@@ -166,7 +166,7 @@ screen quarto_objetos(alvo):
                     action Return(oid)
                     hovered SetScreenVariable("foco", oid)
                     unhovered SetScreenVariable("foco", "")
-                    alt (_("Pegar {nome}. {dica}").format(nome=dados["nome"], dica=dados["dica"]))
+                    alt (__("Pegar {nome}. {dica}").format(nome=__(dados["nome"]), dica=__(dados["dica"])))
             else:
                 add quarto_objeto_imagem(oid) pos dados["pos"]
 
@@ -189,7 +189,7 @@ screen quarto_objetos(alvo):
             text objeto["dica"] size tam color "#17343e"
             hbox:
                 spacing 24
-                textbutton (_("Pegar {nome}").format(nome=objeto["nome"])):
+                textbutton (__("Pegar {nome}").format(nome=__(objeto["nome"]))):
                     style "nb_botao"
                     id "quarto_pegar"
                     action Return(alvo)

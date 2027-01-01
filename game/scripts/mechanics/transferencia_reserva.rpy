@@ -87,14 +87,14 @@ screen st_reserva_caso(caso, titulo, linhas, tam, editando):
                 # O resultado vem antes das previsões; elas recolhem depois de rodar.
                 add Solid("#d5ccef") ysize 2
                 text _("Aviso do app · Cancelado") style "nb_texto" size tam bold True id ("st_reserva_aviso_" + caso)
-                text (_("Resultado visível ({versao}): {texto}").format(
-                    versao=(_("equipe") if ultima["versao"] == "equipe" else _("corrigida")),
+                text (__("Resultado visível ({versao}): {texto}").format(
+                    versao=(__("equipe") if ultima["versao"] == "equipe" else __("corrigida")),
                     texto=st_reserva_texto(ultima["resultado"][caso]))) style "nb_texto" size tam bold True id ("st_reserva_resultado_" + caso)
                 text (_("Voltou ao que existia · passou") if ultima["app_ok"][caso]
                     else _("Não voltou ao que existia · falhou")) style "nb_texto" size tam
-                text (_("Sua previsão: {texto} · estava certa.") if ultima["previsao_ok"][caso]
-                    else _("Sua previsão: {texto} · era outra.")).format(
-                    texto=dict(ST_RESERVA_OPCOES[caso])[ultima["previsao"][caso]]) style "nb_texto" size tam
+                text (__("Sua previsão: {texto} · estava certa.") if ultima["previsao_ok"][caso]
+                    else __("Sua previsão: {texto} · era outra.")).format(
+                    texto=__(dict(ST_RESERVA_OPCOES[caso])[ultima["previsao"][caso]])) style "nb_texto" size tam
                 if not editando[caso]:
                     textbutton _("Mudar previsão"):
                         style "miudo_botao"

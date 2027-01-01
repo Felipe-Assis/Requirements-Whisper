@@ -43,8 +43,8 @@ screen co_fila_cartao(i, c, r, tam, largura, sel, leitura, pequeno):
                     use co_fila_resultado(c, r, atraso, tam)
 
 screen co_fila_prazo(c, prazo, tam):
-    text (_("chegou {h} · {p}").format(h=co_fila_hora(c["chegada"]),
-          p=(_("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else _("prazo no dia seguinte")))) style "compasso_meta" size (tam - 4) yalign 0.5
+    text (__("chegou {h} · {p}").format(h=co_fila_hora(c["chegada"]),
+          p=(__("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else __("prazo no dia seguinte")))) style "compasso_meta" size (tam - 4) yalign 0.5
 
 # Atraso com hachura e palavra; no prazo com barra lisa. Não depende só da cor.
 screen co_fila_resultado(c, r, atraso, tam):
@@ -56,13 +56,13 @@ screen co_fila_resultado(c, r, atraso, tam):
             frame:
                 style "co_monitor_aviso"
                 padding (10, 4)
-                text (_("termina {h} · {m} min atrasado").format(h=co_fila_hora(r["fim"][c["id"]]), m=atraso)) style "compasso_texto" size (tam - 4) bold True
+                text (__("termina {h} · {m} min atrasado").format(h=co_fila_hora(r["fim"][c["id"]]), m=atraso)) style "compasso_texto" size (tam - 4) bold True
     else:
         hbox:
             spacing 10
             yalign 0.5
             add Solid(CO_MONITOR_CORES["ameixa"]) xysize (8, tam + 4) yalign 0.5
-            text (_("termina {h} · dentro do prazo").format(h=co_fila_hora(r["fim"][c["id"]]))) style "compasso_texto" size (tam - 4) yalign 0.5
+            text (__("termina {h} · dentro do prazo").format(h=co_fila_hora(r["fim"][c["id"]]))) style "compasso_texto" size (tam - 4) yalign 0.5
 
 screen co_fila_mover(i, tam, leitura):
     hbox:
@@ -134,9 +134,9 @@ screen co_fila_corpo(ordem, sel, leitura):
                 style "co_monitor_aviso"
                 xfill True
                 if r["atrasados"]:
-                    text (_("Passa do prazo: {ids}.").format(ids=", ".join(r["atrasados"])) + (" " + _("Mesma ordem da regra {r}.").format(r=nomes[regra]) if regra else "")) style "compasso_texto" size (tam - 2)
+                    text (__("Passa do prazo: {ids}.").format(ids=", ".join(r["atrasados"])) + (" " + __("Mesma ordem da regra {r}.").format(r=nomes[regra]) if regra else "")) style "compasso_texto" size (tam - 2)
                 else:
-                    text (_("Todos dentro do prazo.") + (" " + _("Mesma ordem da regra {r}.").format(r=nomes[regra]) if regra else "")) style "compasso_texto" size (tam - 2)
+                    text (__("Todos dentro do prazo.") + (" " + __("Mesma ordem da regra {r}.").format(r=nomes[regra]) if regra else "")) style "compasso_texto" size (tam - 2)
             if not leitura:
                 hbox:
                     spacing 14

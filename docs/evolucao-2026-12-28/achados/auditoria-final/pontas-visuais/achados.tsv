@@ -1,0 +1,20 @@
+﻿Código	Local	Decisão	Motivo e prova
+M05b	Saúde, Compasso e Central	Completei 11 lacunas e a variante de poente da baia	Mesma tabela por semana, luz a 150%, sem frases novas. Em comparacao-monitores.jpg, o esboço é noturno e aberto. Mantive a hora, o ângulo e os móveis de cada arte real.
+M05b	Compasso na chegada e bancadas da Saúde	Mantive os versos dos monitores e os fragmentos encobertos	Uma tela virada para quem trabalha não mostra conteúdo do outro lado. Conferir prova2/planos_m05/atual.
+P10	Startup 5 e Corporativo 6	Slides de downloads e retenção, papel dos testes	Não antecipa o protótipo. O teste de perfil continua aberto. Cartões 0 e 1.
+P10	Saúde 2, 3, 4 e 6	Papel de plantão, recusa de 11, bolo e cadastro	O mesmo cadastro fecha os dois caminhos da semana 6. Cartões 2 a 6.
+P10	Saúde 7 sem a pista de memória e conclusão	Mantive o fechamento existente	Revelar a pista opcional ausente anteciparia o diagnóstico. A conclusão não introduz a próxima semana.
+D14	ext_historia.rpy	Atkinson na receita e na descrição da loja, RWTela no salão	Kauã mostra o celular. A lousa de Joseph é cenário. Em Texto maior o comentário de terça e o cuidado da cliente passaram a caber em uma linha cada.
+D14	jogo_robo.rpy	Atkinson no jogo e na releitura	As quebras mais curtas variam por opção e tamanho. Não destacam a mesma interpretação. 32 imagens, limites e sobreposições conferidos.
+D14	mj_cartaz.rpy e 18_conta_sopa.rpy	Atkinson nas peças, setas em DejaVu	Título 562 → 505 px na área de 540. Maior etiqueta 254 → 240 em 290 px. Ver d14/letra_d14/letras.tsv.
+D14	pagina_joice, cenarios_joice, coworking_tela	Mantive DejaVu	Imagens projetadas nos monitores do cenário.
+D14	cenarios_corp, cenarios_g1, informacoes_cenarios, materiais_cenas	Mantive DejaVu	Placas, quadros e adereços do cenário. Símbolos usam a cobertura de gui.rpy.
+D14	st_16_codificacao	Mantive DejaVu	O bilhete do brinde compõe a cena.
+X1	jogo_tapa.rpy	A tampa pula e depois o bico treme	As duas pistas já eram narradas. O movimento foi localizado na peça certa, sem alterar o alvo.
+X2	jogos_ludicos_base.rpy	Pulso breve no sinal de feito	Não pisca continuamente nem modifica a largura da lista.
+X3	co_porta_luz.rpy	O rosto aparece no primeiro encaixe	O quadro permanece visível. Nas quatro áreas de efeitos-movimento.png, o recorte sem movimento é idêntico ao anterior.
+Mãos	Kauã e Vinícius	Mantive as poses	Celular, prancheta e caderno acompanham mão e câmera. Nenhuma peça solta na saída. Ver maos.jpg.
+Percurso	Fio, celular, cartaz e Porta fechada	Mantive os resumos de página inteira	O fio liga os cartões, o acesso altera o painel, as peças montam o cartaz e os retratos assinalam a ordem. O resumo troca a página de trabalho.
+Percurso	Shiu, Lâmpada, Sombra, Tapa, Lanterna e Foto	Suavizei a entrada do painel sobre a cena	Os jogos já mostram olhares e escuro, circuito aceso, projeção, vapor, facho e sequência fotográfica. O véu e o resultado entravam de uma vez.
+Percurso	Robô	Mesma entrada na folha do resultado	A peça já percorre o tabuleiro casa por casa. O resultado cortava direto para a folha.
+Percurso	Louça, Frescobol e Pombo	Mantive animações e controles	O retorno já acompanha o encaixe, a troca de bola e o borrifo. A prancha comparacao-celular.jpg compara esboços de início a partidas em andamento, com placar e instruções próprios de cada momento.

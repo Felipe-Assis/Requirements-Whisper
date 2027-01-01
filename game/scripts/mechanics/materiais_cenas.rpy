@@ -141,9 +141,9 @@ init python:
             return None
         nomes = {"manha": _("manhã · a cortina"), "tarde": _("tarde · a sombra"), "noite": _("noite · o reflexo dela no vidro fechado")}
         if len(periodos) == len(VARAL_PERIODOS):
-            periodo_texto = _("Na linha: {a}; {b}; {c}.").format(a=__(nomes["manha"]), b=__(nomes["tarde"]), c=__(nomes["noite"]))
+            periodo_texto = __("Na linha: {a}; {b}; {c}.").format(a=__(nomes["manha"]), b=__(nomes["tarde"]), c=__(nomes["noite"]))
         else:
-            periodo_texto = _("Na linha: {a}. As outras duas janelas ficam protegidas com Iara.").format(a=__(nomes["tarde"]))
+            periodo_texto = __("Na linha: {a}. As outras duas janelas ficam protegidas com Iara.").format(a=__(nomes["tarde"]))
         return {"titulo": _("Janela de Iara · três horários"),
                 "origem": _("Fotografias de Iara no varal do abrigo"),
                 "cartoes": [(_("Autoria"), _("Fotografias de Iara. Cada impressão continua sendo dela; Dora cuida da montagem e da identificação.")),

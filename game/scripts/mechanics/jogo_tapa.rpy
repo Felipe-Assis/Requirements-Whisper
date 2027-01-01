@@ -101,7 +101,7 @@ screen jc_tapa_bilhete(e):
         vbox:
             spacing 8
             text (_("Bilhete da máquina")) size (t + 5) bold True color "#3a2c10"
-            text (_("Clique ou Enter em um passo risca ou desrisca.") if limpa else _("{nome} segue só o que não está riscado.").format(nome=jc_nome("co_dev")) if e["teste"] else _("Tudo o que você faz fica anotado aqui.")) size (t - 3) color "#5a4a22" id "jc_bilhete_modo"
+            text (__("Clique ou Enter em um passo risca ou desrisca.") if limpa else __("{nome} segue só o que não está riscado.").format(nome=jc_nome("co_dev")) if e["teste"] else __("Tudo o que você faz fica anotado aqui.")) size (t - 3) color "#5a4a22" id "jc_bilhete_modo"
             viewport:
                 id "jc_bilhete_lista"
                 mousewheel True
