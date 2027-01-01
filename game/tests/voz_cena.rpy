@@ -256,7 +256,8 @@ testsuite voz_cena:
         $ persistent.texto_maior = modo == "menu"
         $ chosen_job = "startup"
         $ agenda_entrar_semana(3)
-        $ RW_VOZ_CENAS["semana_b164afbc"] = dict(quem="st_mentora", arquivo=("audio/voz/ausente.ogg" if modo == "ausente" else rw_tom))
+        # A semana já começou. A mentora dá as boas-vindas de volta.
+        $ RW_VOZ_CENAS["semana_d8e28896"] = dict(quem="st_mentora", arquivo=("audio/voz/ausente.ogg" if modo == "ausente" else rw_tom))
         run Jump("rw_teste_partida")
         pause until "Ponto da partida."
         $ renpy.save("8-4", extra_json={"_ctime": time.time() - 96 * 3600})
