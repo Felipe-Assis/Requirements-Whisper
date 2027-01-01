@@ -543,6 +543,8 @@ init 1 python:
             vec2 d = vec2(0.50 * g + (0.32 + 0.62 * g) * sin(u_rw_tempo * 1.35 + f + p.y * 0.004),
                 (0.10 + 0.34 * g) * sin(u_rw_tempo * 1.75 + f * 1.7 + p.x * 0.013));
             d += vec2(sin(u_rw_tempo * 4.3 + p.y * 0.15 + p.x * 0.05 + f), cos(u_rw_tempo * 3.9 + p.x * 0.16 + f)) * 0.15 * (0.4 + g);
+            // Toldo: preso na armação, sobe e desce. De lado, entortaria o azulejo atrás dele.
+            if (w.y > 0.90) d = vec2(0.0, (0.25 + 0.75 * g) * sin(u_rw_tempo * 1.75 + p.x * 0.024) + 0.20 * g * sin(u_rw_tempo * 3.9 + p.x * 0.07));
             return d * k;
         }
     """
@@ -566,7 +568,7 @@ init 1 python:
             } else if (v.b > 0.97) {
                 c.rgb *= 1.0 + r.b * (0.09 * sin(u_rw_tempo * 1.3 + p.x * 0.002) + 0.05 * sin(u_rw_tempo * 3.1) + 0.03 * sin(u_rw_tempo * 7.7));
                 // A lâmpada falha duas vezes e volta.
-                if (u_ar_acaso.y > 0.0) c.rgb *= 1.0 - 0.38 * r.b * step(0.15, u_ar_acaso.y) * (step(u_ar_acaso.y, 0.27) + step(0.42, u_ar_acaso.y) * step(u_ar_acaso.y, 0.50));
+                if (u_ar_acaso.y > 0.0) c.rgb *= 1.0 - 0.24 * r.b * step(0.15, u_ar_acaso.y) * (step(u_ar_acaso.y, 0.27) + step(0.42, u_ar_acaso.y) * step(u_ar_acaso.y, 0.50));
             } else {
                 c.rgb = mix(c.rgb, vec3(0.03, 0.05, 0.11) * c.a + c.rgb * vec3(0.16, 0.20, 0.30), r.b * u_ar_janela.y * step(abs(v.b * 255.0 - u_ar_janela.x), 4.5));
             }

@@ -2,7 +2,7 @@
 
 Uso: python tools/movimento/ladeira.py [largo pipa laje janela balcao rente]
 A arte não é tocada. Cada camada que se mexe ganha até três imagens do tamanho do retângulo dela:
-  _vento    r = quanto balança, g = fase (acima de .94 é pano pendurado), b = claridade: de dia, da sombra de folha;
+  _vento    r = quanto balança, g = fase (acima de .94 é pano pendurado; de .90 a .94, toldo), b = claridade: de dia, da sombra de folha;
             de noite, o grupo da janela que acende e apaga (1 = lâmpada);
   _recorte  r = o que sai do lugar, g = onde ele deixa de ser pintado, b = onde vale a claridade;
   _tras     o que aparece atrás do que saiu do lugar.
@@ -202,24 +202,32 @@ def janelas(arte, dentro):
     return grupos, macia(np.where(grupos > 0, cv2.dilate(acesa, np.ones((5, 5), np.uint8)), 0).astype(np.uint8), .8)
 
 
+def copa_do_muro(muro, noite):
+    """A copa e o galho: folhas pela cor e o galho pelo desenho. Casa e morro que o recorte antigo trouxe junto ficam de fora."""
+    h, s, v = cv2.split(cv2.cvtColor(muro[..., :3], cv2.COLOR_BGR2HSV))
+    dentro = area(muro.shape, COPA)
+    folha = verde(muro, flor=False, matiz=(24, 92), ilha=90) & dentro
+    galho = area(muro.shape, [(0, 215), (0, 0), (160, 0), (262, 0), (318, 0), (452, 0), (440, 12), (360, 38), (280, 44), (232, 62),
+                              (130, 115), (66, 150)])
+    madeira = ((h < 16) | (h > 168)) & (v < 205) if noite else (s < 190) & (v < 130)
+    galho = ((madeira & (galho > 0)) * 255).astype(np.uint8)
+    escuro = ((v < 75) & (dentro > 0) & (cv2.dilate(folha, np.ones((7, 7), np.uint8)) > 0)) * np.uint8(255)
+    return sem_ilhas(cv2.morphologyEx(folha | galho | escuro, cv2.MORPH_CLOSE, TRES), 200), galho
+
+
 def largo(luzes=("", "_dourada", "_noite")):
     for luz in luzes:
         noite = luz == "_noite"
         muro = le("ladeira/muro" + luz)
         forma = muro.shape
         opaco = np.where(muro[..., 3] > 127, 255, 0).astype(np.uint8)
-        # A copa: folhas pela cor e o galho pelo desenho. Casa e morro que o recorte antigo trouxe junto ficam de fora.
-        # De dia e de tardinha o desenho é o mesmo; a folha dourada se confunde com o céu, então vale a de dia.
-        base = le("ladeira/muro") if luz == "_dourada" else muro
-        h, s, v = cv2.split(cv2.cvtColor(base[..., :3], cv2.COLOR_BGR2HSV))
         dentro = area(forma, COPA)
-        folha = verde(base, flor=False, matiz=(24, 92), ilha=90) & dentro
-        galho = area(forma, [(0, 215), (0, 0), (160, 0), (262, 0), (318, 0), (452, 0), (440, 12), (360, 38), (280, 44), (232, 62),
-                             (130, 115), (66, 150)])
-        madeira = ((h < 16) | (h > 168)) & (v < 205) if noite else (s < 190) & (v < 130)
-        galho = ((madeira & (galho > 0)) * 255).astype(np.uint8)
-        escuro = ((v < 75) & (dentro > 0) & (cv2.dilate(folha, np.ones((7, 7), np.uint8)) > 0)) * np.uint8(255)
-        copa = sem_ilhas(cv2.morphologyEx(folha | galho | escuro, cv2.MORPH_CLOSE, TRES), 200) & opaco
+        copa, galho = copa_do_muro(muro, noite) if noite else (0, 0)
+        # De noite o galho tem partes roxas que a cor não pega. O desenho é o de dia, e nas outras luzes vale o dele.
+        copa_dia, galho_dia = copa_do_muro(le("ladeira/muro"), False)
+        copa, galho = copa | copa_dia, galho | galho_dia
+        # Furo pequeno no meio do galho ou da folha é falha da cor, e não fresta.
+        copa = (copa | (255 - sem_ilhas(255 - copa, 90))) & opaco
         # O galho quase não anda; a folha anda mais quanto mais longe dele.
         y, x = np.mgrid[0:forma[0], 0:forma[1]]
         longe = np.clip(cv2.distanceTransform(255 - cv2.morphologyEx(galho, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)), cv2.DIST_L2, 5) / 70, 0, 1)
@@ -231,11 +239,12 @@ def largo(luzes=("", "_dourada", "_noite")):
         fura = cv2.dilate(copa, np.ones((7, 7), np.uint8))
         fura |= dentro & ~casa
         fura &= cv2.dilate(dentro, np.ones((9, 9), np.uint8))
-        h, s, v = cv2.split(cv2.cvtColor(muro[..., :3], cv2.COLOR_BGR2HSV))
+        h, s, v = cv2.split(cv2.cvtColor(le("ladeira/muro")[..., :3], cv2.COLOR_BGR2HSV))
         # Talo e folha solta que a máscara não pegou, sobre a parede da casa.
         resto = ((h < 13) | (h > 28) | (v < 105)) & (casa > 0) & (cv2.dilate(copa, np.ones((31, 31), np.uint8)) > 0) & (dentro > 0)
-        resto &= area(forma, [(66, 150), (205, 215), (205, 92), (130, 60), (0, 130)]) > 0
+        resto &= area(forma, [(84, 126), (180, 222), (205, 215), (205, 92), (130, 60)]) > 0
         fura |= cv2.dilate((resto * 255).astype(np.uint8), np.ones((5, 5), np.uint8))
+        h, s, v = cv2.split(cv2.cvtColor(muro[..., :3], cv2.COLOR_BGR2HSV))
         flores = verde(muro, ilha=120) & area(forma, [(1215, 318), (1409, 318), (1409, 530), (1330, 530), (1300, 455), (1215, 440)])
         flores = cv2.morphologyEx(cv2.copyMakeBorder(flores, 20, 20, 20, 20, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE,
                                   cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))[20:-20, 20:-20] & opaco
@@ -245,20 +254,27 @@ def largo(luzes=("", "_dourada", "_noite")):
         # Só a barra se solta. Em cima ela continua na lona, sem emenda.
         barra = np.clip((y - (571 - (x - 968) * .212) + 34) / 30, 0, 1)
         toldo[barra == 0] = 0
-        solta = flores | toldo
+        solta = np.zeros_like(flores)
         pe = np.hypot(x - 1385, y - 470)
-        peso = np.maximum(peso_de(flores, 1) * np.clip(pe / 150, .1, 1) * .26, 0)
-        peso = np.maximum(peso, peso_de(toldo, .24) * barra)
-        fase = np.where(x < 1295, 255 * np.clip((x - 950) / 380, .02, .9), fase_de(forma))
+        # Flores e toldo esticam no lugar, com o que há em volta: recortados, deixavam cacos no contorno.
+        peso = np.maximum(peso_de(flores, .26, 24) * np.clip(pe / 150, .1, 1), peso_de(toldo, .15, 9) * barra)
+        estica = np.where(peso > 1, 255, 0).astype(np.uint8)
+        fase = np.where(x < 1295, 235, fase_de(forma))
         if noite:
             roupa, p = panos(muro, ROUPAS, .30)
             solta = np.maximum(solta, roupa)
             peso = np.where(p > 0, p, peso)
             fase = np.where(p > 0, 247, fase)
         fura2 = cv2.dilate(np.where(solta > 40, 255, 0).astype(np.uint8), np.ones((5, 5), np.uint8))
-        fura2[(barra < .35) & (lona > 0)] = 0
-        tras = por_tras(muro, (fura & casa) | (fura2 & opaco), cv2.dilate(copa | solta, TRES))
-        tras[(fura > 0) & (casa == 0)] = 0
+        tras = por_tras(muro, fura2 & opaco, cv2.dilate(copa | solta, TRES))
+        tras = liso(tras, casa & opaco, cv2.dilate(fura | copa, TRES), (4, 9, 20, 45, 300))
+        # O galho da noite tem frestas transparentes: fechadas com a cor dele, a janela acesa do morro não passa.
+        tronco = cv2.morphologyEx(galho, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        fresta = cv2.dilate(tronco & ~opaco, np.ones((5, 5), np.uint8)) & tronco
+        tras = liso(tras, tronco, fresta, (3, 9, 45))
+        tras[(fura > 0) & (casa == 0) & (fresta == 0)] = 0
+        tras[..., 3][fresta > 0] = 255
+        fura |= fresta
         if noite:
             lampada = np.maximum.reduce([255 * np.exp(-(((x - a) / l) ** 2 + ((y - b) / c) ** 2)) for a, b, l, c in
                 ((1160, 600, 130, 90), (610, 590, 120, 120), (130, 540, 90, 150))])
@@ -266,7 +282,7 @@ def largo(luzes=("", "_dourada", "_noite")):
         else:
             claro, regiao = claridade(muro, [([(0, 200), (262, 358), (262, 436), (200, 436), (35, 318), (12, 335), (12, 695), (58, 728), (240, 700), (240, 822), (195, 850), (0, 940)], (4, 30))] + ([] if luz else
                 [([(240, 335), (985, 345), (985, 780), (240, 780)], (168, 9))]))
-        pacote("muro" + luz, (0, 0, 1424, 1024), muro, peso, fase, claro, regiao, solta, np.maximum(fura, fura2), tras)
+        pacote("muro" + luz, (0, 0, 1424, 1024), muro, peso, fase, claro, regiao, np.maximum(solta, estica), np.maximum(fura, fura2), tras)
 
         # Chão. De dia, a sombra da árvore anda; de tardinha, só ela, e não a das pessoas. De noite, a luz das lâmpadas no piso.
         if noite:
@@ -498,12 +514,12 @@ VARAL_DA_CURVA = ([(1421, 571), (1449, 578), (1446, 640), (1421, 631)], [(1455, 
                   [(1486, 579), (1520, 574), (1516, 648), (1486, 639)])
 
 
-def liso(arte, dentro, falta):
+def liso(arte, dentro, falta, raios=(14, 40, 110, 300)):
     """Parede lisa e interior escuro: o que falta vem do degradê em volta, e não de um pedaço copiado."""
     saida, vale = arte.copy(), ((dentro > 0) & (falta == 0)).astype(np.float32)
     f, cheia = arte[..., :3].astype(np.float32), np.zeros(arte.shape[:2] + (3,), np.float32)
     resta = np.ones(arte.shape[:2], bool)
-    for raio in (14, 40, 110, 300):
+    for raio in raios:
         peso = cv2.GaussianBlur(vale, (0, 0), raio)
         usa = resta & (peso > .06)
         cheia[usa] = (cv2.GaussianBlur(f * vale[..., None], (0, 0), raio) / np.maximum(peso, 1e-4)[..., None])[usa]
@@ -591,7 +607,7 @@ def balcao(luzes=(DIA, TARDE, NOITE)):
         # Toldo e flor só se esticam, e a parede junto deles cede sem que se note: recortados, deixavam cacos no azulejo.
         estica = np.maximum(peso_de(toldo, .20, 20) * barra * (x > 430), peso_de(flores, .22, 26) * np.clip(np.hypot(x - 1919, y) / 320, .25, 1))
         peso = np.maximum(peso, estica)
-        fase = np.where(x < 400, 247, np.where(x < 1640, 255 * np.clip((x - 420) / 1400, .02, .9), fase_de(forma)))
+        fase = np.where(x < 400, 247, np.where(x < 1640, 235, fase_de(forma)))
         solta = np.where(estica > 1, 255, roupa)
         fura = cv2.dilate(np.where(roupa > 40, 255, 0).astype(np.uint8), np.ones((5, 5), np.uint8))
         tras = por_tras(arte, fura, cv2.dilate(fura, np.ones((13, 13), np.uint8)))
