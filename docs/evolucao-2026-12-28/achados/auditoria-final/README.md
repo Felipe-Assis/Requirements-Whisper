@@ -80,3 +80,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h28 | Interiores `2eae2903`: nuvem, mancha de sol e brilho sem corte nas 254 entradas | faltam vapor, postes e pano, no lote B |
 | 01/01, 0h31 | Pendências devolvidas: “Onde eu parei” dizia coisas que a história ainda não confirma e perdia a agenda ao virar a semana ([revisão](rev-pendencias/relatorio.md)) | com `evo/pendencias`, com textos prontos |
 | 01/01, 0h31 | Ladeira devolvida: varal, fio e pregador cortados; viga, lâmpada e prédios entortam com o vento | com `evo/ar-ladeira`; a peça comum vem antes |
+| 01/01, 0h35 | Interiores, lote B (24): 17 aprovados; sofá e chão da Joice voltam porque a prega da cortina se parte ([imagem](provas/interiores-pregas.jpg)) | com `evo/acabamento`; 29 fundos aprovados até aqui |
+| 01/01, 0h35 | Ladeira juntada em `evo/junta` `459569bf` com a peça comum `ar_de_cena.rpy`. **Ainda faltam os recortes** de varal, fio, camisa, toldo e prédios | com `evo/ar-ladeira`; não levar à main sem eles |
+| 01/01, 0h35 | Lote 26 (`c2a77492`): 14 de 15 suítes certas, inclusive `evo_mensagens`; `revisao_percursos` repetindo | lote 27 em andamento sobre `6a797e51` |
