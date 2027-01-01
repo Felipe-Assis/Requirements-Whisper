@@ -11,9 +11,10 @@ GRUPOS = [
     ("Equipe da GranaGo", "startup", ["st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo"]),
     ("Clube das Testers", "startup", ["st_estudante", "st_npc_joana", "st_npc_rayane", "st_npc_italo"]),
     ("Grupo Vértice", "corporativo", ["co_mentora", "co_legado", "co_dev", "co_qualidade", "co_supervisora", "co_solicitante"]),
-    ("República e campus", "", ["joice", "npc_roommate", "favor_lia", "favor_guto", "favor_helena"]),
+    ("República e campus", "", ["joice", "npc_roommate", "vo", "favor_lia", "favor_guto", "favor_helena"]),
     ("Pela cidade", "", ["favor_nair", "favor_nina", "favor_nara", "favor_sergio", "favor_malu", "favor_aline", "favor_bento",
                          "favor_celina", "favor_ademar", "favor_dora", "favor_iara"]),
+    ("Rua da Ladeira", "", ["yasmin", "samuel"]),
     ("Copa do Aterro", "", ["copa_tomas", "copa_danilo", "copa_renato"]),
 ]
 

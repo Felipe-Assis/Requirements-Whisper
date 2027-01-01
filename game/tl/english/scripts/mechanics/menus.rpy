@@ -109,8 +109,8 @@
     new "Tap the word to read what it means."
 
     # game/scripts/mechanics/menus.rpy:196
-    old "As três rotas ainda não foram revisadas em inglês."
-    new "The three routes are not reviewed yet."
+    old "As vozes são em português."
+    new "Voices are in Portuguese."
 
     # game/scripts/mechanics/menus.rpy:202
     old "Volume da música"

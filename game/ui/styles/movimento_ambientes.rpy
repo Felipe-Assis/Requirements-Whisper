@@ -822,7 +822,11 @@ init 1 python:
             vec3 c = mix(texture2D(tex0, q).rgb, texture2D(tex1, q).rgb, k);
             vec2 o = rw_rajada(p.x) * vec2(6.5 * sin(u_rw_tempo * 1.35 + p.x * 0.006) + 3.0, 3.0 * sin(u_rw_tempo * 1.1 + p.x * 0.009));
             c *= mix(clamp(texture2D(tex4, rw_uv(p - o)).b / max(l.b, 0.2), 0.55, 1.75), 1.0, u_rw_noite);
-            c = rw_luz(c, p, texture2D(tex7, u).rgb);
+            // Acima da água, o canal dela diz onde há céu atrás da árvore de perto.
+            vec3 x = texture2D(tex7, u).rgb;
+            float aberto = 0.0;
+            if (perto && p.y < u_rw_recuo.z - 30.0) { aberto = x.r; x.r = 0.0; }
+            c = rw_luz(c, p, x);
             float sb = 1.0 - 0.26 * rw_sombra(p);
             vec3 ts = vec3(sb, mix(1.0, sb, 0.94), mix(1.0, sb, 0.80));
             c *= ts;
@@ -834,17 +838,18 @@ init 1 python:
                 vec2 dx = vec2(3.0 / 1536.0, 0.0), dy = vec2(0.0, 3.0 / 1024.0);
                 vago = min(1.0, 3.0 * max(max(texture2D(tex7, u + dx).b, texture2D(tex7, u - dx).b), max(texture2D(tex7, u + dy).b, texture2D(tex7, u - dy).b)));
             }
-            m.g = max(m.g, vago);
+            m.g = max(m.g, max(vago, aberto));
             vec3 limpo = texture2D(tex5, u).rgb, arte = texture2D(tex0, u).rgb, atras = texture2D(tex1, u).rgb;
             vec3 halo = max(mix(mix(arte, atras, texture2D(tex3, u).b), min(arte, atras), vago) - limpo, 0.0);
-            halo *= u_rw_noite * smoothstep(0.0, 0.05, halo.r - halo.b);
+            halo *= u_rw_noite * smoothstep(0.0, 0.05, halo.r - halo.b) * (1.0 - aberto);
             c = rw_longe(mix(c, rw_ceu(p, limpo, tex6) + halo, m.g), p, m.g);
             vec2 qm = rw_uv(p - rw_vento(p, w.rg));
-            c = mix(c, rw_folhas(p, w.rg, qm) * ts, texture2D(tex2, qm).r * (perto ? 1.0 - texture2D(tex7, qm).g : 1.0));
+            c = mix(c, rw_folhas(p, w.rg, qm) * ts, texture2D(tex2, qm).r * (perto ? 1.0 - max(texture2D(tex7, qm).g, aberto) : 1.0));
             if (perto) {
                 vec2 ua = rw_uv(pa), va = texture2D(tex3, ua).rg, qa = rw_uv(pa - rw_vento(pa, va));
                 c = mix(c, texture2D(tex0, rw_uv(pp)).rgb * ts, texture2D(tex7, rw_uv(pp)).b);
-                c = mix(c, mix(texture2D(tex0, ua).rgb, texture2D(tex1, ua).rgb, texture2D(tex3, ua).b) * ts, texture2D(tex7, ua).g * (1.0 - texture2D(tex2, ua).g));
+                // O miolo da copa vai inteiro com ela. Na beirada, atrás da folha só há céu.
+                c = mix(c, mix(texture2D(tex0, ua).rgb, texture2D(tex1, ua).rgb, texture2D(tex2, ua).r) * ts, texture2D(tex7, ua).g * (1.0 - texture2D(tex2, ua).g));
                 c = mix(c, rw_folhas(pa, va, qa) * ts, texture2D(tex2, qa).r * texture2D(tex7, qa).g);
             }
             vec2 wz = texture2D(tex3, rw_uv(z)).rg, qz = rw_uv(z - rw_vento(z, wz));

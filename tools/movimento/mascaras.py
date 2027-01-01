@@ -168,7 +168,7 @@ LUGARES = {
         "tronco": [[(0, 0), (22, 0), (55, 60), (110, 20), (135, 0), (225, 0), (160, 45), (110, 110), (92, 165), (160, 145), (225, 105), (242, 90), (240, 30), (255, 45), (262, 55), (290, 25), (262, 85), (310, 72), (330, 20), (345, 0), (378, 0), (352, 45), (420, 30), (450, 12), (545, 28), (560, 38), (600, 25), (640, 0), (665, 0), (600, 45), (595, 58), (700, 52), (700, 66), (590, 62), (520, 95), (440, 130), (330, 142), (270, 150), (200, 205), (130, 270), (95, 340), (78, 420), (90, 560), (0, 560), (0, 250), (20, 220), (0, 180)],
             [(452, 272), (480, 272), (474, 330), (470, 430), (453, 430)]],
         "plantas": [
-            {"contorno": [(0, 0), (1421, 0), (1413, 84), (1137, 123), (952, 215), (768, 264), (676, 207), (399, 146), (184, 192), (108, 246), (0, 276)], "pe": (92, 230), "peso": 0.4, "fase": 0.1},
+            {"contorno": [(0, 0), (1421, 0), (1413, 84), (1137, 123), (952, 215), (805, 236), (745, 270), (688, 270), (640, 246), (578, 242), (578, 212), (552, 209), (545, 200), (542, 190), (546, 185), (515, 183), (490, 174), (492, 160), (486, 158), (478, 167), (468, 167), (461, 150), (428, 153), (405, 170), (390, 170), (376, 166), (375, 175), (355, 177), (320, 181), (252, 184), (253, 234), (230, 238), (180, 224), (165, 205), (108, 246), (0, 276)], "pe": (92, 230), "peso": 0.4, "fase": 0.1},
             {"contorno": [(138, 200), (369, 184), (461, 300), (445, 384), (307, 438), (154, 399), (92, 307)], "pe": (192, 522), "peso": 0.28, "fase": 0.4},
             {"contorno": [(369, 166), (591, 154), (602, 269), (507, 361), (384, 307)], "pe": (465, 238), "peso": 0.45, "fase": 0.7},
             {"contorno": [(530, 341), (642, 341), (642, 433), (530, 433)], "pe": (581, 392), "peso": 0.3, "fase": 0.2},
@@ -530,6 +530,8 @@ def lugar(nome):
             # Atrás da folha fica como estava; o tronco e o poste ganham o que há atrás deles.
             so = cv2.dilate(cv2.max(arvore, poste), np.ones((9, 9), np.uint8))
             novo = sem_planta(arte, cv2.max(toda, so))
+            # Atrás do poste, no horizonte, vão os morros e a cidade logo ao lado: borrados, viram uma faixa clara.
+            novo[440:520][so[440:520] > 0] = np.roll(arte, -30, axis=1)[440:520][so[440:520] > 0]
             folha = macia(cv2.dilate(toda, np.ones((5, 5), np.uint8)), 1)[..., None] / 255
             fundo = np.where(cv2.max(so, toda)[..., None] > 0, fundo * folha + novo * (1 - folha), fundo).astype(np.uint8)
         b, g, r = cv2.split(fundo)
@@ -553,6 +555,15 @@ def lugar(nome):
             contorno, tipo, limite = regra["grade"]
             fio = dia.min(2) > limite if tipo == "clara" else v < limite
             vidro[cv2.dilate(np.where(fio, 255, 0).astype(np.uint8) & area(contorno), np.ones((3, 3), np.uint8)) > 0] = 0
+        if "perto" in regra:
+            # Céu atrás da árvore de perto, que sai do lugar com a câmera. Fica acima do horizonte, onde não há água.
+            # No céu a margem é maior: a arte da noite tem folhas que a do dia não tem.
+            aberto = (cv2.dilate(arvore, np.ones((9, 9), np.uint8)) | (cv2.dilate(arvore, np.ones((31, 31), np.uint8)) & m_ceu)) & area(regra["ceu"])
+            aberto[cv2.dilate(toda & ~arvore, np.ones((7, 7), np.uint8)) > 0] = 0
+            aberto[440:] = 0
+            # A marola lê a arte ao lado: encostada no poste, desenharia a beira dele.
+            vidro[cv2.dilate(poste, np.ones((9, 9), np.uint8)) > 0] = 0
+            vidro = cv2.max(vidro, macia(aberto))
     # O toldo ondula: a fase corre ao longo dele, uma volta só.
     onda = np.round(np.tile(np.linspace(.04, .90, L), (A, 1)) * 255).astype(np.uint8)
     balanco = toldo * .16
