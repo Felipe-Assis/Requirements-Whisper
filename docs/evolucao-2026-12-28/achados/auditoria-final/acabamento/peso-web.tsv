@@ -1,0 +1,10 @@
+arquivo	bytes fontes	bytes DEFLATE 9
+game/data/backgrounds.rpy	-18	2
+game/data/luz_ambientes.rpy	11985	3786
+game/data/movimento_ambientes.rpy	-264	-89
+game/data/vida_lugares.json	116159	10932
+game/ui/styles/ar_lugares.rpy	13125	4464
+game/ui/styles/cidade_viva.rpy	18	9
+game/ui/styles/movimento_interiores.rpy	7836	2281
+game/ui/styles/telas_vivas.rpy	515	141
+total	149356	21526

@@ -33,3 +33,126 @@ central_atendimento_baia	nuvem	1544	229	céu sobre o prédio de vidro	sim	lote-a
 sala_reunioes_tarde	nuvem	1095	213	céu entre a cortina e o fecho	sim	lote-a/picos8.png linha 4 coluna 1
 sala_reunioes_tarde	nuvem	1296	207	céu e copa acima do telhado	sim	lote-a/picos8.png linha 4 coluna 2
 sala_reunioes_tarde	folha	1296	207	céu e copa acima do telhado	sim	lote-a/picos8.png linha 4 coluna 2
+copa_aterro_noite	poste	943	467	poste da rua, iluminação fixa	sim	lote-b/picos0.png linha 1 coluna 1
+copa_mesa_noite	poste	988	358	poste da rua, iluminação fixa	sim	lote-b/picos0.png linha 2 coluna 1
+demo_day_coxia	nuvem	578	213	vidros entre os montantes	sim	lote-b/picos0.png linha 3 coluna 1
+gente_padaria_balcao	vapor	780	390	retirado da vitrine ou bancada sem xícara	sim	lote-b/picos0.png linha 4 coluna 1
+gente_padaria_noite	vapor	1160	390	retirado da vitrine ou bancada sem xícara	sim	lote-b/picos4.png linha 1 coluna 1
+gente_padaria_salao_dia	vapor	1160	390	retirado da vitrine ou bancada sem xícara	sim	lote-b/picos4.png linha 2 coluna 1
+gente_padaria_salao_noite	vapor	1160	390	retirado da vitrine ou bancada sem xícara	sim	lote-b/picos4.png linha 3 coluna 1
+gente_padaria_tarde	vapor	1160	390	retirado da vitrine ou bancada sem xícara	sim	lote-b/picos4.png linha 4 coluna 1
+joice_casa_chuva	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos8.png linha 1 coluna 1
+joice_casa_chuva_noite	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos8.png linha 2 coluna 1
+joice_casa_dia	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos8.png linha 3 coluna 1
+joice_casa_noite	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos8.png linha 4 coluna 1
+joice_casa_tarde	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos12.png linha 1 coluna 1
+joice_casa_vela	pano	485	180	cortina de tecido, entre as dobras	sim	lote-b/picos12.png linha 2 coluna 1
+joice_chao_dia	pano	360	120	cortina de tecido, entre as dobras	sim	lote-b/picos12.png linha 3 coluna 1
+joice_chao_noite	pano	360	120	cortina de tecido, entre as dobras	sim	lote-b/picos12.png linha 4 coluna 1
+joice_chao_tarde	pano	360	120	cortina de tecido, entre as dobras	sim	lote-b/picos16.png linha 1 coluna 1
+joice_sofa_apagao	pano	735	160	cortina de tecido, entre as dobras	sim	lote-b/picos16.png linha 2 coluna 1
+joice_sofa_chuva	pano	735	160	cortina de tecido, entre as dobras	sim	lote-b/picos16.png linha 3 coluna 1
+joice_sofa_chuva_noite	pano	735	160	cortina de tecido, entre as dobras	sim	lote-b/picos16.png linha 4 coluna 1
+joice_sofa_vela	pano	735	160	cortina de tecido, entre as dobras	sim	lote-b/picos20.png linha 1 coluna 1
+joice_tapete_dia	pano	1135	225	cortina de tecido, entre as dobras	sim	lote-b/picos20.png linha 2 coluna 1
+joice_tapete_noite	pano	1135	225	cortina de tecido, entre as dobras	sim	lote-b/picos20.png linha 3 coluna 1
+joice_tapete_tarde	pano	1135	225	cortina de tecido, entre as dobras	sim	lote-b/picos20.png linha 4 coluna 1
+cafe_casarao_dia	vapor	1259	466	xícara na mão da atendente	sim	lote-c/picos0.png linha 1 coluna 1
+cafe_casarao_dia	vapor	1220	446	leiteira	sim	lote-c/picos0.png linha 1 coluna 1
+cafe_casarao_noite	vapor	1259	466	xícara na mão da atendente	sim	lote-c/picos0.png linha 2 coluna 1
+cafe_casarao_noite	vapor	1220	446	leiteira	sim	lote-c/picos0.png linha 2 coluna 1
+cafe_casarao_tarde	vapor	1259	466	xícara na mão da atendente	sim	lote-c/picos0.png linha 3 coluna 1
+cafe_casarao_tarde	vapor	1220	446	leiteira	sim	lote-c/picos0.png linha 3 coluna 1
+cafe_esquina_chuva	vapor	150	330	retirado do painel da máquina	sim	lote-c/picos0.png linha 4 coluna 1
+cafe_esquina_chuva_noite	vapor	150	330	retirado do painel da máquina	sim	lote-c/picos4.png linha 1 coluna 1
+cafe_esquina_manha	vapor	150	330	retirado do painel da máquina	sim	lote-c/picos4.png linha 2 coluna 1
+cafe_esquina_noite	vapor	150	330	retirado do painel da máquina	sim	lote-c/picos4.png linha 3 coluna 1
+cafe_esquina_tarde	vapor	150	330	retirado do painel da máquina	sim	lote-c/picos4.png linha 4 coluna 1
+cafe_torre_mesa_noite	vapor	1440	520	retirado por falta de xícara ou bico no ponto	sim	lote-c/picos8.png linha 1 coluna 1
+cafe_torre_terreo_dia	vapor	1310	420	retirado por falta de xícara ou bico no ponto	sim	lote-c/picos8.png linha 2 coluna 1
+cafe_torre_terreo_noite	vapor	1310	420	retirado por falta de xícara ou bico no ponto	sim	lote-c/picos8.png linha 3 coluna 1
+copa_torre_tarde	vapor	790	410	retirado por falta de xícara ou bico no ponto	sim	lote-c/picos8.png linha 4 coluna 1
+empresa_cafe_manha	vapor	571	436	xícara servida	sim	lote-c/picos12.png linha 1 coluna 1
+empresa_cafe_noite	vapor	571	436	xícara servida	sim	lote-c/picos12.png linha 2 coluna 1
+empresa_cafe_tarde_balcao	vapor	310	430	retirado por falta de xícara ou bico no ponto	sim	lote-c/picos12.png linha 3 coluna 1
+sala_servidores_neide	maior contraste	1028	514	LEDs do gabinete	sim	maior/folha-1.jpg linha 1
+bandejao_universitario_tarde_ocupado	maior contraste	792	292	palmeiras externas	sim	maior/folha-1.jpg linha 2
+cozinha_noite	maior contraste	217	436	vapor da xícara junto à garrafa	sim	maior/folha-1.jpg linha 3
+campus_sala_estudo	maior contraste	380	134	flores por trás das esquadrias	sim	maior/folha-1.jpg linha 4
+escritorio_interior_tarde	maior contraste	1328	448	monitor junto à janela	sim	maior/folha-1.jpg linha 5
+compasso_escritorio_janela_tarde	maior contraste	538	522	poeira sobre o facho no chão	sim	maior/folha-1.jpg linha 6
+quarto_noite_mesa	maior contraste	1533	390	janela da casa vizinha	sim	maior/folha-1.jpg linha 7
+laboratorio_noite_ativo	maior contraste	1525	348	janela do outro prédio	sim	maior/folha-1.jpg linha 8
+campus_sala_noite	maior contraste	462	311	arcos iluminados do pátio	sim	maior/folha-1.jpg linha 9
+bandejao_universitario_tarde	maior contraste	794	292	palmeiras externas	sim	maior/folha-1.jpg linha 10
+escritorio_tarde_bancada	maior contraste	1372	376	copas abaixo do prédio	sim	maior/folha-1.jpg linha 11
+escritorio_manha_bancada	maior contraste	1372	377	copas abaixo do prédio	sim	maior/folha-1.jpg linha 12
+escritorio_tarde_quadro	maior contraste	1560	288	folhas à direita do vidro	sim	maior/folha-1.jpg linha 13
+cozinha_noite_mesa	maior contraste	1343	328	claridade junto aos panos	sim	maior/folha-1.jpg linha 14
+favor_republica_cozinha_noite	maior contraste	447	262	lâmpada da coifa	sim	maior/folha-1.jpg linha 15
+favor_republica_cozinha	maior contraste	670	749	poeira sobre a faixa de luz na cozinha	sim	maior/folha-1.jpg linha 16
+torre_reuniao_ilha	maior contraste	1547	396	copas entre os prédios	sim	maior/folha-1.jpg linha 17
+casarao_reuniao_quadro	maior contraste	1174	610	poeira no facho atrás da cadeira	sim	maior/folha-1.jpg linha 18
+sala_reunioes_mesa_tarde	maior contraste	323	368	folhas além da mesa	sim	maior/folha-1.jpg linha 19
+sala_reunioes_mesa_manha	maior contraste	330	369	folhas além da mesa	sim	maior/folha-1.jpg linha 20
+compasso_escritorio_janela_manha	maior contraste	538	522	poeira sobre o facho no chão	sim	maior/folha-1.jpg linha 21
+compasso_escritorio_chegada	maior contraste	1443	392	monitor da baia	sim	maior/folha-1.jpg linha 22
+compasso_escritorio_telas_manha	maior contraste	1292	395	monitor ao fundo	sim	maior/folha-1.jpg linha 23
+compasso_escritorio_telas_tarde	maior contraste	1292	395	monitor ao fundo	sim	maior/folha-1.jpg linha 24
+campus_sala_dia	maior contraste	380	134	folhas floridas na janela	sim	maior/folha-2.jpg linha 1
+sala_reunioes_manha	maior contraste	1032	256	céu além da cortina	sim	maior/folha-2.jpg linha 2
+torre_reuniao_dia	maior contraste	815	606	poeira próxima à cadeira	sim	maior/folha-2.jpg linha 3
+compasso_escritorio_quadro_manha	maior contraste	1566	210	nuvens além da persiana	sim	maior/folha-2.jpg linha 4
+compasso_escritorio_quadro_tarde	maior contraste	1431	161	céu junto à persiana	sim	maior/folha-2.jpg linha 5
+cozinha_risoto_noite	maior contraste	412	201	luz da coifa	sim	maior/folha-2.jpg linha 6
+laboratorio_dia_ativo	maior contraste	1542	165	copas nos vidros	sim	maior/folha-2.jpg linha 7
+bandejao_universitario_noite_ocupado	maior contraste	803	331	janelas atrás das palmeiras	sim	maior/folha-2.jpg linha 8
+bandejao_universitario_noite	maior contraste	786	332	janelas atrás das palmeiras	sim	maior/folha-2.jpg linha 9
+escritorio_noite_bancada	maior contraste	1404	338	luz nas janelas do outro prédio	sim	maior/folha-2.jpg linha 10
+compasso_escritorio_janela_noite	maior contraste	223	370	luz fraca dos prédios	sim	maior/folha-2.jpg linha 11
+compasso_escritorio_telas_noite	maior contraste	1433	390	protetor de tela	sim	maior/folha-2.jpg linha 12
+transito_noite	maior contraste	1188	302	chuva no vidro do ônibus	sim	maior/folha-2.jpg linha 13
+transito_manha_ponto	maior contraste	91	92	copa da palmeira	sim	maior/folha-2.jpg linha 14
+mostra_palco	maior contraste	1107	256	luz do telão	sim	maior/folha-2.jpg linha 15
+favor_pontes_sala_fazer	maior contraste	1384	138	folhagem junto ao beiral	sim	maior/folha-2.jpg linha 16
+favor_pontes_sala_plantao_noite	maior contraste	1425	283	panos no varal	sim	maior/folha-2.jpg linha 17
+quarto_noite	maior contraste	796	369	cortina azul	sim	maior/folha-2.jpg linha 18
+central_atendimento_tarde	maior contraste	682	302	painel de filas	sim	maior/folha-2.jpg linha 19
+compasso_escritorio_tarde_ocupado	maior contraste	1358	495	monitor do SGC	sim	maior/folha-2.jpg linha 20
+copa_mesa	maior contraste	166	199	céu atrás da palmeira	sim	maior/folha-2.jpg linha 21
+copa_casarao_mesa	maior contraste	1496	128	folhas junto à janela	sim	maior/folha-2.jpg linha 22
+copa_torre_maquina	maior contraste	925	528	vapor do café servido	sim	maior/folha-2.jpg linha 23
+cafe_casarao_mesinha	maior contraste	1113	510	vapor do café em primeiro plano	sim	maior/folha-2.jpg linha 24
+refeitorio_almoco_sonia	maior contraste	75	274	folhas fora do refeitório	sim	maior/folha-3.jpg linha 1
+refeitorio_torre_mesa	maior contraste	1505	275	copas em frente à torre	sim	maior/folha-3.jpg linha 2
+saude_recepcao_dia	maior contraste	981	438	luz sobre o balcão	sim	maior/folha-3.jpg linha 3
+gente_onibus	maior contraste	1033	241	vista em trânsito	sim	maior/folha-3.jpg linha 4
+cidade_torre_elevador	maior contraste	1112	205	chegada no elevador	sim	maior/folha-3.jpg linha 5
+animais_sala	maior contraste	971	515	sol no piso	sim	maior/folha-3.jpg linha 6
+atelie_livre	maior contraste	1229	428	tecidos da arara	sim	maior/folha-3.jpg linha 7
+biblioteca_dia	maior contraste	1425	222	folhagem no vidro	sim	maior/folha-3.jpg linha 8
+cidade_casarao_escada_gente	maior contraste	1261	102	chegada junto à janela em arco	sim	maior/folha-3.jpg linha 9
+cidade_metro_plataforma_cheia	maior contraste	189	557	chegada do metrô	sim	maior/folha-3.jpg linha 10
+cidade_metro_vagao_cheio	maior contraste	18	183	câmera no vagão	sim	maior/folha-3.jpg linha 11
+cidade_predio_corredor	maior contraste	280	511	travessia do corredor	sim	maior/folha-3.jpg linha 12
+favor_academia_estudio	maior contraste	492	438	folhagem junto à barra	sim	maior/folha-3.jpg linha 13
+favor_cine_cabine_g3	maior contraste	303	312	luz sobre o projetor	sim	maior/folha-3.jpg linha 14
+favor_galeria_artistas_g3	maior contraste	845	295	claridade junto aos azulejos	sim	maior/folha-3.jpg linha 15
+favor_republica_porta	maior contraste	864	249	luz no arco da porta	sim	maior/folha-3.jpg linha 16
+mostra_auditorio	maior contraste	1094	276	luz do telão	sim	maior/folha-3.jpg linha 17
+saude_atendimento_dia	maior contraste	1108	287	facho na parede	sim	maior/folha-3.jpg linha 18
+torre_cab_dia	maior contraste	484	300	céu além da coluna	sim	maior/folha-3.jpg linha 19
+quarto_manha_cabeceira	maior contraste	908	307	cortina junto à cabeceira	sim	maior/folha-3.jpg linha 20
+escritorio_interior_festa	maior contraste	1370	346	folhagem externa	sim	maior/folha-3.jpg linha 21
+escritorio_chegada_perto	maior contraste	1511	408	folhagem acima da tela	sim	maior/folha-3.jpg linha 22
+compasso_escritorio_festa_bolo	maior contraste	1450	69	nuvens junto à persiana	sim	maior/folha-3.jpg linha 23
+favor_cine_sala_escura	maior contraste	1269	644	balizadores do corredor	sim	maior/folha-3.jpg linha 24
+favor_cine_sala_projecao	maior contraste	1488	752	balizadores dos degraus	sim	maior/folha-4.jpg linha 1
+campus_sala_quadro	maior contraste	468	248	luz no quadro	sim	maior/folha-4.jpg linha 2
+sala_reunioes_mesa_noite	maior contraste	103	354	luz junto à cortina	sim	maior/folha-4.jpg linha 3
+laboratorio_monitor	maior contraste	1154	284	claridade do monitor	sim	maior/folha-4.jpg linha 4
+atelie_livre_camisas_noite	maior contraste	1230	432	camisas na arara	sim	maior/folha-4.jpg linha 5
+cidade_onibus_janela_tarde	maior contraste	356	164	palmeiras fora do ônibus	sim	maior/folha-4.jpg linha 6
+favor_pontes_sala_janela	maior contraste	1468	167	folhagem junto às venezianas	sim	maior/folha-4.jpg linha 7
+empresa_cafe_tarde	maior contraste	570	399	vapor da caneca verde	sim	maior/folha-4.jpg linha 8
+startup_coworking_janela_noite	maior contraste	161	118	flores entre as venezianas	sim	maior/folha-4.jpg linha 9
