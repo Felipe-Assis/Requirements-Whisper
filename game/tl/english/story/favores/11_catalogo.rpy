@@ -5,10 +5,10 @@ translate english favor_historia_catalogo_2e8e20bc:
     "{i}The phone rings at the counter in Galeria Estação. [NOME_FAVOR_SERGIO], who repairs and sells secondhand goods, tries to answer while holding a lamp. The stem buckles. You point it out and he steadies the base.{/i}"
 
 # game/story/favores/11_catalogo.rpy:18
-translate english favor_historia_catalogo_5a1de41b:
+translate english favor_historia_catalogo_0d508657:
 
-    # favor_sergio "A verde tá reservada. Não, não tenho uma igualzinha escondida!"
-    favor_sergio "The green one's reserved. No, I don't have an identical one hidden away!"
+    # favor_sergio "A verde tá reservada. E não, não tem outra igualzinha escondida!"
+    favor_sergio "The green one’s on hold. And no, there’s not another one just like it hiding in the back!"
 
 # game/story/favores/11_catalogo.rpy:23
 translate english favor_historia_catalogo_97aea6e8:

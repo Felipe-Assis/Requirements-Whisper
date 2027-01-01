@@ -7343,6 +7343,10 @@
       "path": "story/favores/11_catalogo.rpy",
       "source": "translate english favor_historia_catalogo_1bde5de3:\r\n    # favor_sergio \"Risquei a linha antes de abrir a loja. O telefone ainda tentou me atrapalhar, mas não conseguiu.\"\r\n    favor_sergio \"I crossed out the line before I opened the shop. The phone tried to get in my way, but it didn't manage.\"\r\n"
     },
+    "favor_historia_catalogo_5a1de41b": {
+      "path": "story/favores/11_catalogo.rpy",
+      "source": "translate english favor_historia_catalogo_5a1de41b:\r\n    # favor_sergio \"A verde tá reservada. Não, não tenho uma igualzinha escondida!\"\r\n    favor_sergio \"The green one's reserved. No, I don't have an identical one hidden away!\"\r\n"
+    },
     "favor_historia_catalogo_c001376d": {
       "path": "story/favores/11_catalogo.rpy",
       "source": "translate english favor_historia_catalogo_c001376d:\r\n    # favor_sergio \"Ih, isso fui eu. Escrevi com saudade da propaganda.\"\r\n    favor_sergio \"Oops, that was me. I wrote it missing my advertising days.\"\r\n"
