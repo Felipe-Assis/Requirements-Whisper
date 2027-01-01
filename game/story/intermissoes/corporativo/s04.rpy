@@ -9,8 +9,6 @@
 # (im_corporativo_s4_descansar_*), como nas semanas 1 e 2.
 
 label im_corporativo_abertura_4:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, uma da tarde. O andar ainda cheira a almoço, e o diagrama de terça continua no quadro, com a figueira desenhada num canto.{/i}"
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)

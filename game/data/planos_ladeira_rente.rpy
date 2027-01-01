@@ -23,11 +23,15 @@ transform ladeira_orelha_mexe:
     easein 0.25 yoffset 0
 
 init python:
-    def ladeira_rente(luz="", pingo=False, cair=False):
+    def ladeira_rente(luz="", pingo=False, cair=False, animar=True):
         pasta = "images/planos_g2/ladeira/rente/"
         itens = []
         for nome in ("cimento", "giz", "sombra", "tampa"):
             p = Transform(pasta + nome + luz + ".webp", crop=(0, 110, 1536, 864), zoom=1.25)
+            if nome == "cimento" and animar:
+                # A copa está alta: de perto, a sombra dela anda mais.
+                p = RwAr(pasta + nome + luz + ".webp", LADEIRA_AR + "rente" + luz, (0, 110, 1536, 974), (0, 110, 1536), sombra=3.2,
+                    parado=p, lugar=("ladeira_rente" + luz, LADEIRA_PERTO))
             if cair and persistent.vida_movimento and _preferences.transitions:
                 if nome == "tampa":
                     p = ladeira_tampinha(p)
@@ -42,7 +46,7 @@ init python:
         return Fixed(*itens)
 
     for _luz_rente in ("", "_dourada"):
-        renpy.image("bg ladeira_rente" + _luz_rente, ladeira_rente(_luz_rente))
+        renpy.image("bg ladeira_rente" + _luz_rente, ladeira_rente(_luz_rente, animar=False))
 
 init 21 python:
     for _luz_rente in ("", "_dourada"):

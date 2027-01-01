@@ -91,6 +91,10 @@ init python:
         renpy.dynamic("cel_dia")
         rw_tempo_dia(dia)
 
+    def cena_hora(hora, minuto=0):
+        """A hora da cena até o fim do label chamado; na volta, vale de novo a de antes."""
+        renpy.dynamic(game_hour=hora, game_minute=minuto)
+
     def rw_tempo_dia(dia):
         store.cel_dia = (cel_semana(), dia) if dia else None
 
