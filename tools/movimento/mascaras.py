@@ -21,7 +21,7 @@ L, A = 1536, 1024
 # "ceu": contorno folgado do céu, sem parede clara dentro. Cada planta: contorno folgado, "pe" (de onde ela
 # balança), "peso" na ponta, "fase", e "junto" quando está perto da câmera e anda mais que o lugar.
 # "flor" aceita também rosa e "sombra", folha azulada; "matiz" e "matiz_fim" separam a folha de parede amarela ou verde; "so_azul" deixa de fora o que é branco
-# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
+# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "irmaos" são outras luzes do mesmo desenho, que usam as mesmas máscaras; "ceu_parado" deixa as nuvens da arte; "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
 LUGARES = {
     "cafe": {
         "dia": "cafe_esquina_exterior_dia", "noite": "cafe_esquina_exterior_noite",
@@ -262,6 +262,7 @@ LUGARES.update({
     # O jardim de Joice, também nublado, na semana de chuva. As folhas de lá de fora ficam atrás do muro.
     "jardim": {
         "dia": "../favores/bg/jardim_joice", "noite": "../favores/bg/jardim_joice_noite",
+        "irmaos": {"jardim_chuva": "../favores/bg/jardim_joice_chuva.webp"},
         "ceu": [(1209, 0), (1536, 0), (1536, 200), (1400, 225), (1290, 250), (1209, 250)],
         "tronco": [[(0, 0), (30, 90), (70, 0), (330, 0), (230, 90), (300, 95), (440, 20), (470, 0), (500, 0), (440, 50), (300, 120), (150, 165), (70, 220), (40, 420), (30, 760), (0, 760)]],
         "plantas": [
@@ -292,6 +293,7 @@ LUGARES.update({
     },
     "terraco": {
         "dia": "../evolucao/interiores/startup_terraco_dia", "noite": None,
+        "irmaos": {"terraco_poente": "../evolucao/interiores/startup_terraco_poente.webp"},
         "ceu": [(400, 0), (1536, 0), (1536, 380), (1400, 320), (1115, 262), (1010, 410), (900, 425), (780, 385), (520, 430), (400, 470), (340, 200)],
         # Os dois varais de lâmpadas: entre eles, só o azul é céu.
         "tronco": [[(256, 110), (700, 130), (1100, 60), (1536, -60), (1536, 40), (1100, 110), (700, 170), (430, 180), (256, 175)],
@@ -326,9 +328,12 @@ LUGARES.update({
         ],
     },
 })
-LUGARES["terraco_poente"] = {**LUGARES["terraco"], "dia": "../evolucao/interiores/startup_terraco_poente.webp", "rosada": True}
 # À tarde é o mesmo prédio, com as folhas noutra posição e as nuvens rosadas do casarão.
 LUGARES["casarao_tarde"] = {**LUGARES["casarao"], "dia": "casarao_exterior_tarde", "noite": None, "rosada": True}
+# O abrigo do Aterro é o mesmo desenho da copa, depois da chuva. As nuvens carregadas ficam as da arte.
+LUGARES["abrigo"] = {**LUGARES["copa"], "dia": "../favores/bg/aterro_abrigo", "noite": "../favores/bg/aterro_abrigo_noite", "ceu_parado": True,
+    "irmaos": {"abrigo_exposicao": "../favores/bg/aterro_abrigo_exposicao.png"},
+    "tronco": LUGARES["copa"]["tronco"] + [[(248, 440), (520, 440), (520, 700), (248, 700)], [(1024, 440), (1292, 440), (1292, 715), (1024, 715)]]}
 for _nome in ("praca", "orla", "aterro"):
     LUGARES[_nome + "_tarde"] = {**LUGARES[_nome], "dia": LUGARES[_nome]["dia"].rsplit("_", 1)[0] + "_tarde", "noite": None, "rosada": True}
 LUGARES["orla_tarde"]["nuvens"] = [[(610, 355), (700, 355), (700, 385), (610, 385)]]
@@ -505,7 +510,7 @@ def lugar(nome):
     # Encostada no tronco ou em folha parada, o que aparece atrás é o vizinho pintado, não um risco de céu.
     perto_do_ceu = np.where(longe_de(m_ceu) < np.minimum(20, longe_de(largo)), beira & area(regra["ceu"]), 0).astype(np.uint8)
     azul = cv2.max(m_ceu, perto_do_ceu)
-    grava(nome + "_camadas", macia(longe), macia(azul, .9), macia(junto))
+    grava(nome + "_camadas", macia(longe), zero if regra.get("ceu_parado") else macia(azul, .9), macia(junto))
     p8 = np.round(suave(pequeno(peso) * 255, pequeno(toda) > 100)).astype(np.uint8)
     f8 = np.round(np.clip(pequeno(cv2.GaussianBlur(fase, (0, 0), 10)), 0, .92) * 255).astype(np.uint8)
     grava(nome + "_vento", p8, f8, pequeno(cv2.dilate(toda, np.ones((5, 5), np.uint8))))
@@ -515,7 +520,7 @@ def lugar(nome):
         arvore[m_ceu > 0] = 0
         poste = np.maximum.reduce([area(c) for c in regra["perto"][1]])
         poste[m_ceu > 0] = 0
-    for hora, arte in (("_dia", dia), ("_noite", le(regra["noite"]))) if regra.get("noite") else (("", dia),):
+    for hora, arte in (("_dia", dia), ("_noite", le(regra["noite"]))) if regra.get("noite") else (("" if nome.endswith("_tarde") else "_dia", dia),):
         fundo = sem_planta(arte, toda)
         if "perto" in regra:
             # Atrás da folha fica como estava; o tronco e o poste ganham o que há atrás deles.
@@ -527,6 +532,12 @@ def lugar(nome):
         grava("%s_tras%s" % (nome, hora), r, g, b, 82)
         b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
         grava("%s_ceu%s" % (nome, hora), r, g, b)
+    for irmao, caminho in regra.get("irmaos", {}).items():
+        arte = le(caminho)
+        b, g, r = cv2.split(sem_planta(arte, toda))
+        grava(irmao + "_tras_dia", r, g, b, 82)
+        b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
+        grava(irmao + "_ceu_dia", r, g, b)
     meio = lambda m: cv2.resize(m, (L // 2, A // 2), interpolation=cv2.INTER_AREA)
     vidro, toldo = do_cafe() if nome == "cafe" else (zero, zero)
     if "mar" in regra:
@@ -546,6 +557,31 @@ def lugar(nome):
         grava(nome + "_luzes", meio(vidro), meio(macia(arvore)), meio(macia(poste)), None if "perto" in regra else 90)
 
 
+def jardim_nublado():
+    """O jardim na semana de chuva: o traço da noite, que não tem mancha de sol, com a cor do dia, e o céu fechado."""
+    dia, noite = [le("../favores/bg/jardim_joice" + n).astype(np.float32) for n in ("", "_noite")]
+    regra = LUGARES["jardim"]
+    m_ceu = ceu(dia.astype(np.uint8), regra["ceu"])
+    tronco = np.maximum.reduce([area(t) for t in regra["tronco"]])
+    folha = np.maximum.reduce([folhagem(dia.astype(np.uint8), p, m_ceu, tronco) for p in regra["plantas"]])
+    # Morro e folhas ficam os do dia.
+    fora = area([(1207, 0), (1536, 0), (1536, 416), (1484, 420), (1480, 432), (1207, 436), (1207, 215), (1180, 195), (1272, 158), (1207, 118)])
+    fora = np.maximum(macia(folha, 1.5), macia(fora, 1.2))[..., None] / np.float32(255)
+    peso = np.maximum(macia((1 - fora)[..., 0], 38)[..., None], .02)
+    media = lambda a: macia(a * (1 - fora), 38) / peso
+    a = np.clip(noite * np.clip(media(dia) / np.maximum(media(noite), 4), .3, 9), 0, 255) * (1 - fora) + dia * fora
+    nublado = np.array([214., 206., 198.]) + (dia.mean(2, keepdims=True) - 200) * .35
+    m = macia(m_ceu, .9)[..., None] / 255.
+    a = a * (1 - m) + nublado * m
+    # A cor que o jogo dava por cima da arte do dia.
+    a = a / 255 - .1
+    cinza = (a * np.array([.0722, .7152, .2126])).sum(2, keepdims=True)
+    a = (cinza + (a - cinza) * .7) * np.array([0xdc, 0xd2, 0xc4])
+    cv2.imwrite(str(RAIZ / "game/images/favores/bg/jardim_joice_chuva.webp"), np.clip(a, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 93])
+
+
 if __name__ == "__main__":
+    if "jardim" in sys.argv[1:]:
+        jardim_nublado()
     for nome in sys.argv[1:]:
         lugar(nome)

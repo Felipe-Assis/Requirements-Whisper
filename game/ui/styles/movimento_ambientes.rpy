@@ -289,17 +289,19 @@ init python:
         def camadas(self):
             if self.imagens is None:
                 hora = "noite" if self.noite else "dia"
-                pasta = "images/movimento/mov_%s_" % self.lugar
-                horas = ("tras", "ceu") + RW_AMBIENTES[self.lugar].get("por_hora", ())
+                dados = RW_AMBIENTES[self.lugar]
+                def pasta(nome):
+                    return "images/movimento/mov_%s_" % (self.lugar if nome in horas else dados.get("de", self.lugar))
+                horas = ("tras", "ceu") + dados.get("por_hora", ())
                 # A tarde tem máscaras próprias; só as luzes do prédio são as mesmas.
                 tarde = self.arquivo.endswith("_tarde.png")
                 def arquivo(nome):
                     # Quando o desenho da tarde é o mesmo da manhã, as máscaras também são.
-                    if tarde and renpy.loadable(pasta + "tarde_" + nome + ".webp"):
-                        return pasta + "tarde_" + nome + ".webp"
+                    if tarde and renpy.loadable(pasta(nome) + "tarde_" + nome + ".webp"):
+                        return pasta(nome) + "tarde_" + nome + ".webp"
                     if nome == "nuvens" or nome in RW_AMBIENTES_SEM.get(self.lugar, ()) or (tarde and nome == "longe"):
                         return "images/movimento/mov_%s.webp" % ("nuvens" if nome == "nuvens" else "sem_" + nome)
-                    return pasta + nome + ("_" + hora if nome in horas else "") + ".webp"
+                    return pasta(nome) + nome + ("_" + hora if nome in horas else "") + ".webp"
                 # Oito, o que todo WebGL garante. A ordem é a do shader.
                 self.imagens = [Image(self.arquivo)] + [Image(arquivo(nome))
                     for nome in ("tras", "camadas", "vento", "longe", "ceu", "nuvens", "luzes")]
@@ -322,7 +324,8 @@ init python:
                 self.vez = vez
             if self.quadro:
                 # Com nome, a mesma regra da chegada, que só vale no tempo livre.
-                self.chuva = rw_chove_aqui(self.noite)
+                dados = RW_AMBIENTES[self.lugar]
+                self.chuva = dados.get("chove") or not dados.get("coberto") and rw_chove_aqui(self.noite)
             # Sem isto, ligar o movimento em Preferências só valeria no lugar seguinte.
             if self.ligado != bool(im_animacoes_ligadas()):
                 renpy.redraw(self, 0)
@@ -379,7 +382,7 @@ init python:
                 for imagem in self.camadas()[:8]:
                     self.modelo.texture(imagem)
                 for nome, valor in (("sombra", dados["sombra"]), ("razao", altura / float(largura)), ("noite", 1.0 if self.noite else 0.0),
-                        ("nuvem", dados.get("nuvem_tarde", (1.0, 1.0, 1.0)) if self.arquivo.endswith("_tarde.png") else (1.0, 1.0, 1.0))):
+                        ("nuvem", dados.get("nuvem") or self.arquivo.endswith("_tarde.png") and dados.get("nuvem_tarde") or (1.0, 1.0, 1.0))):
                     self.modelo.uniform("u_rw_" + nome, valor)
                 self.modelo.uniform("u_rw_agua", dados.get("agua", 0.0)).uniform("u_rw_recuo", (0.0, 0.0, 0.0, 0.0)).uniform("u_rw_poste", 0.0)
                 for i, via in enumerate(dados.get("cabo", ())):
@@ -439,7 +442,7 @@ init python:
                 self.bando.x += self.bando.v * dt
                 if self.bando.x > 1900:
                     self.bando, self.proximo_bando = None, tempo + 9 + self.sorteio.random() * 8
-            elif "aves" in dados and not self.noite and tempo >= self.proximo_bando:
+            elif dados.get("aves") and not self.noite and tempo >= self.proximo_bando:
                 # O primeiro entra pela borda do quadro da hora: quem só lê o nome do lugar e avança também o vê.
                 self.bando = RwBando(self.sorteio, dados["aves"], borda - 20 if self.primeiro else -60.0)
                 self.primeiro = False

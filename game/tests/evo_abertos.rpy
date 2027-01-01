@@ -34,8 +34,41 @@ label rw_aberto_historia:
     "Uma cena."
     return
 
+label rw_aberto_cenario:
+    window hide
+    scene
+    $ renpy.show("bg " + rw_aberto_cena)
+    "Uma cena."
+    $ cam25_foco(0.6, 0.45, z=1.10, t=0)
+    "Com a câmera."
+    $ cam25_sai(t=0)
+    return
+
+label rw_aberto_ilustracao:
+    $ cg_mostrar("j2_orla")
+    $ mar_encontro("j2_orla")
+    "Na ilustração."
+    $ cg_retirar()
+    "Sem ela."
+    return
+
 init python:
+    RW_ABERTOS_ORLA = {cid: (luz, partes) for luz, partes, cids in (
+        ("orla", {"folha": (200, 15, 300, 50), "ceu": (900, 60, 1200, 120), "agua": (900, 420, 1600, 600), "joice": (440, 100, 690, 900)},
+            ("encontro_orla", "encontro_orla_preto", "encontro_orla_rosa", "encontro_orla_azul")),
+        ("orla_noite", {"folha": (10, 20, 80, 110), "ceu": (960, 50, 1160, 110), "agua": (800, 262, 1600, 292), "joice": (300, 20, 720, 900)},
+            ("encontro_orla_noite", "encontro_orla_noite_rosa")),
+        ("orla_dia", {"folha": (1120, 20, 1290, 110), "ceu": (760, 90, 940, 150), "agua": (760, 380, 1180, 440), "joice": (300, 95, 630, 870)},
+            ("j2_orla",)),
+        ("praca", {"folha": (20, 20, 320, 90), "palmeiras": (660, 60, 770, 160), "joice": (880, 30, 1160, 900)},
+            ("encontro_praca", "encontro_praca_rosa", "encontro_praca_azul"))) for cid in cids}
     RW_ABERTOS = {"praca_campus": "favor_praca", "orla": "favor_orla", "aterro": "aterro", "pontes": "favor_pontes_entrada"}
+
+    def rw_aberto_pontos():
+        """Como rw_vivo_pontos, mas desde o alto: no jardim o céu é só uma nesga lá em cima."""
+        tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
+        w, h = tela.get_size()
+        return {(x, y): tela.get_at((w * x // 1600, h * y // 900))[:3] for x in range(8, 1600, 8) for y in range(8, 640, 8)}
 
     def rw_aberto_partes():
         """{parte: pontos da tela de 1600x900}, pelas máscaras do lugar que está na cena."""
@@ -49,7 +82,7 @@ init python:
             w, h = m.get_size()
             return m.get_at((min(w - 1, int(x * w / 1536)), min(h - 1, int(y * h / 1024))))
         partes = {"ceu": [], "folha": [], "agua": [], "chao": []}
-        for p in rw_vivo_pontos():
+        for p in rw_aberto_pontos():
             x, y = x0 - largura / 2.0 + p[0] * largura / 1600.0, topo + p[1] * largura / 1600.0
             r, g = cor(mascara, x, y)[:2]
             if r > 200:
@@ -70,22 +103,23 @@ init python:
     def rw_aberto_foto(nome=None):
         """Três fotos por momento; na última, com nome, a medida de cada parte."""
         assert rw_movimento_ativo() is not None and not rw_movimento_ativo().falhou
-        store.rw_aberto_fotos.append(rw_vivo_pontos())
+        store.rw_aberto_fotos.append(rw_aberto_pontos())
         if nome:
             store.rw_aberto_medidas[nome] = rw_aberto_mexeu(rw_aberto_partes(), *store.rw_aberto_fotos)
             store.rw_aberto_fotos = []
 
-    def rw_aberto_aterro(hora):
+    def rw_aberto_cabines(arquivo):
         """A barca e as duas cabines estão onde o relógio manda, e saem de lá depois. À noite, com luz."""
-        plano = RwAmbiente("aterro", hora == "noite", "images/bg/aterro_parque_%s.png" % hora, quadro="inteiro")
-        dados = RW_AMBIENTES["aterro"]
+        lugar, noite = RW_AMBIENTES_ARTE[arquivo]
+        plano = RwAmbiente(lugar, noite, arquivo, quadro="inteiro")
+        dados, k = RW_AMBIENTES[lugar], RW_AMBIENTES[lugar]["bonde"][0]
         def cor(quadro, x, y):
             w, h = quadro.get_size()
             return quadro.get_at((int(x * w / 1536.0), int(y * h / 1024.0)))[:3]
         def cabines(t):
             s = rw_bondinho(t)
             # O meio de uma janela: escura de dia, acesa à noite.
-            return [(a[0] + (a[2] - a[0]) * f + 1.5, a[1] + (a[3] - a[1]) * f + dados["bonde"][1] * 4 * f * (1 - f) + 4.4)
+            return [(a[0] + (a[2] - a[0]) * f + 1.5 * k, a[1] + (a[3] - a[1]) * f + dados["bonde"][1] * 4 * f * (1 - f) + 4.4 * k)
                 for a, f in zip(dados["cabo"], (1 - s, s))]
         def barca(t):
             x, y, segue = dados["barca"]
@@ -98,14 +132,58 @@ init python:
             plano.lido = RW_RELOGIO.lugar = None
             quadros.append(renpy.render_to_surface(plano, width=1920, height=1280, st=t, at=t))
         assert plano.ligado and not plano.falhou
-        for onde in (cabines, barca):
+        for onde in (cabines, barca) if "barca" in dados else (cabines,):
             for i, t in enumerate(instantes):
                 pontos = onde(t)
                 for p in pontos if isinstance(pontos, list) else [pontos]:
                     aqui, depois = [cor(q, *p) for q in (quadros[i], quadros[1 - i])]
                     assert sum(abs(a - b) for a, b in zip(aqui, depois)) > 40, (onde.__name__, t, p, aqui, depois)
+        rw_aberto_sobe_e_desce()
+
+    def rw_aberto_cabines_vivo(arquivo):
+        """O mesmo, nos planos de medidas 1600x900: terraço de noite e janela do ônibus."""
+        dados = next(e[3] for e in RW_VIVOS[arquivo] if e[0] == "bondinho")
+        k, flecha = dados["bonde"]
+        quadros = []
+        for t in (10.0, 20.0):
+            plano, RW_RELOGIO.lugar = RwVivo(arquivo), None
+            quadros.append(renpy.render_to_surface(plano, width=1920, height=1080, st=t, at=t))
+            assert plano.ligado and not plano.falhou
+        for i, t in enumerate((10.0, 20.0)):
+            s = rw_bondinho(t)
+            for a, f in ((dados["boca"], 1 - s), (dados["feixe"], s)):
+                x, y = a[0] + (a[2] - a[0]) * f + 1.5 * k, a[1] + (a[3] - a[1]) * f + flecha * 4 * f * (1 - f) + 4.4 * k
+                w, h = quadros[0].get_size()
+                aqui, depois = [q.get_at((int(x * w / 1600), int(y * h / 900)))[:3] for q in (quadros[i], quadros[1 - i])]
+                assert sum(abs(a - b) for a, b in zip(aqui, depois)) > 40, (t, x, y, aqui, depois)
+        rw_aberto_sobe_e_desce()
+
+    def rw_aberto_sobe_e_desce():
         # Uma cabine sobe enquanto a outra desce, e param nas estações.
         assert rw_bondinho(8.0) < rw_bondinho(20.0) < rw_bondinho(33.0) == rw_bondinho(41.0) == 1.0
+
+    def rw_aberto_na_cg(tag):
+        """A ilustração aberta é a que se mexe, mesmo dentro de um transform."""
+        vivos = []
+        renpy.game.context().scene_lists.get_displayable_by_tag("cg", tag).visit_all(lambda d: vivos.append(isinstance(d, MarVivo) and d.animado))
+        return any(vivos)
+
+    def rw_aberto_orla(cid, luz, partes):
+        """Ilustrações da orla: {parte: janela da arte}, em % de pontos que mudam. A Joice não muda nenhum."""
+        plano = MarVivo(luz, CGS[cid]["arquivo"])
+        quadros = []
+        for t in (3.0, 9.0, 16.0):
+            plano.ultimo, plano.tempo = None, t
+            quadros.append(renpy.render_to_surface(plano, st=t))
+        assert plano.animado and not plano.falhou
+        w, h = quadros[0].get_size()
+        medidas = {}
+        for nome, (x0, y0, x1, y1) in partes.items():
+            pontos = [(x * w // 1672, y * h // 941) for x in range(x0, x1, 7) for y in range(y0, y1, 5)]
+            mudou = sum(any(q.get_at(p) != quadros[0].get_at(p) for q in quadros[1:]) for p in pontos)
+            medidas[nome] = round(100.0 * mudou / len(pontos), 1)
+        print("ORLA", cid, medidas)
+        return medidas
 
 testsuite evo_abertos:
     setup:
@@ -206,9 +284,70 @@ testsuite evo_abertos:
         pause 0.4
         assert eval rw_vivo_pontos() == rw_aberto_a
 
-    testcase aterro_com_barca_e_bondinho:
-        parameter hora = ["dia", "tarde", "noite"]
+    testcase cenario_inteiro_vivo:
+        # Cada parte que a arte mostra se mexe, com a câmera 2.5D e sem ela.
+        # O fundo sem chegada própria e o que precisa se mexer nele.
+        parameter caso = [
+            ("gente_campo_chegada", "ceu folha agua chao"), ("gente_campo_beira", "ceu folha agua chao"), ("gente_campo_gol", "ceu folha agua"),
+            ("startup_terraco_dia", "ceu folha agua"), ("startup_terraco_poente", "ceu folha agua"), ("gente_campo_mar", "ceu folha agua"),
+            ("favor_jardim_joice", "ceu folha chao"), ("favor_praca_feira", "ceu folha chao"), ("favor_praca_feira_ocupada", "ceu folha chao"),
+            ("favor_jardim_joice_noite", "ceu folha"), ("favor_jardim_joice_chuva", "ceu folha"), ("favor_praca_feira_noite", "ceu folha"),
+            ("favor_praca_feira_ocupada_noite", "ceu folha"), ("copa_aterro_dia", "folha"), ("copa_aterro_noite", "folha"),
+            ("favor_aterro_abrigo", "folha"), ("favor_aterro_abrigo_exposicao", "folha"), ("favor_aterro_abrigo_noite", "folha")]
+        $ rw_aberto_cena = caso[0]
+        $ rw_aberto_medidas, rw_aberto_fotos = {}, []
+        run Jump("rw_aberto_cenario")
+        pause until "Uma cena."
+        pause 0.5
+        $ rw_aberto_foto()
+        pause 0.8
+        $ rw_aberto_foto()
+        pause 1.0
+        $ rw_aberto_foto("parado")
+        screenshot rw_insp.cap("cena_" + caso[0])
+        advance until "Com a câmera."
+        pause 0.5
+        $ rw_aberto_foto()
+        pause 0.8
+        $ rw_aberto_foto()
+        pause 1.0
+        $ rw_aberto_foto("camera")
+        $ print("CENARIO", caso[0], rw_aberto_medidas)
+        assert eval all(partes.get(nome, 0) > (5 if nome == "ceu" else 20) for partes in rw_aberto_medidas.values() for nome in caso[1].split())
+        assert eval rw_movimento_ativo().chuva == (caso[0] == "favor_jardim_joice_chuva")
+
+    testcase bondinho_no_cabo:
+        parameter arquivo = ["images/bg/aterro_parque_dia.png", "images/bg/aterro_parque_tarde.png", "images/bg/aterro_parque_noite.png",
+            "images/evolucao/gente/campo_chegada.webp", "images/evolucao/gente/campo_beira.webp", "images/evolucao/gente/campo_gol.webp",
+            "images/evolucao/gente/campo_mar.webp", "images/evolucao/interiores/startup_terraco_dia.png",
+            "images/evolucao/interiores/startup_terraco_poente.webp", "images/bg/startup_terraco_noite.png",
+            "images/planos/terraco_mureta_fundo.webp", "images/cidade/onibus_janela_tarde.webp"]
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
         $ RW_RELOGIO.bonde = 0.0
-        $ rw_aberto_aterro(hora)
+        $ (rw_aberto_cabines_vivo if arquivo in RW_VIVOS else rw_aberto_cabines)(arquivo)
+
+    testcase terraco_anoitece_com_quem_esta_nele:
+        # A ação começa às 18h20 e é cobrada no fim: o terraço não fica no pôr do sol depois das 19h.
+        $ chosen_job = "startup"
+        $ set_time(18, 20)
+        $ im_semana_atual = 3
+        $ im_mostrar_local({"poi": "terraco"})
+        $ renpy.show("st_qualidade neutral")
+        assert eval renpy.showing("bg startup_terraco_poente") and not im_luz_do_local({"poi": "terraco"})
+        $ set_time(19, 50)
+        $ rw_aberto_mudou = im_luz_do_local({"poi": "terraco"})
+        assert eval rw_aberto_mudou and renpy.showing("bg startup_terraco_noite") and renpy.showing("st_qualidade")
+        # Uma cena que trocou de lugar fica onde está.
+        $ cenario_mostrar("bg startup_coworking_tarde")
+        assert eval not im_luz_do_local({"poi": "terraco"}) and renpy.showing("bg startup_coworking_tarde")
+
+    testcase ilustracoes_da_orla:
+        # Folhas, nuvens e água; ela fica como foi desenhada, com qualquer roupa.
+        $ rw_aberto_medidas = [rw_aberto_orla(cid, *dados) for cid, dados in RW_ABERTOS_ORLA.items()]
+        assert eval all(m["joice"] == 0 and min(v for nome, v in m.items() if nome != "joice") > 40 for m in rw_aberto_medidas)
+        run Jump("rw_aberto_ilustracao")
+        pause until "Na ilustração."
+        assert eval cg_ativa == "j2_orla" and rw_aberto_na_cg("cg_j2_orla")
+        advance until "Sem ela."
+        assert eval not renpy.showing("cg_j2_orla", layer="cg")

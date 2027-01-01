@@ -180,3 +180,10 @@ if __name__ == "__main__":
     onibus_tarde()
     terraco_festa()
     sol_da_tarde()
+    for nome, caminho, piso in (
+            ("jardim", "favores/bg/jardim_joice.png", [(390, 735), (760, 700), (900, 690), (1280, 645), (1480, 660), (1440, 740), (1430, 810), (1536, 850), (1536, 1024), (30, 1024), (235, 905), (232, 830), (180, 745)]),
+            ("feira", "favores/bg/praca_feira.png", [(520, 590), (700, 510), (1000, 590), (1040, 690), (1090, 770), (1290, 870), (1536, 850), (1536, 1024), (0, 1024), (0, 790), (230, 775), (390, 710), (480, 660)]),
+            ("campo_chegada", "evolucao/gente/campo_chegada.webp", [(385, 720), (900, 760), (1536, 905), (1536, 1024), (230, 1024), (255, 880), (370, 760)]),
+            ("campo_beira", "evolucao/gente/campo_beira.webp", [(330, 770), (720, 690), (960, 720), (1536, 920), (1536, 1024), (120, 1024), (170, 870)]),
+            ("campo_mar", "evolucao/gente/campo_mar.webp", [(0, 856), (1536, 856), (1536, 1024), (0, 1024)])):
+        sol_no_chao(nome, caminho, piso, linhas=(0, 1024), lugar=True)
