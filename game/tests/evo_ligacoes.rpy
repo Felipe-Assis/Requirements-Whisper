@@ -583,7 +583,7 @@ testsuite evo_ligacoes:
         run Call("rw_lig_volta")
         advance until "Voltou."
         assert eval vo_ligacao == "feita" and (4, rw_lig_dia) in ligacoes_dias
-        assert eval all((m is not None) == h.startswith(rw_lig_dia) for h, m in ((h, encontro_hora_motivo(h, 4)) for h in ENCONTRO_HORAS))
+        assert eval all((m is not None) == (h.startswith(rw_lig_dia) or h == "domingo_manha" and dado[0] == "startup") for h, m in ((h, encontro_hora_motivo(h, 4)) for h in ENCONTRO_HORAS))
         assert eval len({(l["semana"], l["dia"]) for l in rw_ligacoes}) == len(rw_ligacoes) == 2
 
     # Recentes não mostra o rosto de um número desconhecido antes de Rafa contar que era ele.

@@ -40,7 +40,8 @@ init 1 python:
                 and encontro_situacao() in ("fechado", "pode") and get_friendship_point("joice") >= TINTAS_AFINIDADE)
 
     # Na sexta à noite, em casa, estas conversas chegam sem reservar lugar (recados_reservas).
-    TINTAS_ANTES_DE = {("startup", 4): 1, ("corporativo", 2): 1}
+    TINTAS_ANTES_DE = {("saude", 2): 1, ("saude", 3): 1, ("startup", 3): 1, ("startup", 4): 1,
+                       ("corporativo", 2): 1, ("corporativo", 3): 1}
 
     def tintas_na_sexta(semana):
         """Se as tintas cabem no tempo livre desta sexta. Quando ele acaba antes das cinco e dez, o dia segue com a
