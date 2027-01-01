@@ -1,3 +1,12 @@
+# Os parâmetros das suítes são lidos no init: a lista precisa nascer antes delas.
+init -10 python:
+    def rw_interiores():
+        # RW_PARTE="2/4" roda só o segundo quarto dos lugares, para dividir a suíte entre execuções.
+        import json, os
+        parte, de = (int(x) for x in os.environ.get("RW_PARTE", "1/1").split("/"))
+        with renpy.file("data/vida_lugares.json") as arquivo:
+            return sorted(b for b, d in json.load(arquivo).items() if d["grupo"] == "interiores")[parte - 1::de]
+
 # No pico da rajada, o deslocamento do primeiro e do último pixel
 # deve continuar nulo. A última parte da dobra amortece antes do limite.
 init 2 python:
@@ -47,12 +56,6 @@ label rw_plano_visita:
 # O fundo passa pelos mesmos labels de evo_cenas. A grade exclui o HUD, a
 # caixa de fala e o cursor. Um LED ocupa menos área que uma copa.
 init python:
-    def rw_interiores():
-        # RW_PARTE="2/4" roda só o segundo quarto dos lugares, para dividir a suíte entre execuções.
-        import os
-        parte, de = (int(x) for x in os.environ.get("RW_PARTE", "1/1").split("/"))
-        return sorted(b for b, d in VIDA_LUGARES.items() if d["grupo"] == "interiores")[parte - 1::de]
-
     def rw_mede_plano(nome, antes, camera):
         depois = rw_vivo_pontos()
         delta = [max(abs(x - y) for x, y in zip(cor, depois[p])) for p, cor in antes.items()]
