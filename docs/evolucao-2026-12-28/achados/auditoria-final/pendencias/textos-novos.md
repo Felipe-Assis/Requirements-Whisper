@@ -45,7 +45,7 @@ As duas primeiras linhas da Startup e do Corporativo são as de `CADERNO_SEMANAS
 
 ## Bilhete da mesa (`game/scripts/mechanics/bilhete_mesa.rpy`)
 
-Nenhum texto novo. Saíram de `bastao_corporativo.rpy` e mudaram de arquivo: “Primeiro aviso. ”, “Segundo aviso. ”, “Para quem chegar na segunda”, “Escolha dois avisos. O primeiro fica em cima.”, “Oi! Esta mesa era minha.”, “Colar no monitor”, “Sem papel”.
+Nenhum texto novo. Saíram dos arquivos das rotas: “Primeiro aviso. ”, “Segundo aviso. ”, “Para quem chegar na segunda”, “Escolha dois avisos. O primeiro fica em cima.”, “Oi! Esta mesa era minha.”, “Colar no monitor”, “Sem papel”.
 Com o encaixe da Startup, deixa de ser usado: “Escolha dois. O primeiro que você marcar fica em cima.”
 
 ## “da Joice” e “do Guto”

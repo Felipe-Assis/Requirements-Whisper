@@ -30,6 +30,17 @@ para quem joga.
 | 20 | lacuna | Fachadas sem som próprio: o som do lugar anterior continuava tocando na rua | Cada fachada toca o som da rua | `audio_local.rpy` |
 | 21 | inconsistência | O escritório da Saúde não tinha sol baixo; o das outras duas rotas tinha | Ganhou a versão dele | `bg/escritorio_interior_poente_ocupado.webp` |
 | 22 | inconsistência | Cortes próprios na conta da sopa, na foto da Joice e nos encontros da semana 7; quatro trilhas repetidas nos encontros; ligações trocando de lugar por fusão curta | Peças comuns, trilha pelo diretor de áudio, `fade` ao trocar de lugar | `18_conta_sopa`, `09_foto_joice`, `encontros_semana7`, `ligacoes`, `vo` |
+| 23 | erro | No túnel da semana 8, às 14h20, a janela do ônibus ficava laranja ao entrar e seguia laranja ao sair (achado da revisão) | Luz de dia dentro e fora; `evo_lancamento` confere a saída | `st_tunel.rpy` |
+| 24 | erro | Das 9h às 15h30 com um simples corte de ângulo, na codificação da Saúde | `passa_o_tempo` | `scene_18_codificacao_implementacao.rpy:106` |
+| 25 | erro | Quem ficava na central, no Compasso, no escritório da Saúde ou na rua depois das 19h via o dia claro voltar | Fica na luz de fim de tarde; `test_passagens` acusa | `telas_vivas.rpy`, `cidade_viva.rpy` |
+| 26 | qualidade | Nuvens rosadas nas ruas e na janela do ônibus vistas de dia | Nuvem branca, mesmo desenho | `tools/cenarios/poente.py` e três artes |
+| 27 | erro | Vinícius e Lorena encolhiam depois do túnel: 461 para 207 px e 573 para 321 (achado da revisão; já vinha da base) | Lugar, tamanho e luz numa transform só | `st_tunel.rpy` |
+| 28 | erro | O escritório da Saúde perdia a poeira no sol baixo, e o terraço, o plano da câmera | Os mesmos registros da arte da tarde; um teste compara a arte nova com a antiga em todas as tabelas do jogo | `movimento_ambientes.rpy`, `planos_startup.rpy`, `fachadas_progresso` |
+| 29 | inconsistência | Nas apresentações da Saúde, duas fusões por pessoa e sala vazia depois da ilustração | Uma fusão por troca; as duas pessoas já estão lá quando a ilustração sai | `scene_2_escritorio.rpy` |
+| 30 | inconsistência | Dois pretos seguidos a caminho do Instituto; plano que abria e já fechava no Compasso | Um corte só em cada lugar | `scene_5_preparacao_entrevista.rpy`, `co_17:146` |
+| 31 | erro | A volta da avaliação mostrava janela laranja mesmo antes das 17h30 | A hora escolhe a janela | `scene_21_avaliacao_final.rpy:178` |
+
+O silêncio do fim de semana voltou a 1,2 s. Na semana 4, o toque de fim do dia toca no fechamento, depois da ligação do Heitor.
 
 ## 2. Conserta depois da junção das outras frentes
 
@@ -38,6 +49,7 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 | Tipo | O quê | Onde |
 |---|---|---|
 | inconsistência | Cortes com nome antigo (`corte_g1`, `g1_escurece`, `cidade_corte`). Já apontam para as peças comuns, então na tela está certo; falta trocar o nome | 22_um_convite, joice_tintas, intermissao_fluxo:230 |
+| erro | Terraço em pôr do sol às 19h50 para quem chegou antes das 19h: o nome do fundo só é escolhido na chegada. Fica com a `evo/abertos`, que já mexe em `im_mostrar_local` | intermissao.rpy:1046 |
 | inconsistência | Painel de tempo livre sobre a cena em umas semanas e no preto em outras | intermissao_fluxo:52, 112 |
 
 ## 3. Exceções que ficam
@@ -48,3 +60,50 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 | Alameda (2,4 s), corridas para a foto, entrada na festa, lanterna | O tempo é da comédia ou da distância |
 | Saúde s05, st_05, st_10, st_15 e bandejão entram por fusão | Mesa ou enquadramento de busto: o corpo cortado não anda |
 | Hora do relógio diferente da luz em momentos_curtos, desfecho, bastao_depois, tres_empresas e cartaz_sopa | O relógio fica escondido nessas cenas |
+
+## 4. Provas
+
+@@PROVAS@@
+
+## 5. Textos para a tradução
+
+- Mudou: `intermissoes/saude/s05.rpy:147`. Agora é "A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha." `tools/guia/quadros.json:5581` ainda cita a frase antiga.
+- Saíram: a fala "..." de `scene_1_quarto.rpy:106`, com a tradução dela, e o texto "Noite no campus" da agenda.
+
+## 6. O que fica
+
+- `evo/relogio` ainda não entrou na `evo/junta`. Quando entrar: trocar os nomes antigos em 22_um_convite, joice_tintas e intermissao_fluxo:230, tirar essas cenas de `ESPERA` em `tools/test_passagens.py` e resolver o painel de tempo livre, que ora abre sobre a cena, ora no preto.
+- Terraço em pôr do sol às 19h50 para quem chegou antes das 19h: fica com a `evo/abertos` (`im_mostrar_local`).
+- De `encaixes.md`, "Hora do céu" avançou com as fachadas, as ruas, o ônibus, o terraço e os escritórios. Não fiz: âncoras da Luz 1E, `sombra_solas`, Pausa do incidente, Céu da areia, Patches antes das falas e chuva em `bg transito_noite`. "Final com Joice 3D" foi superado.
+- As fotos do depois são anteriores aos nº 23 a 31; esses foram provados por teste e, nas nuvens, olhando a arte.
+
+## 7. Commits
+
+```
+67412e31 Ponha o sol baixo no escritório do Compasso e na central
+afb3b6bb Abra as noites do campus com o cartão de dia
+711ad559 Use as mesmas passagens, chegadas e fim de semana nas três rotas
+a8a6b953 Acerte a hora do teste na central com a luz laranja da janela
+39b0ecf9 Aproxime a câmera no ponto alto da negociação do Compasso
+85dec45f Tire o quadro preto com caixa vazia da abertura
+e75a59ad Faça todo mundo entrar e sair de cena com a mesma fusão
+e65cce29 Escreva a regra de cena
+6decb78e Acerte a hora do cartão de sábado e tire a hora fixa do ambulatório
+4b6bc28d Toque o som da rua em todas as fachadas
+2b6e4b24 Espere a passagem terminar antes de abrir a câmera no teste
+4990b207 Combine a luz da rua, do terraço e do escritório com a hora do relógio
+eda40668 Junte a costura da história e das telas
+af6ca44e Merge branch 'evo/junta' into evo/costura-cena
+846d8838 Leve a sopa, a foto da Joice, os encontros e as ligações para as passagens comuns
+70022bc1 Junte a terceira leitura da história e a letra nova
+f8e8bd0f Faça entrar e sair com fusão quem ajuda na codificação final
+85a20b3f Deixe branca a nuvem rosada das ruas vistas de dia
+bd11c3e2 Junte os últimos acertos das ligações e da câmera
+a57215fe Procure no teste a frase nova do jantar
+4933725f Mantenha a luz do dia depois do túnel e a da tarde depois das 19h
+2af1fe74 Devolva a poeira ao escritório e o plano ao terraço no sol baixo
+38a0e2ed Mantenha o tamanho das pessoas depois do túnel
+889008ab Junte as trocas repetidas nas apresentações e nos caminhos da Saúde e do Compasso
+```
+
+Modelo configurado e usado: claude-opus-5-6, esforço high.
