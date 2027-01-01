@@ -79,6 +79,10 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 
 **Não concluí:** evo_saude (4 casos de `leitura_tela` falhavam antes de ef1011cc, que já está no commit entregue), evo_notebook e revisao_percursos. A coordenação roda as três na versão conjunta.
 
+**Imagens:** antes e depois lado a lado em `pares-saude.jpg`, `pares-startup.jpg` e `pares-corporativo.jpg`, nesta pasta. As fotos inteiras estão em `provas/costura-amostras/`.
+
+**Limpeza:** apaguei minhas cópias do projeto, os saves de teste e as capturas das suítes. Ficaram relatórios, pranchas, recibos e as capturas da revisão em `rev-pontas/insp-*`, que podem sair quando as pontas visuais entrarem. Nenhum recurso Docker foi criado.
+
 ## 5. Textos para a tradução
 
 - Mudou: `intermissoes/saude/s05.rpy:147`. Agora é "A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha." `tools/guia/quadros.json:5581` ainda cita a frase antiga.
@@ -93,7 +97,7 @@ As frentes fotos e 3e já entraram e a parte delas está no nº 22. Falta a `evo
 
 ## 7. Commits e arquivos
 
-Entregue em `13ef26df`, juntado na `evo/junta` em 6d9ddea1. Os 201 arquivos tocados estão em `arquivos.txt`, nesta pasta.
+Entregue em `13ef26df`, juntado na `evo/junta` em 6d9ddea1. Depois disso, `207145d6` acerta uma fala esperada pelo teste `temas_ataque::cena_inteira`, trocada no roteiro em `30137a8d`; 3 casos passaram. Falta juntar esse. Os 201 arquivos tocados estão em `arquivos.txt`, nesta pasta.
 
 ```
 67412e31 Ponha o sol baixo no escritório do Compasso e na central

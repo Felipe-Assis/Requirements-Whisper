@@ -39,7 +39,16 @@ Os nomes antigos continuam definidos em `ui/styles/passagens.rpy`, porque a `evo
 
 **Na versão final (sobre `1e1973ac`):**
 
-@@FINAL@@
+| Prova | Resultado |
+|---|---|
+| Compilação e lint | limpos |
+| `evo_ligacoes` | passa inteira |
+| `cronologia_semanal` | passa |
+| `evo_sabado` | passa |
+| `evo_tempo::dias_das_cenas` | passa |
+| `evo_tempo::painel_do_tempo_livre` (novo: 3 rotas, semanas 1, 4 e 7) | passa; olhei as 18 capturas |
+
+Depois dessas provas entrou uma linha só, que tira o botão "Consultar" de cima do painel da Startup. Repeti o caso do painel com ela; as outras suítes, não.
 
 **Antes das duas últimas junções:** `evo_tempo` inteira passou sobre `263ad525`. `evo_ligacoes_percurso::percurso_com_joice` passou nos 5 casos sobre `7828f361`. Sobre `0fc223c8` passaram também: evo_gente_saude, rede, evo_retomada, cidade_viva, autosave_marcos, evo_mar, agenda_semanal, joice_projetos, evo_corporativo, encontros_semana7, ponta_a_ponta, rotas, evo_final, evo_notebook, evo_revisao, mapa_presenca, joice_tintas, revisao_aprendizagem, finais, namoro e jogos_convivencia.
 
@@ -81,4 +90,14 @@ Nenhum pedido a outra frente. Em `encaixes.md` não havia linha aberta desta fre
 
 ## Commits
 
-@@COMMITS@@
+```
+0641881c Ponha o encontro, as tintas, os momentos e a rede na regra das passagens
+cfd24163 Abra e feche o painel de tempo livre sobre um lugar em todas as semanas
+f7881871 Compare os horários do encontro com os de antes da ligação e solte o ponteiro da mochila
+6d854ab6 Guarde o lugar da conversa da sexta à noite antes das tintas
+040bd644 Acuse no teste o dia e a hora que voltam em cada rota
+b463eb9b Ponha o fim de semana na ordem e cada mensagem na hora da cena
+3374e320 Mantenha no celular o dia em que a semana termina
+```
+
+Junções: `0fc223c8`, `263ad525`, `7828f361` e `1e1973ac` (`d0195a9f`, quatro conflitos: ficaram o dia e a hora desta frente e os cortes, a luz e o cartão da costura).

@@ -62,3 +62,4 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Notebook no epílogo | Guarda a nota da entrega, a demonstração, o resumo e o álbum, e ganha o botão "Abrir a Mesa" | Não perde a página aprovada e liga o epílogo ao notebook do resto do jogo |
 | Leitura em voz dos joguinhos ao voltar da pausa | Não repete a coluna de regras | Quem voltou já ouviu; repetir atrasa a retomada |
 | Escolhas de quem joga nas cenas | Cerca de 70 perguntas com jeito de entrevista viram reação de conversa | Mesmo defeito que o dono apontou no Papo |
+| Tintas da Joice recusadas na semana 7 | Na Saúde e na Startup não há segunda chance | A semana 8 dessas rotas não tem outra sexta livre, e voltar o relógio no epílogo era o erro corrigido. A resposta da Joice não promete outro convite |
