@@ -20,7 +20,7 @@
  {"id": "co_05_entrevista_745c02e9", "quem": "co_solicitante", "trechos": [["enthusiasm", "Fala pessoal!"], ["shame", "Desculpa o colete! É que eu vim direto de uma subestação em Nova Iguaçu."]], "telefone": false},
  {"id": "co_05_entrevista_eb4dbdd9", "quem": "co_supervisora", "trechos": [["determination", "Bom gente, meio-dia eu preciso estar na fila!"]], "telefone": false},
  {"id": "co_05_entrevista_35854772", "quem": "co_solicitante", "trechos": [["amusement", "E eu na estrada!"], ["contentment", "Olha, gostei!"], ["surprise", "O pessoal da tê í sempre me pergunta o que eu quero. Hoje quiseram saber o que aconteceu!"]], "telefone": false},
- {"id": "co_05_entrevista_f91460a2", "quem": "co_supervisora", "trechos": [["affection", "Obrigada por ouvirem a gente."]], "telefone": false},
+ {"id": "co_05_entrevista_f91460a2", "quem": "co_supervisora", "trechos": [["contentment", "Obrigada por ouvirem a gente."]], "telefone": false},
  {"id": "co_05_entrevista_2d12c2f8", "quem": "co_solicitante", "trechos": [["enthusiasm", "Valeu pessoal!"]], "telefone": false},
  {"id": "co_14_comemoracao_a9faf67e", "quem": "co_mentora", "trechos": [["surprise", "Você viu isso? A intranet está dizendo que o Jorge faz vinte e cinco anos de Grupo Vértice hoje!!"]], "telefone": false},
  {"id": "co_14_comemoracao_3969ff79", "quem": "co_mentora", "trechos": [["amusement", "E ele não falou nada para ninguém, claro!"], ["enthusiasm", "Vamos fazer uma surpresa?"], ["contentment", "Ele está numa reunião na diretoria e só volta às dezoito e trinta."]], "telefone": false},
