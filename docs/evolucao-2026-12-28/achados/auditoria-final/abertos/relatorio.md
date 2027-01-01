@@ -43,3 +43,7 @@ O item 4 (`camera25d::rollback`) ficou com a coordenação.
 Suítes sobre a junção: evo_abertos (todos os casos), evo_lugares 27, evo_revisao 30, evo_mercado 31, evo_gestos 7, evo_objetos 4, terraco_diurno 10, localidades_cenarios 25, planos_g2 35, cenario_frente 4, escritorios_profundidade 2 e lint limpo. Parte delas rodou antes da última junção, que só trouxe o guia, o autopiloto e textos do menu.
 
 **Repasse à frente da luz:** `conferir_fundos::registros_do_jogo` reprova: `transicao_elevador` e `transicao_elevador_noite` entraram em LUZ_PLANOS e SOMBRA_PLANOS (`5ba7e2369`, `7ac8f8b0b`) sem imagem, vida_lugares e som. Já está na `evo/junta`; este ramo não muda esses arquivos.
+
+`vida_retorno` (254 interiores): todos passam, em três rodadas que somam a lista (129 + 62 + 63). Ao dividir com RW_PARTE, apague antes o `vida_lugares.rpyc` da cópia: a divisão fica gravada na compilação.
+
+Cópias de teste, saves e capturas apagados; as imagens de prova ficam em `planos/`.
