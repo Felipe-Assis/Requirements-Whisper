@@ -983,3 +983,13 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > Gere uma cover imagem nova (pode ser com a Joice mas deve remeter a cidade, alguns elementos presentes, etc). Talvez só manter algo parecido e trocar a pose da Joice, já ficaria bom
 
 **Em andamento** na frente `evo/capa-itch` (Astra 6.3): mesma família da capa atual, Joice em pose nova, mais cidade e objetos do jogo. Duas opções, com e sem a Emily.
+
+> Ficou legal a opcao B), apenas com a Joice. mas acho q subtitulo deveria mudar. E dentro do jogo ainda tem alguma cena antiga (title screen, etc)?
+
+**Capa B aprovada.** Falta escolher o subtítulo: cinco prévias pedidas na frente `evo/capa-itch`.
+
+> A Title Screen muda ao concluir alguma rota? Faz sentido? Title Screen diferente com algum easter egg apos conseguir algo no jogo? Propoe alguma ideia?
+
+**Proposta, à espera do voto.** Hoje a tela de título é uma imagem parada e não muda. Ideia: a mesa da varanda guarda uma lembrança de cada rota concluída (`persistent.rw_finais` já registra isso). Estudo visual pedido. Nada entra no jogo antes da resposta.
+
+**Achado na conferência:** o ícone do jogo instalado pelo navegador era o padrão do Ren'Py. Corrigido para a 2.0.1.
