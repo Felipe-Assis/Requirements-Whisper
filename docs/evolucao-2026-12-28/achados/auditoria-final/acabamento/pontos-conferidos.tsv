@@ -1,0 +1,35 @@
+fundo	efeito	x	y	de onde sai	visto	recorte 300x250
+escritorio_medica_mesa	nuvem	1064	304	céu e copa à esquerda da trava	sim	lote-a/picos0.png linha 1 coluna 1
+escritorio_medica_mesa	folha	1064	304	céu e copa à esquerda da trava	sim	lote-a/picos0.png linha 1 coluna 1
+escritorio_medica_mesa	nuvem	1266	290	céu e copa junto à cortina direita	sim	lote-a/picos0.png linha 1 coluna 2
+escritorio_medica_mesa	folha	1266	290	céu e copa junto à cortina direita	sim	lote-a/picos0.png linha 1 coluna 2
+escritorio_medica	nuvem	1132	354	céu e copa entre a cortina e a trava	sim	lote-a/picos0.png linha 2 coluna 1
+escritorio_medica	folha	1132	354	céu e copa entre a cortina e a trava	sim	lote-a/picos0.png linha 2 coluna 1
+escritorio_medica	nuvem	1266	350	céu e copa junto à cortina direita	sim	lote-a/picos0.png linha 2 coluna 2
+escritorio_medica	folha	1266	350	céu e copa junto à cortina direita	sim	lote-a/picos0.png linha 2 coluna 2
+casarao_reuniao_mesa	nuvem	1428	111	céu no primeiro vidro sob o arco	sim	lote-a/picos0.png linha 3 coluna 1
+casarao_reuniao_mesa	nuvem	1428	208	céu no vidro acima do edifício	sim	lote-a/picos0.png linha 3 coluna 2
+casarao_reuniao_dia	nuvem	1394	178	céu sob o arco junto aos galhos	sim	lote-a/picos0.png linha 4 coluna 1
+casarao_reuniao_dia	folha	1394	178	céu sob o arco junto aos galhos	sim	lote-a/picos0.png linha 4 coluna 1
+casarao_reuniao_dia	nuvem	1462	163	céu à direita da coluna de madeira	sim	lote-a/picos0.png linha 4 coluna 2
+torre_reuniao_mesa	nuvem	1161	195	céu entre as duas persianas	sim	lote-a/picos4.png linha 1 coluna 1
+torre_reuniao_mesa	nuvem	1416	136	céu acima do canto do edifício	sim	lote-a/picos4.png linha 1 coluna 2
+sala_arquivo_tarde	nuvem	1298	140	céu pela bandeira esquerda inclinada	sim	lote-a/picos4.png linha 2 coluna 1
+sala_arquivo_tarde	nuvem	1482	64	céu pela bandeira junto à dobradiça	sim	lote-a/picos4.png linha 2 coluna 2
+sala_arquivo_mesa	nuvem	1457	146	céu no vidro basculante sobre a trava	sim	lote-a/picos4.png linha 3 coluna 1
+sala_arquivo_mesa	nuvem	1566	48	céu entre as hastes da janela	sim	lote-a/picos4.png linha 3 coluna 2
+startup_coworking_chegada	nuvem	1462	208	céu e galho acima do morro	sim	lote-a/picos4.png linha 4 coluna 1
+startup_coworking_chegada	folha	1462	208	céu e galho acima do morro	sim	lote-a/picos4.png linha 4 coluna 1
+startup_coworking_chegada	folha	1100	315	galho amarelo entre as venezianas do fundo	sim	lote-a/picos4.png linha 4 coluna 2
+startup_coworking_parede	nuvem	1502	261	céu e flores em cima do morro	sim	lote-a/picos8.png linha 1 coluna 1
+startup_coworking_parede	folha	1502	261	céu e flores em cima do morro	sim	lote-a/picos8.png linha 1 coluna 1
+startup_coworking_parede	folha	1284	323	galhos no arco menor	sim	lote-a/picos8.png linha 1 coluna 2
+escritorio_manha_quadro	nuvem	1446	320	céu pela janela acima da casa	sim	lote-a/picos8.png linha 2 coluna 1
+escritorio_manha_quadro	nuvem	1558	305	céu e árvore junto à borda direita	sim	lote-a/picos8.png linha 2 coluna 2
+escritorio_manha_quadro	folha	1558	305	céu e árvore junto à borda direita	sim	lote-a/picos8.png linha 2 coluna 2
+central_atendimento_baia	nuvem	1388	248	céu e copa entre os montantes	sim	lote-a/picos8.png linha 3 coluna 1
+central_atendimento_baia	folha	1388	248	céu e copa entre os montantes	sim	lote-a/picos8.png linha 3 coluna 1
+central_atendimento_baia	nuvem	1544	229	céu sobre o prédio de vidro	sim	lote-a/picos8.png linha 3 coluna 2
+sala_reunioes_tarde	nuvem	1095	213	céu entre a cortina e o fecho	sim	lote-a/picos8.png linha 4 coluna 1
+sala_reunioes_tarde	nuvem	1296	207	céu e copa acima do telhado	sim	lote-a/picos8.png linha 4 coluna 2
+sala_reunioes_tarde	folha	1296	207	céu e copa acima do telhado	sim	lote-a/picos8.png linha 4 coluna 2
