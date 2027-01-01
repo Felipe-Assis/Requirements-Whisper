@@ -1,5 +1,5 @@
 # A ladeira em movimento. As capturas e a medida são optativas: RW_INSPECAO_DIR recebe os quadros, e
-# RW_AR_CENAS escolhe os lugares (separados por vírgula).
+# RW_AR_CENAS escolhe os lugares (separados por vírgula); RW_AR_ACONTECE=rajada filma todos com o vento no máximo.
 #   $ vez.sh python renpy.py <cópia> test ar_ladeira_capturas --savedir <pasta>
 init python:
     import os as _ar_os
@@ -101,7 +101,7 @@ label ar_prova_filma:
                 ar_prova_monta(nome)
                 if "ar_dispara" in globals():
                     ar_recomeca()
-                    ar_dispara(AR_FILMA.get(nome))
+                    ar_dispara(_ar_os.environ.get("RW_AR_ACONTECE") or AR_FILMA.get(nome))
                 renpy._ar_gravador.inicia(nome, int(_ar_os.environ.get("RW_AR_QUADROS", 75)))
                 renpy.pause(600)
                 renpy._ar_gravador.termina()
@@ -111,6 +111,8 @@ label ar_prova_filma:
         $ renpy.show("bg black")
         $ renpy._ar_gravador.inicia("chegada", 90)
         call ladeira_chegada from _ar_prova_chegada
+        # O largo parado no fim, para o filme ter cinco segundos.
+        $ renpy.pause(1.6)
         $ renpy._ar_gravador.termina()
     "Fim do filme."
     return
@@ -158,6 +160,26 @@ init python:
             fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
         return achadas
 
+    def ar_prova_janela(caixa):
+        """O número da janela que ocupa este pedaço do morro (pixels da arte), lido das máscaras da noite."""
+        numero, onde = (renpy.load_surface(Image(LADEIRA_AR + "morro_noite_%s.webp" % m)) for m in ("vento", "recorte"))
+        def azul(foto, x, y):
+            return foto.get_at((x * foto.get_width() // 1536, y * foto.get_height() // 1024))[2]
+        x0, y0, x1, y1 = caixa
+        votos = [round(azul(numero, x, y) / 10.0) * 10.0 for x in range(x0, x1) for y in range(y0, y1) if azul(onde, x, y) > 50]
+        return max(set(votos), key=votos.count)
+
+    def ar_prova_brilho(janela, caixa):
+        """O claro médio de um pedaço do largo (pixels da arte) com a rajada no auge e uma janela toda apagada."""
+        store.ar_janela = lambda tempo: (janela, 1.0)
+        AR_ACASO.passa = lambda *a: ("rajada", 1.5)
+        for n in range(4):
+            renpy.pause(0.05)
+        x0, y0, x1, y1 = (n * 1.25 for n in caixa)
+        foto = renpy.load_surface(im.Data(renpy.screenshot_to_bytes((1920, 1080)), "foto.png"))
+        return sum(foto.get_at((int(x0 + (x1 - x0) * (i + .5) / 6), int(y0 + (y1 - y0) * (j + .5) / 6)))[c]
+                   for i in range(6) for j in range(6) for c in range(3)) / 108.0
+
     def ar_prova_hora(peca):
         """O instante do último quadro desenhado pela peça."""
         return peca.modelo.uniforms["u_rw_tempo"] if peca.modelo is not None else 0.0
@@ -174,6 +196,19 @@ label ar_prova_cena(nome):
     $ cam25_corta()
     scene black
     "Outra cena."
+    return
+
+label ar_prova_janelas:
+    $ ar_prova_monta("largo_noite", vazio=True)
+    python:
+        ar_prova_guarda = ar_janela
+        # Quatro janelas da arte do morro. O número de cada uma muda quando a máscara é refeita.
+        ar_prova_claros = {ar_prova_janela(c): (ar_prova_brilho(0.0, c), ar_prova_brilho(ar_prova_janela(c), c)) for c in (
+            (626, 157, 650, 187), (748, 159, 780, 190), (838, 221, 869, 261), (449, 170, 467, 198))}
+        print("JANELAS", ar_prova_claros)
+        ar_janela = ar_prova_guarda
+        del AR_ACASO.passa
+    "Janelas medidas."
     return
 
 testsuite ar_ladeira:
@@ -200,6 +235,14 @@ testsuite ar_ladeira:
         $ ar_dispara("a")
         $ AR_ACASO.limpa()
         assert eval AR_ACASO.passa("B", {"a": 5.0}, 1.0)[0] is None
+    testcase janela_apagada:
+        # Com a rajada no auge, a janela que se apaga fica apagada: o vento não traz de volta a cor acesa.
+        run Start()
+        pause until screen "say"
+        run Jump("ar_prova_janelas")
+        pause until "Janelas medidas." timeout 15
+        assert eval len(ar_prova_claros) == 4 and min(ar_prova_claros) >= 10
+        assert eval all(aceso > 90 and apagado < .5 * aceso for aceso, apagado in ar_prova_claros.values())
     testcase acontecimento:
         parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
         if not screen "main_menu":
@@ -268,15 +311,22 @@ label ar_custo:
     python hide:
         tempos = {}
         for volta in range(5):
-            for nome in AR_FACHADAS + [n for n in AR_PROVAS if n != "pipa"]:
+            for nome in AR_FACHADAS + [n for n in AR_PROVAS if n != "pipa"] + ["painel do largo"]:
                 if nome in AR_PROVAS:
                     ar_prova_monta(nome, vazio=True)
+                elif nome == "painel do largo":
+                    # A visita pelo mapa: o painel mostra o largo por cima do próprio largo.
+                    cam25_corta()
+                    store.im_local = "favor_ladeira_largo"
+                    im_mostrar_local({"poi": store.im_local})
+                    renpy.show_screen("im_interior", semana=3)
                 else:
                     cam25_corta()
                     renpy.scene()
                     renpy.show("bg", what=rw_ambiente(nome))
                 renpy.maximum_framerate(2.0)
-                renpy.pause(0.7)
+                renpy.pause(0.7, modal=False)
+                renpy.hide_screen("im_interior")
                 t = renpy.display.interface.frame_times[-60:]
                 tempos.setdefault(nome, []).extend(1000.0 * (b - a) for a, b in zip(t, t[1:]))
         for nome, t in tempos.items():

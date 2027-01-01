@@ -1043,6 +1043,10 @@ init python:
         semana = max(1, store.im_semana_atual)
         return (quem, falas[(semana - 1) % len(falas)])
 
+    def im_fundo_vivo(bg):
+        """A composição que se mexe, para quem está no lugar; None quando a própria imagem registrada já serve."""
+        return "vivo " + bg if bg and renpy.has_image("vivo " + bg, exact=True) else None
+
     def im_mostrar_local(op, rota=None):
         """Fundo do local da ação (a cena de conteúdo pode trocar)."""
         localidades_conteudo_limpar()
@@ -1050,7 +1054,7 @@ init python:
         bg = im_poi_bg(op["poi"], store.im_semana_atual, rota)
         if bg:
             renpy.scene()
-            renpy.show(("bg", bg))
+            renpy.show(("bg", bg), what=im_fundo_vivo(bg))
             cenario_servico_mostrar()
             if bg.startswith("startup_coworking_"):
                 etapa = "lancamento" if store.im_semana_atual == 8 else "kanban" if store.im_semana_atual >= 6 else "metricas"
@@ -1065,10 +1069,10 @@ init python:
         """O tempo da ação é cobrado no fim dela: se anoiteceu, o mesmo lugar passa à luz da hora, com quem está em cena."""
         bg = im_poi_bg(op["poi"], store.im_semana_atual)
         atual = " ".join(renpy.get_attributes("bg") or ())
-        sem_luz = lambda nome: [parte for parte in nome.split("_") if parte not in ("dia", "manha", "tarde", "poente", "noite")]
+        sem_luz = lambda nome: [parte for parte in nome.split("_") if parte not in ("dia", "manha", "tarde", "dourada", "poente", "noite")]
         if not bg or atual == bg or sem_luz(atual) != sem_luz(bg):
             return False
-        renpy.show(("bg", bg))
+        renpy.show(("bg", bg), what=im_fundo_vivo(bg))
         return True
 
     def im_tocar_musica(rota=None):

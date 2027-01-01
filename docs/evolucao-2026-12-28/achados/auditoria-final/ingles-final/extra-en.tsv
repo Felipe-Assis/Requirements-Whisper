@@ -1,0 +1,77 @@
+1	{i}End of Week 1\n\nThe interview guide is still blank.{/i}
+2	{i}End of Week 2\n\n[NOME_DOUTORA_2] lost an entire patient history in the middle of a shift. Autosave was the first thing you wrote down.{/i}
+3	{i}End of Week 3\n\nThe document now spells out what to do with a Fagerström score of 11. Reject it.{/i}
+4	{i}End of Week 5{/i}
+5	{i}You earned the ‘Bug-Free Code’ badge. It’s in your inventory.{/i}
+6	I put today’s tests together with the three answers. We’re at level [nivel_maturidade].
+7	Is that an arrow or a smudge?
+8	What if I return it in another room?
+9	Then it needs a space to write in the room.
+10	That should go on the poster. I’d have gotten it wrong.
+11	I’ve got an umbrella at home and I still have no idea whose it is!
+12	Can I see the previous drawing?
+13	Why’d you take out that line in particular?
+14	I do.
+15	So that’s three things changing in the same window.
+16	Hi! I don’t want to be in the photo, okay?
+17	I don’t have a high score yet.
+18	I don’t have a doubles high score yet.
+19	I don’t have a high score on that one yet.
+20	I scored [pontos] in Room for One More.
+21	Our best was [pontos] points.
+22	I’ve scored [pontos] points on the pigeon one!
+23	My best was [pontos].
+24	The most we’ve scored is [pontos].
+25	My record’s [pontos].
+26	And you already know what to do when you get in.
+27	Exactly. And it took up a whole line, too.
+28	It’s not for tomorrow’s training. It’s so I don’t embarrass myself in front of Paulo!
+29	Those three look great! Twenty seconds each, tops.
+30	Password, VPN, laptop... What about the printer? That’s half my queue on Fridays!
+31	On Friday afternoons I type ‘printer restarted’ about twenty times. With a template, that’d take one click and two words.
+32	Everybody wants to print reports on Friday afternoon. Then the one on the fourth floor freezes and the one on the sixth eats the paper.
+33	There’s also access to the field system. [NOME_CO_SOLICITANTE]’s team asks for that every Monday morning.
+34	I’m practicing on my break, boss. That’s different!
+35	You’re on the Compasso team, right?
+36	So what’s Compasso going to change for us?
+37	It’ll take me a few extra seconds to close a ticket, but then people can read the solution without calling, right?
+38	So the phone won’t ring as much. And we write the solution using those templates, right?
+39	Except nobody here’s seen those description templates. And at four in the morning we’re the ones who’ll have to use the new screen.
+40	When you sit down with [NOME_CO_SUPERVISORA] on Monday, mention the night shift. We take calls too.
+41	Good afternoon. The doctor told me to come in today, but I left my wallet at home.
+42	I live a long way away. If I go back for it, I won’t make it back here today.
+43	Again, doctor? From the beginning?
+44	I got here before that woman. Why does she get to go in first?
+45	This one’s on the house. You look like you could use it.
+46	You do, but don’t worry about it. Half the people who come in at this hour have that look.
+47	You’re welcome! Take your time. Nobody’s going to ask you to give up the table. And the cheese bread’s fresh out of the oven if you want some.
+48	I found the author in the catalog, but not that title. What topic do you need to cover?
+49	But the AI even gave me a page number! I’ve already cited it in my paper. It’s on waiting lines at health clinics and it’s due tomorrow.
+50	We have material on that. Shelf four, plus two articles you can open from here. Come on, I’ll show you how to search by subject.
+51	You heard that, right? Has that ever happened to you?
+52	I’m doing that today. I’ve still got six more to check.
+53	It even had a page number! Who makes up a page number?
+54	This is Rachaí. It splits the bill. I made it yesterday between lunch and class by asking an AI.
+55	That’s four lunches at twenty reais each and an eight-real flan. Tell it who ate the flan.
+56	I’d only tried it with four identical lunches. I didn’t even think of testing what happens when someone orders something extra. Would you still use it?
+57	Then nobody gets dessert today!
+58	Yeah, it even keeps track of who had the flan. It just doesn’t use that in the math.
+59	It works for splitting things evenly between the four of us. But before I gave it to anyone else, I’d have to read through what it did. I haven’t read a word.
+60	Hi! Do you go here too? Is this for real? I paid everything and it says they’re canceling it today!
+61	No, this one’s not from us. I’m glad you brought it in. I’ll let everyone know right away.
+62	It really was fake? I was about to put in my password! Good thing you showed up.
+63	Wow, I didn’t even read the address! I’ll stop by the office before class.
+64	I showed the address to the woman at the desk. She came straight over and took it down.
+65	How do you organize these phases? Do you use sprints?
+66	Is anything missing from the form about alcohol, cigarettes or other drugs?
+67	Have you worked on many projects? How did you get into this?
+68	I do both. I review my own work and get a second opinion
+69	I love that AI idea! Got any good reading recommendations?
+70	Which attacks should I learn to recognize first?
+71	Start with what helps users most, even if it takes a lot of work.
+72	I bet you can’t look at it without hunting for bugs
+73	What did you order today?
+74	sometimes I’m afraid to ask the obvious. aren’t you?
+75	Did he ever find out you became a doctor?
+76	I’ve heard of a postmortem. What is it?
+77	[NOME_ST_QUALIDADE], what did you do before you came here?

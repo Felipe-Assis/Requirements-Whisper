@@ -1,0 +1,1665 @@
+1	story/favores/00_comum.rpy:71	A solução possível está destacada. Escolha uma proposta e confirme; você pode seguir outro caminho.
+2	story/favores/00_comum.rpy:80	Sua proposta · ainda não confirmada
+3	story/favores/00_comum.rpy:150	Escolha uma proposta para ler a prévia. Você pode trocar antes de confirmar. Ao carregar um save, selecione novamente.
+4	story/favores/00_comum.rpy:152	Olhar esta folha não altera o combinado.
+5	story/favores/00_comum.rpy:172	Confirmar escolha
+6	story/favores/00_comum.rpy:206	Aceitar este favor: [fh_convite!t]
+7	story/favores/00_comum.rpy:211	Conferir a agenda e decidir depois
+8	story/favores/00_comum.rpy:213	{i}O convite fica pendente. Nenhuma participação foi combinada para agora.{/i}
+9	story/favores/00_comum.rpy:215	Recusar este favor
+10	story/favores/00_comum.rpy:217	{i}Você explica que não vai assumir esse favor. A conversa se encerra sem uma promessa para depois.{/i}
+11	story/favores/00_comum.rpy:223	Aceitar a lembrança
+12	story/favores/00_comum.rpy:226	Agradecer e deixar com quem ofereceu
+13	story/favores/00_comum.rpy:234	Quero ver se dá pra marcar a visita
+14	story/favores/00_comum.rpy:236	{i}Vocês anotam o pedido. Falta confirmar o horário e se a pessoa vai estar lá.{/i}
+15	story/favores/00_comum.rpy:237	Prefiro ficar com o encontro de hoje
+16	story/favores/01_mostra.rpy:21	{i}Na sala de estudo do campus, você encontra [NOME_FAVOR_HELENA], professora de Projeto e Sociedade, sua optativa de verão. Ela tenta guardar uma caixa de bases de papelão embaixo da mesa.{/i}
+17	story/favores/01_mostra.rpy:22	{i}Não cabe. Ela tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}
+18	story/favores/01_mostra.rpy:31	Apresentar uma tentativa com o exemplo da optativa
+19	story/favores/01_mostra.rpy:34	Ajudar a montar a mesa do grupo
+20	story/favores/01_mostra.rpy:37	Os três cartões
+21	story/favores/01_mostra.rpy:37	As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.
+22	story/favores/01_mostra.rpy:37	Etiquetas no suporte indicam o que pode ser retirado.
+23	story/favores/01_mostra.rpy:37	Resultado observado
+24	story/favores/01_mostra.rpy:37	Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada.
+25	story/favores/01_mostra.rpy:37	Começar pelo problema
+26	story/favores/01_mostra.rpy:37	Problema → etiquetas → duas retiradas; devolução em aberto.
+27	story/favores/01_mostra.rpy:37	Começar pelas etiquetas
+28	story/favores/01_mostra.rpy:37	Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.
+29	story/favores/01_mostra.rpy:37	Começar pelo resultado
+30	story/favores/01_mostra.rpy:37	Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta.
+31	story/favores/01_mostra.rpy:37	Exemplo ficcional da optativa · montagem local
+32	story/favores/01_mostra.rpy:39	Vou deixar os cartões separados pra você. Quando der, a gente ensaia, que essa parte ainda falta.
+33	story/favores/01_mostra.rpy:51	E quem fez essa parte com você?
+34	story/favores/01_mostra.rpy:53	{i}O exemplo é do grupo da optativa. Você ainda não confirmou nomes individuais para a exposição.{/i}
+35	story/favores/01_mostra.rpy:55	Usar crédito coletivo e identificar minha montagem
+36	story/favores/01_mostra.rpy:68	{i}No auditório da Aceleradora Maré, a mostra já começou, e a mesa do seu grupo é a próxima.{/i}
+37	story/favores/01_mostra.rpy:69	{i}A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.{/i}
+38	story/favores/01_mostra.rpy:71	Pessoa no fundo
+39	story/favores/01_mostra.rpy:83	{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de o grupo apresentar.{/i}
+40	story/favores/01_mostra.rpy:85	O que podemos afirmar
+41	story/favores/01_mostra.rpy:85	Promessa corrigida
+42	story/favores/01_mostra.rpy:85	Observamos duas retiradas. A devolução ainda é uma pergunta.
+43	story/favores/01_mostra.rpy:85	Crédito
+44	story/favores/01_mostra.rpy:85	Exemplo do grupo da optativa. Os nomes ainda estão por confirmar; vale o crédito coletivo.
+45	story/favores/01_mostra.rpy:85	Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente.
+46	story/favores/01_mostra.rpy:85	Chamar para a mesa
+47	story/favores/01_mostra.rpy:85	As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.
+48	story/favores/01_mostra.rpy:85	Desenhar um percurso grande
+49	story/favores/01_mostra.rpy:85	Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.
+50	story/favores/01_mostra.rpy:85	Dividir a demonstração com Helena
+51	story/favores/01_mostra.rpy:85	Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo.
+52	story/favores/01_mostra.rpy:85	Mostra dos três minutos · formato da participação
+53	story/favores/01_mostra.rpy:92	{i}Você chama o público para perto. Duas pessoas ficam no fundo; você separa os cartões ampliados para elas.{/i}
+54	story/favores/01_mostra.rpy:93	Visitante
+55	story/favores/01_mostra.rpy:95	{i}Você desenha uma seta enorme. Alguém reconhece a seta perdida, agora inteira, e ri.{/i}
+56	story/favores/01_mostra.rpy:100	{i}Helena encena a retirada. Vocês hesitam ao trocar a fala e deixam a comparação final nos cartões, sem estourar os três minutos.{/i}
+57	story/favores/01_mostra.rpy:107	Aí alguém precisa anotar em qual
+58	story/favores/01_mostra.rpy:109	Por enquanto, só nesta
+59	story/favores/01_mostra.rpy:115	{i}Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.{/i}
+60	story/favores/01_mostra.rpy:118	{i}No fundo, as duas pessoas leem os cartões ampliados e conseguem ver o que foi observado: duas retiradas. Da devolução, ninguém tem notícia.{/i}
+61	story/favores/01_mostra.rpy:120	{i}Da última fileira dá para seguir a seta inteira, mas o segundo exemplo ficou na mesa e quase ninguém chegou a vê-lo.{/i}
+62	story/favores/01_mostra.rpy:122	{i}A retirada e o que falta saíram em falas separadas, uma de cada voz. Quem chegou no meio olhou os cartões para entender o começo.{/i}
+63	story/favores/01_mostra.rpy:130	Helena devolve os três cartões que vocês realmente usaram. Você quer guardar?
+64	story/favores/01_mostra.rpy:131	Ela oferece um passe de colaborador desta edição. Uma visita aos bastidores ainda precisa de horário e vaga.
+65	story/favores/01_mostra.rpy:145	Perguntar onde seria registrada a devolução em outra sala
+66	story/favores/01_mostra.rpy:148	Guardar como pergunta em aberto
+67	story/favores/01_mostra.rpy:157	Na foto dá pra ver onde cada um ficou, com os cartões no meio.
+68	story/favores/01_mostra.rpy:167	Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área.
+69	story/favores/01_mostra.rpy:182	{i}Helena confirma a mesa reservada. Vocês reaproveitam a ordem escolhida, sem mudar a pergunta em aberto por um resultado inventado.{/i}
+70	story/favores/01_mostra.rpy:184	Ajudar a posicionar os cartões
+71	story/favores/01_mostra.rpy:191	{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}
+72	story/favores/01_mostra.rpy:192	Observar a leitura da entrada
+73	story/favores/01_mostra.rpy:193	{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}
+74	story/favores/01_mostra.rpy:200	Olha, daqui da porta já dá pra ler o primeiro cartão direitinho. Obrigada!
+75	story/favores/02_prova.rpy:19	{i}Na aula de Projeto e Sociedade, sua optativa de verão, a professora [NOME_FAVOR_HELENA] escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}
+76	story/favores/02_prova.rpy:33	{i}Na mesa de revisão, um colega chega com a mochila ainda no ombro.{/i}
+77	story/favores/02_prova.rpy:37	{i}Você abre o exemplo do guarda-chuva. Seu resumo repete ‘confirmar com a pessoa’ seis vezes, sem dizer o quê.{/i}
+78	story/favores/02_prova.rpy:38	Trinta minutos antes da prova
+79	story/favores/02_prova.rpy:38	A folha disponível para todos
+80	story/favores/02_prova.rpy:38	Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.
+81	story/favores/02_prova.rpy:38	Sobre a avaliação
+82	story/favores/02_prova.rpy:38	Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota.
+83	story/favores/02_prova.rpy:38	Fazer perguntas um ao outro
+84	story/favores/02_prova.rpy:38	Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.
+85	story/favores/02_prova.rpy:38	Reconstruir o empréstimo num desenho
+86	story/favores/02_prova.rpy:38	Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.
+87	story/favores/02_prova.rpy:38	Guardar a folha e descansar
+88	story/favores/02_prova.rpy:38	Você conserva o resumo básico e confere o horário. Não há erro automático por descansar.
+89	story/favores/02_prova.rpy:38	Projeto e Sociedade · estudo opcional
+90	story/favores/02_prova.rpy:40	Tudo bem. Eu vou relendo daqui, e a gente estuda outra hora.
+91	story/favores/02_prova.rpy:55	{i}É dia da prova. [NOME_FAVOR_HELENA] distribui as folhas e espera todo mundo se sentar.{/i}
+92	story/favores/02_prova.rpy:62	{i}No topo do seu resumo está a pergunta que vocês anotaram: quem recebe o guarda-chuva quando a sala fecha?{/i}
+93	story/favores/02_prova.rpy:64	{i}O desenho do empréstimo está no seu resumo, com o fechamento da sala marcado como lacuna.{/i}
+94	story/favores/02_prova.rpy:66	{i}Você chega sem pressa. O resumo básico já está na mesa.{/i}
+95	story/favores/02_prova.rpy:72	Questão 1 · o que muda?
+96	story/favores/02_prova.rpy:72	Caso fictício
+97	story/favores/02_prova.rpy:72	Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?
+98	story/favores/02_prova.rpy:72	Registrar, atualizar para três e comparar ficha e suporte
+99	story/favores/02_prova.rpy:72	Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.
+100	story/favores/02_prova.rpy:72	Registrar a retirada e atualizar para três
+101	story/favores/02_prova.rpy:72	O número acompanha a retirada. A resposta ainda não descreve uma verificação.
+102	story/favores/02_prova.rpy:72	O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas.
+103	story/favores/02_prova.rpy:72	Rascunho · pode ser revisto antes de entregar
+104	story/favores/02_prova.rpy:79	Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada.
+105	story/favores/02_prova.rpy:80	Questão 2 · atraso de quem?
+106	story/favores/02_prova.rpy:80	Enunciado
+107	story/favores/02_prova.rpy:80	Quando uma devolução for atrasada, avisar a pessoa responsável.
+108	story/favores/02_prova.rpy:80	Esclarecimento de Helena
+109	story/favores/02_prova.rpy:80	O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese.
+110	story/favores/02_prova.rpy:80	Perguntar prazo e responsável antes de definir o aviso
+111	story/favores/02_prova.rpy:80	Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.
+112	story/favores/02_prova.rpy:80	Propor fechamento da sala, explicitamente como hipótese
+113	story/favores/02_prova.rpy:80	Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.
+114	story/favores/02_prova.rpy:80	Definir aviso a quem pegou emprestado, às 18h
+115	story/favores/02_prova.rpy:80	Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário.
+116	story/favores/02_prova.rpy:80	Mesmo esclarecimento para toda a turma
+117	story/favores/02_prova.rpy:87	Sua resposta pergunta qual é o prazo e quem recebe o aviso. Assim, não transforma uma hipótese em regra confirmada.
+118	story/favores/02_prova.rpy:89	Entregar estas respostas
+119	story/favores/02_prova.rpy:91	Rever as respostas
+120	story/favores/02_prova.rpy:93	Guardar rascunho e pedir reposição
+121	story/favores/02_prova.rpy:111	{i}Alguns dias depois, [NOME_FAVOR_HELENA] está com as folhas corrigidas na mão e separa a sua.{/i}
+122	story/favores/02_prova.rpy:130	Folha devolvida
+123	story/favores/02_prova.rpy:130	Nota original da optativa
+124	story/favores/02_prova.rpy:130	 / 10 · fica entre você e Helena; não altera a avaliação do estágio.
+125	story/favores/02_prova.rpy:130	Anotação de Helena
+126	story/favores/02_prova.rpy:130	Original preservado; eventual revisão fica ao lado
+127	story/favores/02_prova.rpy:133	Nota cheia! Você já explicou como vai conferir se deu certo e até o que ainda precisa perguntar. Não tenho mais ponto pra te dar.
+128	story/favores/02_prova.rpy:136	Completar a resposta com verificação e pergunta explícita
+129	story/favores/02_prova.rpy:143	{i}Na folha, a revisão fica ao lado da primeira: [fh_nota_antes] de 10 de um lado, 10 de 10 do outro. Nada foi apagado.{/i}
+130	story/favores/02_prova.rpy:145	Guardar a primeira versão para pensar depois
+131	story/favores/02_prova.rpy:146	Pode. Não precisa resolver tudo agora.
+132	story/favores/02_prova.rpy:151	Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado.
+133	story/favores/02_prova.rpy:152	Helena tem meia hora para rever um caso, independentemente da nota. A mesa continua pública fora da reserva acompanhada.
+134	story/favores/02_prova.rpy:166	Quem fecha a sala no fim do dia
+135	story/favores/02_prova.rpy:168	Quem recebe as devoluções
+136	story/favores/02_prova.rpy:170	O cartaz da porta
+137	story/favores/02_prova.rpy:175	{i}Dessa vez o caso é uma devolução. Você já sabe o caminho: registrar, atualizar e comparar a ficha com o suporte.{/i}
+138	story/favores/02_prova.rpy:177	{i}Dessa vez o caso é uma devolução. Helena pede que você diga como conferiria o número depois de atualizar.{/i}
+139	story/favores/02_prova.rpy:179	{i}Vocês comparam o suporte e a ficha num balcão fictício. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}
+140	story/favores/02_prova.rpy:229	Questão 1: você registrou três disponíveis e comparou a ficha com o suporte.
+141	story/favores/02_prova.rpy:229	Questão 1: você registrou a retirada e atualizou para três. Faltou dizer como conferir.
+142	story/favores/02_prova.rpy:229	Questão 1: o título mudou, mas o registro continuou anunciando quatro guarda-chuvas.
+143	story/favores/02_prova.rpy:232	Questão 2: você perguntou prazo e responsável antes de definir o aviso.
+144	story/favores/02_prova.rpy:232	Questão 2: você propôs o fechamento da sala e disse que era uma hipótese.
+145	story/favores/02_prova.rpy:232	Questão 2: você definiu 18h sem dizer de onde vieram o horário e o destinatário.
+146	story/favores/02_prova.rpy:235	Meu enunciado não definia prazo nem responsável.
+147	story/favores/02_prova.rpy:242	Retirar um dos quatro guarda-chuvas deixa três disponíveis. Registrar a retirada atualiza a informação; comparar a ficha com o suporte verifica se a próxima consulta mostra a mesma quantidade. Só mudar o título não atualiza o empréstimo.
+148	story/favores/02_prova.rpy:244	O enunciado não define prazo nem responsável. Perguntar os dois evita tratar uma suposição como regra. Também é defensável propor o fechamento da sala, desde que fique explícito que é uma hipótese a confirmar; escolher 18h e um destinatário sem explicar a origem não resolve a lacuna.
+149	story/favores/02_prova.rpy:246	Compare a proposta destacada com o caso e confira o que ela atualiza, verifica ou ainda precisa perguntar.
+150	story/favores/03_concurso_joice.rpy:28	Se não der, eu vou mesmo assim e depois te conto.
+151	story/favores/03_concurso_joice.rpy:32	{i}No encontro combinado, [NOME_FAVOR_NINA], amiga da [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}
+152	story/favores/03_concurso_joice.rpy:49	{i}Ela senta, ajeita a barra e levanta, sem que ninguém toque na roupa que está vestindo.{/i}
+153	story/favores/03_concurso_joice.rpy:54	A cadeira entra no desenho
+154	story/favores/03_concurso_joice.rpy:54	Desenho antigo
+155	story/favores/03_concurso_joice.rpy:54	O recorte que Joice quer preservar atravessa a área apontada por Nina.
+156	story/favores/03_concurso_joice.rpy:54	Costura marcada
+157	story/favores/03_concurso_joice.rpy:54	Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.
+158	story/favores/03_concurso_joice.rpy:54	Cadeira
+159	story/favores/03_concurso_joice.rpy:54	O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento.
+160	story/favores/03_concurso_joice.rpy:54	Pedir uma repetição, se estiver confortável
+161	story/favores/03_concurso_joice.rpy:54	Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.
+162	story/favores/03_concurso_joice.rpy:54	Parar e comparar com a peça fora do corpo
+163	story/favores/03_concurso_joice.rpy:54	Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.
+164	story/favores/03_concurso_joice.rpy:54	Sugerir esconder essa área na foto
+165	story/favores/03_concurso_joice.rpy:54	Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir.
+166	story/favores/03_concurso_joice.rpy:54	Observação da mesma peça da semana 3
+167	story/favores/03_concurso_joice.rpy:56	Tudo bem. A gente continua a prova outro dia.
+168	story/favores/03_concurso_joice.rpy:63	Pedir uma repetição confortável e encerrar
+169	story/favores/03_concurso_joice.rpy:67	Parar e guardar o relato
+170	story/favores/03_concurso_joice.rpy:75	{i}Você entrega as anotações a [NOME_JOICE]. Ela marca a linha, sem cortar o tecido ainda.{/i}
+171	story/favores/03_concurso_joice.rpy:86	Ficha do Mercado das Oficinas
+172	story/favores/03_concurso_joice.rpy:86	Peça autoral em estudo
+173	story/favores/03_concurso_joice.rpy:86	Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.
+174	story/favores/03_concurso_joice.rpy:86	Depois da revisão
+175	story/favores/03_concurso_joice.rpy:86	O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice.
+176	story/favores/03_concurso_joice.rpy:86	Sugerir uma versão menor e acabada
+177	story/favores/03_concurso_joice.rpy:86	Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.
+178	story/favores/03_concurso_joice.rpy:86	Sugerir o protótipo com limites declarados
+179	story/favores/03_concurso_joice.rpy:86	Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.
+180	story/favores/03_concurso_joice.rpy:86	Sugerir a mostra sem julgamento
+181	story/favores/03_concurso_joice.rpy:86	Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa.
+182	story/favores/03_concurso_joice.rpy:86	Autoria e decisão final da Joice
+183	story/favores/03_concurso_joice.rpy:96	{i}Vocês escolhem mostrar a peça no manequim. Não precisam de uma autorização de retrato de [NOME_FAVOR_NINA] para isso.{/i}
+184	story/favores/03_concurso_joice.rpy:104	{i}O salão do Mercado das Oficinas está cheio. [NOME_JOICE] guardou um lugar para você ao lado do manequim com a peça.{/i}
+185	story/favores/03_concurso_joice.rpy:107	Mostra a peça
+186	story/favores/03_concurso_joice.rpy:109	Fala do que mudou
+187	story/favores/03_concurso_joice.rpy:110	Então fica com o desenho antigo na mão. Se eu travar, você levanta ele.
+188	story/favores/03_concurso_joice.rpy:111	Respira primeiro
+189	story/favores/03_concurso_joice.rpy:114	Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!
+190	story/favores/03_concurso_joice.rpy:115	{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}
+191	story/favores/03_concurso_joice.rpy:125	Reduzi os recortes que mais prendiam.
+192	story/favores/03_concurso_joice.rpy:127	{i}O júri elogia a clareza e pede mais variedade. A peça não fica entre as premiadas.{/i}
+193	story/favores/03_concurso_joice.rpy:137	{i}O comentário do júri reconhece o processo e aponta acabamento pendente. Não há prêmio.{/i}
+194	story/favores/03_concurso_joice.rpy:142	Você tem cinco minutos?
+195	story/favores/03_concurso_joice.rpy:154	{i}Quando o salão começa a esvaziar, você ajuda [NOME_JOICE] a cobrir o manequim. Vocês se despedem na porta.{/i}
+196	story/favores/03_concurso_joice.rpy:167	O que falaram da peça
+197	story/favores/03_concurso_joice.rpy:168	Vou contar sem enfeitar.
+198	story/favores/03_concurso_joice.rpy:169	Como você ficou
+199	story/favores/03_concurso_joice.rpy:170	Tremi no começo. Depois me perguntaram da costura, e aí eu esqueci de tremer.
+200	story/favores/03_concurso_joice.rpy:175	O júri gostou de ver como eu fiz, mas disse que faltava acabamento. Não levei prêmio.
+201	story/favores/03_concurso_joice.rpy:179	{i}Você ouve como foi, do começo ao fim.{/i}
+202	story/favores/03_concurso_joice.rpy:191	Que a barra não saiu do lugar
+203	story/favores/03_concurso_joice.rpy:193	Que você falou depressa, mas bem
+204	story/favores/03_concurso_joice.rpy:195	Que ainda falta acabamento
+205	story/favores/03_concurso_joice.rpy:200	Demoro para gostar
+206	story/favores/03_concurso_joice.rpy:202	Gosto logo e me arrependo depois
+207	story/favores/03_concurso_joice.rpy:209	{i}Ela põe o desenho antigo e o simplificado juntos. Aponta onde a peça agora deixa a pessoa sentar sem ajeitar a barra.{/i}
+208	story/favores/03_concurso_joice.rpy:214	Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela.
+209	story/favores/03_concurso_joice.rpy:215	Joice quer ver se tem mesa no ateliê para testar um retalho. A visita só acontece com horário livre e autorização até o fim da semana 8.
+210	story/favores/03_concurso_joice.rpy:222	{i}No ateliê, há uma mesa reservada para vocês três.{/i}
+211	story/favores/03_concurso_joice.rpy:227	{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}
+212	story/favores/03_concurso_joice.rpy:233	A de cima
+213	story/favores/03_concurso_joice.rpy:235	A de baixo
+214	story/favores/03_concurso_joice.rpy:236	Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?
+215	story/favores/04_feira.rpy:18	{i}É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. [NOME_FAVOR_NAIR], a dona das peças, endireita, olha e resolve deixar.{/i}
+216	story/favores/04_feira.rpy:36	Mesa de trocas
+217	story/favores/04_feira.rpy:36	Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.
+218	story/favores/04_feira.rpy:36	Luminária
+219	story/favores/04_feira.rpy:36	Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.
+220	story/favores/04_feira.rpy:36	Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.
+221	story/favores/04_feira.rpy:36	Rádio, bolsa e câmera
+222	story/favores/04_feira.rpy:36	Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição.
+223	story/favores/04_feira.rpy:36	Olhar não troca nem empresta objetos
+224	story/favores/04_feira.rpy:38	Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar.
+225	story/favores/04_feira.rpy:47	Testar a luminária e combinar devolução
+226	story/favores/04_feira.rpy:53	{i}Vocês anotam dona e prazo. A luminária vai como empréstimo.{/i}
+227	story/favores/04_feira.rpy:56	Propor uma troca por caixa ou porta-retrato
+228	story/favores/04_feira.rpy:61	Sua parte da troca
+229	story/favores/04_feira.rpy:61	Só objetos próprios
+230	story/favores/04_feira.rpy:61	Material de estágio, empréstimos e objetos com destino reservado ficam de fora.
+231	story/favores/04_feira.rpy:61	Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.
+232	story/favores/04_feira.rpy:61	Troca local · pode cancelar
+233	story/favores/04_feira.rpy:65	Comparar com a caixa de costura
+234	story/favores/04_feira.rpy:69	Comparar com o porta-retrato restaurado
+235	story/favores/04_feira.rpy:74	Confirmar a troca combinada
+236	story/favores/04_feira.rpy:82	{i}Troca feita. Com [NOME_FAVOR_NAIR]: [fh_nome_oferecido]. Com você: [fh_nome_recebido].{/i}
+237	story/favores/04_feira.rpy:83	Ficar com meu objeto e escolher outra lembrança
+238	story/favores/04_feira.rpy:85	Desenhar a curva da luminária
+239	story/favores/04_feira.rpy:91	Copiar a receita, anotando a lacuna
+240	story/favores/04_feira.rpy:96	A mancha tá bem em cima do tempo de forno. Bota aí ‘conferir’, que se eu chutar os minutos você ainda vai queimar o bolo!
+241	story/favores/04_feira.rpy:99	{i}Você termina a visita com a escolha que fez. As outras coisas continuam na mesa.{/i}
+242	story/favores/04_feira.rpy:115	{i}Você conta que iluminou um canto menor do que imaginava.{/i}
+243	story/favores/04_feira.rpy:118	Entregar a luminária a Nair
+244	story/favores/04_feira.rpy:122	{i}Ela confere a luminária e a põe de volta na mesa. O canto do quarto fica sem o objeto emprestado.{/i}
+245	story/favores/04_feira.rpy:123	{i}Ela risca a linha da luminária onde vocês tinham anotado dona e prazo.{/i}
+246	story/favores/04_feira.rpy:124	Explicar que ainda preciso combinar a entrega
+247	story/favores/04_feira.rpy:127	{i}A linha da luminária continua aberta no papel, com o prazo combinado ao lado. A luminária segue sendo dela.{/i}
+248	story/favores/04_feira.rpy:131	Ficou. Já tem foto
+249	story/favores/04_feira.rpy:133	Ficou, mas ainda está vazio
+250	story/favores/04_feira.rpy:134	Sem pressa. Vazio ele também para em pé.
+251	story/favores/04_feira.rpy:142	Fizeram, cada um no seu canto
+252	story/favores/04_feira.rpy:144	Os botões ainda escapam
+253	story/favores/04_feira.rpy:150	Escrevi os quarenta minutos bem aqui, do lado da mancha. E copiei a receita inteira na outra página, por via das dúvidas!
+254	story/favores/04_feira.rpy:158	Quero ver o que chegou de novo
+255	story/favores/04_feira.rpy:160	Hoje só vim ver a senhora
+256	story/favores/05_jantar.rpy:71	{i}[NOME_FAVOR_GUTO] e [NOME_FAVOR_LIA], que também usam a cozinha da República, já estão com as panelas na mão.{/i}
+257	story/favores/05_jantar.rpy:72	Pequena com sete pessoas.
+258	story/favores/05_jantar.rpy:80	Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca.
+259	story/favores/05_jantar.rpy:87	{i}Vocês começam a cozinhar para o almoço.{/i}
+260	story/favores/05_jantar.rpy:89	{i}Vocês começam a cozinhar no fim da tarde. Você avisa que sai dali a uma hora.{/i}
+261	story/favores/05_jantar.rpy:97	{i}Ele tira o celular do bolso. Está falando agora.{/i}
+262	story/favores/05_jantar.rpy:99	O que já chegou à cozinha
+263	story/favores/05_jantar.rpy:99	Prateleira compartilhada
+264	story/favores/05_jantar.rpy:99	Arroz para a refeição e legumes. O pote marcado tem dono e almoço de amanhã: fica fechado.
+265	story/favores/05_jantar.rpy:99	Salada — Mari
+266	story/favores/05_jantar.rpy:99	A tigela já está sob o bilhete, escondida pelos pratos. A salada chegou antes da notícia.
+267	story/favores/05_jantar.rpy:99	Mesa extensível
+268	story/favores/05_jantar.rpy:99	Aberta, bloqueia a passagem até a pia. A extensão fica recolhida.
+269	story/favores/05_jantar.rpy:99	Pode ser usada com consentimento. Ele precisa dela limpa; levar para devolver é outro combinado.
+270	story/favores/05_jantar.rpy:99	Cozinha coletiva · contribuições confirmadas
+271	story/favores/05_jantar.rpy:112	Uma refeição possível
+272	story/favores/05_jantar.rpy:112	Tempo combinado
+273	story/favores/05_jantar.rpy:112	Uma hora. Passagem livre. Quem cozinha também senta.
+274	story/favores/05_jantar.rpy:112	Arroz com legumes e a salada
+275	story/favores/05_jantar.rpy:112	Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.
+276	story/favores/05_jantar.rpy:112	Dois momentos, depois de consultar os convidados
+277	story/favores/05_jantar.rpy:112	Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.
+278	story/favores/05_jantar.rpy:112	Reunir somente contribuições confirmadas
+279	story/favores/05_jantar.rpy:112	Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta.
+280	story/favores/05_jantar.rpy:112	Escolha do grupo · sem usar comida privada
+281	story/favores/05_jantar.rpy:121	Isso, por favor.
+282	story/favores/05_jantar.rpy:133	Pôr a mesa mantendo a passagem livre
+283	story/favores/05_jantar.rpy:135	Lavar os utensílios usados no preparo
+284	story/favores/05_jantar.rpy:137	Olhar a mesa e passar com a panela antes de decidir
+285	story/favores/05_jantar.rpy:139	A mesa e o caminho da panela
+286	story/favores/05_jantar.rpy:139	Pôr a mesa assim
+287	story/favores/05_jantar.rpy:139	Mesa recolhida e passagem livre até a pia.
+288	story/favores/05_jantar.rpy:139	Ensaio na cozinha · nada muda até você escolher
+289	story/favores/05_jantar.rpy:144	{i}Você distribui os pratos. Uma pessoa testa a passagem até a pia antes de todo mundo sentar.{/i}
+290	story/favores/05_jantar.rpy:146	{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}
+291	story/favores/05_jantar.rpy:149	{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}
+292	story/favores/05_jantar.rpy:154	Eu tava quase com raiva de gente que só fez uma coisa. Aceitou um convite pra jantar.
+293	story/favores/05_jantar.rpy:167	Lia oferece a receita com o que foi servido: pão, fruta e a salada que já estava pronta.
+294	story/favores/05_jantar.rpy:169	Lia oferece a receita com as quantidades e a ordem dos dois turnos. Ela anotou que a salada já estava pronta.
+295	story/favores/05_jantar.rpy:171	Lia oferece a receita do arroz com legumes, com as quantidades e uma nota sobre a salada que já estava pronta.
+296	story/favores/05_jantar.rpy:174	Deixar a panela lavada na cozinha
+297	story/favores/05_jantar.rpy:177	Assumir a devolução da panela, se houver prazo possível
+298	story/favores/05_jantar.rpy:206	{i}Você pergunta se ele está falando de você ou da panela.{/i}
+299	story/favores/05_jantar.rpy:212	Devolver a panela limpa
+300	story/favores/05_jantar.rpy:218	Manter a devolução pendente
+301	story/favores/05_jantar.rpy:234	Quando a gente levantou, a louça que a gente usou pra cozinhar já tava seca no escorredor. Comi sem ficar de olho na pia.
+302	story/favores/05_jantar.rpy:240	Ainda bem que a gente perguntou o que cada um ia trazer. Senão eu ia contar até com aquele ‘vejo o que consigo’.
+303	story/favores/05_jantar.rpy:242	Um prato só já deu um trabalhão! Eu contei direitinho quantas pessoas vinham comer e nem pensei em quem ia cozinhar.
+304	story/favores/05_jantar.rpy:245	O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros.
+305	story/favores/05_jantar.rpy:248	Arroz
+306	story/favores/05_jantar.rpy:252	Etiqueta e caneta
+307	story/favores/05_jantar.rpy:255	É, se a gente combinar antes, pelo menos não tem aquele susto. Mas ainda dá pra vir aqui só pra conversar, né?
+308	story/favores/05_jantar.rpy:258	Claro que dá! Se ajudar a pensar no que a gente vai fazer, melhor ainda. Só me avisa antes se for pra cozinhar.
+309	story/favores/05_jantar.rpy:260	Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver.
+310	story/favores/05_jantar.rpy:266	Tô pensando na receita pro próximo jantar. Aqui diz ‘uma panela’. Custava dizer o tamanho? Pra sete pessoas, qual você ia usar?
+311	story/favores/05_jantar.rpy:268	A funda
+312	story/favores/05_jantar.rpy:270	Duas pequenas
+313	story/favores/05_jantar.rpy:286	Devolver a panela limpa agora
+314	story/favores/05_jantar.rpy:290	Combinar a devolução depois
+315	story/favores/05_jantar.rpy:293	Prateleira comunitária
+316	story/favores/05_jantar.rpy:293	Compartilhado
+317	story/favores/05_jantar.rpy:293	Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.
+318	story/favores/05_jantar.rpy:293	Particular
+319	story/favores/05_jantar.rpy:293	Nome e destino continuam valendo. Participar não libera todos os potes.
+320	story/favores/05_jantar.rpy:293	Planejamento; nenhuma refeição ou ingrediente criado
+321	story/favores/06_cineclube.rpy:32	{i}No saguão do Cineclube do Centro, [NOME_FAVOR_CELINA], que cuida da programação e da projeção, segura um envelope aberto e um cartaz pela metade.{/i}
+322	story/favores/06_cineclube.rpy:42	Quando a rua acorda
+323	story/favores/06_cineclube.rpy:42	Quatro quadros da cópia recebida
+324	story/favores/06_cineclube.rpy:42	Portão levantando. Mãos estendendo uma toalha. Banca de frutas. Ônibus vazio virando a esquina.
+325	story/favores/06_cineclube.rpy:42	Fim da cópia
+326	story/favores/06_cineclube.rpy:42	A projeção escurece depois do ônibus. Duração: 12 minutos.
+327	story/favores/06_cineclube.rpy:42	Filme ficcional do cineclube · leitura sem espera real
+328	story/favores/06_cineclube.rpy:47	{i}O envelope de Rita, a montadora, distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}
+329	story/favores/06_cineclube.rpy:48	{i}[NOME_FAVOR_ADEMAR], um dos moradores filmados, veio conferir a sessão para a qual foi convidado e ouve da porta da sala.{/i}
+330	story/favores/06_cineclube.rpy:49	Minha filha perguntou se eu tinha tempo de fala.
+331	story/favores/06_cineclube.rpy:66	Qual sessão podemos anunciar?
+332	story/favores/06_cineclube.rpy:66	A curta é uma montagem completa de Rita. A longa não foi recebida.
+333	story/favores/06_cineclube.rpy:66	Conversa de Ademar
+334	story/favores/06_cineclube.rpy:66	Ele aceita conversar se for combinado antes; não quer surpresa diante do público.
+335	story/favores/06_cineclube.rpy:66	Exibir a curta com aviso antes da sessão
+336	story/favores/06_cineclube.rpy:66	Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.
+337	story/favores/06_cineclube.rpy:66	Pedir autorização para um trecho separado
+338	story/favores/06_cineclube.rpy:66	Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.
+339	story/favores/06_cineclube.rpy:66	Fazer uma roda de relatos
+340	story/favores/06_cineclube.rpy:66	A roda entra no programa. O longa continua sem data. A foto da rua vai com legenda de foto.
+341	story/favores/06_cineclube.rpy:66	Cartaz em preparação · nenhuma mensagem externa
+342	story/favores/06_cineclube.rpy:68	Deixa o cartaz aqui comigo. Enquanto a gente não decidir, eu não anuncio nada.
+343	story/favores/06_cineclube.rpy:84	{i}É dia de sessão no cineclube. O público já ocupa as fileiras, e [NOME_FAVOR_ADEMAR] veio falar com você antes de se sentar.{/i}
+344	story/favores/06_cineclube.rpy:88	{i}Antes da sessão, Celina mostra a resposta de Rita: os doze minutos podem ser exibidos, com o trecho separado depois e aviso de sessão comentada. Ademar confirma o uso de sua fala.{/i}
+345	story/favores/06_cineclube.rpy:98	Sessão comentada
+346	story/favores/06_cineclube.rpy:98	Filme · 12 minutos
+347	story/favores/06_cineclube.rpy:98	Portão, toalha, banca, ônibus. Créditos de Rita.
+348	story/favores/06_cineclube.rpy:98	Trecho separado, autorizado: Ademar e outra pessoa esperam na antiga parada.
+349	story/favores/06_cineclube.rpy:98	Exibição ficcional · duas partes identificadas
+350	story/favores/06_cineclube.rpy:106	{i}A roda de relatos acontece entre as fileiras. A foto da rua circula, identificada como fotografia; o projetor fica desligado.{/i}
+351	story/favores/06_cineclube.rpy:111	A roda a gente fez, essa eu já posso anotar. Agora, a versão longa ainda tá sem cópia e sem data. Não vou anunciar como se alguém já tivesse assistido.
+352	story/favores/06_cineclube.rpy:119	Sessão de 12 minutos
+353	story/favores/06_cineclube.rpy:119	Último quadro
+354	story/favores/06_cineclube.rpy:119	O ônibus vazio vira a esquina. A imagem escurece, entram os créditos.
+355	story/favores/06_cineclube.rpy:119	Quando a rua acorda · montagem de Rita
+356	story/favores/06_cineclube.rpy:130	Pronto, daqui pra frente eu me viro. Obrigada por conferir tudo comigo e ficar até o fim.
+357	story/favores/06_cineclube.rpy:135	Autorizar uma lembrança do grupo
+358	story/favores/06_cineclube.rpy:137	{i}Ela faz a foto com quem topou aparecer.{/i}
+359	story/favores/06_cineclube.rpy:138	Preferir a lembrança das cadeiras vazias
+360	story/favores/06_cineclube.rpy:140	{i}Ela espera a sala esvaziar e fotografa as cadeiras.{/i}
+361	story/favores/06_cineclube.rpy:144	Guardar a transcrição autorizada
+362	story/favores/06_cineclube.rpy:147	Anotou que eu tava segurando a placa? Se esquecer essa parte, como é que eu viro endereço?
+363	story/favores/06_cineclube.rpy:150	Só ouvir e guardar a conversa na memória
+364	story/favores/06_cineclube.rpy:156	Celina oferece o cartão de participante e o programa da sessão comentada, com o filme e o trecho autorizado em partes identificadas. Não são vaga garantida nem acesso livre à cabine.
+365	story/favores/06_cineclube.rpy:156	Celina oferece o cartão de participante e o programa da roda realizada, com a exibição longa anunciada, sem data. Não são vaga garantida nem acesso livre à cabine.
+366	story/favores/06_cineclube.rpy:156	Celina oferece o cartão de participante e o programa da sessão curta, com os doze minutos e o aviso. Não são vaga garantida nem acesso livre à cabine.
+367	story/favores/06_cineclube.rpy:162	Verso do programa
+368	story/favores/06_cineclube.rpy:162	No fim do encontro
+369	story/favores/06_cineclube.rpy:162	Sombras de quem ficou: um ônibus, uma banca e Ademar na parada.
+370	story/favores/06_cineclube.rpy:162	Recorte de Celina, feito das sombras de hoje
+371	story/favores/06_cineclube.rpy:170	{i}No programa preso ao lado, duas linhas separadas: ‘Roda de relatos · realizada’ e ‘Exibição longa · anunciada, sem data’.{/i}
+372	story/favores/06_cineclube.rpy:176	{i}No programa colado ao cartaz: doze minutos, e o ônibus encerra o filme. A conversa da parada não consta.{/i}
+373	story/favores/06_cineclube.rpy:190	{i}A transcrição autorizada do relato de Ademar está no seu caderno, do jeito que ele deixou.{/i}
+374	story/favores/06_cineclube.rpy:192	{i}O relato de Ademar ficou só na memória: nada dele foi anotado.{/i}
+375	story/favores/06_cineclube.rpy:195	O ônibus indo embora
+376	story/favores/06_cineclube.rpy:197	A conversa com o Ademar
+377	story/favores/06_cineclube.rpy:199	Quero ver a longa
+378	story/favores/06_cineclube.rpy:202	Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita.
+379	story/favores/06_cineclube.rpy:218	{i}Ela abre a cópia liberada e aponta a duração antes da primeira imagem. Você compara com o programa que foi usado na sessão.{/i}
+380	story/favores/06_cineclube.rpy:240	Fazer o filme de sombras com os dois.
+381	story/favores/06_cineclube.rpy:242	Esperei tanto ônibus ali e nunca reparei que eu dava sombra.
+382	story/favores/06_cineclube.rpy:243	Encerrar a sessão por aqui.
+383	story/favores/06_cineclube.rpy:244	Então eu desligo tudo. A mesa eu arrumo depois.
+384	story/favores/07_varal.rpy:19	{i}A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.{/i}
+385	story/favores/07_varal.rpy:39	{i}Ela ri primeiro e alisa o envelope.{/i}
+386	story/favores/07_varal.rpy:56	{i}Iara abre o envelope sobre o banco. Na corda, três pregadores continuam livres.{/i}
+387	story/favores/07_varal.rpy:63	O que cabe no abrigo
+388	story/favores/07_varal.rpy:63	Passagem central
+389	story/favores/07_varal.rpy:63	Manter livre. Uma pessoa com carrinho precisa atravessar.
+390	story/favores/07_varal.rpy:63	Linha disponível
+391	story/favores/07_varal.rpy:63	Três impressões leves. Molduras pesadas ficam fora do varal.
+392	story/favores/07_varal.rpy:63	Materiais e autoria
+393	story/favores/07_varal.rpy:63	Aquarelas úmidas ficam com as autoras. Etiquetas são refeitas consultando o registro e quem fez a obra.
+394	story/favores/07_varal.rpy:63	Três janelas
+395	story/favores/07_varal.rpy:63	Manhã, tarde e noite; a comparação pertence ao conjunto de Iara.
+396	story/favores/07_varal.rpy:63	Montagem coberta · chuva desta cena
+397	story/favores/07_varal.rpy:64	O que aparece hoje
+398	story/favores/07_varal.rpy:64	Nenhuma composição mostra tudo
+399	story/favores/07_varal.rpy:64	Guardar uma obra exige combinar o que acontece com ela depois.
+400	story/favores/07_varal.rpy:64	Rodízio anunciado, com as três janelas juntas depois
+401	story/favores/07_varal.rpy:64	Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar.
+402	story/favores/07_varal.rpy:64	Foto da tarde e história contada por Iara
+403	story/favores/07_varal.rpy:64	Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar.
+404	story/favores/07_varal.rpy:64	Guardar o conjunto para uma etapa a confirmar
+405	story/favores/07_varal.rpy:64	Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente.
+406	story/favores/07_varal.rpy:64	Decisão conversada com Dora e Iara
+407	story/favores/07_varal.rpy:74	Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada.
+408	story/favores/07_varal.rpy:79	{i}Uma visitante fica para perguntar; a outra segue. Iara olha as imagens de novo.{/i}
+409	story/favores/07_varal.rpy:89	{i}O primeiro grupo sobe no varal, com a passagem livre. O segundo, com as três janelas, entra quando a mãe de Iara chegar: sem hora marcada. Dora assume a troca.{/i}
+410	story/favores/07_varal.rpy:92	{i}Só a fotografia da tarde sobe no varal, com a etiqueta de Iara. As outras duas voltam ao envelope. Dora assume as próximas etapas.{/i}
+411	story/favores/07_varal.rpy:94	{i}Obras menores no varal, com a passagem livre. As três janelas ficam protegidas; a etiqueta diz ‘data em confirmação’. Dora assume as próximas etapas.{/i}
+412	story/favores/07_varal.rpy:115	{i}Na linha do abrigo, as três fotos mostram a mesma janela de Iara: a cortina de manhã, a sombra à tarde e, à noite, o reflexo dela no vidro fechado.{/i}
+413	story/favores/07_varal.rpy:120	Só agora
+414	story/favores/07_varal.rpy:122	Vi, e não quis falar
+415	story/favores/07_varal.rpy:127	{i}Só a fotografia da tarde ficou na linha: a mesma janela de Iara, com a sombra. As outras duas continuam com ela.{/i}
+416	story/favores/07_varal.rpy:132	Contaria
+417	story/favores/07_varal.rpy:134	Só a foto
+418	story/favores/07_varal.rpy:140	Manter a lembrança da segunda etapa pendente
+419	story/favores/07_varal.rpy:143	Encerrar meu lembrete, sem marcar a etapa como realizada
+420	story/favores/07_varal.rpy:145	Tá, eu tiro o seu lembrete. As fotos ficam bem guardadas. E pode olhar aqui, a segunda etapa ainda tá em aberto.
+421	story/favores/07_varal.rpy:150	Leva só se quiser.
+422	story/favores/07_varal.rpy:153	Iara oferece uma impressão pequena, autorizada para uso pessoal. Você pode deixar com ela.
+423	story/favores/07_varal.rpy:164	Guardar a impressão para minha parede
+424	story/favores/07_varal.rpy:168	Continuar protegendo na mochila
+425	story/favores/07_varal.rpy:176	Quero
+426	story/favores/07_varal.rpy:177	{i}Ela segura a cópia contra a luz para você ver a sombra.{/i}
+427	story/favores/07_varal.rpy:178	Hoje só vim dar um oi
+428	story/favores/08_campus_avesso.rpy:35	{i}[NOME_JOICE] alinha o cartaz com a quina do mural, dá um passo para trás e desiste.{/i}
+429	story/favores/08_campus_avesso.rpy:43	A primeira borda
+430	story/favores/08_campus_avesso.rpy:43	Prévia, ainda sem foto
+431	story/favores/08_campus_avesso.rpy:43	Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar.
+432	story/favores/08_campus_avesso.rpy:43	O banco visto entre as plantas
+433	story/favores/08_campus_avesso.rpy:43	Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.
+434	story/favores/08_campus_avesso.rpy:43	A placa de silêncio e o carrinho
+435	story/favores/08_campus_avesso.rpy:43	Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.
+436	story/favores/08_campus_avesso.rpy:43	As janelas e a persiana pela metade
+437	story/favores/08_campus_avesso.rpy:43	Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar.
+438	story/favores/08_campus_avesso.rpy:43	Primeiro passeio · não fotografar antes de confirmar
+439	story/favores/08_campus_avesso.rpy:55	Pessoa no corredor
+440	story/favores/08_campus_avesso.rpy:56	{i}Você baixa o celular: ainda não tinha fotografado.{/i}
+441	story/favores/08_campus_avesso.rpy:58	Esperar a pessoa passar
+442	story/favores/08_campus_avesso.rpy:65	Mudar o ângulo antes de fotografar
+443	story/favores/08_campus_avesso.rpy:72	{i}Você confirma o enquadramento livre de terceiros e tira a primeira fotografia. A outra pessoa não fica em nenhuma cópia.{/i}
+444	story/favores/08_campus_avesso.rpy:76	{i}Outra semana, outra luz no mesmo lugar. Uma folha caiu sobre o banco.{/i}
+445	story/favores/08_campus_avesso.rpy:84	{i}Você pergunta se a folha também precisa autorizar.{/i}
+446	story/favores/08_campus_avesso.rpy:87	{i}Vocês completam a série com o corrimão marcado pelo uso e a porta aberta da sala, com uma cadeira disponível.{/i}
+447	story/favores/08_campus_avesso.rpy:90	{i}As novas imagens são uma fileira de cadeiras viradas para a parede vazia e o cartaz torto entre linhas retas.{/i}
+448	story/favores/08_campus_avesso.rpy:93	{i}Vocês fotografam a sombra da palmeira e o reflexo do corredor. Conferem que não há pessoas identificáveis no vidro.{/i}
+449	story/favores/08_campus_avesso.rpy:113	{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}
+450	story/favores/08_campus_avesso.rpy:116	Põe as três na mesa. Olha como a história muda se a gente trocar a ordem.
+451	story/favores/08_campus_avesso.rpy:134	Concurso e exposição dentro do campus
+452	story/favores/08_campus_avesso.rpy:137	{i}Mostra do campus: [fh_legenda!q], com os créditos dos dois e sem promessa de prêmio.{/i}
+453	story/favores/08_campus_avesso.rpy:138	Mural do campus, sem concurso
+454	story/favores/08_campus_avesso.rpy:141	{i}Você vê a sequência no mural do campus: [fh_legenda!q].{/i}
+455	story/favores/08_campus_avesso.rpy:142	Álbum privado, sem exposição
+456	story/favores/08_campus_avesso.rpy:145	{i}Álbum privado no seu celular: [fh_legenda!q], nessa ordem, e nada no mural.{/i}
+457	story/favores/08_campus_avesso.rpy:146	Descartar as imagens e guardar só a lembrança
+458	story/favores/08_campus_avesso.rpy:151	{i}Vocês apagam as fotos. Nenhuma cópia fica no celular ou no mural.{/i}
+459	story/favores/08_campus_avesso.rpy:175	Manter a série exposta até o fim da mostra
+460	story/favores/08_campus_avesso.rpy:177	Fica até o fim! Eu vou passar lá pra ver se ninguém mexeu na ordem.
+461	story/favores/08_campus_avesso.rpy:178	Retirar e conservar só o álbum privado autorizado
+462	story/favores/08_campus_avesso.rpy:190	A organização oferece um suporte de papel para três imagens. Como a série ficou no álbum privado, ele não leva as fotos: fica vazio, para desenhos seus.
+463	story/favores/08_campus_avesso.rpy:192	A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.
+464	story/favores/08_campus_avesso.rpy:194	A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta; as fotos ficam onde foram autorizadas.
+465	story/favores/08_campus_avesso.rpy:196	A organização oferece um suporte de papel para três imagens. Como as fotos foram descartadas, ele fica vazio, para desenhos seus.
+466	story/favores/08_campus_avesso.rpy:198	Há uma oficina de enquadramento na semana 8: trinta minutos, uma câmera emprestada durante o encontro e devolvida antes de sair.
+467	story/favores/08_campus_avesso.rpy:207	Não liberaram a câmera pra hoje. A gente volta outro dia.
+468	story/favores/08_campus_avesso.rpy:224	Uma cadeira, dois enquadramentos
+469	story/favores/08_campus_avesso.rpy:224	Com respiro
+470	story/favores/08_campus_avesso.rpy:224	A cadeira cabe inteira, cercada por espaço.
+471	story/favores/08_campus_avesso.rpy:224	Na borda
+472	story/favores/08_campus_avesso.rpy:224	O encosto chega perto do limite. O lugar parece continuar fora da imagem.
+473	story/favores/08_campus_avesso.rpy:224	Comparar pelo espaço vazio
+474	story/favores/08_campus_avesso.rpy:224	Você aponta quanto lugar sobra ao redor da cadeira.
+475	story/favores/08_campus_avesso.rpy:224	Comparar pelo corte
+476	story/favores/08_campus_avesso.rpy:224	Você aponta o que passa a ficar fora da imagem.
+477	story/favores/08_campus_avesso.rpy:224	Câmera do campus · uso durante a oficina
+478	story/favores/08_campus_avesso.rpy:233	{i}Antes de sair, você entrega a câmera à pessoa responsável pela oficina.{/i}
+479	story/favores/08_campus_avesso.rpy:246	Começa com alguém que já cuidou do lugar.
+480	story/favores/08_campus_avesso.rpy:246	E com esse corrimão no fim dá vontade de ver aonde esse caminho vai dar.
+481	story/favores/08_campus_avesso.rpy:246	Começa pela hora do dia.
+482	story/favores/08_campus_avesso.rpy:246	E olha o corredor aqui no fim, refletido no vidro! Parece que a gente tá lá de novo.
+483	story/favores/08_campus_avesso.rpy:411	1 · abre a série
+484	story/favores/08_campus_avesso.rpy:411	3 · fecha a série
+485	story/favores/08_campus_avesso.rpy:438	Posição {vaga} de 3: {titulo}. {descricao}
+486	story/favores/08_campus_avesso.rpy:438	Na mão; use as setas para mudar de vaga.
+487	story/favores/08_campus_avesso.rpy:463	← Antes
+488	story/favores/08_campus_avesso.rpy:470	Mover {titulo} para antes
+489	story/favores/08_campus_avesso.rpy:472	Depois →
+490	story/favores/08_campus_avesso.rpy:479	Mover {titulo} para depois
+491	story/favores/08_campus_avesso.rpy:498	{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.
+492	story/favores/08_campus_avesso.rpy:500	Pegue um cartão ou use Antes e Depois. Nada é gravado até fechar.
+493	story/favores/08_campus_avesso.rpy:501	Fechar a série nesta ordem
+494	story/favores/09_foto_joice.rpy:59	Olha essa janela! A gente veio pra cá com medo da chuva, nem choveu, e eu já quero a foto aqui!
+495	story/favores/09_foto_joice.rpy:61	{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}
+496	story/favores/09_foto_joice.rpy:66	{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}
+497	story/favores/09_foto_joice.rpy:69	{i}A saída curta fica neste mesmo lugar. A segunda composição muda só o ângulo.{/i}
+498	story/favores/09_foto_joice.rpy:70	Pode começar. Depois a gente olha junto.
+499	story/favores/09_foto_joice.rpy:76	Pedir que conte uma coisa pequena do dia
+500	story/favores/09_foto_joice.rpy:79	Oferecer um instante sem falar
+501	story/favores/09_foto_joice.rpy:82	Mostrar a prévia antes de continuar
+502	story/favores/09_foto_joice.rpy:99	{i}Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.{/i}
+503	story/favores/09_foto_joice.rpy:100	Duas fotografias, ainda sem destino
+504	story/favores/09_foto_joice.rpy:100	Riso
+505	story/favores/09_foto_joice.rpy:100	Ombros soltos, rosto voltado para a conversa.
+506	story/favores/09_foto_joice.rpy:100	Tranquila
+507	story/favores/09_foto_joice.rpy:100	O olhar sai do quadro. Uma mecha de cabelo fica sobre a testa.
+508	story/favores/09_foto_joice.rpy:100	Ouvir qual Joice quer guardar
+509	story/favores/09_foto_joice.rpy:100	Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar.
+510	story/favores/09_foto_joice.rpy:100	Pedir uma última revisão em conjunto
+511	story/favores/09_foto_joice.rpy:100	Joice revê as duas. A escolha continua sendo dela.
+512	story/favores/09_foto_joice.rpy:100	Perguntar se prefere ficar só com o passeio
+513	story/favores/09_foto_joice.rpy:100	Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual.
+514	story/favores/09_foto_joice.rpy:100	Prévia privada · nada enviado ou publicado
+515	story/favores/09_foto_joice.rpy:108	Confirmar o descarte das duas
+516	story/favores/09_foto_joice.rpy:112	Deixar a decisão para outro momento
+517	story/favores/09_foto_joice.rpy:129	Vou guardar uma só pra mim
+518	story/favores/09_foto_joice.rpy:132	O álbum tá cheio? Não apaga nada por minha causa. Eu guardo a minha.
+519	story/favores/09_foto_joice.rpy:133	Entregar sem guardar cópia
+520	story/favores/09_foto_joice.rpy:138	Tá. Só entre a gente, hein?
+521	story/favores/09_foto_joice.rpy:143	{i}[NOME_JOICE] tira as sandálias e desce para a areia. Você vai atrás.{/i}
+522	story/favores/09_foto_joice.rpy:150	Por enquanto eu deixei a moldura vazia. Das fotos eu não gostei muito, não. Mas do passeio eu gostei, viu? Esse valeu!
+523	story/favores/09_foto_joice.rpy:168	Aceitar a moldura com impressão privada autorizada
+524	story/favores/09_foto_joice.rpy:173	Preferir o bilhete
+525	story/favores/09_foto_joice.rpy:176	Então vai o bilhete. A moldura fica comigo.
+526	story/favores/09_foto_joice.rpy:177	Agradecer e recusar o presente
+527	story/favores/09_foto_joice.rpy:181	Joice oferece um bilhete: ‘Obrigada pela tarde. Gostei de não precisar mostrar trabalho.’ Não há retrato anexado.
+528	story/favores/09_foto_joice.rpy:197	Quero deixar na mesa do quarto
+529	story/favores/09_foto_joice.rpy:200	{i}A mesa está cheia. Você conserva o presente na mochila por enquanto.{/i}
+530	story/favores/09_foto_joice.rpy:201	Vou conservar na mochila por enquanto
+531	story/favores/09_foto_joice.rpy:216	E aí, vai no susto ou vai enquadrar com calma?
+532	story/favores/09_foto_joice.rpy:217	No susto. Tiro duas e a gente vê
+533	story/favores/09_foto_joice.rpy:218	No susto é bom. Não dá tempo de eu fazer pose.
+534	story/favores/09_foto_joice.rpy:221	Com calma. Deixa eu enquadrar
+535	story/favores/09_foto_joice.rpy:223	Tá. Só não me avisa a hora, senão eu lembro das mãos.
+536	story/favores/09_foto_joice.rpy:231	E o homem ainda pediu desculpa pro pão! Baixinho, mas pediu.
+537	story/favores/09_foto_joice.rpy:235	{i}Ela olha para longe e esquece do celular por um instante.{/i}
+538	story/favores/09_foto_joice.rpy:239	Desistiu? Então vai no susto mesmo, que é como eu saio melhor.
+539	story/favores/09_foto_joice.rpy:246	Ué, cadê a minha cara? Ficou bonito, mas o retrato era meu.
+540	story/favores/09_foto_joice.rpy:247	Vou tirar outra
+541	story/favores/09_foto_joice.rpy:249	Vai. Eu continuo aqui, inteira.
+542	story/favores/09_foto_joice.rpy:251	Melhor ir no susto
+543	story/favores/09_foto_joice.rpy:254	Vai no susto. É como eu saio melhor.
+544	story/favores/09_foto_joice.rpy:257	Pera, em preto e branco eu olho logo pra minha cara. Gostei.
+545	story/favores/09_foto_joice.rpy:259	Olha a minha cara! Eu ainda tava torcendo pelo pão.
+546	story/favores/09_foto_joice.rpy:261	Eu nem percebi que era agora. Olha como eu tava bem.
+547	story/favores/09_foto_joice.rpy:265	Essa fica?
+548	story/favores/09_foto_joice.rpy:267	Fica. Dessa vez eu até esqueci das mãos.
+549	story/favores/09_foto_joice.rpy:268	Quero tentar mais uma
+550	story/favores/09_foto_joice.rpy:271	Mais uma. Só mais uma, hein? Depois eu começo a fazer pose.
+551	story/favores/09_foto_joice.rpy:308	{i}Um gato preto gira uma orelha, ainda deitado. Vocês reduzem o passo.{/i}
+552	story/favores/09_foto_joice.rpy:314	Observar do banco
+553	story/favores/09_foto_joice.rpy:315	{i}Vocês sentam a uma distância confortável. O gato continua com seu próprio horário.{/i}
+554	story/favores/09_foto_joice.rpy:316	Perguntar se ele costuma se aproximar
+555	story/favores/09_foto_joice.rpy:318	Seguir o caminho sem se aproximar
+556	story/favores/09_foto_joice.rpy:333	Levar a tigela até a pessoa responsável
+557	story/favores/09_foto_joice.rpy:334	Responsável pelo jardim
+558	story/favores/09_foto_joice.rpy:336	{i}Vocês entregam a tigela vazia à pessoa responsável. Ela confirma o lugar e a põe junto do ponto de água.{/i}
+559	story/favores/09_foto_joice.rpy:341	Preferir só acompanhar Joice
+560	story/favores/09_foto_joice.rpy:353	Pensar num nome ou rever o apelido
+561	story/favores/09_foto_joice.rpy:355	Só ficar um pouco aqui
+562	story/favores/09_foto_joice.rpy:356	{i}O banco, a sombra e a companhia bastam por enquanto.{/i}
+563	story/favores/09_foto_joice.rpy:364	Nori
+564	story/favores/09_foto_joice.rpy:368	Eclipse
+565	story/favores/09_foto_joice.rpy:370	Propor outro apelido
+566	story/favores/09_foto_joice.rpy:371	Um apelido para combinar com Joice (até 24 caracteres):
+567	story/favores/09_foto_joice.rpy:372	Deixar como está por enquanto
+568	story/favores/09_foto_joice.rpy:377	Vamos chamar de [fh_nome!q] entre a gente?
+569	story/favores/09_foto_joice.rpy:379	Confirmar este apelido
+570	story/favores/09_foto_joice.rpy:383	Cancelar e manter o nome anterior
+571	story/favores/10_portfolio.rpy:13	{i}No corredor da Galeria Estação, o ventilador faz a ponta do cartaz bater no expositor.{/i}
+572	story/favores/10_portfolio.rpy:14	{i}[NOME_FAVOR_NARA], ilustradora, está meio escondida atrás da própria banca, com um caderno dobrado na mão e tinta violeta na unha.{/i}
+573	story/favores/10_portfolio.rpy:21	{i}Ela abre uma página com a sombra de um varal atravessando uma janela.{/i}
+574	story/favores/10_portfolio.rpy:23	Eu também faço essas historinhas aqui. Só que eu falo tão baixinho quando mostro... Olha o cantinho que eu dei pra elas na página! Me ajuda uns quarenta e cinco minutos? Depois eu fecho a banca.
+575	story/favores/10_portfolio.rpy:31	Três trabalhos autorizados
+576	story/favores/10_portfolio.rpy:31	Arara
+577	story/favores/10_portfolio.rpy:31	Encomenda com reprodução autorizada. Diagonal larga, cores fortes.
+578	story/favores/10_portfolio.rpy:31	Janela às seis
+579	story/favores/10_portfolio.rpy:31	Do zine As casas acordadas. A vizinha recolhia a roupa quando a sombra chegava ao chão.
+580	story/favores/10_portfolio.rpy:31	Duas tentativas
+581	story/favores/10_portfolio.rpy:31	Uma impressão desalinhada e outra mais precisa. Nara gosta de conservar as duas.
+582	story/favores/10_portfolio.rpy:31	Limite da amostra
+583	story/favores/10_portfolio.rpy:31	Capa e uma ou duas páginas. A última página fica no caderno completo apresentado por Nara.
+584	story/favores/10_portfolio.rpy:31	Ilustrações e texto: Nara
+585	story/favores/10_portfolio.rpy:35	Eu gosto da arara. Só queria que vissem os outros desenhos também.
+586	story/favores/10_portfolio.rpy:39	Abertura da vitrine
+587	story/favores/10_portfolio.rpy:39	O que a primeira imagem promete
+588	story/favores/10_portfolio.rpy:39	A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação.
+589	story/favores/10_portfolio.rpy:39	Abrir pela janela e organizar por tema
+590	story/favores/10_portfolio.rpy:39	Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.
+591	story/favores/10_portfolio.rpy:39	Abrir pelas impressões e organizar por processo
+592	story/favores/10_portfolio.rpy:39	Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara.
+593	story/favores/10_portfolio.rpy:39	Ainda não foi publicado
+594	story/favores/10_portfolio.rpy:47	Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.
+595	story/favores/10_portfolio.rpy:51	Amostra com capa e uma página
+596	story/favores/10_portfolio.rpy:54	Amostra com capa e duas páginas
+597	story/favores/10_portfolio.rpy:58	Legenda autorizada: Às seis, a sombra recolhe a roupa
+598	story/favores/10_portfolio.rpy:61	Legenda: Janela às seis — do zine As casas acordadas
+599	story/favores/10_portfolio.rpy:68	A primeira imagem passa a ser a janela às seis; a arara entra depois, em Encomendas. A página seguinte continua a mesma conversa.
+600	story/favores/10_portfolio.rpy:70	A primeira imagem passa a ser o par de impressões, sem antes e depois. A história pequena vem em seguida e a arara aparece como outro uso da técnica.
+601	story/favores/10_portfolio.rpy:72	Capa e uma página. A história continua no caderno inteiro.
+602	story/favores/10_portfolio.rpy:74	Capa e duas páginas. O final continua com Nara.
+603	story/favores/10_portfolio.rpy:76	‘Às seis, a sombra recolhe a roupa’. A frase é de Nara; quem lê entra pela cena, sem saber de onde ela veio.
+604	story/favores/10_portfolio.rpy:78	‘Janela às seis — do zine As casas acordadas’. Quem lê já sabe que existe um zine inteiro.
+605	story/favores/10_portfolio.rpy:79	Placa para Nara aprovar
+606	story/favores/10_portfolio.rpy:79	O que a revisão mudou
+607	story/favores/10_portfolio.rpy:79	Amostra
+608	story/favores/10_portfolio.rpy:79	Ilustrações e texto: Nara; revisão feita com você.
+609	story/favores/10_portfolio.rpy:79	Prévia local · só vale depois da aprovação de Nara · nada publicado
+610	story/favores/10_portfolio.rpy:82	Rever com Nara e entregar esta versão
+611	story/favores/10_portfolio.rpy:88	Guardar só o rascunho por enquanto
+612	story/favores/10_portfolio.rpy:117	Acrescentar História em sequência à apresentação
+613	story/favores/10_portfolio.rpy:120	Manter a legenda aprovada
+614	story/favores/10_portfolio.rpy:122	Deixo do jeito que a gente leu junto.
+615	story/favores/10_portfolio.rpy:124	Esse aqui é seu! Pode levar o zine inteiro. Eu sei que a gente combinou de mostrar só um pedaço na página, mas esse eu tô te dando!
+616	story/favores/10_portfolio.rpy:126	Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública.
+617	story/favores/10_portfolio.rpy:127	Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela.
+618	story/favores/10_portfolio.rpy:134	Separei uma folha pra você. Primeiro encosta uma ponta na outra, bem de leve. Se apertar agora, a dobra já fica marcada.
+619	story/favores/10_portfolio.rpy:137	Experimentar uma dobra e comparar as páginas
+620	story/favores/10_portfolio.rpy:139	{i}Você dobra a folha. A margem interna diminui; Nara pede que abra antes de marcar o corte.{/i}
+621	story/favores/10_portfolio.rpy:141	Perguntar se pode mostrar uma interface já disponível
+622	story/favores/10_portfolio.rpy:150	Conversa na mesa de artistas
+623	story/favores/10_portfolio.rpy:150	Demonstração com dados fictícios ou omitidos. Nara participa por escolha própria.
+624	story/favores/10_portfolio.rpy:150	Primeiro olhar
+625	story/favores/10_portfolio.rpy:150	Ela procura a ação principal antes dos detalhes e pergunta o que acontece depois.
+626	story/favores/10_portfolio.rpy:150	Observação desta conversa; não aprova o projeto
+627	story/favores/11_catalogo.rpy:17	{i}No balcão da Galeria Estação, o telefone toca. [NOME_FAVOR_SERGIO], que conserta e vende peças usadas, tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}
+628	story/favores/11_catalogo.rpy:23	{i}Ele desliga, ofendido em nome da luminária.{/i}
+629	story/favores/11_catalogo.rpy:27	Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea! Também, olha a página... Até parece que eu tenho duas!
+630	story/favores/11_catalogo.rpy:37	Três objetos, três condições
+631	story/favores/11_catalogo.rpy:37	Luminária verde
+632	story/favores/11_catalogo.rpy:37	Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.
+633	story/favores/11_catalogo.rpy:37	Disponível para consulta. Fecho reparado e risco visível na tampa.
+634	story/favores/11_catalogo.rpy:37	Vaso azul
+635	story/favores/11_catalogo.rpy:37	Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque.
+636	story/favores/11_catalogo.rpy:37	Informações confirmadas por Sérgio
+637	story/favores/11_catalogo.rpy:40	Duas maneiras de abrir a loja
+638	story/favores/11_catalogo.rpy:40	Ações reais
+639	story/favores/11_catalogo.rpy:40	Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo.
+640	story/favores/11_catalogo.rpy:40	Abrir pelo que pode ser consultado agora
+641	story/favores/11_catalogo.rpy:40	Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.
+642	story/favores/11_catalogo.rpy:40	Manter peças e histórias com estados ao lado
+643	story/favores/11_catalogo.rpy:40	Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue.
+644	story/favores/11_catalogo.rpy:40	Página local · sem checkout nem publicação
+645	story/favores/11_catalogo.rpy:51	Conferir uma lista curta no começo do expediente
+646	story/favores/11_catalogo.rpy:54	Atualizar o cartão quando a peça mudar de estado
+647	story/favores/11_catalogo.rpy:62	Conferir estados e entregar a revisão a Sérgio
+648	story/favores/11_catalogo.rpy:63	{i}Vocês conferem reserva, risco e peça entregue. Sérgio lê as três ações como se atendesse ao telefone e aprova.{/i}
+649	story/favores/11_catalogo.rpy:66	Guardar apenas o rascunho
+650	story/favores/11_catalogo.rpy:75	{i}A luminária saiu do balcão. Sérgio tenta limpar a espiral de poeira com a manga, percebe e busca um pano.{/i}
+651	story/favores/11_catalogo.rpy:88	Risquei a linha antes de abrir a loja. O telefone tocou bem na hora, mas dessa vez eu não me distraí.
+652	story/favores/11_catalogo.rpy:95	{i}Na caixa, a descrição nova diz ‘risco pequeno’. Você pergunta: pequeno quanto?{/i}
+653	story/favores/11_catalogo.rpy:97	Ih, fui eu que escrevi ‘pequeno’. Tô fazendo propaganda de novo, né?
+654	story/favores/11_catalogo.rpy:102	Usar Risco visível na tampa; ver foto
+655	story/favores/11_catalogo.rpy:104	Assim a pessoa já chega sabendo do risco.
+656	story/favores/11_catalogo.rpy:105	Pedir foto mais próxima antes de mudar
+657	story/favores/11_catalogo.rpy:111	Sérgio oferece uma folha dobrada com esta versão e notas de reparo. O papel conserva a data da revisão; não se atualiza sozinho.
+658	story/favores/11_catalogo.rpy:112	Ele oferece trinta minutos na bancada de pequenos reparos, com ferramentas do local e acompanhamento dele.
+659	story/favores/11_catalogo.rpy:121	{i}Você segura a peça enquanto ele mostra o limite de abertura. No primeiro teste, a borda raspa; vocês soltam, alinham e testam outra vez.{/i}
+660	story/favores/11_catalogo.rpy:123	Comparar a abertura antes e depois
+661	story/favores/11_catalogo.rpy:126	Anotar o que precisou ser alinhado
+662	story/favores/11_catalogo.rpy:128	Anota a borda de cima. É sempre ela, e eu sempre começo pela de baixo.
+663	story/favores/11_catalogo_paginas.rpy:7	Reservada até sexta
+664	story/favores/11_catalogo_paginas.rpy:7	Fio trocado por Rosa. Cúpula original, com marca.
+665	story/favores/11_catalogo_paginas.rpy:7	Perguntar sobre a reserva
+666	story/favores/11_catalogo_paginas.rpy:7	Disponível para consulta
+667	story/favores/11_catalogo_paginas.rpy:7	Fecho reparado. Risco visível na tampa.
+668	story/favores/11_catalogo_paginas.rpy:7	Perguntar sobre a peça
+669	story/favores/11_catalogo_paginas.rpy:7	Exemplo já entregue
+670	story/favores/11_catalogo_paginas.rpy:7	A foto mostra um reparo feito, não uma peça em estoque.
+671	story/favores/11_catalogo_paginas.rpy:7	Conhecer o reparo
+672	story/favores/11_catalogo_paginas.rpy:18	A · Pelo que dá para consultar agora
+673	story/favores/11_catalogo_paginas.rpy:18	B · Peças e histórias juntas
+674	story/favores/11_catalogo_paginas.rpy:21	Oi, a luminária verde ainda está aí?
+675	story/favores/11_catalogo_paginas.rpy:21	Resposta aqui · 2º bloco
+676	story/favores/11_catalogo_paginas.rpy:21	[NOME_FAVOR_SERGIO]: Achou em dois passos. Não viu a história do fio.
+677	story/favores/11_catalogo_paginas.rpy:21	Resposta aqui · 1ª tela
+678	story/favores/11_catalogo_paginas.rpy:21	[NOME_FAVOR_SERGIO]: Leu a história antes. Chegou no ‘reservada’ do mesmo jeito.
+679	story/favores/11_catalogo_paginas.rpy:21	E aquele vaso azul da foto, vocês vendem?
+680	story/favores/11_catalogo_paginas.rpy:21	Resposta aqui · 3º bloco
+681	story/favores/11_catalogo_paginas.rpy:21	[NOME_FAVOR_SERGIO]: Está no arquivo de reparos. Ninguém confunde com estoque.
+682	story/favores/11_catalogo_paginas.rpy:21	[NOME_FAVOR_SERGIO]: ‘Já entregue’ no próprio cartão, junto do reparo.
+683	story/favores/11_catalogo_paginas.rpy:168	Loja de [NOME_FAVOR_SERGIO] · Galeria Estação
+684	story/favores/11_catalogo_paginas.rpy:169	Consultas por telefone ou no balcão
+685	story/favores/11_catalogo_paginas.rpy:174	Para consultar agora
+686	story/favores/11_catalogo_paginas.rpy:177	Reservados
+687	story/favores/11_catalogo_paginas.rpy:178	Arquivo de reparos
+688	story/favores/11_catalogo_paginas.rpy:180	Peças únicas, cada uma com a sua história
+689	story/favores/11_catalogo_paginas.rpy:198	Atender a ligação de teste
+690	story/favores/11_catalogo_paginas.rpy:198	Outra ligação
+691	story/favores/11_catalogo_paginas.rpy:198	Desligar
+692	story/favores/11_catalogo_paginas.rpy:234	Escolhida · ainda não confirmada
+693	story/favores/11_catalogo_paginas.rpy:260	Escolhida · confirme abaixo
+694	story/favores/11_catalogo_paginas.rpy:260	Escolher esta abertura
+695	story/favores/11_catalogo_paginas.rpy:268	Ver a outra página
+696	story/favores/11_catalogo_paginas.rpy:274	Voltar às duas páginas
+697	story/favores/11_catalogo_paginas.rpy:287	Ensaio sem efeito: uma pessoa fictícia liga e as páginas mostram onde ela acha a resposta.
+698	story/favores/11_catalogo_paginas.rpy:290	O telefone toca. “%s”
+699	story/favores/11_catalogo_paginas.rpy:292	Abra uma página para ler de perto. Ao carregar um save, escolha novamente.
+700	story/favores/11_catalogo_paginas.rpy:296	Página inicial: %s
+701	story/favores/11_catalogo_paginas.rpy:296	Página inicial: nenhuma escolhida
+702	story/favores/11_catalogo_paginas.rpy:302	Confirmar esta abertura
+703	story/favores/12_academia.rpy:21	{i}Na recepção da academia Passo Livre, Antônio, que conduz o grupo da turma aberta, muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}
+704	story/favores/12_academia.rpy:29	{i}No quadro: ‘Quarta, 16h — turma aberta’. Na mesa: ‘Conversar com Antônio para confirmar’.{/i}
+705	story/favores/12_academia.rpy:37	Entrar sem adivinhar
+706	story/favores/12_academia.rpy:37	Quadro
+707	story/favores/12_academia.rpy:37	Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.
+708	story/favores/12_academia.rpy:37	Caminho observado
+709	story/favores/12_academia.rpy:37	Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.
+710	story/favores/12_academia.rpy:37	Cartão de resposta
+711	story/favores/12_academia.rpy:37	Recebido significa lido. Confirmado significa que Antônio combinou a visita. Uma palavra não substitui a outra.
+712	story/favores/12_academia.rpy:37	Passo Livre · recepção
+713	story/favores/12_academia.rpy:45	Como pedir a primeira visita
+714	story/favores/12_academia.rpy:45	Horários demonstrativos
+715	story/favores/12_academia.rpy:45	Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga.
+716	story/favores/12_academia.rpy:45	Mostrar horários e contato
+717	story/favores/12_academia.rpy:45	Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.
+718	story/favores/12_academia.rpy:45	Permitir pedido com confirmação posterior
+719	story/favores/12_academia.rpy:45	Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários.
+720	story/favores/12_academia.rpy:45	Simulação local · sem envio ou dados de saúde
+721	story/favores/12_academia.rpy:47	Pode deixar, a gente vê isso outro dia. Por enquanto eu deixo o mural como tá.
+722	story/favores/12_academia.rpy:54	Vão me perguntar mais, eu sei. Mas já pensou ter que dizer aqui na porta que a vaga que eu prometi não tem mais?
+723	story/favores/12_academia.rpy:56	Destacar o caminho até a recepção
+724	story/favores/12_academia.rpy:59	Destacar o que perguntar antes de vir
+725	story/favores/12_academia.rpy:62	Conferência de chegada
+726	story/favores/12_academia.rpy:62	Quadro e página
+727	story/favores/12_academia.rpy:62	Recebe novas pessoas mediante confirmação.
+728	story/favores/12_academia.rpy:62	Leitura ampliada
+729	story/favores/12_academia.rpy:62	Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.
+730	story/favores/12_academia.rpy:62	Estado da demonstração
+731	story/favores/12_academia.rpy:62	Pedido registrado não vira vaga. Nenhum participante real foi inscrito.
+732	story/favores/12_academia.rpy:62	Conferir a página com o quadro
+733	story/favores/12_academia.rpy:62	Os dois mostram a mesma condição. Antônio aprova a revisão.
+734	story/favores/12_academia.rpy:62	Demonstração sem inscrição real
+735	story/favores/12_academia.rpy:73	Antônio oferece o cartão do grupo, ainda sem carimbo. Possuir o papel não confirma vaga nem presença.
+736	story/favores/12_academia.rpy:78	{i}Antônio está sentado no banco com um pote e uma colher pequena demais. Levanta o pote como cumprimento.{/i}
+737	story/favores/12_academia.rpy:95	Teria
+738	story/favores/12_academia.rpy:96	Ah, então você ia procurar isso na página também. Ainda bem que a gente pôs lá.
+739	story/favores/12_academia.rpy:97	Eu ia aparecer sem avisar
+740	story/favores/12_academia.rpy:104	Antônio oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício.
+741	story/favores/12_academia.rpy:112	{i}No estúdio, o grupo arruma o espaço para a turma. Antônio vem receber você.{/i}
+742	story/favores/12_academia.rpy:116	Observar como organizam o espaço
+743	story/favores/12_academia.rpy:118	{i}Você acompanha a montagem sem bloquear a circulação. O grupo explica onde deixa os apoios.{/i}
+744	story/favores/12_academia.rpy:120	Participar da conversa de apresentação
+745	story/favores/12_academia.rpy:122	{i}Cada pessoa conta o que quis combinar antes de vir. Você se apresenta sem precisar relatar informações de saúde.{/i}
+746	story/favores/13_voluntariado.rpy:14	{i}Pela janela da sala comunitária do Centro Pontes, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue.{/i}
+747	story/favores/13_voluntariado.rpy:16	{i}Aline, que organiza as oficinas, prende uma faixa com o cotovelo.{/i}
+748	story/favores/13_voluntariado.rpy:22	{i}Duas oficinas, dois horários sobrepostos na faixa.{/i}
+749	story/favores/13_voluntariado.rpy:31	Quem cabe no papel
+750	story/favores/13_voluntariado.rpy:31	Aline · confirmado
+751	story/favores/13_voluntariado.rpy:31	Manhã, oficina de cadernos e organização. Precisa sair às 12h.
+752	story/favores/13_voluntariado.rpy:31	Rosa · confirmado
+753	story/favores/13_voluntariado.rpy:31	10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.
+754	story/favores/13_voluntariado.rpy:31	Davi · aguardando resposta
+755	story/favores/13_voluntariado.rpy:31	Chega às 14h; ainda não confirmou se fica até 16h.
+756	story/favores/13_voluntariado.rpy:31	Pessoa extra
+757	story/favores/13_voluntariado.rpy:31	Cartão vazio. Não representa alguém confirmado.
+758	story/favores/13_voluntariado.rpy:31	Disponibilidades fictícias · Janela Aberta
+759	story/favores/13_voluntariado.rpy:37	{i}Ela retira a fita do cartão vazio e o vira para usar como rascunho.{/i}
+760	story/favores/13_voluntariado.rpy:41	O sábado possível
+761	story/favores/13_voluntariado.rpy:41	O que Aline quer preservar
+762	story/favores/13_voluntariado.rpy:41	Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia.
+763	story/favores/13_voluntariado.rpy:41	Manhã confirmada e tarde explicitamente pendente
+764	story/favores/13_voluntariado.rpy:41	Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.
+765	story/favores/13_voluntariado.rpy:41	Uma oficina menor pela manhã
+766	story/favores/13_voluntariado.rpy:41	Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário.
+767	story/favores/13_voluntariado.rpy:41	Calendário revisado, ainda não oficina realizada
+768	story/favores/13_voluntariado.rpy:49	{i}No celular de Aline chega a resposta de Rosa: apoio de montagem e recolhimento, como combinado.{/i}
+769	story/favores/13_voluntariado.rpy:54	Uma mesa comprida, ferramentas no centro
+770	story/favores/13_voluntariado.rpy:57	Duas mesas menores, materiais divididos
+771	story/favores/13_voluntariado.rpy:59	Duas, então. Eu fico no meio e finjo que é estratégia.
+772	story/favores/13_voluntariado.rpy:62	Entregar o calendário revisado a Aline
+773	story/favores/13_voluntariado.rpy:67	Deixar como rascunho, sem substituir o aviso
+774	story/favores/13_voluntariado.rpy:74	{i}Depois do sábado, há aparas numa caixa e um caderno amarelo sobre a mesa. Você veio saber como foi.{/i}
+775	story/favores/13_voluntariado.rpy:80	A gente terminou os cadernos e guardou o material com a Rosa. Os carimbos nem saíram da caixa. Falta combinar a próxima data.
+776	story/favores/13_voluntariado.rpy:86	{i}Aline cola o aviso novo no mural, por cima do antigo.{/i}
+777	story/favores/13_voluntariado.rpy:89	Mural do sábado
+778	story/favores/13_voluntariado.rpy:89	Manhã · realizada
+779	story/favores/13_voluntariado.rpy:89	Cadernos, das 10h às 12h, com Aline e Rosa. Às 12h a sala já estava arrumada.
+780	story/favores/13_voluntariado.rpy:89	Tarde · adiada
+781	story/favores/13_voluntariado.rpy:89	Carimbos, 14h–16h, não aconteceram: Davi avisou antes que não ficaria. Sem data nova, e ninguém cobriu o turno.
+782	story/favores/13_voluntariado.rpy:89	Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve.
+783	story/favores/13_voluntariado.rpy:89	Aviso afixado depois do sábado
+784	story/favores/13_voluntariado.rpy:91	Tarde · sem data
+785	story/favores/13_voluntariado.rpy:91	Os carimbos ficaram na caixa. A próxima data ainda está por combinar.
+786	story/favores/13_voluntariado.rpy:103	Guardar foto consentida da mesa vazia e do caderno
+787	story/favores/13_voluntariado.rpy:106	Guardar só uma anotação do relato
+788	story/favores/13_voluntariado.rpy:111	Anota a parte da cola! Tinha duas mesas e eu fiz mais viagem que os potes.
+789	story/favores/13_voluntariado.rpy:114	Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair.
+790	story/favores/13_voluntariado.rpy:132	{i}Aline separa papel e cola para este caderno. Você compara a dobra antes de colar; uma borda fica ligeiramente torta.{/i}
+791	story/favores/13_voluntariado.rpy:136	Reforçar a dobra antes de encerrar
+792	story/favores/13_voluntariado.rpy:138	Segura uns dez segundos. O meu eu soltei no cinco.
+793	story/favores/13_voluntariado.rpy:139	Manter a marca e terminar o caderno
+794	story/favores/13_voluntariado.rpy:144	{i}Você recolhe as aparas e devolve a chave. Ela volta ao gancho, e o caderno feito fica com você.{/i}
+795	story/favores/14_animais.rpy:35	{i}No plantão do Pátio Animal, Bento endireita os folhetos. Pingo, seu cão caramelo, dorme fora da passagem. Uma orelha se mexe quando a cadeira range.{/i}
+796	story/favores/14_animais.rpy:45	Tu tem uns quarenta e cinco minutos pra fortalecer aqui? Eu queria que a pessoa lesse e ficasse com vontade de conhecer a Jujuba. E de perguntar mais sobre ela também.
+797	story/favores/14_animais.rpy:50	Jujuba fora da pose
+798	story/favores/14_animais.rpy:50	Uma observação
+799	story/favores/14_animais.rpy:50	Gosta de buscar a bola em alguns momentos com pessoas conhecidas.
+800	story/favores/14_animais.rpy:50	Aproximação
+801	story/favores/14_animais.rpy:50	Demora a se aproximar de pessoas novas. A foto foi feita por alguém que ela já conhece.
+802	story/favores/14_animais.rpy:50	Pergunta aberta
+803	story/favores/14_animais.rpy:50	Convivência com outros animais ainda precisa ser conversada e avaliada pela equipe.
+804	story/favores/14_animais.rpy:50	Como conhecer
+805	story/favores/14_animais.rpy:50	Conversar com Bento no plantão e combinar um encontro acompanhado. Endereço de acolhimento e dados de interessados não aparecem.
+806	story/favores/14_animais.rpy:50	Notas revisadas pela equipe · não são garantia para qualquer casa
+807	story/favores/14_animais.rpy:52	{i}Pingo estica a pata. Bento recua a cadeira para deixar espaço e só então continua.{/i}
+808	story/favores/14_animais.rpy:58	Apresentar sem apertar o passo
+809	story/favores/14_animais.rpy:58	Informações que permanecem visíveis
+810	story/favores/14_animais.rpy:58	Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado.
+811	story/favores/14_animais.rpy:58	Começar por um pouco do dia de Jujuba
+812	story/favores/14_animais.rpy:58	Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.
+813	story/favores/14_animais.rpy:58	Começar pelo convite a um encontro acompanhado
+814	story/favores/14_animais.rpy:58	Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais.
+815	story/favores/14_animais.rpy:58	Página local · sem envio, cobrança ou adoção
+816	story/favores/14_animais.rpy:60	Sem pressa. Os cartões ficam aqui até a gente decidir.
+817	story/favores/14_animais.rpy:69	Jujuba espera a bola com uma pessoa conhecida
+818	story/favores/14_animais.rpy:75	Revisão com Bento
+819	story/favores/14_animais.rpy:75	Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.
+820	story/favores/14_animais.rpy:75	Ainda precisamos conversar
+821	story/favores/14_animais.rpy:75	Convivência com outros animais permanece em aberto.
+822	story/favores/14_animais.rpy:75	Onde Jujuba está
+823	story/favores/14_animais.rpy:75	Em lar temporário, com alguém da equipe, até aparecer um lar que combine. Esta apresentação não muda isso.
+824	story/favores/14_animais.rpy:75	Próxima ação
+825	story/favores/14_animais.rpy:75	Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada.
+826	story/favores/14_animais.rpy:75	Conferir os cartões com Bento
+827	story/favores/14_animais.rpy:75	Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele.
+828	story/favores/14_animais.rpy:75	Aprovação da apresentação, não decisão sobre o animal
+829	story/favores/14_animais.rpy:87	Deixar Pingo descansar
+830	story/favores/14_animais.rpy:90	Perguntar se a tigela deve ficar mais perto
+831	story/favores/14_animais.rpy:93	Pedir uma foto, sem chamar ou mover Pingo
+832	story/favores/14_animais.rpy:96	Guardar a foto consentida enquanto ele continua deitado
+833	story/favores/14_animais.rpy:98	Desistir da foto e só observar
+834	story/favores/14_animais.rpy:113	Do que ela tem medo
+835	story/favores/14_animais.rpy:115	Como ela brinca
+836	story/favores/14_animais.rpy:117	Se ela gosta de gente nova
+837	story/favores/14_animais.rpy:125	Eu guardando tudo na correria e o Pingo apagadão ali, ó... Nem pra abrir um olho!
+838	story/favores/14_animais.rpy:132	{i}Bento deixa os papéis que insistem em abrir e puxa uma cadeira.{/i}
+839	story/favores/14_animais.rpy:137	Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas.
+840	story/favores/14_animais.rpy:138	Ele pode combinar um passeio de vinte minutos com Pingo. Bento segura a guia; o cão precisa querer sair. É independente de conhecer Jujuba.
+841	story/favores/14_animais.rpy:143	{i}Pingo vê a guia na mão de Bento e já vai para a porta.{/i}
+842	story/favores/14_animais.rpy:145	Caminhar junto, deixando Bento segurar a guia
+843	story/favores/14_animais.rpy:147	{i}Pingo para no mesmo canto duas vezes. Bento espera antes de seguir.{/i}
+844	story/favores/14_animais.rpy:149	Observar um pequeno trecho e voltar mais cedo
+845	story/favores/14_animais.rpy:151	{i}Você acompanha o primeiro trecho e combina a volta. Bento mantém a guia e o ritmo de Pingo.{/i}
+846	story/favores/14_animais.rpy:153	Preferir conversar no banco
+847	story/favores/14_animais.rpy:171	Anotar o pequeno percurso no caderno recebido
+848	story/favores/14_animais.rpy:173	Guardar só a conversa
+849	story/favores/15_epilogo.rpy:23	{i}Antes de fechar a semana, você relembra o que fez fora do estágio.{/i}
+850	story/favores/15_epilogo.rpy:40	{i}Numa mensagem, [NOME_JOICE] conta que [fh_nome!q] apareceu no jardim. O mesmo vaso, a mesma sombra; o apelido continua sendo de vocês.{/i}
+851	story/favores/15_epilogo.rpy:42	{i}[NOME_JOICE] conta que o gato voltou ao jardim. Ele continua podendo aparecer sem que vocês tenham resolvido um apelido.{/i}
+852	story/favores/15_epilogo.rpy:44	{i}Ela acrescenta que a tigela ficou no ponto de água combinado com quem cuida dele.{/i}
+853	story/favores/16_campeonato.rpy:40	{i}No abrigo do Aterro, Tomás, Danilo e Renato, que organizam uma copa amadora entre amigos, se juntam à mesa lateral.{/i}
+854	story/favores/16_campeonato.rpy:41	{i}Tomás vira a prancheta contra o vento. A outra ponta da folha levanta. Danilo segura o papel com a própria garrafa.{/i}
+855	story/favores/16_campeonato.rpy:59	{i}Renato vira o notebook. ‘Copa do Aterro — quatro times’. Um botão diz ‘Garantir vaga’. A lista tem cinco pedidos.{/i}
+856	story/favores/16_campeonato.rpy:60	{i}Você comenta que o botão promete bastante para um campo só.{/i}
+857	story/favores/16_campeonato.rpy:68	Ajudo. Futebol eu acompanho melhor pela tabela.
+858	story/favores/16_campeonato.rpy:75	Não consigo assumir esse trabalho.
+859	story/favores/16_campeonato.rpy:81	{i}Você diz que ainda dá para só segurar o papel.{/i}
+860	story/favores/16_campeonato.rpy:84	Um regulamento que cabe na tela
+861	story/favores/16_campeonato.rpy:84	Acordo desta copa
+862	story/favores/16_campeonato.rpy:84	Dados inventados para testar; sem cadastro de pessoas reais
+863	story/favores/16_campeonato.rpy:86	{i}Você sugere decidir a regra antes de olhar o quinto pedido.{/i}
+864	story/favores/16_campeonato.rpy:90	Ordem dos pedidos completos, com comprovante de recebimento.
+865	story/favores/16_campeonato.rpy:93	{i}Você lembra que o pedido em papel também precisa de comprovante.{/i}
+866	story/favores/16_campeonato.rpy:101	Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação.
+867	story/favores/16_campeonato.rpy:102	Ficou brabo! A gente recebe o pedido, vê o elenco, confere se o time pode jogar naquele dia e aí confirma. Quem apertar ali não vai achar que já tá dentro.
+868	story/favores/16_campeonato.rpy:103	Manter o botão e explicar só no rodapé.
+869	story/favores/16_campeonato.rpy:107	Vamos pôr o limite perto da ação.
+870	story/favores/16_campeonato.rpy:108	{i}Ao lado do botão ‘Enviar pedido’, vocês escrevem: ‘Recebido ainda não é confirmado’.{/i}
+871	story/favores/16_campeonato.rpy:109	Prefiro que vocês revisem esse trecho.
+872	story/favores/16_campeonato.rpy:118	{i}O notebook guarda ‘Acordos da copa — rascunho’. O público ainda vê inscrições em preparação. A conferência fica para outro dia.{/i}
+873	story/favores/16_campeonato.rpy:129	{i}Tomás trouxe a confirmação do espaço. Ao lado do notebook, Renato põe a folha ‘Tentativas de estragar a página’.{/i}
+874	story/favores/16_campeonato.rpy:146	{i}Renato coloca duas tampinhas no mesmo quadrado da folha.{/i}
+875	story/favores/16_campeonato.rpy:147	Duas partidas entram em campo! O gramado pede demissão!
+876	story/favores/16_campeonato.rpy:156	A narração fica.
+877	story/favores/16_campeonato.rpy:158	Eu fico com a sombra do banco.
+878	story/favores/16_campeonato.rpy:160	{i}Ele guarda as tampinhas. O regulamento continua aberto: saldo de gols, gols marcados e, se necessário, sorteio registrado.{/i}
+879	story/favores/16_campeonato.rpy:162	{i}Você concorda: sem regra escrita, a tabela acabaria decidindo pelo nome.{/i}
+880	story/favores/16_campeonato.rpy:172	Regulamento da copa
+881	story/favores/16_campeonato.rpy:172	Acordo dos participantes
+882	story/favores/16_campeonato.rpy:190	Pra testar isso aqui a gente precisa validar os cinco pedidos. Se faltar um, ainda não dá pra escolher os times.
+883	story/favores/16_campeonato.rpy:223	Regra conferida e caso de teste conferido. Inscrição de verdade a gente só abre depois dessa conversa aqui.
+884	story/favores/16_campeonato.rpy:228	{i}A primeira rodada será no sábado. Se alguma coisa precisar mudar, vocês conversam antes da segunda.{/i}
+885	story/favores/16_campeonato.rpy:239	{i}A primeira rodada já passou. Os três vestem as camisas que escolheram para os treinos amadores da copa. Nesta semana, antes do sábado da segunda rodada, Tomás traz a reserva revista do campo.{/i}
+886	story/favores/16_campeonato.rpy:247	Esses dois horários não cabem na reserva do Tomás. Primeiro a gente acerta a folha, depois eu ligo pros quatro.
+887	story/favores/16_campeonato.rpy:249	Mudou a ordem. Vou confirmar de novo com os quatro.
+888	story/favores/16_campeonato.rpy:266	O Renato, que cuida dos avisos
+889	story/favores/16_campeonato.rpy:268	O Danilo, que conhece o goleiro
+890	story/favores/16_campeonato.rpy:270	Eu falo
+891	story/favores/16_campeonato.rpy:279	Pronto, falei com os quatro. Cada um leu os dois horários de volta pra mim. Agora dá pra registrar que receberam.
+892	story/favores/16_campeonato.rpy:291	{i}A primeira tabela continua pública. A proposta fica guardada até o fim desta semana; depois, os três publicam sem você.{/i}
+893	story/favores/16_campeonato.rpy:299	‘Mudou de duas para quatro e meia’ na primeira linha, e o motivo embaixo. Assim eu leio pelo telefone sem procurar legenda.
+894	story/favores/16_campeonato.rpy:311	{i}Renato se afasta por um instante com o telefone.{/i}
+895	story/favores/16_campeonato.rpy:316	Falei com os quatro! Cada um leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que receberam.
+896	story/favores/16_campeonato.rpy:343	{i}O abrigo segue em uso normal. Sem taça ou festa na mesa. Renato desenha uma seta no canto de sua cópia.{/i}
+897	story/favores/16_campeonato.rpy:346	{i}Você diz que pensou que fosse um dos times.{/i}
+898	story/favores/16_campeonato.rpy:363	{i}Você lembra que uma parte eles precisaram terminar.{/i}
+899	story/favores/16_campeonato.rpy:366	{i}Você conta que achou que ia só arrumar uma página.{/i}
+900	story/favores/16_campeonato.rpy:373	Memória da revisão
+901	story/favores/16_campeonato.rpy:373	Consulta disponível depois nos Documentos
+902	story/favores/16_campeonato.rpy:376	Pode usar meu nome escolhido.
+903	story/favores/16_campeonato.rpy:378	Prefiro revisão em conjunto.
+904	story/favores/16_campeonato.rpy:387	Aceitar o cartão.
+905	story/favores/16_campeonato.rpy:391	Guardar na mochila.
+906	story/favores/16_campeonato.rpy:393	Deixar no quarto, se houver espaço.
+907	story/favores/16_campeonato.rpy:398	{i}Sem espaço disponível à vista no quarto, o cartão fica protegido na mochila.{/i}
+908	story/favores/16_campeonato.rpy:399	Vou consultar pelo notebook.
+909	story/favores/16_campeonato.rpy:403	{i}Você diz que quer levar essa ideia de conferir antes de prometer.{/i}
+910	story/favores/16_campeonato.rpy:404	Pô, eu penso logo no cara que sai de casa pra jogar porque eu falei que tinha vaga. Aí ele chega aqui e não tem? Tá maluco!
+911	story/favores/16_campeonato.rpy:424	{i}Não há ninguém na mesa agora. Preso ao quadro, um recado do trio:{/i}
+912	story/favores/16_campeonato.rpy:441	O combinado que tu ajudou a escrever tá valendo, hein? Só que, antes de abrir as inscrições, quem testou foi a gente, nós três. No teu nome ficou o rascunho, e o teste ficou no nosso.
+913	story/favores/16_campeonato.rpy:444	O combinado que você ajudou a escrever tá valendo. Só que, antes de abrir as inscrições, quem testou foi a gente, nós três. O rascunho ficou no seu nome, e o teste, no nosso.
+914	story/favores/16_campeonato.rpy:454	O que tu já revisou tá guardado. Pra continuar, a gente tem que separar um tempo e marcar dentro do prazo, lembra? Só passar aqui pra dar uma olhada não conta.
+915	story/favores/16_campeonato.rpy:456	O que você já revisou tá guardado. Pra continuar, a gente tem que separar um tempo e marcar dentro do prazo. Só passar aqui pra dar uma olhada não conta.
+916	story/favores/17_versoes_joice.rpy:28	{i}[NOME_JOICE] entra com o notebook aberto no braço, como quem equilibra uma bandeja cheia.{/i}
+917	story/favores/17_versoes_joice.rpy:32	Com o mesmo nome. Por cima do original.
+918	story/favores/17_versoes_joice.rpy:33	{i}Na barra da janela, o nome termina em ‘final_agora_vai’.{/i}
+919	story/favores/17_versoes_joice.rpy:37	Tranquilo. Vou fechar sem salvar e respirar antes de apertar mais algum botão.
+920	story/favores/17_versoes_joice.rpy:44	{i}O laboratório didático fica no mesmo prédio. A monitoria deixa vocês usarem uma máquina da bancada.{/i}
+921	story/favores/17_versoes_joice.rpy:54	{i}A nuvem guarda um histórico dos arquivos. Antes de mexer em qualquer coisa, vocês comparam o que ainda existe.{/i}
+922	story/favores/17_versoes_joice.rpy:58	Por onde a gente começa sem piorar?
+923	story/favores/17_versoes_joice.rpy:60	Parar de salvar e baixar a versão de ontem com outro nome
+924	story/favores/17_versoes_joice.rpy:62	Aumentar a imagem até o tamanho que a gráfica pediu
+925	story/favores/17_versoes_joice.rpy:66	{i}Numa cópia de teste, vocês pedem 7016 pontos de largura. O número sobe na hora. O laço continua borrado, só que agora enorme.{/i}
+926	story/favores/17_versoes_joice.rpy:67	O programa inventou o que faltava. E inventou com preguiça.
+927	story/favores/17_versoes_joice.rpy:68	{i}Ampliar só mistura os pontos que sobraram. O detalhe que a redução jogou fora não está mais neles.{/i}
+928	story/favores/17_versoes_joice.rpy:70	Ah, então eu posso aumentar isso aqui o quanto eu quiser que o detalhe não volta. Tenho que achar uma versão que ainda tenha o laço direito!
+929	story/favores/17_versoes_joice.rpy:71	{i}Vocês descartam o teste e voltam ao histórico da pasta.{/i}
+930	story/favores/17_versoes_joice.rpy:72	Copiar a pasta do pen drive por cima e trocar tudo de uma vez
+931	story/favores/17_versoes_joice.rpy:76	{i}Antes de colar, aparece um aviso: 14 arquivos têm o mesmo nome, e 9 deles são mais novos na pasta do que no pen drive.{/i}
+932	story/favores/17_versoes_joice.rpy:79	{i}Ela tira a mão do mouse. Vocês cancelam, e nada é trocado.{/i}
+933	story/favores/17_versoes_joice.rpy:80	E lá o vestido ainda é o antigo. Era uma cópia, só não era a que eu precisava.
+934	story/favores/17_versoes_joice.rpy:81	{i}Fica uma pergunta para cada cópia: de quando ela é, o que tem dentro e o que se perde ao colar por cima.{/i}
+935	story/favores/17_versoes_joice.rpy:84	{i}Com o editor fechado sem salvar, a versão de ontem desce para a pasta como ‘ombro_recuperado’. O arquivo pequeno continua ao lado, com o nome dele.{/i}
+936	story/favores/17_versoes_joice.rpy:90	E a nuvem, então? Conta ou não conta como cópia?
+937	story/favores/17_versoes_joice.rpy:91	{i}Você explica que a sincronização leva tudo, inclusive o engano e o arquivo apagado. O histórico ajuda, mas costuma ter prazo. Por isso muita gente guarda três cópias, em dois tipos de aparelho, com uma delas longe de casa.{/i}
+938	story/favores/17_versoes_joice.rpy:96	Combinar um dia fixo, com lembrete no celular
+939	story/favores/17_versoes_joice.rpy:99	Combinar que toda peça terminada ganha uma cópia
+940	story/favores/17_versoes_joice.rpy:115	{i}No café da esquina, [NOME_JOICE] já escolheu a mesa. Quando vê você, ergue um HD pequeno como quem mostra um brinco novo.{/i}
+941	story/favores/17_versoes_joice.rpy:126	Restaurar um desenho numa pasta separada e abrir em outro computador
+942	story/favores/17_versoes_joice.rpy:128	{i}Você liga o HD no seu notebook e traz um desenho para uma pasta vazia, longe dos originais. Ele abre inteiro, com o laço no lugar.{/i}
+943	story/favores/17_versoes_joice.rpy:129	{i}Quando ela pede o molde do ombro, a pasta dos moldes não aparece.{/i}
+944	story/favores/17_versoes_joice.rpy:131	Confiar no aviso de cópia concluída
+945	story/favores/17_versoes_joice.rpy:135	{i}Vocês procuram no HD. A pasta dos moldes não está lá. O aviso só dizia que o programa tinha terminado, e tinha mesmo.{/i}
+946	story/favores/17_versoes_joice.rpy:136	Ele copiou tudo o que eu marquei. Eu é que marquei pouco.
+947	story/favores/17_versoes_joice.rpy:137	{i}Vocês fazem o teste que faltava: trazem um desenho para uma pasta vazia e abrem em tamanho real no seu notebook.{/i}
+948	story/favores/17_versoes_joice.rpy:138	Contar os arquivos e ver se o número bate
+949	story/favores/17_versoes_joice.rpy:140	{i}Duzentos e doze de um lado, duzentos e doze do outro. Por curiosidade, vocês abrem um. Nada aparece: ele tem 0 KB.{/i}
+950	story/favores/17_versoes_joice.rpy:143	{i}O número bate mesmo com um arquivo vazio, e não conta o que ficou fora da lista: a pasta dos moldes nunca foi copiada.{/i}
+951	story/favores/17_versoes_joice.rpy:144	{i}No notebook da [NOME_JOICE], o desenho original abre inteiro. Vocês copiam de novo para o HD, trazem essa cópia para uma pasta vazia no seu notebook e abrem. Agora dá até para ver o traço do lápis.{/i}
+952	story/favores/17_versoes_joice.rpy:146	{i}Ela inclui a pasta dos moldes, refaz a cópia e repete o teste. Desta vez, o molde abre.{/i}
+953	story/favores/17_versoes_joice.rpy:149	Então não adianta só copiar, eu tenho que trazer de volta e abrir pra ter certeza. Vou anotar isso num lugar onde eu não consiga salvar por cima.
+954	story/favores/17_versoes_joice.rpy:152	Joice tira da bolsa uma etiqueta de algodão que bordou enquanto a cópia andava: ‘agora vai’. A linha solta no fim ficou de propósito.
+955	story/favores/17_versoes_joice.rpy:153	Ela quer escrever um recado para cada versão, na mesa de casa, e pergunta se você passaria lá outro dia. A cópia já está pronta; seria só pela companhia.
+956	story/favores/17_versoes_joice.rpy:163	{i}[NOME_JOICE] recebe você de cardigã e chinelo e aponta a mesa, lá no canto da sala.{/i}
+957	story/favores/17_versoes_joice.rpy:170	{i}As versões estão em fila na tela do notebook. Ao lado de cada data, há um espaço em branco.{/i}
+958	story/favores/17_versoes_joice.rpy:175	Ombro solto: o braço levanta sem puxar a costura
+959	story/favores/17_versoes_joice.rpy:178	Ajustes
+960	story/favores/17_versoes_joice.rpy:180	{i}Vocês fazem um teste: escondem os desenhos e leem só os recados. ‘Ajustes’ poderia ser qualquer uma das versões.{/i}
+961	story/favores/17_versoes_joice.rpy:182	{i}Você pergunta o que mudou no desenho e o que ela queria resolver. As duas respostas cabem numa linha: ‘Ombro solto: o braço levanta sem puxar a costura’.{/i}
+962	story/favores/17_versoes_joice.rpy:183	Versão 9, final
+963	story/favores/17_versoes_joice.rpy:185	{i}O número diz a ordem. Para saber qual delas soltou o ombro, ela precisaria abrir uma por uma.{/i}
+964	story/favores/17_versoes_joice.rpy:186	E ‘final’ eu já gastei três vezes.
+965	story/favores/17_versoes_joice.rpy:190	{i}Ela passa o recado do bloco para a tela e confere em voz baixa.{/i}
+966	story/favores/17_versoes_joice.rpy:195	{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quem chega depois lê o motivo antes de mexer. E lembra de duas mensagens do [NOME_DEVELOPER_PROJECT].{/i}
+967	story/favores/17_versoes_joice.rpy:196	Se eu escrever ‘corrigi a busca’, amanhã nem eu lembro o que fiz.
+968	story/favores/17_versoes_joice.rpy:197	Vou escrever ‘Mostrar fichas inativas na busca pra poder restaurar um cadastro’.
+969	story/favores/17_versoes_joice.rpy:199	{i}Você conta que cada mudança no aplicativo leva um recado desses, a mensagem de commit. Se um total passa a aparecer de outro jeito, dá para achar quando mudou e qual era a intenção.{/i}
+970	story/favores/17_versoes_joice.rpy:201	{i}Você conta que cada mudança leva um recado desses, a mensagem de commit. No sistema antigo há trechos em que alguém escreveu só ‘correção’, e a equipe passa a tarde tentando descobrir o motivo.{/i}
+971	story/favores/17_versoes_joice.rpy:206	A primeira de todas também ganhou recado: ‘aqui eu ainda não sabia’. Essa eu não quero perder.
+972	story/favores/17_versoes_joice.rpy:208	{i}Vocês escrevem mais alguns. Depois ela fecha o notebook, e a conversa continua sobre outra coisa.{/i}
+973	story/favores/18_conta_sopa.rpy:14	O 60 foi digitado por cima da fórmula.
+974	story/favores/18_conta_sopa.rpy:14	Planilha nova, fórmula copiada da antiga.
+975	story/favores/18_conta_sopa.rpy:14	No papel: 480 ÷ 8 = 60
+976	story/favores/18_conta_sopa.rpy:14	A soma vai da 1ª à 3ª linha.
+977	story/favores/18_conta_sopa.rpy:14	A soma pega a coluna inteira.
+978	story/favores/18_conta_sopa.rpy:14	60,00 (já paguei)
+979	story/favores/18_conta_sopa.rpy:14	Lançado pelo celular.
+980	story/favores/18_conta_sopa.rpy:14	4 contas esperadas, 4 somadas.
+981	story/favores/18_conta_sopa.rpy:14	4 contas esperadas, 3 somadas. Falta: gás.
+982	story/favores/18_conta_sopa.rpy:26	Feira
+983	story/favores/18_conta_sopa.rpy:26	Pão
+984	story/favores/18_conta_sopa.rpy:27	=SOMA(B2:B6) dá o total. =CONT.NÚM(B2:B6) diz quantas contas entraram. =B7/B9 divide o total pelo número de pessoas da célula B9…
+985	story/favores/18_conta_sopa.rpy:27	Em caso de dúvida, falar com o Guto.
+986	story/favores/18_conta_sopa.rpy:35	sessenta
+987	story/favores/18_conta_sopa.rpy:35	Recusado: aqui só entra número.
+988	story/favores/18_conta_sopa.rpy:35	Por extenso ela não quer nem saber.
+989	story/favores/18_conta_sopa.rpy:35	Nem por extenso? Que exigente.
+990	story/favores/18_conta_sopa.rpy:35	Recusado: só o número, sem a palavra.
+991	story/favores/18_conta_sopa.rpy:35	Essa é a do [NOME_NPC_ROOMMATE]. Agora ela não engole.
+992	story/favores/18_conta_sopa.rpy:35	caro
+993	story/favores/18_conta_sopa.rpy:35	Caro está mesmo. Mas ela quer saber quanto.
+994	story/favores/18_conta_sopa.rpy:35	nota do gás: 80
+995	story/favores/18_conta_sopa.rpy:35	Aceito: 80 é número. Mas a contagem avisou: 4 contas esperadas, 3 somadas. Falta: gás.
+996	story/favores/18_conta_sopa.rpy:35	A célula caiu nessa. Aí a contagem deu falta do gás.
+997	story/favores/18_conta_sopa.rpy:35	A célula caiu direitinho! Quem te pegou foi a contagem.
+998	story/favores/18_conta_sopa.rpy:43	Recusa uma palavra no lugar do valor
+999	story/favores/18_conta_sopa.rpy:43	Recusa número com palavra junto
+1000	story/favores/18_conta_sopa.rpy:43	Avisa quando uma conta fica de fora
+1001	story/favores/18_conta_sopa.rpy:148	  na soma
+1002	story/favores/18_conta_sopa.rpy:148	  fora da soma
+1003	story/favores/18_conta_sopa.rpy:164	(linha vazia)
+1004	story/favores/18_conta_sopa.rpy:166	Cada um (8)
+1005	story/favores/18_conta_sopa.rpy:199	Descubra se a planilha reclama quando alguém erra. Pegue um papel e solte na célula do pão.
+1006	story/favores/18_conta_sopa.rpy:222	Célula do pão. Soltar aqui: 
+1007	story/favores/18_conta_sopa.rpy:222	Célula do pão
+1008	story/favores/18_conta_sopa.rpy:224	Soltar aqui: 
+1009	story/favores/18_conta_sopa.rpy:230	Somadas
+1010	story/favores/18_conta_sopa.rpy:230	3 de 4 · falta: gás
+1011	story/favores/18_conta_sopa.rpy:230	4 de 4
+1012	story/favores/18_conta_sopa.rpy:243	Os papéis de Lia
+1013	story/favores/18_conta_sopa.rpy:260	. Na sua mão.
+1014	story/favores/18_conta_sopa.rpy:260	. Já testado.
+1015	story/favores/18_conta_sopa.rpy:260	. Pegar.
+1016	story/favores/18_conta_sopa.rpy:262	na mão: 
+1017	story/favores/18_conta_sopa.rpy:262	testado: 
+1018	story/favores/18_conta_sopa.rpy:268	A planilha está pronta quando:
+1019	story/favores/18_conta_sopa.rpy:277	Dica: experimente 
+1020	story/favores/18_conta_sopa.rpy:281	Ela reclamou dos três jeitos!
+1021	story/favores/18_conta_sopa.rpy:282	Continuar a conversa
+1022	story/favores/18_conta_sopa.rpy:291	Deixar que Guto termine · Esc
+1023	story/favores/18_conta_sopa.rpy:296	Pedir uma dica
+1024	story/favores/18_conta_sopa.rpy:330	{i}[NOME_NPC_ROOMMATE], seu colega de república, contou a [NOME_FAVOR_GUTO] que você entende de sistema. Foi o bastante: veio o recado para você passar na cozinha.{/i}
+1025	story/favores/18_conta_sopa.rpy:331	{i}Uma panela enorme seca de cabeça para baixo. [NOME_FAVOR_GUTO] encara o notebook como quem espera um pedido de desculpas.{/i}
+1026	story/favores/18_conta_sopa.rpy:335	Não. Mas ela faz conta errada sem reclamar.
+1027	story/favores/18_conta_sopa.rpy:338	Depende. O que você fez para ela?
+1028	story/favores/18_conta_sopa.rpy:342	A do meu estágio com certeza não gosta de mim.
+1029	story/favores/18_conta_sopa.rpy:349	E todo mês falta dinheiro. Na minha conta. Só na minha.
+1030	story/favores/18_conta_sopa.rpy:350	{i}Você pergunta há quanto tempo.{/i}
+1031	story/favores/18_conta_sopa.rpy:352	Três meses. No primeiro, achei que eu tinha exagerado no queijo. No segundo, cortei o queijo. No terceiro, comecei a desconfiar dela.
+1032	story/favores/18_conta_sopa.rpy:357	Tranquilo. A planilha não vai a lugar nenhum. O meu dinheiro é que vai.
+1033	story/favores/18_conta_sopa.rpy:369	Quem entende disso aqui é você. Por onde a gente começa?
+1034	story/favores/18_conta_sopa.rpy:370	Escolher um mês e fazer a conta no papel, para comparar
+1035	story/favores/18_conta_sopa.rpy:374	Escrever o valor certo por cima do resultado
+1036	story/favores/18_conta_sopa.rpy:377	{i}Pelo extrato, ele acha que o certo seria 60. Você digita o número no lugar da fórmula, e a tela fica bonita. Guto abre a aba do mês que vem: 50 de novo.{/i}
+1037	story/favores/18_conta_sopa.rpy:381	{i}Vocês desfazem. Antes de mudar a conta, falta saber onde ela erra. Dá para descobrir fazendo um mês no papel.{/i}
+1038	story/favores/18_conta_sopa.rpy:382	Apagar tudo e montar uma planilha nova
+1039	story/favores/18_conta_sopa.rpy:385	{i}Vinte minutos depois, a planilha nova tem cores melhores. No fim da coluna, o resultado: 50.{/i}
+1040	story/favores/18_conta_sopa.rpy:389	{i}Vocês fecham a nova sem salvar. Para saber onde a conta erra, é preciso um resultado em que dê para confiar. Papel serve.{/i}
+1041	story/favores/18_conta_sopa.rpy:394	{i}Você divide por oito no canto do papel: 60. A planilha continua dizendo 50.{/i}
+1042	story/favores/18_conta_sopa.rpy:397	{i}Dez reais por pessoa. Você clica no total e lê a fórmula em voz alta: ela soma da primeira à terceira linha. O gás está na quarta.{/i}
+1043	story/favores/18_conta_sopa.rpy:403	{i}Você conta que esse é o tipo de erro mais difícil de achar: a conta termina e parece certa. Ele só aparece quando alguém compara com um resultado que já conhece.{/i}
+1044	story/favores/18_conta_sopa.rpy:408	Três meses completando do seu bolso?
+1045	story/favores/18_conta_sopa.rpy:410	Do meu, não. De um cara aí, de camiseta listrada.
+1046	story/favores/18_conta_sopa.rpy:411	Por que você não contou para ninguém?
+1047	story/favores/18_conta_sopa.rpy:419	E o pessoal que come a sua sopa não sabe?
+1048	story/favores/18_conta_sopa.rpy:421	E alguém que come essa sopa foi avisado?
+1049	story/favores/18_conta_sopa.rpy:427	Já. E ainda disse que não tinha sido nada.
+1050	story/favores/18_conta_sopa.rpy:432	Não. Eu cobro no mesmo dia, com figurinha.
+1051	story/favores/18_conta_sopa.rpy:435	Prefiro responder longe da panela.
+1052	story/favores/18_conta_sopa.rpy:437	Tá bom. A panela também não precisa saber de tudo.
+1053	story/favores/18_conta_sopa.rpy:450	Justo. Era pergunta, não era intimação.
+1054	story/favores/18_conta_sopa.rpy:451	Olha aí, eu faço igualzinho à minha avó. Copiei a conta errada dela também.
+1055	story/favores/18_conta_sopa.rpy:457	{i}[NOME_FAVOR_LIA] passa a folha para [NOME_JOICE] conferir a soma e deixa o lápis do seu lado.{/i}
+1056	story/favores/18_conta_sopa.rpy:461	Do jeito que você contou agora. Com o número e tudo.
+1057	story/favores/18_conta_sopa.rpy:464	Por mensagem. Se quiser, eu escrevo com você.
+1058	story/favores/18_conta_sopa.rpy:469	{i}Você mostra onde a soma termina. [NOME_FAVOR_GUTO] estende a seleção até a quarta linha, a do gás. O total vira 480 e dá 60 para cada um, igual ao papel.{/i}
+1059	story/favores/18_conta_sopa.rpy:473	Eu não sou dos oito, então não devo nada, né? Mas o pão de quinta pode deixar comigo. Fresquinho.
+1060	story/favores/18_conta_sopa.rpy:492	Promete que ela não vai precisar cozinhar.
+1061	story/favores/18_conta_sopa.rpy:494	Sem panela! Aí ela vem correndo.
+1062	story/favores/18_conta_sopa.rpy:495	Vai direto, sem enrolar.
+1063	story/favores/18_conta_sopa.rpy:498	Chama. Mas quem conta é você.
+1064	story/favores/18_conta_sopa.rpy:500	Combinado. Se eu começar a falar de queijo, me cutuca.
+1065	story/favores/18_conta_sopa.rpy:505	{i}[NOME_FAVOR_LIA] fecha o armário, põe o pão na mesa, pega a folha da conta e puxa a cadeira do seu lado.{/i}
+1066	story/favores/18_conta_sopa.rpy:519	Calma, já chego aí. É bem essa parte que eu quero ensaiar.
+1067	story/favores/18_conta_sopa.rpy:523	Para ouvir. O Guto precisa te contar uma coisa.
+1068	story/favores/18_conta_sopa.rpy:526	Para fazer conta. A faca pode ficar na gaveta.
+1069	story/favores/18_conta_sopa.rpy:528	A conta a gente já fez. Agora falta eu criar coragem de contar.
+1070	story/favores/18_conta_sopa.rpy:537	{i}[NOME_JOICE] lê a conta até o fim e devolve a folha para [NOME_FAVOR_LIA].{/i}
+1071	story/favores/18_conta_sopa.rpy:549	(mensagem) o que houve?? Alguém se machucou?
+1072	story/favores/18_conta_sopa.rpy:552	não! É a conta da sopa
+1073	story/favores/18_conta_sopa.rpy:553	(mensagem) que susto! Tô entrando na aula agora. Depois vc me conta
+1074	story/favores/18_conta_sopa.rpy:556	Urgente é incêndio. Vamos nós três mesmo.
+1075	story/favores/18_conta_sopa.rpy:560	o Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem ajudar a gente?
+1076	story/favores/18_conta_sopa.rpy:561	Ficar só vocês três
+1077	story/favores/18_conta_sopa.rpy:567	(mensagem) sinceridade é cmg mesmo kkk tô na padaria aqui da rua. Levo pão?
+1078	story/favores/18_conta_sopa.rpy:571	O do armário é de ontem. Deixa ela trazer.
+1079	story/favores/18_conta_sopa.rpy:576	{i}Dez minutos depois, [NOME_JOICE] deixa um saco de pão na pia. [NOME_FAVOR_LIA] passa a folha da conta para ela e abre espaço na mesa.{/i}
+1080	story/favores/18_conta_sopa.rpy:583	Joice, esse é o Guto. Ele faz a sopa de quinta.
+1081	story/favores/18_conta_sopa.rpy:585	Guto, essa é a Joice. Pode contar.
+1082	story/favores/18_conta_sopa.rpy:607	{i}Na entrada da república, você dá de cara com [NOME_JOICE]. Ela vem da padaria e ainda tem uma hora antes da aula.{/i}
+1083	story/favores/18_conta_sopa.rpy:617	Nem queira saber. É um problema enorme.
+1084	story/favores/18_conta_sopa.rpy:620	O Guto me chamou por causa da planilha da sopa. Quer vir? Quem olha de fora ajuda.
+1085	story/favores/18_conta_sopa.rpy:625	Vou ali na cozinha e já volto. Boa aula!
+1086	story/favores/18_conta_sopa.rpy:627	Boa cozinha! Se sobrar sopa, eu passo na volta.
+1087	story/favores/18_conta_sopa.rpy:643	A parte boa é que todo mundo pagou os trinta! O [NOME_NPC_ROOMMATE] pagou com uma figurinha chorando, mas pagou.
+1088	story/favores/18_conta_sopa.rpy:659	{i}[NOME_JOICE] veio com você e põe o pão na mesa. [NOME_FAVOR_LIA] já está lá e entrega a ela a conta do papel.{/i}
+1089	story/favores/18_conta_sopa.rpy:661	Oi! Eu sou a Joice. Me falaram que aqui até a sopa tem planilha.
+1090	story/favores/18_conta_sopa.rpy:670	{i}[NOME_FAVOR_LIA] já está na cozinha. Ela põe o pão na mesa e puxa uma cadeira.{/i}
+1091	story/favores/18_conta_sopa.rpy:677	{i}As quatro linhas estão dentro da soma. No pão, em vez de um número, está escrito: 60 reais.{/i}
+1092	story/favores/18_conta_sopa.rpy:683	Podia. Ela tem esse defeito.
+1093	story/favores/18_conta_sopa.rpy:686	Aceitar só número na coluna e mostrar quantas contas entraram na soma
+1094	story/favores/18_conta_sopa.rpy:690	Olha, agora ela recusa na hora! E ainda conta quantas somou. Ficou cheia de personalidade.
+1095	story/favores/18_conta_sopa.rpy:691	Pedir no grupo que todo mundo digite com cuidado
+1096	story/favores/18_conta_sopa.rpy:694	{i}O aviso vai para o grupo. [NOME_NPC_ROOMMATE] responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}
+1097	story/favores/18_conta_sopa.rpy:695	Eu digitei com muito cuidado.
+1098	story/favores/18_conta_sopa.rpy:696	O pior é que digitou mesmo.
+1099	story/favores/18_conta_sopa.rpy:698	{i}Cuidado ajuda, mas não impede. Vocês combinam que a coluna só aceita número e que a planilha mostra quantas contas somou.{/i}
+1100	story/favores/18_conta_sopa.rpy:699	Deixar só o Guto mexer na planilha
+1101	story/favores/18_conta_sopa.rpy:701	Funciona. Eu não escrevo reais.
+1102	story/favores/18_conta_sopa.rpy:703	E quando você esquecer uma conta, quem é que vai perceber?
+1103	story/favores/18_conta_sopa.rpy:705	E quando você esquecer uma conta, quem é que vai ser avisado?
+1104	story/favores/18_conta_sopa.rpy:707	Ninguém. Aí eu completo do bolso e fico quieto. Já vi essa novela.
+1105	story/favores/18_conta_sopa.rpy:709	{i}O erro sairia da coluna e voltaria para ele. Vocês reabrem a planilha, mas a coluna passa a aceitar só número e a mostrar quantas contas somou.{/i}
+1106	story/favores/18_conta_sopa.rpy:716	Com jeito. Primeiro o erro mais bobo.
+1107	story/favores/18_conta_sopa.rpy:718	Ih, esse é o pior tipo. Quando a gente vê, já ficou sem planilha.
+1108	story/favores/18_conta_sopa.rpy:719	Com raiva. Se é para cair, que caia agora.
+1109	story/favores/18_conta_sopa.rpy:721	Vai com calma, a gente acabou de consertar! Eu me apeguei.
+1110	story/favores/18_conta_sopa.rpy:724	Me diz antes: você testa com jeito ou com raiva?
+1111	story/favores/18_conta_sopa.rpy:727	É o pior tipo. Quando a gente vê, cadê a planilha?
+1112	story/favores/18_conta_sopa.rpy:733	Quebrar a planilha
+1113	story/favores/18_conta_sopa.rpy:733	Testar os três jeitos
+1114	story/favores/18_conta_sopa.rpy:738	{i}Você passa o teclado para Guto. Ele digita ‘sessenta’. Recusado. ‘60 reais’. Recusado. ‘Caro’. Recusado. Então apaga a linha do gás.{/i}
+1115	story/favores/18_conta_sopa.rpy:739	{i}O total aparece com um aviso: 4 contas esperadas, 3 somadas. Falta: gás.{/i}
+1116	story/favores/18_conta_sopa.rpy:744	{i}Antes de fechar, você pede para refazer aquele primeiro mês do papel. Se a mudança estragou alguma coisa que já funcionava, é ali que aparece. Dá 60.{/i}
+1117	story/favores/18_conta_sopa.rpy:746	Ah, pera, então eu guardo aquele papel? Toda vez que eu mexer na planilha eu faço de novo a conta daquele mês pra comparar?
+1118	story/favores/18_conta_sopa.rpy:754	Ervilha. Com o botijão cheio, desta vez.
+1119	story/favores/18_conta_sopa.rpy:757	Abóbora com gengibre.
+1120	story/favores/18_conta_sopa.rpy:760	Você paga com figurinha, [NOME_NPC_ROOMMATE], você não vota. Vai ser abóbora com gengibre!
+1121	story/favores/18_conta_sopa.rpy:761	A do queijo que você cortou.
+1122	story/favores/18_conta_sopa.rpy:763	O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa.
+1123	story/favores/18_conta_sopa.rpy:766	Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.
+1124	story/favores/18_conta_sopa.rpy:767	Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.
+1125	story/favores/18_conta_sopa.rpy:785	{i}Você e [NOME_JOICE] sobem com as tigelas que faltava devolver. [NOME_FAVOR_LIA] está no armário e faz lugar para elas.{/i}
+1126	story/favores/18_conta_sopa.rpy:787	{i}Você sobe com as tigelas que faltava devolver. [NOME_FAVOR_LIA] está no armário e faz lugar para elas.{/i}
+1127	story/favores/18_conta_sopa.rpy:792	Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o [NOME_NPC_ROOMMATE] até repetiu, e o povo ficou discutindo quem paga.
+1128	story/favores/18_conta_sopa.rpy:799	No fim a gente combinou: quem avisa até terça não paga aquele mês. Só falta escrever, antes que cada um lembre de um jeito.
+1129	story/favores/18_conta_sopa.rpy:801	O que a gente põe na aba ‘Leia antes’? Se eu escrever sozinho, vira carta.
+1130	story/favores/18_conta_sopa.rpy:802	A regra numa frase, com um exemplo de conta
+1131	story/favores/18_conta_sopa.rpy:807	A fórmula explicada, célula por célula
+1132	story/favores/18_conta_sopa.rpy:817	Li tudo. Aprendi o sinal de igual. Agora, quem paga, que é bom, nada.
+1133	story/favores/18_conta_sopa.rpy:819	{i}Vocês deixam a fórmula na planilha. Na primeira aba, escrevem que quem avisa até terça não paga. Se duas pessoas avisarem a tempo, as outras seis dividem os 480. Dá 80 para cada uma.{/i}
+1134	story/favores/18_conta_sopa.rpy:820	‘Em caso de dúvida, falar com o Guto’
+1135	story/favores/18_conta_sopa.rpy:827	{i}No lugar do telefone, entra a regra. Quem avisa até terça não paga. Se os dois avisos chegarem até lá, ficam seis pessoas para dividir os 480, a 80 por pessoa.{/i}
+1136	story/favores/18_conta_sopa.rpy:838	Tem, critério de aceitação. É a regra com um exemplo que dá para conferir.
+1137	story/favores/18_conta_sopa.rpy:841	Tem, um nome comprido. Mas é isso aí: combinar antes como a gente vai saber se deu certo.
+1138	story/favores/18_conta_sopa.rpy:843	Fala o nome comprido! Eu gosto de impressionar o [NOME_NPC_ROOMMATE].
+1139	story/favores/18_conta_sopa.rpy:844	{i}Você diz: critério de aceitação.{/i}
+1140	story/favores/18_conta_sopa.rpy:855	Tenho. Acho que ligo hoje.
+1141	story/favores/18_conta_sopa.rpy:858	Liguei ontem. Falamos uma hora sobre nada.
+1142	story/favores/18_conta_sopa.rpy:861	Mandei uma figurinha. Conta?
+1143	story/favores/18_conta_sopa.rpy:863	Conta como entradinha. Ainda falta o prato principal.
+1144	story/favores/18_conta_sopa.rpy:866	E você? Tem alguém esperando uma ligação dessas?
+1145	story/favores/18_conta_sopa.rpy:872	Uma hora? Bom sinal. Quando tem assunto, dura cinco minutos.
+1146	story/favores/19_camisas.rpy:23	Uma linha por nome.
+1147	story/favores/19_camisas.rpy:25	O segundo João entrou por cima do primeiro.
+1148	story/favores/19_camisas.rpy:28	Na sexta linha, o 10 aparece de novo.
+1149	story/favores/19_camisas.rpy:30	O sobrenome também se repete.
+1150	story/favores/19_camisas.rpy:32	Nove códigos. O 10 ainda tem dois pedidos.
+1151	story/favores/19_camisas.rpy:34	A6 trocou de número. A camisa é a mesma.
+1152	story/favores/19_camisas.rpy:36	A8 · sinal de 40 pago por: Caíque
+1153	story/favores/19_camisas.rpy:38	A8 não existe nesta lista.
+1154	story/favores/19_camisas.rpy:39	A8 · antes: Téo, saiu na sexta, sinal de 40 a devolver · agora: Caíque
+1155	story/favores/19_camisas.rpy:46	Uniformes das Amendoeiras
+1156	story/favores/19_camisas.rpy:52	Nº
+1157	story/favores/19_camisas.rpy:52	Cód.
+1158	story/favores/19_camisas.rpy:56	Tam.
+1159	story/favores/19_camisas.rpy:99	{i}O recado de [NOME_COPA_DANILO] estava no mural do Mercado: ‘Preciso de alguém de fora que saiba ler uma lista. Não é urgente. É um pouco urgente.’ Você respondeu.{/i}
+1160	story/favores/19_camisas.rpy:100	{i}No ateliê do Mercado, oito camisas cor de vinho esperam na arara. Ele conta de novo, com a caneta no ar.{/i}
+1161	story/favores/19_camisas.rpy:104	Oito.
+1162	story/favores/19_camisas.rpy:107	Oito e um cabide vazio.
+1163	story/favores/19_camisas.rpy:110	O time é de nove, pô. Pra Copa só dá pra inscrever oito, mas no treino vai todo mundo. Do jeito que tá, alguém vai treinar de casaco.
+1164	story/favores/19_camisas.rpy:131	{i}Você lê em voz alta: Bruno, Ruan, Ícaro, João, Léo, Vitor, Téo e Danilo. Cada nome com número e tamanho. O João é grande, camisa 7.{/i}
+1165	story/favores/19_camisas.rpy:133	{i}Na margem há um recado com a letra dele: ‘João é grande. Favor corrigir.’{/i}
+1166	story/favores/19_camisas.rpy:137	{i}Silêncio. A caneta rola até a beira da mesa, e ele não se abaixa para pegar. Você pergunta se é sempre o mesmo João.{/i}
+1167	story/favores/19_camisas.rpy:141	{i}Você aponta a linha. O segundo João não entrou como pessoa nova. Entrou por cima do primeiro. A lista não reclamou: para ela, era a mesma linha.{/i}
+1168	story/favores/19_camisas.rpy:145	Dar a cada camisa um código que nunca muda, e tratar nome, número e tamanho como informação dela
+1169	story/favores/19_camisas.rpy:149	Usar o número da camisa, já que não se repete
+1170	story/favores/19_camisas.rpy:152	{i}Vocês refazem a lista por número. Na sexta linha, para tudo: há dois pedidos de 10.{/i}
+1171	story/favores/19_camisas.rpy:155	{i}Número é uma escolha, e escolha muda. Vocês criam um código curto por camisa, que não quer dizer nada e por isso pode ficar quieto.{/i}
+1172	story/favores/19_camisas.rpy:156	Escrever nome e sobrenome
+1173	story/favores/19_camisas.rpy:160	{i}Sobrenome diminui a chance de repetir, mas não garante. Vocês criam um código curto por camisa, que não quer dizer nada e por isso não precisa mudar.{/i}
+1174	story/favores/19_camisas.rpy:169	{i}Você confere linha por linha e para na sexta: há dois pedidos de 10.{/i}
+1175	story/favores/19_camisas.rpy:170	{i}[NOME_COPA_DANILO] arruma a prancheta, que já estava reta.{/i}
+1176	story/favores/19_camisas.rpy:172	{i}Você pergunta pelo outro.{/i}
+1177	story/favores/19_camisas.rpy:177	Consegui. É você.
+1178	story/favores/19_camisas.rpy:180	Está escrito Danilo. Deve ser outro Danilo.
+1179	story/favores/19_camisas.rpy:183	Não. Mas a letra é igual à da sua prancheta.
+1180	story/favores/19_camisas.rpy:204	Eu diria ao time que também quero a 10.
+1181	story/favores/19_camisas.rpy:207	Eu pediria para outra pessoa conduzir a escolha.
+1182	story/favores/19_camisas.rpy:211	A nona eu corto hoje. Agora, o número dessas duas eu só ponho quando vocês decidirem, que eu não quero desmanchar tudo depois.
+1183	story/favores/19_camisas.rpy:213	E você, tinha um número quando jogava na escola? Ou fugia da educação física?
+1184	story/favores/19_camisas.rpy:214	Tinha. Defendia aquele número com a vida.
+1185	story/favores/19_camisas.rpy:217	Eu era do banco. Com muita dignidade.
+1186	story/favores/19_camisas.rpy:220	Fugia. Com atestado e tudo.
+1187	story/favores/19_camisas.rpy:224	Fechou, então. O código a gente já tem. O número ainda tá pendente, mas já tem data, aí eu consigo dormir! Tamo junto! Valeu por vir contar camisa comigo.
+1188	story/favores/19_camisas.rpy:237	Joice. Ela gosta de costura que ninguém vê.
+1189	story/favores/19_camisas.rpy:240	Joice. Ela desmancha a mesma barra até acertar.
+1190	story/favores/19_camisas.rpy:243	Joice. Digo que é urgente?
+1191	story/favores/19_camisas.rpy:246	topa ajudar a costurar umas camisas de time? É um pouco urgente 😅
+1192	story/favores/19_camisas.rpy:249	(mensagem) camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim
+1193	story/favores/19_camisas.rpy:258	Joice, este é o Danilo. Ele cuida da lista do time.
+1194	story/favores/19_camisas.rpy:261	Danilo, esta é a Joice. Pode deixar a camisa com ela.
+1195	story/favores/19_camisas.rpy:274	{i}[NOME_COPA_DANILO] pediu que você e [NOME_JOICE] conferissem os códigos na entrega.{/i}
+1196	story/favores/19_camisas.rpy:275	{i}Você e [NOME_JOICE] carregam a sacola até o abrigo do Aterro. Ela ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}
+1197	story/favores/19_camisas.rpy:284	O Ícaro.
+1198	story/favores/19_camisas.rpy:287	Você. Pela sua cara, não. Mas eu torci.
+1199	story/favores/19_camisas.rpy:305	Marcar que o Téo saiu, guardar a data e o sinal, e registrar a A8 com o Caíque daqui em diante
+1200	story/favores/19_camisas.rpy:308	Boa! Se o Téo perguntar, eu sei quando ele saiu e quanto pagou. E aqui eu vejo com quem tá a camisa agora. Dá pra responder pros dois.
+1201	story/favores/19_camisas.rpy:309	Apagar o Téo e escrever Caíque no lugar
+1202	story/favores/19_camisas.rpy:312	{i}Fica limpo. Dez minutos depois, chega uma mensagem do Téo perguntando do sinal. Na lista, quem pagou quarenta foi o Caíque.{/i}
+1203	story/favores/19_camisas.rpy:315	{i}Vocês desfazem. Téo continua na lista, com a data em que saiu. A camisa A8 passa para Caíque daquele dia em diante.{/i}
+1204	story/favores/19_camisas.rpy:316	Apagar a linha da A8 e criar uma A10 para o Caíque
+1205	story/favores/19_camisas.rpy:322	{i}Vocês trazem a linha de volta. Téo fica registrado com a data em que saiu, e a mesma camisa passa para Caíque.{/i}
+1206	story/favores/19_camisas.rpy:331	A3, grande, número 17. Serviu! Olha só, agora esse João tem uma linha só pra ele!
+1207	story/favores/19_camisas.rpy:345	Com cara de titular.
+1208	story/favores/19_camisas.rpy:348	A 23 combina mais com você do que a 10.
+1209	story/favores/19_camisas.rpy:351	Está apertada no ombro.
+1210	story/favores/19_camisas.rpy:354	Tá pegando um pouco aqui no ombro. Eu vou dizer que é a camisa, mas aposto que a Joice vai dizer que é o ombro.
+1211	story/favores/19_camisas.rpy:360	Danilo entrega uma etiqueta de pano bordada com A0. Diz que não é vaga no time nem cargo. É só para constar quem ajudou a fechar a lista.
+1212	story/favores/19_camisas.rpy:361	Sobrou tecido para mais uma camisa, e Danilo quer uma opinião. As entregas do time já terminaram.
+1213	story/favores/19_camisas.rpy:371	Chamar ‘João!’ para entregar a camisa
+1214	story/favores/19_camisas.rpy:375	{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}
+1215	story/favores/19_camisas.rpy:382	Entregar a camisa do goleiro e chamar ‘João!’ outra vez
+1216	story/favores/19_camisas.rpy:389	{i}O goleiro veste a dele e volta para o gramado. Você chama de novo. Vêm os dois.{/i}
+1217	story/favores/19_camisas.rpy:393	Chamar pelo código
+1218	story/favores/19_camisas.rpy:397	{i}Você confere a barra da camisa e chama: A3! O goleiro, que é o A4, volta para o gol. O outro fica, com um tênis na mão.{/i}
+1219	story/favores/19_camisas.rpy:398	Esperar o João que se atrasa
+1220	story/favores/19_camisas.rpy:401	{i}Um rapaz atravessa o gramado correndo, com um tênis na mão.{/i}
+1221	story/favores/19_camisas.rpy:412	{i}Você combinou de passar no ateliê para dar uma opinião, e [NOME_JOICE] veio junto buscar a tesoura. A mesa está quase vazia. Sobrou um pedaço de pano cor de vinho, dobrado com cuidado demais para um resto.{/i}
+1222	story/favores/19_camisas.rpy:418	Não. É outra camisa, com outro código e outro dono, fora do time.
+1223	story/favores/19_camisas.rpy:421	E o seu irmão, que número ele gostaria de ver na camisa?
+1224	story/favores/19_camisas.rpy:428	Então você já organizava campeonato aos nove.
+1225	story/favores/19_camisas.rpy:432	Alguém da família, gritando sempre na hora errada.
+1226	story/favores/19_camisas.rpy:435	Ninguém. Eu contava tudo depois, com efeitos sonoros.
+1227	story/favores/19_camisas.rpy:438	{i}Você conta. [NOME_COPA_DANILO] faz duas perguntas sobre o placar e ri na hora certa.{/i}
+1228	story/favores/19_camisas.rpy:439	Eu é que ficava na grade, por outra pessoa.
+1229	story/favores/19_camisas.rpy:443	Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei ‘possível’. E olha, só de ser possível eu já fiquei feliz!
+1230	story/favores/20_plaquinha.rpy:7	O espaço é este: três centímetros.
+1231	story/favores/20_plaquinha.rpy:7	Tudo coube. De longe, ninguém lê.
+1232	story/favores/20_plaquinha.rpy:7	Só o código: sem câmera e internet, a placa não diz nada.
+1233	story/favores/20_plaquinha.rpy:7	Frente: o que não pode falhar.
+1234	story/favores/20_plaquinha.rpy:7	Verso: o que pode mudar.
+1235	story/favores/20_plaquinha.rpy:7	Endereço fixo, que leva à página da vez.
+1236	story/favores/20_plaquinha.rpy:7	Molhada, no escuro e com outro telefone.
+1237	story/favores/20_plaquinha.rpy:39	PINGO · BENTO · Rua da Ladeira, número, apartamento · celular · trabalho das 8 às 5 · medo de guarda-chuva · não mexer na pata esquerda · remédio às 7
+1238	story/favores/20_plaquinha.rpy:53	Tenho medo de guarda-chuva
+1239	story/favores/20_plaquinha.rpy:66	A plaquinha, de perto
+1240	story/favores/20_plaquinha.rpy:104	{i}O recado no mural do Centro Pontes era de [NOME_FAVOR_BENTO]: ‘Procuro alguém que saiba cortar texto. É para um cachorro.’ Você passa os dias enxugando requisito. Respondeu que vinha.{/i}
+1241	story/favores/20_plaquinha.rpy:105	{i}Na sala, Pingo dorme de lado. Em volta do pescoço, no lugar da coleira, há um cadarço azul.{/i}
+1242	story/favores/20_plaquinha.rpy:109	{i}Você pergunta o que houve com a coleira.{/i}
+1243	story/favores/20_plaquinha.rpy:131	{i}O espaço é este: três centímetros. Você pede que ele leia o que quer pôr.{/i}
+1244	story/favores/20_plaquinha.rpy:136	{i}Você relê a lista pensando em quem acabou de achar o Pingo na rua.{/i}
+1245	story/favores/20_plaquinha.rpy:144	Tudo o que está na lista, em letra pequena
+1246	story/favores/20_plaquinha.rpy:147	{i}Coube. Você dá dois passos para trás e pede que ele leia dali, sem encostar no cachorro.{/i}
+1247	story/favores/20_plaquinha.rpy:150	{i}Cada informação ali tinha uma boa intenção. Juntas, elas contam demais a quem só precisava de um telefone. Vocês cortam até sobrar o nome, um número e o aviso do guarda-chuva.{/i}
+1248	story/favores/20_plaquinha.rpy:151	Só um código QR, que abre uma página com tudo
+1249	story/favores/20_plaquinha.rpy:156	{i}O código ajuda, mas não pode ser o único caminho. Na frente entram o nome, um telefone e o aviso do guarda-chuva. O código vai para o verso.{/i}
+1250	story/favores/20_plaquinha.rpy:160	E atrás vai um código que abre a página. Meu endereço e meu horário ficam de fora dela também, hein! Se o remédio mudar, eu mexo lá e pronto.
+1251	story/favores/20_plaquinha.rpy:161	{i}Você resume: a frente é o que não pode falhar, e o verso é o que pode mudar.{/i}
+1252	story/favores/20_plaquinha.rpy:168	{i}[NOME_JOICE] passa a fita no pescoço do Pingo e dita a medida para você anotar. Ele abre um olho, aprova e volta a dormir.{/i}
+1253	story/favores/20_plaquinha.rpy:180	Não seria. Da próxima vez, me liga.
+1254	story/favores/20_plaquinha.rpy:184	Quem mais você quer avisar da próxima vez?
+1255	story/favores/20_plaquinha.rpy:188	Ficar um pouco ali, sem dizer nada
+1256	story/favores/20_plaquinha.rpy:191	{i}Pingo suspira no lugar de todo mundo.{/i}
+1257	story/favores/20_plaquinha.rpy:196	E você, já perdeu alguma coisa que depois voltou sozinha?
+1258	story/favores/20_plaquinha.rpy:197	Um guarda-chuva. Três anos depois.
+1259	story/favores/20_plaquinha.rpy:200	Uma meia. Nunca tive explicação.
+1260	story/favores/20_plaquinha.rpy:202	Meia não volta. Ela manda outra parecida, e a gente aceita.
+1261	story/favores/20_plaquinha.rpy:203	Nunca. Comigo só vai.
+1262	story/favores/20_plaquinha.rpy:207	Testar uma fuga?
+1263	story/favores/20_plaquinha.rpy:208	Testar a volta.
+1264	story/favores/20_plaquinha.rpy:221	Joice. Ela não confia em costura simples.
+1265	story/favores/20_plaquinha.rpy:224	Joice. Ela vai medir tudo duas vezes.
+1266	story/favores/20_plaquinha.rpy:227	Joice. Vou mandar uma foto do cadarço.
+1267	story/favores/20_plaquinha.rpy:230	vem ajudar a fazer uma plaquinha? É pra um cachorro
+1268	story/favores/20_plaquinha.rpy:233	(mensagem) um cachorro?? Tô comprando botão aqui perto. Chego aí em dez minutos
+1269	story/favores/20_plaquinha.rpy:242	Esse aí é o Pingo. E este é o Bento, que cuida dele.
+1270	story/favores/20_plaquinha.rpy:245	Bento, esta é a Joice. A coleira fica com ela.
+1271	story/favores/20_plaquinha.rpy:262	{i}[NOME_FAVOR_BENTO] precisa de alguém que o Pingo não conheça tão bem para fazer de conta que o encontrou. Pediu que fosse você. [NOME_JOICE] veio junto, para ver a costura funcionar.{/i}
+1272	story/favores/20_plaquinha.rpy:263	{i}Pingo usa a coleira nova com a naturalidade de quem sempre foi elegante. [NOME_FAVOR_BENTO] segura a guia com as duas mãos.{/i}
+1273	story/favores/20_plaquinha.rpy:272	Já. Ele me seguiu até em casa.
+1274	story/favores/20_plaquinha.rpy:275	Nunca. É a minha estreia.
+1275	story/favores/20_plaquinha.rpy:293	{i}Você se abaixa como quem acabou de encontrar o Pingo. A plaquinha está virada para dentro. Precisa girar.{/i}
+1276	story/favores/20_plaquinha.rpy:297	{i}Na frente, dá para ler: Pingo, um telefone, tenho medo de guarda-chuva. No verso, a câmera encontra o código e abre a página. A página diz: não encontrada.{/i}
+1277	story/favores/20_plaquinha.rpy:309	Só que aí mudou o endereço também. O código da plaquinha ainda abre o antigo.
+1278	story/favores/20_plaquinha.rpy:313	Fixar um endereço que nunca muda, e deixar que ele leve à página da vez
+1279	story/favores/20_plaquinha.rpy:316	Ah, saquei! Na plaquinha fica sempre o mesmo endereço. Aí, se eu mudar a página de novo, é só fazer ele levar pra nova. Que nem trocar os móveis e deixar a caixa de correio no lugar!
+1280	story/favores/20_plaquinha.rpy:317	Gravar outra plaquinha com o endereço novo
+1281	story/favores/20_plaquinha.rpy:322	{i}Cada mudança pediria outro metal, e o Pingo passaria três dias com o endereço errado. Vocês usam um endereço fixo, que leva à página atual, seja qual for o nome dela.{/i}
+1282	story/favores/20_plaquinha.rpy:323	Combinar que ninguém mais muda a página
+1283	story/favores/20_plaquinha.rpy:329	{i}A página existe justamente para poder mudar. Vocês escolhem um endereço fixo para o código e conferem se ele leva à página atual, mesmo depois de outra troca de nome.{/i}
+1284	story/favores/20_plaquinha.rpy:333	Só o verso dá pra gravar hoje mesmo. Ainda bem que eu trouxe outra, já com a frente pronta! Vou pôr o código novo nessa, com o furo do outro lado.
+1285	story/favores/20_plaquinha.rpy:342	{i}Na segunda plaquinha, a câmera do seu celular abre a página do Pingo. Você molha a plaquinha com a água da garrafa e apaga a lanterna. Na frente, os números continuam legíveis. Você liga.{/i}
+1286	story/favores/20_plaquinha.rpy:349	Encontrei um cão caramelo, muito tranquilo.
+1287	story/favores/20_plaquinha.rpy:352	Estou com o Pingo aqui. Ele está bem.
+1288	story/favores/20_plaquinha.rpy:355	{i}Você repete.{/i}
+1289	story/favores/20_plaquinha.rpy:356	É da casa do Pingo, cão simpático?
+1290	story/favores/20_plaquinha.rpy:366	{i}São dez metros. [NOME_FAVOR_BENTO] vem correndo assim mesmo.{/i}
+1291	story/favores/20_plaquinha.rpy:372	Bento entrega a primeira plaquinha, a que virava para dentro. Fez dela um chaveiro. No verso, o código continua levando a lugar nenhum. ‘Para lembrar de testar’, ele explica.
+1292	story/favores/20_plaquinha.rpy:373	Bento quer refazer o folheto do plantão com o que aprendeu e pergunta se você passaria na sala outro dia. A plaquinha do Pingo já está pronta.
+1293	story/favores/20_plaquinha.rpy:388	{i}Você olha para baixo. Pingo está ali, inteiro, com o queixo no seu tênis. [NOME_JOICE], que veio com você, confere a costura de longe.{/i}
+1294	story/favores/20_plaquinha.rpy:391	{i}Você pergunta o que ele respondeu.{/i}
+1295	story/favores/20_plaquinha.rpy:398	‘Escolha hoje três pessoas para avisar’
+1296	story/favores/20_plaquinha.rpy:401	‘Peça a alguém para testar a plaquinha com você’
+1297	story/favores/20_plaquinha.rpy:406	Eu faço dez coleiras com o furo do lado certo. O couro o Pátio Animal paga, e a paciência fica por minha conta.
+1298	story/favores/20_plaquinha.rpy:411	Pedi. Doeu menos do que eu esperava.
+1299	story/favores/20_plaquinha.rpy:414	Ainda não. Estou devendo para mim.
+1300	story/favores/20_plaquinha.rpy:417	Vou pedir agora: alguém me arruma um café?
+1301	story/favores/20_plaquinha.rpy:421	{i}Pingo se levanta, dá uma volta e deita outra vez no mesmo lugar.{/i}
+1302	story/favores/21_pagina_joice.rpy:41	Tentar de novo com ela
+1303	story/favores/21_pagina_joice.rpy:43	Deixar que ela termine
+1304	story/favores/21_pagina_joice.rpy:44	Pode deixar, eu termino essa parte. Você já me ajudou bastante.
+1305	story/favores/21_pagina_joice.rpy:63	{i}Na sala de estudo do campus, [NOME_JOICE] chega com o notebook aberto no braço. Na tela, a mesma folha aparece em sete fotos seguidas.{/i}
+1306	story/favores/21_pagina_joice.rpy:66	Aí resolvi fazer uma página. Só que toda foto sai torta, amarela ou com a minha sombra no meio. Já tirei sete dessa aqui.
+1307	story/favores/21_pagina_joice.rpy:67	Você me ajuda? Hoje é só a foto. O resto a gente vê com calma, um pouco por semana.
+1308	story/favores/21_pagina_joice.rpy:70	Tudo bem. Eles continuam no caderno. Quando você puder, a gente vê.
+1309	story/favores/21_pagina_joice.rpy:77	Trouxe três folhas e uma luminária. Se a luz vier do lugar certo, acho que a minha sombra sai daí.
+1310	story/favores/21_pagina_joice.rpy:82	E você? Tem alguma coisa que você fez e nunca mostrou pra ninguém?
+1311	story/favores/21_pagina_joice.rpy:84	Tenho, está guardada até hoje
+1312	story/favores/21_pagina_joice.rpy:86	Então você sabe como é. Um dia eu quero ver, hein? Sem pressa.
+1313	story/favores/21_pagina_joice.rpy:87	Eu mostro tudo, até o que ficou ruim
+1314	story/favores/21_pagina_joice.rpy:89	Queria ter essa coragem. Se eu travar com a página, você me empurra?
+1315	story/favores/21_pagina_joice.rpy:90	Eu nunca parei para fazer nada assim
+1316	story/favores/21_pagina_joice.rpy:92	Nunca é muito tempo! Lá em casa tem tinta sobrando. Vou te cobrar.
+1317	story/favores/21_pagina_joice.rpy:96	Escrever o que pode e o que não pode, um uso de cada vez
+1318	story/favores/21_pagina_joice.rpy:99	Escrever só “todos os direitos reservados”
+1319	story/favores/21_pagina_joice.rpy:101	{i}Vocês imaginam uma prima querendo postar as cerejas no aniversário da mãe. Ela lê a frase e não sabe se pode.{/i}
+1320	story/favores/21_pagina_joice.rpy:102	Ela ia ficar com medo e não ia postar. E postar com o meu nome eu quero que postem!
+1321	story/favores/21_pagina_joice.rpy:103	{i}Vocês trocam a frase por uma lista, com um uso em cada linha.{/i}
+1322	story/favores/21_pagina_joice.rpy:104	Escrever “pode usar, é só dar crédito”
+1323	story/favores/21_pagina_joice.rpy:106	{i}Vocês imaginam uma loja vendendo caneca com a bruxa e o nome dela bem pequeno no fundo. Pela frase, estaria tudo certo.{/i}
+1324	story/favores/21_pagina_joice.rpy:112	Pronto. Semana que vem tem mais desenho. Obrigada, viu?
+1325	story/favores/21_pagina_joice.rpy:123	{i}No café da esquina, [NOME_JOICE] começa a falar antes mesmo do oi. A página está no ar.{/i}
+1326	story/favores/21_pagina_joice.rpy:126	{i}O celular da [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}
+1327	story/favores/21_pagina_joice.rpy:129	Vamos fazer assim: eu fecho os olhos e você me diz qual frase combina. Se eu descobrir o desenho, a frase presta.
+1328	story/favores/21_pagina_joice.rpy:135	Falta o título, aquele que aparece na busca. Se eu escrever direitinho, apareço em primeiro?
+1329	story/favores/21_pagina_joice.rpy:136	{i}Você explica que isso ninguém garante. Um bom título ajuda quem procura a entender o que vai encontrar.{/i}
+1330	story/favores/21_pagina_joice.rpy:139	“Joice: desenhos de moda, flores e casas-cogumelo”
+1331	story/favores/21_pagina_joice.rpy:141	Tem o meu nome e tem o que eu faço. Quem procurar por casa-cogumelo já sabe que é aqui.
+1332	story/favores/21_pagina_joice.rpy:142	“Página inicial”
+1333	story/favores/21_pagina_joice.rpy:144	{i}Vocês procuram “página inicial” no celular. Aparece loja, banco, escola. Nada diz que ali tem desenho.{/i}
+1334	story/favores/21_pagina_joice.rpy:145	Tem página inicial de tudo quanto é coisa. Ninguém ia clicar na minha.
+1335	story/favores/21_pagina_joice.rpy:146	{i}Vocês escrevem o nome dela e o que há na página: “Joice: desenhos de moda, flores e casas-cogumelo”.{/i}
+1336	story/favores/21_pagina_joice.rpy:147	“desenho arte desenho moda arte barato desenho”
+1337	story/favores/21_pagina_joice.rpy:149	{i}Vocês leem em voz alta. Parece propaganda enganosa, e os buscadores tratam palavra repetida assim como spam.{/i}
+1338	story/favores/21_pagina_joice.rpy:164	{i}[NOME_JOICE] abre a porta rindo e aponta para a mesa do canto.{/i}
+1339	story/favores/21_pagina_joice.rpy:165	Entra! Não repara na mesa. Quer dizer, repara, é nela que você vai trabalhar.
+1340	story/favores/21_pagina_joice.rpy:171	Sabe o que um conhecido me falou? Que dava pra pedir quarenta desenhos “no meu estilo” pra um gerador, em um minuto.
+1341	story/favores/21_pagina_joice.rpy:176	Dizer que os desenhos são seus e mandar a lista do que pode
+1342	story/favores/21_pagina_joice.rpy:179	Não responder mais
+1343	story/favores/21_pagina_joice.rpy:181	{i}O celular vibra de novo. “Já fiz uns de teste, posso postar?”{/i}
+1344	story/favores/21_pagina_joice.rpy:182	Ih, achou que silêncio era sim. Melhor responder.
+1345	story/favores/21_pagina_joice.rpy:183	{i}Ela escreve que não autoriza e manda o link da lista. Ele pede desculpas e apaga os testes.{/i}
+1346	story/favores/21_pagina_joice.rpy:184	Explicar para ele como um gerador funciona
+1347	story/favores/21_pagina_joice.rpy:186	{i}A mensagem fica enorme. Ele responde só com um “legal!”, e ninguém sabe se entendeu que era um não.{/i}
+1348	story/favores/21_pagina_joice.rpy:187	Escrevi um textão e esqueci de dizer não.
+1349	story/favores/21_pagina_joice.rpy:188	{i}Ela manda outra, de uma linha: não autorizo, e aqui está o que pode. Desta vez ele entende.{/i}
+1350	story/favores/21_pagina_joice.rpy:201	Azul
+1351	story/favores/21_pagina_joice.rpy:203	Azul acalma. Já deixei um pouco pronto na tigela. Pega um desenho e vai.
+1352	story/favores/21_pagina_joice.rpy:204	Vermelho
+1353	story/favores/21_pagina_joice.rpy:206	Direto no vermelho! Já deixei um pouco pronto na tigela. Pega um desenho e vai.
+1354	story/favores/21_pagina_joice.rpy:207	Amarelo
+1355	story/favores/21_pagina_joice.rpy:219	Olha isso! Eu nunca ia escolher essas cores. E agora não consigo imaginar com outras.
+1356	story/favores/21_pagina_joice.rpy:220	{i}Embaixo da peça, o texto diz: desenho de [NOME_JOICE], variação feita com ferramenta.{/i}
+1357	story/favores/21_pagina_joice.rpy:223	Joice imprime a peça que você fez e escreve a data atrás. Ela quer que você fique com esta.
+1358	story/favores/21_pagina_joice.rpy:225	Fica pra outro dia, então. O ateliê abre pela página, quando você quiser.
+1359	story/favores/21_pagina_joice.rpy:226	Ah, coloquei o preço das cópias no fim da página, em letra bem pequena. Vai que alguém compra.
+1360	story/favores/21_pagina_joice.rpy:236	{i}[NOME_JOICE] chega abraçada ao caderno. Ele está cheio de papeizinhos soltos entre as folhas.{/i}
+1361	story/favores/21_pagina_joice.rpy:237	Venderam! As cópias venderam! Foi tanta gente que eu anotei tudo em bilhete.
+1362	story/favores/21_pagina_joice.rpy:239	O Guto, que eu conheci na cozinha da sua república, ficou cuidando da banca na hora da minha aula.
+1363	story/favores/21_pagina_joice.rpy:241	O Guto, aquele que faz a sopa de quinta aí na sua república, comprou uma cópia e ficou cuidando da banca na hora da minha aula.
+1364	story/favores/21_pagina_joice.rpy:260	Saiu cópia em dobro, tem dinheiro sem nome na caixa, e um rapaz, o Tomás, cansou de esperar e comprou outra coisa.
+1365	story/favores/21_pagina_joice.rpy:261	E olha que a gente achou que tinha anotado tudo direitinho! Já aconteceu isso com você?
+1366	story/favores/21_pagina_joice.rpy:263	Já perdi um papel que era importante
+1367	story/favores/21_pagina_joice.rpy:266	Já anotei e depois não entendi a minha letra
+1368	story/favores/21_pagina_joice.rpy:268	Eu também! Teve um que eu li “gato” o dia inteiro, e era “Guto”.
+1369	story/favores/21_pagina_joice.rpy:269	Eu anoto tudo no celular
+1370	story/favores/21_pagina_joice.rpy:271	E depois você acha? Eu tenho umas trezentas notas, e quase todas se chamam “nota”.
+1371	story/favores/21_pagina_joice.rpy:272	{i}Vocês escrevem atrás de um bilhete o que aconteceu. São três problemas, e nenhum deles se resolve com mais bilhete.{/i}
+1372	story/favores/21_pagina_joice.rpy:274	Já pedi desculpa pra todo mundo. Agora guarda esse papel, que a gente vai precisar dele.
+1373	story/favores/21_pagina_joice.rpy:284	{i}A monitoria liberou uma máquina do laboratório. [NOME_JOICE] traz a lista dos três problemas, com uma mancha de café no meio.{/i}
+1374	story/favores/21_pagina_joice.rpy:293	Mandar a pessoa para a página do serviço de pagamento
+1375	story/favores/21_pagina_joice.rpy:296	Fazer um formulário para o cartão na página dela
+1376	story/favores/21_pagina_joice.rpy:298	{i}Você lembra o que vem junto: quem recebe o número do cartão tem que proteger cada lugar por onde ele passa.{/i}
+1377	story/favores/21_pagina_joice.rpy:300	{i}Vocês mudam de ideia: o cartão fica na página do serviço, e para ela só chega o aviso de pago.{/i}
+1378	story/favores/21_pagina_joice.rpy:301	Anotar os cartões numa planilha com senha
+1379	story/favores/21_pagina_joice.rpy:303	{i}Basta alguém abrir o notebook dela destravado, e estão ali os cartões de todo mundo.{/i}
+1380	story/favores/21_pagina_joice.rpy:304	Igual aos bilhetes, só que pior. Se vazar, a culpa é minha.
+1381	story/favores/21_pagina_joice.rpy:309	Agora, os três problemas. Se a gente escrever o que o painel precisa fazer em cada um, dá pra testar com os mesmos casos.
+1382	story/favores/21_pagina_joice.rpy:316	No teste, todo mundo recebeu! E eu nem corri atrás de papel. No seu estágio é assim também?
+1383	story/favores/21_pagina_joice.rpy:318	{i}Você conta que na clínica é parecido: primeiro alguém diz onde dói, depois a equipe escreve o que o sistema precisa fazer e testa com o caso real.{/i}
+1384	story/favores/21_pagina_joice.rpy:320	{i}Você conta que no aplicativo é parecido: um gasto que aparece duas vezes vira uma regra escrita, e a regra vira um teste.{/i}
+1385	story/favores/21_pagina_joice.rpy:322	{i}Você conta que na empresa é parecido: um chamado que sempre volta vira uma regra escrita, e a regra vira um teste.{/i}
+1386	story/favores/21_pagina_joice.rpy:335	{i}[NOME_JOICE] chamou você para resolver as mensagens da página. Quando você entra, o celular dela vibra no sofá, para e vibra de novo.{/i}
+1387	story/favores/21_pagina_joice.rpy:342	Pensei num robô pra responder as mais fáceis. Só que tem um tal de Caio que já tentou de tudo pra não pagar.
+1388	story/favores/21_pagina_joice.rpy:343	Se ele enrola até gente, imagina um robô. E você, gosta quando é um robô que te atende?
+1389	story/favores/21_pagina_joice.rpy:345	Gosto, se ele resolver logo
+1390	story/favores/21_pagina_joice.rpy:347	Então tem que ser esse: responde rápido e não enrola.
+1391	story/favores/21_pagina_joice.rpy:348	Não, eu sempre peço para falar com uma pessoa
+1392	story/favores/21_pagina_joice.rpy:350	Eu também! Então ele tem que saber a hora de me chamar.
+1393	story/favores/21_pagina_joice.rpy:351	Só não gosto quando ele finge que é gente
+1394	story/favores/21_pagina_joice.rpy:353	Nossa, sim. O meu vai falar que é robô logo no começo.
+1395	story/favores/21_pagina_joice.rpy:354	Me ajuda a escrever as regras?
+1396	story/favores/21_pagina_joice.rpy:363	E você ainda segurou o Caio na segunda vez! Essa eu vou contar pra todo mundo.
+1397	story/favores/21_pagina_joice.rpy:366	Pronto, liguei o robô. Ele responde o que é fácil e me chama no resto. E encomenda é sempre comigo.
+1398	story/favores/21_pagina_joice.rpy:367	{i}Vocês combinam de reler as conversas toda semana. Uma hora alguém vai tentar um truque que ninguém pensou.{/i}
+1399	story/favores/21_pagina_joice.rpy:368	Agora vou pintar. O Bento já perguntou das tulipas duas vezes, e nas duas falou comigo, não com o robô.
+1400	story/favores/21_pagina_joice.rpy:371	Ela vai entregar as tulipas ao Bento no portão do Centro Pontes e está nervosa com a hora de dizer o preço. Pergunta se você iria junto. A página já está pronta; seria só pela companhia.
+1401	story/favores/21_pagina_joice.rpy:383	{i}[NOME_JOICE] espera no portão do Centro Pontes com a pintura nas mãos. Ela confere de novo se a tinta secou.{/i}
+1402	story/favores/21_pagina_joice.rpy:394	{i}Pingo entreabre os olhos e continua deitado.{/i}
+1403	story/favores/21_pagina_joice.rpy:397	{i}[NOME_JOICE] olha para você. O combinado é dizer o valor e parar de falar.{/i}
+1404	story/favores/21_pagina_joice.rpy:399	Esperar em silêncio, com calma
+1405	story/favores/21_pagina_joice.rpy:401	Cento e oitenta.
+1406	story/favores/21_pagina_joice.rpy:402	Fazer que sim com a cabeça
+1407	story/favores/21_pagina_joice.rpy:405	Comentar que deu muito trabalho
+1408	story/favores/21_pagina_joice.rpy:407	Deu mesmo. Ficou cento e oitenta.
+1409	story/favores/21_pagina_joice.rpy:408	{i}Ela não pede desculpa, não explica e não oferece desconto. Só espera.{/i}
+1410	story/favores/21_pagina_joice.rpy:416	Você viu? Eu falei o preço e não aconteceu nada de ruim!
+1411	story/favores/21_pagina_joice.rpy:417	Já tirei a foto da pintura, com luz boa e sem sombra. Vai pro alto da página.
+1412	story/favores/21_pagina_joice.rpy:425	Semana que vem, eu trago
+1413	story/favores/21_pagina_joice.rpy:427	Vou cobrar! E pode deixar que eu levo a luminária.
+1414	story/favores/21_pagina_joice.rpy:428	Ainda não sei se quero
+1415	story/favores/21_pagina_joice.rpy:430	Tudo bem. A página demorou anos, e ninguém me apressou.
+1416	story/favores/21_pagina_joice.rpy:437	{i}Vocês voltam juntos até o ponto de ônibus.{/i}
+1417	story/favores/22_um_convite.rpy:56	{i}A semana seguinte passa sem prazo. As mensagens dela continuam chegando.{/i}
+1418	story/favores/22_um_convite.rpy:69	{i}A conversa com [NOME_JOICE] está aberta no celular. Você já escreveu e apagou a mesma frase duas vezes.{/i}
+1419	story/favores/22_um_convite.rpy:71	{i}O último encontro ficou com vontade de mais um.{/i}
+1420	story/favores/22_um_convite.rpy:73	Convidar [NOME_JOICE] para um encontro
+1421	story/favores/22_um_convite.rpy:81	(mensagem) topo! Tava torcendo pra vc chamar de novo 💛
+1422	story/favores/22_um_convite.rpy:82	(mensagem) dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo
+1423	story/favores/22_um_convite.rpy:84	(mensagem) pera, um encontro ENCONTRO? 😅 Topo!
+1424	story/favores/22_um_convite.rpy:85	(mensagem) já tô escolhendo a roupa, me ignora. Até lá 💛
+1425	story/favores/22_um_convite.rpy:89	Deixar para outra hora
+1426	story/favores/22_um_convite.rpy:98	{i}Você guarda o celular. O convite fica para depois destas oito semanas.{/i}
+1427	story/favores/22_um_convite.rpy:100	{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}
+1428	story/favores/22_um_convite.rpy:129	{i}Você tira do bolso um lápis de ponta [ej_escolha].{/i}
+1429	story/favores/22_um_convite.rpy:165	Posso arrumar uma, se ajudar.
+1430	story/favores/22_um_convite.rpy:168	Eu também não tenho nenhuma.
+1431	story/favores/22_um_convite.rpy:203	Quero namorar você.
+1432	story/favores/22_um_convite.rpy:205	Quero mais um encontro. Vamos com calma.
+1433	story/favores/22_um_convite.rpy:207	Gosto de ser seu par de amizade.
+1434	story/favores/22_um_convite.rpy:210	Então tá.
+1435	story/favores/22_um_convite.rpy:212	{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês vão andando para o ponto de ônibus, sem pressa nenhuma.{/i}
+1436	story/favores/22_um_convite.rpy:229	Eu gosto dessa ideia. Só que... a gente pode ir um pouquinho mais devagar?
+1437	story/favores/22_um_convite.rpy:231	{i}Ela não solta a sua mão na hora de atravessar a rua. Só depois.{/i}
+1438	story/favores/22_um_convite.rpy:234	Mas não some, tá? Amizade minha tem visita obrigatória.
+1439	story/favores/22_um_convite.rpy:235	{i}Ela encosta o ombro no seu por um segundo. A volta tem mais risada do que silêncio.{/i}
+1440	story/favores/22_um_convite.rpy:238	Com calma é a minha velocidade preferida. Depois de 'atrasada'.
+1441	story/favores/22_um_convite.rpy:243	Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo.
+1442	story/favores/22_um_convite.rpy:292	{i}[NOME_JOICE] já guardou o banco da sombra com a bolsa, o caderno e um olhar feroz para quem chega perto.{/i}
+1443	story/favores/22_um_convite.rpy:295	{i}[NOME_JOICE] vem pelo calçadão com o sapato numa mão e dois copos de mate na outra.{/i}
+1444	story/favores/22_um_convite.rpy:298	{i}A orla à noite tem mais barulho de mar e menos gente. [NOME_JOICE] acena debaixo do poste, como se você pudesse não ver.{/i}
+1445	story/favores/22_um_convite.rpy:299	Você veio! Eu cheguei cedo e fiquei treinando uma cara de quem acabou de chegar.
+1446	story/favores/22_um_convite.rpy:301	{i}[NOME_JOICE] espera ao lado do cartaz, com dois ingressos na mão. Ela trocou o caderno por uma bolsa pequena demais para ele.{/i}
+1447	story/favores/22_um_convite.rpy:302	Hoje eu vim sem caderno. Se eu começar a desenhar no guardanapo, me segura.
+1448	story/favores/22_um_convite.rpy:304	{i}[NOME_JOICE] abre a porta antes de você tocar. A cadeira que vivia cheia de planos está vazia.{/i}
+1449	story/favores/22_um_convite.rpy:307	{i}Na Galeria Estação, [NOME_JOICE] espera perto da entrada, olhando para todos os lados menos para a parede com os desenhos.{/i}
+1450	story/favores/22_um_convite.rpy:320	A roupa é a mesma, sim. Da outra vez deu sorte.
+1451	story/favores/22_um_convite.rpy:323	Reparou?
+1452	story/favores/22_um_convite.rpy:362	{i}No caminho do ponto, ela para embaixo de um poste e tira do bolso uma folha de caderno dobrada.{/i}
+1453	story/favores/22_um_convite.rpy:364	Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar.
+1454	story/favores/22_um_convite.rpy:365	Minha boca é torta assim?
+1455	story/favores/22_um_convite.rpy:366	Não é, não. É que você não parava de rir.
+1456	story/favores/22_um_convite.rpy:367	Posso ficar com ele?
+1457	story/favores/22_um_convite.rpy:368	É seu, ué. Fiz pra você.
+1458	story/favores/22_um_convite.rpy:372	{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}
+1459	story/favores/22_um_convite.rpy:374	{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}
+1460	story/favores/22_um_convite.rpy:390	{i}O ponto está vazio. Vocês param debaixo da cobertura, ainda de mãos dadas.{/i}
+1461	story/favores/22_um_convite.rpy:399	{i}Farol no asfalto, freio, porta. O ônibus encosta.{/i}
+1462	story/favores/22_um_convite.rpy:402	Ah, não. É o seu.
+1463	story/favores/22_um_convite.rpy:404	Ah, não. É o meu.
+1464	story/favores/22_um_convite.rpy:406	Acabou o estágio, acabou a semana... Não queria que hoje acabasse também.
+1465	story/favores/22_um_convite.rpy:408	Da outra vez eu queria ficar mais e não falei nada. Fiquei com uma raiva de mim...
+1466	story/favores/22_um_convite.rpy:411	Vou no próximo.
+1467	story/favores/22_um_convite.rpy:413	Era isso que eu queria ouvir.
+1468	story/favores/22_um_convite.rpy:414	Você quer que eu vá?
+1469	story/favores/22_um_convite.rpy:416	Quero nada. Fica aqui comigo.
+1470	story/favores/22_um_convite.rpy:417	{i}Você faz que não com a cabeça para o motorista. A porta fecha, e o ônibus vai embora.{/i}
+1471	story/favores/22_um_convite.rpy:420	Fica. Pega o próximo.
+1472	story/favores/22_um_convite.rpy:423	Você quer ir nesse?
+1473	story/favores/22_um_convite.rpy:425	Quero nada. Quero ficar aqui com você.
+1474	story/favores/22_um_convite.rpy:426	{i}Ela faz que não com a cabeça para o motorista. A porta fecha, e o ônibus vai embora.{/i}
+1475	story/favores/22_um_convite.rpy:432	O próximo demora uns vinte minutos. Que pena, né?
+1476	story/favores/22_um_convite.rpy:443	{i}Ninguém fala por um tempo. [NOME_JOICE] olha para você, ri e olha para o outro lado.{/i}
+1477	story/favores/22_um_convite.rpy:444	Vinte e nove anos na cara e eu com vergonha.
+1478	story/favores/22_um_convite.rpy:447	Se você quisesse me beijar, agora era uma boa hora. Só tô avisando.
+1479	story/favores/22_um_convite.rpy:448	Posso te beijar?
+1480	story/favores/22_um_convite.rpy:451	Pode. Pera, deixa eu tirar o cabelo da frente. Pronto. Pode.
+1481	story/favores/22_um_convite.rpy:452	Chegar mais perto e esperar por ela
+1482	story/favores/22_um_convite.rpy:454	{i}Você chega mais perto e para. Ela vem o resto do caminho.{/i}
+1483	story/favores/22_um_convite.rpy:455	Ainda não. Fica aqui comigo.
+1484	story/favores/22_um_convite.rpy:458	Fico. Vem cá.
+1485	story/favores/22_um_convite.rpy:459	{i}Ela encosta a cabeça no seu ombro. A mão dela continua na sua.{/i}
+1486	story/favores/22_um_convite.rpy:460	Tá ótimo assim. Eu tava com vergonha mesmo.
+1487	story/favores/22_um_convite.rpy:480	{i}É um beijo curto e meio torto. O nariz de vocês bate.{/i}
+1488	story/favores/22_um_convite.rpy:486	Errei o ângulo. Eu, que vivo de ângulo.
+1489	story/favores/22_um_convite.rpy:492	A gente pode treinar.
+1490	story/favores/22_um_convite.rpy:493	Com régua, se precisar.
+1491	story/favores/22_um_convite.rpy:494	Pra mim, foi no lugar certo.
+1492	story/favores/22_um_convite.rpy:495	Ai. Essa eu vou ter que desenhar.
+1493	story/favores/22_um_convite.rpy:497	Viu? Era essa a cena que você perdeu.
+1494	story/favores/22_um_convite.rpy:499	Minha cara tá queimando. Tá muito vermelha?
+1495	story/favores/22_um_convite.rpy:500	Está.
+1496	story/favores/22_um_convite.rpy:506	{i}O outro ônibus aparece na esquina.{/i}
+1497	story/favores/22_um_convite.rpy:511	Ué. Cadê meus vinte minutos?
+1498	story/favores/22_um_convite.rpy:514	Agora vai, senão eu não deixo. Me avisa quando chegar, hein?
+1499	story/favores/22_um_convite.rpy:516	Agora eu vou mesmo, senão não vou nunca. Me avisa quando chegar, hein?
+1500	story/favores/22_um_convite.rpy:521	{i}Pela janela, você vê [NOME_JOICE] dando tchau no ponto até o ônibus virar a esquina.{/i}
+1501	story/favores/22_um_convite.rpy:525	{i}Ela senta na janela e dá tchau até o ônibus virar a esquina. O seu passa logo depois.{/i}
+1502	story/favores/22_um_convite.rpy:539	{i}Você entra em casa sem fazer barulho e senta na cama. O celular está na sua mão.{/i}
+1503	story/favores/22_um_convite.rpy:543	Ligar para [NOME_JOICE]
+1504	story/favores/22_um_convite.rpy:548	(no telefone) Oi! Eu ia te ligar agora. Tava com o celular na mão, juro.
+1505	story/favores/22_um_convite.rpy:551	Só queria saber se você chegou bem.
+1506	story/favores/22_um_convite.rpy:553	(no telefone) Eu só subi a rua, né? E você, tudo certo?
+1507	story/favores/22_um_convite.rpy:555	(no telefone) Cheguei! Fui sentada e tudo. E você, tudo certo?
+1508	story/favores/22_um_convite.rpy:556	Já tava com saudade.
+1509	story/favores/22_um_convite.rpy:557	(no telefone) Ai, para. Não faz nem uma hora. Eu também.
+1510	story/favores/22_um_convite.rpy:558	Deixar o celular do lado e esperar
+1511	story/favores/22_um_convite.rpy:559	{i}Nem dá tempo de trocar de roupa.{/i}
+1512	story/favores/22_um_convite.rpy:567	Acabei de entrar.
+1513	story/favores/22_um_convite.rpy:568	(no telefone) Ah, bom. Eu já tava olhando o celular de minuto em minuto.
+1514	story/favores/22_um_convite.rpy:569	Eu tava criando coragem pra ligar.
+1515	story/favores/22_um_convite.rpy:570	(no telefone) Coragem pra quê? Sou eu.
+1516	story/favores/22_um_convite.rpy:572	(no telefone) Eu voltei correndo pra casa. E eu nem corro!
+1517	story/favores/22_um_convite.rpy:574	(no telefone) Eu cheguei agorinha. Nem tirei o sapato.
+1518	story/favores/22_um_convite.rpy:577	(no telefone) A gente não fez nada lá no ponto e foi a melhor parte do dia.
+1519	story/favores/22_um_convite.rpy:579	(no telefone) Passei direto do meu portão, acredita? Tive que voltar.
+1520	story/favores/22_um_convite.rpy:581	(no telefone) Passei do meu ponto, acredita? Fiquei rindo na janela que nem boba.
+1521	story/favores/22_um_convite.rpy:583	Eu também vim rindo no ônibus.
+1522	story/favores/22_um_convite.rpy:584	(no telefone) Ai, que bom. Achei que era só eu.
+1523	story/favores/22_um_convite.rpy:585	Hoje foi muito bom.
+1524	story/favores/22_um_convite.rpy:586	(no telefone) Foi, né? Tô até sem sono.
+1525	story/favores/22_um_convite.rpy:588	(no telefone) Amanhã você devolve o crachá, né? Depois me conta tudo.
+1526	story/favores/22_um_convite.rpy:590	(no telefone) Agora dorme. E não abre esse notebook, que eu te conheço.
+1527	story/favores/22_um_convite.rpy:592	(no telefone) Outra hora você me conta do estágio. Hoje não quero saber de estágio, não.
+1528	story/favores/22_um_convite.rpy:594	(no telefone) Vai, desliga você.
+1529	story/favores/22_um_convite.rpy:595	Desliga você primeiro.
+1530	story/favores/22_um_convite.rpy:596	(no telefone) Eu não. Você.
+1531	story/favores/22_um_convite.rpy:597	{i}Ninguém desliga. A ligação ainda dura uns dez minutos.{/i}
+1532	story/favores/22_um_convite.rpy:598	Boa noite, [NOME_JOICE].
+1533	story/favores/22_um_convite.rpy:599	(no telefone) Boa noite. Sonha com uma coisa boa. Comigo, no caso.
+1534	story/favores/22_um_convite.rpy:602	{i}A tela apaga. Você ainda fica um tempo olhando para o teto.{/i}
+1535	story/favores/22_um_convite.rpy:628	{i}O celular acende antes do despertador.{/i}
+1536	story/favores/22_um_convite.rpy:639	(mensagem) servia sim! No sonho eu acertei de primeira 😅 Vai, toma café. Café de vrdd, não vale só o cheiro
+1537	story/favores/22_um_convite.rpy:642	(mensagem) foi, só acabou cedo 😅 Vai, toma café. Café de vrdd, não vale só o cheiro
+1538	story/favores/22_um_convite.rpy:643	bom dia 💛 Dormi pensando em você
+1539	story/favores/22_um_convite.rpy:645	(mensagem) para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três
+1540	story/favores/22_um_convite.rpy:652	É a [NOME_JOICE].
+1541	story/favores/22_um_convite.rpy:654	É um meme da [NOME_JOICE].
+1542	story/favores/22_um_convite.rpy:683	{i}No fim do expediente, com as telas já desligando.{/i}
+1543	story/favores/22_um_convite.rpy:686	Contar que você está namorando a [NOME_JOICE]
+1544	story/favores/22_um_convite.rpy:686	Dizer que a semana foi boa, e que ela tem nome
+1545	story/favores/22_um_convite.rpy:707	{i}Meia hora depois, o sono ainda não veio.{/i}
+1546	story/favores/22_um_convite.rpy:708	{i}Falta uma semana para a entrega. A tela do notebook está fechada, e você continua olhando para ela.{/i}
+1547	story/favores/22_um_convite.rpy:712	(mensagem) Oi, meu bem. Aposto que vc tá aí encarando o notebook fechado
+1548	story/favores/22_um_convite.rpy:715	(mensagem) pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb
+1549	story/favores/22_um_convite.rpy:718	(mensagem) se der errado, vc conserta e me conta. E se der certo eu quero saber tb, viu? De qualquer jeito eu tô aqui com vc 💛
+1550	story/favores/22_um_convite.rpy:720	(mensagem) Vc fez um monte de coisa nessas semanas. Vai dormir um pouco. Amanhã a tela ainda vai estar lá, msm sem vc vigiando
+1551	story/favores/22_um_convite.rpy:733	Dar a mão antes de responder
+1552	story/favores/22_um_convite.rpy:734	Ah, então isso foi um sim! Nem deu tempo de você responder.
+1553	story/favores/22_um_convite.rpy:735	Pode. Eu gosto que você pergunte.
+1554	story/favores/22_um_convite.rpy:736	Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?
+1555	story/favores/22_um_convite.rpy:742	A quem respondeu 'topo'.
+1556	story/favores/22_um_convite.rpy:743	Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado.
+1557	story/favores/22_um_convite.rpy:744	À linha torta do seu desenho.
+1558	story/favores/22_um_convite.rpy:745	À linha torta! Que ela nunca seja consertada.
+1559	story/favores/23_robo.rpy:40	Tu voltou! Olha a fita, ninguém mexeu.
+1560	story/favores/23_robo.rpy:54	Quer brincar de robô? Era pra ser no computador, mas tão usando!
+1561	story/favores/23_robo.rpy:55	Só tem um, e hoje é dia de prestação de contas.
+1562	story/favores/23_robo.rpy:56	Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?
+1563	story/favores/23_robo.rpy:58	Tem que pegar os lápis lá na estante e botar na mesa. Tu sabe andar que nem robô?
+1564	story/favores/23_robo.rpy:59	Você tem meia hora pra brincar com ela? Topa?
+1565	story/favores/23_robo.rpy:62	Aaah… Aline, tu não quer ser o robô? Vai, por favor!
+1566	story/favores/23_robo.rpy:66	Tu já fez um jogo?
+1567	story/favores/23_robo.rpy:67	Fiz um aplicativo uma vez, mas ninguém chegou a usar.
+1568	story/favores/23_robo.rpy:69	Era de quê? De bicho?
+1569	story/favores/23_robo.rpy:73	Eca, louça? Eu é que não ia jogar isso!
+1570	story/favores/23_robo.rpy:76	O meu também!
+1571	story/favores/23_robo.rpy:77	Fica aqui no xis, ó, com os dois pés! A tira eu boto bem aqui na tua frente. E eu sei fazer o barulho, quer ver? Bip, bip!
+1572	story/favores/23_robo.rpy:84	Aline, fala pra ninguém pisar na fita, tá? É que eu quero brincar de novo!
+1573	story/favores/23_robo.rpy:89	Agora eu quero um grandão, maior que essa sala!
+1574	story/favores/23_robo.rpy:103	Vem de tênis, tá?
+1575	story/favores/23_robo.rpy:105	Combinado! E se não der, tranquilo, a gente se vê depois.
+1576	story/favores/23_robo.rpy:115	Aí, tu voltou! Ainda dá pra ver o xis, ó.
+1577	story/favores/23_robo.rpy:123	Samuca, tu vai riscando aí pra mim? É que eu ainda tô escrevendo!
+1578	story/favores/23_robo.rpy:126	Tô riscando desde que tu nasceu, pô!
+1579	story/favores/23_robo.rpy:128	Hahaha! Mentira! Tu só é mais alto, Samuca! Só isso!
+1580	story/favores/23_robo.rpy:132	Tu que é o robô? Então anda aí! Dá uns dois passos aí pra eu ver!
+1581	story/favores/23_robo.rpy:134	Uns dois, não, Samuca! Olha aqui o que eu escrevi. É dois!
+1582	story/favores/23_robo.rpy:137	Minha vó mandou começar. Já vai, vó!
+1583	story/favores/23_robo.rpy:153	Pode ir, que isso aqui vai ficar. Giz só sai com chuva!
+1584	story/favores/23_robo.rpy:154	Sai com bola também, pô! Quer ver?
+1585	story/favores/23_robo.rpy:156	Amanhã eu vou botar uma moto bem no meio, hein! Aí eu quero ver como é que tu vai fazer!
+1586	story/favores/23_robo.rpy:158	Então bota! Me dá um pedacinho desse papel que eu já escrevo a da moto também!
+1587	story/favores/23_robo.rpy:188	O Bento já deve tá na curva. Vamos chamar o Pingo lá de cima?
+1588	story/favores/23_robo.rpy:190	O Bento já deve tá na curva com o cachorro dele, o Pingo. Vamos chamar o Pingo lá de cima?
+1589	story/favores/23_robo.rpy:191	Eu subo com vocês. Vão devagar na escada, tá?
+1590	story/favores/23_robo.rpy:193	Bora? É na minha laje!
+1591	story/favores/23_robo.rpy:238	Tá vendo a pipa azul, lá na antena? Eu que fiz! Aí agarrou…
+1592	story/favores/23_robo.rpy:241	Daqui dá pra ver onde tu trabalha?
+1593	story/favores/23_robo.rpy:246	A do helicóptero? Caraca, tu já andou nele?
+1594	story/favores/23_robo.rpy:248	Eu só andei de elevador. E olha que ele para em todo andar!
+1595	story/favores/23_robo.rpy:249	Que nem ônibus!
+1596	story/favores/23_robo.rpy:253	Tu vai de barco pra ilha todo dia?
+1597	story/favores/23_robo.rpy:256	Pô… eu ia querer ir de barco.
+1598	story/favores/23_robo.rpy:258	Pô, sai da frente, prédio! Não dá pra ver nada!
+1599	story/favores/23_robo.rpy:259	Então dá pra tu se esconder aqui! De lá ninguém te vê, ó!
+1600	story/favores/23_robo.rpy:263	Quando o Pão de Açúcar some, chove. Aí a vizinha sai correndo pra pegar a roupa!
+1601	story/favores/23_robo.rpy:265	Ali, ó, os dois! Piiingo!
+1602	story/favores/23_robo.rpy:279	Hahaha! Tu não, Bento!
+1603	story/favores/23_robo.rpy:299	Todo dia alguém se perde! Aí lá vai ela pegar a caneta de novo.
+1604	story/favores/23_robo.rpy:301	Passa, sim. Só o Pingo já deitou em cima de três versões desse jogo!
+1605	story/favores/gestos_copa_mostra.rpy:19	Motivo: manutenção. Campo confirmado por Tomás.
+1606	story/favores/gestos_copa_mostra.rpy:19	Responda que viu, mesmo sem saber se vai.
+1607	story/favores/gestos_copa_mostra.rpy:19	A manutenção mudou a reserva.
+1608	story/favores/gestos_copa_mostra.rpy:19	Tomás confirmou outra janela; Renato está vendo se os times receberam.
+1609	story/favores/gestos_copa_mostra.rpy:19	Resumo · Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}
+1610	story/favores/gestos_copa_mostra.rpy:31	Renato diz o horário novo já na primeira linha.
+1611	story/favores/gestos_copa_mostra.rpy:31	Renato lê o motivo inteiro antes de chegar ao horário novo, na última linha.
+1612	story/favores/gestos_copa_mostra.rpy:75	Renato · grupo dos times · formato escolhido
+1613	story/favores/gestos_copa_mostra.rpy:75	Renato · grupo dos times
+1614	story/favores/gestos_copa_mostra.rpy:89	Renato para aqui: horário novo dito
+1615	story/favores/gestos_copa_mostra.rpy:109	Renato lê cada versão para quem está sem internet. É só um ensaio. Escolher o formato ainda não publica o aviso.
+1616	story/favores/gestos_copa_mostra.rpy:110	Parar a leitura
+1617	story/favores/gestos_copa_mostra.rpy:110	Ler em voz alta
+1618	story/favores/gestos_copa_mostra.rpy:115	Ensaio sem efeito: Renato lê cada versão para alguém sem internet e o celular marca até onde ele precisou ler para dizer o horário novo.
+1619	story/favores/gestos_copa_mostra.rpy:119	Antigo e novo lado a lado; motivo depois
+1620	story/favores/gestos_copa_mostra.rpy:120	Contexto primeiro; resumo dos horários no fim
+1621	story/favores/gestos_copa_mostra.rpy:151	Escolha por onde começar. O cartão tocado vai primeiro e os outros dois seguem numa ordem já combinada, então há três ordens possíveis:
+1622	story/favores/gestos_copa_mostra.rpy:169	1º cartão
+1623	story/favores/gestos_copa_mostra.rpy:169	2º cartão
+1624	story/favores/gestos_copa_mostra.rpy:169	3º cartão
+1625	story/favores/gestos_copa_mostra.rpy:180	Começar por este cartão.
+1626	story/favores/gestos_copa_mostra.rpy:195	Nenhum começo escolhido. Os cartões estão na ordem em que Helena os deixou.
+1627	story/favores/gestos_copa_mostra.rpy:196	Mexer nos cartões não grava nada. A ordem só muda quando você confirmar. Ao carregar um save, escolha novamente.
+1628	story/favores/gestos_copa_mostra.rpy:215	Confirmar esta ordem
+1629	story/favores/gestos_portfolio_jantar.rpy:20	Histórias pequenas
+1630	story/favores/gestos_portfolio_jantar.rpy:26	A · Por tema
+1631	story/favores/gestos_portfolio_jantar.rpy:26	Placa: histórias pequenas primeiro
+1632	story/favores/gestos_portfolio_jantar.rpy:26	em Encomendas
+1633	story/favores/gestos_portfolio_jantar.rpy:26	O visitante para na janela às seis. A arara aparece depois, na seção de encomendas.
+1634	story/favores/gestos_portfolio_jantar.rpy:26	B · Pelo processo
+1635	story/favores/gestos_portfolio_jantar.rpy:26	Placa: como as histórias são feitas
+1636	story/favores/gestos_portfolio_jantar.rpy:26	outro uso da técnica
+1637	story/favores/gestos_portfolio_jantar.rpy:26	O visitante para nas duas impressões lado a lado. Nenhuma das duas é apresentada como erro.
+1638	story/favores/gestos_portfolio_jantar.rpy:53	Cardápio combinado: um prato só. A proposta já pedia mesa recolhida e cadeiras fora da passagem.
+1639	story/favores/gestos_portfolio_jantar.rpy:53	Cardápio combinado: dois momentos. Colega e Guto cuidam do serviço e da limpeza do segundo.
+1640	story/favores/gestos_portfolio_jantar.rpy:53	Cardápio combinado: só contribuições confirmadas. Pão, fruta e a salada que já estava pronta.
+1641	story/favores/gestos_portfolio_jantar.rpy:115	O visitante para aqui
+1642	story/favores/gestos_portfolio_jantar.rpy:115	Primeira imagem
+1643	story/favores/gestos_portfolio_jantar.rpy:174	%s: %s
+1644	story/favores/gestos_portfolio_jantar.rpy:192	Toque para escolher esta abertura
+1645	story/favores/gestos_portfolio_jantar.rpy:199	O visitante segue adiante
+1646	story/favores/gestos_portfolio_jantar.rpy:199	Um visitante passa pela vitrine
+1647	story/favores/gestos_portfolio_jantar.rpy:203	Ensaio sem efeito: um visitante fictício mostra em que imagem cada vitrine faz o olhar parar.
+1648	story/favores/gestos_portfolio_jantar.rpy:205	Ensaio sem efeito. Ao carregar um save, escolha novamente.
+1649	story/favores/gestos_portfolio_jantar.rpy:209	Abertura: %s
+1650	story/favores/gestos_portfolio_jantar.rpy:209	Abertura: nenhuma escolhida
+1651	story/favores/gestos_portfolio_jantar.rpy:249	Fogão
+1652	story/favores/gestos_portfolio_jantar.rpy:254	Pia
+1653	story/favores/gestos_portfolio_jantar.rpy:255	Passagem
+1654	story/favores/gestos_portfolio_jantar.rpy:262	Extensão aberta
+1655	story/favores/gestos_portfolio_jantar.rpy:279	Passagem bloqueada
+1656	story/favores/gestos_portfolio_jantar.rpy:285	Chega à pia
+1657	story/favores/gestos_portfolio_jantar.rpy:328	Mesa aberta: a extensão ocupa a passagem até a pia.
+1658	story/favores/gestos_portfolio_jantar.rpy:328	Mesa recolhida: a passagem até a pia fica livre.
+1659	story/favores/gestos_portfolio_jantar.rpy:329	Recolher a extensão
+1660	story/favores/gestos_portfolio_jantar.rpy:329	Abrir a extensão
+1661	story/favores/gestos_portfolio_jantar.rpy:336	Passar com a panela
+1662	story/favores/gestos_portfolio_jantar.rpy:341	Ensaio sem efeito: leva a panela do fogão até a pia e mostra onde o caminho para.
+1663	story/favores/gestos_portfolio_jantar.rpy:345	A panela para antes da extensão. Quem cozinha precisa contornar a mesa ou esperar alguém levantar.
+1664	story/favores/gestos_portfolio_jantar.rpy:345	A panela chega à pia sem ninguém precisar levantar.
+1665	story/favores/gestos_portfolio_jantar.rpy:350	Olhar e mexer aqui não grava nada. A tarefa só muda quando você escolher.

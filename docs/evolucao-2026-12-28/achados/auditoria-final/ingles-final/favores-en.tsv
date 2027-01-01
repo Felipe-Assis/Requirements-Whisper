@@ -1,0 +1,1665 @@
+1	One possible solution is highlighted. Pick a proposal and confirm. You can go a different way.
+2	Your proposal · awaiting confirmation
+3	Select a proposal to preview it. You can switch before confirming. If you load a save, select it again.
+4	Looking at this sheet won't change what you agreed to.
+5	Confirm choice
+6	Take on this favor: [fh_convite!t]
+7	Check my calendar and decide later
+8	{i}The invitation stays open. You haven't committed to anything yet.{/i}
+9	Turn down this favor
+10	{i}You explain that you can't take this on. The conversation ends without a promise to do it later.{/i}
+11	Accept the keepsake
+12	Say thanks and let them keep it
+13	I'd like to see if we can schedule a visit
+14	{i}You put in a request together. You still need to confirm the time and whether they'll be there.{/i}
+15	I'd rather leave it at today's visit
+16	{i}In the campus study room, you run into [NOME_FAVOR_HELENA], who teaches Design and Society, your summer elective. She's trying to fit a box of cardboard stands under the table.{/i}
+17	{i}It won't fit. She tries one more time, then resigns herself to sitting sideways.{/i}
+18	Present what we tried using the example from class
+19	Help set up the group's table
+20	The three cards
+21	People can't tell which umbrellas in the study room are available.
+22	Labels on the rack show which ones people can borrow.
+23	What we saw
+24	Two people found umbrellas. We haven't seen anyone return one yet.
+25	Start with the problem
+26	Problem → labels → two checkouts. Returns still up in the air.
+27	Start with the labels
+28	Labels → explain how to borrow one → two checkouts. Returns still up in the air.
+29	Start with the result
+30	Two checkouts → explain the problem → show what we tried. Two out of how many? Still an open question.
+31	Fictional example from class · assembled here
+32	I'll set the cards aside for you. Let's rehearse when you have a minute. We still need to do that.
+33	And who worked on this part with you?
+34	{i}The example belongs to your group from class. You haven't confirmed individual names for the showcase yet.{/i}
+35	Credit the group and put my name on the setup
+36	{i}The showcase is underway in the Aceleradora Maré auditorium. Your group's table is up next.{/i}
+37	{i}The blind jams. On the projection, the thin arrow looks like a mark on the wall. You can still read the cards on the table.{/i}
+38	Someone in the back
+39	{i}You read the line in big letters: ‘Solves the lending problem.’ All you've seen is people checking umbrellas out. You change the line before the group presents.{/i}
+40	What we can say
+41	Revised claim
+42	We saw two checkouts. Returns are still an open question.
+43	Credit
+44	Example by our group from class. Individual names still pending, so credit goes to the group.
+45	Example by our group from class. Separate credits for the presentation and setup.
+46	Invite everyone up to the table
+47	People up front look over the cards. Anyone in the back gets a larger copy later.
+48	Draw a big diagram of the process
+49	An arrow shows the checkout. The second example stays on the table, out of the talk.
+50	Share the demo with Helena
+51	Helena acts out a checkout. You explain what's missing and keep the group credit.
+52	Three-minute showcase · how you'll take part
+53	{i}You invite everyone to come closer. Two people stay in the back. You set aside larger cards for them.{/i}
+54	Visitor
+55	{i}You draw a huge arrow. Someone recognizes the missing arrow, now in full view, and laughs.{/i}
+56	{i}Helena acts out a checkout. There's a pause as you switch speakers. You leave the final comparison on the cards and finish within three minutes.{/i}
+57	Then someone has to write down which room
+58	For now, just this room
+59	{i}Someone else glances down at their backpack. The room gets a laugh in before the next table.{/i}
+60	{i}The two people in the back can read the bigger cards and see what you observed: two checkouts. Still no word on returns.{/i}
+61	{i}You can follow the whole arrow from the back row, but the second example stayed on the table. Hardly anyone saw it.{/i}
+62	{i}One of you explained the checkout, the other what was missing. People who came in halfway through checked the cards to catch up.{/i}
+63	Helena hands back the three cards you actually used. Want to keep them?
+64	She offers you a staff pass for this year's event. A backstage visit still depends on timing and availability.
+65	Ask where to log a return made in another room
+66	Leave it as an open question
+67	You can see where everyone stood in the photo, with the cards in the middle.
+68	Helena offers to take you along for twenty minutes at the next setup. You'll need to find a time that works. The pass alone won't get you in.
+69	{i}Helena confirms the table booking. You stick with the order you picked and leave the question open instead of making up an answer.{/i}
+70	Help position the cards
+71	{i}You slide the stand over until the first card no longer blocks the second.{/i}
+72	Check what you can read from the entrance
+73	{i}You stand in the doorway and say what you can read. Helena adjusts the stand.{/i}
+74	Look, I can read the first card just fine from the door now. Thanks!
+75	{i}In Design and Society, your summer elective, Professor [NOME_FAVOR_HELENA] writes the exam notice on the board. Her marker dies halfway through ‘OPEN BOOK,’ so she finishes in another color.{/i}
+76	{i}A classmate joins you at the review table, backpack still slung over one shoulder.{/i}
+77	{i}You pull up the umbrella example. Your notes say ‘check with the person’ six times without saying what to check.{/i}
+78	Thirty minutes before the exam
+79	Handout for everyone
+80	Watch what changes. Write it down. Ask what's missing. Check with an example.
+81	Grading
+82	Question 1: 2 points for the update, 2 for checking it. Question 2: 3 for identifying missing information, 3 for a relevant question or reasonable assumption. Rest and friendship don't affect your grade.
+83	Quiz each other
+84	Who takes the umbrella when the room closes? That question goes at the top of the page.
+85	Sketch out how borrowing works
+86	Someone checks one out → staff log it → return. What happens at closing time is marked as a gap.
+87	Put the sheet away and rest
+88	You keep your basic notes and check the time. Resting doesn't automatically mean you'll get an answer wrong.
+89	Design and Society · optional study session
+90	That's fine. I'll keep reading over here. We can study together another time.
+91	{i}It's exam day. [NOME_FAVOR_HELENA] hands out the papers and waits for everyone to sit down.{/i}
+92	{i}At the top of your notes is the question you wrote down together: Who takes the umbrella when the room closes?{/i}
+93	{i}Your notes include the sketch of how borrowing works, with a gap marked at closing time.{/i}
+94	{i}You arrive with time to spare. Your basic notes are already on the table.{/i}
+95	Question 1 · What changes?
+96	Fictional scenario
+97	Four umbrellas are available. Someone checks one out. Someone else looks at the rack. What do you update, and how do you check it?
+98	Log it, update the count to three and compare the record with the rack
+99	After checkout, log three available. The next person sees the same information. Check the record against the rack.
+100	Log the checkout and update the count to three
+101	The count reflects the checkout. The answer doesn't say how to check it yet.
+102	The heading is easy to read. Without an updated record, it could still say four umbrellas.
+103	Draft · you can revise before submitting
+104	You record three available umbrellas and compare the record with the rack. The checkout needs to show up the next time someone looks.
+105	Question 2 · Who's late?
+106	Prompt
+107	If a return is late, notify the person responsible.
+108	Helena's clarification
+109	The time and the person responsible haven't been specified. Write down your question or state your assumption.
+110	Ask when it's due and who's responsible before setting up the notice
+111	When is it overdue? Who gets the notice? Confirm both.
+112	Suggest closing time and label it as an assumption
+113	I'm assuming it's due at closing and the notice goes to whoever runs the room. Confirm before use.
+114	Set the notice to go to the borrower at 6 pm
+115	Send the notice at 6 pm. This answer doesn't explain where the time and recipient came from.
+116	Same clarification for the whole class
+117	Your answer asks when it's due and who gets the notice. That keeps an assumption from becoming an established rule.
+118	Submit these answers
+119	Review my answers
+120	Save my draft and ask for a makeup exam
+121	{i}A few days later, [NOME_FAVOR_HELENA] has the graded papers in hand. She pulls yours out.{/i}
+122	Graded paper
+123	Original grade for the elective
+124	 / 10 · between you and Helena. It won't affect your internship evaluation.
+125	Helena's note
+126	Your original stays on the page, with any revisions alongside it
+127	Full marks! You explained how you'll check that it worked and even what you still need to ask. I'm all out of points to give you.
+128	Add a way to check and spell out the question
+129	{i}The revision goes next to your first answer: [fh_nota_antes] out of 10 on one side, 10 out of 10 on the other. Nothing's been erased.{/i}
+130	Keep my first draft to think over later
+131	Sure. You don't have to figure it all out right now.
+132	Helena offers you the graded paper with your first answer and any revisions side by side.
+133	Helena has half an hour to go over a case with you, whatever your grade. Outside that session, anyone can use the table.
+134	Who closes the room at the end of the day
+135	Who takes returns
+136	The sign on the door
+137	{i}This time it's a return. You know the drill: log it, update the count and compare the record with the rack.{/i}
+138	{i}This time it's a return. Helena asks how you'd check the count after updating it.{/i}
+139	{i}You compare the rack and the record at a pretend counter. Helena takes the return. You realize you still need to agree on where to log it.{/i}
+140	Question 1: You recorded three available and checked the record against the rack.
+141	Question 1: You logged the checkout and updated the count to three. You left out how to check it.
+142	Question 1: The heading changed, but the record still showed four umbrellas.
+143	Question 2: You asked when it was due and who was responsible before setting up the notice.
+144	Question 2: You suggested closing time and said it was an assumption.
+145	Question 2: You picked 6 pm without saying where the time or recipient came from.
+146	My prompt didn't say when it was due or who was responsible.
+147	Checking out one of four umbrellas leaves three available. Logging the checkout updates the count. Comparing the record with the rack checks that the next person sees the same count. Changing the heading alone doesn't update the loan.
+148	The prompt leaves out the deadline and who's responsible. Asking about both keeps you from treating a guess as a rule. Closing time is also reasonable if you make it clear that's an assumption to confirm. Picking 6 pm and a recipient without explaining why leaves the gap open.
+149	Compare the highlighted proposal with the case. See what it updates, what it checks and what questions remain.
+150	If you can't make it, I'll go anyway and tell you about it later.
+151	{i}Right on time, [NOME_FAVOR_NINA], a friend of [NOME_JOICE]'s, arrives at the studio for the fitting. The garment lies on a chair. [NOME_FAVOR_NINA] is already wearing the test version, sewn from a scrap of printed fabric. She ties her hair back and eyes the clipboard in your hand.{/i}
+152	{i}She sits down, adjusts the hem and stands up. Nobody else touches what she's wearing.{/i}
+153	The chair makes it into the sketch
+154	Original sketch
+155	The panel Joice wants to keep runs right through the spot Nina pointed out.
+156	Marked seam
+157	Nina said it pulled when she raised her arm. Her expression alone doesn't tell you what she felt.
+158	Chair
+159	The fabric hangs differently when you sit. Anyone being observed can stop at any time.
+160	Ask her to try it again if she's comfortable
+161	Nina agrees to do it once more, slowly, then take it off. Only write down that movement.
+162	Stop and compare with the garment off
+163	Keep her comments and point to the sketch. Don't say Nina tried it on again.
+164	Suggest hiding that spot in the photo
+165	A different angle won't stop the seam from pulling. Talk it over with Joice before deciding.
+166	Observing the same garment from week 3
+167	That's okay. We can finish the fitting another day.
+168	Ask her to repeat it comfortably, then stop
+169	Stop and keep her comments
+170	{i}You hand your notes to [NOME_JOICE]. She marks the line but holds off on cutting the fabric.{/i}
+171	Mercado das Oficinas entry form
+172	Original design in progress
+173	Prototypes welcome if you state their limitations. You don't need a finished collection to enter.
+174	After revisions
+175	The panel you took out stays out in every category. Event in week 7. Choice confirmed with Joice.
+176	Suggest a simpler, finished version
+177	Compete with fewer accessories. Show walking and sitting. Less variety, more polish.
+178	Suggest entering the prototype and stating its limits
+179	Work in progress. People see the process, but the judges still look at the finish.
+180	Suggest the noncompetitive showcase
+181	Withdraw from the competition before the deadline. No judges, more time to talk.
+182	Joice is the designer and has the final say
+183	{i}You decide to display the garment on a dress form. You won't need a photo release from [NOME_FAVOR_NINA] for that.{/i}
+184	{i}The hall at Mercado das Oficinas is packed. [NOME_JOICE] saved you a spot next to the dress form displaying her work.{/i}
+185	Show them the piece
+186	Tell them what changed
+187	Then keep the old sketch handy. If I freeze, hold it up.
+188	Take a breath first
+189	Oh no! I spent all week trimming off the extra bits and here I am with a thread hanging off my dress!
+190	{i}She finds a loose thread down the side of her dress, pulls it off and takes a breath as they call her name.{/i}
+191	I trimmed the panels that pulled the most.
+192	{i}The judges praise the clear presentation and ask for more variety. The piece doesn't win a prize.{/i}
+193	{i}The judges give her credit for the process and point out where the finish needs work. No prize.{/i}
+194	Got five minutes?
+195	{i}As the hall starts to empty, you help [NOME_JOICE] cover the dress form. You say goodbye at the door.{/i}
+196	What they said about the piece
+197	I'll give it to you straight.
+198	How you felt
+199	I was shaking at first. Then they asked about the seam and I forgot to shake.
+200	The judges liked seeing how I made it, but they said the finish needed work. I didn't win anything.
+201	{i}You listen to the whole story, start to finish.{/i}
+202	That the hem stayed put
+203	That you talked fast, but you did great
+204	That the finish still needs work
+205	It takes me a while to like it
+206	I love it right away and regret it later
+207	{i}She lays the original sketch beside the simpler one. She points out the change that lets you sit without tugging at the hem.{/i}
+208	Joice offers you a swatch of the actual fabric pinned to a copy of the simplified panel pattern. She keeps the garment.
+209	Joice wants to see if there's a table free at the studio to test a scrap of fabric. You'll need an opening and permission by the end of week 8 to visit.
+210	{i}There's a table reserved for the three of you at the studio.{/i}
+211	{i}At your reserved table, she shows you a scrap of her own fabric. You hold one end while she compares the folds. The studio staff are still in charge of the machines.{/i}
+212	The top one
+213	The bottom one
+214	With the fabric lying still, yeah. Now lift your end a little. See?
+215	{i}It's swap meet day at Praça das Palmeiras. A label on one table sits crooked. [NOME_FAVOR_NAIR], who owns the items, straightens it, takes a look and decides to leave it alone.{/i}
+216	Swap table
+217	Scratched lid, loose divider. Trade only for something you own that Nair agrees to take.
+218	Lamp
+219	On loan until pickup day at the table in week 8. It goes back even if it fits in your room.
+220	Stays on the table. You can copy the recipe if you mark the missing baking time.
+221	Radio, bag and camera
+222	Patched-up radio, no guarantees. Bag available for an agreed trade. Camera with a stuck shutter, display only.
+223	Browsing doesn't mean borrowing or trading
+224	See anything you like or just browsing, honey? Have a seat. There's a chair nobody wanted to lug home.
+225	Try the lamp and agree on a return date
+226	{i}You write down the owner and due date together. You take the lamp on loan.{/i}
+227	Offer a trade for the box or picture frame
+228	Your side of the trade
+229	Only things you own
+230	No internship supplies, borrowed items or things already promised to someone.
+231	Offer this item to Nair. Nothing leaves your backpack until you confirm the trade.
+232	In-person trade · you can cancel
+233	Compare with the sewing box
+234	Compare with the restored picture frame
+235	Confirm the trade
+236	{i}Trade complete. [NOME_FAVOR_NAIR] has [fh_nome_oferecido]. You have [fh_nome_recebido].{/i}
+237	Keep my item and pick another keepsake
+238	Sketch the curve of the lamp
+239	Copy the recipe and mark what's missing
+240	That stain's right over the baking time. Write ‘check’ there. If I guess how many minutes, you'll burn the cake!
+241	{i}You wrap up your visit with the item you picked. Everything else stays on the table.{/i}
+242	{i}You tell her it lit up a smaller corner than you expected.{/i}
+243	Give the lamp back to Nair
+244	{i}She checks the lamp and puts it back on the table. The borrowed lamp is gone from the corner of your room.{/i}
+245	{i}She crosses out the line where you wrote down the lamp's owner and due date.{/i}
+246	Explain that I still need to arrange the return
+247	{i}The entry for the lamp stays open on the sheet, with the due date beside it. The lamp is still hers.{/i}
+248	It did. There's already a photo in it
+249	It did, but it's still empty
+250	No rush. It stands up just fine empty, too.
+251	They did. Everyone's in their own corner
+252	The buttons still get loose
+253	I wrote forty minutes right here, next to the stain. And I copied the whole recipe onto the next page, just in case!
+254	I want to see what's new
+255	I just came to see you today
+256	{i}[NOME_FAVOR_GUTO] and [NOME_FAVOR_LIA], who share the kitchen at the house, already have pots in hand.{/i}
+257	Yeah, a little something for seven.
+258	Got an hour? Tell me what you're up for before I hand you a knife.
+259	{i}You all start cooking lunch.{/i}
+260	{i}It's late afternoon when you start cooking together. You let everyone know you'll be leaving in an hour.{/i}
+261	{i}He pulls his phone out of his pocket. He's telling them now.{/i}
+262	What's already in the kitchen
+263	Shared shelf
+264	Enough rice for the meal, plus vegetables. The labeled container is somebody's lunch for tomorrow. Leave it closed.
+265	Salad — Mari
+266	The bowl's already under the note, hidden behind the plates. The salad got here before the news did.
+267	Expandable table
+268	With the leaf out, it blocks the way to the sink. Keep it folded in.
+269	You can use it with his permission. He needs it back clean. Taking it back is a separate commitment.
+270	Shared kitchen · confirmed contributions
+271	One way to feed everyone
+272	Time agreed on
+273	One hour. Keep the walkway clear. The cooks get to sit down, too.
+274	Rice with veggies and the salad
+275	One dish. Sauce put away with permission. Table folded in, chairs out of the way.
+276	Two seatings, after checking with the guests
+277	You and Lia eat first. Guto and a housemate need to handle serving and cleanup for the second seating.
+278	Stick to what people promised to bring
+279	Bread and fruit confirmed, salad already here. ‘I'll see what I can do’ doesn't count.
+280	Group choice · no dipping into anyone's personal food
+281	Yes, please.
+282	Set the table and keep the walkway clear
+283	Wash the utensils used for prep
+284	Check the table and try walking past it with the pot before deciding
+285	The table and the path to the sink
+286	Set the table like this
+287	Table folded in, path to the sink clear.
+288	Kitchen trial run · nothing changes until you choose
+289	{i}You set out the plates. Someone tests the path to the sink before everyone sits down.{/i}
+290	{i}You wash and put away the prep utensils. The labeled container stays closed.{/i}
+291	{i}[NOME_FAVOR_LIA] sits down. For a few seconds, all you hear is the clink of silverware.{/i}
+292	I was about to get mad at people who'd done exactly one thing. Said yes to a dinner invitation.
+293	Lia offers you the recipe listing what you served: bread, fruit and the salad that was already made.
+294	Lia offers you the recipe with the amounts and the order of the two seatings. She noted that the salad was already made.
+295	Lia offers you the recipe for rice with veggies, with the amounts and a note that the salad was already made.
+296	Leave the clean pot in the kitchen
+297	Offer to return the pot if the timing works
+298	{i}You ask if he's talking about you or the pot.{/i}
+299	Return the clean pot
+300	Leave the return pending
+301	By the time we got up, everything we cooked with was already dry in the dish rack. I actually ate without keeping one eye on the sink.
+302	Good thing we asked what everyone was bringing. I would've counted that ‘I'll see what I can do’ as a yes.
+303	Even one dish was a ton of work! I knew exactly how many people were coming to eat. Never even thought about who'd cook.
+304	Everyone's up for setting aside a shelf to share. That way we can agree on what goes there and leave everyone else's stuff alone.
+305	Rice
+306	Label and pen
+307	Yeah, if we plan ahead, at least nobody gets blindsided. But we can still come in here just to hang out, right?
+308	Of course! Even better if you help us figure out what to make. Just give me a heads-up if we're cooking.
+309	Helping plan the shared shelf is optional. You don't have to bring food to hang out.
+310	I'm looking at the recipe for our next dinner. It says ‘one pot.’ Would it kill them to say what size? Which one would you use for seven people?
+311	The deep one
+312	Two small ones
+313	Return the clean pot now
+314	Arrange to return it later
+315	Community shelf
+316	Shared
+317	Only labeled food that's been cleared for sharing. The next contribution is still up for discussion.
+318	Personal
+319	Names and plans for the food still count. Joining in doesn't make every container fair game.
+320	Planning only · no meals or ingredients added
+321	{i}In the lobby of the Cineclube do Centro, [NOME_FAVOR_CELINA], who handles programming and projection, holds an open envelope and a half-finished poster.{/i}
+322	When the Street Wakes Up
+323	Four frames from the copy we received
+324	A gate going up. Hands spreading a towel. A fruit stand. An empty bus rounding the corner.
+325	End of copy
+326	The screen goes dark after the bus. Running time: 12 minutes.
+327	Fictional film club movie · read at your own pace
+328	{i}The envelope from Rita, the editor, explains the two cuts: twelve minutes for the route alone, eighteen with the conversation at the old bus stop.{/i}
+329	{i}[NOME_FAVOR_ADEMAR], one of the residents in the film, came to check on the screening he was invited to. He listens from the doorway.{/i}
+330	My daughter asked if I got any lines.
+331	Which screening can we advertise?
+332	The short version is a complete cut by Rita. The long version hasn't arrived.
+333	A talk with Ademar
+334	He's willing to talk if you arrange it ahead of time. No surprises in front of an audience.
+335	Show the short cut with a heads-up before the screening
+336	Poster: 12 minutes. The film ends with the bus. Ademar is in the audience.
+337	Ask permission to show a separate clip
+338	In-game request to Rita and Ademar. Until they reply, you can't show the clip or splice it into the film.
+339	Host a storytelling circle
+340	The circle goes on the program. The longer cut still has no date. The street photo gets a caption identifying it as a photo.
+341	Poster in progress · no messages sent outside the game
+342	Leave the poster with me. I won't announce anything until we decide.
+343	{i}It's screening day at the film club. The rows are filling up, and [NOME_FAVOR_ADEMAR] stops to talk to you before taking his seat.{/i}
+344	{i}Before the screening, Celina shows you Rita's reply. You can show the twelve-minute cut, then the separate clip, if you advertise a screening with discussion. Ademar confirms you can use his comments.{/i}
+345	Screening with discussion
+346	Film · 12 minutes
+347	Gate, towel, fruit stand, bus. Credits for Rita.
+348	Separate clip, shown with permission: Ademar and someone else wait at the old bus stop.
+349	Fictional screening · two clearly labeled parts
+350	{i}People share stories between the rows of seats. The street photo goes around, labeled as a photograph. The projector stays off.{/i}
+351	We held the circle, so I can write that down. As for the longer cut, we still don't have a copy or a date. I won't advertise it like anyone's seen it yet.
+352	12-minute screening
+353	Last frame
+354	The empty bus rounds the corner. The screen goes dark and the credits roll.
+355	When the Street Wakes Up · edited by Rita
+356	Okay, I've got it from here. Thanks for checking everything with me and staying till the end.
+357	Agree to a group photo
+358	{i}She takes a picture of everyone who agreed to be in it.{/i}
+359	Go with a photo of the empty seats
+360	{i}She waits for the room to clear and takes a picture of the seats.{/i}
+361	Keep the transcript Ademar approved
+362	Did you get the part where I was holding the sign? Leave that out and how am I supposed to be an address?
+363	Just listen and remember the conversation
+364	Celina offers you a participant card and the program for the screening with discussion. The film and approved clip are listed separately. Neither item guarantees a seat or unlimited booth access.
+365	Celina offers you a participant card and the program for the storytelling circle you held. It lists the longer screening with no date set. Neither item guarantees a seat or unlimited booth access.
+366	Celina offers you a participant card and the program for the short screening, including the twelve-minute running time and the notice. Neither item guarantees a seat or unlimited booth access.
+367	Back of the program
+368	At the end of the event
+369	Shadows cast by those who stayed: a bus, a fruit stand and Ademar at the stop.
+370	Celina's cutout, made from today's shadows
+371	{i}The program pinned next to it lists two separate entries: ‘Storytelling circle · held’ and ‘Longer screening · announced, date pending.’{/i}
+372	{i}The program taped to the poster says twelve minutes, ending with the bus. There's no mention of the conversation at the stop.{/i}
+373	{i}The transcript of Ademar's story is in your notebook, just as he approved it.{/i}
+374	{i}Ademar's story lives only in your memory. You didn't write any of it down.{/i}
+375	The bus pulling away
+376	The conversation with Ademar
+377	I want to see the longer cut
+378	Celina offers a guided twenty-minute visit to the booth, using only materials Rita approved.
+379	{i}She opens the approved copy and points out the running time before the first frame. You compare it with the program from the screening.{/i}
+380	Make a shadow movie with them.
+381	All those buses I waited for there, and I never noticed my own shadow.
+382	End the screening here.
+383	I'll shut everything off, then. The table can wait.
+384	{i}The downpour has passed. Under the shelter at the Aterro, Dora, who runs the clothesline exhibit, takes down a wet label. Iara, one of the artists, keeps a dry envelope tucked under her arm.{/i}
+385	{i}She's the first to laugh. She smooths out the envelope.{/i}
+386	{i}Iara opens the envelope on the bench. Three clothespins are still free on the line.{/i}
+387	What fits under the shelter
+388	Center aisle
+389	Keep clear. Someone with a stroller needs to get through.
+390	Space on the line
+391	Three lightweight prints. No heavy frames on the line.
+392	Materials and artist credits
+393	Damp watercolors stay with the artists. Check the records and ask the artists before remaking the labels.
+394	Three Windows
+395	Morning, afternoon and night. The comparison is part of Iara's series.
+396	Covered exhibit · rain in this scene
+397	What's on display today
+398	No arrangement shows everything
+399	If you put a piece away, agree on what happens to it next.
+400	Announce a rotation, with all three windows together later
+401	First set now. Dora handles the switch. The second set includes all three windows when Iara's mom arrives.
+402	Afternoon photo with Iara telling the story
+403	Iara picks one photo. You stay for the start of the conversation until you have to leave. She can stop at any time.
+404	Save the series for a later showing, date pending
+405	Smaller works today. All three windows stay safe, with the date clearly marked as pending.
+406	Decision made with Dora and Iara
+407	I talked to the other artists. When your mom gets here, I'll put all three up together and post a notice at the entrance.
+408	{i}One visitor stays to ask a question. The other moves on. Iara looks at the pictures again.{/i}
+409	{i}The first set goes up on the line, leaving the aisle clear. The second set, with all three windows, goes up when Iara's mom arrives. No set time. Dora will make the switch.{/i}
+410	{i}Only the afternoon photo goes up on the line, with Iara's label. The other two go back in the envelope. Dora takes it from here.{/i}
+411	{i}Smaller pieces hang on the line, leaving the aisle clear. The three windows stay safe. The label reads ‘date pending.’ Dora takes it from here.{/i}
+412	{i}On the line under the shelter, three photos show the same window at Iara's place: the curtain in the morning, the shadow in the afternoon and, at night, her reflection in the closed window.{/i}
+413	Just now
+414	I saw it and didn't want to say anything
+415	{i}Only the afternoon photo stayed on the line: Iara's window again, with the shadow. She still has the other two.{/i}
+416	I'd tell the story
+417	Just the photo
+418	Keep my reminder for the second showing
+419	Dismiss my reminder without marking the showing complete
+420	Okay, I'll take your reminder off. The photos are safe. And look here, the second showing's still open.
+421	Only take it if you want it.
+422	Iara offers you a small print for personal use. You can leave it with her.
+423	Keep the print for my wall
+424	Keep it safe in my backpack
+425	I'd love to
+426	{i}She holds the print up to the light so you can see the shadow.{/i}
+427	I just came by to say hi today
+428	{i}[NOME_JOICE] lines up the poster with the corner of the board, steps back and gives up.{/i}
+429	The first frame
+430	Preview · no photo yet
+431	A repaired bench, a quiet sign and the hallway windows. Pick what made you stop.
+432	The bench through the plants
+433	There's a patch on the seat. Someone took care of it before you even noticed it.
+434	The quiet sign and the cart
+435	Huge sign, a cart in the reflection, no one you can identify. It's like a photo you can hear.
+436	The windows and the half-closed blind
+437	One blind breaks the pattern. Leaving it in tells you something else about the place.
+438	First walk · confirm before taking a photo
+439	Someone in the hallway
+440	{i}You lower your phone. You hadn't taken the picture yet.{/i}
+441	Wait for them to walk by
+442	Change the angle before taking the photo
+443	{i}You check that nobody else is in the frame and take the first photo. The passerby isn't in any of the copies.{/i}
+444	{i}Another week, different light in the same spot. A leaf has landed on the bench.{/i}
+445	{i}You ask if you need the leaf's permission, too.{/i}
+446	{i}You round out the series with a well-worn handrail and an open classroom door with an empty chair inside.{/i}
+447	{i}The new photos show a row of chairs facing a blank wall and a crooked poster surrounded by straight lines.{/i}
+448	{i}You photograph the palm tree's shadow and the reflection of the hallway. You check that nobody's recognizable in the glass.{/i}
+449	{i}You change the caption to ‘The Campus I Walked Right Past.’ She smiles.{/i}
+450	Put all three on the table. Look how the story changes when we switch them around.
+451	On-campus contest and exhibit
+452	{i}Campus exhibit: [fh_legenda!q], with credit for both of you and no promise of a prize.{/i}
+453	Campus board, no contest
+454	{i}You see the series on the campus board: [fh_legenda!q].{/i}
+455	Private album, no exhibit
+456	{i}Private album on your phone: [fh_legenda!q], in that order. Nothing on the board.{/i}
+457	Delete the photos and keep just the memory
+458	{i}You delete the photos. No copies left on the phone or the board.{/i}
+459	Leave the series up until the exhibit ends
+460	Leave it up till the end! I'll stop by to make sure nobody messed with the order.
+461	Take it down and keep only the approved private album
+462	The organizers offer you a paper holder for three pictures. Since the series stayed in a private album, the holder comes empty, ready for your drawings.
+463	The organizers offer you a paper holder for three pictures. It lists only the titles from the exhibit ({titulos}). The photos stay where you agreed to display them.
+464	The organizers offer you a paper holder for three pictures. It lists only the titles from the exhibit. The photos stay where you agreed to display them.
+465	The organizers offer you a paper holder for three pictures. Since you deleted the photos, it comes empty, ready for your drawings.
+466	There's a thirty-minute workshop on framing shots in week 8. You can borrow a camera for the session and return it before you leave.
+467	They couldn't let us use the camera today. We'll come back another day.
+468	One chair, two ways to frame it
+469	Room to breathe
+470	The whole chair fits, with space all around it.
+471	At the edge
+472	The back of the chair nearly touches the edge. The space seems to go on beyond the frame.
+473	Compare the empty space
+474	You point out how much room there is around the chair.
+475	Compare the crops
+476	You point out what now falls outside the frame.
+477	Campus camera · for use during the workshop
+478	{i}Before leaving, you hand the camera back to the workshop leader.{/i}
+479	It starts with someone who already took care of the place.
+480	And ending on that handrail makes me want to see where the path goes.
+481	It starts with the time of day.
+482	And look at the hallway reflected in the glass at the end! It's like we're right back there.
+483	1 · opens the series
+484	3 · closes the series
+485	Position {vaga} of 3: {titulo}. {descricao}
+486	In hand. Use the arrow keys to switch slots.
+487	← Earlier
+488	Move {titulo} earlier
+489	Later →
+490	Move {titulo} later
+491	Holding {titulo}: tap another card or use ← →. Esc lets go.
+492	Pick up a card or use Earlier and Later. Nothing's saved until you finalize the order.
+493	Finalize the series in this order
+494	Look at that window! We came here because we thought it'd rain, it didn't even rain, and now I want my picture right here!
+495	{i}You pick the chair and the reflection in the glass, with no recognizable customers in the background.{/i}
+496	{i}You pick a bench. She rests her elbow on the back, then pulls her arm in.{/i}
+497	{i}You stay in the same spot for this quick outing. All you change for the second shot is the angle.{/i}
+498	Go ahead. We'll look at them together after.
+499	Ask her to tell you one little thing about her day
+500	Offer a moment of quiet
+501	Show her the preview before going on
+502	{i}You frame two shots. When someone steps into the background, you wait for them to pass before taking the picture.{/i}
+503	Two photos, no plans for them yet
+504	Laughing
+505	Shoulders relaxed, face turned toward the conversation.
+506	At ease
+507	She looks out of the frame. A strand of hair falls across her forehead.
+508	Hear which one Joice wants to keep
+509	She picks the one where she's at ease. She felt good without having to show it.
+510	Ask to look them over together one last time
+511	Joice looks at both again. It's still her call.
+512	Ask if she'd rather just remember the outing
+513	Joice can turn down both photos. Confirming deletion erases the copies and leaves only a written memory.
+514	Private preview · nothing sent or posted
+515	Confirm deletion of both photos
+516	Decide another time
+517	I'll keep one just for me
+518	Is your album full? Don't delete anything for me. I'll keep mine.
+519	Give her the photo without keeping a copy
+520	Okay. Just between us, all right?
+521	{i}[NOME_JOICE] slips off her sandals and heads down to the sand. You follow.{/i}
+522	I left the frame empty for now. I didn't really like the photos. But the walk? I loved that part!
+523	Accept the frame with a print approved for private use
+524	Go with the note
+525	The note it is. I'll keep the frame.
+526	Thank her and turn down the gift
+527	Joice offers you a note: ‘Thanks for the afternoon. It was nice not having to show my work.’ There's no portrait attached.
+528	I want it on my desk back in my room
+529	{i}Your desk is full. You keep the gift in your backpack for now.{/i}
+530	I'll keep it in my backpack for now
+531	So, gonna catch me off guard or take your time framing the shot?
+532	Off guard. I'll snap two and we'll see
+533	Off guard is good. No time to pose.
+534	Let's take our time. Let me frame it
+535	Okay. Just don't tell me when, or I'll start thinking about my hands.
+536	And the guy actually apologized to the bread! Under his breath, but he did.
+537	{i}She gazes into the distance and forgets about the phone for a moment.{/i}
+538	Giving up? Just catch me off guard, then. That's when I look best.
+539	Hey, where's my face? It's pretty, but I thought this was my portrait.
+540	I'll take another one
+541	Go ahead. I'm still here. All of me.
+542	Better catch you off guard
+543	Catch me off guard. That's when I look best.
+544	Wait, in black and white my eyes go straight to my face. I like it.
+545	Look at my face! I was still rooting for the bread.
+546	I didn't even notice you took it. Look how happy I was.
+547	Keep this one?
+548	Yeah. I even forgot about my hands this time.
+549	I want to try one more
+550	One more. Just one, okay? Any more and I'll start posing.
+551	{i}A black cat swivels one ear without getting up. You both slow down.{/i}
+552	Watch from the bench
+553	{i}You sit a comfortable distance away. The cat sticks to his own schedule.{/i}
+554	Ask if he usually comes over
+555	Keep walking without going any closer
+556	Take the bowl to the person in charge
+557	Garden caretaker
+558	{i}You hand the empty bowl to the caretaker. She confirms where it goes and sets it by the water station.{/i}
+559	Just go along with Joice
+560	Think of a name or revisit the nickname
+561	Just stay here a little longer
+562	{i}For now, the bench, the shade and the company are enough.{/i}
+563	Nori
+564	Eclipse
+565	Suggest another nickname
+566	A nickname to agree on with Joice (up to 24 characters):
+567	Leave it as is for now
+568	How about we call him [fh_nome!q], just between us?
+569	Confirm this nickname
+570	Cancel and keep the old name
+571	{i}In the hallway at Galeria Estação, a fan makes the corner of a poster flap against a display stand.{/i}
+572	{i}[NOME_FAVOR_NARA], an illustrator, is half hidden behind her own booth, a folded zine in her hand and violet ink on her fingernail.{/i}
+573	{i}She opens to a page where the shadow of a clothesline cuts across a window.{/i}
+574	I make these little stories, too. But I get so quiet when I show them... Look at the tiny corner I gave them on the page! Can you help me for about forty-five minutes? Then I'm closing up.
+575	Three works cleared for use
+576	Macaw
+577	Commission with permission to reproduce. Bold diagonal, bright colors.
+578	Window at Six
+579	From the zine Houses Awake. The neighbor took in the laundry when the shadow reached the ground.
+580	Two Tries
+581	One misaligned print and one more precise one. Nara likes to keep both.
+582	Sample limit
+583	Cover and one or two pages. The last page stays in the full zine Nara shows in person.
+584	Words and art by Nara
+585	I like the macaw. I just want people to see the other drawings, too.
+586	Opening the portfolio
+587	What the first image promises
+588	The next page needs to keep the same conversation going. The macaw stays in the portfolio.
+589	Lead with the window and organize by theme
+590	Window at Six → little stories → Macaw under Commissions. Readers know it's a sample before they reach the cutoff.
+591	Lead with the prints and organize by process
+592	Two Tries → window → another use of the technique in Macaw. Skip the ‘before’ and ‘after’ labels. Both prints matter to Nara.
+593	Not published yet
+594	Now it sounds like me, minus all the awkwardness. And the macaw's still there, just a little less front and center.
+595	Sample with cover and one page
+596	Sample with cover and two pages
+597	Approved caption: At six, the shadow takes in the laundry
+598	Caption: Window at Six — from the zine Houses Awake
+599	Window at Six comes first now. Macaw comes later under Commissions. The next page keeps the conversation going.
+600	The two prints come first, without ‘before’ and ‘after’ labels. The little story comes next, and Macaw shows another use of the technique.
+601	Cover and one page. The story continues in the full zine.
+602	Cover and two pages. Nara keeps the ending.
+603	‘At six, the shadow takes in the laundry.’ Nara wrote the line. Readers step into the scene without knowing where it's from.
+604	‘Window at Six — from the zine Houses Awake.’ Readers know right away there's a whole zine.
+605	Sign for Nara to approve
+606	What changed in the revision
+607	Sample
+608	Words and art by Nara. Revised with you.
+609	Local preview · needs Nara's approval · nothing published
+610	Review it with Nara and hand over this version
+611	Just keep the draft for now
+612	Add ‘Story in Sequence’ to the portfolio
+613	Keep the approved caption
+614	I'll leave it the way we read it together.
+615	This one's yours! Take the whole zine. I know we agreed to show only a little bit on the page, but I'm giving you this one!
+616	Nara signs a print copy of Houses Awake. The limit on the public sample stays the same.
+617	She offers a thirty-minute folding workshop at the artists' table. You'll need a reservation and she'll need to be there.
+618	I set aside a sheet for you. First, bring the two corners together, nice and light. If you press now, you'll crease it.
+619	Try a fold and compare the pages
+620	{i}You fold the sheet. The inner margin shrinks. Nara asks you to open it before marking the cut.{/i}
+621	Ask if you can show her an interface that's ready to use
+622	Conversation at the artists' table
+623	Demo with fictional data or details left out. Nara chooses to take part.
+624	First impression
+625	She looks for the main action before the details and asks what happens next.
+626	An observation from this conversation, not project approval
+627	{i}The phone rings at the counter in Galeria Estação. [NOME_FAVOR_SERGIO], who repairs and sells secondhand goods, tries to answer while holding a lamp. The stem buckles. You point it out and he steadies the base.{/i}
+628	{i}He hangs up, offended on the lamp's behalf.{/i}
+629	She spent twenty years in somebody's living room, got a new cord, and now they want her to have a twin! Then again, look at that page... It does look like I've got two!
+630	Three items, three different statuses
+631	Green lamp
+632	Reserved through Friday. Rosa replaced the cord. Original shade with a visible mark.
+633	Open for inquiries. Repaired clasp and visible scratch on the lid.
+634	Blue vase
+635	Past work, already delivered. The photo shows a completed repair, not an item in stock.
+636	Details confirmed by Sérgio
+637	Two ways to introduce the shop
+638	What customers can do
+639	Box: ask about the item. Lamp: ask about the reservation without getting in line. Vase: learn about the repair.
+640	Lead with what's open for inquiries
+641	Box first. Lamp under Reserved. Vase in the repair archive with no offer to sell.
+642	Keep items and stories together with the status alongside
+643	One-of-a-kind items. Ask Sérgio. Open for inquiries, reserved through Friday, already delivered.
+644	Local page · no checkout or publishing
+645	Check a short list at the start of each shift
+646	Update the card when the item's status changes
+647	Check the statuses and give Sérgio the revision
+648	{i}You check the reservation, the scratch and the delivered item. Sérgio reads all three actions as if he were answering the phone and gives his approval.{/i}
+649	Just save the draft
+650	{i}The lamp is gone from the counter. Sérgio starts wiping the swirl of dust with his sleeve, catches himself and gets a cloth.{/i}
+651	I crossed it off before I opened up. The phone rang right then, but this time I didn't get sidetracked.
+652	{i}The new description of the box says ‘small scratch.’ You ask how small.{/i}
+653	Oops, I wrote ‘small.’ Here I go trying to sell it again, huh?
+654	Use ‘Visible scratch on lid. See photo.’
+655	That way they know about the scratch before they get here.
+656	Ask for a closer photo before changing it
+657	Sérgio offers a folded sheet with this version and his repair notes. The paper shows the revision date. It won't update itself.
+658	He offers thirty minutes at the small repairs workbench. He'll be there to guide you with the shop's tools.
+659	{i}You hold the piece while he shows you how far it opens. The edge scrapes on the first try. You loosen it, line it up and try again.{/i}
+660	Compare how it opens before and after
+661	Note what needed lining up
+662	Write down the top edge. It's always the top one, and I always start at the bottom.
+663	Reserved through Friday
+664	Rosa replaced the cord. Original shade with a mark.
+665	Ask about the reservation
+666	Open for inquiries
+667	Repaired clasp. Visible scratch on the lid.
+668	Ask about the item
+669	Past work, already delivered
+670	The photo shows a completed repair, not an item in stock.
+671	Learn about the repair
+672	A · Open for inquiries first
+673	B · Items and stories together
+674	Hi, do you still have the green lamp?
+675	Answer here · second section
+676	[NOME_FAVOR_SERGIO]: Found it in two steps. Missed the story about the cord.
+677	Answer here · first screen
+678	[NOME_FAVOR_SERGIO]: Read the story first. Still got to ‘reserved.’
+679	Do you sell that blue vase in the photo?
+680	Answer here · third section
+681	[NOME_FAVOR_SERGIO]: It's in the repair archive. Nobody mistakes it for stock.
+682	[NOME_FAVOR_SERGIO]: ‘Already delivered’ right on the card, next to the repair.
+683	[NOME_FAVOR_SERGIO]'s shop · Galeria Estação
+684	Ask by phone or at the counter
+685	Open for inquiries
+686	Reserved
+687	Repair archive
+688	One-of-a-kind pieces, each with a story
+689	Answer the test call
+690	Another call
+691	Hang up
+692	Selected · awaiting confirmation
+693	Selected · confirm below
+694	Choose this layout
+695	View the other page
+696	Back to both pages
+697	Practice only. A fictional caller asks a question and the pages show where they find the answer.
+698	The phone rings. “%s”
+699	Open a page for a closer look. If you load a save, choose again.
+700	Home page: %s
+701	Home page: none selected
+702	Confirm this layout
+703	{i}At the front desk of Passo Livre gym, Antônio, who leads the open class, moves a thumbtack. The sheet on the board hangs even more crookedly.{/i}
+704	{i}On the board: ‘Wednesday, 4 pm — open class.’ On the desk: ‘Talk to Antônio to confirm.’{/i}
+705	Take the guesswork out of joining
+706	Board
+707	Regular schedule and this week's change listed separately. Newcomers need to make arrangements first.
+708	Route observed
+709	Entrance → front desk → bench. Anything you haven't checked stays an open question.
+710	Reply card
+711	Received means he's read it. Confirmed means Antônio has arranged the visit. One doesn't mean the other.
+712	Passo Livre · front desk
+713	How to request a first visit
+714	Sample times
+715	Tuesday at 10 am, Wednesday at 4 pm and Friday at 3 pm. Sample times for comparison only. No spot confirmed.
+716	Show times and contact information
+717	Talk about your first visit. Antônio replies before you leave home. No counter showing spots left.
+718	Allow requests with confirmation later
+719	Request a spot → Request logged, waiting for Antônio's reply. Visitors can go back to the schedule.
+720	Local simulation · nothing sent, no health data
+721	No worries, we can look at it another day. I'll leave the board as it is for now.
+722	I'll get more questions, I know. But can you imagine having to tell someone at the door that the spot I promised them was gone?
+723	Highlight how to get to the front desk
+724	Highlight what to ask before coming in
+725	Arrival checklist
+726	Board and page
+727	Newcomers welcome with confirmation.
+728	Larger text
+729	Schedule first, then the condition for visiting, then the action after the full explanation. Scroll to check the end.
+730	Demo status
+731	A logged request doesn't guarantee a spot. No one was actually signed up.
+732	Check the page against the board
+733	Both show the same condition. Antônio approves the revision.
+734	Demo only · no actual sign-up
+735	Antônio offers you the group's card, still unstamped. Having the card doesn't confirm a spot or attendance.
+736	{i}Antônio sits on the bench with a container and a spoon that's way too small. He lifts the container in greeting.{/i}
+737	I would have
+738	Oh, so you'd have looked for that on the page, too. Good thing we put it there.
+739	I would've just shown up
+740	Antônio offers a thirty-minute introduction to the group in the studio at a confirmed time. You can watch the setup or join the conversation. No one will prescribe a workout.
+741	{i}In the studio, the group is setting up for class. Antônio comes over to greet you.{/i}
+742	Watch how they set up the space
+743	{i}You watch the setup, staying out of the way. The group explains where they put the supports.{/i}
+744	Join the introductions
+745	{i}Everyone shares what they wanted to arrange before coming in. You introduce yourself without having to share any health information.{/i}
+746	{i}Through the window of the community room at Centro Pontes, you can see the foot of the hill and a clothesline outside a house. Someone returns a few pencils, says thanks and heads out.{/i}
+747	{i}Aline, who runs the workshops, pins a banner down with her elbow.{/i}
+748	{i}Two workshops with overlapping times on the banner.{/i}
+749	Who fits on the schedule
+750	Aline · confirmed
+751	Morning, notebook workshop and organizing. Needs to leave at noon.
+752	Rosa · confirmed
+753	10 am–noon, setup and cleanup. She didn't offer to teach a workshop.
+754	Davi · awaiting reply
+755	Arrives at 2 pm. Hasn't confirmed he can stay until 4 pm.
+756	Extra person
+757	Blank card. Nobody's confirmed for this spot.
+758	Fictional availability · Janela Aberta
+759	{i}She peels the tape off the blank card and flips it over for scratch paper.{/i}
+760	What we can do on Saturday
+761	What matters to Aline
+762	A table where people can finish something and enough time for Rosa to put the supplies away without staying late.
+763	Confirm the morning and clearly mark the afternoon as pending
+764	Notebooks, 10 am–noon, Aline with help from Rosa. Stamps, 2–4 pm, only if Davi confirms. Let people know before Saturday.
+765	One smaller workshop in the morning
+766	Notebooks, 10 am–noon. Stamps will have to wait for a new date. Nobody's covering an imaginary shift.
+767	Schedule revised · workshop hasn't happened yet
+768	{i}A reply from Rosa pops up on Aline's phone. She'll help set up and clean up, as agreed.{/i}
+769	One long table with tools in the middle
+770	Two smaller tables with supplies split between them
+771	Two it is. I'll stand in the middle and pretend it's a strategy.
+772	Give Aline the revised schedule
+773	Keep it as a draft and leave the notice up
+774	{i}It's after Saturday. There are paper scraps in a box and a yellow notebook on the table. You've come to see how it went.{/i}
+775	We finished the notebooks and put the supplies away with Rosa. The stamps never even left the box. We still need to pick another date.
+776	{i}Aline sticks the new notice on the board over the old one.{/i}
+777	Saturday's board
+778	Morning · held
+779	Notebooks, 10 am to noon, with Aline and Rosa. The room was all cleaned up by noon.
+780	Afternoon · postponed
+781	The 2–4 pm stamp workshop didn't happen. Davi told us ahead of time he couldn't stay. No new date yet, and nobody covered the shift.
+782	You heard about it from Aline. You weren't at the workshop, and the board doesn't say you were.
+783	Notice posted after Saturday
+784	Afternoon · date pending
+785	The stamps stayed in the box. We still need to set a new date.
+786	Keep a photo of the empty table and notebook, taken with permission
+787	Just keep a note about what Aline said
+788	Write down the part about the glue! We had two tables and I made more trips than the glue bottles did.
+789	Aline offers to check if you can book the craft room for forty-five minutes to make your own notebook. Pick up the key in person at the session and return it before leaving.
+790	{i}Aline sets aside paper and glue for your notebook. You check the fold before gluing. One edge comes out a little crooked.{/i}
+791	Reinforce the fold before finishing
+792	Hold it for about ten seconds. I let go of mine at five.
+793	Leave the mark and finish the notebook
+794	{i}You gather the scraps and return the key. It goes back on the hook. The notebook you made goes home with you.{/i}
+795	{i}On duty at Pátio Animal, Bento straightens the flyers. Pingo, his caramel-colored dog, sleeps out of the way. One ear twitches when the chair creaks.{/i}
+796	Got about forty-five minutes to give me a hand? I want people to read this and want to meet Jujuba. And ask more about her, too.
+797	Jujuba when she's not posing
+798	One observation
+799	Sometimes she likes to play fetch with people she knows.
+800	Warming up
+801	She takes time to warm up to new people. Someone she already knows took the photo.
+802	Open question
+803	The team still needs to discuss and assess how she'd get along with other animals.
+804	How to meet her
+805	Talk to Bento during his shift and arrange a supervised visit. The foster home's address and details about potential adopters stay private.
+806	Team-reviewed notes · no guarantees about fit for any home
+807	{i}Pingo stretches out a paw. Bento scoots his chair back to make room before going on.{/i}
+808	Introduce her at her own pace
+809	Details that stay in view
+810	Give her time to warm up. Other animals still need discussion. First meeting supervised.
+811	Start with a glimpse of Jujuba's day
+812	Photo by the ball → observations → open question → arrange a talk with the team. The close-up of her nose comes later.
+813	Start by inviting people to a supervised meeting
+814	Come talk to us about meeting Jujuba → routine → warming up slowly → question about other animals.
+815	Local page · nothing sent, no fees or adoption
+816	No rush. The cards can stay here till we decide.
+817	Jujuba waits for the ball with someone she knows
+818	Review with Bento
+819	She needs time with new people. Keep this next to the photo where it's easy to see.
+820	What we still need to discuss
+821	How she'd get along with other animals is still an open question.
+822	Where Jujuba is
+823	She's staying with a team member until a good match comes along. This introduction doesn't change that.
+824	Next step
+825	Arrange a conversation with the team. This doesn't confirm a visit, adoption or pickup.
+826	Go over the cards with Bento
+827	Bento recognizes the dog he knows and the conversation he could have. He takes this version.
+828	Approval of the profile only · no decision about the dog
+829	Let Pingo rest
+830	Ask if the bowl should be closer
+831	Ask for a photo without calling Pingo or moving him
+832	Keep the photo taken with permission while he stays put
+833	Skip the photo and just watch
+834	What she's afraid of
+835	How she plays
+836	Whether she likes new people
+837	I'm rushing around putting everything away and look at Pingo, out cold... Couldn't even open one eye!
+838	{i}Bento gives up on the papers that keep unfolding and pulls up a chair.{/i}
+839	Bento offers a field notebook with tips for a first meeting and blank pages. It contains no private details or photos anyone declined.
+840	He can arrange a twenty-minute walk with Pingo. Bento holds the leash and Pingo has to want to go. This is separate from meeting Jujuba.
+841	{i}Pingo sees the leash in Bento's hand and heads straight for the door.{/i}
+842	Walk along with Bento holding the leash
+843	{i}Pingo stops at the same spot twice. Bento waits before moving on.{/i}
+844	Watch for a short stretch and head back early
+845	{i}You walk the first stretch and agree on when to head back. Bento holds the leash and lets Pingo set the pace.{/i}
+846	I'd rather chat on the bench
+847	Note the short route in the notebook you received
+848	Just remember the conversation
+849	{i}Before the week ends, you look back on what you did outside the internship.{/i}
+850	{i}[NOME_JOICE] texts you that [fh_nome!q] showed up in the garden. Same flowerpot, same shade. The nickname is still just between you two.{/i}
+851	{i}[NOME_JOICE] tells you the cat came back to the garden. He can keep showing up even if you two haven't settled on a nickname.{/i}
+852	{i}She adds that the bowl is at the water station you agreed on with his caretaker.{/i}
+853	{i}Under the shelter at the Aterro, Tomás, Danilo and Renato gather at a side table. They're organizing an amateur soccer cup among friends.{/i}
+854	{i}Tomás turns the clipboard into the wind. The other end of the sheet lifts up. Danilo weighs it down with his water bottle.{/i}
+855	{i}Renato turns the laptop around. ‘Copa do Aterro — four teams.’ A button says ‘Secure your spot.’ There are five requests on the list.{/i}
+856	{i}You point out that's a big promise for one field.{/i}
+857	I'll help. I follow soccer better on the standings page.
+858	I can't take this on.
+859	{i}You say you can still hold the paper down.{/i}
+860	Rules that fit on one screen
+861	What we agreed on for this cup
+862	Made-up test data · no real people registered
+863	{i}You suggest settling on a rule before looking at the fifth request.{/i}
+864	Take complete requests in order and issue receipts.
+865	{i}You remind them that paper requests need receipts, too.{/i}
+866	Change ‘Secure your spot’ to ‘Submit request’ and explain how confirmation works.
+867	That's awesome! We get the request, check the roster, make sure the team can play that day and then we confirm. Nobody's gonna hit that button and think they're in.
+868	Keep the button and explain only in the footer.
+869	Let's put the limit right by the button.
+870	{i}Next to the ‘Submit request’ button, you write: ‘Received doesn't mean confirmed.’{/i}
+871	I'd rather have you review this part.
+872	{i}The laptop saves ‘Cup agreements — draft.’ The public still sees that registration is in the works. You'll check it another day.{/i}
+873	{i}Tomás brought confirmation of the field booking. Renato puts a sheet titled ‘Ways to Break the Page’ next to the laptop.{/i}
+874	{i}Renato puts two bottle caps on the same square on the sheet.{/i}
+875	Two games take the field! The grass quits!
+876	Keep the play-by-play.
+877	I'll take the shade by the bench.
+878	{i}He puts the bottle caps away. The rules are still open on the screen: goal difference, goals scored and, if needed, a documented draw.{/i}
+879	{i}You agree. Without a written rule, the standings would come down to alphabetical order.{/i}
+880	Cup rules
+881	Participants' agreement
+882	We gotta check all five requests to test this. If we're missing one, we can't pick the teams yet.
+883	Rules checked, test case checked. We won't open registration for real till we're done talking this through.
+884	{i}Round one is on Saturday. If anything needs to change, you'll talk before round two.{/i}
+885	{i}Round one is over. The three organizers are wearing the jerseys they picked for practice. This week, ahead of Saturday's second round, Tomás brings the revised field booking.{/i}
+886	Those two time slots don't fit Tomás's booking. Let's fix the sheet first, then I'll call all four.
+887	The order changed. I'll check back with all four.
+888	Renato, who's handling the notices
+889	Danilo, who knows the goalie
+890	I'll tell them
+891	Okay, I talked to all four. Each one read both times back to me. Now we can log that they got the update.
+892	{i}The original schedule stays public. The proposal is on hold until the end of the week. After that, the three of them will post it without you.{/i}
+893	‘Moved from 2 to 4:30 pm’ on the first line, reason underneath. That way I can read it over the phone without looking for a key.
+894	{i}Renato steps away with his phone for a moment.{/i}
+895	I talked to all four! Each one read both times back to me. Now we can mark the update as received.
+896	{i}It's business as usual at the shelter. No trophy or party at the table. Renato draws an arrow in the corner of his copy.{/i}
+897	{i}You say you thought it was one of the teams.{/i}
+898	{i}You remind them they had to finish part of it.{/i}
+899	{i}You tell them you thought you were just going to fix a page.{/i}
+900	Review notes
+901	Available later in Documents
+902	You can use the name I chose.
+903	I'd prefer ‘reviewed together.’
+904	Accept the card.
+905	Keep it in my backpack.
+906	Leave it in my room if there's space.
+907	{i}With no free spot in sight in your room, the card stays safe in your backpack.{/i}
+908	I'll look it up on my laptop.
+909	{i}You say you want to take that idea with you: check before you promise.{/i}
+910	Man, I just picture some guy leaving home to play because I told him there was a spot. Then he gets here and there isn't one? No way!
+911	{i}Nobody's at the table now. There's a note from the three of them pinned to the board:{/i}
+912	We're using the rules you helped write! But before we opened registration, the three of us did the testing ourselves. Your name's on the draft, ours are on the test.
+913	We're using the rules you helped write. The three of us did the testing before we opened registration. Your name's on the draft, ours are on the test.
+914	We saved what you've reviewed so far. To keep going, we gotta set aside some time and book it before the deadline, remember? Just dropping by for a look doesn't count.
+915	We saved what you've reviewed so far. To keep going, we need to set aside some time and book it before the deadline. Just dropping by for a look doesn't count.
+916	{i}[NOME_JOICE] walks in with her open laptop balanced on one arm like a loaded tray.{/i}
+917	Same name. Right over the original.
+918	{i}In the title bar, the filename ends in ‘final_this_is_it.’{/i}
+919	No worries. I'll close it without saving and take a breath before I hit another button.
+920	{i}The computer lab is in the same building. The tutors let you use a computer at the workbench.{/i}
+921	{i}The cloud keeps a version history. Before touching anything, you compare what's still there.{/i}
+922	Where do we start without making it worse?
+923	Stop saving and download yesterday's version under a different name
+924	Enlarge the image to the size the print shop requested
+925	{i}On a test copy, you set the width to 7,016 pixels. The number goes up instantly. The bow is still blurry, only now it's huge.{/i}
+926	The program made up the missing bits. And it got lazy about it.
+927	{i}Enlarging the image just blends the pixels that are left. The detail lost when it shrank is gone.{/i}
+928	Oh, so I can blow this up all I want and the detail won't come back. I need to find a version where the bow still looks right!
+929	{i}You discard the test and go back to the folder history.{/i}
+930	Copy the folder from the flash drive over this one and replace everything
+931	{i}Before you paste, a warning pops up. Fourteen files have the same names, and nine of them are newer in the folder than on the flash drive.{/i}
+932	{i}She takes her hand off the mouse. You cancel. Nothing gets replaced.{/i}
+933	And that one's still got the old dress. It was a copy, just not the one I needed.
+934	{i}Each copy raises the same questions. When is it from, what's in it and what would you lose by pasting over it?{/i}
+935	{i}You close the editor without saving and download yesterday's version as ‘shoulder_recovered.’ The smaller file stays beside it under its own name.{/i}
+936	So what about the cloud? Does that count as a copy or not?
+937	{i}You explain that syncing carries everything over, mistakes and deletions included. Version history helps, but it usually expires. That's why lots of people keep three copies on two kinds of devices, with one away from home.{/i}
+938	Pick a regular backup day and set a phone reminder
+939	Agree to back up each piece as soon as it's finished
+940	{i}At the corner café, [NOME_JOICE] has already picked a table. When she sees you, she holds up a little hard drive like she's showing off a new earring.{/i}
+941	Restore a drawing to a separate folder and open it on another computer
+942	{i}You plug the drive into your laptop and restore a drawing to an empty folder, well away from the originals. It opens in full, bow and all.{/i}
+943	{i}When she asks for the shoulder pattern, the patterns folder is nowhere to be found.{/i}
+944	Trust the ‘Backup complete’ message
+945	{i}You search the drive. The patterns folder isn't there. All the message said was that the program had finished, and it had.{/i}
+946	It copied everything I selected. I just didn't select enough.
+947	{i}You run the test you skipped. You restore a drawing to an empty folder and open it at full size on your laptop.{/i}
+948	Count the files and see if the numbers match
+949	{i}Two hundred twelve on one side, two hundred twelve on the other. Out of curiosity, you open one. Nothing shows up. It's 0 KB.{/i}
+950	{i}The count matches even with an empty file. It tells you nothing about what was left off the list. The patterns folder never got copied.{/i}
+951	{i}On [NOME_JOICE]'s laptop, the original drawing opens in full. You copy it to the drive again, restore that copy to an empty folder on your laptop and open it. Now you can even see the pencil strokes.{/i}
+952	{i}She adds the patterns folder, runs the backup again and repeats the test. This time the pattern opens.{/i}
+953	So copying isn't enough. I have to bring it back and open it to be sure. I'll write that down somewhere I can't save over it.
+954	Joice pulls a cotton tag out of her bag. She embroidered ‘this is it’ on it while the backup ran. She left the thread loose at the end on purpose.
+955	She wants to sit at her table at home and write a note for each version. Could you stop by another day? The backup's done. She'd just like the company.
+956	{i}[NOME_JOICE] greets you in a cardigan and flip-flops and points to the table in the corner of the living room.{/i}
+957	{i}The versions line up on the laptop screen. There's a blank space next to each date.{/i}
+958	Looser shoulder: arm lifts without pulling on the seam
+959	Adjustments
+960	{i}You try hiding the drawings and reading just the notes. ‘Adjustments’ could be any version.{/i}
+961	{i}You ask what changed in the drawing and what she was trying to fix. Both answers fit on one line: ‘Looser shoulder: arm lifts without pulling on the seam.’{/i}
+962	Version 9, final
+963	{i}The number tells her the order. To find the one that loosened up the shoulder, she'd have to open them one by one.{/i}
+964	And I've already used up ‘final’ three times.
+965	{i}She types the note from her pad onto the screen and reads it back quietly.{/i}
+966	{i}You tell her every change to the clinic system gets a note like that, a commit message. Whoever comes along next can read why before changing anything. You remember two messages from [NOME_DEVELOPER_PROJECT].{/i}
+967	If I write ‘fixed search,’ by tomorrow even I won't remember what I did.
+968	I'll write ‘Show inactive records in search so we can restore a registration.’
+969	{i}You tell her every change to the app gets a note like that, a commit message. If a total starts looking different, you can find out when it changed and why.{/i}
+970	{i}You tell her every change gets a note like that, a commit message. In parts of the old system, someone just wrote ‘fix,’ and the team spends all afternoon figuring out why.{/i}
+971	Even the very first one got a note: ‘I didn't know yet.’ I don't want to lose that one.
+972	{i}You write a few more together. Then she closes the laptop and the conversation moves on.{/i}
+973	Someone typed 60 over the formula.
+974	New spreadsheet, formula copied from the old one.
+975	On paper: 480 ÷ 8 = 60
+976	The sum covers rows 1 through 3.
+977	The sum covers the whole column.
+978	60.00 (already paid)
+979	Entered by phone.
+980	4 bills expected, 4 added up.
+981	4 bills expected, 3 added up. Missing: gas.
+982	Produce
+983	Bread
+984	=SUM(B2:B6) gives the total. =COUNT(B2:B6) tells you how many bills went into it. =B7/B9 divides the total by the number of people in cell B9…
+985	When in doubt, ask Guto.
+986	sixty
+987	Rejected: numbers only here.
+988	It won't even look at numbers spelled out.
+989	Not even spelled out? Picky.
+990	Rejected: just the number, no words.
+991	That's the one [NOME_NPC_ROOMMATE] tried. It's not buying it anymore.
+992	expensive
+993	It sure is expensive. But it wants to know how much.
+994	gas bill: 80
+995	Accepted: 80 is a number. But the count flagged a problem: 4 bills expected, 3 added up. Missing: gas.
+996	The cell fell for it. Then the count caught the missing gas bill.
+997	You totally fooled the cell! The count caught you, though.
+998	Rejects a word in place of an amount
+999	Rejects a number with a word next to it
+1000	Flags a missing bill
+1001	  included in sum
+1002	  excluded from sum
+1003	(empty row)
+1004	Each (8)
+1005	See if the spreadsheet complains when someone slips up. Pick up a slip of paper and drop it on the bread cell.
+1006	Bread cell. Drop here: 
+1007	Bread cell
+1008	Drop here: 
+1009	Added up
+1010	3 of 4 · missing: gas
+1011	4 of 4
+1012	Lia's slips of paper
+1013	. In your hand.
+1014	. Already tested.
+1015	. Pick up.
+1016	holding: 
+1017	tested: 
+1018	The spreadsheet is ready when it:
+1019	Hint: try 
+1020	It complained all three ways!
+1021	Keep talking
+1022	Let Guto finish · Esc
+1023	Ask for a hint
+1024	{i}Your housemate [NOME_NPC_ROOMMATE] told [NOME_FAVOR_GUTO] you know your way around software. That's all it took. You got a message asking you to stop by the kitchen.{/i}
+1025	{i}A huge pot is drying upside down. [NOME_FAVOR_GUTO] stares at the laptop like he's waiting for an apology.{/i}
+1026	No. But it can get the math wrong without complaining.
+1027	Depends. What did you do to it?
+1028	The one at my internship sure doesn't like me.
+1029	And every month there's money missing. From my account. Just mine.
+1030	{i}You ask how long it's been going on.{/i}
+1031	Three months. First month, I thought I'd gone overboard on cheese. Second month, I cut the cheese out. Third month, I got suspicious of the spreadsheet.
+1032	No worries. The spreadsheet isn't going anywhere. My money is.
+1033	You're the one who knows this stuff. Where do we start?
+1034	Pick a month and do the math on paper to compare
+1035	Type the right amount over the result
+1036	{i}Going by his bank statement, he thinks it should be 60. You type that over the formula and the screen looks great. Guto opens next month's tab. Back to 50.{/i}
+1037	{i}You undo it. Before changing the math, you need to find out where it goes wrong. Try working out one month on paper.{/i}
+1038	Delete everything and start a new spreadsheet
+1039	{i}Twenty minutes later, the new spreadsheet has nicer colors. At the bottom of the column, the result: 50.{/i}
+1040	{i}You close the new one without saving. To find the mistake, you need a result you can trust. Paper will do.{/i}
+1041	{i}You divide by eight in the corner of the sheet. You get 60. The spreadsheet still says 50.{/i}
+1042	{i}Ten reais per person. You click the total and read the formula out loud. It adds up rows one through three. Gas is on row four.{/i}
+1043	{i}You explain that this is the hardest kind of error to catch. The calculation runs and the answer looks right. You only spot it by comparing it with a result you already know.{/i}
+1044	Three months of covering the difference yourself?
+1045	Me? Nah. Some guy in a striped shirt.
+1046	Why didn't you tell anyone?
+1047	And the people who eat your soup have no idea?
+1048	Did anyone tell the people eating this soup?
+1049	Yeah. I even said it was no big deal.
+1050	Nope. I ask for the money that same day, with a sticker.
+1051	I'd rather answer that somewhere far from the pot.
+1052	Okay. The pot doesn't need to know everything, either.
+1053	Fair. It was a question, not a subpoena.
+1054	Look at that. I'm just like my grandma. Even copied her bad math.
+1055	{i}[NOME_FAVOR_LIA] passes the sheet to [NOME_JOICE] to check the sum and leaves the pencil next to you.{/i}
+1056	Just like you told us. Number and all.
+1057	By text. I'll help you write it if you want.
+1058	{i}You show him where the sum stops. [NOME_FAVOR_GUTO] extends the selection to the fourth row, the gas bill. The total jumps to 480. That's 60 each, just like on paper.{/i}
+1059	I'm not one of the eight, so I don't owe anything, right? But I'll bring the bread on Thursday. Fresh from the bakery.
+1060	Promise she won't have to cook.
+1061	No pots! She'll come running.
+1062	Just come right out and say it.
+1063	Ask her. But you're telling her.
+1064	Deal. If I start talking about cheese, give me a nudge.
+1065	{i}[NOME_FAVOR_LIA] closes the cupboard, puts the bread on the table, picks up the sheet with the numbers and pulls up a chair next to you.{/i}
+1066	Hang on, I'm getting there. That's exactly the part I want to practice.
+1067	To listen. Guto needs to tell you something.
+1068	To do some math. The knife can stay in the drawer.
+1069	We've done the math. Now I just need the guts to tell them.
+1070	{i}[NOME_JOICE] reads through the whole calculation and hands the paper back to [NOME_FAVOR_LIA].{/i}
+1071	(message) what happened?? Is someone hurt?
+1072	no! It's the soup bill
+1073	(message) you scared me! I'm walking into class now. Tell me later
+1074	A fire is urgent. Let's stick with the three of us.
+1075	Guto wants to practice a tough conversation and needs someone honest. Wanna come help us?
+1076	Keep it to the three of you
+1077	(message) honest? that's me lol I'm at the bakery down the street. Want bread?
+1078	The bread in the cupboard's from yesterday. Let her bring some.
+1079	{i}Ten minutes later, [NOME_JOICE] sets a bag of bread by the sink. [NOME_FAVOR_LIA] hands her the sheet with the numbers and makes room at the table.{/i}
+1080	Joice, this is Guto. He makes the soup on Thursdays.
+1081	Guto, this is Joice. Go ahead and tell her.
+1082	{i}You run into [NOME_JOICE] at the entrance to the shared house. She's on her way back from the bakery and has an hour before class.{/i}
+1083	You don't wanna know. It's a huge mess.
+1084	Guto asked me to look at the soup spreadsheet. Wanna come? A fresh pair of eyes would help.
+1085	I'm heading to the kitchen. Be right back. Enjoy class!
+1086	Enjoy the kitchen! If there's any soup left, I'll stop by on my way back.
+1087	Good news is, everyone paid the thirty! [NOME_NPC_ROOMMATE] sent a crying sticker with his payment, but he paid.
+1088	{i}[NOME_JOICE] came with you and sets the bread on the table. [NOME_FAVOR_LIA] is already there and hands her the math you did on paper.{/i}
+1089	Hi! I'm Joice. I hear even the soup has a spreadsheet around here.
+1090	{i}[NOME_FAVOR_LIA] is already in the kitchen. She sets the bread on the table and pulls up a chair.{/i}
+1091	{i}All four rows are in the sum. The bread entry reads ‘60 reais’ instead of just a number.{/i}
+1092	It could've. That's one of its flaws.
+1093	Allow only numbers in the column and show how many bills were added up
+1094	Look, now it rejects it right away! And it even counts how many bills it added up. It's got a whole personality now.
+1095	Ask everyone in the group chat to type carefully
+1096	{i}You send the reminder to the group. [NOME_NPC_ROOMMATE] replies with a thumbs-up and tests it by entering the bread on his phone: 60.00 (already paid).{/i}
+1097	I typed that very carefully.
+1098	Worst part is, he really did.
+1099	{i}Being careful helps, but mistakes still happen. You agree to allow only numbers in the column and have the spreadsheet show how many bills it added up.{/i}
+1100	Only let Guto edit the spreadsheet
+1101	That works. I don't type ‘reais.’
+1102	And when you forget a bill, who's gonna notice?
+1103	And when you forget a bill, who's gonna get a heads-up?
+1104	Nobody. Then I cover it myself and keep quiet. I've seen this episode.
+1105	{i}The mistake would move out of the column and back onto his shoulders. You open the sheet back up to everyone, with a numbers-only column and a count of the bills added up.{/i}
+1106	Gently. Start with the silliest mistake.
+1107	Oh, that's the worst kind. Next thing you know, your spreadsheet's gone.
+1108	With a vengeance. If it's gonna crash, let it crash now.
+1109	Easy, we just fixed it! I've gotten attached.
+1110	Tell me first. Do you test gently or with a vengeance?
+1111	That's the worst kind. Next thing you know, where's the spreadsheet?
+1112	Break the spreadsheet
+1113	Try all three ways
+1114	{i}You pass the keyboard to Guto. He types ‘sixty.’ Rejected. ‘60 reais.’ Rejected. ‘Expensive.’ Rejected. Then he deletes the gas row.{/i}
+1115	{i}A warning appears alongside the total: 4 bills expected, 3 added up. Missing: gas.{/i}
+1116	{i}Before closing the sheet, you ask to run that first month from the paper again. If the change broke something that worked before, this is where it'll show up. You get 60.{/i}
+1117	Oh, wait, so I keep that piece of paper? Every time I change the spreadsheet, I run that month again and compare?
+1118	Pea soup. With a full tank of gas this time.
+1119	Pumpkin and ginger.
+1120	You pay in stickers, [NOME_NPC_ROOMMATE]. You don't get a vote. Pumpkin and ginger it is!
+1121	The one with the cheese you cut out.
+1122	The cheese! Poor thing was innocent all along. It's coming back Thursday, and I'm gonna apologize.
+1123	Guto gives you a copy of the math he did in pencil, with the 60 underlined twice. There's a soup stain in the corner. On the back he wrote: proof it wasn't the cheese.
+1124	He wants to write down the rule for people who miss dinner and asks if you'll stop by the kitchen another day. The numbers already add up without it.
+1125	{i}You and [NOME_JOICE] head upstairs with the bowls you still need to return. [NOME_FAVOR_LIA] is at the cupboard and makes room for them.{/i}
+1126	{i}You head upstairs with the bowls you still need to return. [NOME_FAVOR_LIA] is at the cupboard and makes room for them.{/i}
+1127	Just in time! Help me with that rule for people who miss dinner? Your pumpkin soup's all gone, [NOME_NPC_ROOMMATE] even had seconds, and everyone got into it over who pays.
+1128	We finally agreed. Let us know by Tuesday and you don't pay that month. We just have to write it down before everyone remembers it differently.
+1129	What do we put on the ‘Read First’ tab? If I write it myself, it'll turn into a letter.
+1130	The rule in one sentence with a sample calculation
+1131	The formula explained cell by cell
+1132	Read the whole thing. Learned about the equals sign. Still no clue who pays.
+1133	{i}You leave the formula in the spreadsheet. On the first tab, you write that anyone who gives notice by Tuesday doesn't pay. If two people give notice in time, the other six split 480. That's 80 each.{/i}
+1134	‘When in doubt, ask Guto.’
+1135	{i}The rule replaces the phone number. Give notice by Tuesday and you don't pay. If both people give notice by then, six people split 480 at 80 each.{/i}
+1136	Yeah, an acceptance criterion. It's the rule with an example you can check.
+1137	Yeah, a long one. But that's the idea. Agree ahead of time on how you'll know it worked.
+1138	Tell me the long name! I like impressing [NOME_NPC_ROOMMATE].
+1139	{i}You say it: acceptance criterion.{/i}
+1140	Yeah. I think I'll call today.
+1141	I called yesterday. We spent an hour talking about nothing.
+1142	I sent a sticker. Does that count?
+1143	Counts as an appetizer. You still owe them the main course.
+1144	What about you? Anyone waiting for a call like that?
+1145	An hour? Good sign. When there's something to talk about, it takes five minutes.
+1146	One row per name.
+1147	The second João overwrote the first.
+1148	Number 10 shows up again in row six.
+1149	The last name's a match, too.
+1150	Nine codes. Two people still want number 10.
+1151	A6 changed numbers. Same jersey.
+1152	A8 · deposit of 40 paid by: Caíque
+1153	A8 isn't on this list.
+1154	A8 · before: Téo, left Friday, deposit of 40 to refund · now: Caíque
+1155	Amendoeiras uniforms
+1156	No.
+1157	Code
+1158	Size
+1159	{i}[NOME_COPA_DANILO] had posted a note on the board at the Mercado: ‘Need an outsider who can read a list. It's not urgent. It's a little urgent.’ You answered.{/i}
+1160	{i}Eight burgundy jerseys hang on the rack in the studio at the Mercado. He counts again, pen poised in midair.{/i}
+1161	Eight.
+1162	Eight and an empty hanger.
+1163	We've got nine players, man. We can only register eight for the Cup, but everybody comes to practice. At this rate somebody's gonna be practicing in a jacket.
+1164	{i}You read out the names: Bruno, Ruan, Ícaro, João, Léo, Vitor, Téo and Danilo. A number and size for each one. João's a large, number 7.{/i}
+1165	{i}In the margin there's a note in his handwriting: ‘João's a large. Please fix.’{/i}
+1166	{i}Silence. The pen rolls to the edge of the table. He makes no move to catch it. You ask if it's the same João every time.{/i}
+1167	{i}You point to the row. The second João didn't get added as a new person. He overwrote the first one. The list didn't complain. As far as it knew, it was the same row.{/i}
+1168	Give each jersey a permanent code and list the name, number and size as details
+1169	Use the jersey number since no two are alike
+1170	{i}You redo the list by number. At row six you hit a snag. Two people asked for number 10.{/i}
+1171	{i}A number is a choice, and choices change. You give each jersey a short code that doesn't mean anything, so it can stay put.{/i}
+1172	Write down first and last names
+1173	{i}Last names make a match less likely, but they can't rule it out. You give each jersey a short code that doesn't mean anything, so it never has to change.{/i}
+1174	{i}You check row by row and stop at the sixth. Two people asked for number 10.{/i}
+1175	{i}[NOME_COPA_DANILO] straightens the clipboard. It was already straight.{/i}
+1176	{i}You ask about the other one.{/i}
+1177	I did. It's you.
+1178	It says Danilo. Must be some other Danilo.
+1179	No. But I recognize the handwriting from your clipboard.
+1180	I'd tell the team I want number 10, too.
+1181	I'd ask someone else to run the selection.
+1182	I'll cut out the ninth one today. But I'm not putting numbers on those two till you decide. I'm not ripping everything out later.
+1183	What about you? Did you have a number when you played at school? Or did you skip gym?
+1184	I did. I defended that number with my life.
+1185	I warmed the bench. With great dignity.
+1186	I skipped it. Doctor's note and all.
+1187	Deal. We've got the code. Still no number, but we've got a date, so now I can sleep! You're the best! Thanks for coming to count jerseys with me.
+1188	Joice. She likes stitching nobody can see.
+1189	Joice. She'll rip out the same hem till she gets it right.
+1190	Joice. Should I tell her it's urgent?
+1191	wanna help sew some team jerseys? It's a little urgent 😅
+1192	(message) team jerseys? Never done that! On my way. Save me a scrap
+1193	Joice, this is Danilo. He's in charge of the team roster.
+1194	Danilo, this is Joice. You can leave the jersey with her.
+1195	{i}[NOME_COPA_DANILO] asked you and [NOME_JOICE] to check the codes at delivery.{/i}
+1196	{i}You and [NOME_JOICE] carry the bag to the shelter at the Aterro. It takes up half a bench. All nine jerseys come out folded, codes facing in.{/i}
+1197	Ícaro.
+1198	You. Okay, that face says no. I was rooting for you, though.
+1199	Mark Téo as having left, keep the date and deposit, and assign A8 to Caíque from now on
+1200	Nice! If Téo asks, I know when he left and how much he paid. And right here I can see who's got the jersey now. I've got an answer for both of them.
+1201	Erase Téo and put Caíque in his place
+1202	{i}Looks tidy. Ten minutes later, Téo texts about his deposit. According to the list, Caíque paid the forty.{/i}
+1203	{i}You undo it. Téo stays on the list with the date he left. From that day on, jersey A8 goes to Caíque.{/i}
+1204	Delete the A8 row and create A10 for Caíque
+1205	{i}You bring the row back. Téo stays on record with the date he left, and the same jersey goes to Caíque.{/i}
+1206	A3, large, number 17. It fits! Look, now this João's got a row all to himself!
+1207	Like a starter.
+1208	Number 23 suits you better than 10.
+1209	It's tight across the shoulder.
+1210	It's pulling a little here at the shoulder. I'm gonna blame the jersey, but I bet Joice'll blame the shoulder.
+1211	Danilo hands you a cloth tag embroidered with A0. He says it doesn't give you a spot on the team or a job. It's just a record of who helped finish the list.
+1212	There's enough fabric left for one more jersey, and Danilo wants a second opinion. The team has all its jerseys.
+1213	Call out ‘João!’ to hand him the jersey
+1214	{i}You call out. Two heads on the field turn at once.{/i}
+1215	Give the goalie his jersey and call ‘João!’ again
+1216	{i}The goalie puts his on and heads back onto the field. You call again. They both come over.{/i}
+1217	Call out the code
+1218	{i}You check the hem and call out: A3! The goalie, A4, heads back to the goal. The other João stays, one sneaker in hand.{/i}
+1219	Wait for the João who's always late
+1220	{i}A guy runs across the field with a sneaker in his hand.{/i}
+1221	{i}You agreed to stop by the studio to give your opinion. [NOME_JOICE] came along to pick up her scissors. The table's nearly empty. One piece of burgundy fabric is left, folded much too carefully for a scrap.{/i}
+1222	No. Different jersey, different code, different owner. And he's not on the team.
+1223	What number would your brother want on his jersey?
+1224	So you were already organizing tournaments at nine.
+1225	Someone in my family, always yelling at the wrong time.
+1226	Nobody. I'd tell the whole story later, sound effects and all.
+1227	{i}You tell the story. [NOME_COPA_DANILO] asks two questions about the score and laughs in all the right places.{/i}
+1228	I was the one at the fence cheering for someone else.
+1229	I asked my brother to come watch a game. He didn't promise anything, so I wrote ‘maybe.’ And you know what? Even a maybe made me happy!
+1230	Here's how much room you have: three centimeters.
+1231	It all fits. Nobody can read it from a distance.
+1232	Code only: without a camera and internet access, the tag tells you nothing.
+1233	Front: what has to work every time.
+1234	Back: what might change.
+1235	A permanent address that takes you to the current page.
+1236	Wet, in the dark and with a different phone.
+1237	PINGO · BENTO · Rua da Ladeira, street number, apartment · cell phone · I work 8 to 5 · afraid of umbrellas · don't touch left paw · medicine at 7
+1238	I'm afraid of umbrellas
+1239	The tag, up close
+1240	{i}[NOME_FAVOR_BENTO] left a note on the board at Centro Pontes: ‘Looking for someone who's good at cutting words. It's for a dog.’ You spend your days trimming requirements. You said you'd come.{/i}
+1241	{i}Inside, Pingo sleeps on his side. A blue shoelace sits around his neck where his collar should be.{/i}
+1242	{i}You ask what happened to his collar.{/i}
+1243	{i}Here's how much room you have: three centimeters. You ask him to read what he wants on it.{/i}
+1244	{i}You read the list again, picturing someone who's just found Pingo on the street.{/i}
+1245	Everything on the list in tiny print
+1246	{i}It fits. You take two steps back and ask him to read it from there without touching the dog.{/i}
+1247	{i}Every detail was well meant. Together they tell someone who just needs a phone number way too much. You trim it down to a name, a number and the warning about umbrellas.{/i}
+1248	Just a QR code that opens a page with everything on it
+1249	{i}The code helps, but it can't be the only way. The name, a phone number and the umbrella warning go on the front. The code goes on the back.{/i}
+1250	And on the back, a code that opens the page. I'm keeping my address and my hours off there, too! If his meds change, I just update the page.
+1251	{i}You sum it up. The front is for what has to work every time. The back is for what might change.{/i}
+1252	{i}[NOME_JOICE] wraps the tape measure around Pingo's neck and calls out the number for you to write down. He opens one eye, approves and goes back to sleep.{/i}
+1253	It wouldn't bother me. Call me next time.
+1254	Who else would you want to tell next time?
+1255	Stay there a little while without saying anything
+1256	{i}Pingo sighs for everyone.{/i}
+1257	What about you? Ever lose something that came back all on its own?
+1258	An umbrella. Three years later.
+1259	A sock. Never figured that one out.
+1260	Socks don't come back. They send a look-alike and we go along with it.
+1261	Never. My stuff only goes one way.
+1262	Test an escape?
+1263	Test the trip home.
+1264	Joice. She doesn't trust a single row of stitches.
+1265	Joice. She'll measure everything twice.
+1266	Joice. I'll send her a picture of the shoelace.
+1267	wanna help make a tag? It's for a dog
+1268	(message) a dog?? I'm buying buttons nearby. Be there in ten
+1269	That's Pingo. And this is Bento, who takes care of him.
+1270	Bento, this is Joice. She's got the collar covered.
+1271	{i}[NOME_FAVOR_BENTO] needs someone Pingo doesn't know that well to pretend they've found him. He asked you. [NOME_JOICE] came along to see her stitching in action.{/i}
+1272	{i}Pingo wears his new collar with the ease of someone who's always been stylish. [NOME_FAVOR_BENTO] holds the leash with both hands.{/i}
+1273	I have. He followed me home.
+1274	Never. This is my big debut.
+1275	{i}You crouch down as if you'd just found Pingo. The tag faces inward. You have to turn it around.{/i}
+1276	{i}On the front you can read: Pingo, a phone number, I'm afraid of umbrellas. On the back, the camera picks up the code and opens the page. It says: Page not found.{/i}
+1277	Except that changed the address, too. The code on the tag still opens the old one.
+1278	Set a permanent address and have it point to the current page
+1279	Oh, I get it! The address on the tag stays the same. If I change the page again, I just point it to the new one. Like moving the furniture around and leaving the mailbox where it is!
+1280	Engrave a new tag with the new address
+1281	{i}Every change would mean a new piece of metal and three days with the wrong address on Pingo's collar. You use a permanent address that leads to the current page, whatever its name.{/i}
+1282	Agree that nobody will ever change the page again
+1283	{i}The whole point of the page is that it can change. You pick a permanent address for the code and check that it still opens the current page after another name change.{/i}
+1284	We can get just the back engraved today. Good thing I brought another one with the front done! I'll put the new code on that one, with the hole on the other side.
+1285	{i}Your phone camera opens Pingo's page on the second tag. You splash the tag with water from your bottle and turn off the flashlight. You can still read the numbers on the front. You call.{/i}
+1286	I found a very mellow caramel-colored dog.
+1287	I've got Pingo here. He's okay.
+1288	{i}You say it again.{/i}
+1289	Hi, is this the home of Pingo, the friendly dog?
+1290	{i}It's ten meters. [NOME_FAVOR_BENTO] comes running anyway.{/i}
+1291	Bento hands you the first tag, the one that kept turning inward. He made it into a keychain. The code on the back still goes nowhere. ‘A reminder to test things,’ he explains.
+1292	Bento wants to redo the flyer for his shift using what he learned. He asks if you could stop by another day. Pingo's tag is already done.
+1293	{i}You look down. There's Pingo, safe and sound, chin resting on your sneaker. [NOME_JOICE] came with you and checks the stitching from a distance.{/i}
+1294	{i}You ask what he said.{/i}
+1295	‘Today, pick three people you can call’
+1296	‘Ask someone to test the tag with you’
+1297	I'll make ten collars with the hole on the right side. Pátio Animal can cover the leather. I'll supply the patience.
+1298	I did. Hurt less than I thought it would.
+1299	Not yet. I owe it to myself.
+1300	I'll ask right now. Can somebody get me a coffee?
+1301	{i}Pingo gets up, turns in a circle and lies back down in the same spot.{/i}
+1302	Try again with her
+1303	Let her finish
+1304	I've got it. I'll finish this part. You've already helped me a ton.
+1305	{i}[NOME_JOICE] walks into the campus study room carrying her open laptop. On the screen are seven photos in a row of the same sheet of paper.{/i}
+1306	So I decided to make a page. But every photo's crooked or yellow or has my shadow right in the middle. I've taken seven of this one already.
+1307	Can you help me? Just the photo today. We can take our time with the rest, a little each week.
+1308	That's okay. They're still in my sketchbook. We'll take a look when you have time.
+1309	I brought three sheets and a lamp. If we get the light coming from the right spot, I think we can get my shadow out of there.
+1310	What about you? Ever make something you've never shown anyone?
+1311	Yeah, I still have it tucked away
+1312	Then you know what it's like. I wanna see it someday, okay? No rush.
+1313	I show people everything, even the bad stuff
+1314	I wish I had the guts. If I freeze up about the page, will you give me a push?
+1315	I've never sat down to make anything like that
+1316	Never's a long time! I've got extra paint at home. I'll make sure you try it.
+1317	Spell out what's allowed and what isn't, one use at a time
+1318	Just write “All rights reserved”
+1319	{i}You picture a cousin who wants to post the cherries for her mom's birthday. She reads the line and still doesn't know if she can.{/i}
+1320	She'd get nervous and skip it. But I want people to post my stuff with my name on it!
+1321	{i}You replace the line with a list, one use per line.{/i}
+1322	Write “Go ahead and use it, just give credit”
+1323	{i}You picture a store selling mugs with the witch on them and Joice's name in tiny print on the bottom. By that rule, it'd be fine.{/i}
+1324	Done. More drawings next week. Thanks for this!
+1325	{i}At the corner café, [NOME_JOICE] starts talking before she even says hi. The page is live.{/i}
+1326	{i}In a flat voice, [NOME_JOICE]'s phone reads the first image aloud: “Image, IMG 2231.”{/i}
+1327	Let's try this. I'll close my eyes and you tell me which line fits. If I can guess the drawing, the line works.
+1328	We still need the title, the one that shows up in search. If I get it right, will I come up first?
+1329	{i}You explain that nobody can promise that. A good title helps people searching understand what they'll find.{/i}
+1330	“Joice: Fashion Sketches, Flowers and Mushroom Houses”
+1331	It's got my name and what I do. Anyone looking for a mushroom house knows they've come to the right place.
+1332	“Home Page”
+1333	{i}You search for “home page” on your phone. Stores, banks, schools. Nothing tells you there are drawings here.{/i}
+1334	Everything's got a home page. Nobody'd click on mine.
+1335	{i}You write her name and what's on the page: “Joice: Fashion Sketches, Flowers and Mushroom Houses.”{/i}
+1336	“drawing art drawing fashion art cheap drawing”
+1337	{i}You read it out loud. It sounds like a bait and switch, and search engines treat that kind of repetition as spam.{/i}
+1338	{i}[NOME_JOICE] opens the door laughing and points to the table in the corner.{/i}
+1339	Come in! Don't mind the table. Actually, do mind it. That's where you'll be working.
+1340	Know what this guy I know told me? He could ask a generator for forty drawings “in my style” in a minute.
+1341	Tell him the drawings are yours and send the list of allowed uses
+1342	Stop replying
+1343	{i}The phone buzzes again. “I already made a few to try it out. Can I post them?”{/i}
+1344	Uh-oh. He took silence for a yes. I'd better answer.
+1345	{i}She writes that he doesn't have her permission and sends a link to the list. He apologizes and deletes the test images.{/i}
+1346	Explain how a generator works
+1347	{i}The message gets huge. He just replies “cool!” and nobody knows if he got the part about it being a no.{/i}
+1348	I wrote a whole essay and forgot to say no.
+1349	{i}She sends one more line: You don't have my permission. Here's what's allowed. This time he gets it.{/i}
+1350	Blue
+1351	Blue's calming. I mixed some in the bowl already. Pick a drawing and go for it.
+1352	Red
+1353	Straight for red! I mixed some in the bowl already. Pick a drawing and go for it.
+1354	Yellow
+1355	Look at that! I'd never have picked those colors. Now I can't picture it any other way.
+1356	{i}The caption below the piece reads: Drawing by [NOME_JOICE], variation made with a tool.{/i}
+1357	Joice prints your piece and writes the date on the back. She wants you to keep this one.
+1358	Another day, then. You can open the studio from the page whenever you like.
+1359	Oh, I put the price of the prints at the bottom of the page in really tiny letters. You never know, someone might buy one.
+1360	{i}[NOME_JOICE] arrives hugging her sketchbook. Little slips of paper stick out from between the pages.{/i}
+1361	They sold! The prints sold! There were so many people I wrote everything down on little slips of paper.
+1362	Guto, the guy I met in the kitchen at your place, watched the booth while I was in class.
+1363	Guto, the guy who makes Thursday soup at your place, bought a print and watched the booth while I was in class.
+1364	We handed out a print twice, there's money in the box with no name on it, and this guy Tomás got tired of waiting and bought something else.
+1365	And we thought we'd written everything down perfectly! Ever happen to you?
+1366	I've lost an important slip of paper
+1367	I've had trouble reading my own notes later
+1368	Me too! I spent all day reading one as “Gusto” and it said “Guto.”
+1369	I put everything in my phone
+1370	Can you find it later? I've got like three hundred notes and almost all of them are called “Note.”
+1371	{i}On the back of a slip, you write down what happened. Three problems. More slips of paper won't solve any of them.{/i}
+1372	I already apologized to everyone. Now hang on to that paper. We're gonna need it.
+1373	{i}The tutors freed up a computer in the lab. [NOME_JOICE] brings the list of three problems, complete with a coffee stain in the middle.{/i}
+1374	Send customers to the payment service's page
+1375	Add a credit card form to her page
+1376	{i}You remind her what that means. If you collect card numbers, you have to protect them everywhere they go.{/i}
+1377	{i}You change your minds. Card details stay on the payment service's page. All she gets is a payment confirmation.{/i}
+1378	Keep card numbers in a password-protected spreadsheet
+1379	{i}All it takes is someone opening her unlocked laptop and there's everyone's card information.{/i}
+1380	Like the slips of paper, only worse. If it leaks, it's on me.
+1381	Now for those three problems. If we write down what the dashboard needs to do for each one, we can use the same cases to test it.
+1382	Everyone got their orders in the test! And I didn't have to go chasing down any paper. Is it like that at your internship, too?
+1383	{i}You tell her it's similar at the clinic. First someone tells you where it hurts. Then the team writes down what the system needs to do and tests it against the actual case.{/i}
+1384	{i}You tell her it's similar with the app. An expense showing up twice becomes a written rule, and the rule becomes a test.{/i}
+1385	{i}You tell her it's similar at the company. A ticket that keeps coming back becomes a written rule, and the rule becomes a test.{/i}
+1386	{i}[NOME_JOICE] asked you over to sort out the messages from her page. As you walk in, her phone buzzes on the couch, stops and buzzes again.{/i}
+1387	I was thinking of a bot to answer the easy ones. Only there's this guy Caio who's tried everything to get out of paying.
+1388	If he can talk his way around people, imagine what he'd do with a bot. How about you? Do you like getting a bot when you need help?
+1389	Yeah, if it sorts things out fast
+1390	Then that's the one we need. Quick answers, no runaround.
+1391	No, I always ask to talk to a person
+1392	Me too! So it needs to know when to call me in.
+1393	I only mind when it pretends to be human
+1394	Oh, yes. Mine's gonna say it's a bot right up front.
+1395	Help me write the rules?
+1396	And you even stopped Caio the second time! I'm telling everyone about that one.
+1397	Okay, the bot's on. It takes the easy questions and calls me in for the rest. And commissions always go through me.
+1398	{i}You agree to reread the chats every week. Sooner or later, someone's going to try a trick nobody thought of.{/i}
+1399	Now I'm gonna paint. Bento's already asked about the tulips twice, and both times he talked to me, not the bot.
+1400	She's delivering the tulips to Bento at the gate of Centro Pontes. She's nervous about naming her price and asks if you'll come along. The page is ready. She just wants the company.
+1401	{i}[NOME_JOICE] waits at the gate of Centro Pontes, painting in hand. She checks again to see if the paint's dry.{/i}
+1402	{i}Pingo cracks his eyes open and stays put.{/i}
+1403	{i}[NOME_JOICE] looks at you. The plan is to say the price and stop talking.{/i}
+1404	Wait quietly and give her time
+1405	One hundred eighty.
+1406	Give her a nod
+1407	Mention how much work it took
+1408	It really did. That'll be one eighty.
+1409	{i}She doesn't apologize, explain or offer a discount. She just waits.{/i}
+1410	Did you see that? I told him the price and nothing bad happened!
+1411	I already got a photo of the painting in good light, no shadows. It's going right at the top of the page.
+1412	I'll bring it next week
+1413	I'm holding you to that! I'll bring the lamp.
+1414	I'm still not sure I want to
+1415	That's okay. The page took me years and nobody rushed me.
+1416	{i}You walk back to the bus stop together.{/i}
+1417	{i}The next week goes by without a deadline. Her messages keep coming.{/i}
+1418	{i}Your chat with [NOME_JOICE] is open on your phone. You've already typed and erased the same sentence twice.{/i}
+1419	{i}The last date left you wanting another.{/i}
+1420	Ask [NOME_JOICE] out on a date
+1421	(message) i'm in! I was hoping you'd ask me out again 💛
+1422	(message) this time i'm not changing outfits four times. Three, tops
+1423	(message) wait, a date DATE? 😅 I'm in!
+1424	(message) i'm already picking out an outfit, ignore me. See you then 💛
+1425	Leave it for another time
+1426	{i}You put your phone away. The invitation can wait until these eight weeks are over.{/i}
+1427	{i}You put your phone away. You can still ask her in the chat whenever you feel like it.{/i}
+1428	{i}You pull a pencil with a [ej_escolha] tip out of your pocket.{/i}
+1429	I can give you something to complain about, if that helps.
+1430	No complaints here, either.
+1431	I want us to be a couple.
+1432	I want another date. Let's take it slow.
+1433	I like being your platonic plus-one.
+1434	Okay, then.
+1435	{i}Neither of you wants to be the first to leave. It's already dark when you start walking to the bus stop, in no hurry at all.{/i}
+1436	I like the sound of that. But... can we take it a little slower?
+1437	{i}She doesn't let go of your hand as you cross the street. Only afterward.{/i}
+1438	Just don't disappear, okay? Visits are mandatory for my friends.
+1439	{i}She leans her shoulder against yours for a second. There's more laughter than silence on the way back.{/i}
+1440	Slow is my favorite speed. Right after ‘running late.’
+1441	I like us this way, too. And hey, today still counts as a great day.
+1442	{i}[NOME_JOICE] has already claimed the shady bench with her bag, her sketchbook and a fierce glare at anyone who comes close.{/i}
+1443	{i}[NOME_JOICE] walks up the promenade with her shoes in one hand and two cups of matte in the other.{/i}
+1444	{i}At night the waves sound louder and there are fewer people along the shore. [NOME_JOICE] waves from under a streetlight like there's a chance you'd miss her.{/i}
+1445	You came! I got here early and spent the whole time practicing my ‘just got here’ face.
+1446	{i}[NOME_JOICE] waits by the poster with two tickets in hand. She traded her sketchbook for a bag too small to hold it.{/i}
+1447	I left my sketchbook at home today. If I start drawing on a napkin, stop me.
+1448	{i}[NOME_JOICE] opens the door before you can ring the bell. The chair that used to be piled high with plans is empty.{/i}
+1449	{i}At Galeria Estação, [NOME_JOICE] waits by the entrance, looking everywhere but at the wall of drawings.{/i}
+1450	Yep, same outfit. It was lucky last time.
+1451	You noticed?
+1452	{i}On the way to the bus stop, she stops under a streetlight and pulls a folded sheet of sketchbook paper out of her pocket.{/i}
+1453	I drew it while you weren't looking. It's us. My hand shook on that line and I'm leaving it.
+1454	Is my mouth really that crooked?
+1455	No, it's not. You just wouldn't stop laughing.
+1456	Can I keep it?
+1457	Of course. It's yours. I made it for you.
+1458	{i}The drawing goes up on your bedroom wall. You can also carry it in your backpack.{/i}
+1459	{i}The drawing stays in your backpack between two sheets of paper until there's room on your bedroom wall.{/i}
+1460	{i}The bus stop is empty. You stop under the shelter, still holding hands.{/i}
+1461	{i}Headlights on asphalt. Brakes. Doors. The bus pulls up.{/i}
+1462	Oh no. It's yours.
+1463	Oh no. It's mine.
+1464	The internship's over, the week's over... I didn't want today to be over, too.
+1465	Last time I wanted to stay longer and I didn't say anything. I was so mad at myself...
+1466	I'll catch the next one.
+1467	That's what I wanted to hear.
+1468	Do you want me to go?
+1469	Not a chance. Stay here with me.
+1470	{i}You shake your head at the driver. The doors close and the bus pulls away.{/i}
+1471	Stay. Catch the next one.
+1472	Do you want to take this one?
+1473	No way. I want to stay here with you.
+1474	{i}She shakes her head at the driver. The doors close and the bus pulls away.{/i}
+1475	Next one's about twenty minutes away. What a shame, huh?
+1476	{i}Neither of you says anything for a while. [NOME_JOICE] looks at you, laughs and looks away.{/i}
+1477	Twenty-nine years old and I'm getting all shy.
+1478	If you wanted to kiss me, now would be a good time. Just saying.
+1479	Can I kiss you?
+1480	Yes. Wait, let me get my hair out of the way. Okay. Yes.
+1481	Move closer and wait for her
+1482	{i}You move closer and stop. She comes the rest of the way.{/i}
+1483	Not yet. Stay here with me.
+1484	I will. Come here.
+1485	{i}She rests her head on your shoulder. Her hand stays in yours.{/i}
+1486	This is nice, too. I was feeling shy anyway.
+1487	{i}It's a quick kiss, a little off-center. Your noses bump.{/i}
+1488	I got the angle wrong. And I do angles for a living.
+1489	We could practice.
+1490	With a ruler if we have to.
+1491	Felt right on target to me.
+1492	Oh. I'm gonna have to draw that one.
+1493	See? That's the scene you missed.
+1494	My face is burning. Is it really red?
+1495	It is.
+1496	{i}The next bus rounds the corner.{/i}
+1497	Hey. Where'd my twenty minutes go?
+1498	Go on, before I decide to keep you here. Let me know when you get home, okay?
+1499	I'd better go now or I never will. Let me know when you get home, okay?
+1500	{i}Through the window, you see [NOME_JOICE] waving from the stop until the bus turns the corner.{/i}
+1501	{i}She takes a window seat and waves until the bus turns the corner. Yours comes right after.{/i}
+1502	{i}You slip inside quietly and sit on the bed. Your phone's in your hand.{/i}
+1503	Call [NOME_JOICE]
+1504	(phone) Hi! I was just about to call you. I had my phone in my hand, I swear.
+1505	Just wanted to make sure you got home okay.
+1506	(phone) I only had to walk up the street, remember? How about you? All good?
+1507	(phone) I did! I even got a seat. How about you? All good?
+1508	I missed you already.
+1509	(phone) Oh, stop. It hasn't even been an hour. Me too.
+1510	Put the phone down beside me and wait
+1511	{i}You don't even have time to change.{/i}
+1512	I just walked in.
+1513	(phone) Oh, good. I was checking my phone every minute.
+1514	I was working up the nerve to call.
+1515	(phone) What do you need nerve for? It's me.
+1516	(phone) I ran all the way home. And I don't run!
+1517	(phone) I just got in. I haven't even taken my shoes off.
+1518	(phone) We did absolutely nothing at that bus stop and it was the best part of my day.
+1519	(phone) I walked right past my gate, can you believe it? I had to turn around.
+1520	(phone) I missed my stop, can you believe it? I was sitting by the window grinning like an idiot.
+1521	I was grinning on the bus, too.
+1522	(phone) Oh, good. I thought it was just me.
+1523	Today was really nice.
+1524	(phone) It was, wasn't it? I'm not even sleepy.
+1525	(phone) You turn in your badge tomorrow, right? Tell me all about it after.
+1526	(phone) Now get some sleep. And don't open that laptop. I know you.
+1527	(phone) You can tell me about the internship some other time. I don't wanna hear about work tonight.
+1528	(phone) Go on, hang up.
+1529	You hang up first.
+1530	(phone) Nope. You.
+1531	{i}Neither of you hangs up. The call lasts another ten minutes.{/i}
+1532	Good night, [NOME_JOICE].
+1533	(phone) Good night. Dream about something nice. Me, for instance.
+1534	{i}The screen goes dark. You lie there looking at the ceiling a little longer.{/i}
+1535	{i}Your phone lights up before the alarm goes off.{/i}
+1536	(message) it fit! I got it right on the first try in my dream 😅 Go have breakfast. A real one, just smelling the coffee doesn't count
+1537	(message) yeah, it just ended too soon 😅 Go have breakfast. A real one, just smelling the coffee doesn't count
+1538	good morning 💛 I fell asleep thinking about you
+1539	(message) stop, i'm on the bus smiling to myself 😅 The lady next to me smiled too. Now it's the three of us
+1540	It's [NOME_JOICE].
+1541	It's a meme from [NOME_JOICE].
+1542	{i}At the end of the workday, as the screens start going dark.{/i}
+1543	Tell them you're dating [NOME_JOICE]
+1544	Say it's been a good week and the reason has a name
+1545	{i}Half an hour later, you're still awake.{/i}
+1546	{i}One week until delivery. Your laptop's closed and you're still staring at it.{/i}
+1547	(message) Hey, babe. Bet you're sitting there staring at your closed laptop
+1548	(message) cuz i'm staring at a folded piece of fabric 😅 Close your eyes for a minute. I'll do it too
+1549	(message) if it goes wrong, you'll fix it and tell me about it. If it goes right i wanna hear about that too, okay? Either way i'm here with you 💛
+1550	(message) You've done so much these past few weeks. Get some sleep. That screen will still be there tomorrow even if you don't stand guard
+1551	Take her hand before answering
+1552	Oh, so that's a yes! You didn't even get a chance to answer.
+1553	Yes. I like that you ask.
+1554	Then I'll keep asking till we both go gray. Wait. Did I say that out loud?
+1555	To the one who said ‘I'm in.’
+1556	I typed ‘I'm in’ in half a second. Then I pretended I'd thought about it.
+1557	To the crooked line in your drawing.
+1558	To the crooked line! May nobody ever fix it.
+1559	You came back! Look, nobody touched the tape.
+1560	Wanna play robot? We were gonna do it on the computer, but somebody's using it!
+1561	We only have one, and our financial report's due today.
+1562	So we're playing on the floor! I write stuff on paper, like walk, turn, stuff like that. And you're gonna be the robot, okay?
+1563	You gotta get the pencils off that shelf and put 'em on the table. Can you walk like a robot?
+1564	Got half an hour to play with her? You up for it?
+1565	Awww… Aline, don't you wanna be the robot? Come on, please!
+1566	Have you ever made a game?
+1567	I made an app once, but nobody ever used it.
+1568	What was it about? Animals?
+1569	Ew, dishes? I wouldn't play that!
+1570	Mine too!
+1571	Stand right here on the X, both feet! I'll put the strip right in front of you. I can do the sound, too. Wanna hear? Beep, beep!
+1572	Aline, tell everybody not to step on the tape, okay? I wanna play again!
+1573	Now I want a really big one, bigger than this room!
+1574	Wear sneakers, okay?
+1575	Deal! And if you can't make it, that's fine. We'll see you another time.
+1576	Hey, you're back! Look, you can still see the X.
+1577	Samuca, can you keep drawing the lines for me? I'm still writing!
+1578	I've been drawing lines since you were born, man!
+1579	Hahaha! No you haven't! You're just taller, Samuca! That's all!
+1580	You're the robot? Walk, then! Lemme see you take a couple steps!
+1581	Not ‘a couple,’ Samuca! Look what I wrote. Exactly two!
+1582	Grandma says to start. Coming, Grandma!
+1583	Go ahead, it'll still be here. Only rain washes chalk off!
+1584	A ball does it too, man! Wanna see?
+1585	Tomorrow I'm putting a motorcycle right in the middle! Let's see what you do then!
+1586	Go ahead! Gimme a little piece of that paper and I'll write one for the motorcycle too!
+1587	Bento's probably at the bend by now. Wanna call Pingo from up top?
+1588	Bento's probably at the bend by now with his dog, Pingo. Wanna call Pingo from up top?
+1589	I'll come up with you. Take it slow on the stairs, okay?
+1590	Let's go! It's on my roof!
+1591	See that blue kite up there on the antenna? I made it! Then it got stuck…
+1592	Can we see where you work from here?
+1593	The one with the helicopter? Whoa, have you ridden in it?
+1594	I've only ridden the elevator. And it stops on every floor!
+1595	Like a bus!
+1596	Do you take a boat to the island every day?
+1597	Man… I'd wanna go by boat.
+1598	Man, move over, building! I can't see anything!
+1599	Then you can hide up here! Look, nobody can see you from there!
+1600	When Pão de Açúcar disappears, it rains. Then the lady next door runs out to grab the laundry!
+1601	Look, there they are! Piiingo!
+1602	Hahaha! Not you, Bento!
+1603	Somebody gets lost every day! And off she goes to get her pen again.
+1604	It sure does. Pingo alone has flopped down on three versions of this game!
+1605	Reason: maintenance. Field confirmed by Tomás.
+1606	Reply to say you saw this, even if you don't know if you can make it.
+1607	Maintenance changed our booking.
+1608	Tomás confirmed a new time slot. Renato's checking that the teams got the update.
+1609	Summary · Round 2 · v1: 2 pm / 2:30 pm → v2: {a} / {b}
+1610	Renato gets to the new time in the first line.
+1611	Renato reads the whole explanation before he gets to the new time on the last line.
+1612	Renato · team group chat · selected format
+1613	Renato · team group chat
+1614	Renato stops here: new time read out
+1615	Renato reads each version to someone without internet access. This is just a rehearsal. Choosing a format won't post the notice yet.
+1616	Stop reading
+1617	Read aloud
+1618	Practice only. Renato reads each version to someone without internet access. The phone marks how far he had to read to get to the new time.
+1619	Old and new side by side, then the reason
+1620	Context first, times summed up at the end
+1621	Pick where to start. The card you tap goes first. The other two follow in a set order, so there are three possible sequences:
+1622	First card
+1623	Second card
+1624	Third card
+1625	Start with this card.
+1626	No starting card selected. The cards are in the order Helena left them.
+1627	Moving cards doesn't save anything. The order changes only when you confirm. If you load a save, choose again.
+1628	Confirm this order
+1629	Little Stories
+1630	A · By theme
+1631	Sign: little stories first
+1632	under Commissions
+1633	The visitor stops at Window at Six. Macaw appears later under Commissions.
+1634	B · By process
+1635	Sign: how the stories are made
+1636	another use of the technique
+1637	The visitor stops at the two prints side by side. Neither is presented as a mistake.
+1638	Agreed menu: one dish. The plan already called for folding the table in and keeping chairs out of the way.
+1639	Agreed menu: two seatings. Guto and a housemate handle serving and cleanup for the second.
+1640	Agreed menu: confirmed contributions only. Bread, fruit and the salad that was already made.
+1641	The visitor stops here
+1642	First image
+1643	%s: %s
+1644	Tap to choose this opening
+1645	The visitor moves on
+1646	A visitor browses the portfolio
+1647	Practice only. A fictional visitor shows which image catches their eye in each layout.
+1648	Practice only. If you load a save, choose again.
+1649	Opening: %s
+1650	Opening: none selected
+1651	Stove
+1652	Sink
+1653	Walkway
+1654	Leaf extended
+1655	Walkway blocked
+1656	Reaches the sink
+1657	Table extended: the leaf blocks the path to the sink.
+1658	Table folded in: the path to the sink is clear.
+1659	Fold in the leaf
+1660	Extend the leaf
+1661	Walk through with the pot
+1662	Practice only. Carry the pot from the stove to the sink and see where the path gets blocked.
+1663	The pot stops short of the leaf. The cook has to go around the table or wait for someone to get up.
+1664	The pot reaches the sink without anyone having to get up.
+1665	Nothing you try here gets saved. The task only changes when you choose.

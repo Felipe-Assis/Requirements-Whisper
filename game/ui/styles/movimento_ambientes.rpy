@@ -131,10 +131,14 @@ init python:
         x = max(0.0, min(1.0, x))
         return x * x * (3 - 2 * x)
 
+    # O vento de todo lugar aberto: o Python e os shaders leem estes números.
+    RW_VENTO = (.46, .36, .62, .0021, .24, 1.43, .0048)
+    RW_VENTO_SHADER = "(%r + %r * sin(u_rw_tempo * %r - x * %r) + %r * sin(u_rw_tempo * %r - x * %r + 1.0))" % RW_VENTO
+
     def rw_vento(x, tempo, rajada):
         """A mesma rajada do shader, para as folhas soltas irem com as árvores."""
-        a = tempo * .62 - x * .0021
-        return max(.05, min(2.0, .46 + .36 * math.sin(a) + .24 * math.sin(tempo * 1.43 - x * .0048 + 1) + rajada))
+        meio, a, ta, xa, b, tb, xb = RW_VENTO
+        return max(.05, min(2.0, meio + a * math.sin(tempo * ta - x * xa) + b * math.sin(tempo * tb - x * xb + 1) + rajada))
 
     def rw_dentro(x, y, largura):
         """O que a câmera vê nunca passa da borda da arte."""
@@ -716,8 +720,7 @@ init python:
 #error Sem precisao para as coordenadas da arte: fica a ilustracao.
 #endif
         float rw_rajada(float x) {
-            float a = u_rw_tempo * 0.62 - x * 0.0021;
-            return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(u_rw_tempo * 1.43 - x * 0.0048 + 1.0) + u_rw_rajada, 0.05, 2.0);
+            return clamp(""" + RW_VENTO_SHADER + """ + u_rw_rajada, 0.05, 2.0);
         }
         vec2 rw_uv(vec2 p) { return 1.0 - abs(1.0 - abs(p / vec2(1536.0, 1024.0))); }
         vec2 rw_vento(vec2 p, vec2 w) {

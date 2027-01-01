@@ -177,10 +177,14 @@ init 1 python:
         AR_RELOGIO.base, AR_RELOGIO.atraso = renpy.display.core.get_time(), 0.0
         AR_ACASO.limpa()
 
+    # A rajada sorteada: segundos que leva por pixel, quando chega ao auge, quando cede e quando acaba.
+    AR_SOPRO = (.0011, .7, 1.3, 3.2)
+
     def ar_sopro(x, acaso):
         """Quanto a rajada sorteada sopra em x: ela entra pela esquerda e atravessa a cena."""
-        v = acaso[1] - x * .0011
-        return rw_liso(v / .7) * (1 - rw_liso((v - 1.3) / 1.9)) if acaso[0] == "rajada" else 0.0
+        passo, auge, cede, fim = AR_SOPRO
+        v = acaso[1] - x * passo
+        return rw_liso(v / auge) * (1 - rw_liso((v - cede) / (fim - cede))) if acaso[0] == "rajada" else 0.0
 
     def ar_leve():
         """No navegador, o mesmo desenho com menos coisa solta."""
@@ -484,7 +488,9 @@ init 1 python:
 
         def anima(self, rv, tempo):
             x, y, largura = self.quadro
-            self.passa_tempo(self.dados, tempo, 0.0, x)
+            # A rajada que chega às folhas é a do lugar onde elas estão.
+            onde = [folha.x for folha in self.soltas or ()] or [0.0]
+            self.passa_tempo(self.dados, tempo, ar_sopro(sum(onde) / len(onde), self.acaso), x)
             nome, s = self.acaso
             if nome == "aves" and not self.bando and s < .5:
                 self.bando = RwBando(self.sorteio, self.dados["bando"], x - 20)
@@ -507,7 +513,7 @@ init 1 python:
                 alto, piso = y0 + (y1 - y0) * (i * .618 % 1), chao + 34 * (i * .27 % 1)
                 cai = min(1.0, v / 3.6)
                 giro, vira = 1.2 * i + 2.4 * min(v, 3.6), .35 + .65 * abs(math.cos(2.1 * min(v, 3.6) + i))
-                onde = (x0 + (x1 - x0) * f - 46 * cai + 15 * math.sin(2.6 * min(v, 3.6) + i), alto + (piso - alto) * cai)
+                onde = (x0 + (x1 - x0) * f + 46 * cai + 15 * math.sin(2.6 * min(v, 3.6) + i), alto + (piso - alto) * cai)
                 peca = ar_gira(figuras.subsurface((i % 3 * 64, 0, 64, 64)), (32, 32), *[n * self.zoom * self.dados.get("tamanho", 1) / 3.0 for n in (
                     math.cos(giro), -math.sin(giro) * vira, math.sin(giro), math.cos(giro) * vira)])
                 peca.add_shader("renpy.alpha")
@@ -540,12 +546,12 @@ init 1 python:
     AR_COMECO = "vec2 p = u_ar_onde.xy + v_tex_coord * u_ar_onde.zw;"
 
     AR_FUNCOES = RW_VIVO_PRECISAO + """
-        // O mesmo que ar_sopro, em Python.
+        // rw_vento e ar_sopro, com os números deles.
         float ar_rajada(float x) {
-            float s = u_ar_acaso.x - x * 0.0011;
-            return clamp(0.46 + 0.36 * sin(u_rw_tempo * 0.62 - x * 0.0021) + 0.24 * sin(u_rw_tempo * 1.43 - x * 0.0048 + 1.0), 0.05, 2.0)
-                + 1.35 * smoothstep(0.0, 0.7, s) * (1.0 - smoothstep(1.3, 3.2, s));
+            float s = u_ar_acaso.x - x * %r;
+            return clamp(""" % AR_SOPRO[0] + RW_VENTO_SHADER + """ + smoothstep(0.0, %r, s) * (1.0 - smoothstep(%r, %r, s)), 0.05, 2.0);
         }
+""" % AR_SOPRO[1:] + """
         // w.x = quanto balança, w.y = fase. Os mesmos ritmos de rw_vento, nas fachadas.
         vec2 ar_balanca(vec2 p, vec2 w) {
             float g = ar_rajada(p.x), f = w.y * 6.2832, k = w.x * 16.0;
@@ -571,19 +577,11 @@ init 1 python:
         if (u_ar_modo.x > 2.5) c *= 1.0 - r.g;
         else if (u_ar_modo.x > 1.5) c = vec4(0.0);
         else if (u_ar_modo.x > 0.5) c = mix(c, texture2D(tex3, u), r.g);
-        if (r.b > 0.01 && u_ar_modo.y > 0.0) {
-            if (u_rw_noite < 0.5) {
-                // A sombra pintada da copa anda: tira a daqui e põe a que o vento trouxe.
-                vec2 o = ar_rajada(p.x) * u_ar_modo.y * vec2(6.5 * sin(u_rw_tempo * 1.35 + p.x * 0.006) + 3.0, 3.0 * sin(u_rw_tempo * 1.1 + p.x * 0.009));
-                float k = clamp(texture2D(tex1, (p - o - u_ar_caixa.xy) / u_ar_caixa.zw).b / max(v.b, 0.2), 0.5, 1.9);
-                c.rgb *= mix(vec3(1.0), pow(vec3(k), u_ar_tom), r.b);
-            } else if (v.b > 0.97) {
-                c.rgb *= 1.0 + r.b * (0.09 * sin(u_rw_tempo * 1.3 + p.x * 0.002) + 0.05 * sin(u_rw_tempo * 3.1) + 0.03 * sin(u_rw_tempo * 7.7));
-                // A lâmpada falha duas vezes e volta.
-                if (u_ar_acaso.y > 0.0) c.rgb *= 1.0 - 0.24 * r.b * step(0.15, u_ar_acaso.y) * (step(u_ar_acaso.y, 0.27) + step(0.42, u_ar_acaso.y) * step(u_ar_acaso.y, 0.50));
-            } else {
-                c.rgb = mix(c.rgb, vec3(0.03, 0.05, 0.11) * c.a + c.rgb * vec3(0.16, 0.20, 0.30), r.b * u_ar_janela.y * step(abs(v.b * 255.0 - u_ar_janela.x), 4.5));
-            }
+        if (r.b > 0.01 && u_ar_modo.y > 0.0 && u_rw_noite < 0.5) {
+            // A sombra pintada da copa anda: tira a daqui e põe a que o vento trouxe.
+            vec2 o = ar_rajada(p.x) * u_ar_modo.y * vec2(6.5 * sin(u_rw_tempo * 1.35 + p.x * 0.006) + 3.0, 3.0 * sin(u_rw_tempo * 1.1 + p.x * 0.009));
+            float k = clamp(texture2D(tex1, (p - o - u_ar_caixa.xy) / u_ar_caixa.zw).b / max(v.b, 0.2), 0.5, 1.9);
+            c.rgb *= mix(vec3(1.0), pow(vec3(k), u_ar_tom), r.b);
         }
         if (v.r > 0.004) {
             vec2 q = p - ar_balanca(p, v.rg);
@@ -593,6 +591,16 @@ init 1 python:
                 * (0.11 * sin(p.x * 0.034 - u_rw_tempo * 2.3 + p.y * 0.019) + 0.05 * sin(p.x * 0.11 + p.y * 0.09 - u_rw_tempo * 3.7));
             vec3 s = texture2D(tex2, (q - u_ar_caixa.xy) / u_ar_caixa.zw).rgb;
             c = u_ar_modo.x > 2.5 ? f * (1.0 - s.g) : mix(c, f, u_ar_modo.x > 0.5 ? s.r : 1.0);
+        }
+        // A luz da noite vem depois do vento: o que passa por cima escurece junto, e a janela apagada não volta a acender.
+        if (r.b > 0.01 && u_ar_modo.y > 0.0 && u_rw_noite > 0.5) {
+            if (v.b > 0.97) {
+                c.rgb *= 1.0 + r.b * (0.09 * sin(u_rw_tempo * 1.3 + p.x * 0.002) + 0.05 * sin(u_rw_tempo * 3.1) + 0.03 * sin(u_rw_tempo * 7.7));
+                // A lâmpada falha duas vezes e volta.
+                if (u_ar_acaso.y > 0.0) c.rgb *= 1.0 - 0.24 * r.b * step(0.15, u_ar_acaso.y) * (step(u_ar_acaso.y, 0.27) + step(0.42, u_ar_acaso.y) * step(u_ar_acaso.y, 0.50));
+            } else {
+                c.rgb = mix(c.rgb, vec3(0.03, 0.05, 0.11) * c.a + c.rgb * vec3(0.16, 0.20, 0.30), r.b * u_ar_janela.y * step(abs(v.b * 255.0 - u_ar_janela.x), 4.5));
+            }
         }
         if (u_ar_nuvem.x > 0.0) {
             float n = (p.x + p.y * 1.3 + u_ar_nuvem.w) / u_ar_nuvem.y;
