@@ -16,7 +16,7 @@
 - Laboratório — janela, rajada, lâmpada.
 - Demo Day — rajada.
 - Campus — janela, rajada, lâmpada.
-- Abrigo — rajada, janela, reflexo.
+- Abrigo — rajada, reflexo, janela.
 - Café da torre — rajada, janela.
 - Copa do casarão — rajada.
 - Café da empresa — rajada, janela.
@@ -24,12 +24,12 @@
 - Recepção — rajada, janela.
 - Refeitório da torre — rajada, janela.
 - Ônibus — rajada, reflexo.
-- Copa da torre — vapor.
+- Copa da torre — reflexo, vapor.
 - Ponto — rajada.
 - Pontes — rajada, reflexo, janela.
 - Ateliê — sopro, rajada, reflexo.
 - Biblioteca — rajada, janela.
-- Café do casarão — rajada, janela.
+- Café do casarão — rajada, reflexo.
 - Escada do casarão — rajada.
 - Plataforma — reflexo.
 - Vagão — reflexo.

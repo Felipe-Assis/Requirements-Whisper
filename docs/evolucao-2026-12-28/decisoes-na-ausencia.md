@@ -59,3 +59,7 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Nome do prédio nas legendas do final | “Prédio da equipe”, igual ao mapa | Antes havia dois nomes para o mesmo lugar |
 | Perguntas que o roteiro fazia e deixava sem fim | Gasto de mês fechado muda o mês em que a pessoa gastou; os catorze pacientes foram avisados pela Nathalia e pela encarregada | A releitura da história mostrou que ninguém respondia |
 | Chegada na segunda visita | Não toca de novo no mesmo lugar e período | O lugar agora continua se mexendo sem ela, e repetir a mesma chegada cansa |
+| Notebook no epílogo | Guarda a nota da entrega, a demonstração, o resumo e o álbum, e ganha o botão "Abrir a Mesa" | Não perde a página aprovada e liga o epílogo ao notebook do resto do jogo |
+| Leitura em voz dos joguinhos ao voltar da pausa | Não repete a coluna de regras | Quem voltou já ouviu; repetir atrasa a retomada |
+| Escolhas de quem joga nas cenas | Cerca de 70 perguntas com jeito de entrevista viram reação de conversa | Mesmo defeito que o dono apontou no Papo |
+| Tintas da Joice recusadas na semana 7 | Na Saúde e na Startup não há segunda chance | A semana 8 dessas rotas não tem outra sexta livre, e voltar o relógio no epílogo era o erro corrigido. A resposta da Joice não promete outro convite |

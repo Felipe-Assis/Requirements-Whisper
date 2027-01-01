@@ -118,7 +118,7 @@ screen favor_portas_overlay():
                 background (Solid("#101820ee") if atalho else Solid("#ffffff2a"))
                 hover_background (Solid("#24424fff") if atalho else Solid("#ffffff55"))
                 action Return(("visitar", destino))
-                alt ((_("Atalho para {sala}. Não gasta minutos.") if atalho else _("Porta para {sala}. Não gasta minutos.")).format(sala=rotulo))
+                alt ((__("Atalho para {sala}. Não gasta minutos.") if atalho else __("Porta para {sala}. Não gasta minutos.")).format(sala=__(rotulo)))
                 vbox:
                     xalign 0.5
                     yalign (0.5 if atalho else 0.95)

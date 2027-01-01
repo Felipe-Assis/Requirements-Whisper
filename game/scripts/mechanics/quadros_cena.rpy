@@ -297,8 +297,8 @@ screen quadro_s14_painel(etapa, grande):
             else:
                 text _("Caixas em discussão: cadastro, prontuário, escalas e relatórios, ligados por setas. Nenhuma arquitetura escolhida ainda.") style "quadro_cena_texto" size tam
         else:
-            text _("Arquitetura escolhida: {nome}. {ideia}").format(nome=__(r["nome"]), ideia=__(r["ideia"])) style "quadro_cena_texto" size tam bold True
+            text __("Arquitetura escolhida: {nome}. {ideia}").format(nome=__(r["nome"]), ideia=__(r["ideia"])) style "quadro_cena_texto" size tam bold True
             text _("Percurso da ficha de teste") style "quadro_cena_texto" size tam color "#ffd59a"
             for n, passo in enumerate(r["passos"]):
                 text ("%d. %s" % (n + 1, __(passo))) style "quadro_cena_texto" size tam
-            text _("Fica para depois: {depois}").format(depois=__(r["depois"])) style "quadro_cena_texto" size tam color "#ffe3a1"
+            text __("Fica para depois: {depois}").format(depois=__(r["depois"])) style "quadro_cena_texto" size tam color "#ffe3a1"

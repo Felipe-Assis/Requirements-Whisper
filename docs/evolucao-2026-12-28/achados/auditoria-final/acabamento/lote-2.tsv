@@ -3,7 +3,7 @@ Café da esquina	cafe_esquina_manha, cafe_esquina_chuva, cafe_esquina_chuva_noit
 Laboratório	laboratorio_noite_ativo, laboratorio_dia, laboratorio_dia_ativo, laboratorio_monitor, laboratorio_noite, laboratorio_visita_dia, laboratorio_visita_noite	janela, rajada, lâmpada	laboratorio_noite_ativo, laboratorio_dia_ativo, laboratorio_monitor
 Demo Day	demo_day_coxia, demo_day_auditorio	rajada	demo_day_coxia
 Campus	campus_sala_noite, campus_sala_dia, campus_sala_quadro, campus_sala_estudo, campus_sala_quadro_noite	janela, rajada, lâmpada	campus_sala_noite, campus_sala_dia, campus_sala_quadro, campus_sala_estudo
-Abrigo	copa_mesa, copa_aterro_dia, copa_aterro_noite, copa_mesa_noite, favor_aterro_abrigo, favor_aterro_abrigo_exposicao, favor_aterro_abrigo_noite, varal_corda, varal_corda_noite	rajada, janela, reflexo	copa_mesa
+Abrigo	copa_mesa, copa_aterro_dia, copa_aterro_noite, copa_mesa_noite, favor_aterro_abrigo, favor_aterro_abrigo_exposicao, favor_aterro_abrigo_noite, varal_corda, varal_corda_noite	rajada, reflexo, janela	copa_mesa
 Café da torre	cafe_torre_terreo_dia, cafe_torre_mesa_noite, cafe_torre_terreo_noite	rajada, janela	cafe_torre_terreo_dia
 Copa do casarão	copa_casarao_mesa, copa_casarao_almoco, copa_casarao_tarde	rajada	copa_casarao_mesa
 Café da empresa	empresa_cafe_tarde_balcao, empresa_cafe_manha, empresa_cafe_noite, empresa_cafe_tarde	rajada, janela	empresa_cafe_tarde_balcao, empresa_cafe_tarde
