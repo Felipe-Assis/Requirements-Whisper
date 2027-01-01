@@ -880,6 +880,9 @@ init python:
         historia_pedido.label, historia_pedido.args = label, args
         return True
 
+    def historia_desistir():
+        historia_pedido.label, historia_pedido.args = None, ()
+
     def historia_pergunta(no):
         """A pergunta que ficou na tela por cima deste menu; sozinho, ele voltaria sem ela."""
         if not isinstance(no, renpy.ast.Menu) or renpy.game.log.current is None:
@@ -898,16 +901,14 @@ init python:
         return None
 
     def historia_retomar():
-        """Roda a cada interação. De volta à história, faz o que o menu pediu e depois repete a mesma fala."""
+        """Roda a cada interação. De volta à história, faz o que o menu pediu e depois repete a mesma instrução.
+        Por isso uma cena não põe duas falas no mesmo bloco python: a primeira se repetiria."""
         label, args = historia_pedido.label, historia_pedido.args
         if label is None or renpy.context_nesting_level() > 0:
             return
         no = None if main_menu else renpy.game.script.namemap.get(renpy.game.context().current)
         fonte = (no.code.source or "").strip() if isinstance(no, renpy.ast.Python) else ""
-        if no is not None and "\n" in fonte:
-            # Um bloco inteiro não se repete pela metade: o pedido começa na linha seguinte.
-            return
-        historia_pedido.label, historia_pedido.args = None, ()
+        historia_desistir()
         if no is None:
             return
         pergunta = historia_pergunta(no)
@@ -931,6 +932,8 @@ init python:
             renpy.jump(volta)
 
     config.interact_callbacks.append(historia_retomar)
+    # O pedido não volta no tempo nem entra no jogo salvo: carregar de dentro do menu desiste dele.
+    config.after_load_callbacks.append(historia_desistir)
 
 label historia_continua(o_que, args, volta=None):
     call expression o_que pass (*args) from historia_continua_volta

@@ -615,6 +615,65 @@ testsuite evo_ligacoes:
         pause until "Fala de depois."
 
 
+    # As duas falas da Ladeira: o print pedido na primeira começa nela. Voltar ou carregar outro jogo não o traz de volta.
+    testcase print_na_ladeira:
+        parameter saida = ["fechar", "voltar", "carregar", "carregar_do_menu"]
+        $ rw_lig_preparar("startup", 3)
+        $ rw_lig_na_mochila()
+        $ rw_app_uso, st_viu_duplicado, ladeira_chegou = {}, True, True
+        $ renpy.show_screen("inventory_button")
+        run Call("rw_lig_cena", "cidade_visita_favor_ladeira_largo")
+        pause until "Antes da cena."
+        run FileSave("rw_lig_l", confirm=False)
+        pause 0.3
+        advance until eval any(rw_lig_na_tela(c) for p in LADEIRA_COISAS.values() for c in p)
+        $ renpy._rw_lig_vistas = ladeira_observacoes()
+        pause 0.6
+        if eval saida == "carregar_do_menu":
+            click id "hud_mochila"
+            pause until screen "inventory_screen"
+            $ historia_pedir("print_na_historia", "celular", "granago", None)
+            assert eval historia_pedido.label == "print_na_historia"
+            run FileLoad("rw_lig_l", confirm=False)
+        else:
+            click id "hud_mochila"
+            pause until screen "inventory_screen"
+            run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+            keysym "K_RETURN"
+            pause until screen "celular_inicio"
+            click id "celular_app_granago"
+            pause until screen "app_empresa"
+            pause 0.3
+            click id "app_momento_1"
+            pause 0.3
+            click id "print_tirar"
+            pause until screen "print_riscado"
+            pause 0.5
+            # Já na história, e ainda na primeira das duas: ela sai do Histórico porque vai se repetir.
+            assert eval renpy.context_nesting_level() == 0 and historia_pedido.label is None
+            assert eval rw_lig_quantas(renpy._rw_lig_vistas[0]) == rw_lig_quantas(renpy._rw_lig_vistas[1]) == 0
+            if eval saida == "voltar":
+                run Rollback()
+            elif eval saida == "carregar":
+                run FileLoad("rw_lig_l", confirm=False)
+            else:
+                click id "print_nao"
+                pause 0.3
+                keysym "K_ESCAPE"
+        pause until not screen "app_empresa"
+        pause until not screen "print_riscado"
+        assert eval renpy.context_nesting_level() == 0 and historia_pedido.label is None and print_rascunho is None
+        if eval saida.startswith("carregar"):
+            pause until "Antes da cena."
+        elif eval saida == "fechar":
+            pause until eval rw_lig_na_tela(renpy._rw_lig_vistas[0])
+        $ print("rw_lig_blocos %r" % rw_lig_blocos_com_fala())
+        advance until eval rw_lig_na_tela(renpy._rw_lig_vistas[1])
+        assert not screen "print_riscado"
+        assert not screen "app_empresa"
+        assert eval rw_lig_quantas(renpy._rw_lig_vistas[0]) == 1 and rw_lig_quantas(renpy._rw_lig_vistas[1]) == 1
+        assert eval rw_lig_blocos_com_fala() == []
+
     # Toda cena em que o telefone de quem joga toca está em LIGACOES ou em CHAMADAS.
     testcase toda_chamada_tem_dia:
         $ rw_lig_tocam, rw_lig_falam = rw_lig_cenas()
