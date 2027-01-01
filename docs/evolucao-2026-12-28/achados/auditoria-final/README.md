@@ -84,3 +84,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h35 | Ladeira juntada em `evo/junta` `459569bf` com a peça comum `ar_de_cena.rpy`. **Ainda faltam os recortes** de varal, fio, camisa, toldo e prédios | com `evo/ar-ladeira`; não levar à main sem eles |
 | 01/01, 0h35 | Lote 26 (`c2a77492`): 14 de 15 suítes certas, inclusive `evo_mensagens`; `revisao_percursos` repetindo | lote 27 em andamento sobre `6a797e51` |
 | 01/01, 0h40 | Interiores: 7 cortinas da Joice corrigidas e 15 cafés (lote C) aprovados, 51 fundos conferidos pela coordenação | faltam o retorno nos 254, as folhas do resto dos 111, peso web e filmes |
+| 01/01, 0h43 | Pontas visuais devolvidas: quarto à noite às 15h29, folha com furo nas letras, mesa da festa flutuando, itálico desigual no fim da semana ([revisão](rev-pontas/relatorio.md), [pedido](pedidos/pontas-ajustes.md)) | com `evo/pontas-visuais`, depois da revisão do relógio |
