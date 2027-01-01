@@ -96,7 +96,7 @@ label co_12_casa_sem3:
     $ set_time(22, 0)
 
     call fecha_semana("co_3") from _fecha_co_12_casa_sem3
-    "Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo."
+    "{i}Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo.{/i}"
     hide ultima_imagem
     with dissolve
 

@@ -223,7 +223,7 @@ label co_15_gestao:
     call im_intermissao(5) from _im_corporativo_s5
 
     call fecha_semana("co_5") from _fecha_co_15_gestao
-    "Fim da Semana 5\n\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7."
+    "{i}Fim da Semana 5\n\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7.{/i}"
     hide ultima_imagem
     with dissolve
 

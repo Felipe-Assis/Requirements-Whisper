@@ -110,6 +110,8 @@ init python:
             rw_chuva(rv, tempo)
 
     def rw_vivo(arquivo):
+        if arquivo in RW_TELAS_MOVEIS:
+            return RwTelas(RW_TELAS_MOVEIS[arquivo], Image(arquivo))
         return RwVivo(arquivo) if arquivo in RW_VIVOS else Image(arquivo)
 
     RW_VIVO_VARIAVEIS = """

@@ -54,14 +54,14 @@ init python:
         cartoes = ROBO_TIRAS["sala"]["cartoes"]
         for i, cid in enumerate(ROBO_TIRAS["sala"]["ordem"]):
             c = cartoes[cid]
-            linhas = [Text(__(c.get("conserto", c)["texto"]), font="DejaVuSans.ttf", size=t, bold=True, color=ROBO_TINTA)]
+            linhas = [Text(__(c.get("conserto", c)["texto"]), font=gui.interface_text_font, size=t, bold=True, color=ROBO_TINTA)]
             if cid == "vira":
-                linhas = [Text("{s}" + __(c["conserto"]["texto"]) + "{/s}", font="DejaVuSans.ttf", size=t - 6, color="#6a5f4a"),
-                          Text(__(largo["conserto"]["texto"]), font="DejaVuSans.ttf", size=t, bold=True, color=ROBO_TINTA)]
+                linhas = [Text("{s}" + __(c["conserto"]["texto"]) + "{/s}", font=gui.interface_text_font, size=t - 6, color="#6a5f4a"),
+                          Text(__(largo["conserto"]["texto"]), font=gui.interface_text_font, size=t, bold=True, color=ROBO_TINTA)]
             altura = 120 if cid == "vira" else 84
             topo = 108 + 92 * i + (36 if i > 2 else 0)
             pecas.append(Transform(Fixed(robo_cartolina(i, False), VBox(*linhas, xpos=34, yalign=0.5), xysize=(700, altura)), pos=(250, topo)))
-        bilhete = Fixed(robo_folha(), Text(__(robo_bilhete), font="DejaVuSans.ttf", size=t + 2, color=ROBO_TINTA, xmaximum=520, pos=(34, 46)), xysize=(588, 330))
+        bilhete = Fixed(robo_folha(), Text(__(robo_bilhete), font=gui.interface_text_font, size=t + 2, color=ROBO_TINTA, xmaximum=520, pos=(34, 46)), xysize=(588, 330))
         pecas += [Transform(bilhete, pos=(1070, 150)), Transform(robo_fita(3), pos=(1364, 150), anchor=(0.5, 0.5)),
                   Transform(robo_fita(), pos=(600, 108), anchor=(0.5, 0.5))]
         return Fixed(*pecas)
@@ -130,13 +130,13 @@ style robo_botao is jl_botao:
     hover_background pal_caixa("#ffe2a0", ROBO_TINTA, 5)
     padding (16, 14)
 style robo_texto is text:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
 
 style robo_etiqueta_texto is jl_texto:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
 
 style robo_botao_text is jl_botao_text:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
     color ROBO_TINTA
     hover_color ROBO_TINTA
     bold True
@@ -464,6 +464,7 @@ screen robo_fim(tira):
     $ t = robo_medidas()[1]
     add robo_fundo(tira)
     fixed:
+        at (jl_surge(0.20) if jl_movimento() else jl_parado)
         align (0.5, 0.45)
         fit_first True
         frame:

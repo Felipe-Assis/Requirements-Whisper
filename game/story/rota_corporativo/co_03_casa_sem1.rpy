@@ -105,7 +105,7 @@ label co_03_casa_sem1:
     # A última imagem da semana: Resolvido, com a solução em branco.
 
     call fecha_semana("co_1") from _fecha_co_03_casa_sem1
-    "Fim da Semana 1"
+    "{i}Fim da Semana 1{/i}"
     hide ultima_imagem
     with dissolve
 
