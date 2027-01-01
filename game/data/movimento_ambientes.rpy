@@ -393,6 +393,16 @@ define RW_VIVOS = {
     **{"images/planos_g2/%s_fundo%s.webp" % (plano, luz): [
         ("terraco", (0, 0, 1600, 900), ("images/planos_g2/%s_fundo%s.webp" % (plano, luz), "images/movimento/vivo_%s.webp" % plano), {"corte": (0.0, 1.0)}),
     ] for plano in ("pontes_rua", "pontes_calcada") for luz in ("", "_noite")},
+    **{"images/planos_g2/feira_mesa_fundo%s.webp" % luz: [
+        ("terraco", (0, 0, 1600, 900), ("images/planos_g2/feira_mesa_fundo%s.webp" % luz, "images/movimento/vivo_feira_mesa.webp"), {"corte": (0.0, 1.0)}),
+    ] for luz in ("", "_noite")},
+    **{"images/bg/planos/ponto_noite%s.webp" % onibus: [
+        ("terraco", (0, 0, 1600, 900), ("images/bg/planos/ponto_noite%s.webp" % onibus, "images/movimento/vivo_ponto%s.webp" % onibus), {"corte": (0.0, 0.99894)}),
+    ] for onibus in ("", "_onibus")},
+    "images/evolucao/jogos/bg/terraco_apagado.webp": [
+        ("terraco", (0, 0, 1600, 900), ("images/evolucao/jogos/bg/terraco_apagado.webp", "images/movimento/vivo_terraco_apagado.webp"), {"corte": (0.078125, 0.84375)}),
+        ("bondinho", (1160, 195, 230, 120), (), {"boca": (1177.0, 209.4, 1373.0, 279.2), "feixe": (1182.3, 214.6, 1352.1, 289.6), "bonde": (1.6, 7.3), "pano": (1.0, 0.0)}),
+    ],
     "images/cgs/j1_chuva.png": [("gota", (700, 450, 170, 90), (), {"boca": (785.0, 497.0, 0.0, 0.0), "ate": 4.0})],
     "images/planos/terraco_mureta_fundo.webp": [
         ("terraco", (0, 0, 1600, 900), ("images/planos/terraco_mureta_fundo.webp", "images/movimento/vivo_mureta.webp"), {"corte": (0.0, 1.0)}),
@@ -418,6 +428,11 @@ define RW_VIVOS = {
 # Fundos que passam a ser desenhados por rw_vivo. O móvel da frente entra por ui/styles/cenario_frente.rpy.
 define RW_VIVOS_FUNDOS = {
     **{plano + luz: "images/planos_g2/%s_fundo%s.webp" % (plano, luz) for plano in ("pontes_rua", "pontes_calcada") for luz in ("", "_noite")},
+    "feira_mesa": "images/planos_g2/feira_mesa_fundo.webp",
+    "feira_mesa_noite": "images/planos_g2/feira_mesa_fundo_noite.webp",
+    "ponto_noite": "images/bg/planos/ponto_noite.webp",
+    "ponto_noite_onibus": "images/bg/planos/ponto_noite_onibus.webp",
+    "startup_terraco_apagado": "images/evolucao/jogos/bg/terraco_apagado.webp",
     "cafe_casarao_mesinha": "images/planos/cafe_mesinha_fundo.webp",
     "cafe_casarao_mesinha_noite": "images/planos/cafe_mesinha_noite_fundo.webp",
     "cafe_casarao_dia": "images/bg/cafe_casarao_dia.png",

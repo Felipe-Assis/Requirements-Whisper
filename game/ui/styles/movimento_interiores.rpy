@@ -22,7 +22,7 @@ init python:
         def __init__(self, arquivo, parado=None, **properties):
             super(RwVivo, self).__init__(**properties)
             self.arquivo = arquivo
-            self.parado = parado or (bg_cobrir(arquivo) if arquivo.startswith("images/bg/") else Image(arquivo))
+            self.parado = parado or (bg_cobrir(arquivo) if arquivo.startswith(("images/bg/", "images/evolucao/jogos/bg/")) else Image(arquivo))
 
         def _equals(self, outro):
             return type(self) is type(outro) and self.arquivo == outro.arquivo
@@ -300,6 +300,8 @@ init python:
             vec2 n = p / vec2(1600.0, 900.0);
             vec3 m = texture2D(tex1, n).rgb;
             float t = u_rw_tempo, k = floor(n.x * 23.0), alto = step(n.y, 0.3) * step(0.2, n.x);
+            // O topo aceso do morro fica entre duas colunas do varal: pisca por inteiro.
+            k = distance(p, vec2(1155.0, 205.0)) < 50.0 ? 16.0 : k;
             vec2 o = m.r * rw_folha(n, t) * mix(0.0023, 0.0016, alto);
             o.y += m.r * alto * rw_brisa(t) * 0.0035 * sin(t * 0.9 + n.x * 5.0);
             o.x += m.g * (1.0 - smoothstep(0.515, 0.527, n.y)) * (sin(n.y * 420.0 + t * 1.8) + 0.6 * sin(n.y * 190.0 - t * 1.1)) * 0.0014;

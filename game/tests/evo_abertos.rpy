@@ -100,6 +100,14 @@ init python:
         return {nome: round(100.0 * sum(any(f[p] != fotos[0][p] for f in fotos[1:]) for p in pontos) / len(pontos), 1)
             for nome, pontos in partes.items()}
 
+    def rw_aberto_janela(antes, depois, janela):
+        """Parte da janela, em %, que mudou de uma foto para a outra. Sem janela, nada mudou."""
+        if not janela:
+            return 0
+        x0, y0, x1, y1 = janela
+        pontos = [p for p in antes if x0 <= p[0] <= x1 and y0 <= p[1] <= y1]
+        return round(100.0 * sum(antes[p] != depois[p] for p in pontos) / len(pontos), 1)
+
     def rw_aberto_foto(nome=None):
         """Três fotos por momento; na última, com nome, a medida de cada parte."""
         assert rw_movimento_ativo() is not None and not rw_movimento_ativo().falhou
@@ -316,12 +324,41 @@ testsuite evo_abertos:
         assert eval all(partes.get(nome, 0) > (5 if nome == "ceu" else 20) for partes in rw_aberto_medidas.values() for nome in caso[1].split())
         assert eval rw_movimento_ativo().chuva == (caso[0] == "favor_jardim_joice_chuva")
 
+    testcase conversa_ao_ar_livre:
+        # Nos planos de conversa as folhas se mexem com a câmera e sem ela; o ônibus, o piso e o céu sem varal não.
+        # Cada caso: fundo, janela de folhas e janela que fica parada.
+        parameter caso = [
+            ("ponto_noite", (420, 20, 560, 110), (300, 480, 900, 560)), ("ponto_noite_onibus", (420, 20, 560, 110), (400, 270, 1050, 560)),
+            ("startup_terraco_apagado", (16, 300, 120, 480), (700, 20, 1500, 150)),
+            ("feira_mesa", (600, 60, 740, 130), (100, 450, 400, 620)), ("feira_mesa_noite", (600, 60, 740, 130), (100, 450, 400, 620)),
+            ("pontes_rua", (1390, 30, 1560, 170), ()), ("pontes_rua_noite", (1390, 30, 1560, 170), ()),
+            ("pontes_calcada", (570, 40, 720, 140), ()), ("pontes_calcada_noite", (570, 40, 720, 140), ())]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ rw_aberto_cena = caso[0]
+        run Jump("rw_aberto_cenario")
+        pause until "Uma cena."
+        pause 0.5
+        $ rw_aberto_a = rw_aberto_pontos()
+        pause 1.2
+        $ rw_aberto_b = rw_aberto_pontos()
+        $ rw_aberto_medidas = [rw_aberto_janela(rw_aberto_a, rw_aberto_b, janela) for janela in caso[1:]]
+        screenshot rw_insp.cap("conversa_" + caso[0])
+        advance until "Com a câmera."
+        pause 0.5
+        $ rw_aberto_a = rw_aberto_pontos()
+        pause 1.2
+        $ rw_aberto_b = rw_aberto_pontos()
+        $ rw_aberto_medidas.append(rw_aberto_janela(rw_aberto_a, rw_aberto_b, caso[1]))
+        $ print("CONVERSA", caso[0], rw_aberto_medidas)
+        assert eval rw_aberto_medidas[0] > 40 and rw_aberto_medidas[2] > 40 and rw_aberto_medidas[1] == 0
+
     testcase bondinho_no_cabo:
         parameter arquivo = ["images/bg/aterro_parque_dia.png", "images/bg/aterro_parque_tarde.png", "images/bg/aterro_parque_noite.png",
             "images/evolucao/gente/campo_chegada.webp", "images/evolucao/gente/campo_beira.webp", "images/evolucao/gente/campo_gol.webp",
             "images/evolucao/gente/campo_mar.webp", "images/evolucao/interiores/startup_terraco_dia.png",
             "images/evolucao/interiores/startup_terraco_poente.webp", "images/bg/startup_terraco_noite.png",
-            "images/planos/terraco_mureta_fundo.webp", "images/cidade/onibus_janela_tarde.webp"]
+            "images/planos/terraco_mureta_fundo.webp", "images/evolucao/jogos/bg/terraco_apagado.webp", "images/cidade/onibus_janela_tarde.webp"]
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
         $ RW_RELOGIO.bonde = 0.0
