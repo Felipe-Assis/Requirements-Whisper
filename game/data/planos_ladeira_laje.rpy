@@ -15,7 +15,7 @@ init python:
     LAJE_SOLTAS = {"bando": (112, 190)}
     LAJE_BARCO = {"lugar": (1040, 348), "casco": (10, 24.5), "vel": 2.6, "some": 1600, "volta": 715}
 
-    def laje_viva(nome, luz, parado, lugar):
+    def laje_viva(nome, luz, parado, lugar, noite=False):
         """A camada da vista com o que se mexe nela."""
         pasta, ar = "images/planos_g2/ladeira/laje/", LADEIRA_AR + "laje"
         k = {"quadro": (0, 78, 1536), "parado": parado, "lugar": lugar}
@@ -25,7 +25,10 @@ init python:
         if nome == "agua":
             agua = {"agua": ar + "_baia" + luz + "_agua.webp", "onde": (0, 300, 1536, 540), "horizonte": 319,
                 "sol": (1.0, .84, .58) if luz else (.95, 1.0, 1.0), "barco": dict(LAJE_BARCO, arquivo=ar + "_barco%s.webp" % luz)}
-            if luz:
+            if noite:
+                agua["sol"] = (.25, .24, .20)
+                agua["reflexo"] = ar + "_reflexo.webp"
+            elif luz:
                 agua["reflexo"] = pasta + "reflexo_dourada.webp"
             return RwBaia(pasta + "baia%s.webp" % luz, agua, caixa=(0, 322, 1536, 520), **k)
         caixa, k2 = {
@@ -37,6 +40,8 @@ init python:
             "rabiola": ((1040, 480, 1280, 680), {"solta": 2}),
             "mureta": ((0, 660, 1536, 1024), {}),
         }[nome]
+        if noite:
+            k2.pop("nuvem", None)
         return RwAr(pasta + nome + luz + ".webp", ar + "_" + nome + luz, caixa, cada=.03, **dict(k, **k2))
 
     def ladeira_laje(luz="", dupla=True, aponta=None, curva=False, animar=True):
@@ -52,18 +57,32 @@ init python:
         for z, nomes in ((900, ("ceu",)), (620, ("baia", "reflexo", "barco")), (375, ("cidade",)), (225, ("copas",)),
                          (115, ("curva",)), (65, ("pontes", "rabiola")), (0, ("mureta",))):
             planos = [parado(nome) for nome in nomes if luz or nome != "reflexo"]
+            if noite and "baia" in nomes:
+                planos.insert(1, Transform(LADEIRA_AR + "laje_reflexo.webp", crop=(0, 78, 1536, 864), zoom=1.25))
             if animar and "baia" in nomes:
                 # A água e o barco por cima do morro e da baía.
-                planos = [laje_viva("baia", luz, planos[0], lugar), laje_viva("agua", luz, Fixed(*planos[1:]), lugar),
+                planos = [laje_viva("baia", luz, planos[0], lugar, noite), laje_viva("agua", luz, Fixed(*planos[1:]), lugar, noite),
                     RwSoltas(LAJE_SOLTAS, quadro=(0, 78, 1536), lugar=lugar)]
             elif animar:
-                planos = [laje_viva(nome, luz, plano, lugar) for nome, plano in zip(nomes, planos)]
+                planos = [laje_viva(nome, luz, plano, lugar, noite) for nome, plano in zip(nomes, planos)]
             if curva and "curva" in nomes:
                 bento = Fixed(
                     Transform("images/planos/sombra.webp", xysize=(108, 17), pos=(1735, 838), anchor=(0.5, 0.5)),
                     Transform(pasta + "bento.webp", pos=(1735, 837), anchor=(0.5, 1.0)))
                 planos.append(laje_sobe(bento) if movimento else bento)
-            camadas.append(ladeira_recuo(Fixed(*planos) if len(planos) > 1 else planos[0], z))
+            camada = Fixed(*planos) if len(planos) > 1 else planos[0]
+            if noite:
+                # A luz fica fora do filtro azul, mas recua com o prédio que a emite.
+                base = nomes[0]
+                camada = Transform(camada, matrixcolor=TintMatrix("#36477a")) if base == "ceu" else ladeira_anoitecer(camada)
+                if base in ("baia", "cidade", "pontes"):
+                    arquivo = LADEIRA_AR + "laje_luz_" + base + ".webp"
+                    luzes = Transform(arquivo, crop=(0, 78, 1536, 864), zoom=1.25)
+                    if animar and base != "pontes":
+                        luzes = RwAr(arquivo, LADEIRA_AR + "laje_luz_noite", (0, 200, 1536, 540),
+                            (0, 78, 1536), noite=True, parado=luzes, lugar=lugar)
+                    camada = Fixed(camada, luzes)
+            camadas.append(ladeira_recuo(camada, z))
 
         if dupla:
             for pessoa, x, y, escala in (("samuel", 220, 960, 0.36), ("yasmin", 560, 1000, 0.39)):
@@ -71,9 +90,8 @@ init python:
                 arquivo = "images/characters/%s/%s.png" % (pessoa, pose)
                 camadas.append(Transform("images/planos/sombra.webp", xysize=(181, 32),
                     anchor=(0.5, 0.5), pos=(x, y)))
-                camadas.append(Transform(arquivo, zoom=escala, anchor=(0.5, 1514.0/1536), pos=(x, y)))
-        vista = Fixed(*camadas)
-        return ladeira_anoitecer(vista) if noite else vista
+                camadas.append(Transform(ladeira_anoitecer(arquivo) if noite else arquivo, zoom=escala, anchor=(0.5, 1514.0/1536), pos=(x, y)))
+        return Fixed(*camadas)
 
     for _luz_laje in ("", "_dourada", "_noite"):
         renpy.image("bg ladeira_laje" + _luz_laje, ladeira_laje(_luz_laje, dupla=False, animar=False))
