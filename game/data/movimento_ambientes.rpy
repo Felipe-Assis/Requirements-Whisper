@@ -400,7 +400,7 @@ define RW_VIVOS = {
     # A mesma arte durante o incidente (co_16b). pulso: segundos de um ciclo.
     "sala_servidores_alerta": [
         ("servidores", (80, 160, 1460, 640), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375)}),
-        ("alerta", (0, 0, 1600, 900), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375), "pano": (1.0, 0.2), "pulso": 2.8}),
+        ("alerta", (0, 0, 1600, 900), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375), "pano": (1.3, 0.2), "pulso": 2.8}),
     ],
     "images/cidade/onibus_janela_chuva.webp": [
         ("chuva", (60, 0, 1440, 740), ("images/cidade/onibus_janela_chuva.webp", "images/movimento/vivo_onibus.webp"), {"corte": (0.0, 1.0)}),
