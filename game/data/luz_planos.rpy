@@ -182,7 +182,7 @@ init 10 python hide:
         favor_cine_plateia_g3 favor_cine_cabine_g3
     """)
     # Cineclube no escuro: só a tela.
-    luzes((.8, .82, .93), 1, (12, 16, 24), .12, .12, .2, 1.0, """
+    luzes((.88, .85, .9), 1, (19, 17, 18), .12, .12, .2, 1.0, """
         favor_cine_sala_escura favor_cine_sala_escura_noite favor_cine_sala_escura_publico
         favor_cine_sala_projecao favor_cine_sala_projecao_publico
     """)
@@ -220,7 +220,7 @@ init 10 python hide:
     luzes((.86, .77, .77), 1, (33, 19, 5), .16, .24, 0, 1.0, """
         joice_casa_vela joice_sofa_vela
     """)
-    luzes((.72, .75, .9), 1, (8, 11, 18), .08, 0, .2, 1.0, """
+    luzes((.84, .82, .88), 1, (13, 12, 14), .1, 0, .2, 1.0, """
         joice_sofa_apagao
     """)
     # GranaGo de dia: sol amarelo da direita.

@@ -126,6 +126,7 @@ campus_sala_estudo	Sala de estudo do campus	dia	esquerda	esquerda	dourada	forte	
 campus_sala_noite	Sala de estudo do campus	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
 campus_sala_quadro	Sala de estudo do campus	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 campus_sala_quadro_noite	Sala de estudo do campus	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+central_atendimento_baia_tarde	-	tarde	-	-	-	nenhuma	arte que central_atendimento_baia mostra, com a luz dele	-	nenhuma	ninguém em cena	0
 central_atendimento_manha	Central de atendimento	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 central_atendimento_noite	Central de atendimento	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
 cidade_aceleradora_gente	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
@@ -209,11 +210,11 @@ favor_cine_plateia_g3	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mos
 favor_cine_sala_acesa	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
 favor_cine_sala_acesa_noite	Cineclube	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
 favor_cine_sala_acesa_publico	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
-favor_cine_sala_escura	Cineclube	sem janela	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
-favor_cine_sala_escura_noite	Cineclube	noite	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
-favor_cine_sala_escura_publico	Cineclube	a mesma arte o dia todo	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
-favor_cine_sala_projecao	Cineclube	sem janela	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
-favor_cine_sala_projecao_publico	Cineclube	sem janela	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura_noite	Cineclube	noite	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura_publico	Cineclube	a mesma arte o dia todo	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_projecao	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_projecao_publico	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
 favor_cozinha_mesa_g3	Cozinha da república	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
 favor_cozinha_mesa_g3_noite	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
 favor_galeria_artistas_g3	Galeria Estação	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
