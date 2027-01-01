@@ -108,16 +108,19 @@ init python:
         renpy.scene(layer="frente")
         renpy.scene(layer="meio")
         if "meio" in dados:
-            renpy.show(("meio", nome), what=Image(dados["meio"]), layer="meio")
+            renpy.show(("meio", nome), what=rw_vivo(dados["meio"]), layer="meio")
         if "arquivo" in dados:
             chega = dados.get("chega")
             mexe = chega and persistent.vida_movimento and _preferences.transitions != 0
-            renpy.show(("frente", nome), what=Image(dados["arquivo"]), layer="frente",
+            renpy.show(("frente", nome), what=rw_vivo(dados["arquivo"]), layer="frente",
                        at_list=[frente_chega(*chega)] if mexe else [])
 
     def frente_fundo_limpo():
         """O fundo a usar com a câmera 2.5D, ou None para o próprio fundo."""
-        return CENARIO_FRENTE.get(frente_cenario(), {}).get("limpo")
+        nome = frente_cenario()
+        limpo = CENARIO_FRENTE.get(nome, {}).get("limpo")
+        # Sem o móvel, mas com o mesmo movimento: a folha e a cortina não param quando a câmera liga.
+        return RwVivo(RW_VIVOS_FUNDOS[nome], limpo) if limpo and nome in RW_VIVOS_FUNDOS else limpo
 
     config.start_interact_callbacks.append(frente_sincroniza)
 
