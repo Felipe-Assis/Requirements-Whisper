@@ -11,57 +11,59 @@ init 6 python:
         assunto.update(gates)
         return assunto
 
+    # Na ordem da conversa: quem joga abre, a pessoa responde, quem joga segue, a pessoa completa; por último, o tchau dela.
     _CHAT_APRESENTACOES = {
-        "developer_ai": (_("vc consegue se desligar um pouco dessas ideias de IA?"), _("do computador eu desligo, sim! Aí vem outra ideia e lá vou eu pegar o caderno 😅"), _("tem desenho de coisa impossível ali, vc ia rir. Nem é pro projeto, eu desenho pra me divertir"), _("vou fechar o caderno por hoje. Até!")),
-        "developer_requirements": (_("Como você prefere conversar por aqui?"), _("Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta"), _("Gosto! É bom sair de uma conversa sem uma lista de coisas pra fazer"), _("Vou buscar um café. A gente se fala!")),
-        "developer_coding": (_("Você responde mensagem depois do trabalho?"), _("Quando dá. Se eu sumir, devo estar de olho no jantar"), _("Já tentei revisar código e mexer o molho ao mesmo tempo. Queimou"), _("Vou cuidar do jantar. Até depois")),
-        "developer_management": (_("Aqui também precisa marcar reunião?"), _("Aqui não. Se eu estiver em outra reunião, respondo assim que acabar."), _("Eu reservo uma hora só pra mim. O difícil é ninguém marcar nada em cima."), _("Vou aproveitar minha pausa. Até!")),
-        "developer_quality": (_("Você sempre gostou de ensinar?"), _("Sempre. Gosto até quando alguém discorda. É aí que vêm as melhores perguntas"), _("Aí vc me avisa. Às vezes sou eu que complico o exemplo"), _("Amanhã a gente continua. Até!")),
-        "developer_project": (_("Você também fala de outra coisa além de arquitetura?"), _("Também dou palpite em banco de praça. Tem uns que parece que ninguém sentou pra testar."), _("Com sombra e encosto. Só isso."), _("Vou dar uma volta. Até.")),
-        "developer_security": (_("Você é tão calmo fora do trabalho?"), _("Nem sempre. No ônibus cheio eu fico quieto de tão cansado. Aí parece que estou calmo."), _("Desço do ônibus e vou andando um pedaço sem fone. Quando chego em casa, já melhorei."), _("Vou guardar o celular um pouco. Até mais.")),
-        "developer_test": (_("Você topa conversa sem cronômetro?"), _("Topo! No escritório eu quero acabar tudo rápido. Aqui não tem pressa"), _("Consigo. Se eu sumir, é pq fui fazer outra coisa. Nem precisa abrir chamado"), _("Vou dar uma pausa. Até!")),
-        "doutora_1": (_("A gente pode falar de outra coisa além do sistema?"), _("Claro. Já passo o dia inteiro no ambulatório."), _("Gosto quando me contam de algum passeio, mesmo aqui por perto."), _("Vou aproveitar o fim do dia. Até a próxima.")),
-        "doutora_2": (_("Como é conversar com você fora do ambulatório?"), _("Espero que dê pra terminar uma frase! Só não vale fazer consulta por aqui"), _("Num lugar bom de sentar e ver a rua. Hoje era só o que eu queria"), _("Vou largar o celular um pouco. Até!")),
-        "st_mentora": (_("Você ainda tem café para mais uma conversa?"), _("Tenho café e tenho água, que eu esqueço de beber. Pode falar sem montar um pitch"), _("Dá, e eu tô precisando. Já tem reunião demais por aqui"), _("Vou buscar água dessa vez. Até!")),
-        "st_techlead": (_("Você larga o computador alguma hora?"), _("Largo, sim. Deixo a caneca na mesa e saio pra caminhar um pouco. Tem me feito bem."), _("Às vezes volto com a solução de um bug. Juro que não saí pra isso."), _("Vou caminhar um pouco. Até depois.")),
-        "st_mobile": (_("peguei vc no meio de um build?"), _("se pegou, ele que espere kkk oi!"), _("sim 😅 De vez em quando me escapa um bem ruim"), _("fechou! Vou sair um pouco da cadeira")),
-        "st_qualidade": (_("Você consegue parar de ler avaliações?"), _("Consigo, oxe. Fecho a loja de apps e abro um livro. Se eu começar a avaliar o livro por estrelas, vc me avisa"), _("Gosto de livro que acaba e me deixa com raiva, querendo saber o resto"), _("Vou ler mais umas páginas. Até!")),
-        "st_ceo": (_("Aqui precisa vender uma ideia também?"), _("Imagina! Já passo o dia tentando dizer tudo numa frase. Aqui dá pra conversar à vontade"), _("Meu, eu já adorava um papo de corredor. Só não devia ter chamado isso de networking"), _("Vou dar um descanso pra voz. Até!")),
-        "st_estudante": (_("pode conversar entre as aulas?"), _("pode! Se eu sumir é pq entrei na aula, tá? Falo com vc depois"), _("nem sei 😅 Tem dia que minha mochila tá mais organizada que meu horário. E olha que tem papel de pão lá dentro"), _("minha aula vai começar. A gente se fala!")),
-        "co_mentora": (_("Essa conversa também tem número de protocolo?"), _("Esta aqui não. Se você começar com 'venho por meio desta', vou responder pedindo um café."), _("Muito. Era o dia inteiro atendendo. Hoje eu gosto de tomar meu café sem ninguém pedir o número do chamado."), _("Vou fazer minha pausa. Até depois!")),
-        "co_legado": (_("A caneca de 2008 tem descanso?"), _("Tem, quando eu lavo. E ainda fico ali esperando secar para usar de novo."), _("Não é peça de museu. É só a que encaixa bem na minha mão."), _("Hora de lavar a caneca. Até!")),
-        "co_dev": (_("e aí, fechou as abas da documentação?"), _("algumas! As outras eu salvo pra ler domingo. Finjo que vou ler, né kkk"), _("tô tentando passar o domingo na rua, sem abrir PL/SQL. Tô quase conseguindo"), _("vou dar uma volta. Até!")),
-        "co_qualidade": (_("Dá pra falar com você sem abrir um incidente?"), _("Dá. Só peço que não chame tudo de urgente. Às vezes eu estou só escolhendo o café."), _("Peço para esperar até eu terminar."), _("Vou tomar meu café. Até.")),
-        "co_supervisora": (_("Fora da central você também atende todo mundo?"), _("Estou aprendendo a não atender. Se eu demorar aqui, pode ser porque finalmente sentei para almoçar."), _("Gosto de ouvir uma conversa inteira sem o telefone tocando no meio."), _("Vou terminar meu almoço. Até depois.")),
-        "co_solicitante": (_("Peguei você na estrada?"), _("Se eu estiver dirigindo, só respondo quando parar, viu?"), _("Gosto de sair um pouco do carro e achar uma sombra."), _("Vou guardar o telefone. Até a próxima parada.")),
-        "joice": (_("dá pra bater papo mesmo sem desenho novo?"), _("claro! Gosto de falar com vc mesmo quando não tenho nada pra mostrar"), _("de boa! Eu tb sumo quando tô desenhando 😅"), _("vou guardar os lápis. A gente se fala")),
-        "npc_roommate": (_("esse celular serve pra falar de outra coisa além da casa?"), _("serve! Só não manda 'precisamos conversar' e some, pô. Eu já imagino que a geladeira quebrou"), _("comida barata e ônibus é comigo mesmo! Agora, lavar panela… aí eu tenho que ver a agenda 😂"), _("vou ver se sobrou alguma coisa na cozinha. Fui!")),
-        "saude_npc_recepcao": (_("Posso falar com você fora do balcão?"), _("Pode. Aqui não tem uma fila na minha frente e outra na tela."), _("Aí não. Agenda de paciente a gente não resolve pelo meu celular pessoal, combinado?"), _("Vou aproveitar meu intervalo. Até.")),
-        "saude_npc_ivo": (_("Podemos conversar sem caderno de pesquisa?"), _("Até prefiro. Posso reclamar do meu time sem você ter que anotar nada."), _("E, se meu time ganhar, eu volto aqui para corrigir a reclamação. Não apaga a mensagem antiga."), _("Vou ver se meu time ajuda hoje. Até!")),
-        "saude_npc_celia": (_("A senhora usa bastante mensagem?"), _("Uso quando consigo ler! Pode escrever uma coisa por vez, que eu respondo sem caçar o começo."), _("Também gosto de áudio. Mas hoje dá pra gente prosear por escrito."), _("Vou descansar os olhos. Até depois!")),
-        "st_npc_joana": (_("Vc lê mensagens na velocidade dos livros?"), _("Depende da mensagem. Se for boa, releio. Se for enrolação, nem o leitor no dobro salva"), _("Em Letras também tem gente que gosta de frase curta. Eu, por exemplo"), _("Vou voltar pro livro. Até!")),
-        "st_npc_rayane": (_("vc responde pedalando?"), _("nem pensar! Paro a bicicleta primeiro. Se eu demorar, devo estar subindo uma ladeira 😅"), _("já tá trincada! Por isso agora eu só mexo quando paro"), _("vou guardar o telefone e seguir. Até!")),
-        "st_npc_italo": (_("já se acostumou a conversar com tanta gente nova?"), _("tô me acostumando. Tipo, ainda confundo prédio com nome de matéria. Mas no celular eu já salvo os nomes"), _("vc tb pensa melhor escrevendo? Eu às vezes prefiro, pq falando na hora esqueço o que ia perguntar"), _("vou procurar minha sala. Até!")),
-        "favor_helena": (_("Posso falar com você fora da aula?"), _("Pode. Prometo não dar nota pelo seu oi."), _("Gosto quando alguém me conta de uma mostra que foi ver por vontade própria, sem relatório pra entregar depois."), _("Vou sair da mesa um pouco. Até!")),
-        "favor_nara": (_("Você também desenha enquanto troca mensagem?"), _("Às vezes. Se aparecer um passarinho no canto do papel, tô te ouvindo, viu?"), _("Tenho um monte de desenho no verso de lista. Ninguém encomendou nenhum"), _("Vou voltar pro desenho. Até!")),
-        "favor_sergio": (_("Você vende pelo celular também?"), _("Vendo. Mas se eu te oferecer um armário sem você pedir, pode me cortar."), _("Dá. Tem peça que eu gosto mais de contar a história do que de vender."), _("Vou atender aqui. Até mais.")),
-        "favor_malu": (_("Pode conversar sem ser sobre treino?"), _("Claro. De vez em quando eu até sento pra conversar, acredita?"), _("Se tiver mochila no banco, pode falar comigo. Eu tiro de lá."), _("Vou sentar um pouco. Até!")),
-        "favor_aline": (_("Se eu der oi, já entro na escala?"), _("Pode dar oi à vontade. Hoje eu também tô precisando de um papo"), _("Se eu começar a contar tesouras, me lembra que já saí do Centro"), _("Vou guardar o barbante por hj. Até!")),
-        "favor_bento": (_("O Pingo vai pra todo lado com você?"), _("Que nada. Tem dia que ele não larga o sofá. Aí eu saio e estranho andar sem ele do lado"), _("Se eu sumir no meio do papo, já sabe. Tá na hora de passear 🐾"), _("Vou ver se o Pingo deixou um cantinho no sofá. Falou!")),
-        "favor_nina": (_("Podemos conversar sem experimentar roupa?"), _("Podemos! Hj só quero uma roupa confortável pra sentar e ficar de papo com vc"), _("E vc pode perguntar o que eu acho. Só não precisa transformar cada careta numa ficha"), _("Vou escolher um tecido pra mim. Até!")),
-        "favor_nair": (_("Pode conversar sem levar nada para trocar?"), _("Pode conversar, sim. Nasci em Feira de Santana e minha irmã ainda mora lá. A gente troca foto das coisas que conserta."), _("Mostrei a ela o rádio por chamada de vídeo. Agora quer ver a feira toda 🙂"), _("Vou mexer no rádio. Até, meu bem.")),
-        "favor_lia": (_("Pode conversar sem estar na cozinha?"), _("Por favor. Gosto da cozinha, mas também gosto de sair dela antes de todo mundo terminar de comer"), _("Quero. Até falo de comida, mas hj o molho é por conta de outra pessoa"), _("Vou aproveitar minha pausa. Até!")),
-        "favor_guto": (_("se eu te chamar pra conversar, vêm mais seis?"), _("peraí, deixa eu contar… eu e vc. Dois 😅 Se for chamar mais alguém, pergunto antes"), _("fazem, ué. Tô descobrindo que dá pra chamar alguém só pra conversar. Sem panela no meio"), _("vou ler um pouco. Até depois!")),
-        "favor_celina": (_("Hoje tem sessão ou dá pra conversar?"), _("Hoje eu queria só conversar sobre um filme, sem ter que preparar a sessão."), _("Gosto de saber de que cena a pessoa se lembra. Quase nunca é a que eu imaginei."), _("Vou guardar os cabos. Até!")),
-        "favor_ademar": (_("Posso puxar assunto sem ensaiar antes?"), _("Melhor assim. Prefiro ver onde a conversa vai dar."), _("Pode. Também saí hoje, tenho coisa pra contar."), _("Vou dar uma volta por aqui. Até.")),
-        "favor_dora": (_("Você tira folga da montagem?"), _("Tiro. Nesses dias eu consigo olhar uma parede sem calcular quantas obras cabem."), _("Gosto de ver o que penduraram ali e ficar olhando um pouco, em silêncio."), _("Vou tomar um ar. Até.")),
-        "favor_iara": (_("Vc consegue sair sem ficar pensando em foto?"), _("Tento. Às vezes eu reparo num risco de luz e já imagino a foto, mas deixo a câmera na bolsa"), _("Guardo. Tem foto que ficou só na minha cabeça e tá bom assim"), _("Vou abrir a janela. Até!")),
-        "copa_tomas": (_("Tá livre ou tá vendo a reserva do campo?"), _("Tô livre! Se eu voltar a organizar jogo, me dá um toque. Às vezes eu só quero assistir tb"), _("Claro! Tem jogo que eu nem sei quem tá na frente na tabela. Quero ver é a jogada"), _("Vou ali pra sombra. Valeu!")),
-        "copa_danilo": (_("pra falar contigo tem que mostrar documento?"), _("que isso, pô! Depois da rodada quero é distância daquela pilha de papel"), _("nada a ver. Devo estar guardando os papéis ainda. Se faltar alguma coisa, eu te aviso, blz?"), _("vou guardar o resto aqui. Falou!")),
-        "copa_renato": (_("Mensagem sua sempre vira aviso no grupo?"), _("Essa aqui não. É só pra você."), _("Às vezes sai uma narração de gol no meio do papo. Pode mandar eu calar a boca."), _("Vou largar o celular um pouco. Valeu!")),
+        "developer_ai": (_("hj minha torrada queimou de um lado só. isso a sua IA resolve?"), _("resolve! Só preciso de umas dez mil torradas pra treinar 😅 Já abri o caderno aqui e desenhei a bichinha"), _("kkk eu quero ver esse desenho"), _("tem coisa bem mais impossível nesse caderno, vc ia rir. Nem é pro projeto, eu desenho pra me divertir"), _("vou fechar o caderno por hoje. Até!")),
+        "developer_requirements": (_("Escrevi três perguntas pra te mandar e apaguei as três"), _("Manda uma de cada vez 🙂 E pode vir sem pergunta tb. Já organizo reunião no trabalho, pra tomar café com vc não preciso de pauta"), _("Então lá vai: café. Era só isso mesmo"), _("Adorei! É bom sair de uma conversa sem uma lista de coisas pra fazer"), _("Vou buscar um café. A gente se fala!")),
+        "developer_coding": (_("Jantei miojo em pé, na frente da pia. Não me julga"), _("Não julgo. Minha janta tá no fogo agora, então se eu sumir é ela me chamando"), _("Vai lá! Ou vc consegue mexer o molho e digitar?"), _("Digitar dá. Já tentei revisar código e mexer o molho ao mesmo tempo. Queimou"), _("Vou cuidar do jantar. Até depois")),
+        "developer_management": (_("Sonhei que eu chegava na daily de pijama"), _("E chegou na hora? Então está tudo certo. Por aqui não tem daily. Se eu estiver em reunião, respondo assim que acabar."), _("Cheguei na hora, pelo menos! E você, dorme com a agenda do lado?"), _("Do lado, não. Mas eu reservo uma hora do dia só pra mim. O difícil é ninguém marcar nada em cima."), _("Vou aproveitar minha pausa. Até!")),
+        "developer_quality": (_("Tentei explicar seu trabalho pra um amigo e saiu “ela prova o bolo antes da festa”"), _("Vou roubar essa! E ele discordou? Gosto até quando alguém discorda. É aí que vêm as melhores perguntas"), _("Ele perguntou quem come o bolo que deu errado. Travei"), _("A gente mesmo, né 🙂 Quando vc travar, me avisa. Às vezes sou eu que complico o exemplo"), _("Amanhã a gente continua. Até!")),
+        "developer_project": (_("Tem um banco de praça aqui virado pra um muro. Alguém desenhou isso e alguém aprovou"), _("E ninguém sentou para testar. Eu respondo dúvida de banco de dados também, mas dou mais palpite em banco de praça."), _("E o que um banco precisa ter pra você aprovar?"), _("Sombra e encosto. São dois requisitos. Você ia se espantar com quantos não entregam nenhum."), _("Vou dar uma volta. Até.")),
+        "developer_security": (_("O ônibus veio tão cheio que eu só consegui descer dois pontos depois"), _("Conheço bem. No ônibus cheio eu fico quieto de tão cansado. Aí parece que estou calmo."), _("Me enganou direitinho. Jurava que você era calmo até no ponto"), _("Disfarço bem. Eu desço um pouco antes e vou andando um pedaço sem fone. Quando chego em casa, já melhorei."), _("Vou guardar o celular um pouco. Até mais.")),
+        "developer_test": (_("Cronometrei o micro-ondas. Os 30 segundos dele são 34"), _("E se o errado for o seu celular? Mede de novo! Brincadeira. No escritório eu quero acabar tudo rápido, aqui não tem pressa"), _("Medi três vezes. O micro-ondas mente"), _("Sabia! Agora eu preciso testar o meu. Se eu sumir, é pq fui lá medir. Nem precisa abrir chamado"), _("Vou dar uma pausa. Até!")),
+        "doutora_1": (_("Doutora, hoje não é sobre o sistema. Tinha um casal dançando forró na praça, sem música nenhuma, e eu precisava contar para alguém."), _("Que bom que foi para mim. Já passo o dia inteiro no ambulatório. Eles dançavam bem?"), _("Muito bem. Um contava o passo e o outro ria."), _("Gosto quando me contam uma coisa dessas, mesmo que seja aqui por perto. Vou passar mais devagar por essa praça."), _("Vou aproveitar o fim do dia. Até a próxima.")),
+        "doutora_2": (_("Doutora, conseguiu terminar o café hoje?"), _("Metade! Me chamaram no meio da frase e no meio da xícara. Por aqui espero que dê pra terminar a frase, pelo menos. Só não vale fazer consulta, viu?"), _("Nada de consulta, prometo. Amanhã vai ser a xícara inteira."), _("Tomara! E num lugar bom de sentar e ver a rua. Hoje era só o que eu queria"), _("Vou largar o celular um pouco. Até!")),
+        "st_mentora": (_("Sua garrafa d'água passou o dia me olhando. Cheia"), _("Ai, a água! Eu tenho café e tenho água, e só lembro do café. Pode falar, e sem montar um pitch 🙂"), _("Não tem pitch. Eu vim mesmo de fiscal da garrafa"), _("Tá com o cargo! E eu tô precisando de conversa que não vira reunião. Já tem reunião demais por aqui"), _("Vou buscar água dessa vez. Até!")),
+        "st_techlead": (_("Otávio, sua caneca está sozinha na mesa faz um tempão. Aconteceu alguma coisa?"), _("Nada. Deixo a caneca guardando o lugar e saio pra caminhar um pouco. Tem me feito bem."), _("Então caneca sozinha quer dizer que você fugiu"), _("Isso mesmo. E às vezes volto com a solução de um bug. Juro que não saí pra isso."), _("Vou caminhar um pouco. Até depois.")),
+        "st_mobile": (_("meu celular travou abrindo a câmera. tem vaga pra ele naquele seu suporte de teste?"), _("kkk tem! Ele fica do lado do que trava se olhar torto. Tô no meio de um build aqui, mas ele que espere. E aí, voltou?"), _("voltou. era birra"), _("então tá apto pra equipe 😅 Só vou avisando que de vez em quando me escapa um trocadilho bem ruim. Esse aí nem foi"), _("fechou! Vou sair um pouco da cadeira")),
+        "st_qualidade": (_("Dei três estrelas pro pastel da esquina. Faltou recheio e sobrou simpatia"), _("Oxe, cadê a evidência? 😄 Eu já larguei as estrelas por hoje. Fechei a loja de apps e abri um livro"), _("A evidência eu comi. E o livro, leva quantas?"), _("Me recuso! Se eu avaliar livro por estrela, vc me para. Só digo que gosto do que acaba e me deixa com raiva, querendo saber o resto"), _("Vou ler mais umas páginas. Até!")),
+        "st_ceo": (_("Tem um cara vendendo bala no ônibus com um discurso melhor que muito slide"), _("Meu, me conta como ele começou! Eu passo o dia tentando dizer tudo numa frase, e ele faz isso com o ônibus andando"), _("Pediu desculpa pelo incômodo e em dez segundos o ônibus inteiro tava rindo"), _("Tá vendo? É papo de gente. Eu já adorava isso nos corredores. Só não devia ter chamado de networking"), _("Vou dar um descanso pra voz. Até!")),
+        "st_estudante": (_("o ônibus passou direto no ponto e eu fiquei lá, de mão levantada, dando tchau"), _("égua, isso é toda semana 😂 Eu corro da aula pro ponto e do ponto pra aula. Se eu sumir é pq entrei numa, tá?"), _("e vc dá conta desse horário como?"), _("nem sei 😅 Tem dia que minha mochila tá mais organizada que meu horário. E olha que tem papel de pão lá dentro"), _("minha aula vai começar. A gente se fala!")),
+        "co_mentora": (_("Venho por meio desta desejar um bom café"), _("Recebido. Se tivesse número de protocolo, eu responderia em três dias úteis. Como é café, respondo agora."), _("Protocolo nenhum. Foi só pra dar um oi mesmo"), _("Assim eu gosto. Já passei muito tempo no telefone, o dia inteiro atendendo. Hoje eu quero tomar meu café sem ninguém pedir o número do chamado."), _("Vou fazer minha pausa. Até depois!")),
+        "co_legado": (_("Jorge, quebrei a asa da minha caneca hoje. A sua está em segurança?"), _("Meus sentimentos. A minha está escorrendo na pia. Eu lavo e fico ali esperando secar para usar de novo."), _("Mas com tanta caneca no mundo, você espera logo essa secar?"), _("Espero. Não é peça de museu. É só a que encaixa bem na minha mão."), _("Hora de lavar a caneca. Até!")),
+        "co_dev": (_("abri uma aba pra ver receita de bolo e terminei lendo sobre polvo"), _("kkk eu sou assim com documentação! Umas abas eu fecho, as outras eu salvo pra ler domingo. Finjo que vou ler, né"), _("domingo não é dia disso, pô"), _("não é mesmo! Tô tentando passar o domingo na rua, sem abrir PL/SQL. Tô quase conseguindo. Polvo pode"), _("vou dar uma volta. Até!")),
+        "co_qualidade": (_("Tomei um café horrível no caminho. Se não está registrado, não aconteceu, né?"), _("Agora está registrado. Gravidade alta. Eu também estava escolhendo um café quando você chamou."), _("Desculpa! E se o café for bom e marcarem reunião bem na hora?"), _("Peço para esperar até eu terminar. Só não chame tudo de urgente, que aí eu tomo mais devagar."), _("Vou tomar meu café. Até.")),
+        "co_supervisora": (_("Já almoçou? Pergunto porque eu me esqueci e são quase três"), _("Olha, estou almoçando agora, e sentada. Se eu demorar a responder, é a garfada. Vá comer, hein?"), _("Indo agora! Não deixa ninguém te chamar antes da sobremesa"), _("Hoje não deixo. Gosto de ouvir uma conversa inteira sem o telefone tocando no meio."), _("Vou terminar meu almoço. Até depois.")),
+        "co_solicitante": (_("Edson, tem sinal aí? Caiu a internet aqui e eu já ia ligar pra reclamar"), _("Aqui tem duas barrinhas! Viu como é? Depois falam que eu ligo demais. Se eu estiver dirigindo, só respondo quando parar, viu?"), _("Sem pressa nenhuma. Responde da próxima sombra"), _("Já achei uma! Gosto de sair um pouco do carro. A vista de hoje é um caminhão de melancia."), _("Vou guardar o telefone. Até a próxima parada.")),
+        "joice": (_("passou uma moça com uma bolsa feita de guarda-chuva. eu quase fui atrás perguntar"), _("mentira!! Era de que cor? Pera, eu tenho dois quebrados atrás da porta e agora vou ter que tentar 😅"), _("vermelha, com o botão ainda funcionando. vai lá, nem precisa responder"), _("tô indo! Se eu sumir é isso, tá? Mas gosto de falar com vc mesmo quando não tenho nada pra mostrar"), _("vou guardar os lápis. A gente se fala")),
+        "npc_roommate": (_("precisamos conversar"), _("pô, não manda isso e some! Já fui olhar se a geladeira quebrou 😂 Que foi?"), _("nada. era só pra saber se ainda tem pão"), _("tem uma ponta dura, serve? Comida barata e ônibus é comigo mesmo! Agora, lavar panela… aí eu tenho que ver a agenda"), _("vou ver se sobrou alguma coisa na cozinha. Fui!")),
+        "saude_npc_recepcao": (_("Sônia, peguei a senha 87 no banco e acabaram de chamar a 12"), _("Faz assim: senta longe da porta e bebe uma água. Aqui eu respondo com calma. Não tem uma fila na minha frente e outra na tela."), _("Sentei. Ainda bem que com você não precisa de senha"), _("Para conversar, não precisa mesmo. Agenda de paciente é que a gente não resolve pelo meu celular pessoal, combinado?"), _("Vou aproveitar meu intervalo. Até.")),
+        "saude_npc_ivo": (_("Seu Ivo, aqui é do pessoal do computador. Passei só para dar um oi. Como o senhor está?"), _("Estou bem, brigando com a televisão. Por aqui eu posso reclamar do meu time sem você ter que anotar nada."), _("Pode reclamar à vontade. Foi tão ruim assim?"), _("Foi. Mas, se meu time ganhar a próxima, eu volto aqui para corrigir a reclamação. Não apague a mensagem antiga."), _("Vou ver se meu time ajuda hoje. Até!")),
+        "saude_npc_celia": (_("Dona Célia, aumentei a letra do meu celular por sua causa. Eu vivia apertando os olhos."), _("Viu só? Não era só comigo. Pode escrever uma coisa por vez, que eu respondo sem caçar o começo."), _("Uma coisa por vez, então. Como foi o dia da senhora?"), _("Foi bom, e ficou melhor com a prosa. Também gosto de áudio, mas hoje dá pra gente conversar por escrito."), _("Vou descansar os olhos. Até depois!")),
+        "st_npc_joana": (_("Acabei de ouvir um áudio de seis minutos que cabia em “chego às oito”"), _("Seis? Essa nem o leitor no dobro salva. Mensagem boa eu releio. Enrolação eu fecho"), _("Anotado. Vou ser breve"), _("Agradeço. Em Letras também tem gente que gosta de frase curta. Eu, por exemplo"), _("Vou voltar pro livro. Até!")),
+        "st_npc_rayane": (_("subi uma ladeira a pé e cheguei sem ar. vc faz isso pedalando??"), _("faço, faço! Com mochila e tudo 😅 Só não faço digitando. Paro a bicicleta primeiro e aí respondo"), _("melhor mesmo. seu celular agradece"), _("ah, tá, tarde demais! A tela já tá trincada. Foi por isso que eu aprendi a só mexer quando paro"), _("vou guardar o telefone e seguir. Até!")),
+        "st_npc_italo": (_("entrei na sala errada e só percebi quando o professor começou a falar de peixe"), _("achei que era só comigo! Tipo, eu ainda confundo prédio com nome de matéria. Pelo menos no celular eu já salvo os nomes"), _("o pior é que eu fiquei até o fim, com vergonha de levantar"), _("eu tb ia ficar 😅 Falando na hora eu esqueço até o que ia perguntar. Escrevendo eu penso melhor. Vc tb é assim?"), _("vou procurar minha sala. Até!")),
+        "favor_helena": (_("Professora, entrei numa exposição só para fugir do sol e acabei ficando uma hora."), _("Uma hora já é visita. Pode contar, que eu prometo não dar nota. O que segurou você lá?"), _("Uma pintura pequena, quase escondida. E o ar-condicionado, confesso."), _("Os dois motivos valem. Gosto quando alguém me conta de uma mostra que foi ver por vontade própria, sem relatório pra entregar depois."), _("Vou sair da mesa um pouco. Até!")),
+        "favor_nara": (_("Rabisquei um recibo inteiro na fila do mercado. Saiu um peixe com pernas"), _("Ele tem nome? 😅 Eu faço isso até conversando. Se aparecer um passarinho no canto do papel, é que eu tô te ouvindo, viu?"), _("Não deu tempo. A moça do caixa pegou o recibo de volta"), _("Que dó! Eu tenho um monte de desenho no verso de lista. Ninguém encomendou nenhum, e eu gosto deles assim mesmo"), _("Vou voltar pro desenho. Até!")),
+        "favor_sergio": (_("Sérgio, tem uma cadeira de três pernas largada na minha calçada. Quase levei pra casa"), _("Olha, três pernas ainda é muita cadeira. Só cuidado, que comigo começou assim. E se eu te oferecer um armário sem você pedir, pode me cortar."), _("O armário eu corto. Mas me conta da peça mais estranha que já passou aí"), _("Foi uma gaveta que chegou sem o móvel. Tem peça que eu gosto mais de contar a história do que de vender."), _("Vou atender aqui. Até mais.")),
+        "favor_malu": (_("Antônio, o elevador quebrou e eu subi cinco andares. Conta como treino?"), _("Conta. E sentar depois também conta. De vez em quando eu até sento naquele banco pra conversar, acredita?"), _("Acredito. Guarda um lugar aí pra mim"), _("Guardo. Se tiver mochila em cima, pode falar comigo. Eu tiro de lá."), _("Vou sentar um pouco. Até!")),
+        "favor_aline": (_("Achei um pedaço de fita adesiva grudado na minha manga. Deve ser seu"), _("É meu, sim 😅 Gruda em todo mundo que passa perto de mim! Pode ficar. Hoje eu também tô precisando de um papo"), _("Então larga esse material e senta um pouco"), _("Larguei! Mas, se eu começar a contar tesouras, me lembra que já saí do Centro"), _("Vou guardar o barbante por hj. Até!")),
+        "favor_bento": (_("Passou um caramelo igualzinho ao Pingo aqui na rua. Cheguei a chamar"), _("Ele olhou? Se olhou, é parente! O meu tá aqui, largado no sofá. Tem dia que ele nem quer sair. Aí eu saio e estranho andar sem ele do lado"), _("Olhou com cara de quem não me devia nada"), _("É da família, né? Se eu sumir no meio do papo, já sabe. O Pingo acordou e tá na hora de passear 🐾"), _("Vou ver se o Pingo deixou um cantinho no sofá. Falou!")),
+        "favor_nina": (_("Comprei uma calça que só serve se eu ficar em pé"), _("Ai, eu conheço essa calça 😅 Hj eu quero é o contrário, uma roupa confortável pra sentar e ficar de papo com vc"), _("Deixa eu adivinhar: moletom velho"), _("Acertou, e ele é feio, tá? Pode perguntar o que eu acho de qualquer roupa. Só não vale transformar cada careta minha numa ficha"), _("Vou escolher um tecido pra mim. Até!")),
+        "favor_nair": (_("Dona Nair, a tampa da minha panela ficou sem o puxador e eu prendi uma rolha no lugar. Está funcionando!"), _("Ah, me manda uma foto! Nasci em Feira de Santana e minha irmã ainda mora lá. A gente troca foto das coisas que conserta."), _("Então pode mandar a minha para ela também. E o rádio, ela já viu?"), _("Viu por chamada de vídeo e riu do chiado. Agora quer ver a feira toda 🙂"), _("Vou mexer no rádio. Até, meu bem.")),
+        "favor_lia": (_("Lavei a louça inteira, sequei a mão e apareceu um garfo"), _("Sempre aparece! Ele fica escondido esperando a gente secar a mão. Hj eu saí da cozinha antes de todo mundo terminar de comer, então nem me conta"), _("Não conto mais nada. O garfo fica pra amanhã"), _("Isso. Até falo de comida com vc, mas hj o molho e o garfo são por conta de outra pessoa"), _("Vou aproveitar minha pausa. Até!")),
+        "favor_guto": (_("fiz arroz pra uma pessoa e deu pra seis. isso pega?"), _("pega 😅 Mas hj eu tô melhor. Peraí, deixa eu contar quem tá nessa conversa… eu e vc. Dois! Se for chamar mais alguém, pergunto antes"), _("dois tá ótimo. o arroz eu congelo"), _("fechou! Tô descobrindo que dá pra chamar alguém só pra conversar. Sem panela no meio"), _("vou ler um pouco. Até depois!")),
+        "favor_celina": (_("Celina, dormi no fim de um filme e inventei o final na hora de contar."), _("Isso acontece mais do que se confessa. Hoje eu queria mesmo só conversar sobre um filme, sem ter que preparar a sessão. Que final você inventou?"), _("Os dois se encontravam na estação. Acho que no filme ninguém nem pega trem."), _("Fico com o seu. Gosto de saber de que cena a pessoa se lembra. Quase nunca é a que eu imaginei."), _("Vou guardar os cabos. Até!")),
+        "favor_ademar": (_("Seu Ademar, tinha um homem no ponto contando a vida inteira para um desconhecido. Perdi dois ônibus ouvindo."), _("Fez muito bem. Conversa sem ensaio é a que eu prefiro, a gente nunca sabe onde vai dar. E ônibus passa outro."), _("Passou mesmo. E o senhor, viu alguma coisa boa na rua?"), _("Vi um menino levando uma gaiola vazia, aí perguntei do passarinho. Ele disse que estava devolvendo a gaiola. Também saí hoje, tenho mais coisa pra contar."), _("Vou dar uma volta por aqui. Até.")),
+        "favor_dora": (_("Pendurei um quadro em casa com nível e régua. Ficou torto"), _("Às vezes a torta é a parede. Hoje estou de folga, então consigo olhar para uma sem calcular quantas obras cabem."), _("E consegue mesmo só olhar?"), _("Consigo. Gosto de ver o que penduraram ali e ficar um pouco, em silêncio. Deixe o seu torto por uma semana. A gente se acostuma."), _("Vou tomar um ar. Até.")),
+        "favor_iara": (_("O sol bateu num copo d'água aqui e fez um arco-íris no meu teto"), _("Que lindo! Vc tirou foto? Se não tirou, tb vale. Às vezes eu reparo num risco de luz assim e deixo a câmera na bolsa"), _("Não deu tempo. Quando achei o celular, já tinha sumido"), _("Então guarda na cabeça. Tem foto minha que ficou só lá e tá bom assim"), _("Vou abrir a janela. Até!")),
+        "copa_tomas": (_("Tem uma pelada aqui na rua com três bolas e nenhum juiz. Tá lindo"), _("Pô, que sonho! Ninguém pedindo horário. Hj eu tô assim, só quero assistir. Se eu voltar a organizar jogo, me dá um toque"), _("Pode deixar que eu te seguro. Aqui ninguém nem sabe quem tá ganhando"), _("Melhor ainda! Tem jogo que eu nem olho quem tá na frente na tabela. Quero ver é a jogada"), _("Vou ali pra sombra. Valeu!")),
+        "copa_danilo": (_("pediram nome, CPF e assinatura pra me vender um lanche. foi vc que treinou a moça?"), _("que isso, pô! Nem eu peço tudo isso. Depois da rodada eu quero é distância daquela pilha de papel"), _("vai descansar. se faltar assinatura minha em algum lugar, vc me acha"), _("acho nada, tá tudo certo! Devo estar guardando os papéis ainda. Se faltar alguma coisa, eu te aviso, blz?"), _("vou guardar o resto aqui. Falou!")),
+        "copa_renato": (_("Um cara aqui na padaria narrou o próprio café. Renato, era você?"), _("Desta vez não, mas respeito. E fique sem medo, que essa conversa não vira aviso no grupo. É só pra você."), _("Ele comemorou quando o pão de queijo chegou"), _("E foi gol! Viu? Já comecei. Às vezes sai uma narração no meio do papo. Pode mandar eu calar a boca."), _("Vou largar o celular um pouco. Valeu!")),
     }
-    for _cid, (_pergunta, _resposta, _continuacao, _tchau) in _CHAT_APRESENTACOES.items():
+    for _cid, (_pergunta, _resposta, _segue, _continuacao, _tchau) in _CHAT_APRESENTACOES.items():
         CHAT_ROTEIROS[_cid] = [_chat_assunto("apresentacao", _pergunta, _resposta, _continuacao, _tchau)]
+        CHAT_ROTEIROS[_cid][0]["opcoes"][0]["texto"] = _segue
 
     # Retomadas não concluem favores nem garantem convites, sala ou adoção.
     _CHAT_OPCIONAIS = {
@@ -193,7 +195,7 @@ init 6 python:
             if _i == 0 and _cid in _CHAT_RETORNOS_FAVORES:
                 _gates = dict(zip(("favor", "etapa"), _CHAT_RETORNOS_FAVORES[_cid]))
             CHAT_ROTEIROS[_cid].append(_chat_assunto(("retomada" if _i == 0 else "pessoal_" + str(_i)),
-                _pergunta, _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][3], **_gates))
+                _pergunta, _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][-1], **_gates))
 
     _assunto = _chat_assunto("robo_sala", _("Como é que vcs montam o jogo do robô de novo?"),
         _("A Yasmin me fez contar quantos pisos tem entre a mesa e a estante"),
@@ -447,7 +449,7 @@ init 6 python:
     for _cid, _conversas in _CHAT_SEMANAS.items():
         for _semana, (_pergunta, _resposta, _continuacao) in enumerate(_conversas, 1):
             CHAT_ROTEIROS[_cid].append(_chat_assunto("semana_" + str(_semana), _pergunta,
-                _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][3], semana=_semana, semana_ate=_semana))
+                _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][-1], semana=_semana, semana_ate=_semana))
 
     # Os três estavam na discussão antes do registro de arquitetura. As falas
     # condicionais de implementação/deploy não concedem conhecimento por semana.
@@ -566,7 +568,7 @@ init 6 python:
             for _cid, (_resposta, _continuacao) in _CHAT_RETORNOS_FATOS.get(_fato["id"], {}).items():
                 CHAT_ROTEIROS[_cid].append(_chat_assunto("fato_" + _fato["id"],
                     _("Podemos falar de novo sobre “{tema}”?").format(tema=_fato["titulo"]),
-                    _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][3], fato=_fato["id"]))
+                    _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][-1], fato=_fato["id"]))
 
     _CHAT_DESPEDIDAS = {
         "developer_ai": _("me chama, com ideia boa ou ruim. As ruins rendem mais desenho, vc sabe"),
@@ -669,7 +671,7 @@ init 6 python:
     }
     for _cid, _resposta in _CHAT_DESPEDIDAS.items():
         CHAT_ROTEIROS[_cid].append(_chat_assunto("despedida", _("O estágio já tá acabando…"),
-            _resposta, _CHAT_DESPEDIDAS_RESTO[_cid], _CHAT_APRESENTACOES[_cid][3], semana=8))
+            _resposta, _CHAT_DESPEDIDAS_RESTO[_cid], _CHAT_APRESENTACOES[_cid][-1], semana=8))
         CHAT_ROTEIROS[_cid][-1]["opcoes"][0]["texto"] = _("Então eu chamo mesmo, hein?")
 
     # Dois caminhos pessoais permanecem disponíveis fora da janela semanal.
@@ -770,59 +772,7 @@ init 6 python:
     for _cid, _conversas in _CHAT_PESSOAIS_RECORRENTES.items():
         for _i, (_pergunta, _resposta, _continuacao) in enumerate(_conversas, 1):
             CHAT_ROTEIROS[_cid].append(_chat_assunto("pessoal_" + str(_i), _pergunta,
-                _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][3]))
-
-    _CHAT_PERGUNTAS_APRESENTACAO = {
-        "developer_ai": _("o que vc desenha nesse caderno?"),
-        "developer_requirements": _("Você gosta de conversar sem organizar tudo?"),
-        "developer_coding": _("E dá pra trabalhar enquanto cozinha?"),
-        "developer_management": _("E como você acha tempo pra você?"),
-        "developer_quality": _("E quando a explicação não funciona?"),
-        "developer_project": _("E qual banco você escolheria?"),
-        "developer_security": _("E o que você faz pra relaxar na volta?"),
-        "developer_test": _("Você consegue parar de medir o tempo?"),
-        "doutora_1": _("Que histórias você gosta de ouvir fora do ambulatório?"),
-        "doutora_2": _("Onde você gosta de descansar?"),
-        "st_mentora": _("E dá pra conversar sem decidir nada?"),
-        "st_techlead": _("E na caminhada dá pra esquecer o trabalho?"),
-        "st_mobile": _("já vou me preparando pros trocadilhos?"),
-        "st_qualidade": _("Que tipo de história você gosta?"),
-        "st_ceo": _("Como era antes das apresentações?"),
-        "st_estudante": _("como vc se organiza entre uma aula e outra?"),
-        "co_mentora": _("Você trabalhou muito tempo no telefone?"),
-        "co_legado": _("Por que justo essa caneca?"),
-        "co_dev": _("e o que vc queria fazer no domingo?"),
-        "co_qualidade": _("E se marcarem reunião na hora do café?"),
-        "co_supervisora": _("O que você mais gosta na hora do almoço?"),
-        "co_solicitante": _("Qual é uma parada boa?"),
-        "joice": _("tudo bem se eu demorar pra responder?"),
-        "npc_roommate": _("que assunto vc prefere?"),
-        "saude_npc_recepcao": _("E se for pra marcar consulta?"),
-        "saude_npc_ivo": _("Vai manter a reclamação se o time ganhar?"),
-        "saude_npc_celia": _("Prefere texto ou áudio?"),
-        "st_npc_joana": _("Vc gosta de frase curta?"),
-        "st_npc_rayane": _("a tela já sofreu bastante?"),
-        "st_npc_italo": _("e pra conversar com gente nova, é mais fácil por mensagem?"),
-        "favor_helena": _("O que você gosta de ouvir fora da aula?"),
-        "favor_nara": _("Você desenha em qualquer papel?"),
-        "favor_sergio": _("Dá para contar a história sem vender a peça?"),
-        "favor_malu": _("E o banco da academia?"),
-        "favor_aline": _("E se você começar a falar de trabalho?"),
-        "favor_bento": _("Ele costuma interromper a conversa?"),
-        "favor_nina": _("Vc gosta que perguntem sua opinião?"),
-        "favor_nair": _("Sua irmã já viu o rádio?"),
-        "favor_lia": _("Você quer escolher o assunto hoje?"),
-        "favor_guto": _("duas pessoas já fazem um encontro?"),
-        "favor_celina": _("O que você gosta de saber de quem viu o filme?"),
-        "favor_ademar": _("Pode ser sobre o que aconteceu hoje?"),
-        "favor_dora": _("E quando você vai só pra ver a exposição?"),
-        "favor_iara": _("Você guarda imagens sem fotografar?"),
-        "copa_tomas": _("Você assiste sem olhar a classificação?"),
-        "copa_danilo": _("se vc demorar, é porque faltou algum documento meu?"),
-        "copa_renato": _("Você também narra as conversas?"),
-    }
-    for _cid, _texto in _CHAT_PERGUNTAS_APRESENTACAO.items():
-        CHAT_ROTEIROS[_cid][0]["opcoes"][0]["texto"] = _texto
+                _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][-1]))
 
     _CHAT_PERGUNTAS_OPCIONAIS = {
         "npc_roommate": (_("e como vocês dividem a geladeira?"), _("e se vc não lembrar de um gasto?"), _("precisa planejar o caminho inteiro?")),
