@@ -175,8 +175,11 @@ label scene_21_avaliacao_final:
 
     call scene_21_foto from _jc_scene_21_foto
     call sa_bilhete_da_mesa from _s21_bilhete_da_mesa
-    # Reflexão e aprendizado final
-    scene bg onibus_tarde
+    # Reflexão e aprendizado final. A hora depende de quem ficou para o bilhete.
+    if sol_baixo():
+        scene bg onibus_tarde
+    else:
+        scene bg onibus_dia
     with fade
     "{i}No ônibus, a cidade passa pela janela. Você lembra do primeiro dia, quando ainda não sabia o nome de ninguém.{/i}"
 

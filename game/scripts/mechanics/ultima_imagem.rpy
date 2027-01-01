@@ -193,6 +193,6 @@ label fecha_semana(imagem=None):
         $ renpy.show("ultima_imagem " + imagem)
     with fade
     window hide
-    pause 1.1
+    pause 1.2
     window show
     return

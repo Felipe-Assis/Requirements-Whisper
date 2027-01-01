@@ -340,7 +340,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:413"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:409"
   },
   {
     "character": "co_solicitante",
