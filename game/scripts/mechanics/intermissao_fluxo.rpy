@@ -89,6 +89,8 @@ label .mapa:
 label .local:
     # Chegar pode gastar o último minuto. O lugar continua visível e as
     # saídas permanecem disponíveis mesmo sem outra atividade que caiba.
+    if im_luz_do_local({"poi": im_local}):
+        with dissolve
     $ im_escolhendo = renpy.call_stack_depth()
     call screen im_interior(semana)
     $ im_escolhendo = 0
@@ -157,6 +159,8 @@ label im_executar(semana, valor):
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
     if im_valeu:
         $ im_aplicar_recompensa(im_op)
+        if im_luz_do_local(im_op):
+            with dissolve
     if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
         call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
     return

@@ -222,7 +222,7 @@ label scene_6_entrevista_stakeholders:
     hide doutora_2
 
     scene
-    $ renpy.show("bg fachada_instituto_" + time_period(), what=cenario_cobrir(cenario_fachada("instituto")))
+    $ renpy.show("bg fachada_instituto_" + time_period(), what=rw_fachada(cenario_fachada("instituto")))
     with fade
     $ advance_minutes(20)
     "{i}[NOME_DEVELOPER_REQUIREMENTS] segue na frente, para outra reunião. Vocês combinam de se encontrar no escritório.{/i}"

@@ -81,7 +81,7 @@ label gente_convite(cid):
 label gente_convite_joice:
     $ renpy.dynamic("gv_roupa")
     $ gv_roupa = "joice " + favor_joice_roupa() + "_"
-    $ renpy.show(gv_roupa + "positive", at_list=[gente_lugar()])
+    $ config.show(gv_roupa + "positive", at_list=[gente_lugar()])
     if len(gente_em_campo()) < GENTE_VAGAS:
         joice "Sábado, no Aterro? Eu vou! Agora, jogar eu já não sei. Eu corro bem. Só que, quando a bola vem, eu fecho o olho."
         joice "Posso jogar assim mesmo, ou levar o caderno e gritar da beira. Qual você acha mais divertido?"
@@ -442,7 +442,7 @@ label gente_recado_jogo:
         co_dev "Naquele jogo eu corri pro lado errado, né? E ninguém me falou nada! Muito gentis, vocês."
         hide co_dev
     elif cid == "joice":
-        $ renpy.show("joice " + favor_joice_roupa() + "_positive", at_list=[gente_lugar()])
+        $ config.show("joice " + favor_joice_roupa() + "_positive", at_list=[gente_lugar()])
         if gente_copa.get("joice") == "joga":
             joice "Olha o roxo no meu joelho! Já desenhei ele em três cores."
         else:

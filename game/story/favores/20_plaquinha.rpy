@@ -31,7 +31,7 @@ init python:
         """Do portão até a coleira. Sem movimento, ele já chegou."""
         x, y, z = 760, 1253, 0.60
         lugar = g1_chega(*PLACA_PORTAO[1:], x, y, z, t=1.9) if gestos_movimento() else planos_pessoa(x, y, z)
-        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/bento/positive.png", "favor_pessoa", "favor_bento"), at_list=[lugar])
+        config.show("favor_pessoa", what=rosto_vivo("images/characters/bento/positive.png", "favor_pessoa", "favor_bento"), at_list=[lugar])
 
 screen placa_gravacao(estado, e):
     # Medidas do metal desenhado: o texto foi medido numa placa de 460 pontos; e é a escala.

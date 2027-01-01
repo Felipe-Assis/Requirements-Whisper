@@ -29,9 +29,9 @@ label evo_luz_trocas:
     st_ceo "Outra pose."
     show bg startup_coworking_noite
     st_ceo "No casarão."
-    show bg startup_coworking_aberto
+    show bg tela_conquistas
     $ config.skipping = None
-    st_ceo "De manhã."
+    st_ceo "Sem luz."
     return
 
 testsuite evo_luz:
@@ -65,7 +65,7 @@ testsuite evo_luz:
         pause until "No terraço."
         assert eval evo_foco("st_ceo").u_luz_plano[0] == -1
         $ renpy.unlink_save("evo_luz")
-        advance until "De manhã."
+        advance until "Sem luz."
         pause until eval evo_foco("st_ceo") is None
 
     testcase saida_conserva_luz_do_terraco:
@@ -84,8 +84,154 @@ testsuite evo_luz:
         assert eval not luz_com_shader({"models": True, "gpu_name": "llvmpipe"})
         assert eval not luz_com_shader({})
         $ config.skipping = "fast"
-        advance until "De manhã."
+        advance until "Sem luz."
         pause until eval evo_foco("st_ceo") is None
+
+# luz.tsv tem uma linha por fundo: de onde vem a luz na arte, a força, o piso e o motivo de quem fica sem.
+init python:
+    EVO_GENTE = tuple("images/" + p for p in ("characters/", "planos_g2/pessoas/", "evolucao/figurinos/",
+        "evolucao/gente/", "evolucao/harmonizacao/", "favores/personagens/"))
+    # O banco vazio mora na pasta das pessoas; a torcida é uma figura pequena no fundo do campo.
+    EVO_SEM_CORPO = ("copa_banco", "gente_torcida")
+    # Desenhos que só entram com a tag de outra pessoa do elenco ("as favor_nair"): valem em cena, em evo_sem_luz.
+    EVO_COM_OUTRA_TAG = ("gente_", "favor_aline")
+
+    def evo_gente(arquivo):
+        return isinstance(arquivo, str) and arquivo.startswith(EVO_GENTE)
+
+    def evo_luz_faltas():
+        with open(os.path.join(config.gamedir, "tests", "luz.tsv"), encoding="utf-8") as f:
+            cabeca, *linhas = [l.rstrip("\n").split("\t") for l in f]
+        tabela = {l[0]: dict(zip(cabeca, l)) for l in linhas}
+        fundos = {i[1] for i in renpy.display.image.images if i[0] == "bg" and len(i) == 2}
+        faltas = [(n, "sem linha") for n in sorted((fundos | set(LUZ_PLANOS) | set(SOMBRA_PLANOS)) - set(tabela))]
+        for n, l in tabela.items():
+            luz, piso = LUZ_PLANOS.get(n), SOMBRA_PLANOS.get(n)
+            forca = "nenhuma" if luz is None else "forte" if luz[6] > 1 else "suave"
+            lado = "-" if luz is None else "direita" if luz[1] > 0 else "esquerda"
+            chao = "nenhuma" if piso is None else "forte" if piso[2] >= .5 else "suave"
+            if (l["luz"], l["lado"], l["sombra"]) != (forca, lado, chao):
+                faltas.append((n, "a linha diz outra coisa", forca, lado, chao))
+            if not l["motivo_da_luz"].strip("- ") or not l["motivo_da_sombra"].strip("- "):
+                faltas.append((n, "sem motivo"))
+            # A sombra cai para o lado oposto ao da luz e só existe onde há luz.
+            if piso and (luz is None or piso[0][0] * luz[1] >= 0):
+                faltas.append((n, "sombra contra a luz"))
+            # Para cima ela sobe na parede, e as duas pernas viram uma faixa.
+            if piso and piso[0][1] <= 0:
+                faltas.append((n, "sombra para cima"))
+        # Toda figura de gente passa pelo filtro da luz, tenha fala ou não.
+        for nome, d in renpy.display.image.images.items():
+            arquivo = getattr(d, "filename", None)
+            # O Ren'Py também dá a cada arquivo solto uma imagem com o nome dele; a história não as usa.
+            solta = evo_gente(arquivo) and nome == (os.path.splitext(os.path.basename(arquivo))[0].lower(),)
+            if evo_gente(arquivo) and not solta and nome[0] not in FALA_TAGS and nome[0] not in EVO_SEM_CORPO \
+                    and not nome[0].startswith(EVO_COM_OUTRA_TAG):
+                faltas.append((" ".join(nome), "pessoa fora do filtro de luz"))
+        return faltas
+
+    # renpy.show em Python pula o gancho da luz: quem é posto em cena assim usa config.show.
+    def evo_sem_luz():
+        if not plano_nome():
+            return []
+        # Quem é gente sai do arquivo do desenho, não do filtro: senão quem falta nele passaria.
+        def gente(tag):
+            return evo_gente(sombra_pose(tag)[0]) and tag not in EVO_SEM_CORPO and \
+                retrato_remoto not in (renpy.get_at_list(tag, layer="master") or [])
+        # fala_foco traz a tag no contexto, mesmo antes do primeiro quadro.
+        def tem_foco(tag):
+            d = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+            while isinstance(d, renpy.display.motion.Transform):
+                if getattr(getattr(d, "context", None), "context", {}).get("tag") == tag:
+                    return True
+                d = d.child
+        return [t for t in sorted(renpy.get_showing_tags("master"))
+                if gente(t) and not (tem_foco(t) and LUZ_PLANOS.get(plano_nome()))]
+
+    def evo_conferir_luz(event, interact=True, **kwargs):
+        if event == "begin" and interact and autopiloto.ap.ativo and not autopiloto.ap.fim and evo_sem_luz():
+            autopiloto._erro("pessoa sem luz", "%s:%s %s %s" % (renpy.get_filename_line() + (plano_nome(), evo_sem_luz())))
+
+    config.all_character_callbacks.append(evo_conferir_luz)
+
+testsuite evo_luz_lugares:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    testcase todo_fundo_tem_linha:
+        python hide:
+            faltas = evo_luz_faltas()
+            assert not faltas, faltas
+
+    # Quem entra por Python recebe a mesma luz de quem entra pelo show do roteiro.
+    testcase gente_mostrada_por_python:
+        run Jump("evo_luz_python")
+        pause until "No saguão."
+        pause 0.25
+        assert eval evo_foco("favor_pessoa") is not None and evo_foco("celina") is not None
+        advance until "Na praça."
+        pause 0.25
+        assert eval evo_foco("favor_pessoa") is not None and evo_foco("favor_nina") is not None
+        advance until "No jantar."
+        pause 0.25
+        assert eval evo_foco("favor_lia") is not None and not evo_sem_luz()
+        advance until "No túnel."
+        pause 0.25
+        assert eval evo_foco("st_ceo") is not None and not evo_sem_luz()
+        advance until "Na mesa."
+        pause 0.25
+        assert eval not evo_sem_luz()
+        # Emily está espelhada, e a janela continua do mesmo lado para as duas.
+        assert eval evo_foco("developer_requirements").u_luz_plano[0] == -evo_foco("doutora_2").u_luz_plano[0]
+        advance until "No abrigo."
+        pause 0.25
+        assert eval not evo_sem_luz() and evo_foco("joao_atrasado") is not None and evo_foco("joao_goleiro") is not None
+        # A projeção leva os dois, sem a mancha de antes.
+        assert eval {i[0] for i in evo_grupo().piso_chave[1] if i[3]} >= {"joao_atrasado", "joao_goleiro"}
+        advance until "Na calçada."
+        pause 0.25
+        assert eval not evo_sem_luz() and len(evo_grupo().piso_chave[1]) == 1
+        # O móvel da frente não tira a sombra de quem está ao lado dele.
+        advance until "No rack."
+        pause 0.25
+        assert eval renpy.showing("cenario_meio") and [i[0] for i in evo_grupo().piso_chave[1]] == ["co_dev"]
+
+label evo_luz_python:
+    scene bg favor_cine_foyer
+    $ favor_historia_pessoa("nara")
+    $ celina_mostrar("preparo", "acolher")
+    "No saguão."
+    scene bg favor_praca_feira_ocupada
+    $ g2_bento()
+    $ gente_nina("neutral", planos_pessoa(700, 1000, .6))
+    "Na praça."
+    scene
+    $ jantar_sentar()
+    "No jantar."
+    scene bg onibus_dia
+    show st_ceo neutral at planos_pessoa(*ST_TUNEL_LUGAR["st_ceo"])
+    $ st_tunel_luz(0.34)
+    "No túnel."
+    scene bg escritorio_medica_mesa
+    show developer_requirements entrevista thinking at sa_entrevista_perto
+    show doutora_2 neutral at right_zoom
+    "Na mesa."
+    scene bg favor_aterro_abrigo
+    show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
+    show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
+    "No abrigo."
+    scene black
+    $ gente_calcada({"de": "centro", "para": "laranjeiras"})
+    show gente_nair caminho as favor_nair at planos_pessoa(1650, 1060, 0.55)
+    "Na calçada."
+    scene bg sala_servidores_neide
+    show co_dev serious at planos_pessoa(610, 1048, 0.52)
+    "No rack."
+    return
 
 # RW_INSPECAO_DIR recebe as fotos. RW_LUZ_FRAMES opcional recebe os quadros do vídeo.
 init python:

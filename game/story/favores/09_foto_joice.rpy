@@ -63,6 +63,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             show expression "joice passeio_thinking" as joice
             joice "Achei que ia ser fácil sem o desenho, e agora eu não sei o que fazer com as mãos!"
             $ cg_mostrar("j2_orla")
+            $ mar_encontro("j2_orla")
             "{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}"
             joice "Credo, esse braço parecia emprestado. Prefiro assim."
         if favor_historia_valor("foto_joice", "duracao", 45) == 30:
@@ -226,7 +227,7 @@ label foto_joice_camera:
             $ foto_joice_lugar("positive")
         else:
             # renpy.show, como em foto_joice_lugar: o show do roteiro herdaria o zoom do banco.
-            $ renpy.show("joice passeio_positive", at_list=[g1_pe(930, 0.74)])
+            $ config.show("joice passeio_positive", at_list=[g1_pe(930, 0.74)])
         with dissolve
         joice "E o homem ainda pediu desculpa pro pão! Baixinho, mas pediu."
     else:
