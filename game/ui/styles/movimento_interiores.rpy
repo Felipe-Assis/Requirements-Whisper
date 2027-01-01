@@ -126,6 +126,8 @@ init python:
         uniform vec2 u_rw_corte;
         uniform vec2 u_rw_pano;
         uniform vec2 u_rw_gesto;
+        uniform vec4 u_rw_feixe;
+        uniform float u_rw_densidade;
         uniform vec2 u_model_size;
         attribute vec4 a_position;
         varying vec2 v_tex_coord;
@@ -187,6 +189,33 @@ init python:
     """
     # Todos devolvem cor já multiplicada pela transparência.
     RW_VIVO_EFEITOS = {
+        # A luz atravessa a janela na direção das sombras já pintadas. A poeira só
+        # aparece onde o facho a ilumina. Os caixilhos e os móveis ficam imóveis.
+        "facho": """
+            vec2 uv = v_tex_coord;
+            float t = u_rw_tempo;
+            float eixo = mix(u_rw_feixe.x, u_rw_feixe.y, uv.y);
+            float x = (p.x - eixo) / u_rw_feixe.z;
+            vec2 borda = smoothstep(vec2(0.), vec2(.12, .20), min(uv, 1. - uv));
+            float faixa = borda.x * borda.y * (1. - smoothstep(.62, 1., abs(x)));
+            float luz = .55 + .45 * sin(.34 * t - .002 * p.x);
+            float vao = .55 + .45 * smoothstep(.05, .24, abs(fract(1.6 * x) - .5));
+            float sol = faixa * vao * (.035 + .105 * luz) * u_rw_feixe.w;
+            float sombra = faixa * (1. - luz) * .13 * u_rw_feixe.w;
+            vec2 q = p / u_rw_densidade, cel = floor(q);
+            vec2 g = vec2(rw_grao(cel), rw_grao(cel + 3.1));
+            vec2 pos = .24 + .52 * g + vec2(.16, .09) * sin(vec2(.41, .53) * t + g * 6.28);
+            float raio = 1. + 1.45 * g.x;
+            float grao = 1. - smoothstep(.35 * raio, 1.3 * raio, length(fract(q) - pos) * u_rw_densidade);
+            float a = sol + faixa * grao * (.36 + .30 * sin(t * .74 + 9. * g.y));
+            gl_FragColor = vec4(vec3(1., .91, .71) * a + vec3(.10, .14, .23) * sombra, a + sombra);""",
+        # Reflexo difuso no vidro ou no piso. A mancha não ultrapassa o recorte.
+        "claridade": """
+            vec2 d = v_tex_coord * 2. - 1.;
+            float t = u_rw_tempo;
+            float a = 1. - smoothstep(.0, 1., dot(d, d));
+            float luz = .5 + .5 * sin(t * .61 + d.x * 1.5 + d.y * .4);
+            gl_FragColor = vec4(u_rw_cor * (a * luz), 0.);""",
         "vapor": "float f = rw_vapor(p, u_rw_boca, u_rw_vapor, u_rw_tempo); gl_FragColor = vec4(u_rw_cor, 1.0) * f;",
         # Três fios finos, do esboço da Copa.
         "fio": """
