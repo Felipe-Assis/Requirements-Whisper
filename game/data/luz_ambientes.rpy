@@ -39,7 +39,7 @@ init 890 python:
     # Janela e projeção, em coordenadas do plano, sem o móvel da frente.
     _rw_3x2 = {"cozinha_noite", "favor_republica_cozinha", "favor_republica_cozinha_noite",
         "sala_arquivo_tarde", "cafe_esquina_manha", "cafe_esquina_tarde", "cafe_esquina_noite",
-        "sala_reunioes_manha", "sala_reunioes_tarde", "demo_day_auditorio"}
+        "sala_reunioes_manha", "sala_reunioes_tarde", "transicao_elevador", "demo_day_auditorio"}
     _rw_janelas = {
         "escritorio_medica_mesa": ((967, 125, 440, 316), None),
         "escritorio_medica": ((1055, 207, 320, 260), None),
@@ -60,6 +60,7 @@ init 890 python:
         "sala_arquivo_mesa": ((1278, 0, 322, 385), (1022, 445, 442, 455)),
         "sala_arquivo_tarde": ((1164, 0, 436, 338), (172, 544, 622, 356)),
         "laboratorio_dia_ativo": ((1035, 0, 565, 380), (592, 474, 825, 363)),
+        "transicao_elevador": ((0, 0, 480, 425), (0, 440, 980, 460)),
     }
     for _nome in ("bandejao_universitario_tarde", "bandejao_universitario_tarde_ocupado"):
         _rw_janelas[_nome] = ((405, 251, 540, 145), (0, 455, 467, 445))
@@ -183,13 +184,18 @@ init 890 python:
     rw_luz_local("compasso_escritorio_telas_noite", "planos/compasso_telas_noite_fundo.webp",
         rw_claridade((455, 202, 741, 291), (.025, .049, .097)))
 
+    # No saguão o sol entra pela fachada e a luz da cabine bate no piso polido.
+    rw_luz_local("transicao_elevador", "bg/transicao_elevador.png",
+        rw_facho((60, 30, 1140, 790), 230, 900, 330, .75),
+        rw_claridade((1150, 545, 250, 300), (.11, .066, .026)))
+
     # A copa atrás destes vidros tem máscara própria (tools/movimento/janelas.py): à noite a folha é escura demais
     # para ser achada pela cor no shader. Fica acima do céu e abaixo das luzes.
     for _nome, _mascara in {"campus_sala_noite": "campus", "bandejao_universitario_noite": "bandejao",
             "bandejao_universitario_noite_ocupado": "bandejao", "cafe_esquina_noite": "cafe_esquina",
             "escritorio_noite_bancada": "escritorio", "laboratorio_noite_ativo": "laboratorio", "quarto_noite_mesa": "quarto",
             "cozinha_risoto_noite": "risoto", "favor_republica_cozinha_noite": "republica",
-            "demo_day_auditorio": "auditorio"}.items():
+            "demo_day_auditorio": "auditorio", "transicao_elevador": "saguao"}.items():
         _arquivo = RW_VIVOS_FUNDOS[_nome]
         _x, _y, _r, _b = VIDA_LUGARES[_nome]["vista"]
         RW_VIVOS[_arquivo].insert(1 if _nome in _rw_janelas else 0, ("copa", (10 * _x, 10 * _y, 10 * (_r - _x), 10 * (_b - _y)),

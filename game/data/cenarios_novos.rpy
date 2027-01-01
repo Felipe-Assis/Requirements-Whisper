@@ -58,6 +58,7 @@ image bg cafe_casarao_dia = bg_cobrir("images/bg/cafe_casarao_dia.png")
 image bg cafe_casarao_noite = bg_cobrir("images/bg/cafe_casarao_noite.png")
 image bg cafe_torre_terreo_dia = bg_cobrir("images/bg/cafe_torre_terreo_dia.png")
 image bg cafe_torre_terreo_noite = bg_cobrir("images/bg/cafe_torre_terreo_noite.png")
+image bg transicao_elevador = bg_cobrir("images/bg/transicao_elevador.png")
 image bg copa_torre_tarde = bg_cobrir("images/bg/copa_torre_tarde.png")
 
 image bg refeitorio_noite = bg_cobrir("images/bg/refeitorio_noite.png", largura=1671, altura=941)
