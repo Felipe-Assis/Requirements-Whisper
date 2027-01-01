@@ -17,11 +17,13 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[2]
 DESTINO = RAIZ / "game/images/movimento"
 L, A = 1536, 1024
+# A mesma arte pintada sem a árvore da frente (tools/arte/gerar_codex.py), para os lugares com "sem_frente".
+PLACAS = Path(__file__).resolve().parent / "placas"
 
 # "ceu": contorno folgado do céu, sem parede clara dentro. Cada planta: contorno folgado, "pe" (de onde ela
 # balança), "peso" na ponta, "fase", e "junto" quando está perto da câmera e anda mais que o lugar.
 # "flor" aceita também rosa e "sombra", folha azulada; "matiz" e "matiz_fim" separam a folha de parede amarela ou verde; "so_azul" deixa de fora o que é branco
-# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "grade" é a rede ou o guarda-corpo na frente da água, que fica parado: contorno, "clara" ou "escura" e o limite de claridade; "irmaos" são outras luzes do mesmo desenho, que usam as mesmas máscaras; "ceu_parado" deixa as nuvens da arte; "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "panos" são retângulos de roupa no varal, que balança por baixo.
+# sem ser nuvem; "mar" é a água que anda ("dourado": toda ela, com o reflexo do sol); "grade" é a rede ou o guarda-corpo na frente da água, que fica parado: contorno, "clara" ou "escura" e o limite de claridade; "irmaos" são outras luzes do mesmo desenho, que usam as mesmas máscaras; "ceu_parado" deixa as nuvens da arte; "tapa" é o que some da arte para se mexer: o bondinho pintado e o cabo dele; "morro" é o morro que a neblina deixa da cor do céu; "perto" são os contornos da árvore e do poste mais perto da câmera, que andam mais que o resto; "sem_frente" é o arquivo, em tools/movimento/placas, da arte pintada sem essa árvore, e "ceu_tras", o céu entre ela e a copa do meio; "panos" são retângulos de roupa no varal, que balança por baixo.
 LUGARES = {
     "cafe": {
         "dia": "cafe_esquina_exterior_dia", "noite": "cafe_esquina_exterior_noite",
@@ -161,6 +163,8 @@ LUGARES = {
     "aterro": {
         "dia": "aterro_parque_dia", "noite": "aterro_parque_noite",
         "ceu": [(92, 0), (1536, 0), (1536, 384), (1382, 369), (1198, 315), (1075, 415), (983, 461), (614, 461), (384, 384), (384, 138), (92, 138)],
+        "sem_frente": "aterro",
+        "ceu_tras": [(235, 130), (392, 130), (392, 168), (362, 176), (340, 184), (300, 178), (262, 170), (235, 168)],
         "mar": [(507, 473), (1536, 484), (1536, 645), (922, 530), (507, 488)],
         "morro": [(556, 462), (580, 457), (609, 462), (630, 459), (646, 463), (672, 456), (700, 450), (714, 446), (735, 450), (752, 451), (770, 455), (790, 453), (805, 450), (819, 444), (836, 442), (854, 446), (875, 451), (889, 454), (915, 459), (938, 456), (959, 458), (987, 465), (1008, 470), (1008, 640), (556, 640)],
         "perto": [[[(0, 340), (95, 340), (78, 420), (70, 500), (78, 600), (110, 690), (170, 740), (290, 778), (180, 808), (120, 790), (0, 800)]],
@@ -421,6 +425,17 @@ def sem_planta(arte, m):
     return (cv2.resize(p, (L, A), interpolation=cv2.INTER_CUBIC) * perto + 110 * (1 - perto)).astype(np.uint8)
 
 
+def placa(nome, arte, frente):
+    """A arte sem a árvore da frente, na cor da original: o que as duas mostram em comum dá a diferença de tom."""
+    p = cv2.imread(str(PLACAS / (nome + ".webp"))).astype(np.float32)
+    # Meio pixel: a pintura nova sai deslocada para a esquerda.
+    p = cv2.warpAffine(p, np.float32([[1, 0, .4], [0, 1, 0]]), (L, A), borderMode=cv2.BORDER_REPLICATE)
+    livre = (cv2.dilate(frente, np.ones((25, 25), np.uint8)) == 0).astype(np.float32)
+    media = lambda i: cv2.GaussianBlur(i * livre[..., None], (0, 0), 40) + 1
+    # Ganho, e não soma: no escuro a soma apaga o vermelho e o verde, e o céu fica azul vivo.
+    return np.clip(p * np.clip(media(arte.astype(np.float32)) / media(p), .75, 1.33), 0, 255).astype(np.uint8)
+
+
 def sem_nuvem(arte, m):
     """Um degradê liso com as cores do céu, sem as nuvens pintadas."""
     y, x = np.nonzero(cv2.erode(m, np.ones((5, 5), np.uint8)))
@@ -534,6 +549,14 @@ def lugar(nome):
             novo[440:520][so[440:520] > 0] = np.roll(arte, -30, axis=1)[440:520][so[440:520] > 0]
             folha = macia(cv2.dilate(toda, np.ones((5, 5), np.uint8)), 1)[..., None] / 255
             fundo = np.where(cv2.max(so, toda)[..., None] > 0, fundo * folha + novo * (1 - folha), fundo).astype(np.uint8)
+        if "sem_frente" in regra:
+            # A câmera 2.5D tira a árvore do lugar: atrás dela há o parque inteiro, e não um borrão.
+            luz = hora or "_tarde"
+            # Na emenda com o galho, a fresta que o vento abre na folha mostra a cor do galho, com a câmera parada também.
+            galho, folhas = area(regra["tronco"][0]), cv2.dilate(toda, np.ones((5, 5), np.uint8))
+            emenda = folhas & (cv2.dilate(galho, np.ones((7, 7), np.uint8)) | (cv2.dilate(galho, np.ones((15, 15), np.uint8)) & cv2.erode(arvore, np.ones((29, 29), np.uint8))))
+            dentro = macia(cv2.dilate(arvore, np.ones((11, 11), np.uint8)) & ~emenda, 1.5)[..., None] / 255
+            fundo = (fundo * (1 - dentro) + placa(regra["sem_frente"] + luz, arte, arvore) * dentro).astype(np.uint8)
         b, g, r = cv2.split(fundo)
         grava("%s_tras%s" % (nome, hora), r, g, b, 82)
         b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
@@ -558,7 +581,7 @@ def lugar(nome):
         if "perto" in regra:
             # Céu atrás da árvore de perto, que sai do lugar com a câmera. Fica acima do horizonte, onde não há água.
             # No céu a margem é maior: a arte da noite tem folhas que a do dia não tem.
-            aberto = (cv2.dilate(arvore, np.ones((9, 9), np.uint8)) | (cv2.dilate(arvore, np.ones((31, 31), np.uint8)) & m_ceu)) & area(regra["ceu"])
+            aberto = (cv2.dilate(arvore, np.ones((9, 9), np.uint8)) | (cv2.dilate(arvore, np.ones((31, 31), np.uint8)) & m_ceu)) & cv2.max(area(regra["ceu"]), area(regra["ceu_tras"]))
             aberto[cv2.dilate(toda & ~arvore, np.ones((7, 7), np.uint8)) > 0] = 0
             aberto[440:] = 0
             # A marola lê a arte ao lado: encostada no poste, desenharia a beira dele.
