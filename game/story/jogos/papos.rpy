@@ -96,7 +96,7 @@ label jogos_papo_jorge:
     if jogos_ja_falou("jorge"):
         return
     $ jogos_conversas.add("jorge")
-    co_legado "Me explica uma coisa. O [NOME_CO_DEV] veio me dar parabéns por um jogo de pombo. Diz que a TIA NEIDE está em primeiro."
+    co_legado "Me explica uma coisa. O [NOME_CO_DEV] veio me dar parabéns por um recorde num jogo de pombo. Recorde da TIA NEIDE, ele disse."
     co_legado "Eu jogo com o meu nome. Estou com quinhentos e vinte, e não tenho vergonha."
     menu (tipo="conversa"):
         "Todo mundo acha que é você":
