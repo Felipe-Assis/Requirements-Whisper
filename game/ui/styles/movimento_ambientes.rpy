@@ -36,8 +36,9 @@ init python:
         """Último instante desenhado e o último lugar de fora. Fica fora do save."""
         agora = quando = 0.0
         lugar = None
-        # Quanto o bondinho foi adiantado.
+        # Quanto o bondinho foi adiantado, e se alguém pediu para vê-lo subir.
         bonde = 0.0
+        sobe = False
 
         def desenha(self, instante):
             self.agora, self.quando = instante, renpy.display.core.get_time()
@@ -213,12 +214,15 @@ init python:
         return rw_liso(w / 32.0) if w < 42 else 1 - rw_liso((w - 42) / 32.0)
 
     def rw_bondinho_sobe():
-        """Para a hora em que a narração olha para ele: se está parado na estação, parte agora. Parado, o salto não se vê."""
-        lugar = RW_RELOGIO.lugar
-        if lugar and lugar.lido is not None:
-            w = (lugar.lido - lugar.salto + RW_RELOGIO.bonde) % (RW_BONDINHO_VOLTA / 2)
-            if w > 32:
-                RW_RELOGIO.bonde += RW_BONDINHO_VOLTA / 2 - w
+        """Para a hora em que a narração olha para ele: assim que as duas cabines estão atrás dos morros, uma já entra no vão."""
+        RW_RELOGIO.sobe = True
+
+    def rw_bondinho_adianta(tempo, entra, some):
+        # Só com as duas escondidas: o salto não se vê.
+        w = (tempo + RW_RELOGIO.bonde) % (RW_BONDINHO_VOLTA / 2)
+        if not entra <= w <= some:
+            RW_RELOGIO.bonde += (entra - w) % (RW_BONDINHO_VOLTA / 2)
+            RW_RELOGIO.sobe = False
 
     def rw_chuva(rv, tempo, altura=1080):
         """As duas cortinas de gotas, no mesmo relógio do vento: param junto com ele."""
@@ -393,6 +397,8 @@ init python:
             x, y, segue = dados.get("barca", (-9999.0, 0.0, 1))
             self.modelo.uniform("u_rw_barca", (x - (tempo * 24 + 300) % segue, y + math.sin(tempo * 2) * .65))
             if "cabo" in dados:
+                if RW_RELOGIO.sobe and "vao" in dados:
+                    rw_bondinho_adianta(tempo, *dados["vao"])
                 self.modelo.uniform("u_rw_bonde", (rw_bondinho(tempo),) + dados["bonde"])
             rw_nuvens_posicao(self.modelo, dados, tempo)
             self.modelo.uniform("u_rw_cam", cam).uniform("u_rw_tempo", tempo % RW_MOVIMENTO_CICLO).uniform("u_rw_rajada", rajada)
