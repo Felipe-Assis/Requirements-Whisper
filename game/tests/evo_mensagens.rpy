@@ -395,7 +395,7 @@ testsuite evo_mensagens:
         pause until screen "say"
         python hide:
             rw_msg.preparar("startup", 4)
-            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Eu jogo Frescobol com você")
+            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Bora! Pior que três trocas não fica")
             conversa_entregar("npc_roommate", "roteiro:recado_louca:baixar:user", "user", "Baixei")
             assert jogos_tem == {"louca", "frescobol"} and jogo_mandado_por() == im_nome("st_ceo")
 
