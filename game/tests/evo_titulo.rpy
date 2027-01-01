@@ -62,7 +62,7 @@ init 5 python:
         caixas = {"nome": (48, 50, 600, 169)}
         for ident, x, y in (("titulo_apoio", 57, 228), ("titulo_versao", None, None)):
             w, h = renpy.render(renpy.get_widget("main_menu", ident), 1920, 1080, 0, 0).get_size()
-            caixas[ident] = (1920 - 28 - w if x is None else x, 1080 - 18 - h if y is None else y, w, h)
+            caixas[ident] = (1920 - (100 if renpy.variant("web") else 28) - w if x is None else x, 1080 - 18 - h if y is None else y, w, h)
         caixas.update(rw_ti_opcoes())
         return caixas
 
