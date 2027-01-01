@@ -354,8 +354,11 @@ def _intro_portal_valid(source, portal):
     masked = "\n".join(_line_code(line)[1] for line in _code_lines(confirm))
     # O motivo só muda pelas seis respostas: uma escrita a mais ligaria o Enviar sem pergunta.
     choices = next((line for line in _code_lines(confirm) if line.strip() == "for m in MOTIVOS_ESTAGIO:"), None)
-    choice = ('("portal_motivo_" + m[0])', 'SetVariable("motivo_estagio", m[0])', [[]])
-    if (choices is None or not _ui_action(confirm, *choice) or not _ui_action(_scope(confirm, choices), *choice)
+    # A resposta pode levar junto o som da digitação, e mais nada.
+    choice = [('("portal_motivo_" + m[0])', action, [[]]) for action in (
+        'SetVariable("motivo_estagio", m[0])',
+        '[SetVariable("motivo_estagio", m[0]), Function(rw_audio_sfx, "typing_application", 1.0)]')]
+    if (choices is None or not any(_ui_action(confirm, *c) and _ui_action(_scope(confirm, choices), *c) for c in choice)
             or len(re.findall(r"\bSetVariable\s*\(", masked)) != 1 or re.search(r"\bmotivo_estagio\s*=(?!=)", masked)):
         return False
     return (len(re.findall(r"\bReturn\s*\(", masked)) == 1

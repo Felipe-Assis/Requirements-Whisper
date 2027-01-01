@@ -165,6 +165,9 @@ def category(path):
         return "video"
     if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path or "/favores/personagens/" in path or "/planos_g2/pessoas/" in path:
         return "sprite"
+    # Ali, PNG é pessoa recortada; WEBP é cena, figurante ou objeto.
+    if "/evolucao/gente/" in path and ext == ".png":
+        return "sprite"
     if "/mapa/" in path:
         return "map"
     if ("/bg/" in path or "/interiores/" in path or "/cidade/" in path or re.search(r"/quarto/.*_base\.", path)

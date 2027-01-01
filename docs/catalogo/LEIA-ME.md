@@ -57,7 +57,7 @@ recursos do contrato, inclusive referências literais de mídia, e os manifestos
 Sem diferenças, a saída fica vazia. Para verificar as regras e os hashes,
 rode o comando sem a opção. Depois de conferir o conjunto, registre o SHA
 completo da versão examinada em `reviewed_commit`. Mantenha `baseline_commit`
-como referência do original. Veja a [revisão de 31/12](revisao-2026-12-31.md).
+como referência do original. Veja as revisões de [31/12](revisao-2026-12-31.md) e de [01/01](revisao-2027-01-01.md).
 
 Cada entrada de `reviewed_source_changes` usa o caminho completo da fonte e os campos `original_sha256`, `reviewed_sha256`, `justification` e `review_document`. A fonte precisa fazer parte de `source_files`; o documento precisa existir em `docs/`. Quando um manifesto histórico cita essa fonte com hash, `original_sha256` precisa corresponder exatamente ao valor histórico. Os hashes dos arquivos são calculados sobre os bytes, inclusive as quebras de linha: o original catalogado usa CRLF.
 
