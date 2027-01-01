@@ -166,6 +166,7 @@ init python:
         """No percurso: ao começar a semana 4, o encontro já está marcado."""
         if renpy._rw_lig_marca and label in ("scene_14_discussao_arquitetura", "st_13_arquitetura", "co_13_arquitetura"):
             hora, renpy._rw_lig_marca = renpy._rw_lig_marca, None
+            assert encontro_hora_motivo(hora, 4) is None, hora
             store.joice_conhecida, store.amizade_joice = True, 10
             store.encontro_marcado = {"programa": "cinema" if hora == "sabado_noite" else "praca", "hora": hora, "objeto": "nada", "semana": 4}
 
@@ -784,6 +785,8 @@ testsuite evo_ligacoes:
         pause until eval renpy.context_nesting_level() == 0
         pause 0.3
         pause until "O ponto está vazio"
+        # Com o ponteiro na mochila, o avanço não chega à fala.
+        move pos (900, 600)
         $ rw_lig_menus("primeira")
         advance until "Depois da cena." timeout 90
         assert eval len(renpy._rw_lig_toques) == 1 and renpy._rw_lig_toques[0][0] == (4, "sabado")
@@ -804,7 +807,7 @@ testsuite evo_ligacoes:
         $ renpy.show_screen("inventory_button")
         $ renpy._rw_lig_toques, renpy._rw_lig_livres = [], []
         run Call("rw_lig_cena", "scene_16_reuniao_gerenciamento")
-        advance until "O novo dia começa"
+        advance until "Pouco depois das nove"
         assert eval ligacao_hoje() == (5, "sexta") and (game_hour, game_minute) == (9, 8)
         pause 0.6
         click id "hud_mochila"
@@ -830,7 +833,7 @@ testsuite evo_ligacoes:
         click id "celular_guardar"
         pause until eval renpy.context_nesting_level() == 0
         pause 0.3
-        pause until "O novo dia começa"
+        pause until "Pouco depois das nove"
         # O quadro da reunião fica com o piloto.
         $ renpy._rw_lig_ditas = []
         $ autopiloto.ligar("saude", "primeira")
@@ -890,10 +893,12 @@ testsuite evo_ligacoes:
         # No outro sentido: quem liga para a Vó no fim de semana não marca o encontro para o mesmo dia.
         $ rw_lig_dia, rw_lig_outro = ("domingo", "sabado") if dado[0] == "saude" else ("sabado", "domingo")
         $ encontro_marcado, agenda_semana_atual, cel_dia = None, 4, (4, rw_lig_dia)
+        $ rw_lig_antes = [h for h in ENCONTRO_HORAS if encontro_hora_motivo(h, 4) is None]
+        assert eval any(h.startswith(rw_lig_dia) for h in rw_lig_antes)
         run Call("rw_lig_volta")
         advance until "Voltou."
         assert eval vo_ligacao == "feita" and (4, rw_lig_dia) in ligacoes_dias
-        assert eval all((m is not None) == (h.startswith(rw_lig_dia) or h == "domingo_manha" and dado[0] == "startup") for h, m in ((h, encontro_hora_motivo(h, 4)) for h in ENCONTRO_HORAS))
+        assert eval [h for h in ENCONTRO_HORAS if encontro_hora_motivo(h, 4) is None] == [h for h in rw_lig_antes if not h.startswith(rw_lig_dia)]
         assert eval len({(l["semana"], l["dia"]) for l in rw_ligacoes}) == len(rw_ligacoes) == 2
 
     # Recentes não mostra o rosto de um número desconhecido antes de Rafa contar que era ele.
@@ -1455,9 +1460,9 @@ testsuite evo_ligacoes_percurso:
         assert eval rw_lig_dois_no_dia() == []
 
     # A partida inteira de quem recusou a Vó e começou a namorar na semana 4: todas as chamadas, as de Joice também.
+    # Na Startup, a chuva tira o domingo de manhã dessa semana.
     testcase percurso_com_joice:
-        parameter rota = ["startup", "saude", "corporativo"]
-        parameter hora = ["sabado_noite", "domingo_manha"]
+        parameter (rota, hora) = [("startup", "sabado_noite"), ("saude", "sabado_noite"), ("saude", "domingo_manha"), ("corporativo", "sabado_noite"), ("corporativo", "domingo_manha")]
         $ rw_lig_aceita, encontro_joice_aceita = encontro_joice_aceita, rw_lig_joice_aceita
         $ autopiloto.ligar(rota, "ultima", forcar=["Quero namorar você."], mapa="pular", joice=True)
         $ renpy._rw_lig_ditas, renpy._rw_lig_livres, renpy._rw_lig_toques, renpy._rw_lig_marca = [], [], [], hora
