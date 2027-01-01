@@ -1,49 +1,35 @@
-# Novidades da 2.0.0 (rascunho)
+# Novidades da 2.0.0
 
-Texto para a publicação de novidades no itch.io. Quem publica confere cada item no pacote final e tira o que não tiver entrado.
+## itch.io
 
----
+### No estágio, no celular e na Rua da Ladeira
 
-**The Requirements Whisperer 2.0**
+Na Rua da Ladeira, a Yasmin escreve as instruções e você faz o papel do robô. Parece fácil até a primeira ordem que dá para entender de dois jeitos. Volte outro dia para ver o que ela e o Samuel aprenderam com a brincadeira.
 
-**No celular e no notebook**
+O estágio também mudou nas três histórias. Na Startup, por exemplo, tente apagar um gasto no GranaGo e cancele a operação. O gasto ainda está na lista? E o total, ficou como estava?
 
-- O Papo tem lista de conversas, respostas citadas, áudios e curtidas. As pessoas também escrevem primeiro, e às vezes ligam.
-- A câmera guarda as fotos num álbum.
-- O notebook virou uma mesa de trabalho, com caderno, agenda e o livro do estágio.
-- Três joguinhos para o tempo livre. Num deles, o Rafa jura que fez 730 pontos.
+No **Papo**, as pessoas puxam assunto, mandam fotos e deixam áudios. As respostas mostram a mensagem citada, e você pode curtir mensagens. As fotos da câmera ficam no álbum. Entre um compromisso e outro, dá para jogar **Cabe Mais Um**, **Frescobol** e **Xô, Pombo!**.
 
-**Na história**
+Repare na luz do fim de tarde, nas folhas pela janela e na barca atravessando a baía. Se preferir ler com a cena parada, ajuste o movimento em **Preferências**. Para ouvir as vozes em português, abra **Preferências → Som** e ligue **Voz das cenas**. O texto também está disponível em inglês.
 
-- Uma abertura nova, em casa, antes da primeira semana.
-- Cenas novas nas três rotas e uma tarde na Rua da Ladeira, com a Yasmin e o Samuel.
-- Mensagens e ligações da família.
-- Um epílogo que explica por que a sua história terminou daquele jeito.
+Para começar, escolha uma partida nova. Os saves da 1.8 podem não abrir direito. Quando você voltar a uma partida da 2.0, **Onde eu parei** lembra o que ficou por fazer.
 
-**No trabalho**
+A história é a mesma nas duas edições. No navegador, você precisa de internet e ouve uma seleção das gravações. Para jogar sem internet, com as imagens originais e todas as gravações, baixe a edição para computador.
 
-- Bancadas refeitas para testar, planejar e publicar o produto da equipe.
-- Perguntas que pedem leitura do que está na tela.
-- Toque numa palavra marcada para ver o que ela quer dizer.
+As vozes são sintéticas. *Built with Higgs Audio v3 licensed from Boson AI USA, Inc.* Os créditos completos ficam em **Sobre**.
 
-**Na tela e no som**
+## GitHub
 
-- Cenas com movimento, luz que muda com a hora e água que se mexe.
-- Voz em cenas inteiras. Ela vem desligada. Para ouvir, ligue em Preferências, na página Som.
-- Texto maior, menos movimento e só o texto na tela, se você preferir.
-- "Onde eu parei" mostra o que estava acontecendo quando você carrega uma partida.
+### The Requirements Whisperer 2.0.0
 
-**Leve ou completa**
+- **Três caminhos de estágio.** As novas atividades colocam você diante de uma entrevista na Saúde, de um gasto que pode sumir no GranaGo e de um incidente no sistema do Grupo Vértice. O caderno do notebook ajuda a rever as decisões da equipe.
+- **Fora do trabalho.** A família liga, as conversas do Papo ganham citações, curtidas e áudios, e a Rua da Ladeira tem uma brincadeira de robô com Yasmin e Samuel. O celular também ganhou três jogos e um álbum.
+- **Leitura e som.** Há texto em português brasileiro e inglês. As vozes em português são opcionais e começam desligadas. Em Preferências, você também pode aumentar a letra, reduzir o movimento e ler as falas sem a caixa de diálogo.
+- **Retomada.** Comece uma partida nova na 2.0.0. A compatibilidade com saves da 1.8 não é garantida. Ao carregar uma partida, a tela **Onde eu parei** resume o que aconteceu e indica o próximo passo.
 
-A versão do navegador é a leve: abre sem instalar, com imagens comprimidas, e precisa de internet. A completa é para baixar no Windows, no Linux ou no macOS. Tem as imagens originais, todas as falas gravadas e funciona sem internet. A história é a mesma.
+[Jogue no navegador ou baixe para Windows, Linux e macOS](https://felipe-assis.itch.io/requirement-whisper). A edição leve carrega parte das imagens pela internet e inclui uma seleção de vozes. A edição para computador funciona offline e traz todas as gravações.
 
-**Partidas antigas**
-
-Comece uma partida nova. As partidas da 1.8 podem não abrir direito, porque muitas cenas mudaram.
-
-As falas são vozes sintéticas, feitas com IA. *Built with Higgs Audio v3 licensed from Boson AI USA, Inc.* Os créditos completos estão na tela Sobre.
-
----
+As vozes são sintéticas. *Built with Higgs Audio v3 licensed from Boson AI USA, Inc.* Veja os créditos em **Sobre**.
 
 ## Texto ao lado dos arquivos
 

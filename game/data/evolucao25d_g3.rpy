@@ -130,6 +130,7 @@ init 2 python:
     for _g3_luz in ("", "_noite"):
         CENARIO_FRENTE["favor_pontes_fazer_g3" + _g3_luz] = {"arquivo": G3_PASTA + "pontes_fazer_frente" + _g3_luz + ".webp",
             "perto": 300.0, "desfoque": 0.0, "chega": (90.0, 0.0, 1.14)}
+        CENARIO_PLANOS["favor_galeria_balcao_g3" + _g3_luz]["atras"] = Image(G3_PASTA + "galeria_balcao_atras" + _g3_luz + ".webp")
 
     # Save feito antes destes planos: quando alguém aparece num lugar que só existe no plano novo e o fundo
     # ainda é o antigo, o fundo troca. Partidas novas não passam por isto (ver planos_save_antigo.rpy).

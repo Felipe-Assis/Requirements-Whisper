@@ -63,3 +63,5 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Leitura em voz dos joguinhos ao voltar da pausa | Não repete a coluna de regras | Quem voltou já ouviu; repetir atrasa a retomada |
 | Escolhas de quem joga nas cenas | Cerca de 70 perguntas com jeito de entrevista viram reação de conversa | Mesmo defeito que o dono apontou no Papo |
 | Tintas da Joice recusadas na semana 7 | Na Saúde e na Startup não há segunda chance | A semana 8 dessas rotas não tem outra sexta livre, e voltar o relógio no epílogo era o erro corrigido. A resposta da Joice não promete outro convite |
+| Encontros ao ar livre com Rafa, Guto e Seu Ivo na praça, Bento e Nara no Aterro e Tomás na orla | acontecem até as 19h | as falas citam sombra, pombo ou pôr do sol; nenhuma muda |
+| Sala dos servidores no incidente do Corporativo | luz vermelha de pulso lento, numa sala vazia, sem sirene nem o prédio todo em vermelho | na história o alerta foi para um e-mail que ninguém abriu; piscada rápida também faz mal a quem é sensível a luz |
