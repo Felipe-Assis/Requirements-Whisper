@@ -24,6 +24,9 @@ transform ladeira_orelha_mexe:
 
 init python:
     def ladeira_rente(luz="", pingo=False, cair=False, animar=True):
+        noite = luz == "_noite"
+        if noite:
+            luz = ""
         pasta = "images/planos_g2/ladeira/rente/"
         itens = []
         for nome in ("cimento", "giz", "sombra", "tampa"):
@@ -43,11 +46,12 @@ init python:
             if persistent.vida_movimento and _preferences.transitions:
                 orelha = ladeira_orelha_mexe(orelha)
             itens.append(orelha)
-        return Fixed(*itens)
+        chao = Fixed(*itens)
+        return ladeira_anoitecer(chao) if noite else chao
 
-    for _luz_rente in ("", "_dourada"):
+    for _luz_rente in ("", "_dourada", "_noite"):
         renpy.image("bg ladeira_rente" + _luz_rente, ladeira_rente(_luz_rente, animar=False))
 
 init 21 python:
-    for _luz_rente in ("", "_dourada"):
+    for _luz_rente in ("", "_dourada", "_noite"):
         RW_AUDIO["bindings"]["bg ladeira_rente" + _luz_rente] = RW_AUDIO["bindings"]["bg favor_pontes_entrada"]

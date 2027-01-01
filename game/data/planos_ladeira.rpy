@@ -31,9 +31,13 @@ init python:
     def ladeira_recuo(plano, recuo):
         return RwRecuo(plano, recuo) if recuo else plano
 
+    # A laje, o chão e os objetos da missão só têm arte neutra e dourada.
+    def ladeira_anoitecer(plano):
+        return Transform(plano, matrixcolor=TintMatrix("#6977a6"))
+
     def ladeira_escada(luz, giz=None):
         """Plano médio: a escada, a birosca e o chão onde a dupla para."""
-        quadro = ladeira_quadro(dourada=luz == "_dourada", topo=160, animar=True, giz=giz)
+        quadro = ladeira_quadro(noite=luz == "_noite", dourada=luz == "_dourada", topo=160, animar=True, giz=giz)
         return Fixed(Transform(quadro, crop=(537, 445, 1130, 635), xysize=(1920, 1080)))
 
     def ladeira_janela(luz="", aceno=False, animar=True):
@@ -41,11 +45,13 @@ init python:
         pasta, noite = "images/planos_g2/ladeira/", luz == "_noite"
         k = {"quadro": (0, 0, 1920), "tam": (1920, 1080), "lugar": ("ladeira_janela" + luz, LADEIRA_PERTO_NOITE if noite else LADEIRA_PERTO)}
         itens = [RwAr(fundo, LADEIRA_AR + "janela" + luz, (0, 0, 1920, 1080), noite=noite, solta=1, sombra=1.5, **k) if animar else fundo]
-        if noite:
+        if noite and not aceno:
             return itens[0] if animar else Image(fundo)
         if aceno:
-            mao = Image(pasta + "mao" + luz + ".webp")
+            mao = ladeira_anoitecer(Image(pasta + "mao.webp")) if noite else Image(pasta + "mao" + luz + ".webp")
             itens.append(ladeira_aceno(mao) if persistent.vida_movimento and _preferences.transitions else mao)
+        if noite:
+            return Fixed(*itens, ladeira_anoitecer(Image(pasta + "cortina.webp")))
         pano = pasta + "cortina" + luz + ".webp"
         itens.append(RwAr(pano, LADEIRA_AR + "cortina" + luz, (480, 60, 760, 920), solta=2, **k) if animar else Image(pano))
         return Fixed(*itens)
@@ -112,9 +118,6 @@ init python:
         planos = ("ceu", "morro", "casas", "chao", "muro")
         if not noite:
             planos = ("ceu", "morro", "casas", "chao", "sombra", "muro", "varal")
-            # O riscado das crianças, debaixo da sombra da árvore.
-            if giz:
-                planos = planos[:4] + ("giz_" + giz,) + planos[4:]
             if "pipa" not in ocultar:
                 planos += ("linha",)
         parado = lambda nome: Transform("images/planos_g2/ladeira/" + nome + luz + ".webp", crop=(0, topo, 1536, 864), zoom=1.25)
@@ -134,6 +137,10 @@ init python:
                 elif nome in ("morro", "casas", "chao", "sombra", "muro", "varal"):
                     plano = ladeira_vivo(nome, luz, quadro, plano, lugar)
             camadas.append(ladeira_recuo(plano, recuo))
+            if nome == "chao" and giz:
+                risco = Transform("images/planos_g2/ladeira/giz_" + giz + ("_dourada" if dourada else "") + ".webp",
+                    crop=(0, topo, 1536, 864), zoom=1.25)
+                camadas.append(ladeira_anoitecer(risco) if noite else risco)
             if fim and nome == "casas" and not noite:
                 acesa = Transform("images/planos_g2/ladeira/acesa.webp", crop=(0, topo, 1536, 864), zoom=1.25)
                 camadas.append(ladeira_recuo(ladeira_acende(acesa) if movimento else acesa, recuo))
@@ -141,13 +148,14 @@ init python:
             # A copa está mais perto de quem olha: na chegada ela passa mais depressa. Parada, já está pintada no muro.
             camadas.append(ladeira_recuo(ladeira_vivo("copa", luz, quadro, Null(1920, 1080), lugar), -130))
             camadas.append(RwSoltas(LADEIRA_SOLTAS_NOITE if noite else LADEIRA_SOLTAS, noite, quadro=quadro, lugar=lugar))
-        if fim and not noite:
+        if fim:
             # As duas últimas chegadas do tabuleiro: o Bento em E2 e a mesma tira em E3, atrás da amarelinha.
             for numero, x, y in ((4, 1150, 1040), (5, 1165, 1095)):
                 y = int(y - 1.25 * topo)
-                camadas.append(Transform("images/planos_g2/ladeira/rente/tampa" + luz + ".webp",
-                    crop=(685, 458, 175, 125), zoom=0.105, pos=(x, y)))
-                tinta = Text(str(numero), size=36, bold=True, outlines=[], color="#ffe4bb" if dourada else "#11234b")
+                tampa = Transform("images/planos_g2/ladeira/rente/tampa" + ("_dourada" if dourada else "") + ".webp",
+                    crop=(685, 458, 175, 125), zoom=0.105, pos=(x, y))
+                camadas.append(ladeira_anoitecer(tampa) if noite else tampa)
+                tinta = Text(str(numero), size=36, bold=True, outlines=[], color="#ffe4bb" if dourada or noite else "#11234b")
                 camadas.append(Transform(tinta, zoom=0.21, anchor=(0.5, 0.5), pos=(x + 9, y + 4)))
         return Fixed(*camadas)
 

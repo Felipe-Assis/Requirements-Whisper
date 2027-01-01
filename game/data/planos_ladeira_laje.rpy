@@ -41,6 +41,9 @@ init python:
 
     def ladeira_laje(luz="", dupla=True, aponta=None, curva=False, animar=True):
         """aponta pode ser 'samuel' ou 'yasmin'. curva inclui Bento e Pingo lá embaixo."""
+        noite = luz == "_noite"
+        if noite:
+            luz = ""
         pasta = "images/planos_g2/ladeira/laje/"
         movimento = animar and persistent.vida_movimento and _preferences.transitions
         lugar = ("ladeira_laje" + luz, LAJE_ACASOS)
@@ -69,11 +72,12 @@ init python:
                 camadas.append(Transform("images/planos/sombra.webp", xysize=(181, 32),
                     anchor=(0.5, 0.5), pos=(x, y)))
                 camadas.append(Transform(arquivo, zoom=escala, anchor=(0.5, 1514.0/1536), pos=(x, y)))
-        return Fixed(*camadas)
+        vista = Fixed(*camadas)
+        return ladeira_anoitecer(vista) if noite else vista
 
-    for _luz_laje in ("", "_dourada"):
+    for _luz_laje in ("", "_dourada", "_noite"):
         renpy.image("bg ladeira_laje" + _luz_laje, ladeira_laje(_luz_laje, dupla=False, animar=False))
 
 init 21 python:
-    for _luz_laje in ("", "_dourada"):
+    for _luz_laje in ("", "_dourada", "_noite"):
         RW_AUDIO["bindings"]["bg ladeira_laje" + _luz_laje] = RW_AUDIO["bindings"]["bg favor_pontes_entrada"]

@@ -158,6 +158,7 @@ A página é a [rodada 12](../../rodada-12.html), com as imagens em `r12/`. Quan
 | M08 | 1A | Mesmo jeito das seis chegadas de M02, uma entrada própria por lugar |
 | M09 | 1I | Pedido literal em [votos.md](../../votos.md) |
 | J16 | 3C | [Parecer, item 5](../parecer-design-e-aprendizagem.md) |
+| J17 | 3H | [Rua da Ladeira](comunidade/final.md) e [arte](comunidade/arte/README.md) |
 | H15 | 3B | [Propostas, item 5](../../propostas.md) |
 | T06 | 2E | [Propostas](../../propostas.md), marca de rota feita, com o portal de `apps6` |
 | H14 | 2C, 3C | [R9](../../propostas-rodada-9.md) e [R10](../../propostas-rodada-10.md) |

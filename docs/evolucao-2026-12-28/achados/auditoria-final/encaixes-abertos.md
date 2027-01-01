@@ -1,12 +1,12 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **140 foram encerradas (86,42%)** e **22 continuam abertas (13,58%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **141 foram encerradas (87,04%)** e **21 continuam abertas (12,96%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 130 | 80,25% |
+| Feito | 131 | 80,86% |
 | Superado | 10 | 6,17% |
-| Parcial | 15 | 9,26% |
+| Parcial | 14 | 8,64% |
 | Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
@@ -118,7 +118,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l258"></a>258 | Artigos de Joice e Guto | Feito | 5af24bf36 e fe8e84033 corrigiram telas, favores e cenas. pagina_joice:317 conserva a autoria do desenho. Inglês 14. |
 | <a id="l260"></a>260 | Encontro da cor à noite | Feito | As duas repetições da linha 260 passaram e B 103 aprovou pagina_joice. Sem nova falha documentada que exigisse capturar cam_ativo. |
 | <a id="l265"></a>265 | Nome do remetente do jogo | Feito | celular_home:149–150 consulta jogo_mandado_por e insere o nome. |
-| <a id="l295"></a>295 | Ladeira às 19h e documentação | Parcial | Inglês 14 cobre os textos. logic/ladeira:26–34, favores_interacao:17 e evo_ladeira:447–461 permitem rua noturna e missão dourada às 19h. Médio, alinhar a luz, corrigir comunidade/arte/README.md:33, incluir J17 em esbocos.md e conferir robo_pingo_sentado.webp. |
+| <a id="l295"></a>295 | Ladeira às 19h e documentação | Feito | O relógio da história foi preservado. A rua, a missão e o tabuleiro deixam o dourado às 19h. evo_ladeira::ultima_semana_no_limite e semanas_e_horario passaram. Conferi os quatro planos às 19h na cópia de teste. J17 está em esbocos.md e o README da arte registra o filtro e a pose sentada do Pingo, WebP íntegro de 260 × 260 fora das jogadas. |
 | <a id="l296"></a>296 | Narração antiga | Feito | fe8e84033 revisou as três narrações restantes. Os exemplos citados saíram de scene_4, scene_5, scene_9, scene_21 e do portal. Inglês 14. |
 | <a id="l297"></a>297 | Vaga legada | Feito | O único Return(rota) do portal exige confirmação. Retirados o menu antigo, seus blocos em inglês e os testes exclusivos do legado. traducao_abertura passou em 2 casos. Os 12 testes de tools.test_localizacao passaram com o identificador antigo arquivado. |
 | <a id="l298"></a>298 | Aviso de salvamento | Feito | 0f5563e05, 938470381 e d915f3bf6 adiam o aviso e testam os estados do percurso. Ver encaixes.md:371,405. |
@@ -194,7 +194,6 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
 6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
 7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
-9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
 10. **Catálogo** (178). Rever a prova do catálogo completo.
 11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
 12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
