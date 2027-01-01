@@ -253,6 +253,7 @@ init 910 python hide:
             continue
         else:
             renpy.image(bg, RwPlano(nome, original))
-        if nome == "quarto_manha_cabeceira":
-            frente = CENARIO_FRENTE[nome]
-            frente["limpo"] = RwPlano(nome, frente["limpo"])
+            # O fundo que entra com a câmera tem a mesma janela.
+            for plano in (CENARIO_FRENTE.get(nome, {}), CENARIO_PLANOS.get(nome, {})):
+                for chave in {"limpo", "atras"} & set(plano):
+                    plano[chave] = RwPlano(nome, plano[chave])

@@ -307,16 +307,17 @@ init 1 python:
         ("cineclube", "cineclube_exterior"), ("galeria", "galeria_exterior"),
         ("mercado", "mercado_exterior"), ("saude", "empresa_exterior"),
         ("instituto", "fachada_instituto"), ("torre", "torre_vertice_exterior"), ("orla", "orla"),
+        ("copa", "copa_aterro"),
     ):
         _pw_plano = _pw_lugar + "_poente"
         _pw_tarde = _pw_lugar in ("saude", "instituto", "torre", "orla")
         _pw_de = _pw_lugar + "_tarde" if _pw_tarde else _pw_lugar
         RW_AMBIENTES[_pw_plano] = dict(RW_AMBIENTES[_pw_lugar], de=_pw_de, por_hora=(), nuvem=(.98, .90, .845))
         RW_AMBIENTES_SEM[_pw_plano] = ("longe", "luzes") if _pw_tarde else RW_AMBIENTES_SEM.get(_pw_lugar, ())
-        _pw_arquivo = ("images/favores/bg/" if _pw_lugar == "orla" else "images/bg/") + _pw_arte + "_poente.webp"
+        _pw_arquivo = ("images/favores/bg/" if _pw_lugar in ("orla", "copa") else "images/bg/") + _pw_arte + "_poente.webp"
         RW_AMBIENTES_ARTE[_pw_arquivo] = (_pw_plano, False)
         _pw_bg = "favor_orla_poente" if _pw_lugar == "orla" else _pw_arte + "_poente"
-        RW_AMBIENTES_FUNDOS[_pw_bg] = (_pw_arquivo, "inteiro" if _pw_lugar == "orla" else (768, 512, 1536))
+        RW_AMBIENTES_FUNDOS[_pw_bg] = (_pw_arquivo, "inteiro" if _pw_lugar in ("orla", "copa") else (768, 512, 1536))
     # Na orla, o canal vermelho da máscara de luzes delimita a água mesmo de dia.
     RW_AMBIENTES_SEM["orla_poente"] = ("longe",)
     RW_AMBIENTES["abrigo"] = RW_AMBIENTES["copa"]
@@ -396,6 +397,11 @@ define RW_VIVOS = {
     "images/bg/sala_servidores.png": [
         ("servidores", (80, 160, 1460, 640), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375)}),
     ],
+    # A mesma arte durante o incidente (co_16b). pulso: segundos de um ciclo.
+    "sala_servidores_alerta": [
+        ("servidores", (80, 160, 1460, 640), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375)}),
+        ("alerta", (0, 0, 1600, 900), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375), "pano": (1.3, 0.2), "pulso": 2.8}),
+    ],
     "images/cidade/onibus_janela_chuva.webp": [
         ("chuva", (60, 0, 1440, 740), ("images/cidade/onibus_janela_chuva.webp", "images/movimento/vivo_onibus.webp"), {"corte": (0.0, 1.0)}),
     ],
@@ -466,6 +472,7 @@ define RW_VIVOS_FUNDOS = {
     "startup_coworking_janela_noite": "images/planos/startup_janela_noite_fundo.webp",
     "startup_terraco_noite": "images/bg/startup_terraco_noite.png",
     "sala_servidores": "images/bg/sala_servidores.png",
+    "sala_servidores_alerta": "sala_servidores_alerta",
     "cidade_onibus_janela_chuva": "images/cidade/onibus_janela_chuva.webp",
     "cidade_onibus_janela_tarde": "images/cidade/onibus_janela_tarde.webp",
     "startup_terraco_mureta": "images/planos/terraco_mureta_fundo.webp",

@@ -1,0 +1,12 @@
+# Preparar a versão 2.0.0 para publicação (sem publicar)
+
+Tudo o que pode ficar pronto antes da bateria final. Trabalhe sobre a evo/junta. Não rode suíte pesada: o processador está com os testes das outras frentes. Lint e testes Python bastam.
+
+1. **Versão.** Liste todo lugar que declara a versão atual do jogo (`game/options.rpy`, README, docs, CLAUDE.md/AGENTS.md, scripts de build, página do itch.io) e troque 1.8.2 por 2.0.0 só onde é declaração atual. Registro histórico fica como está. Commit separado, que a coordenação só junta no fecho.
+2. **Ensaio dos scripts de pacote, sem montar o pacote final:** leia `tools/build-itch.py`, `tools/build-itch-web.py`, `tools/build-windows.ps1`, `docs/itch-release.md` e o último registro de publicação no CHANGELOG. Escreva em `docs/itch-release.md` o passo a passo exato da 2.0.0 (PC completo e navegador leve), com verificação do que foi publicado e volta à versão anterior. Aponte o que falharia hoje. Limite do navegador: 1.000 arquivos e 500 MB; estime a partir das regras do script e dos arquivos do projeto.
+3. **Texto de novidades** para a página do itch.io e para o GitHub, em português simples e humano, a partir do CHANGELOG, de `D/votos.md` e do guia visual (D = `docs/evolucao-2026-12-28/`). Só o que está no jogo. Sem preço, anúncio nem doação.
+4. **Créditos e licenças.** Confira os créditos do jogo e os documentos contra o que entrou (Higgs, Stable Audio, SNAC/Maya1 se usado, fontes, músicas). As dez músicas antigas (11 arquivos) ficam e podem ser publicadas, por decisão do dono em 31/12 e 01/01. Não escreva que a licença delas foi comprovada; registre a decisão e a origem informada por ele.
+5. **README:** resolva "Game Design" x "Projeto de Jogos" só se a fonte no próprio repositório for clara; senão, me diga as duas ocorrências. README continua curto.
+6. **Aprendizados que faltam** em `docs/APRENDIZADOS.md`, uma linha cada, sem repetir os que já existem: objeto próximo que some sem transição; mapa usando imagem registrada parada; grafia do transcritor de voz; efeito posto sem olhar a cena; conteúdo que some com movimento desligado; save lendo o passo anterior; janelas de teste fora do caminho e limite de jogos; medir movimento dentro do vão da janela; medida de contorno que confundiu pássaros com sobra de pintura (lote 60). Evidência em `D/achados/auditoria-final/README.md`.
+
+Não publique, não faça push, não chame o Butler e não leia `docs/.env`. Entregue merge_ready com um commit por item e a lista do que só dá para fazer na versão final.

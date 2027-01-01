@@ -6,16 +6,14 @@
 
 **[Abrir o atlas integral do jogo](docs/catalogo/integral.html)** — apresentação offline das três rotas, mapa, NPCs, roupas, artes e mecânicas, com fontes e capturas verificadas. [Como revisar e manter](docs/catalogo/INTEGRAL-LEIA-ME.md).
 
-Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Projeto de Jogos (UFRJ).
-Você é estagiário e passa 8 semanas vivendo o ciclo de vida de um software: requisitos, especificação,
-arquitetura, codificação, testes e implantação. As escolhas mexem nas amizades, nos registros do
-notebook, nas conquistas e no final.
+Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Game Design (UFRJ).
+Você passa oito semanas em um estágio de software no Rio de Janeiro, da primeira entrevista à entrega.
+Suas escolhas mudam as amizades, o projeto e o final. Os textos estão em português brasileiro e inglês.
+As vozes opcionais são em português brasileiro.
 
-A versão declarada no código é **1.8.2**. Joice acompanha as três histórias,
-com residência, agenda, figurinos e encontros opcionais. O campus oferece aulas
-interativas. Suas anotações podem acompanhar decisões reais no projeto. Cidade,
-favores, oficinas dos produtos e notebook fazem parte da jornada. No epílogo,
-você pode rever o estágio no quarto e escolher entre encerrar o dia e tentar outra vaga.
+A versão declarada no código é **1.8.2**. Joice acompanha as três histórias.
+Entre um compromisso e outro, você pode conversar pelo Papo, explorar a cidade e fazer favores.
+No epílogo, dá para rever o estágio no quarto e tentar outra vaga.
 
 ## Guia do jogo e blueprint
 

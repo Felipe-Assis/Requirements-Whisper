@@ -109,7 +109,7 @@ init 10 python hide:
     # Ar livre no fim da tarde.
     luzes((.975, .945, .925), 1, (33, 21, 8), .13, .4, .1, 1.8, """
         favor_praca_tarde favor_orla_tarde startup_terraco_poente cidade_calcada_centro_tarde empresa_exterior_tarde
-        favor_orla_poente empresa_exterior_poente cafe_esquina_exterior_poente
+        favor_orla_poente empresa_exterior_poente cafe_esquina_exterior_poente copa_aterro_poente copa_mesa_poente
         academia_exterior_poente bandejao_exterior_poente galeria_exterior_poente fachada_instituto_poente
     """)
     luzes((.975, .94, .92), -1, (33, 21, 8), .13, .4, .1, 1.8, """

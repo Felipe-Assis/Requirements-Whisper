@@ -8,8 +8,8 @@
 # Uso: rw_vivo(arquivo). Sem movimento, o conteúdo da cena permanece no primeiro quadro.
 init python:
     class RwVivo(renpy.Displayable):
-        nosave = ["modelos", "atraso", "falhou", "ligado", "nasceu", "folga", "acento"]
-        acento = 0.
+        nosave = ["modelos", "atraso", "falhou", "ligado", "nasceu", "folga", "acento", "fase", "visto"]
+        acento = fase = visto = 0.
         modelos = ligado = None
         falhou = chegando = vista = False
         atraso = desde = 0.0
@@ -18,6 +18,8 @@ init python:
         # O que acontece uma vez só (confete, palmeira que passa) para de ser redesenhado depois de "ate" segundos.
         ate = property(lambda self: max(e[3].get("ate", 1e9) for e in RW_VIVOS[self.arquivo]))
         nasceu = None
+        # A luz de alerta continua pulsando sob uma tela aberta. O resto para como sempre.
+        alerta_segue = False
 
         def __init__(self, arquivo, parado=None, **properties):
             super(RwVivo, self).__init__(**properties)
@@ -37,8 +39,8 @@ init python:
             return [f for efeito in RW_VIVOS[self.arquivo] for f in efeito[2]]
 
         def tem_conteudo(self):
-            # A figura do café servido pertence à xícara mesmo sem o fio de vapor.
-            return any(e[0] == "figura" for e in RW_VIVOS.get(self.arquivo, ()))
+            # A figura do café servido pertence à xícara mesmo sem o fio de vapor. O alerta aceso também é conteúdo.
+            return any(e[0] in ("figura", "alerta") for e in RW_VIVOS.get(self.arquivo, ()))
 
         def visit(self):
             mostrar = im_animacoes_ligadas() or self.tem_conteudo()
@@ -72,9 +74,19 @@ init python:
                 self.falhou = True
                 renpy.display.log.write("Movimento de %s: %r", self.arquivo, erro)
                 return base
-            if self.ligado and st < self.ate and not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
+            parou = rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA
+            if self.ligado and st < self.ate and (self.alerta_segue or not parou):
                 rw_movimento_pede(self, self.cada)
             return rv
+
+        def pulso(self, tempo, ciclo):
+            """De 0 a 1 e de volta, sem canto. Sem movimento, a luz fica acesa num ponto só."""
+            if tempo is None:
+                return .75
+            # Um quadro atrasado ou uma pausa não adianta a luz de uma vez: ela nunca dá um salto.
+            agora = renpy.display.core.get_time()
+            self.fase, self.visto = self.fase + min(.08, agora - self.visto), agora
+            return .5 - .5 * math.cos(2 * math.pi * self.fase / ciclo)
 
         def poe(self, rv, escala, tempo):
             """As medidas dos efeitos são pixels dos esboços, 1600x900."""
@@ -87,12 +99,14 @@ init python:
                         modelo.texture(Image(figura))
                     modelo.uniform("u_rw_onde", tuple(float(n) for n in onde))
                     for chave, valor in valores.items():
-                        if chave not in ("ate", "gestos", "bonde"):
+                        if chave not in ("ate", "gestos", "bonde", "pulso"):
                             modelo.uniform("u_rw_" + chave, valor)
                     self.modelos.append((modelo, int(x), int(y), int(w), int(h), valores))
             for i, (modelo, x, y, w, h, valores) in enumerate(self.modelos):
-                if tempo is None and RW_VIVOS[self.arquivo][i][0] != "figura":
+                if tempo is None and RW_VIVOS[self.arquivo][i][0] not in ("figura", "alerta"):
                     continue
+                if "pulso" in valores:
+                    modelo.uniform("u_rw_gesto", (self.pulso(tempo, valores["pulso"]), 0.))
                 if "gestos" in valores:
                     modelo.uniform("u_rw_gesto", tuple(rw_gesto_desde(g, self.nasceu) for g in valores["gestos"]))
                 if "bonde" in valores:
@@ -387,6 +401,31 @@ init python:
             on *= smoothstep(0.0, 0.4, u_rw_desde - 0.4 - longe * 2.2 - 0.5 * step(0.5, n.x));
             c = mix(c * (0.25 + on * 1.15), vec3(1.0, 0.62, 0.14) * (0.35 + on * 0.9), dela);
             gl_FragColor = vec4(c, 1.0) * m;""",
+        # O incidente (co_16b): parte dos LEDs fica vermelha, e a luz bate nos racks e no piso. gesto.x = pulso;
+        # pano = quanto o vermelho soma e quanto a sala escurece. O desenho continua por baixo, e os outros LEDs, piscando.
+        "alerta": """
+            vec2 n = p / vec2(1600.0, 900.0);
+            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
+            float m = texture2D(tex1, n).b, pulso = u_rw_gesto.x;
+            // Grupos do tamanho de um equipamento, para não partir um LED em duas cores.
+            float vermelho = m * step(rw_grao(floor((p + vec2(20.0, 60.0)) / vec2(70.0, 72.0))), 0.45);
+            // Ficam como estão o equipamento antigo, âmbar, e os cabos do alto, que a máscara também marca.
+            vermelho *= 1.0 - step(0.148, n.x) * step(n.x, 0.212);
+            vermelho *= 1.0 - step(520.0, p.x) * step(p.x, 1095.0) * step(p.y, 315.0);
+            float esq = 1.0 - smoothstep(560.0, 690.0, p.x), dir = smoothstep(930.0, 1060.0, p.x);
+            float perto = abs(n.x - 0.5) * 2.0;
+            float rack = (esq + 0.62 * dir) * smoothstep(40.0, 330.0, p.y + perto * 260.0) * (0.45 + 0.55 * perto);
+            // O piso começa no pé dos racks; a mesa e a cadeira ficam de fora.
+            float chao = smoothstep(557.0, 640.0, p.y) * smoothstep(0.0, 70.0, p.x - 651.0 + (p.y - 557.0) * 1.24)
+                * (1.0 - smoothstep(1000.0, 1100.0, p.x));
+            float faixa = exp(-pow((p.x - 651.0 + (p.y - 557.0) * 0.62) / (90.0 + (p.y - 557.0) * 0.45), 2.0));
+            float luz = rack * (1.0 - chao) + chao * (0.22 + 0.50 * faixa);
+            float claro = dot(c, vec3(0.30, 0.59, 0.11));
+            vec3 soma = vec3(0.62, 0.085, 0.06) * luz * (0.10 + claro) * (0.10 + 0.90 * pulso) * u_rw_pano.x;
+            vec3 led = vec3(1.0, 0.17, 0.12) * (0.42 + 0.58 * pulso);
+            // Onde o vermelho bate, o azul recua: sem isto a parede clara ficaria rosa.
+            float escuro = min(0.6, u_rw_pano.y + 0.34 * luz * pulso * u_rw_pano.x) * (1.0 - m);
+            gl_FragColor = vec4(mix(soma, led, vermelho), mix(escuro, 1.0, vermelho));""",
         # Ônibus parado na chuva: quem anda é a água no vidro. O passageiro, o banco e o caixilho ficam de fora.
         "chuva": """
             vec2 n = p / vec2(1600.0, 900.0);

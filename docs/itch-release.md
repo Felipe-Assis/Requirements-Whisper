@@ -92,39 +92,82 @@ Conferência final: `docker ps -a` e `docker image ls` responderam; nenhum recur
 
 ## Repetir a publicação
 
+### Ensaio da 2.0.0 em 01/01/2027
+
+Base `b7fe643f`, sem gerar pacotes nem consultar a loja. A última publicação registrada no [histórico](../CHANGELOG.md) é a web 1.8.2. Os testes de dezembro na versão leve ficaram locais.
+
+- **Navegador** — estimativa de 650 arquivos e 450 MB extraídos. O [ensaio de 31/12](evolucao-2026-12-28/achados/implementacao/entregas/4d/relatorio.md) mediu 661 arquivos e 433 MB, com 153,8 MB no `game.zip`. Desde então saíram 15 efeitos externos. As imagens e os roteiros mudaram, e as vozes dentro do ZIP passaram de 144 para 301. A diferença estimada é de 16 MB, contando WebP das imagens alteradas, som e texto comprimido. O tamanho dos compilados e a divisão das imagens dependem da montagem final.
+- **Contagem** — até 500 imagens externas entre as maiores após a conversão, sujeitas às exclusões de [progressive_download.txt](../progressive_download.txt), mais 165 áudios externos e cerca de 26 arquivos do motor e da página, incluindo `game.zip`. As vozes vão dentro dele para a primeira fala tocar de imediato. Entram os grupos `cena` e `fora-do-higgs`, a mensagem da Vó e os arquivos `papo_*.ogg`. O computador leva as 838 gravações disponíveis nesta revisão.
+- **O que falharia hoje** — nesta máquina, `python` abre o 3.10.5 sem `soundfile` e sem `hashlib.file_digest`. A web pararia antes da montagem e o desktop na geração do SHA-256. Use os interpretadores abaixo. Há ainda cinco entradas de `voz_cena.json` sem OGG nesta revisão. O montador não acusa essa falta. Conferir com a frente de voz as ligações `lig_lorena_02`, `lig_davi_06`, `lig_edson_02` e as apresentações `co_05_entrevista_f91460a2` e `scene_2_escritorio_07531bbe` antes do fecho.
+
+### Trocar a versão para 2.0.0
+
+1. Na revisão conjunta aprovada, integrar o commit de versão. Conferir `config.version` em `game/options.rpy`, README, BASE-DO-PROJETO, AGENTS, CLAUDE, [guia](README.md) e [jogo atual](jogo-atual.md). Manter o diretório de saves. Regenerar o guia visual com a captura final, que exporta a versão para `tools/guia/mundo.json`. A fonte de iOS em `tools/ios-itch-source.py` continua presa ao download antigo até haver novo arquivo Windows publicado e verificado.
+2. Conferir o resultado da bateria final, os [créditos](itch/creditos.md) e a lista de arquivos de voz. Usar a raiz de um checkout limpo. Os montadores usam os arquivos rastreados no disco, inclusive mudanças locais. Guardar o SHA de `git rev-parse HEAD` com os recibos.
+3. Em PowerShell, gerar os três pacotes completos e a edição leve em uma pasta nova. Os dois scripts isolam o projeto e os saves no X:, fazem lint e recusam conteúdo indevido. O script alternativo `tools/build-windows.ps1` só gera Windows e roda o motor na pasta de origem. Usá-lo apenas em cópia isolada, fora deste fluxo.
+
 ```powershell
-X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/2.0.0
-C:\Python312\python.exe tools/build-itch.py --output X:/Releases/Requirements-Whisper/2.0.0
-C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/2.0.0 --channel web
+$pc = 'C:/Python312/python.exe'
+$web = 'X:/audio-local/repos/chatterbox/.venv/Scripts/python.exe'
+$sdk = 'C:/Program Files (x86)/renpy-8.5.3-sdk'
+$fila = 'X:/dev-tmp/requirements-whisper/evolucao/vez.sh'
+$raiz = 'X:/Releases/Requirements-Whisper'
+$destino = "$raiz/2.0.0"
+if (Test-Path $destino) { throw 'Use uma pasta nova para este candidato' }
+if (!(Test-Path "$sdk/web/hash.txt")) { throw 'Falta o complemento web do SDK' }
+if ((Get-Content "$sdk/web/hash.txt") -ne (Get-Content "$sdk/launcher/game/web_hash.txt")) { throw 'SDK e web diferentes' }
+& $web -B -c "import PIL, soundfile as sf; print(PIL.__version__, sf.__version__)"
+if ($LASTEXITCODE) { throw 'Confira Pillow e soundfile 0.13 ou superior' }
+bash $fila $pc tools/build-itch.py --sdk $sdk --output $destino
+if ($LASTEXITCODE) { throw 'Falha no desktop' }
+bash $fila $web tools/build-itch-web.py --sdk $sdk --output $destino
+if ($LASTEXITCODE) { throw 'Falha na web' }
 ```
 
-O pacote web é a versão leve. Requer Pillow e soundfile 0.13 ou mais novo; o Python do Chatterbox já tem os dois. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais ficam intactos: numa cópia temporária, as imagens viram WebP de qualidade 64 e os WAV viram Vorbis, sem mudar de nome. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
+A web usa Pillow e soundfile (aqui, 12.3.0 e 0.14.0). Sem o complemento instalado, o montador tentaria baixá-lo. Na cópia, converte imagens elegíveis para WebP de qualidade 64 e WAV para Vorbis quando ficam menores, mantendo os nomes. Conservar o `.media.json` para comparar originais em builds futuros.
 
-Os pacotes de computador são a versão completa. Saem dos mesmos originais, sem compressão.
+4. Exigir quatro linhas `VERIFIED` e conferir os quatro SHA-256. A linha `HTML5 limits` deve indicar até **1.000 arquivos, 500.000.000 bytes extraídos e 200.000.000 bytes por arquivo**, inclusive `game.zip`. O aviso começa em 90%. Se ultrapassar, parar antes do envio. Conferir os dois ZIPs da web, inclusive créditos, fontes e vozes dentro de `game.zip`. O HTML deve estar na raiz como `index.html`.
 
-Para desktop, execute `tools/build-itch.py --output <pasta-no-X>` e o uploader sem `--channel`. Ele confere os SHA256 antes de enviar. Linux é extraído numa pasta isolada e enviado com `--fix-permissions`, para que o itch.io receba o jogo instalável; os ZIPs de Windows e macOS são enviados diretamente. A API key é lida do `.env` local e passada ao Butler pelo ambiente. `--status-only --channel web` permite conferir um canal sem novo envio.
+```powershell
+foreach ($fim in 'win.zip','linux.tar.bz2','mac.zip','web.zip') {
+    $arq = "$destino/TheRequirementsWhisperer-2.0.0-$fim"
+    $hash = (Get-FileHash -LiteralPath $arq -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($hash -ne ((Get-Content "$arq.sha256" -ErrorAction Stop) -split '\s+')[0]) { throw $arq }
+}
+```
 
-No editor do itch.io, selecione HTML, marque o arquivo do canal web como jogável, habilite tela cheia e publique a página. As configurações da página exigem uma sessão autenticada no site; a API de envio não altera sua visibilidade.
+5. Testar as cópias extraídas de computador sem internet, inclusive os executáveis e a permissão de execução no Linux. Servir o conteúdo do ZIP web por HTTP local. Com cache vazio e depois com rede lenta, conferir abertura, toque, tela cheia, texto maior, movimento desligado, salvar e carregar, português e inglês. Ouvir a primeira fala das entrevistas da Saúde e da Startup e da ligação do incidente no Corporativo, a Vó, Claire e o Papo. Conferir o som de viagem e a tela Sobre nas duas edições. Registrar sistemas e aparelhos efetivamente testados.
 
-## Trocar a versão para 2.0.0
+### Envio e conferência após autorização
 
-Só na publicação, num commit só. O nome da janela, o menu, a tela Sobre e o nome dos arquivos leem `config.version` e mudam sozinhos.
+Antes de alterar qualquer canal, guardar a descrição, as opções da página e os números de upload, build e versão em uso. Conferir os pacotes de volta e seus SHA-256. O comando de consulta também exige a credencial local do responsável pela publicação. Não registrar a chave.
 
-| Onde | O que mudar |
-|---|---|
-| `game/options.rpy`, `config.version` | `1.8.2` para `2.0.0` |
-| `AGENTS.md` e `CLAUDE.md`, seção "O jogo" | versão declarada |
-| `README.md`, "A versão declarada no código" e os dois comandos de pacote | versão, pasta de saída e soundfile no pacote web |
-| `BASE-DO-PROJETO.md` | versão declarada, que ainda diz 1.8.1-epilogo |
-| `docs/README.md` e `docs/jogo-atual.md`, primeiro parágrafo | versão descrita |
-| `CHANGELOG.md` | entrada nova. As antigas ficam |
-| `docs/itch/publicacao.json` e `docs/itch/pacotes.json` | gravar depois do envio, com os arquivos e SHA256 novos |
-| `docs/guia/` e `docs/catalogo/` | gerar de novo pelas ferramentas; `tools/guia/mundo.json` guarda a versão lida do jogo |
-| `tools/ios-itch-source.py` | `VERSION`, os dois SHA256 de `EXPECTED` e o número do arquivo no itch.io, só depois do envio do Windows e se houver pacote iOS |
+```powershell
+$jogo = 'Felipe-Assis/requirement-whisper'
+$canais = @('--channel','windows','--channel','linux','--channel','osx','--channel','web')
+& $pc tools/upload-itch.py $jogo --packages $destino @canais --status-only
+```
 
-Não mudam: `config.save_directory`, `docs/ios-build.md` e os textos de divulgação antigos, que contam o que já foi publicado. Nenhum teste compara o número da versão, e o projeto não usa `script_version`.
+Após conferir a consulta, enviar uma vez. O uploader valida os hashes, extrai o Linux e aplica `--fix-permissions`. Sem canais explícitos, enviaria só o desktop.
 
-Antes de enviar, resolva a lista do começo de [creditos.md](itch/creditos.md) e use os textos de [descricao.html](itch/descricao.html) e [novidades-2.0.0.md](itch/novidades-2.0.0.md).
+```powershell
+& $pc tools/upload-itch.py $jogo --packages $destino @canais
+```
+
+Se um envio falhar, consultar o estado antes de repetir e selecionar só o canal pendente. Repetir a consulta após o processamento. Confirmar 2.0.0 e os novos builds nos quatro canais. No editor, manter HTML, canal web jogável e tela cheia. Aplicar [descrição](itch/descricao.html), [novidades e rótulos](itch/novidades-2.0.0.md) e créditos. O envio dos arquivos não atualiza a página.
+
+Abrir a [página pública](https://felipe-assis.itch.io/requirement-whisper) sem login. Conferir descrição e créditos, **Run game**, versão em Sobre, carregamento do iframe, áudio e uma partida salva. Conferir os três downloads e abrir as cópias baixadas. Registrar SHA do código, arquivos, tamanhos e hashes locais em [pacotes.json](itch/pacotes.json), uploads, builds e verificação pública em [publicacao.json](itch/publicacao.json) e a operação no histórico.
+
+### Voltar à edição anterior
+
+Se a publicação falhar, identificar os canais alterados. Para o estado documentado em dezembro, a web era **1.8.2** (build `2799316`) e Windows, Linux e macOS eram **1.8.1-epilogo** (builds `2466912`, `2466922` e `2466929`). Se a consulta anterior mostrar outras versões, usar os respectivos arquivos verificados. Para voltar os quatro canais ao estado de dezembro, executar cada linha separadamente e conferir o resultado. Para voltar só um, indicar apenas seu `--channel`.
+
+```powershell
+& $pc tools/upload-itch.py $jogo --packages "$raiz/1.8.2" --channel web
+& $pc tools/upload-itch.py $jogo --packages "$raiz/1.8.1-epilogo" --channel windows --channel linux --channel osx
+```
+
+O reenvio pode criar novos números de build. Restaurar a descrição e as opções guardadas, repetir a consulta e a conferência sem login, registrar o motivo e os builds resultantes. Preservar os arquivos das duas edições e os saves.
 
 ## Arte de divulgação
 
