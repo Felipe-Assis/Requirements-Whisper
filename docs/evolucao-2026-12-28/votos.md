@@ -973,3 +973,13 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > [captura do guia de uso cobrindo o alto do celular]
 
 **Feito na 2.0.1.** O guia fica ao lado do celular e à direita da coluna do notebook. "Guardar o celular" desceu para não cobrir o relógio.
+
+## Publicar a 2.0.1 e capa nova do itch.io, 01/01/2027
+
+> Ok, pode seguir par ao fix 2.0.1
+
+**Autorizado.** Publicar quando testes e revisão passarem.
+
+> Gere uma cover imagem nova (pode ser com a Joice mas deve remeter a cidade, alguns elementos presentes, etc). Talvez só manter algo parecido e trocar a pose da Joice, já ficaria bom
+
+**Em andamento** na frente `evo/capa-itch` (Astra 6.3): mesma família da capa atual, Joice em pose nova, mais cidade e objetos do jogo. Duas opções, com e sem a Emily.
