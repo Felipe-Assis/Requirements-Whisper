@@ -912,3 +912,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Lembrando-se dos planos ja passados e aprovados para nao se perder ou haver regressao
 
 **Em andamento.** O limite de dois testes saiu. Duas frentes conferem cada item aprovado contra a versão conjunta: uma na história, nas mecânicas e nas telas; outra nas cenas, no movimento, na luz e no som.
+
+## Página antes e depois, e a sala dos servidores, 01/01/2027
+
+> evolucao-2026-12-28/antes-e-depois.html das telas e cenarios ficou bom. A sala de servidores aparece na cena do hack / invasor? poderia ter luzes vermelhas piscando nesse caso para adicionar algum drama. veja se faz sentido.
+
+**Página aprovada. Luz de alerta em andamento** (frente `evo/alerta`, pedido em `achados/auditoria-final/pedidos/alerta.md`). A sala só aparecia num quadro do minijogo do incidente, sem sinal de alerta. Entra um plano curto da sala vazia com a luz vermelha pulsando devagar, e o quadro do minijogo acompanha: alerta com o invasor dentro, normal quando a porta fecha.
