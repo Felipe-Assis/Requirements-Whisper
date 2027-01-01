@@ -124,3 +124,5 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 3h20 | Chegada à ladeira: a câmera descobre rabiscos brancos parecidos com letras atrás do muro. Vi no filme; as revisões não pegaram | com `evo/ar-ladeira`, que também regrava os filmes |
 | 01/01, 3h20 | Crédito do Stable Audio completo: “Powered by Stability AI” na tela Sobre e aviso em `NOTICE.txt` (`3eaad352`) | lote 35 |
 | 01/01, 3h20 | Página de antes e depois em montagem (`antes-e-depois.html`, gerador em `EVO/pagina/monta.py`) | espera os filmes finais da ladeira e as fotos da luz nas pessoas |
+| 01/01, 3h35 | As 13 trocas das escolhas entraram (`4195184e` em `ed5f538b`): 2 com o texto do Astra e 11 com redação da frente, todas lidas pela coordenação ([relatório](escolhas/relatorio-final.md)) | na conjunta; `evo_quadro`, `convivencia`, `presenca_elenco` e `cenas_cafes` passaram na frente |
+| 01/01, 3h35 | Revisões independentes de [lugares abertos](pedidos/rev-abertos.md) e [luz nas pessoas](pedidos/rev-luz-gente.md) começaram antes do fim dos testes das frentes; [guia visual final](pedidos/guia-final.md) em preparação | em andamento |
