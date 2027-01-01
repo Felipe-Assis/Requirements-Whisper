@@ -47,3 +47,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 31/12, 22h49 | Planos que deslizam 3 segundos e param: mesa do quarto à noite (13 cenas), cabeceira, ônibus à noite, ponto de manhã, palco da mostra, oficina do Pontes | com `evo/acabamento` e `evo/abertos` |
 | 31/12, 22h46 | Túnel da Startup volta com luz laranja às 14h20 | com `evo/costura-cena`, antes de juntar |
 | 31/12, 22h48 | `audio_reacoes` falhou no lote 22 e passou três vezes seguidas sozinho: falha de tempo com o computador cheio | acompanhar no lote final |
+| 31/12, 22h57 | **Correção de dois números acima.** 1.210 falas é o que falta conferir na luz, não defeito: inclui planos de dia com luz neutra. Nas 140 falas da clínica falta a camada de sombra, mas no balcão os pés ficam fora da tela. O painel da recepção hoje depende do fundo sem nome; dar o nome sem trocar a condição apagaria a TV e o botão | avisado às duas frentes |
