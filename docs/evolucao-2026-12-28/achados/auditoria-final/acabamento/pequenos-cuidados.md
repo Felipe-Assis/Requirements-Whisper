@@ -1,0 +1,46 @@
+# Interiores
+
+- Quarto — sopro.
+- Casarão — rajada, janela.
+- Consultório — sopro.
+- Bandejão — rajada, janela.
+- Instituto — rajada, janela, sopro.
+- Cozinha — janela, vapor, rajada.
+- Central — rajada, janela.
+- Compasso — reflexo, lâmpada, janela.
+- Arquivo — rajada.
+- Reunião na torre — rajada.
+- Reunião no casarão — sopro, rajada.
+- Reunião — sopro.
+- Demo Day — rajada.
+- Campus — janela, rajada, lâmpada.
+- Servidores — carga.
+- Café da esquina — rajada, janela.
+- Laboratório — janela, rajada, lâmpada.
+- Abrigo — rajada, janela.
+- Café da torre — rajada, janela.
+- Copa do casarão — rajada.
+- Copa da torre — vapor.
+- Café da empresa — rajada, janela.
+- Café do casarão — rajada, janela.
+- Refeitório — rajada, janela.
+- Refeitório da torre — rajada, janela.
+- Recepção — rajada, janela.
+- Ônibus — rajada, reflexo.
+- Elevador — reflexo.
+- Pontes — rajada, janela.
+- Ateliê — sopro, rajada, janela.
+- Biblioteca — rajada, janela.
+- Escada do casarão — rajada.
+- Plataforma — reflexo.
+- Vagão — reflexo.
+- Prédio — rajada.
+- Academia — rajada, janela.
+- Cinema — lâmpada, rajada, janela.
+- Galeria — rajada, janela, reflexo.
+- República — rajada, janela.
+- Padaria — rajada, janela.
+- Casa da Joice — sopro, chama, reflexo.
+- Mostra — rajada.
+- Atendimento — rajada, janela.
+- Torre — rajada, janela.
