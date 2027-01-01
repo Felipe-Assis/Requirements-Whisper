@@ -22,10 +22,17 @@ minha_vez() {
   done
   return 0
 }
+# O arquivo .limite diz quantos jogos podem rodar ao mesmo tempo enquanto a pessoa usa o computador. Sem ele, valem só as vagas.
+cabe() {
+  local m="" q x n=" " c=0; { read -r m < "${R%/*}/.limite"; } 2>/dev/null; [ -z "$m" ] && return 0
+  for q in "$R"/*/pid; do vivo "$q" || continue; x=""; { read -r x < "$q"; } 2>/dev/null
+    [[ $n == *" $x "* ]] || { n="$n$x "; c=$((c+1)); }; done
+  [ $c -lt "$m" ]
+}
 while [ -z "$v" ]; do
   # uma vez por minuto: tira da fila quem não volta há 4 minutos
   [ $SECONDS -ge $limpa ] && { limpa=$((SECONDS+60)); find "$F" -type f -mmin +4 -delete 2>/dev/null; }
-  if minha_vez; then for i in "${V[@]}"; do
+  if cabe && minha_vez; then for i in "${V[@]}"; do
     p="$R/$i"
     if [ ! -d "$p" ] && mkdir "$p" 2>/dev/null; then echo $$ > "$p/pid"; v="$p"; break; fi
     # vaga largada por queda de luz ou processo morto há mais de 20 minutos
@@ -38,4 +45,5 @@ done
 [ -n "$b" ] && rm -f "$b"; b=""
 echo "vaga ${v##*/} depois de $((SECONDS-t0)) s" >&2
 # Jogo de teste abre no Desktop 1, fora da tela de quem usa o computador (lanca.py; RW_TELA=0 desliga).
-case "$2" in *renpy.py) p=$1; shift; "$p" X:/dev-tmp/requirements-whisper/evolucao/lanca.py "$@";; *) "$@";; esac
+a=(); for x in "$@"; do case "$x" in *renpy.py) a+=(X:/dev-tmp/requirements-whisper/evolucao/lanca.py);; esac; a+=("$x"); done
+"${a[@]}"

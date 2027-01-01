@@ -46,6 +46,10 @@ def vigia(indice):
 if __name__ == "__main__":
     sys.argv = sys.argv[1:]
     sys.path[0] = os.path.dirname(os.path.abspath(sys.argv[0]))
+    if sys.platform == "win32":
+        # Abaixo do normal: o que a pessoa estiver usando passa na frente.
+        import ctypes
+        ctypes.WinDLL("kernel32").SetPriorityClass(ctypes.c_void_p(-1), 0x4000)
     tela = os.environ.get("RW_TELA", "1")
     if tela != "0":
         os.environ.setdefault("SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN", "1")

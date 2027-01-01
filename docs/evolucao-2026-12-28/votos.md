@@ -898,3 +898,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Ser aque nao da pra abrir as telas do jogo de teste aqui nessa view do windows em vez na outra onde estou jogando? [Image #11] Desktop 1. pq as jenals aparecendo toda hora me atrapalham
 
 **Feito.** Todo jogo de teste passa pelo `vez.sh`, que abre a janela no Desktop 1 sem tomar o foco (`achados/implementacao/ferramentas/lanca.py`).
+
+> Talvez limitar a qtd de testes enquanto eu jogo, pois esta com 100% cpu
+
+> Me parece q ainda esta abrindo novas janelas em desktop 2 ao inves de desktop 1, se pudesse ja abrir sem foco e minimizado tbm....
+
+**Feito.** No máximo dois jogos de teste ao mesmo tempo, com prioridade baixa (arquivo `.limite`, lido pelo `vez.sh`). A troca de Desktop agora vale também quando o comando tem `timeout` na frente. Minimizado não: a janela fora do Desktop em uso já não aparece, e um jogo minimizado pode parar de desenhar e falhar no teste.
