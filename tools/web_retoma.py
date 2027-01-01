@@ -1,4 +1,4 @@
-"""Faz o carregador web retomar o game.zip quando a conexão cai.
+"""Ajusta a página do pacote web: retoma o game.zip quando a conexão cai e amplia o smartphone do jogo em pé.
 
 O renpy-pre.js do SDK 8.5.3 desiste na primeira falha de rede, e o arquivo tem mais de 170 MB.
 Uso avulso: python tools/web_retoma.py <pacote-web.zip> <pacote-novo.zip>
@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import zipfile
 
+CELULAR_PE = Path(__file__).with_name('web_celular_pe.js')
 INICIO = '    async function loadGameZip() {\n'
 FIM = '    function runLoadGameZip() {\n'
 CARREGADOR = '''    async function loadGameZip() {
@@ -88,7 +89,7 @@ def corrige_pacote(origem, destino):
         for item in entrada.infolist():
             dados = entrada.read(item)
             if item.filename == 'renpy-pre.js':
-                dados = troca_carregador(dados.decode('utf-8')).encode('utf-8')
+                dados = (troca_carregador(dados.decode('utf-8')) + CELULAR_PE.read_text(encoding='utf-8')).encode('utf-8')
             saida.writestr(item, dados)
 
 

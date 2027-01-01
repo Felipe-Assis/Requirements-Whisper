@@ -497,6 +497,8 @@ screen celular_inicio():
         key "game_menu" action SetScreenVariable("folha", None)
     else:
         key "game_menu" action [Function(cel_ver_novidades), Return("guardar")]
+        # Em pé, o botão de guardar é da página (logic/celular_pe.rpy).
+        key "celular_guardar" action [Function(cel_ver_novidades), Return("guardar")]
 
     use celular_corpo(centro=(445 if arr else 0.5)):
         text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 54 bold True pos (30, 10) outlines [(2, "#00000060", 0, 2)] id "celular_hora"

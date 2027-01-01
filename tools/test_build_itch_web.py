@@ -146,6 +146,24 @@ class WebPackageTest(unittest.TestCase):
             build.compact_image(path)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_page_script_keeps_the_resume_and_adds_the_phone_view(self):
+        from web_retoma import CARREGADOR, FIM, INICIO
+        with tempfile.TemporaryDirectory() as directory:
+            old, new = Path(directory) / 'web.zip', Path(directory) / 'novo.zip'
+            with zipfile.ZipFile(old, 'w') as archive:
+                archive.writestr('renpy-pre.js', 'antes();\n' + INICIO + '    velho\n    }\n\n' + FIM + '    }\n')
+                archive.writestr('game.zip', b'jogo')
+            build.corrige_pacote(old, new)
+            with zipfile.ZipFile(new) as archive:
+                page = archive.read('renpy-pre.js').decode('utf-8')
+                self.assertEqual(archive.read('game.zip'), b'jogo')
+            self.assertNotIn('velho', page)
+            self.assertEqual(page.count(CARREGADOR), 1)
+            self.assertEqual(page.count('window.celularPe = function'), 1)
+            # O jogo procura a função pelo nome.
+            game = (Path(build.__file__).parents[1] / 'game/logic/celular_pe.rpy').read_text(encoding='utf-8')
+            self.assertIn('window.celularPe && celularPe(', game)
+
 
 class SoundTest(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec('soundfile'), 'Precisa do soundfile; veja docs/itch-release.md.')
