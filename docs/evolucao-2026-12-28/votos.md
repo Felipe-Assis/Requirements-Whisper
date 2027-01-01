@@ -1047,3 +1047,13 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > E eu acho q tinha um problema com a xicara no quarto do jogador e em uma composicao com o Jorge e a Valeria quando o Jorge parecia segurar a xicara com os braços cruzados e apenas 1 dedo
 
 **status:** confirmado nos dois lugares. `co_legado/serious.png` prende a caneca com um dedo; a caneca do quarto à noite é um ícone chapado, sem sombra. Em conserto na frente `canecas`, com varredura de mãos e objetos em todas as poses. A 2.0.3 espera por isso.
+
+## 01/01/2027, 21h · espaço em disco
+
+> A parte de audio, por exemplo, imagino q tenha vozes q ja foram reprovadas e nao fazem mais sentido manter, nao? Obviamente manter as vozes atualmente usadas. e eu acabei usando apenas o Higgs v3, acho q pode se dispor dos demais modelos, etc
+
+> E releases antigas do jogo e outros apps tambem
+
+> E continua com a liberacao de espaço removendo residuos, coisas q nao vao mais serem usadas, etc. Mas cuidado para guardar o q de fato por importante par a geracao das falas (com base nos arquivos atuais). […] E mesma coisa para uma enxurrada de prints para validacao e testes e build de teste, etc.
+
+**status:** autorizado e em andamento. Fica tudo o que gera as falas atuais (Higgs, Maya1 da Claire, referências, receitas, lotes e gravações publicadas). Saem modelos sem uso, vozes reprovadas, capturas, filmes e cópias de teste.
