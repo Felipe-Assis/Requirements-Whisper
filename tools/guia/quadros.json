@@ -2049,7 +2049,6 @@
   "quem": null,
   "fala": "A senha só muda depois de confirmar a identidade. Que caminho a central usa?",
   "cena": {
-   "co_dev": "serious",
    "bg": "central_atendimento_baia",
    "cenario_meio": "",
    "co_supervisora": "thinking"
