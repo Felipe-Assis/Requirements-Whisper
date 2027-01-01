@@ -2,6 +2,8 @@
 
 Lista para outra frente: nada daqui foi aplicado. Linhas conferidas na `evo/perguntas` já junta com a `evo/junta` de 31/12. Foram lidas as cenas opcionais de `game/story` (convivência, encontros, caminho, celular da Joice, favores, jogos, ligações, almoços e cafés).
 
+**Onde a tabela "Menus que não entraram no diff" de `evolucao/rev-perguntas/relatorio.md` traz outra frase, prefira a de lá:** ela mantém a resposta de hoje sem regravar e respeita a regra de não dar desenho a quem joga.
+
 "Cabe" quer dizer que a resposta de hoje continua servindo. Onde não cabe, a resposta nova vai junto, no jeito de quem fala.
 
 **O grosso está em `intermissoes/convivencia.rpy`.** A pessoa conta uma coisa concreta e quem joga responde com pergunta de ficha ("você prefere", "você costuma", "você consegue"). O conserto é reagir ao que ela acabou de contar.
@@ -84,9 +86,9 @@ Lista para outra frente: nada daqui foi aplicado. Linhas conferidas na `evo/perg
 | `…:72` | Como foi sair da sala de aula para a tecnologia, Lorena? | Lorena, você corrigia redação e agora corrige a gente? | Cabe |
 | `…:81` | Qual app de banco mais irrita vocês? | O do meu banco me deslogou no caixa do mercado | Cabe |
 | `rota_startup/st_10_almoco.rpy:98` | O que você aprendeu no atendimento do banco? | Aposto que no banco ligavam para xingar botão | Cabe |
-| `rota_corporativo/co_07_cafe.rpy:50` | Caio, por que você escolheu trabalhar com legado? | Caio, e você caiu no legado de propósito? | Cabe |
+| `rota_corporativo/co_07_cafe.rpy:50` | Kauã, por que você escolheu trabalhar com legado? | Kauã, e você caiu no legado de propósito? | Cabe |
 | `…:59` | Qual o código mais estranho que vocês já viram aqui? | Tem coisa mais estranha que isso aí dentro? | Cabe |
-| `…:91` | Caio, o que você trocaria primeiro, se pudesse? | Caio, se te dessem a chave, o que caía primeiro? | Cabe |
+| `…:91` | Kauã, o que você trocaria primeiro, se pudesse? | Kauã, se te dessem a chave, o que caía primeiro? | Cabe |
 | `…:97` | Jorge, o que você nunca deixaria mudar sem teste? | Jorge, e no que ninguém encosta sem teste? | Cabe |
 | `rota_corporativo/co_10_almoco.rpy:89` | como você saiu da central para a TI? | você atendia telefone? E veio parar aqui em cima? | Cabe |
 | `…:96` | o que você estuda fora do trabalho? | você olha gráfico até no almoço? | Cabe |
