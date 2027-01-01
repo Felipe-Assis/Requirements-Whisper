@@ -1,0 +1,260 @@
+suite	classe	origem	critério	escopo
+abertura_joice	comportamento	game/tests/abertura_joice.rpy:7	anexo_acompanha_mensagem_e_some, luz_do_quarto_acompanha_relogio	lista
+amizade_laco	comportamento	game/tests/amizade_laco.rpy:30	fracao_sem_fabricar_dez, primeiro_dez_uma_vez_no_mesmo_aviso, save_antigo_em_dez_sem_retroativo	lista
+audio_cenarios	comportamento	game/tests/audio_cenarios.rpy:9	identidade_dinamica, homenagem_e_recuperacao, cinema_saida_e_load	lista
+audio_direction	comportamento	game/tests/audio_direction.rpy:16	porta_luz_preserva_incidente_e_reduz_na_ajuda, foco_com_identidade_da_rota, homenagem_faz_silencio_e_volta_ao_bolo	lista
+audio_favor_piloto	comportamento	game/tests/audio_favor_piloto.rpy:2	candidata_e_acervo_no_mixer_real	lista
+audio_favores	comportamento	game/tests/audio_local.rpy:681	percursos_com_audio	lista
+audio_favores_entrega	comportamento	game/tests/audio_favores_entrega.rpy:2	familia_instalada_e_encontrada	lista
+audio_favores_percursos	comportamento	game/tests/audio_favores.rpy:40	primeira_etapa_real	lista
+audio_local	comportamento	game/tests/audio_local.rpy:17	ambiente_e_redraw, todo_plano_tem_som_de_sala, legado_nao_reenfileira_durante_fade	lista
+audio_reacoes	comportamento	game/tests/audio_local.rpy:292	gesto_pelo_sentido_alterna_takes_e_ignora_mensagem, variantes_nao_ouvidas_ficam_desligadas_por_padrao, foco_e_documento_ficam_em_silencio	lista
+audio_saidas	comportamento	game/tests/audio_saidas.rpy:23	reacao_no_mixer, botoes_das_preferencias, interior_para_rua	lista
+avaliacao_projeto	comportamento	game/tests/avaliacao_projeto.rpy:16	save_antigo_sem_evidencia_nao_recebe_nota_inventada, amizade_nao_compensa_falha, editar_invalida_ensaio_sem_apagar_entrega_anterior	lista
+avatares_favores	comportamento	game/tests/avatares_favores.rpy:12	falas_reais, save_load_rollback_e_saida, narracao_cg_consulta	lista
+calendario_base	precisa de save antigo	game/tests/compatibilidade_calendario.rpy:3	Produz slots na versão anterior	lista
+calendario_carregado	precisa de save antigo	game/tests/compatibilidade_calendario.rpy:31	Depende de slots da versão anterior	lista
+camadas_capturas	captura	game/tests/camadas_demo.rpy:173	Registro visual: variante	lista
+camera25d	comportamento	game/tests/camera25d.rpy:135	quadros, rollback, save_com_camera_ativa	lista
+camera25d_capturas	captura	game/tests/camera25d_demo.rpy:139	Registro visual: variante	lista
+capa_menu_principal	captura	game/tests/favores_integracao.rpy:390	Registro visual: capa	lista
+capturas_cidade_aberta	captura	game/tests/cidade_aberta.rpy:74	Registro visual: recepcoes, facilitadora_oficina	lista
+capturas_interiores_casa	comportamento	game/tests/capturas_interiores_casa.rpy:2	objetos_caderno_e_referencias	lista
+casa_rua_capturas	captura	game/tests/casa_rua_capturas.rpy:14	Registro visual: quarto, mural	lista
+catalogo_entregas_capturas	comportamento	game/tests/catalogo_entregas_capturas.rpy:11	favor_interacao, escrita_evidencia, planejamento_e_entrega	lista
+catalogo_extras_capturas	captura	game/tests/catalogo_extras_capturas.rpy:59	Registro visual: universidade_aula, universidade_aula_saude	lista
+catalogo_interacoes_capturas	comportamento	game/tests/catalogo_interacoes_capturas.rpy:46	saude_entrada_interacao_ajuda_resultado, startup_entrada_interacao_ajuda_resultado, corporativo_entrada_interacao_ajuda_resultado	lista
+catalogo_paginas	comportamento	game/tests/catalogo_paginas.rpy:29	escolha_so_aplica_ao_confirmar, trocar_e_desfazer_antes_de_confirmar, voltar_a_conversa_nao_grava	lista
+catalogo_paginas_capturas	captura	game/tests/catalogo_paginas.rpy:265	Registro visual: escolha, retorno	lista
+celular_feedback	comportamento	game/tests/celular_feedback.rpy:28	dois_ganhos_preservam_totais_distintos, resumo_pausa_avisos_sem_consumir_fila, resposta_local_nao_chega_no_clique	lista
+cena_olhar	comportamento	game/tests/cena_olhar.rpy:21	saude_colar_postit_e_robert_reage, saude_seguir_direto_nao_muda_nada, saude_ver_sem_colar_emily_recoloca	lista
+cena_olhar_capturas	captura	game/tests/cena_olhar.rpy:163	Registro visual: saude, startup	lista
+cena_olhar_leva2	comportamento	game/tests/cena_olhar_leva2.rpy:9	corporativo_plaquinha_e_manual, corporativo_seguir_direto_sem_reacao, campus_marcar_pagina_sem_custo	lista
+cenario_frente	comportamento	game/tests/cenario_frente.rpy:23	registro_completo, limpo_com_camera, sem_barreira_no_resto	lista
+cenarios_ambientes	captura	game/tests/cenarios_novos.rpy:261	Registro visual: fachadas, ambientes	lista
+cenarios_novos	comportamento	game/tests/cenarios_novos.rpy:62	cruzamento_noite, custo_unico_e_descanso, janelas_e_privacidade	lista
+cenarios_transicoes	comportamento	game/tests/cenarios_novos.rpy:232	familias	lista
+cenarios_vida	comportamento	game/tests/cenarios_vida.rpy:31	homografia_nos_quatro_cantos, material_na_tela, publico_persiste_entre_luzes	lista
+cenas_cafes	comportamento	game/tests/cenas_cafes.rpy:37	cafe, refeitorio, deploy_na_pausa	lista
+cenas_cafes_antes	captura	game/tests/cenas_cafes.rpy:144	Registro visual: fotos	lista
+cgs_capturas	comportamento	game/tests/cgs.rpy:491	uma_por_uma, j2_positivo_visivel_depois_da_cg	lista
+cgs_favores_sete	comportamento	game/tests/cgs_favores_sete.rpy:2	preparo_contextos_e_cancelamento, recusa_sem_cg, lote2_preparos	lista
+cgs_final	comportamento	game/tests/cgs.rpy:459	percurso_com_arte	lista
+cgs_ganchos	comportamento	game/tests/cgs.rpy:305	alcance_nas_rotas, alcance_j5, alcance_favores	lista
+chat_contextual	comportamento	game/tests/chat_contextual.rpy:1	historico_reabre_sem_misturar_contatos, contexto_e_save_load_com_texto_maior, marco_explicito_e_conhecimento_do_contato	lista
+chat_presenca	comportamento	game/tests/chat_presenca.rpy:13	roteirizado_indisponivel_diz_indisponivel_e_nao_oferece_assuntos, flag_antiga_nao_ativa_entrada_livre, troca_de_contato_nao_transfere_resposta_pendente	lista
+cidade_compasso	comportamento	game/tests/cidade_compasso.rpy:2	passeio_da_supervisora, legenda_no_corredor, chegada_direta_ao_pontes	lista
+cidade_save_base	precisa de save antigo	game/tests/cidade_save_antigo.rpy:22	Produz slots na versão anterior	lista
+cidade_save_carregado	precisa de save antigo	game/tests/cidade_save_antigo.rpy:47	Depende de slots da versão anterior	lista
+cidade_viva_cenas	captura	game/tests/cidade_viva.rpy:284	Registro visual: cena, compra_do_bolo	lista
+cidade_viva_fotos	captura	game/tests/cidade_viva.rpy:258	Registro visual: fotos	lista
+cinema_filmes_entregues	comportamento	game/tests/cinema_localidades.rpy:48	cancelamento_e_conclusao	lista
+cinema_janela	comportamento	game/tests/cinema_janela.rpy:7	voltar_sem_mudar, telas_da_janela, confirmar_cheia_persiste	lista
+cinema_localidades	comportamento	game/tests/cinema_localidades.rpy:92	abertura_recusada_preserva_custo, revisita_elegivel_e_cobranca_unica, filmes_em_sessoes_independentes	lista
+co_cartao_chamado	comportamento	game/tests/co_cartao_chamado.rpy:16	auditoria_mostra_o_evento_da_rotina_sem_alterar_a_bancada, prototipo_da_co09_mostra_edson_como_exemplo, revisao_da_co16_le_a_amostra_sem_mudar_a_partida	lista
+co_cartao_chamado_capturas	captura	game/tests/co_cartao_chamado.rpy:89	Registro visual: capturas_dos_cartoes	lista
+co_ensaio_monitor	comportamento	game/tests/co_ensaio_monitor.rpy:31	quem_leu_o_registro_ve_tempo_e_linhas, descanso_ve_so_o_que_a_mensagem_trouxe, linha_nao_aberta_fica_pendente	lista
+co_ensaio_monitor_capturas	captura	game/tests/co_ensaio_monitor.rpy:123	Registro visual: capturas_monitor_e_consulta	lista
+co_fila_tela	comportamento	game/tests/co_fila_tela.rpy:35	ordem_livre_reproduz_os_tres_atalhos_e_os_prazos, aplicar_nao_altera_a_lista_recebida, tv_monta_por_toque_e_setas_e_conta_as_regras_coincidentes	lista
+co_fila_tela_capturas	captura	game/tests/co_fila_tela.rpy:140	Registro visual: capturas_tv	lista
+colega_jantar	comportamento	game/tests/colega_jantar.rpy:20	abertura_e_recusa, prato_turnos_partes, retorno_com_panela_emprestada	lista
+compatibilidade_base	precisa de save antigo	game/tests/compatibilidade_continuidade.rpy:66	Produz slots na versão anterior	lista
+compatibilidade_continuidade	precisa de save antigo	game/tests/compatibilidade_continuidade.rpy:117	Depende de slots da versão anterior	já fora
+compatibilidade_vaga_legada	precisa de save antigo	game/tests/compatibilidade_vaga_legada.rpy:7	Depende de slots da versão anterior	lista
+contatos_completos	comportamento	game/tests/contatos_completos.rpy:25	todos_liberados, retratos_proprios_na_grade_e_no_chat, retrato_atual_ao_carregar_chat_com_argumento_antigo	lista
+conteudos_localidades	comportamento	game/tests/conteudos_localidades.rpy:2	cartaz_nao_antecipa_autorizacao, roda_nao_e_filme_longo, peca_so_depois_do_aceite_e_revisao	lista
+conteudos_localidades_visual	comportamento	game/tests/conteudos_localidades.rpy:104	consulta_permanece_com_personagem, proposta_pontes_nao_e_oficina_realizada, seis_bases_e_leitura	lista
+corp_capturas	captura	game/tests/corp_capturas.rpy:112	Registro visual: fotos	lista
+corp_save_base	precisa de save antigo	game/tests/compatibilidade_corp.rpy:19	Produz slots na versão anterior	lista
+corp_save_carregado	precisa de save antigo	game/tests/compatibilidade_corp.rpy:61	Depende de slots da versão anterior	lista
+corpos_favores	comportamento	game/tests/corpos_favores.rpy:2	gestos_no_encontro, recusa_limpa_presenca, save_load_rollback_gesto	lista
+corpos_favores_isolamento	comportamento	game/tests/corpos_favores_isolamento.rpy:1	cg_sem_corpo_ou_retrato, cancelamento_folha_limpa, projecao_sem_corpo	lista
+desenho_software	comportamento	game/tests/desenho_software.rpy:15	textura_tem_margem_e_a_mesma_imagem	lista
+destaque_nomes	comportamento	game/tests/destaque_nomes.rpy:91	casos, lugares_sao_destinos_do_jogo, cores_e_contraste	lista
+direcao_cena	comportamento	game/tests/direcao_cena.rpy:11	onibus_dois_toques, onibus_avanco_comum, deploy_chamada_doutora	lista
+dispositivos_emote	comportamento	game/tests/dispositivos.rpy:275	emote_so_na_resposta_curada_e_some_na_seguinte, contato_sem_curadoria_nao_ganha_emote, sinal_so_na_ultima_mensagem_marcada	lista
+dispositivos_feedback	comportamento	game/tests/dispositivos.rpy:219	api_true_ou_false_nao_cai_no_cue_de_interface, api_none_usa_o_cue_equivalente_uma_vez, sem_api_usa_o_cue_equivalente	lista
+dispositivos_mute_emotes	comportamento	game/tests/dispositivos.rpy:450	emotes_desligados_nao_mostram_emote_no_celular, mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar	lista
+dispositivos_sem_duplicacao	comportamento	game/tests/dispositivos.rpy:328	devolver_caneta_toca_um_som_so, candidatura_confirmada_toca_um_som_so	lista
+documentos_estudos	comportamento	game/tests/documentos_estudos.rpy:1	cena_consulta_sem_credito, rollback_consulta_sem_credito, material_em_ingles	lista
+documentos_estudos_legado	precisa de save antigo	game/tests/documentos_estudos_legado.rpy:2	Depende de slots da versão anterior	lista
+documentos_inspecao	captura	game/tests/documentos.rpy:399	Registro visual: checklist, matriz_tres_rotas	lista
+documentos_legacy	precisa de save antigo	game/tests/documentos.rpy:25	Depende de slots da versão anterior	lista
+documentos_lote_inspecao	comportamento	game/tests/documentos.rpy:52	materiais	lista
+edson_garrafa_20261115	comportamento	game/tests/edson_garrafa_20261115.rpy:2	garrafa_mochila_e_painel	lista
+emotes_curadoria_20261115	comportamento	game/tests/emotes_curadoria_20261115.rpy:2	saude_consulta, saude_doutora, startup_mobile	lista
+emotes_personagens	comportamento	game/tests/reacoes_visuais.rpy:217	aparece_na_fala_e_some_sem_mudar_estado, ancora_acompanha_posicao_e_zoom, sem_alvo_desativado_e_tipo_desconhecido_nao_mostram	lista
+escritorios_composicao	comportamento	game/tests/localidades_cenarios.rpy:144	corredor_sem_interface, familias, ocupados	lista
+escritorios_profundidade	comportamento	game/tests/escritorios_profundidade.rpy:12	coworking_em_planos, andar_em_planos	lista
+evo_abertura	comportamento	game/tests/evo_abertura.rpy:82	primeira_partida, segunda_partida, os_dois_caminhos_chegam_iguais	lista
+evo_avisos	comportamento	game/tests/evo_telas.rpy:1133	esperam_o_artefato_e_a_pausa	lista
+evo_bastao	comportamento	game/tests/evo_bastao.rpy:9	salvar_carregar_voltar, dois_avisos_na_ordem_por_rota	lista
+evo_caixa	comportamento	game/tests/evo_caixa.rpy:176	o_padrao_e_a_caixa_de_antes, a_letra_nao_sai_do_lugar, a_fala_mais_longa_fica_acima_da_barra	lista
+evo_cenas	comportamento	game/tests/evo_cenas.rpy:50	mexe_so_o_marcado, o_poente_mexe_como_a_tarde, a_camera_nao_apaga_o_movimento	lista
+evo_d4	comportamento	game/tests/evo_d4.rpy:37	onze_menus_e_entrada, salvar_cancelar_e_carregar, voltar_a_fala	lista
+evo_defeitos	comportamento	game/tests/evo_defeitos.rpy:41	d1_sem_entrega_nao_conta_zero_casos, d1_com_entrega_continua_dizendo_o_total, d2_painel_e_desfecho_contam_as_mesmas_decisoes	lista
+evo_defeitos_capturas	captura	game/tests/evo_defeitos.rpy:135	Registro visual: painel, energia	lista
+evo_emotes	comportamento	game/tests/evo_emotes.rpy:57	catalogo_e_falas, retratos, folhas	lista
+evo_emotes_encaixe	comportamento	game/tests/evo_emotes.rpy:224	todas_as_poses_com_medida_propria	lista
+evo_fachadas	comportamento	game/tests/evo_lugares.rpy:169	entra_mexe_e_mostra_a_arte	lista
+evo_fases	comportamento	game/tests/evo_fases.rpy:11	salvar_carregar_voltar, matriz_plantao, doze_momentos	lista
+evo_gestos	comportamento	game/tests/evo_gestos.rpy:33	na_pausa_ninguem_pisca, a_palmeira_passa_uma_vez, a_festa_perde_luz_e_volta	lista
+evo_interiores	comportamento	game/tests/evo_lugares.rpy:242	mexe_so_o_marcado	lista
+evo_jogos_capturas_frescobol	captura	game/tests/evo_jogos.rpy:773	Registro visual: capturas	lista
+evo_jogos_capturas_louca	captura	game/tests/evo_jogos.rpy:915	Registro visual: capturas	lista
+evo_jogos_capturas_parado	comportamento	game/tests/evo_jogos.rpy:875	capturas	lista
+evo_jogos_capturas_pombo	captura	game/tests/evo_jogos.rpy:830	Registro visual: capturas	lista
+evo_jogos_tempo	medição	game/tests/evo_jogos.rpy:751	quadros	lista
+evo_ladeira	comportamento	game/tests/evo_ladeira.rpy:194	missao_na_ultima_semana, so_a_missao_fica_fora_das_contas, parar_e_voltar	lista
+evo_lancamento_capturas	captura	game/tests/evo_lancamento.rpy:308	Registro visual: fotos	lista
+evo_leitura_corporativo	comportamento	game/tests/evo_leitura_corporativo.rpy:49	acerta_de_primeira, erra_e_resolve_o_caso, telas	lista
+evo_lugar_titulo_capturas	captura	game/tests/evo_lugar_titulo.rpy:247	Registro visual: todos	lista
+evo_lugares	comportamento	game/tests/evo_lugares.rpy:61	anda_e_para, mostra_a_arte_inteira, sem_vazio_em_cada_formato	lista
+evo_lugares_sequencia	captura	game/tests/evo_lugares.rpy:214	Registro visual: sequencia	lista
+evo_luz	comportamento	game/tests/evo_luz.rpy:37	acompanha_o_plano, saida_conserva_luz_do_terraco, sem_movimento	lista
+evo_mar_fps	medição	game/tests/evo_mar.rpy:329	janela	lista
+evo_mercado	comportamento	game/tests/evo_mercado.rpy:97	preferencias, liga_no_meio, primeira_visita_inteira	lista
+evo_mercado_sequencia	captura	game/tests/evo_mercado.rpy:409	Registro visual: sequencia	lista
+evo_monitores	comportamento	game/tests/evo_monitores.rpy:58	planos_proximos, tudo_tem_quadro, nada_adianta_a_historia	lista
+evo_objetos	comportamento	game/tests/evo_objetos.rpy:6	recortes, feira, antes_de_esconder_a_equipe	lista
+evo_plantao	comportamento	game/tests/evo_plantao.rpy:2	matriz, salvar_no_meio_e_voltar, sem_plantao_ninguem_comenta	lista
+evo_produtos_capturas	captura	game/tests/evo_produtos.rpy:466	Registro visual: doze, outras	lista
+evo_publicacao	comportamento	game/tests/evo_publicacao.rpy:36	envio_para_as_lojas, granago_no_ar, byebyefumo_no_ar	lista
+evo_revisao	comportamento	game/tests/evo_revisao.rpy:164	monitores_saude, monitores_compasso, monitores_startup	lista
+evo_robo	comportamento	game/tests/evo_robo.rpy:373	regras, teclado_sair_e_voltar, com_a_mochila	lista
+evo_sabado_capturas	captura	game/tests/evo_sabado.rpy:183	Registro visual: j03	lista
+evo_sombra	comportamento	game/tests/evo_luz.rpy:188	cinco_pisos	lista
+evo_sombra_fluxo	comportamento	game/tests/evo_luz.rpy:137	acompanha_a_pose, sem_movimento_e_sem_projecao	lista
+evo_startup_capturas	comportamento	game/tests/evo_startup.rpy:618	j09, j05, j05_casos	lista
+evo_tempo_livre_capturas	captura	game/tests/evo_tempo_livre.rpy:111	Registro visual: escolha	lista
+evo_tempo_livre_corporativo	comportamento	game/tests/evo_tempo_livre_corporativo.rpy:23	quantas_cenas, responde	lista
+evolucao25d_capturas	captura	game/tests/evolucao25d_capturas.rpy:28	Registro visual: chegada	lista
+evolucao25d_corp	comportamento	game/tests/evolucao25d_corp.rpy:3	artes_existem, quadro_acompanha_a_conversa, tempo_livre_volta_ao_plano_aberto	lista
+evolucao25d_g3	comportamento	game/tests/evolucao25d_g3.rpy:192	percurso, epilogo, save_e_rollback	lista
+evolucao25d_g3_saves	precisa de save antigo	game/tests/evolucao25d_g3.rpy:260	Depende de slots da versão anterior	lista
+evolucao_corporativo	comportamento	game/tests/evolucao_corporativo.rpy:5	registro_mostra_o_custo_de_cada_reversao, efeito_na_janela_depende_da_reversao, fila_muda_quem_passa_do_prazo	lista
+evolucao_saude_capturas	captura	game/tests/evolucao_saude_capturas.rpy:13	Registro visual: ordem_insegura, ordem_segura_com_bancada	lista
+fachadas_progresso	comportamento	game/tests/fachadas_progresso.rpy:49	chegada_e_repeticao_sem_custo, toda_fachada_tem_arte_e_som, arte_de_outra_hora_tem_os_mesmos_registros	lista
+fachadas_transporte	comportamento	game/tests/fachadas_transporte.rpy:123	chegada_inicial_tem_percurso, transicao_sem_arte_tem_fundo, transicao_desligada_usa_cartao	lista
+favores_avisos_sala	comportamento	game/tests/favores_avisos_sala.rpy:32	coluna_abaixo_do_botao_no_interior, sem_botao_a_coluna_fica_no_lugar_de_sempre, coluna_abaixo_do_botao_no_quarto	lista
+favores_campanha	comportamento	game/tests/favores_campanha.rpy:67	jantar_da_campanha_ao_retorno, matriz_campanha	lista
+favores_joice_trio	comportamento	game/tests/favores_joice_trio.rpy:87	calendario_e_presenca, contas_e_codigos_conferem, adiar_e_recusar_saem_limpo	lista
+favores_portas	comportamento	game/tests/favores_portas.rpy:19	tipo_e_posicao_de_cada_passagem, teclado_vai_e_volta_sem_duplicar_a_viagem, lista_de_salas_leva_ao_mesmo_destino	lista
+figurinos	comportamento	game/tests/figurinos.rpy:268	todos_os_sprites_e_declaracoes, seis_pessoas_duas_roupas_tres_estados, roupa_aparece_no_encontro_real	lista
+figurinos_expressoes	comportamento	game/tests/figurinos_expressoes.rpy:2	encontro_menu_e_save_preservam_roupa	lista
+fundo_seco_copa	comportamento	game/tests/fundo_seco_copa.rpy:3	mesa_seca_periodo_rota_e_exposicao, abrigo_do_varal_continua_como_antes	lista
+g1_saves_base	precisa de save antigo	game/tests/compatibilidade_g1.rpy:35	Produz slots na versão anterior	lista
+g1_saves_carregado	precisa de save antigo	game/tests/compatibilidade_g1.rpy:57	Depende de slots da versão anterior	lista
+g2_base	precisa de save antigo	game/tests/compatibilidade_g2.rpy:54	Produz slots na versão anterior	lista
+g2_carregado	precisa de save antigo	game/tests/compatibilidade_g2.rpy:85	Depende de slots da versão anterior	lista
+gestos_copa_mostra	comportamento	game/tests/gestos_copa_mostra.rpy:9	mostra_mesa_igual_a_projecao, copa_leitura_nao_grava	lista
+gestos_figurinos	comportamento	game/tests/gestos_figurinos.rpy:202	retornos_no_encontro_real, lorena_original_quatro_estados, malu_retorno_com_banco	lista
+gestos_figurinos_campanha_favores	comportamento	game/tests/gestos_figurinos.rpy:782	favores_pelo_mapa	lista
+gestos_figurinos_campanha_joice	comportamento	game/tests/gestos_figurinos.rpy:806	favores_com_joice_pelo_mapa	lista
+gestos_figurinos_conversas	comportamento	game/tests/gestos_figurinos.rpy:687	conversa_opcional_da_semana, reuniao_de_gerenciamento_segunda_opcao	lista
+gestos_figurinos_diag	medição	game/tests/gestos_figurinos.rpy:371	camadas_na_captura	lista
+gestos_figurinos_favores	comportamento	game/tests/gestos_figurinos.rpy:314	expressoes_chegam_a_tela	lista
+gestos_figurinos_joice	comportamento	game/tests/gestos_figurinos.rpy:611	oito_encontros_nas_tres_rotas, looks_novos_com_arte_real_sem_alias, gates_e_cgs_preservados	lista
+gestos_figurinos_npcs	comportamento	game/tests/gestos_figurinos.rpy:553	primeiro_encontro_roupa_original, encontro_posterior_roupa_de_retorno	lista
+gestos_figurinos_retornos	comportamento	game/tests/gestos_figurinos.rpy:504	encontro_real	lista
+gestos_portfolio_jantar	comportamento	game/tests/gestos_portfolio_jantar.rpy:20	vitrine_so_aplica_ao_confirmar, vitrine_voltar_nao_grava, mesa_ensaio_e_confirmacao	lista
+gestos_portfolio_jantar_capturas	captura	game/tests/gestos_portfolio_jantar.rpy:157	Registro visual: vitrine, mesa	lista
+global	obsoleta	game/tests/global.rpy:33	Como alvo separado, sem casos próprios. Os hooks globais rodam em cgs_final, mapa_presenca e nas demais suítes.	lista
+harmonizacao	comportamento	game/tests/harmonizacao.rpy:15	trio_duas_roupas, retratos_nos_contatos	lista
+hud_modal_controlado	comportamento	game/tests/hud_modal.rpy:119	sem_modal_a_coluna_aparece, varios_avisos_esperam_a_modal_e_voltam_na_mesma_ordem, modal_durante_aviso_nao_consome_o_tempo	lista
+hud_modal_partida_real	comportamento	game/tests/hud_modal.rpy:53	avisos_esperam_curriculo_portal_convite_e_guia	lista
+hud_modal_voos_medicao	medição	game/tests/hud_modal_voos.rpy:34	dez_avisos_com_imagem	lista
+informacoes_cenarios	comportamento	game/tests/informacoes_cenarios.rpy:30	servicos_legiveis, fechado_nao_anuncia_servico, laboratorio_e_farol	lista
+inspecao	comportamento	game/tests/inspecao.rpy:35	notebook, escrita, planejamento	lista
+inspecao_arte	comportamento	game/tests/arte_objetos.rpy:11	dialogo_e_mesa, objetos, mapa_por_horario	lista
+inspecao_camera	captura	game/tests/reacoes_visuais.rpy:608	Registro visual: fixture_antigo, quatro_capturas	lista
+inspecao_continuidade	comportamento	game/tests/inspecao_continuidade.rpy:8	elenco_duas_roupas_tres_estados, seis_encontros_reais, calendario_planejamento_e_mudanca	lista
+inspecao_emotes	captura	game/tests/reacoes_visuais.rpy:526	Registro visual: aviso_da_hud_a_esquerda, reacao_documento	lista
+inspecao_expressoes_figurinos	comportamento	game/tests/figurinos_expressoes.rpy:64	variacao_em_fundo_claro_e_escuro, oito_estados_originais	lista
+inspecao_figurinos	comportamento	game/tests/figurinos.rpy:333	roupa_composta_no_contexto	lista
+inspecao_integracao	comportamento	game/tests/inspecao_integracao.rpy:10	objetos_do_quarto, documentos_das_rotas, objeto_garrafa	lista
+inspecao_joice	comportamento	game/tests/inspecao_joice.rpy:7	cinco_figurinos_em_cena, caderno_visual, folhas_da_faculdade	lista
+inspecao_reacoes_visuais	comportamento	game/tests/reacoes_visuais.rpy:73	documento_e_reacao	lista
+interiores_exploracao	comportamento	game/tests/interiores_exploracao.rpy:51	seis_salas_fecham_sem_voltar_ao_mapa, nota_repetida_nao_faz_farm, garrafa_tem_estado_real	lista
+interiores_integracao	comportamento	game/tests/interiores_integracao.rpy:37	rota_id_e_duplicata, examinar_nao_avanca_e_guardar_confirma, esc_fecha_uma_camada_e_seguir_nao_anota	lista
+interiores_piloto_capturas	comportamento	game/tests/interiores_piloto_capturas.rpy:39	consultorio_fonte_e_npc, consultorio_bloco_e_garrafa, quarto_pegar_no_fluxo_real	lista
+jogos_conversas_capturas	comportamento	game/tests/jogos_conversas.rpy:634	cenas	lista
+joice	comportamento	game/tests/joice.rpy:17	contato_comum_sem_entrar_na_equipe, save_antigo_primeiro_encontro_futuro, casa_exige_convite_e_presenca	lista
+joice_base	precisa de save antigo	game/tests/compatibilidade_joice.rpy:3	Produz slots na versão anterior	lista
+joice_carregado	precisa de save antigo	game/tests/compatibilidade_joice.rpy:46	Depende de slots da versão anterior	lista
+joice_celular_fotos	comportamento	game/tests/joice_celular.rpy:174	quadros, arte_registrada	lista
+joice_cgs_figurinos	comportamento	game/tests/joice_cgs_figurinos.rpy:37	escolhas_reais_tres_rotas, noite_e_campus_sem_cg_incompativel, registro_runtime_para_matriz	lista
+joice_percurso	comportamento	game/tests/joice_percurso.rpy:22	oito_encontros_nas_tres_rotas	lista
+joice_projetos	comportamento	game/tests/joice_projetos.rpy:21	startup_cada_escolha, curtas_seguem_ate_o_fim, recusar_nao_guarda_nada	lista
+kanban_granago_capturas	captura	game/tests/kanban_granago.rpy:245	Registro visual: manha_e_quadro, ensaio_confirmacao	lista
+localidades_cenarios	comportamento	game/tests/localidades_cenarios.rpy:32	escritorios_distintos_por_predio, visita_publica_compartilha_o_mesmo_endereco, cafeterias_distintas_por_local	lista
+localidades_finais	comportamento	game/tests/localidades_finais.rpy:16	foyer_por_mapa, abrigo_antes_depois, retorno_rollback	lista
+looks_do_encontro	comportamento	game/tests/joice_tintas.rpy:279	da_chegada_ao_beijo, mesma_roupa_no_segundo_encontro	lista
+mainquest_documentos	comportamento	game/tests/mainquest_documentos.rpy:7	consumidor_saude_revisao_obrigatoria, consumidor_startup_acordo_corrigido, consumidor_compasso_trilha_controlada	lista
+mapa_ancoras_inspecao	comportamento	game/tests/mapa_ancoras.rpy:27	estimativa_dos_baloes, balao_mais_de_seis_pessoas, subestacao_limite_superior	lista
+mapa_convites	comportamento	game/tests/mapa_convites.rpy:42	semana_2_sem_pista_e_semana_3_com_convite, alt_le_nome_estado_e_pista_sem_listar_acoes, oferta_aceite_retorno_e_fim	lista
+mecanicas	comportamento	game/tests/mecanicas.rpy:87	dados_das_tres_rotas, ambiguidade_saude_revisao, ambiguidade_startup_teclado_e_retomada	lista
+mentoria_saude_sonia	comportamento	game/tests/mentoria_saude_sonia.rpy:22	oferta_com_a_sonia_presente_e_recusa_nao_salva_contato, aceite_salva_o_contato_uma_vez_com_a_sonia_presente, repetir_a_cena_depois_do_aceite_nao_oferece_de_novo	lista
+namoro_alcance	comportamento	game/tests/namoro.rpy:924	dez_e_sessenta_sem_joice_na_sopa	lista
+namoro_lugares	comportamento	game/tests/namoro.rpy:747	do_lugar_ao_sim, pendencia_deixa_o_rosto_livre	lista
+namoro_ponto	comportamento	game/tests/namoro.rpy:582	cada_resposta_e_quem_liga, falas_que_dependem_da_historia, a_deixa_mostra_o_rosto	lista
+narracao_continuidade	captura	game/tests/narracao_continuidade.rpy:1	Registro visual: cenas	lista
+notebook_acoes	comportamento	game/tests/notebook_acoes.rpy:9	registro_liga_a_evidencia_sem_efeitos, mensagem_com_anexo_oferece_a_proxima_acao, documento_com_acao_avisa_o_destino	lista
+notebook_leitura	comportamento	game/tests/notebook_acoes.rpy:106	documento_longo_rola_sem_perder_lista_nem_selecao, mensagens_lista_ao_lado_e_troca_de_leitura, trocar_de_aba_e_esc_nao_deixam_leitura_presa	lista
+notebook_na_mesa_contexto	comportamento	game/tests/dispositivos.rpy:427	cada_fundo_tem_a_sua_ancora_e_o_quarto_e_o_padrao	lista
+objetos_sala_modal_capturas	captura	game/tests/objetos_sala_modal_capturas.rpy:4	Registro visual: partida_real	lista
+objetos_sala_modal_salas	comportamento	game/tests/objetos_sala_modal.rpy:144	favor_suspende_botao_e_portas_sob_modal_qualquer, favor_clique_nas_passagens_nao_atravessa_a_modal, tela_nao_modal_nao_suspende_a_sala	lista
+objetos_sala_portal_real	comportamento	game/tests/objetos_sala_modal.rpy:46	botao_some_em_todo_o_portal_e_volta_ao_fechar	lista
+paletas_interface	comportamento	game/tests/paletas_interface.rpy:28	fala_e_escolha_sobre_fundo_claro_e_escuro, preferencias_mostram_acao_de_voltar, prova_usa_superficie_propria_e_confirma_igual	lista
+pausas_conversa	comportamento	game/tests/pausas_conversa.rpy:16	doutoras, bia, sem_escolha	lista
+plano_retomada	comportamento	game/tests/plano_retomada.rpy:42	saude_prepara_renegociar_e_conversa_uma_vez, saude_seguir_com_o_plano_nao_muda_nada, startup_prepara_renegociar_e_conversa	lista
+planos_base	precisa de save antigo	game/tests/compatibilidade_planos.rpy:21	Produz slots na versão anterior	lista
+planos_carregado	precisa de save antigo	game/tests/compatibilidade_planos.rpy:105	Depende de slots da versão anterior	já fora
+planos_g2	comportamento	game/tests/planos_g2.rpy:44	feira_do_aberto_a_mesa, pingo_na_sala_e_na_calcada, copa_na_mesa_e_no_abrigo	lista
+planos_saude_base	precisa de save antigo	game/tests/compatibilidade_planos_saude.rpy:41	Produz slots na versão anterior	lista
+planos_saude_carregado	precisa de save antigo	game/tests/compatibilidade_planos_saude.rpy:67	Depende de slots da versão anterior	lista
+planos_startup	comportamento	game/tests/planos_startup.rpy:2	registro_completo, entrada_andando_respeita_animacoes, lugar_em_cenario_de_save_antigo	lista
+ponta_a_ponta	comportamento	game/tests/ponta_a_ponta.rpy:6	rota_completa, rota_pulando_tempo_livre, saude_virar_a_noite	lista
+portal_integracao	comportamento	game/tests/portal_vagas.rpy:215	convite_guia_trajeto_e_chegada_na_hora_prometida	lista
+presenca_elenco	comportamento	game/tests/presenca_elenco.rpy:15	vozes_e_retorno, recusa_e_sem_contato, save_load_rollback	lista
+preservacao_integracao	comportamento	game/tests/preservacao_integracao.rpy:11	saude_descansa_e_revisa, save_na_bancada_pelo_roteiro, save_original_defaults_e_continuidade	lista
+prof_escritorios_capturas	captura	game/tests/prof_escritorios_capturas.rpy:3	Registro visual: startup, corporativo	lista
+prof_reuniao_capturas	captura	game/tests/prof_reuniao_capturas.rpy:4	Registro visual: entrevista, camera	já fora
+profundidade_capturas	captura	game/tests/profundidade_capturas.rpy:12	Registro visual: campus, escritorio	lista
+prova_campus_visual	comportamento	game/tests/prova_campus_visual.rpy:31	prova_folhas_existem_e_seguem_o_momento, prova_resolver_em_branco_e_entregar_com_respostas, prova_devolutiva_corrigida_e_par_depois_da_revisao	lista
+prova_confirmacao	comportamento	game/tests/prova_confirmacao.rpy:13	duas_respostas_manuais_previa_desfazer_confirmar, orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa, escape_e_carga_nao_entregam_rascunho	lista
+prova_ladeira	comportamento	game/tests/ladeira_planos.rpy:99	quadros	lista
+prova_mesa	comportamento	game/tests/prova_mesa.rpy:20	chave_cobre_as_combinacoes, mesa_completa_entrega_registro_verificacao, titulo_vira_aparencia_e_recomecar_limpa	lista
+quadros_cena	comportamento	game/tests/quadros_cena.rpy:12	quadro_st06_cartoes_por_etapa, quadro_s14_le_arquitetura_e_acordo, st06_parede_muda_e_leitura_e_opcional	lista
+quarto_interativo	comportamento	game/tests/quarto_interativo.rpy:11	coleta_e_continua_abertura, alternativa_teclado_e_repeticao, salvar_antes_de_pegar	lista
+quarto_progresso	comportamento	game/tests/quarto_progresso.rpy:12	abertura_coleta_hover_sem_conquista, marco_entrega_lembrancas_persistem	lista
+r28_personagens_capturas	comportamento	game/tests/r28_personagens_capturas.rpy:28	poses, retrato_chat, retratos_contatos	lista
+reacoes_visuais	comportamento	game/tests/reacoes_visuais.rpy:37	folha_aparece_e_sai_sem_mudar_estado	lista
+rede_capturas	captura	game/tests/rede.rpy:554	Registro visual: medir, salas	lista
+rede_centro	comportamento	game/tests/rede.rpy:774	tela_livre_em_cada_sala, tela_livre_com_camada_nova, fechamento_inteiro_nas_duas_letras	lista
+retornos_pessoas	comportamento	game/tests/retornos_pessoas.rpy:10	retorno_exige_apresentacao, retorno_exige_passagem_de_tempo, retorno_opcional_nao_bloqueia_rota	lista
+retornos_versao_anterior	precisa de save antigo	game/tests/retornos_continuidade.rpy:374	Depende de slots da versão anterior	lista
+revisao_apoio_novo_processo	comportamento	game/tests/revisao_aprendizagem.rpy:397	carrega_slot_e_isola_partida	lista
+revisao_apoio_salvar	comportamento	game/tests/revisao_aprendizagem.rpy:376	cria_slots_e_recarrega_anterior	lista
+revisao_arte_nov10	comportamento	game/tests/revisao_arte_nov10.rpy:23	comparacoes_no_enquadramento_real	lista
+rostos_vivos	comportamento	game/tests/rostos_vivos.rpy:43	registro_completo, piscar_sorteado, boca_de_quem_divide_o_tag	lista
+sa_cadastro_demonstracao_capturas	captura	game/tests/sa_cadastro_demonstracao.rpy:121	Registro visual: capturas_dos_tres_cartoes	lista
+salas_localidades_composicao	captura	game/tests/localidades_cenarios.rpy:191	Registro visual: salas, refeitorios_ocupados	lista
+saude_capturas	captura	game/tests/saude_capturas.rpy:92	Registro visual: cenas	lista
+seis_pontos_espaciais	comportamento	game/tests/seis_pontos_espaciais.rpy:26	polo_pauta, saude_entrevista, campus_aula	lista
+sonia_enquadramento	comportamento	game/tests/sonia_enquadramento.rpy:38	rosto_e_opcoes, consentimento_e_custo, recusa_por_teclado	lista
+temas_ataque	comportamento	game/tests/temas_ataque.rpy:36	regras_da_primeira_hora, ajuda_sempre_chega_ao_fim, partida_na_tela	lista
+temas_restantes_save	precisa de save antigo	game/tests/temas_restantes_save.rpy:4	Depende de slots da versão anterior	lista
+terraco_diurno	comportamento	game/tests/terraco_diurno.rpy:7	luz_por_horario, festa_preserva_fundo_noturno	lista
+teste_animado	comportamento	game/tests/teste_animado.rpy:10	inteiro_ate_a_decisao, sozinho_ate_o_fim_e_espera, parado_quadro_a_quadro	lista
+traducao_abertura	comportamento	game/tests/traducao_abertura.rpy:21	arquivo_de_scene_1_nao_tem_blocos_orfaos, caminho_novo_em_ingles_usa_o_id_da_fala_da_vaga_saude, fallback_antigo_em_ingles_mantem_o_id_da_fala_do_corporativo	lista
+transferencia_reserva	comportamento	game/tests/transferencia_reserva.rpy:25	amostra_tem_reserva_original_e_pedido_sem_reserva, versao_da_equipe_so_perde_a_reserva_quando_ela_existe, versao_corrigida_preserva_as_duas_situacoes	lista
+transicoes_r24_inspecao	comportamento	game/tests/fachadas_transporte.rpy:493	fallback_e_cartao, artes_reais_com_hud	lista
+tutorial_preferencias	comportamento	game/tests/tutorial_guiado.rpy:135	menu_inicial_mostra_o_botao_desativado, partida_em_curso_reabre_o_guia_sem_efeitos	lista
+ultima_imagem	comportamento	game/tests/ultima_imagem.rpy:18	hora_do_fundo, cartao, desenhos	lista
+universidade	comportamento	game/tests/universidade.rpy:69	aula_usa_60_minutos_uma_vez, criterio_compara_dados_e_sobrevive_save, capacidade_mostra_sobrecarga_sem_mudar_prazo	lista
+varal_ensaio	comportamento	game/tests/varal_ensaio.rpy:4	ensaio_pendura_troca_vento_e_volta	lista
+varal_serie	comportamento	game/tests/varal_serie.rpy:18	mapa_fotos_na_corda_e_inspecao, cena_retorno_gates_e_save_load_rollback, cena_historia_so_tarde_e_pendente_sem_fotos	lista
+versoes_joice	comportamento	game/tests/versoes_joice.rpy:23	convite_segue_calendario, recuperar_cada_caminho, adiar_e_recusar_saem_limpo	lista
+voz_cena	comportamento	game/tests/voz_cena.rpy:19	corte_e_mixagem, bloqueios, repetir_e_historico	lista
+mapa_presenca	comportamento	game/tests/mapa_presenca.rpy:35	helena_num_lugar_so, helena_vai_para_a_prova_depois_da_mostra, danilo_num_lugar_so	adicional

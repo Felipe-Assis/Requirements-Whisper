@@ -1,0 +1,88 @@
+﻿módulo	saída	total	observação
+test_agenda_semanal	0	Ran 42 tests	OK
+test_ajuda_desafios	0	Ran 29 tests	OK
+test_aplica_falas	0	Ran 17 tests	OK
+test_apps_pessoais	0	Ran 20 tests	OK
+test_artefatos_vivos	0	Ran 5 tests	OK
+test_audio_activity_direction	0	Ran 4 tests	OK
+test_audio_cenarios	0	Ran 4 tests	OK
+test_audio_crossfade	0	Ran 15 tests	OK
+test_audio_local	0	Ran 7 tests	OK
+test_audio_music_direction	0	Ran 22 tests	OK
+test_audio_music_install	0	Ran 5 tests	OK
+test_audio_npc_direction	0	Ran 10 tests	OK
+test_audio_sfx_runtime	0	Ran 18 tests	OK
+test_audio_transition_runtime	0	Ran 3 tests	OK
+test_autopiloto_prioridades	0	Ran 4 tests	OK
+test_avatares_favores	0	Ran 1 test	OK
+test_build_itch_web	0	Ran 8 tests	OK
+test_campeonato	0	Ran 20 tests	OK
+test_catalog_occurrences	0	Ran 6 tests	OK
+test_catalog_preservation	1	Ran 0 tests	FileNotFoundError em docs da pasta enxuta
+test_catalogo_extras_manifest	1	Ran 8 tests	FileNotFoundError em docs da pasta enxuta
+test_cena_olhar	0	Ran 6 tests	OK
+test_cgs	0	Ran 10 tests	OK
+test_chat_contextual	0	Ran 11 tests	OK
+test_chat_roteiro	0	Ran 25 tests	OK
+test_cidade_aberta	0	Ran 4 tests	OK
+test_conquistas_consulta	0	Ran 6 tests	OK
+test_convivencia	0	Ran 78 tests	OK
+test_corp_transicoes	0	Ran 2 tests	OK
+test_corpos_favores	0	Ran 4 tests	OK
+test_cronologia_quarto	0	Ran 6 tests	OK
+test_desfecho_saude	0	Ran 3 tests	OK
+test_edson_revisao_20261115	0	Ran 1 test	OK
+test_emotes	0	Ran 6 tests	OK
+test_encaixe	0	Ran 1 test	OK
+test_entrega_projeto	0	Ran 11 tests	OK
+test_fala_dinamica	0	Ran 4 tests	OK
+test_favores	0	Ran 5 tests	OK
+test_favores_avisos_sala	0	Ran 8 tests	OK
+test_favores_integracao	0	Ran 44 tests	OK
+test_favores_portas	0	Ran 9 tests	OK
+test_figurinos	0	Ran 10 tests	OK
+test_figurinos_expressoes	0	Ran 4 tests	OK
+test_fusoes	0	Ran 3 tests	OK
+test_game_guide	0	Ran 4 tests	OK
+test_harmonizacao	1	Ran 3 tests	FileNotFoundError em docs da pasta enxuta
+test_hud_resumo	0	Ran 3 tests	OK
+test_identidades_ui	0	Ran 3 tests	OK
+test_interiores_exploracao	0	Ran 25 tests	OK
+test_interiores_integracao	1	Ran 5 tests	FileNotFoundError em docs da pasta enxuta
+test_joice	0	Ran 12 tests	OK
+test_joice_arte	0	Ran 2 tests	OK
+test_joice_celular	0	Ran 2 tests	OK
+test_joice_previa	0	Ran 11 tests	OK
+test_leitura_corporativo	0	Ran 3 tests	OK
+test_leitura_saude	0	Ran 3 tests	OK
+test_leitura_startup	0	Ran 3 tests	OK
+test_linhas_citadas	0	Ran 1 test	OK
+test_localizacao	1	Ran 11 tests	2 falhas anteriores no inglês
+test_mainquest_documentos	0	Ran 7 tests	OK
+test_mapa_rotulos	0	Ran 9 tests	OK
+test_mensagens_recebidas	0	Ran 3 tests	OK
+test_mundo_rotina	0	Ran 11 tests	OK
+test_music_player	0	Ran 10 tests	OK
+test_nomes_unicos	0	Ran 2 tests	OK
+test_notebook_contraste	0	Ran 4 tests	OK
+test_notebook_inicial	0	Ran 5 tests	OK
+test_objetos_apoio	0	Ran 4 tests	OK
+test_otavio_barba_cheia	0	Ran 1 test	OK
+test_pacote_sem_sobras	0	Ran 5 tests	OK
+test_pagina_joice	0	Ran 11 tests	OK
+test_passagens	0	Ran 8 tests	OK
+test_presenca_elenco	0	Ran 10 tests	OK
+test_regra_de_tela	0	Ran 3 tests	OK
+test_retornos_pessoas	0	Ran 6 tests	OK
+test_revisao_rayane_italo	1	Ran 3 tests	FileNotFoundError em docs da pasta enxuta
+test_sombra_solas	0	Ran 4 tests	OK
+test_story_docs	0	Ran 5 tests	OK
+test_tampos	0	Ran 3 tests	OK
+test_terraco_diurno	0	Ran 3 tests	OK
+test_transicoes_camera	0	Ran 2 tests	OK
+test_universidade	0	Ran 39 tests	OK
+test_varal_serie	1	Ran 9 tests	FileNotFoundError em docs da pasta enxuta
+test_vida_lugares	0	Ran 4 tests	OK
+test_voz_cena	0	Ran 15 tests	OK
+test_web_chat_imports	0	Ran 3 tests	OK
+test_world_routine	0	Ran 13 tests	OK
