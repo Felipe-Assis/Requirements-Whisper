@@ -48,6 +48,11 @@ init 5 python:
         renpy.image("bg praia_areia_" + _cn_luz,
                     Transform("images/evolucao/cidade/praia_areia_%s.png" % _cn_luz, xysize=(1920, 1080), fit="cover"))
 
+# Quem chega à areia pelo mapa vê o mesmo mar da história (im_fundo_vivo).
+image vivo praia_areia_manha = mar_vivo("manha")
+image vivo praia_areia_tarde = mar_vivo("tarde")
+image vivo praia_areia_noite = mar_vivo("noite")
+
 image bg mostra_auditorio = bg_cobrir("images/bg/mostra_auditorio.png")
 image bg cafe_esquina_manha = bg_cobrir("images/bg/cafe_esquina_manha.png")
 image bg cafe_esquina_tarde = bg_cobrir("images/bg/cafe_esquina_tarde.png")

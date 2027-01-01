@@ -136,3 +136,10 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | Medida dentro do vão da janela: 63 interiores com árvore atrás do vidro quase parada, fora da lista da auditoria (`pedidos/janelas-restantes.txt`) | entram nesta versão; grupo A em `evo/janelas`, grupo B em `evo/janelas-b` (`pedidos/janelas-3.txt`) |
 | 01/01/2027 | Largo da ladeira parado quando se chega pelo mapa | `evo/ar-ladeira`, com medição de todos os lugares visitáveis |
 | 01/01/2027 | `evo_lugar_chegada::letreiro_sozinho_na_tela` reprovou na praça com a máquina cheia (21 e 25 s contra 12 s) | repetição isolada no lote 45 |
+| 01/01/2027 | Cinco falas recusadas três vezes pelo conferidor: `co_05_entrevista_f91460a2` (Rosângela), `lig_davi_06`, `lig_edson_02`, `lig_lorena_02` e `scene_2_escritorio_07531bbe` (o gerador diz "Diana") | ficam só em texto; 838 de 843 com voz |
+| 01/01/2027 | Grupo B das janelas: 28 copas e um vidro fosco, provas olhadas uma a uma (`janelas-b/relatorio.md`) | junta com o grupo A em `evo/janelas` |
+| 01/01/2027 | `camera25d`: 25 casos comparavam fotos de um cenário vivo | teste corrigido em `922a1480`; suíte inteira passou no lote 47 |
+| 01/01/2027 | Segunda revisão da luz nas pessoas (`rev-luz-gente/relatorio-2.md`): aprovada, com um erro: a sombra de Nair, Dora e Iara ficava atrás da calçada | corrigido em `78b92024`; o teste `sombra_sobre_a_calcada` reprova as três na versão anterior e passa na atual; o piloto acusa sombra coberta em qualquer cena |
+| 01/01/2027 | Preferências ainda dizia "English (parcial)" e "As três rotas ainda não foram revisadas em inglês" | trocado em `16f67394` por "English" e "As vozes são em português." |
+| 01/01/2027 | Guia visual preparado: textos, entradas novas e comandos das 165 fotos (`guia-final/relatorio.md`) | na junção; faltam as fotos da versão final |
+| 01/01/2027 | Lotes 47, 48 e 49 na versão conjunta; partida do Corporativo pelas últimas escolhas até o epílogo, 112 escolhas, zero erro | `cgs_final` só roda com a variável `RW_CGS_FINAL`; passou na frente de cobertura |

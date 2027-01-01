@@ -10,6 +10,8 @@ init python in rw_insp:
     def cap(nome, maior=False):
         pasta = os.environ.get("RW_INSPECAO_DIR", "X:/dev-tmp/requirements-whisper/integracao-rotas/capturas")
         fase = os.environ.get("RW_INSPECAO_FASE", "atual")
+        if "RW_INSPECAO_DIR" in os.environ:
+            os.makedirs("%s/%s" % (pasta, fase), exist_ok=True)
         return "%s/%s/%s%s.png" % (pasta, fase, nome, "_maior" if maior else "")
 
     TEXTO_LONGO_REQ = ("A estudante cadastrada pode corrigir o valor de um gasto já lançado no mês atual, "

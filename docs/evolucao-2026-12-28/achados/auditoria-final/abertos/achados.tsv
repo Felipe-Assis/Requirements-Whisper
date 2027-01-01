@@ -31,3 +31,8 @@ Aterro, fala do bondinho (semana 6)	a fala podia terminar com as duas cabines at
 Terraço (dia e poente) e campo, cabos do bondinho	ponta de baixo solta no céu: 5 px no terraço, 1 a 2 px no campo	bfe51114	mesma curva prolongada até sob a encosta; máscara 0 nas pontas	9bbc0b7aa
 Abrigo e Copa do Aterro	vento em duas camadas (RwAmbiente e RwPlano)	junção com evo/acabamento	medido: 15% a 20% a mais no vão de dia, na proporção da folhagem de fora; nada à noite	fica como está
 Teste evo_gestos::a_palmeira_passa_uma_vez	falha igual no evo/junta puro: a água atrás da palmeira agora segue	evo/acabamento	água, cabo e reflexo fora da conta	1835f49f4
+Aterro nas três luzes, câmera 2.5D no extremo	a arte dobrava na borda (árvore à esquerda, mureta à direita)	652c9082	o que anda a mais some perto da borda; espelho medido 3-8 antes, 12-28 depois. Só o Aterro usa esse recuo	65713be1a
+Aterro, poste com a câmera no extremo	sombra clara do poste no lugar antigo	652c9082	céu e clarão no lugar do remendo	65713be1a
+Campo do campeonato (gol, chegada, beira) e terraço (dia, poente)	rede e guarda-corpo ondulavam com a água	652c9082/bfe51114	fios fora da máscara, gravada sem perda: fios 47%, 45% e 23% antes; 0%, 0% e 0,1% depois; vãos seguem em 98% a 100%	65713be1a
+Aterro com movimento desligado	sem barca e com cabos vazios	desde a água viva (M10)	barca e cabines paradas sobre a ilustração; à noite, no cabo que a arte pinta	65713be1a
+Teste vida_lugares (7 interiores escuros)	reprova com a máquina cheia	anterior	falha igual no evo/junta puro em carga (5 de 7) e passa com folga: o relógio do fundo anda menos com poucos quadros	repasse ao acabamento

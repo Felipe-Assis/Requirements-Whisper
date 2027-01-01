@@ -1,7 +1,10 @@
 # Guia visual: preparo da atualização final
 
 Branch `evo/perguntas`. Modelo: Claude Opus 5.6, esforço alto; quatro subagentes do mesmo modelo propuseram textos, e eu revisei e apliquei.
-@@ESTADO@@
+
+**Estado**: pronto para juntar em `8764be41`, com a `evo/junta` até `78b92024`. Falta só `evo/ar-ladeira` entrar; as fotos ficam para a versão final.
+
+Commits: `0f472e59` (textos, entradas, clipes e fotos), `bf9f1acb` (dois objetos), `dba3f73b` (quadro da senha), `fd3aa717` (idioma), `c6c62726` (prints antigos e três clipes) e `2eac8f8e` (Aterro, luz e lugares em movimento).
 
 ## O que mudou no texto
 
@@ -12,14 +15,16 @@ Branch `evo/perguntas`. Modelo: Claude Opus 5.6, esforço alto; quatro subagente
 
 ## O que entrou
 
-- **Atividades (17)**: encontros pelo caminho; celular por dentro; recados; ligações; câmera e álbum; aplicativos da cidade; produtos das três empresas; espiar as outras vagas; joguinhos; ser o robô; brincadeiras da ladeira; jogar na Copa; teste animado; palavra que se explica; imagem da semana; Preferências com "Só o texto"; vozes.
+- **Atividades (18)**: encontros pelo caminho; celular por dentro; recados; ligações; câmera e álbum; aplicativos da cidade; produtos das três empresas; espiar as outras vagas; joguinhos; ser o robô; brincadeiras da ladeira; jogar na Copa; teste animado; palavra que se explica; imagem da semana; Preferências com "Só o texto"; vozes; jogar em português ou inglês (10.357 falas nos dois idiomas, vozes só em português).
 - **Favor** O robô sou eu. **Joice**: o vestido na areia.
 - **Somados a entradas que já existiam**: Papo e curtidas, mesa do notebook, frases guardadas, exceção de um registro, Onde eu parei, Carregar e Salvar, duas bancadas, mapa no celular, comparação das vagas, curta e mural do final, bilhete dias depois e o caso da Bia.
 - **Cidade**: padaria no mapa e o largo da Rua da Ladeira dentro de Pontes (19 lugares).
 - **Elenco**: Vó, Yasmin e Samuel (50 pessoas).
-- **O que se move**: chegada com letreiro, sinais, janeiro apagado pela onda e a tarde no largo.
+- **O que se move**: chegada com letreiro, sinais, janeiro apagado pela onda, a tarde no largo, o Aterro com mar, barca e bondinho, e a luz e a sombra das pessoas.
 
 ## O que saiu, e por quê
+
+O quadro da regra da senha (`corporativo-co_16b_incidente-6`) foi refeito com a pergunta atual, a pedido da coordenação: imagem, miniatura, fatos e a frase lida no `guia.html`. Conferi a imagem. É a única foto publicada agora.
 
 Nenhuma entrada, nenhum quadro e nenhum clipe saiu: comparei os ids e a ordem dos quadros antes e depois.
 
@@ -29,7 +34,7 @@ Nenhuma entrada, nenhum quadro e nenhum clipe saiu: comparei os ids e a ordem do
 
 ## Fotos da versão final
 
-São 156 prints avulsos, além das campanhas, dos favores e dos clipes. Rode na raiz, depois de juntar as três frentes, nesta ordem:
+São 165 prints avulsos, além das campanhas, dos favores e dos clipes. Rode na raiz, depois de juntar a ladeira, nesta ordem:
 
 ```bash
 cd <worktree com a versão final e com docs/catalogo no disco>
@@ -46,15 +51,17 @@ python tools/guia/montar.py --check
 ```
 
 - `suites.py` não repete a suíte que já entregou todos os prints e diz o nome dos que faltaram.
-- O limite de tempo inclui a espera na fila. `<ffmpeg.exe>`: não há ffmpeg no PATH desta máquina; use o da última gravação.
+- `filmar.py` agora dá erro quando o clipe sai parado. O limite de tempo inclui a espera na fila. `<ffmpeg.exe>`: não há ffmpeg no PATH. No ensaio usei `C:/Program Files/DownloadHelper CoApp/ffmpeg.exe`.
+- Não remonte a página antes das fotos: na abertura, o celular passou a vir antes do notebook, e as imagens antigas ficariam trocadas.
 - Olhe as folhas de `recasar` antes de montar: os quadros das campanhas mudam de número a cada captura.
-- Os clipes novos são `movimento-cidade-5`, `movimento-rostos-3`, `movimento-lugares-1` e `movimento-lugares-2`.
+- Nove prints que ainda vinham de capturas antigas do catálogo (quarto, portal, registros, agenda, cineclube, aula, prova e formulário da Copa) passaram a sair das suítes; sem isso ficariam com a letra antiga.
+- Os clipes novos são `movimento-cidade-5`, `movimento-rostos-3`, `movimento-lugares-1` a `movimento-lugares-4`.
 
 Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<nome>.png`:
 
 | Suíte | Prints |
 |---|---|
-| `guia_fotos` | `quarto_contraplano`, `sair_confirmar`, `ladeira_largo` |
+| `guia_fotos` | `quarto_contraplano`, `sair_confirmar`, `ladeira_largo`, `idioma_ingles` |
 | `temas_restantes` | `cartaz_2_inicio`, `cartaz_3_montado`, `cartaz_5_cozinha`, `celular_2_vinicius`, `celular_3_davi_ve_tudo`, `celular_5_pronto`, `fio_3_tapada`, `fio_6_ligado`, `fio_8_resumo`, `momento_1_mangas`, `momento_2_rafa`, `momento_3_pudim_b`, `momento_5_aviso` |
 | `temas_ataque` | `porta_1_ordem` |
 | `pagina_joice` | `pagina_bilhetes`, `pagina_olhos`, `pagina_sombra` |
@@ -68,7 +75,14 @@ Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<n
 | `finais_telas::desfecho_e_quadros` | `fin_saude_cheio_1`, `fin_saude_cheio_2`, `fin_saude_cheio_3`, `fin_saude_cheio_4`, `fin_saude_cheio_6`, `fin_saude_cheio_album`, `fin_saude_cheio_cena` |
 | `jogos_convivencia` | `joice-1-convite-True`, `joice-3-apagao`, `joice-4-vela`, `joice-5-desenho`, `lanterna-1-comeco-False`, `lanterna-3-fosforos-False`, `tapa-1-comeco-False`, `tapa-3-bilhete-False`, `tapa-7-fim-False` |
 | `jogos_ludicos` | `lampada_2_testa`, `lampada_3_achou`, `lampada_7_fim`, `sombra_10_ademar`, `sombra_1_abre`, `sombra_8_banca_pronta` |
-| `dispositivos_capturas` | `vagas_comparar` |
+| `dispositivos_capturas::abertura` | `portal_lista`, `vagas_comparar` |
+| `evo_notebook::paginas_nas_tres_rotas_com_texto_maior` | `notebook_registros` |
+| `inspecao_integracao::objetos_do_quarto` | `quarto_notebook`, `quarto_celular` |
+| `catalogo_interacoes_capturas::agenda_reserva_sem_presenca` | `agenda_disponivel` |
+| `catalogo_extras_capturas::universidade_aula_saude` | `universidade_interacao_saude` |
+| `catalogo_extras_capturas::campeonato_formulario` | `campeonato_formulario_entrada` |
+| `catalogo_extras_capturas::cinema_sessao_completa` | `cinema_quadro_primeiro` |
+| `catalogo_extras_capturas::prova_questoes` | `prova_questao_1_entrada` |
 | `evo_final::joice_no_banco_da_praca` | `final_joice_2` |
 | `evo_final::j04_caso_inteiro` | `final_bia` |
 | `evo_final.noite::h05_do_filme_ao_coracao` | `final_curta`, `final_mural` |
@@ -111,7 +125,7 @@ Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<n
 | `evo_jogos_capturas_louca` | `jogo_louca` |
 | `evo_robo::capturas` | `robo_sala`, `robo_escolhe`, `robo_largo`, `robo_fim` |
 | `evo_voltas::brincadeiras` | `ladeira_tres`, `ladeira_placar`, `ladeira_pombo` |
-| `evo_ladeira::capturas` | `ladeira_laje`, `favor_robo_sala`, `favor_robo_largo`, `favor_robo_janela`, `favor_robo_laje`, `favor_robo_pingo`, `favor_robo_mural` |
+| `evo_ladeira::capturas` | `favor_robo_sala`, `favor_robo_largo`, `favor_robo_janela`, `favor_robo_laje`, `favor_robo_pingo`, `favor_robo_mural` |
 | `evo_gente::encontro_novo` | `encontro_ademar`, `encontro_rafa` |
 | `evo_gente::caminho_cena` | `encontro_caminho` |
 | `evo_gente::pedido` | `sabado_pedido` |
@@ -125,20 +139,37 @@ Cada print vai para `X:/dev-tmp/requirements-whisper/guia-visual-final/suites/<n
 | `voz_cena::corte_e_mixagem` | `voz_fala` |
 | `ultima_imagem::cartao` | `semana_imagem` |
 
-## Textos prontos para as três frentes
+## Texto que depende da ladeira
 
-Só entram quando cada branch estiver na versão conjunta. As descrições saem dos títulos dos commits; confira no jogo antes de colar.
+`evo/abertos` e `evo/luz-gente` já entraram na versão conjunta, e os clipes e textos delas estão no guia. De `evo/ar-ladeira` não falta texto: o clipe do largo já mostra vento nas folhas, no varal e na pipa. Só as fotos e o clipe da ladeira têm de ser tirados depois dela.
 
-- **`evo/abertos`** (652c9082, bfe51114): clipe no fim de `movimento-lugares`. Título: "O Aterro inteiro respira." Texto: "O mar, a barca, o bondinho, as nuvens e as copas andam juntos enquanto você conversa." Depois, em `lugares.json`, `aterro`: "Ao fundo, o bondinho sobe e desce o morro."
-- **`evo/ar-ladeira`** (1807ef3b, 70adfd8c, 152d15dc, 72bd4fa4): o clipe "A tarde no largo" já existe; some ao texto: "O mesmo vento passa no varal e nas folhas." A foto da laje e o clipe do largo só valem depois dela.
-- **`evo/luz-gente`** (5ba7e236, 7ac8f8b0): em "O que se move", clipe novo. Título: "A luz é a do lugar." Texto: "As pessoas recebem a luz de onde estão, e a sombra cai para o lado oposto." Muda todos os retratos em cena, então as fotos dependem dela.
+## Como foi conferido
 
-@@VALIDACAO@@
+- `citacoes.py`: 0 pendências, repetido depois da última junção.
+- `montar.py`, numa cópia, com prints falsos do tamanho certo: 691 prints entram, e a página monta com os seis clipes novos. Vi no navegador o mapa, o elenco e as seções novas.
+- Ids e títulos comparados com `83092f41`: nenhum saiu, 28 entraram.
+- `tools.test_aplica_falas` passa. Não rodei o lint: não mudei nenhum arquivo de `game/`.
+- **Ensaio das fotos**: rodei 30 das 77 suítes, só para provar o comando, e joguei as imagens fora. As que ajustei ou converti passaram. As demais não foram abertas agora: se um print faltar, `suites.py` diz o nome, e basta repetir o comando.
+- **Ensaio dos clipes**: gravei os seis novos e olhei folhas com quadros do começo ao fim, com medida do que se mexe nos três de lugares.
+
+O ensaio achou três defeitos que iriam para a versão final:
+
+| Defeito | Correção |
+|---|---|
+| Os clipes do largo e do Aterro saíam parados: o jogo para os lugares vivos quando há tela aberta, e o gravador abria duas | As telas do gravador não contam mais |
+| O letreiro do Instituto não gravava, e Mateus aparecia no quarto | Cada clipe abre no lugar certo |
+| O print do quarto falhava, e avisos cobriam cenas da ladeira | Espera fixa; avisos desligados nessas suítes |
+
+Os outros clipes de lugares vivos também podiam sair parados. A correção vale para todos na gravação final.
+
+**Sobras**: apaguei as cópias do jogo, os ensaios e as folhas, e conferi. Ficam nesta pasta o relatório, `fotos.tsv` (os 165 prints, com a suíte e o arquivo de origem) e `propostas/`.
+
 
 ## Dúvidas para quem conferir as fotos
 
 - **Corporativo**: no quadro 01079 de co_16, o cartão pode depender do que a pessoa testou. Se mostrar outro estado, use: "Na homologação, o cartão do 48213, com linha do tempo, atendente e botão de reabrir." O anexo de perfis (semanas 5, 7 e 8) não é citado.
-- **Saúde**: horas da abertura (07:03 e 07:05 no guia; por volta de 07:15 hoje), scene_4 quadro 1 e scene_9 quadro 4.
+- **Saúde**: horas de scene_4 quadro 1 e scene_9 quadro 4.
 - **GranaGo**: o texto segue o caminho de quem acerta; o suco do bandejão (st_08) e a fila (st_17) são do tempo livre. A frase de ajuda e o café no túnel (st_18) não são citados.
-- **Vozes**: 827 falas previstas e 746 arquivos na minha contagem; faltavam 81. O texto do guia diz "parte das conversas", que vale nos dois casos.
+- **Preferências do jogo**: ainda mostram "English (parcial)" e "As três rotas ainda não foram revisadas em inglês." (`game/scripts/mechanics/menus.rpy:196-198`). O guia diz que os textos em inglês estão completos. É texto do jogo; não mexi.
+- **Número 10.357**: contei os blocos de tradução de fala. Se entrar fala nova antes da versão final, atualize em `atividades.json`, `atividade-idioma`.
 - `docs/guia/perguntas-e-respostas.csv` ainda traz a pergunta antiga da senha. Não é do guia visual e não mexi.

@@ -115,7 +115,8 @@ screen im_interior(semana):
     key "K_BACKSPACE" action Return("mapa")
     key "alt_K_DOWN" action Function(im_rolar_salas, rolagem_salas, 170)
     key "alt_K_UP" action Function(im_rolar_salas, rolagem_salas, -170)
-    add im_bg_disp(im_poi_bg(im_local, semana))
+    $ fundo = im_poi_bg(im_local, semana)
+    add (im_fundo_vivo(fundo) or im_bg_disp(fundo))
     use localidade_camadas_visita(im_local)
     add Solid("#07131b38")
 

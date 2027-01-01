@@ -1079,6 +1079,6 @@ testsuite evo_celular:
         screenshot rw_insp.cap("parada_%s_%d" % (rota, semana), True)
         click id "im_parada_ver_resumo"
         pause until id "im_parada_numeros"
-        screenshot rw_insp.cap("parada_resumo", True)
+        screenshot rw_insp.cap("parada_resumo_%s_%d" % (rota, semana), True)
         click id "im_parada_continuar"
         pause until "Parada encerrada."
