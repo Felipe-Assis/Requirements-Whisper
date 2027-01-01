@@ -69,3 +69,4 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01, 0h02 | Interiores, lote 2 (56 fundos): vapor fora da xícara em dez fundos ([imagem](provas/acabamento-090-vapor.jpg)), postes do parque apagando, mais nuvem e sol cortados | devolvido; agora em lotes de 12, com recorte conferido de cada ponto |
 | 01/01, 0h02 | Papo juntado em `evo/junta` `c2a77492`. Mesmo defeito achado nas escolhas de `convivencia.rpy` e vizinhas (cerca de 70) | `evo/perguntas` aplica; Astra revisa |
 | 01/01, 0h02 | Pontas visuais prontas em `evo/pontas-visuais` `dee4c726`: 11 monitores, sete fins de semana com imagem, letra, resultado dos joguinhos | em revisão pelo Opus |
+| 01/01, 0h04 | Interiores, lote 3 (44 fundos): nenhum defeito novo; nove grupos de lugares aprovados, oito fundos pela mesma regra | com `evo/acabamento` |
