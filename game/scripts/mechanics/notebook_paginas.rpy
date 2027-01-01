@@ -21,19 +21,22 @@ define NOTEBOOK_PASTAS = {
     "corporativo": _("Mudanças e RFC"),
 }
 
-# Aplicativos que podem aparecer na Mesa. Papo tem página própria no notebook.
-define NOTEBOOK_APPS = {
-    "empresa": (None, "etiqueta"),
-    "sgc": ("SGC", "pasta"),
-    "wiki": (_("Wiki da equipe"), "livro"),
-    "copa": (_("Copa do Aterro"), "medalha"),
-    "joice": (_("Página da Joice"), "coracao"),
-    "contas": (_("Contas"), "nota"),
-    "portal": (_("Portal do aluno"), "agenda"),
-    "vagas": (_("Vagas"), "pessoa"),
+# Ícone e nome dos aplicativos são os do celular (CEL_APPS). Na Mesa cabe o nome por extenso.
+define NOTEBOOK_NOMES = {
+    "wiki": _("Wiki da equipe"),
+    "copa": _("Copa do Aterro"),
+    "joice": _("Página da Joice"),
+    "portal": _("Portal do aluno"),
 }
 
 init python:
+    def notebook_app_cara(app):
+        if app == "sgc":
+            # Só existe no computador.
+            return "SGC", "pasta"
+        nome, icone, _cor = CEL_APPS[app]
+        return __(NOTEBOOK_NOMES.get(app, nome)), icone
+
     def notebook_folha(cores, faixa, foco=False):
         """Folha com a faixa de cor no alto."""
         return Fixed(pal_caixa("#fffdf5", cores["cor"] if foco else "#e2dcc6", 5 if foco else 2), Solid(faixa, ysize=12))
@@ -45,12 +48,12 @@ init python:
                      xysize=(tam, tam))
 
     def notebook_apps_prontos():
-        """(aplicativo, screen) do que já chegou à partida e já tem tela."""
+        """(aplicativo, screen) do que já chegou à partida e já tem tela. O Papo tem página própria."""
         rota = current_route() if notebook_projeto_escolhido() else None
         prontos = []
         for app in rw_apps("notebook", rota, agenda_semana_visivel()):
             nome = _rw_app_id(app)
-            if nome in NOTEBOOK_APPS and renpy.has_screen("app_" + nome):
+            if app != "papo" and renpy.has_screen("app_" + nome):
                 prontos.append((app, "app_" + nome))
         return prontos
 
@@ -203,14 +206,14 @@ screen notebook_mesa(cores, estilo, tam):
                 xmaximum 580
                 box_wrap True
                 spacing 16
-                box_wrap_spacing 14
+                # Três fileiras cabem na janela: o Corporativo chega a oito aplicativos.
+                box_wrap_spacing 8
                 for app, tela in apps:
-                    $ nome_app, icone_app = NOTEBOOK_APPS[_rw_app_id(app)]
-                    $ nome_app = __(nome_app) if nome_app else cores["nome"]
+                    $ nome_app, icone_app = notebook_app_cara(app)
                     button:
                         style "empty"
-                        xysize (180, 160)
-                        padding (8, 10)
+                        xysize (180, 148)
+                        padding (8, 6)
                         background Transform(Flatten(rw_placa("#0b1115")), alpha=0.4)
                         hover_background rw_placa(cores["barra"], "#ffffff")
                         id ("notebook_app_" + app)
@@ -218,15 +221,15 @@ screen notebook_mesa(cores, estilo, tam):
                         action Function(notebook_app_abrir, app, tela)
                         vbox:
                             xalign 0.5
-                            spacing 8
+                            spacing 4
                             fixed:
-                                xysize (76, 76)
+                                xysize (68, 68)
                                 xalign 0.5
                                 add rw_placa("#ffffff")
                                 if _rw_app_id(app) == "empresa":
-                                    add Transform(HUD_ROTA_MARCA[rota][0], xysize=(60, 60), fit="contain") align (0.5, 0.5)
+                                    add Transform(HUD_ROTA_MARCA[rota][0], xysize=(54, 54), fit="contain") align (0.5, 0.5)
                                 else:
-                                    add rw_icone(icone_app, cores["cor"], 46, align=(0.5, 0.5))
+                                    add rw_icone(icone_app, cores["cor"], 42, align=(0.5, 0.5))
                                 if app in novidades:
                                     frame:
                                         background rw_placa("#c62f3d")
