@@ -63,7 +63,7 @@ init 7 python:
                     ("depois", _("agora não"), _("blz. é pequeno, depois vc vê")))),
         dict(id="st_frescobol", rota="startup", semana=4, de="st_ceo", jogo="frescobol",
             textos=jogos.CONVITE["frescobol"]["startup"][1],
-            opcoes=(("baixar", _("Bora! Pior que três trocas não fica"), _("Boa! Vou bater fraquinho. Se for forte, já peço desculpa")),
+            opcoes=(("baixar", _("Bora! Se a gente chegar na quarta já tá valendo"), _("Boa! Vou bater fraquinho. Se for forte, já peço desculpa")),
                     ("depois", _("Hoje não"), _("Tranquilo! O link fica aí. Eu treino contra a parede")))),
         dict(id="st_pombo", rota="startup", semana=5, de="st_estudante", jogo="pombo",
             textos=jogos.CONVITE["pombo"]["startup"][1] + (
@@ -77,7 +77,7 @@ init 7 python:
         dict(id="sa_pombo", rota="saude", semana=5, de="developer_coding", jogo="pombo",
             textos=jogos.CONVITE["pombo"]["saude"][1] + (
                 _("Tem um pão na chapa, eles descem pra pegar e vc espanta com água. Eu não consigo largar pão no fogo. Nem de mentira"),),
-            opcoes=(("baixar", _("Me passa esse jogo. Esse pão eu salvo"), _("Tá aí! Molha primeiro o que abrir a asa")),
+            opcoes=(("baixar", _("Manda aí, quero tentar salvar esse pão também"), _("Tá aí! Molha primeiro o que abrir a asa")),
                     ("depois", _("Eu ia torcer para o pombo"), _("Blz, vou fingir que não li. O link tá aí mesmo assim")))),
         dict(id="sa_s7_cesar", rota="saude", semana=7, de="developer_test",
             textos=(_("Sonhei que uma ficha sem nome gravava. Sem nome nenhum!"),
@@ -92,7 +92,7 @@ init 7 python:
         dict(id="co_pombo", rota="corporativo", semana=5, de="co_solicitante", jogo="pombo",
             textos=jogos.CONVITE["pombo"]["corporativo"][1] + (
                 _("É pombo atrás de pão na chapa. Meu número só sobe quando eu chego na cidade. Se aparecer do nada, fui eu."),),
-            opcoes=(("baixar", _("Baixei. Os pombos daqui que se cuidem"), _("Boa. Só não molha o pão.")),
+            opcoes=(("baixar", _("Baixei! Vou testar sem sinal também"), _("Boa. Só não molha o pão.")),
                     ("depois", _("E você joga dirigindo?"), _("Eu paro, né? Acho uma sombra, pego um café e aí vou espantar pombo. O link tá aí.")))),
         dict(id="co_s8_edson", rota="corporativo", semana=8, de="co_solicitante", marcado=True,
             textos=(_("Fala! Me disseram que amanhã já dá pra ver o chamado pelo número. Vou tentar da estrada."),
