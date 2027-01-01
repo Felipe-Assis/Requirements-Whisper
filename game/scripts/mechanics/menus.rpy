@@ -229,6 +229,16 @@ screen pref_pagina_imagem():
         use pref_linha(_("Tela")):
             textbutton _("Janela") style "painel_botao" text_size tam action Preference("display", "window") id "pref_janela"
             textbutton _("Tela cheia") style "painel_botao" text_size tam action Preference("display", "fullscreen") id "pref_tela_cheia"
+    if celular_pe_tem():
+        use pref_linha(_("Smartphone do jogo em pé"), _("Com o seu celular em pé, o do jogo ocupa a largura da tela.")):
+            for modo, nome in (("auto", _("Automático")), ("pedir", _("Quando eu pedir")), ("nao", _("Desligado"))):
+                textbutton nome:
+                    style "painel_botao"
+                    text_size tam
+                    id ("pref_celular_pe_" + modo)
+                    selected persistent.rw_celular_pe == modo
+                    action SetField(persistent, "rw_celular_pe", modo)
+                    alt (__("Smartphone do jogo em pé") + ": " + __(nome) + (__(", escolhido") if persistent.rw_celular_pe == modo else ""))
     use pref_linha(_("Movimento na tela"), _("Cenário, chuva, câmera e personagens. Desligado, tudo aparece parado e no mesmo tempo. Nos personagens, vale para quem entrar em cena depois.")):
         use pref_par("pref_vida_movimento", persistent.vida_movimento, SetField(persistent, "vida_movimento", True),
                      SetField(persistent, "vida_movimento", False), rotulo=_("Movimento na tela"))

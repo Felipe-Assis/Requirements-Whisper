@@ -29,9 +29,6 @@ class RolagemToque(unittest.TestCase):
                     if nivel == recuo + 4:
                         propriedades.append(texto)
                 bloco = " ".join(propriedades)
-                # Só este painel compartilha a área com os ícones que se arrastam.
-                if arquivo.name == "celular_home.rpy" and 'id "celular_painel"' in bloco and "draggable False" in bloco:
-                    continue
                 if re.search(r"\bscrollbars\b", bloco) and not re.search(r"\bdraggable +True\b", bloco):
                     faltam.append(f"{arquivo.relative_to(game)}:{numero}")
         self.assertEqual(faltam, [])
