@@ -24,6 +24,13 @@ define RW_ARTES_DE_OUTRA_HORA = [
     ("images/evolucao/interiores/farol_central_dia_ocupado.png", "images/evolucao/interiores/farol_central_poente_ocupado.webp"),
     ("images/cidade/casarao_tarde_gente.webp", "images/cidade/casarao_tarde_gente_dia.webp"),
     ("images/cidade/torre_tarde_gente.webp", "images/cidade/torre_tarde_gente_dia.webp"),
+    ("images/cidade/campus_manha.webp", "images/cidade/campus_manha_poente.webp"),
+    ("images/cidade/torre_elevador.webp", "images/cidade/torre_elevador_poente.webp"),
+    ("images/cidade/predio_tarde_gente.webp", "images/cidade/predio_tarde_gente_poente.webp"),
+    ("images/cidade/republica_tarde_gente.webp", "images/cidade/republica_tarde_gente_poente.webp"),
+    ("images/cidade/aceleradora_gente.webp", "images/cidade/aceleradora_gente_poente.webp"),
+    ("images/cidade/bandejao_gente.webp", "images/cidade/bandejao_gente_poente.webp"),
+    ("images/bg/transicao_campus.png", "images/bg/transicao_campus_poente.webp"),
 ]
 
 init python:
@@ -76,7 +83,7 @@ testsuite fachadas_progresso:
         assert eval renpy.loadable(cenario_fachada(lugar))
         assert eval ("noite" in cenario_fachada(lugar)) == (hora == 19)
         run Function(rw_audio_tick)
-        assert eval rw_audio_background() == "bg " + cenario_fachada(lugar).rsplit("/", 1)[-1][:-4]
+        assert eval rw_audio_background() == "bg " + cenario_fachada(lugar).rsplit("/", 1)[-1].rsplit(".", 1)[0]
         assert eval rw_audio_resolve(rw_audio_background(), current_route(), "im_intermissao") is not None
         screenshot rw_insp.cap("fachada_" + lugar + "_h" + str(hora), maior)
         keysym "K_RETURN"
@@ -93,7 +100,7 @@ testsuite fachadas_progresso:
         parameter hora = [9, 15, 18, 19]
         $ set_time(hora, 0)
         assert eval renpy.loadable(cenario_fachada(lugar))
-        assert eval rw_audio_resolve("bg " + cenario_fachada(lugar).rsplit("/", 1)[-1][:-4], "startup", "im_intermissao") is not None
+        assert eval rw_audio_resolve("bg " + cenario_fachada(lugar).rsplit("/", 1)[-1].rsplit(".", 1)[0], "startup", "im_intermissao") is not None
 
     testcase arte_de_outra_hora_tem_os_mesmos_registros:
         $ chosen_job = "startup"
@@ -103,6 +110,7 @@ testsuite fachadas_progresso:
 
     testcase sol_baixo_so_no_fim_da_tarde:
         assert eval all(renpy.loadable(cidade_arquivo(i + "_dia")) for i, p in CIDADE_PLANOS.items() if p.get("poente"))
+        assert eval all(renpy.loadable(cidade_arquivo(i + "_poente")) for i, p in CIDADE_PLANOS.items() if p.get("dourada"))
         $ set_time(14, 0)
         assert eval cenario_fachada("casarao").endswith("casarao_exterior_manha.png") and cenario_cafe_luz("startup_terraco_dia") == "startup_terraco_dia"
         $ set_time(18, 20)

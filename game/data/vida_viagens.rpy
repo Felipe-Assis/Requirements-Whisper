@@ -22,6 +22,10 @@ init 895 python:
                 lista.append(("copa", onde, (arquivo, mapa + ".webp"), dict(corte, pano=(.0023, .0026))))
         lista += [("cidade", (x - rx, y - ry, 2 * rx, 2 * ry), (arquivo,), corte) for x, y, rx, ry in pontos]
         RW_VIVOS["viagem/" + arte] = lista + list(luzes)
+        # A mesma arte com sol baixo (tools/cenarios/poente.py) é o mesmo desenho: as máscaras servem.
+        dourada = im_arte_dourada(arte)
+        if arte != dourada and renpy.loadable("images/" + dourada):
+            _rw_viagem(dourada, mapa[len("images/movimento/vivo_viagem_"):], *luzes, folha=folha, alca=alca, agua=agua, rua=rua, ceu=ceu, pontos=pontos)
 
     _rw_antigas = "evolucao/jogabilidade/transicoes/"
 
@@ -39,6 +43,7 @@ init 895 python:
     RW_VIVOS["viagem/cidade/metro_plataforma_cheia.webp"] = [rw_claridade(onde, (.34, .32, .24)) for onde in ((-10, 370, 160, 140), (180, 370, 170, 140))] + [
         rw_claridade((380, 440, 460, 340), (.16, .18, .22))]
     RW_VIVOS["viagem/cidade/torre_elevador.webp"] = [rw_claridade((640, 380, 430, 400), (.24, .20, .11)), rw_claridade((500, 90, 620, 330), (.12, .14, .16))]
+    RW_VIVOS["viagem/cidade/torre_elevador_poente.webp"] = [rw_claridade((560, 380, 600, 430), (.36, .22, .07)), rw_claridade((500, 90, 620, 330), (.20, .14, .08))]
 
     # ---- na rua e no campus, de dia
     _rw_viagem("bg/transicao_calcada.png", "calcada", folha=(200, 0, 1400, 800))
@@ -55,6 +60,12 @@ init 895 python:
     _rw_viagem("cidade/onibus_ponto_manha.webp", "ponto", folha=(0, 0, 1600, 760))
     _rw_viagem("cidade/onibus_ponto_chuva.webp", "ponto_chuva", folha=(0, 0, 1600, 760))
     _rw_viagem("cidade/transito_ponte_manha.webp", "ponte", folha=(0, 0, 480, 360), agua=(955, 340, 645, 100), ceu=(400, 0, 1200, 320))
+
+    # ---- as fachadas com gente: só na história, dentro do passeio de RwRua
+    _rw_viagem("cidade/predio_tarde_gente.webp", "predio", folha=(0, 0, 1600, 900), ceu=(0, 0, 330, 330))
+    _rw_viagem("cidade/republica_tarde_gente.webp", "republica", folha=(0, 0, 1600, 790), ceu=(0, 0, 700, 300))
+    _rw_viagem("cidade/aceleradora_gente.webp", "aceleradora", folha=(0, 0, 1360, 570), ceu=(0, 0, 1600, 300))
+    _rw_viagem("cidade/bandejao_gente.webp", "bandejao", folha=(0, 0, 1600, 630), ceu=(700, 0, 900, 230))
 
     # ---- na rua e no campus, à noite: a janela que apaga e a luz do poste no chão
     _rw_viagem("bg/transicao_calcada_noite.png", "calcada",
@@ -100,4 +111,5 @@ init 911 python hide:
         if chave in RW_VIVOS:
             rua = next((d for d in getattr(rua, "children", [rua]) if isinstance(d, RwRua)), None)
             if rua:
-                rua.parado = RwVivo(chave, rua.parado)
+                viva, dourada = RwVivo(chave, rua.parado), "viagem/cidade/%s_poente.webp" % pid
+                rua.parado = ConditionSwitch("sol_baixo()", RwVivo(dourada, rua.parado), "True", viva) if dourada in RW_VIVOS else viva

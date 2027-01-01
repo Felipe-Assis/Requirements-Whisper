@@ -6,8 +6,10 @@ init python:
         ("images/bg/transicao_calcada_noite.png", 20),
         ("images/bg/transicao_campus.png", 9),
         ("images/bg/transicao_campus_noite.png", 20),
+        ("images/bg/transicao_campus_poente.webp", 18),
         ("images/bg/transicao_elevador.png", 9),
         ("images/bg/transicao_elevador_noite.png", 20),
+        ("images/bg/transicao_elevador_poente.webp", 18),
         ("images/bg/transicao_escada.png", 18),
         ("images/bg/transicao_escada_dia.png", 9),
         ("images/bg/transicao_escada_noite.png", 20),
@@ -21,6 +23,7 @@ init python:
         ("images/cidade/calcada_noite.webp", 20),
         ("images/cidade/campus_chuva.webp", 9),
         ("images/cidade/campus_manha.webp", 9),
+        ("images/cidade/campus_manha_poente.webp", 18),
         ("images/cidade/campus_noite.webp", 20),
         ("images/cidade/casarao_escada_gente.webp", 9),
         ("images/cidade/metro_entrada_chuva.webp", 9),
@@ -35,6 +38,7 @@ init python:
         ("images/cidade/onibus_ponto_manha.webp", 9),
         ("images/cidade/onibus_ponto_noite.webp", 20),
         ("images/cidade/torre_elevador.webp", 9),
+        ("images/cidade/torre_elevador_poente.webp", 18),
         ("images/cidade/transito_ponte_manha.webp", 9),
         ("images/cidade/transito_ponte_noite.webp", 20),
         ("images/evolucao/jogabilidade/transicoes/metro_dia_plataforma.png", 9),
@@ -83,10 +87,18 @@ label rw_viagem:
     "Fim da viagem."
     return
 
+# Sem a câmera de RwRua e sem quem cruza, o que muda é do lugar.
+label rw_viagem_fachada:
+    scene
+    $ renpy.show("bg cidade_" + rw_viagem_pid, what=renpy.get_registered_image("bg cidade_" + rw_viagem_pid).parado)
+    "Fachada na tela."
+    return
+
 testsuite viagens:
     setup:
         $ _test.timeout = 30
     before testcase:
+        $ renpy._rw_viagem_antes = (_preferences.text_cps, _preferences.transitions, persistent.vida_movimento, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -98,16 +110,45 @@ testsuite viagens:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
 
+    after testcase:
+        $ _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, MAPA_TEMPO_CARTAO = renpy._rw_viagem_antes
+
     testcase lista_e_a_do_sorteio:
-        assert eval len(RW_VIAGEM_QUADROS) == 39
+        assert eval len(RW_VIAGEM_QUADROS) == 43
         # Os dois lados: quadro novo sem prova de vida, e prova de quadro que não sai mais.
         assert eval sorted(rw_viagens_sorteio()) == sorted(arte for arte, hora in RW_VIAGEM_QUADROS)
         assert eval all(hora in rw_viagens_sorteio()[arte] for arte, hora in RW_VIAGEM_QUADROS)
-        assert eval {c[len("viagem/"):] for c in RW_VIVOS if c.startswith("viagem/")} <= {arte[len("images/"):] for arte, hora in RW_VIAGEM_QUADROS}
+        # O que tem vida de viagem e não é sorteado só pode ser fachada com gente, que a história mostra.
+        assert eval all(CIDADE_PLANOS[c[len("viagem/cidade/"):].split(".")[0].replace("_poente", "")]["tipo"] == "fachada" for c in RW_VIVOS
+            if c.startswith("viagem/") and "images/" + c[len("viagem/"):] not in [arte for arte, hora in RW_VIAGEM_QUADROS])
         assert eval all(renpy.loadable(f) for c in RW_VIVOS if c.startswith("viagem/") for e in RW_VIVOS[c] for f in e[2])
 
+    testcase fim_de_tarde_sem_sol_alto:
+        # Chegada entre 17h30 e 19h: só a arte de sol baixo, a que já era dourada, a de chuva e a de túnel.
+        python:
+            rw_viagem_erros = []
+            for arte, horas in rw_viagens_sorteio().items():
+                if 18 in horas and (arte in IM_VIAGEM_SOL_ALTO or not arte.endswith("_poente.webp") and renpy.loadable(im_arte_dourada(arte))):
+                    rw_viagem_erros.append(arte)
+                if arte.endswith("_poente.webp") and horas != {18}:
+                    rw_viagem_erros.append(arte)
+        assert eval not rw_viagem_erros
+
+    testcase fachada_com_gente_se_mexe:
+        parameter pid = ["predio_tarde_gente", "republica_tarde_gente", "aceleradora_gente", "bandejao_gente"]
+        parameter hora = [15, 18]
+        $ set_time(hora, 0)
+        $ rw_viagem_pid = pid
+        run Jump("rw_viagem_fachada")
+        pause until "Fachada na tela."
+        pause 0.3
+        $ rw_viagem_a = rw_viagem_pontos()
+        pause 0.6
+        # Mais que o corte, a tela inteira estaria andando: não seria folha nem nuvem.
+        assert eval 300 < rw_viagem_mudou(rw_viagem_a, rw_viagem_pontos()) < 9000
+
     testcase quadro_se_mexe:
-        parameter numero = list(range(39))
+        parameter numero = list(range(43))
         $ quadro = RW_VIAGEM_QUADROS[numero]
         $ set_time(quadro[1], 0)
         $ rw_viagem_info = rw_viagem_desl(*quadro)
@@ -129,16 +170,18 @@ testsuite viagens:
 
     testcase sem_movimento_fica_a_mesma_imagem:
         parameter modo = [(2, False), (0, True)]
-        parameter numero = [0, 11, 16, 25, 38]
+        parameter numero = [0, 4, 13, 18, 20, 29, 42]
         $ quadro = RW_VIAGEM_QUADROS[numero]
         $ _preferences.transitions, persistent.vida_movimento = modo
         $ set_time(quadro[1], 0)
         $ rw_viagem_info = rw_viagem_desl(*quadro)
+        # O cartão se fecha em um segundo, e a máquina ocupada perdia a segunda foto.
+        $ MAPA_TEMPO_CARTAO = 30.0
         run Call("rw_viagem")
         pause until screen "im_transicao"
-        pause 0.2
         assert eval renpy.get_screen("im_transicao").scope["cartao"] == (modo[0] == 0)
         assert eval not isinstance(renpy.get_displayable("im_transicao", "im_transicao_ilustracao"), RwVivo)
+        pause 0.2
         $ rw_viagem_a = rw_viagem_pontos()
         pause 0.5
         assert eval rw_viagem_mudou(rw_viagem_a, rw_viagem_pontos(), 0) == 0

@@ -543,6 +543,14 @@ init python:
                 return segundos
         return MAPA_TEMPO_TRANSICAO[-1][1]
 
+    # Quadros de sol alto que saem do sorteio no fim da tarde; os dos mesmos meios que ficam já bastam.
+    IM_VIAGEM_SOL_ALTO = ("images/evolucao/jogabilidade/transicoes/onibus_dia_azul.png", "images/evolucao/jogabilidade/transicoes/metro_dia_plataforma.png",
+        "images/cidade/casarao_escada_gente.webp")
+
+    def im_arte_dourada(arte):
+        """O nome do mesmo desenho com sol baixo. Nem toda arte tem."""
+        return arte if arte.endswith("_poente.webp") else arte.rsplit(".", 1)[0] + "_poente.webp"
+
     def im_preparar_variante(desl, disponivel=None):
         """Escolhe uma vez para o segmento, sem alterar tempo, destino ou som."""
         if desl.get("_variante_aplicada"):
@@ -562,6 +570,8 @@ init python:
             candidatas = [desl.get("imagem")] + cidade_do_mapa(meio, periodo, de, para)
         if (meio, False) in nomes and not chove:
             candidatas.insert(0, "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, periodo == "noite")] + ".png")
+        if sol_baixo(desl["hora_fim"]):
+            candidatas = [im_arte_dourada(p) if p and disponivel(im_arte_dourada(p)) else p for p in candidatas if p not in IM_VIAGEM_SOL_ALTO]
         candidatas = [p for p in candidatas if p and disponivel(p)]
         if candidatas:
             escolhida = cidade_mais_antiga(candidatas)
