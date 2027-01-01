@@ -280,9 +280,6 @@
         {"quadro": "corporativo/00528", "legenda": "Kauã levanta um caso limite, e Valéria devolve a pergunta para você."},
         {"quadro": "corporativo/00538", "legenda": "O protótipo de Kauã mostra atendente, solução registrada e botão de reabrir."}
       ],
-      "objetos": [
-        {"arte": "artifacts/co_farol_consulta", "nome": "Cartão de consulta do Compasso"}
-      ],
       "escolha": {
         "pergunta": "Kauã pergunta o que acontece se o atendente tentar resolver o chamado sem descrever a solução.",
         "opcoes": [

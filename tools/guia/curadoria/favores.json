@@ -665,8 +665,8 @@
           "nome": "Zine As casas acordadas"
         },
         {
-          "arte": "favores/objetos/nara_expositor",
-          "nome": "Expositor da banca"
+          "arte": "favores/objetos/nara_banca",
+          "nome": "Banca das gravuras de Nara"
         }
       ],
       "escolha": {
