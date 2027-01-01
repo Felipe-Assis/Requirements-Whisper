@@ -1,5 +1,24 @@
 # Publicações no itch.io
 
+## Edição 2.0.2 · 01/01/2027
+
+Publicada nos quatro canais a partir da revisão `e672ff9da`. O Butler confirmou o processamento dos quatro. Às 19h48, o jogo abriu na página pública até a tela de título, sem erro.
+
+| Canal | Upload | Compilação | Anterior |
+| --- | --- | --- | --- |
+| Web | 20555053 | 3031443 | 3027907 |
+| Windows | 20554972 | 3031586 | 3028028 |
+| Linux | 20556388 | 3031643 | 3028093 |
+| macOS | 20556536 | 3031677 | 3028113 |
+
+O que mudou está em [novidades](itch/novidades-2.0.2.md). Tamanhos e SHA-256 ficam em [pacotes](itch/pacotes.json); o estado da página, em [publicação](itch/publicacao.json).
+
+**Provas.** Lint e 95 itens no computador: 93 passaram de primeira. `presenca_elenco` e `bainhas` estouraram o prazo com o processador cheio e passaram ao repetir. No modo celular, 20 de 20. A rota da Saúde chegou ao epílogo em modo seguro. No Chromium com toque simulado, o pacote do navegador passou nas três rotas. O Windows abriu nesta máquina. Linux e macOS tiveram só a integridade conferida; iPhone, Safari e celular físico ficaram sem teste.
+
+**Depois de enviar a versão do navegador**, a página ficou 15 minutos em "Loading game for the first time...". Saiu cerca de 20 segundos depois de aberta num navegador. Abra a página logo após o envio, em vez de consultar só o HTML; não está provado que a visita dê a partida.
+
+**Página.** Descrição e fundo creme publicados pelo dono. O número da versão fica sob o botão de tela cheia do itch.io; corrigido para a 2.0.3.
+
 ## Edição 2.0.1 · 01/01/2027
 
 Publicada nos quatro canais a partir da revisão `a02e34aee`. O Butler confirmou o processamento dos quatro, e a página pública abre a compilação nova do navegador.
