@@ -66,7 +66,7 @@ ARTES = {
 # reaproveita as medidas. Cada posto usa a programação do monitor correspondente na sala.
 PLANOS = {
     "escritorio_interior_tarde": "bg/planos/escritorio_chegada_fundo",
-    **{"escritorio_%s_bancada" % h: "bg/profundidade/escritorio_%s_bancada" % h for h in ("manha", "tarde", "noite")},
+    **{"escritorio_%s_bancada" % h: "bg/profundidade/escritorio_%s_bancada" % h for h in ("manha", "tarde")},
     "compasso_escritorio_telas_tarde": "planos/compasso_chegada_fundo",
     **{"compasso_escritorio_telas_" + h: "planos/compasso_telas_%s_fundo" % h for h in ("poente", "noite")},
     **{"central_atendimento_baia_" + h: "planos/central_baia" + sufixo + "_fundo"

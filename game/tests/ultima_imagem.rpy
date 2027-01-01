@@ -16,6 +16,17 @@ init python:
         return renpy.game.context().scene_lists.get_displayable_by_tag("master", "ultima_imagem")._tts_all(False)
 
 testsuite ultima_imagem:
+    testcase hora_do_fundo:
+        parameter caso = [
+            ("sa_6", 7, 0, "planos/quarto_manha.webp"),
+            ("sa_6", 15, 29, "planos/quarto_manha.webp"),
+            ("sa_6", 19, 0, "profundidade/quarto_noite_mesa.webp"),
+            ("co_5", 18, 0, "compasso_escritorio_poente.webp"),
+            ("co_6", 18, 0, "compasso_escritorio_poente.webp"),
+            ("co_6", 17, 29, "compasso_escritorio_tarde.png")]
+        $ set_time(caso[1], caso[2])
+        assert eval ultima_lugar(caso[0]) == "images/bg/" + caso[3]
+
     testcase cartao:
         parameter caso = [
             ("saude", "scene_18_2_codificacao_final", 6, "sa_6", "cadastro de pacientes", ""),
@@ -67,7 +78,7 @@ testsuite ultima_imagem:
         assert eval caso[4] in rw_ui_leitura()
         assert eval caso[5] in rw_ui_cartao
         assert eval renpy.loadable(ultima_lugar(caso[3]))
-        assert eval ("_noite" in ultima_lugar(caso[3])) == (caso[3] not in ("st_6", "co_5", "co_6"))
+        assert eval ("_noite" in ultima_lugar(caso[3])) == (time_period() == "noite")
         screenshot rw_insp.cap("ultima_imagem_" + caso[1])
         $ rw_ui_cartao = None
 

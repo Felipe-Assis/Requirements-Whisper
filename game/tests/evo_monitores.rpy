@@ -66,9 +66,9 @@ testsuite evo_monitores:
         $ persistent.vida_movimento = True
 
     testcase planos_proximos:
-        # As telas das baias ficam no m?vel, em outra camada que a TV.
+        # As telas das baias ficam no móvel, em outra camada que a TV.
         parameter nome = ["escritorio_interior_tarde", "escritorio_chegada_perto", "escritorio_manha_bancada",
-            "escritorio_tarde_bancada", "escritorio_noite_bancada", "compasso_escritorio_chegada",
+            "escritorio_tarde_bancada", "compasso_escritorio_chegada",
             "compasso_escritorio_telas_manha", "compasso_escritorio_telas_tarde", "compasso_escritorio_telas_poente",
             "compasso_escritorio_telas_noite", "central_atendimento_baia", "central_atendimento_baia_poente"]
         $ rw_tela_caso = (nome, "janela_carga" if nome.endswith("telas_noite") else "papel")
