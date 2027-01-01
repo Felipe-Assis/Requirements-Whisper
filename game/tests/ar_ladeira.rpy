@@ -23,12 +23,20 @@ init python:
         "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
         "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
         "rente_dourada": ("ladeira_rente", "_dourada", {"pingo": True}, None, None, None),
+        "sala_manha": ("favor_pontes_sala_janela", "", {}, None, None, None),
+        "sala_tarde": ("favor_pontes_sala_plantao", "", {}, None, None, None),
+        "sala_noite": ("favor_pontes_sala_plantao", "_noite", {}, None, None, None),
+        "sala_fazer": ("favor_pontes_sala_fazer", "", {}, None, None, None),
+        "sala_animais": ("animais_sala", "", {}, None, None, None),
+        "sala_animais_noite": ("animais_sala", "_noite", {}, None, None, None),
+        "sala_bancada": ("favor_pontes_fazer_g3", "", {}, None, None, None),
+        "sala_bancada_noite": ("favor_pontes_fazer_g3", "_noite", {}, None, None, None),
     }
 
     # O acontecimento que cada filme mostra.
     AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
                 "laje_dia": "aves", "laje_dourada": "rajada", "laje_perto": "aves", "janela_dia": "rajada", "janela_dourada": "rajada", "balcao_dia": "petalas",
-                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada"}
+                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada", "sala_tarde": "rajada", "sala_animais": "rajada"}
 
     class ArGravador(object):
         """Cada foto adianta o jogo 1/15 de segundo: o filme não depende da velocidade da máquina."""
@@ -158,6 +166,17 @@ init python:
             fila.extend(c for c in (getattr(d, "children", None) or [getattr(d, "child", None)]) if c is not None)
         return achadas
 
+    def ar_prova_brilho(janela, caixa):
+        """O claro médio de um pedaço do largo (pixels da arte) com a rajada no auge e uma janela toda apagada."""
+        store.ar_janela = lambda tempo: (janela, 1.0)
+        AR_ACASO.passa = lambda *a: ("rajada", 1.5)
+        for n in range(4):
+            renpy.pause(0.05)
+        x0, y0, x1, y1 = (n * 1.25 for n in caixa)
+        foto = renpy.load_surface(im.Data(renpy.screenshot_to_bytes((1920, 1080)), "foto.png"))
+        return sum(foto.get_at((int(x0 + (x1 - x0) * (i + .5) / 6), int(y0 + (y1 - y0) * (j + .5) / 6)))[c]
+                   for i in range(6) for j in range(6) for c in range(3)) / 108.0
+
     def ar_prova_hora(peca):
         """O instante do último quadro desenhado pela peça."""
         return peca.modelo.uniforms["u_rw_tempo"] if peca.modelo is not None else 0.0
@@ -174,6 +193,18 @@ label ar_prova_cena(nome):
     $ cam25_corta()
     scene black
     "Outra cena."
+    return
+
+label ar_prova_janelas:
+    $ ar_prova_monta("largo_noite", vazio=True)
+    python:
+        ar_prova_guarda = ar_janela
+        # Janela e onde ela está na arte do morro.
+        ar_prova_claros = {n: (ar_prova_brilho(0.0, c), ar_prova_brilho(n, c)) for n, c in (
+            (60.0, (626, 157, 650, 187)), (80.0, (748, 159, 780, 190)), (120.0, (838, 221, 869, 261)), (140.0, (449, 170, 467, 198)))}
+        ar_janela = ar_prova_guarda
+        del AR_ACASO.passa
+    "Janelas medidas."
     return
 
 testsuite ar_ladeira:
@@ -200,8 +231,15 @@ testsuite ar_ladeira:
         $ ar_dispara("a")
         $ AR_ACASO.limpa()
         assert eval AR_ACASO.passa("B", {"a": 5.0}, 1.0)[0] is None
+    testcase janela_apagada:
+        # Com a rajada no auge, a janela que se apaga fica apagada: o vento não traz de volta a cor acesa.
+        run Start()
+        pause until screen "say"
+        run Jump("ar_prova_janelas")
+        pause until "Janelas medidas." timeout 15
+        assert eval all(aceso > 90 and apagado < .5 * aceso for aceso, apagado in ar_prova_claros.values())
     testcase acontecimento:
-        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
+        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia", "sala_tarde", "sala_animais", "sala_bancada_noite"]
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -213,7 +251,7 @@ testsuite ar_ladeira:
         pause until "Cena montada."
         pause 0.5
         $ pecas = ar_pecas()
-        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1}[lugar[:2]]
+        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1, "sa": 1}[lugar[:2]]
         assert eval not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
         $ ar_dispara("rajada")
         pause 0.4
