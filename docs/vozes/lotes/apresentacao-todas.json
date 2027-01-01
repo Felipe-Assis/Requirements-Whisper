@@ -7,5 +7,5 @@
  {"id": "scene_4_retorno_casa_d48278f8", "quem": "npc_roommate", "trechos": [["enthusiasm", "E aí? Sobreviveu ao primeiro dia??"], ["pride", "Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta! Que disso eu entendo!"]], "telefone": false},
  {"id": "joice_encontro_47299eb3", "quem": "joice", "trechos": [["enthusiasm", "Oi! Eu sou a Joice!"], ["contentment", "Vim comparar uns desenhos com o pessoal."], ["affection", "Senta aqui se tiver um tempinho."]], "telefone": false},
  {"id": "joice_encontro_f737c9d1", "quem": "joice", "trechos": [["amusement", "Eu estudo roupa mas acabo reparando em tudo! Até em cadeira bonita que dá dor nas costas!"]], "telefone": false},
- {"id": "joice_encontro_e3137e0e", "quem": "joice", "trechos": [["affection", "[baixo] Até a próxima! Gostei da companhia."]], "telefone": false}
+ {"id": "joice_encontro_e3137e0e", "quem": "joice", "trechos": [["affection", "Até a próxima! Gostei da companhia."]], "telefone": false}
 ]

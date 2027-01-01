@@ -25,6 +25,8 @@ EQUIVALENCIAS = {
     "raiane": "rayane", "rayanne": "rayane", "byebyefumo": "bye bye fumo", "baibai fumo": "bye bye fumo",
     "edison": "edson",
     # Sons iguais que ele grafa de outro jeito. O r final não se ouve na fala do Rio.
+    "avó": "vó", "estar": "tá", "x": "xis", "samuka": "samuca", "oh": "ó", "a tira": "atira", "dá a outra": "dá outra", "du-vi-do": "duvido",
+    "hã": "hum", "ahn": "hum", "hm": "hum",
     "sair": "saí", "conseguir": "consegui", "porquê": "por quê", "cesta": "sexta",
     # Siglas: o pedido leva as letras por extenso.
     "cpf": "cê pê éfe", "cto": "cê tê ó", "ceo": "ci í ôu", "cab": "cê á bê", "api": "á pê í", "sgc": "ésse gê cê",
@@ -53,6 +55,8 @@ def por_extenso(numero):
 
 def palavras(frase):
     frase = frase.lower()
+    # "Aaah", "nãão" e "goool" chegam do Whisper sem o alongado; "hummm" e "hmm" são o mesmo som.
+    frase = re.sub(r"([aeiouáéíóúâêôãõàmh])\1+", r"\1", frase)
     for original, equivalente in EQUIVALENCIAS.items():
         frase = re.sub(r"(?<!\w)" + re.escape(original) + r"(?!\w)", equivalente, frase)
     frase = re.sub(r"r\$ ?(\d+)", r"\1 reais", frase).replace("%", " por cento")
