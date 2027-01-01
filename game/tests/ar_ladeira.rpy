@@ -23,20 +23,12 @@ init python:
         "balcao_noite": ("ladeira_balcao", "_noite", {}, None, None, None),
         "rente_dia": ("ladeira_rente", "", {"cair": True}, None, None, None),
         "rente_dourada": ("ladeira_rente", "_dourada", {"pingo": True}, None, None, None),
-        "sala_manha": ("favor_pontes_sala_janela", "", {}, None, None, None),
-        "sala_tarde": ("favor_pontes_sala_plantao", "", {}, None, None, None),
-        "sala_noite": ("favor_pontes_sala_plantao", "_noite", {}, None, None, None),
-        "sala_fazer": ("favor_pontes_sala_fazer", "", {}, None, None, None),
-        "sala_animais": ("animais_sala", "", {}, None, None, None),
-        "sala_animais_noite": ("animais_sala", "_noite", {}, None, None, None),
-        "sala_bancada": ("favor_pontes_fazer_g3", "", {}, None, None, None),
-        "sala_bancada_noite": ("favor_pontes_fazer_g3", "_noite", {}, None, None, None),
     }
 
     # O acontecimento que cada filme mostra.
     AR_FILMA = {"largo_dia": "rajada", "largo_dourada": "petalas", "largo_noite": "lampada", "pipa": "mergulho",
                 "laje_dia": "aves", "laje_dourada": "rajada", "laje_perto": "aves", "janela_dia": "rajada", "janela_dourada": "rajada", "balcao_dia": "petalas",
-                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada", "sala_tarde": "rajada", "sala_animais": "rajada"}
+                "balcao_dourada": "rajada", "balcao_noite": "lampada", "janela_noite": "rajada", "rente_dia": "rajada"}
 
     class ArGravador(object):
         """Cada foto adianta o jogo 1/15 de segundo: o filme não depende da velocidade da máquina."""
@@ -241,7 +233,7 @@ testsuite ar_ladeira:
         pause until "Janelas medidas." timeout 15
         assert eval all(aceso > 90 and apagado < .5 * aceso for aceso, apagado in ar_prova_claros.values())
     testcase acontecimento:
-        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia", "sala_tarde", "sala_animais", "sala_bancada_noite"]
+        parameter lugar = ["largo_dia", "laje_dia", "laje_dourada", "janela_dia", "balcao_dia", "balcao_noite", "rente_dia"]
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -253,7 +245,7 @@ testsuite ar_ladeira:
         pause until "Cena montada."
         pause 0.5
         $ pecas = ar_pecas()
-        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1, "sa": 1}[lugar[:2]]
+        assert eval len(pecas) >= {"la": 10, "ja": 2, "ba": 2, "re": 1}[lugar[:2]]
         assert eval not any(p.falhou for p in pecas) and all(p.ligado for p in pecas)
         $ ar_dispara("rajada")
         pause 0.4

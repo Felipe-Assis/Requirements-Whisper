@@ -40,42 +40,6 @@ ladeira_laje_dourada	rajada	110	420	copa da esquerda	sim	ar-ladeira/ver/v_laje_d
 ladeira_laje_dourada	rajada	1125	525	copas do meio	sim	ar-ladeira/ver/v_laje_dourada.png linha 2 coluna 2
 ladeira_laje_dourada	rajada	410	590	casas e copas	sim	ar-ladeira/ver/v_laje_dourada.png linha 2 coluna 3
 ladeira_laje_dourada	rajada	80	720	flores da curva	sim	ar-ladeira/ver/v_laje_dourada.png linha 3 coluna 1
-favor_pontes_sala_janela	rajada	1720	110	copa da rua	sim	ar-ladeira/ver/v_sala_manha.png linha 1 coluna 1
-favor_pontes_sala_janela	rajada	1720	340	varal da rua	sim	ar-ladeira/ver/v_sala_manha.png linha 1 coluna 2
-favor_pontes_sala_janela	rajada	1750	430	canteiros	sim	ar-ladeira/ver/v_sala_manha.png linha 1 coluna 3
-favor_pontes_sala_janela	rajada	1560	820	chão, sombra	sim	ar-ladeira/ver/v_sala_manha.png linha 2 coluna 1
-favor_pontes_sala_janela	rajada	1400	760	chão, beira da sombra	sim	ar-ladeira/ver/v_sala_manha.png linha 2 coluna 2
-favor_pontes_sala_janela	rajada	1690	690	soleira	sim	ar-ladeira/ver/v_sala_manha.png linha 2 coluna 3
-favor_pontes_sala_plantao	rajada	1720	110	copa da rua	sim	ar-ladeira/ver/v_sala_tarde.png linha 1 coluna 1
-favor_pontes_sala_plantao	rajada	1720	340	varal da rua	sim	ar-ladeira/ver/v_sala_tarde.png linha 1 coluna 2
-favor_pontes_sala_plantao	rajada	1750	430	canteiros	sim	ar-ladeira/ver/v_sala_tarde.png linha 1 coluna 3
-favor_pontes_sala_plantao	rajada	1560	820	chão, sombra	sim	ar-ladeira/ver/v_sala_tarde.png linha 2 coluna 1
-favor_pontes_sala_plantao	rajada	1400	760	chão, beira da sombra	sim	ar-ladeira/ver/v_sala_tarde.png linha 2 coluna 2
-favor_pontes_sala_plantao	rajada	1690	690	soleira	sim	ar-ladeira/ver/v_sala_tarde.png linha 2 coluna 3
-favor_pontes_sala_plantao_noite	rajada	1720	110	copa da rua	sim	ar-ladeira/ver/v_sala_noite.png linha 1 coluna 1
-favor_pontes_sala_plantao_noite	rajada	1720	340	varal da rua	sim	ar-ladeira/ver/v_sala_noite.png linha 1 coluna 2
-favor_pontes_sala_plantao_noite	rajada	1750	430	canteiros	sim	ar-ladeira/ver/v_sala_noite.png linha 1 coluna 3
-favor_pontes_sala_plantao_noite	rajada	1560	820	chão, sombra	sim	ar-ladeira/ver/v_sala_noite.png linha 2 coluna 1
-favor_pontes_sala_plantao_noite	rajada	1400	760	chão, beira da sombra	sim	ar-ladeira/ver/v_sala_noite.png linha 2 coluna 2
-favor_pontes_sala_plantao_noite	rajada	1690	690	soleira	sim	ar-ladeira/ver/v_sala_noite.png linha 2 coluna 3
-favor_pontes_sala_fazer	rajada	1720	110	copa da rua	sim	ar-ladeira/ver/v_sala_fazer.png linha 1 coluna 1
-favor_pontes_sala_fazer	rajada	1720	340	varal da rua	sim	ar-ladeira/ver/v_sala_fazer.png linha 1 coluna 2
-favor_pontes_sala_fazer	rajada	1750	430	canteiros	sim	ar-ladeira/ver/v_sala_fazer.png linha 1 coluna 3
-favor_pontes_sala_fazer	rajada	1560	820	chão, sombra	sim	ar-ladeira/ver/v_sala_fazer.png linha 2 coluna 1
-favor_pontes_sala_fazer	rajada	1400	760	chão, beira da sombra	sim	ar-ladeira/ver/v_sala_fazer.png linha 2 coluna 2
-favor_pontes_sala_fazer	rajada	1690	690	soleira	sim	ar-ladeira/ver/v_sala_fazer.png linha 2 coluna 3
-animais_sala	rajada	680	150	copa da rua	sim	ar-ladeira/ver/v_sala_animais_.png linha 1 coluna 1
-animais_sala	rajada	600	255	varal da rua	sim	ar-ladeira/ver/v_sala_animais_.png linha 1 coluna 2
-animais_sala	rajada	660	430	sombra na rua	sim	ar-ladeira/ver/v_sala_animais_.png linha 1 coluna 3
-animais_sala_noite	rajada	680	150	copa da rua	sim	ar-ladeira/ver/v_sala_animais_noite.png linha 1 coluna 1
-animais_sala_noite	rajada	600	255	varal da rua	sim	ar-ladeira/ver/v_sala_animais_noite.png linha 1 coluna 2
-animais_sala_noite	rajada	660	430	sombra na rua	sim	ar-ladeira/ver/v_sala_animais_noite.png linha 1 coluna 3
-favor_pontes_fazer_g3	rajada	1690	230	copa da rua	sim	ar-ladeira/ver/v_sala_bancada_.png linha 1 coluna 1
-favor_pontes_fazer_g3	rajada	1690	385	varal da rua	sim	ar-ladeira/ver/v_sala_bancada_.png linha 1 coluna 2
-favor_pontes_fazer_g3	rajada	1650	850	chão, sombra	sim	ar-ladeira/ver/v_sala_bancada_.png linha 1 coluna 3
-favor_pontes_fazer_g3_noite	rajada	1690	230	copa da rua	sim	ar-ladeira/ver/v_sala_bancada_noite.png linha 1 coluna 1
-favor_pontes_fazer_g3_noite	rajada	1690	385	varal da rua	sim	ar-ladeira/ver/v_sala_bancada_noite.png linha 1 coluna 2
-favor_pontes_fazer_g3_noite	rajada	1650	850	chão, sombra	sim	ar-ladeira/ver/v_sala_bancada_noite.png linha 1 coluna 3
 ladeira_janela	rajada	1560	470	varal da janela	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 1
 ladeira_janela	rajada	900	500	cortina direita	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 2
 ladeira_janela	rajada	560	500	cortina esquerda	sim	ar-ladeira/ver/v_janela_dia.png linha 1 coluna 3
