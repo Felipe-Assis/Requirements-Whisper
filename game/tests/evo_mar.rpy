@@ -8,11 +8,11 @@ init python:
     def mar_quadros():
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
-        planos = [mar_vivo(), mar_vivo("tarde"), mar_vivo("noite"),
+        planos = [mar_vivo(), mar_vivo("tarde"), mar_vivo("poente"), mar_vivo("noite"),
             MarVivo("orla", CGS["encontro_orla"]["arquivo"]),
             MarVivo("orla_noite", CGS["encontro_orla_noite"]["arquivo"])]
         for plano in planos:
-            areia = plano.luz in ("manha", "tarde", "noite")
+            areia = plano.luz in ("manha", "tarde", "poente", "noite")
             ceus, morros = [], []
             for t in (4.5, 7., 9.) if areia else (2.,):
                 plano.ultimo = None
@@ -107,7 +107,7 @@ testsuite evo_mar:
         $ _preferences.transitions = 0
 
     testcase areia:
-        parameter luz = [(8, "manha"), (15, "tarde"), (19, "noite")]
+        parameter luz = [(8, "manha"), (15, "tarde"), (18, "poente"), (19, "noite")]
         $ mar_hora = luz[0]
         run Jump("mar_teste_praia")
         pause until "Você desce pelo acesso"

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ConvivenciaTests(unittest.TestCase):
     def setUp(self):
-        self.store = SimpleNamespace(im_semana_atual=6, im_bloco_atual="principal",
+        self.store = SimpleNamespace(im_semana_atual=6, im_bloco_atual="principal", im_local="mesa",
                                      convivencia_memoria={}, convivencia_assuntos={}, convivencia_visitas={}, favores_itens={}, chat_conhecidos_semana={},
                                      chat_conhecidos=set(), contacts=set(), npc_encontros={}, registros=set())
         self.favores = {}
@@ -22,10 +22,12 @@ class ConvivenciaTests(unittest.TestCase):
                    "favor_convivencia_ocupados": lambda semana: self.ocupados,
                    "chat_pessoa_conhecida": lambda cid: cid in self.store.chat_conhecidos or cid in self.store.contacts,
                    "current_route": lambda: "saude",
+                   "_im_minutos_do_dia": lambda: 16 * 60, "im_trajeto": lambda de, para: {"minutos": 15},
                    # Todo lugar aberto e nenhum assunto pendente: a retomada é provada em game/tests/evo_gente.rpy.
                    "im_poi": lambda poi: {"id": poi}, "im_dados": lambda semana: {}, "gente_assunto_pendente": lambda cid: False,
                    "FAVORES_PESSOAS": {"favor_nina": {"etapas": ("preparar", "continuidade")}},
                    "FAVORES_BLOCOS": ("principal", "legado")}
+        load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/data/convivencia.rpy", self.ns)
         load_init("game/logic/convivencia.rpy", self.ns)
 

@@ -11,6 +11,34 @@ from PIL import Image, ImageEnhance
 
 IMAGENS = Path(__file__).resolve().parents[2] / "game/images"
 N = 17
+
+# As máscaras de vento e recorte não mudam. O céu limpo e a cor atrás
+# das folhas precisam acompanhar a arte, ou o movimento revela o azul do dia.
+ABERTOS = {
+    "bg/academia_exterior_dia": "academia",
+    "bg/aceleradora_exterior_dia": "aceleradora",
+    "bg/bandejao_exterior_dia": "bandejao",
+    "bg/cafe_esquina_exterior_dia": "cafe",
+    "bg/cineclube_exterior_dia": "cineclube",
+    "bg/galeria_exterior_dia": "galeria",
+    "bg/mercado_exterior_dia": "mercado",
+    "bg/empresa_exterior_tarde": "saude",
+    "bg/fachada_instituto_tarde": "instituto",
+    "bg/torre_vertice_exterior_tarde": "torre",
+    "favores/bg/orla_tarde": "orla",
+}
+
+
+def abertos():
+    artes = {"evolucao/cidade/praia_areia_tarde.png": "evolucao/cidade/praia_areia_poente.webp"}
+    for base, lugar in ABERTOS.items():
+        artes[base + ".png"] = base.rsplit("_", 1)[0] + "_poente.webp"
+        for parte in ("ceu", "tras"):
+            origem = "tarde_" + parte if base.endswith("_tarde") else parte + "_dia"
+            artes[f"movimento/mov_{lugar}_{origem}.webp"] = f"movimento/mov_{lugar}_poente_{parte}_dia.webp"
+    return artes
+
+
 # De, para, artes e, quando a troca lava a cor, quanto devolver de saturação e contraste.
 TROCAS = (
     ("planos/central_baia_fundo.webp", "planos/central_baia_poente_fundo.webp",
@@ -31,6 +59,7 @@ TROCAS = (
      {"cidade/casarao_tarde_gente.webp": "cidade/casarao_tarde_gente_dia.webp",
       "cidade/torre_tarde_gente.webp": "cidade/torre_tarde_gente_dia.webp",
       "bg/profundidade/onibus_cidade_tarde.webp": "bg/profundidade/onibus_cidade_dia.webp"}, 1.45, 1.12),
+    ("bg/casarao_exterior_manha.png", "bg/casarao_exterior_tarde.png", abertos(), 1.3, 1.0),
 )
 # Nuvem rosada que a troca deixa para trás: onde fica o céu (esquerda, alto, direita, baixo).
 CEU_DE_DIA = {

@@ -9,7 +9,7 @@ label cenario_chegada(lugar, forcar=False, dia="livre"):
         if lugar == "pontes":
             $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual), what=rw_ambiente("images/favores/bg/pontes_exterior%s.png" % ("_noite" if time_period() == "noite" else ""), dia, lugar))
         else:
-            $ renpy.show("bg " + ("favor_" if "/favores/" in cn_fachada else "") + cn_fachada.rsplit("/", 1)[-1][:-4], what=rw_ambiente(cn_fachada, dia, lugar))
+            $ renpy.show("bg " + ("favor_" if "/favores/" in cn_fachada else "") + cn_fachada.rsplit("/", 1)[-1].rsplit(".", 1)[0], what=rw_ambiente(cn_fachada, dia, lugar))
         $ cn_nome = __(MAPA_LUGARES[lugar]["nome"])
         window hide
         $ lugar_titulo_chegar(lugar, segura=lambda: rw_chegada_andando() and not rw_chegada_vista())
@@ -105,7 +105,7 @@ label cenario_biblioteca_companhia:
     return
 
 label cenario_praia_curta:
-    $ renpy.show(("bg", "praia_areia_" + time_period()), what=mar_vivo(time_period()))
+    $ renpy.show(("bg", "praia_areia_" + cenario_luz_externa()), what=mar_vivo(cenario_luz_externa()))
     $ cam25_foco(0.58, 0.44, 1.08, t=5.0)
     "{i}Você desce pelo acesso do calçadão e fica perto da areia seca. Por quinze minutos, não precisa registrar nada.{/i}"
     $ cam25_sai(2.0)
@@ -114,7 +114,7 @@ label cenario_praia_curta:
     return
 
 label cenario_praia_descanso:
-    $ renpy.show(("bg", "praia_areia_" + time_period()), what=mar_vivo(time_period()))
+    $ renpy.show(("bg", "praia_areia_" + cenario_luz_externa()), what=mar_vivo(cenario_luz_externa()))
     $ cam25_foco(0.36, 0.50, 1.12, t=7.0)
     "{i}Você deixa passar meia hora junto à água. A sombra avança pela areia e o ruído da rua fica mais distante.{/i}"
     $ cam25_sai(2.0)
