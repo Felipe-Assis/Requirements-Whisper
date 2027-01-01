@@ -53,15 +53,15 @@
           "roteiro": "game/story/act1_descoberta/scene_1_quarto.rpy"
         },
         {
-          "quadro": "saude/00008",
+          "quadro": "saude/00004",
           "legenda": "O convite diz o dia, a hora e o lugar da primeira visita."
         },
         {
-          "quadro": "saude/00010",
+          "quadro": "saude/00013",
           "legenda": "Com o convite lido, é hora de separar o que vai levar."
         },
         {
-          "quadro": "saude/00019",
+          "quadro": "saude/00014",
           "legenda": "A garrafinha quase ficou para trás."
         },
         {

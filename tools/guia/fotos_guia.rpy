@@ -66,3 +66,6 @@ testsuite guia_fotos:
         pause 3.0
         screenshot rw_insp.cap("idioma_ingles")
         run Language(None)
+        # Com a pergunta aberta, o motor de testes passa e não fecha.
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
