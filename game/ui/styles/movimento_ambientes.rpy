@@ -18,6 +18,7 @@
 define RW_MOVIMENTO_SEGUE = {"say", "nvl", "notify", "skip_indicator",
     # o próprio lugar
     "cenario_endereco", "im_interior", "im_mapa", "im_deslocamento", "im_transicao", "quarto_objetos", "quarto_ambiente",
+    "cena_olhar", "interior_observar",
     "epilogo_quarto", "epilogo_titulo", "epilogo_convite", "campus_mesa_quadros", "conteudos_localidades",
     "informacoes_demoday", "informacoes_mostra", "vn_emotes", "vn_sinal_releitura",
     # avisos de canto e botões

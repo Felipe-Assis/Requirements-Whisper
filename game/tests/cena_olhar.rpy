@@ -35,6 +35,29 @@ testsuite cena_olhar:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps = renpy._rw_co_prefs
             del renpy._rw_co_prefs
 
+    testcase o_lugar_segue_vivo_enquanto_se_olha:
+        # As molduras pulsam à esquerda; a janela e as árvores ficam à direita de 760.
+        $ rw_co_trans = _preferences.transitions
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = True
+        $ chosen_job = "saude"
+        $ rw_co_limpar()
+        run Jump("scene_2_escritorio")
+        advance until screen "cena_olhar"
+        pause 1.5
+        assert eval rw_movimento_ativo() and not rw_movimento_pausas
+        $ rw_co_a = rw_vivo_pontos()
+        pause 3.0
+        $ rw_co_b = rw_vivo_pontos()
+        assert eval [p for p in rw_co_a if p[0] > 760 and rw_co_a[p] != rw_co_b[p]]
+        click id "cena_olhar_postit"
+        pause 0.5
+        assert eval rw_movimento_pausas == {"tela"}
+        keysym "K_BACKSPACE"
+        pause 0.5
+        assert eval not rw_movimento_pausas
+        $ _preferences.transitions = rw_co_trans
+
     testcase saude_colar_postit_e_robert_reage:
         $ chosen_job = "saude"
         $ rw_co_limpar()
