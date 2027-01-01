@@ -208,7 +208,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
 - [x] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`. *[Feito](../auditoria-final/encaixes-abertos.md#l209) · logic/voz_cena:12 verifica rw_voz_cenas. tests/voz_cena:88 desliga a preferência.*
 - [x] **Textos novos para traduzir:** `provas/1b/relatorio.md`. *[Feito](../auditoria-final/encaixes-abertos.md#l210) · EVO/provas/1b/relatorio.md:124–238 lista telas e glossário. 2ffbd4d61 e Inglês 14–15 conferem as chaves.*
-- [ ] **Câmera (2F):** conferir no jogo aberto carregar, voltar e pular com o mapa aberto. O sinal do personagem não sai na foto, provado em `evo_camera_sinal`.
+- [x] **Câmera (2F):** conferir no jogo aberto carregar, voltar e pular com o mapa aberto. O sinal do personagem não sai na foto, provado em `evo_camera_sinal`. *[Feito](../auditoria-final/encaixes-abertos.md#l211)*
 
 ## Navegador e vozes (E01, `a838a278`)
 

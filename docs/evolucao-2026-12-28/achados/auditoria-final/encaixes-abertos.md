@@ -1,12 +1,12 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **141 foram encerradas (87,04%)** e **21 continuam abertas (12,96%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **142 foram encerradas (87,65%)** e **20 continuam abertas (12,35%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 131 | 80,86% |
+| Feito | 132 | 81,48% |
 | Superado | 10 | 6,17% |
-| Parcial | 14 | 8,64% |
+| Parcial | 13 | 8,02% |
 | Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
@@ -100,7 +100,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l206"></a>206 | Toque e slots antigos | Feito | mensagens_recebidas:102 chama rw_audio_chamada. partidas:99–107 lê slots sem autosave_slot. B 177. |
 | <a id="l209"></a>209 | Preferência de voz | Feito | logic/voz_cena:12 verifica rw_voz_cenas. tests/voz_cena:88 desliga a preferência. |
 | <a id="l210"></a>210 | Inglês das telas da 1B | Feito | EVO/provas/1b/relatorio.md:124–238 lista telas e glossário. 2ffbd4d61 e Inglês 14–15 conferem as chaves. |
-| <a id="l211"></a>211 | Câmera com mapa aberto | Parcial | evo_camera:169–173 bloqueia C no mapa e 490 testa salvar e voltar à parte. Falta combinar carga, retorno e pulo no mapa aberto. Pequeno, verificar se o visor ou o mapa fica preso. |
+| <a id="l211"></a>211 | Câmera com mapa aberto | Feito | evo_camera::caixa_aberta passou com 10 verificações. Salva no mapa, volta, carrega, aciona o pulo e tenta abrir a câmera com C. O mapa continua utilizável, sem visor, inclusive ao voltar e avançar novamente. |
 | <a id="l215"></a>215 | Limites de voz na web | Superado | 15773d4df selecionou cenas completas. Votos 930–934 aprovam 838 falas. AF 192 mede 663 arquivos e 458,2 MB. |
 | <a id="l216"></a>216 | Tamanho dos efeitos e músicas | Feito | 46cf021f7 converte WAV para Vorbis e exclui sobras. tools/test_pacote_sem_sobras.py e encaixes.md:377 registram a redução. |
 | <a id="l217"></a>217 | Download progressivo e tamanho | Feito | progressive_download.txt:13–16 inclui ateliê e áudio. AF 192,194 mede e abre o pacote conjunto. |
@@ -193,7 +193,6 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 4. **Guia visual** (12, 34, 252, 304, 350). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
 5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
 6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
-7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
 10. **Catálogo** (178). Rever a prova do catálogo completo.
 11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
 12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
