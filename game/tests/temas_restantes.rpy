@@ -673,7 +673,7 @@ testsuite temas_restantes:
         screenshot rw_insp.cap("momento_2_ligacao", maior)
         advance until "Fim do trecho."
         $ im_semana_atual = 3
-        run Call("rw_tr_sub", "momentos_da_semana", 3)
+        run Call("rw_tr_sub", "momentos_do_sabado", 3)
         advance until screen "momento_pudim_mesa"
         pause 0.4
         screenshot rw_insp.cap("momento_3_pudim_a", maior)
@@ -704,7 +704,7 @@ testsuite temas_restantes:
             click "Valeu por"
         advance until "Fim do trecho."
         $ im_semana_atual = 5
-        run Call("rw_tr_sub", "momentos_da_semana", 5)
+        run Call("rw_tr_sub", "momentos_do_sabado", 5)
         advance until screen "momento_aviso_papel"
         click id "aviso_endereco"
         pause 0.3
@@ -718,7 +718,7 @@ testsuite temas_restantes:
         assert eval momentos_vistos == ["lista", "mangas", "numero", "pudim", "formula", "aviso"]
         assert eval (game_hour, game_minute) == (18, 5) and not aprendizagem
         $ im_semana_atual = 3
-        run Call("rw_tr_sub", "momentos_da_semana", 3)
+        run Call("rw_tr_sub", "momentos_do_sabado", 3)
         advance until "Fim do trecho."
 
     testcase conversas_opcionais:

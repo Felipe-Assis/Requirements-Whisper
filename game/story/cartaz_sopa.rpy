@@ -21,6 +21,7 @@ init python:
 
 label cartaz_sopa:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ cartaz_sopa_visto = True
     $ cam25_corta()
     scene bg quarto_noite

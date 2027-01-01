@@ -7,9 +7,7 @@
 # não colidir com o label geral im_corporativo_descansar_<local>.
 
 label im_corporativo_abertura_1:
-    # Tutorial (guia: Valéria). Mostra o fundo do local de partida.
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
+    # Tutorial (guia: Valéria).
     show co_mentora neutral at corp_pos(660, 0.68)
     with dissolve
     co_mentora "Sexta à tarde a torre fica mais calma. Até as cinco, o tempo é seu."

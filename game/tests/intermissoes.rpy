@@ -500,7 +500,7 @@ testsuite intermissoes:
         pause 0.3
         run FileLoad("rw_virada_ponto", confirm=False)
         pause until screen "im_parada"
-        assert eval (game_hour, game_minute) == (21, 45)
+        assert eval (game_hour, game_minute) == (21, 20)
         click id "im_parada_continuar"
         pause until screen "im_indicador_dia"
         assert eval (game_hour, game_minute) == (9, 0)

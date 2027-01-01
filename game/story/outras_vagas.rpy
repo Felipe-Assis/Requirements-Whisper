@@ -1,18 +1,22 @@
 # outras_vagas.rpy
 # -------------------------------
-# A OUTRA VAGA, NA COZINHA (sábado à noite da semana 7; sexta, se houver encontro com Joice no sábado)
+# A OUTRA VAGA, NA COZINHA (sábado à noite da semana 7; sexta, se o sábado à noite for de Joice)
 # -------------------------------
 # Rafa mostra o produto de uma empresa em que você não entrou. Tudo com dado inventado, sem convite
 # para trocar de rota, sem ponto e sem mudar o final. Telas em scripts/mechanics/outras_vagas_telas.rpy.
 
 # A última empresa aberta fica em epi_vaga_explorada, que o convite do epílogo lê (epilogo_vivo.rpy).
-# Quem apagou o almoço repetido recebe o recado de Rafa no domingo.
+# Quem apagou o almoço repetido recebe o recado de Rafa na manhã seguinte.
 default rafa_almoco_apagado = False
 
 init python:
     def cozinha_dia():
+        """A véspera do encontro. Quem já namora recebe o apoio dela no sábado à noite."""
         marcado = store.encontro_marcado
-        return "sexta" if marcado and marcado["hora"].startswith("sabado") else "sabado"
+        return "sexta" if (marcado["hora"].startswith("sabado") if marcado else namorando()) else "sabado"
+
+    def cozinha_manha_seguinte():
+        return "sabado" if cozinha_dia() == "sexta" else "domingo"
 
 label cozinha_da_semana:
     $ renpy.dynamic(show_clock=False)
@@ -92,7 +96,7 @@ label recado_rafa_almoco:
     if not rafa_almoco_apagado or papo_entregue("npc_roommate", "chega:rafa_almoco") or not recados_cabe(de="npc_roommate"):
         return
     $ renpy.dynamic(game_hour=7, game_minute=58)
-    $ cena_dia("sabado" if cozinha_dia() == "sexta" else "domingo")
+    $ cena_dia(cozinha_manha_seguinte())
     $ cam25_corta()
     scene bg quarto_manha
     with passa_o_tempo
