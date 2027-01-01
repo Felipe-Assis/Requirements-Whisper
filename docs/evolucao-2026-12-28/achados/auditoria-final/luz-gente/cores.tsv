@@ -1,0 +1,396 @@
+imagem	R	G	B	brilho	luz
+animais_sala	158	103	65	115	238,178,103
+animais_sala_noite	140	85	48	97	239,173,88
+atelie_livre	130	95	73	103	199,173,143
+atelie_livre_camisas	128	95	72	102	199,172,143
+atelie_livre_camisas_noite	72	46	37	52	191,121,68
+atelie_livre_noite	72	47	37	53	190,121,68
+atelie_mesa	172	119	76	130	225,182,129
+atelie_mesa_camisas	171	119	76	129	225,182,129
+atelie_mesa_camisas_noite	112	61	35	73	198,119,55
+atelie_mesa_noite	111	61	35	73	194,117,54
+aterro_parque_dia	135	131	124	131	234,220,211
+aterro_parque_noite	43	41	39	41	185,145,110
+aterro_parque_tarde	117	110	108	111	214,199,194
+bandejao_universitario_noite	147	136	125	138	206,197,187
+bandejao_universitario_noite_ocupado	146	135	124	137	207,198,189
+bandejao_universitario_tarde	168	153	139	155	216,205,181
+bandejao_universitario_tarde_ocupado	171	153	139	156	221,207,181
+biblioteca_dia	160	142	127	145	221,204,177
+biblioteca_noite	130	104	81	109	205,166,131
+cafe_casarao_dia	125	99	72	103	220,198,163
+cafe_casarao_mesinha	185	102	33	119	243,200,133
+cafe_casarao_mesinha_noite	177	92	28	110	243,175,86
+cafe_casarao_noite	85	51	17	57	214,143,61
+cafe_casarao_tarde	125	88	47	94	234,186,120
+cafe_esquina_chuva	98	68	45	74	172,155,138
+cafe_esquina_chuva_noite	69	45	25	50	175,112,59
+cafe_esquina_exterior_dia	140	127	96	127	238,215,194
+cafe_esquina_manha	112	78	50	85	217,185,139
+cafe_esquina_noite	66	46	25	49	173,121,70
+cafe_esquina_tarde	70	59	48	61	211,166,108
+cafe_torre_mesa_noite	163	97	49	111	226,197,159
+cafe_torre_terreo_dia	182	162	144	166	233,215,192
+cafe_torre_terreo_noite	141	115	92	120	216,180,144
+campus_sala_dia	184	114	95	132	237,206,171
+campus_sala_estudo	187	115	94	134	236,206,172
+campus_sala_noite	122	71	49	83	216,166,130
+campus_sala_quadro	187	130	114	145	231,212,206
+campus_sala_quadro_noite	132	86	80	99	226,172,168
+casarao_reuniao_dia	166	110	81	123	230,202,180
+casarao_reuniao_mesa	218	184	149	190	243,233,210
+casarao_reuniao_quadro	199	157	131	166	241,220,197
+central_atendimento_baia	108	115	126	114	225,209,183
+central_atendimento_baia_poente	77	69	83	72	215,149,110
+central_atendimento_manha	117	124	134	122	234,210,179
+central_atendimento_noite	91	95	101	94	209,172,136
+central_atendimento_tarde	117	124	134	122	234,210,179
+cidade_aceleradora_gente	150	120	112	128	224,198,175
+cidade_bandejao_gente	141	125	111	128	235,209,185
+cidade_calcada_centro_tarde	133	113	109	118	239,209,180
+cidade_calcada_chuva	110	106	95	105	212,185,156
+cidade_calcada_manha	127	107	96	111	235,204,176
+cidade_calcada_noite	83	64	50	68	221,156,90
+cidade_campus_chuva	120	123	118	121	187,182,177
+cidade_campus_manha	138	133	132	134	225,215,208
+cidade_campus_noite	101	87	87	91	224,176,115
+cidade_casarao_chuva	153	130	98	133	207,188,174
+cidade_casarao_escada_gente	120	97	65	100	223,198,157
+cidade_casarao_manha_gente	165	131	90	136	244,213,182
+cidade_casarao_noite_gente	139	98	68	107	228,171,107
+cidade_casarao_tarde_gente	144	106	91	115	242,195,157
+cidade_instituto_chuva	125	117	105	118	197,183,171
+cidade_instituto_corredor	187	163	142	167	237,219,188
+cidade_instituto_manha_gente	144	127	111	130	249,224,192
+cidade_instituto_tarde_gente	153	125	95	130	248,210,158
+cidade_metro_entrada_chuva	110	108	104	108	183,176,172
+cidade_metro_entrada_manha	139	119	92	122	234,201,154
+cidade_metro_plataforma_cheia	147	126	101	129	228,206,184
+cidade_metro_vagao_cheio	123	109	86	110	232,202,169
+cidade_metro_vagao_noite	101	87	86	91	218,175,130
+cidade_onibus_em_pe_manha	129	109	97	113	221,208,184
+cidade_onibus_janela_chuva	49	52	57	51	200,139,73
+cidade_onibus_janela_tarde	106	98	94	99	225,212,193
+cidade_onibus_ponto_chuva	104	99	95	100	206,177,149
+cidade_onibus_ponto_manha	123	109	101	112	231,201,162
+cidade_onibus_ponto_noite	69	61	62	63	198,145,90
+cidade_predio_chuva	120	114	99	114	214,187,153
+cidade_predio_corredor	154	130	119	135	228,208,185
+cidade_predio_manha_gente	141	130	107	130	239,209,184
+cidade_predio_noite_gente	91	75	60	78	227,163,93
+cidade_predio_tarde_gente	142	124	97	126	241,205,167
+cidade_republica_chuva	90	78	66	80	209,158,109
+cidade_republica_manha_gente	142	125	107	128	246,220,186
+cidade_republica_noite_gente	117	90	66	95	231,171,111
+cidade_republica_tarde_gente	150	125	101	129	246,214,177
+cidade_torre_chuva	121	105	97	108	201,181,158
+cidade_torre_elevador	154	126	99	131	226,208,187
+cidade_torre_manha_gente	129	111	104	115	238,206,176
+cidade_torre_noite_gente	97	78	60	81	241,183,96
+cidade_torre_tarde_gente	143	107	87	115	242,198,150
+cidade_transito_ponte_manha	122	116	120	118	223,214,207
+cidade_transito_ponte_noite	63	53	62	56	177,134,101
+compasso_escritorio_aberto	100	98	98	98	220,209,200
+compasso_escritorio_chegada	149	140	138	142	238,215,196
+compasso_escritorio_festa	88	82	91	84	214,176,170
+compasso_escritorio_festa_bolo	94	87	97	90	234,189,174
+compasso_escritorio_janela_manha	127	118	123	121	231,206,189
+compasso_escritorio_janela_noite	41	44	54	44	142,133,144
+compasso_escritorio_janela_poente	107	95	97	98	247,209,173
+compasso_escritorio_janela_tarde	127	118	123	121	231,206,189
+compasso_escritorio_manha	102	100	101	100	218,208,199
+compasso_escritorio_manha_ocupado	100	98	98	98	220,209,199
+compasso_escritorio_noite	66	65	69	65	169,158,153
+compasso_escritorio_noite_ocupado	64	64	68	64	172,159,154
+compasso_escritorio_quadro_manha	110	106	104	106	247,241,231
+compasso_escritorio_quadro_tarde	105	111	119	110	237,229,226
+compasso_escritorio_tarde	90	98	107	96	223,214,203
+compasso_escritorio_tarde_ocupado	90	99	107	97	225,215,204
+compasso_escritorio_telas_manha	127	124	128	125	235,210,191
+compasso_escritorio_telas_noite	46	50	63	50	154,144,155
+compasso_escritorio_telas_poente	100	97	100	98	237,196,163
+compasso_escritorio_telas_tarde	127	124	128	125	235,210,191
+copa_aterro_dia	154	138	131	142	234,208,188
+copa_aterro_noite	97	69	52	75	193,137,95
+copa_casarao_almoco	182	125	84	137	231,205,174
+copa_casarao_mesa	216	138	60	152	227,199,150
+copa_casarao_tarde	180	125	85	137	231,208,179
+copa_mesa	158	130	113	136	239,217,196
+copa_mesa_noite	124	101	86	106	238,181,118
+copa_torre_maquina	164	141	122	145	238,205,167
+copa_torre_tarde	156	139	124	142	216,190,166
+cozinha_noite	133	104	70	108	231,185,133
+cozinha_noite_mesa	123	89	60	96	229,170,102
+cozinha_risoto_noite	197	150	100	158	240,185,127
+creditos	149	90	102	109	246,227,202
+demo_day_auditorio	133	111	85	114	209,220,225
+demo_day_coxia	164	124	93	132	232,189,144
+empresa_cafe_manha	124	118	109	118	219,199,174
+empresa_cafe_noite	108	93	70	94	192,164,136
+empresa_cafe_tarde	129	113	96	115	224,189,146
+empresa_cafe_tarde_balcao	164	134	91	138	236,190,141
+empresa_exterior_manha	148	138	130	140	238,217,200
+empresa_exterior_noite	78	74	75	75	186,163,139
+escritorio_chegada_perto	116	103	101	106	235,223,194
+escritorio_festa_bolo	167	139	131	146	237,228,200
+escritorio_interior_festa	132	96	85	105	233,212,185
+escritorio_interior_manha	117	104	107	108	223,214,201
+escritorio_interior_manha_ocupado	116	101	104	105	225,215,201
+escritorio_interior_noite	82	67	52	69	209,150,101
+escritorio_interior_noite_ocupado	86	68	50	71	213,155,108
+escritorio_interior_tarde	139	103	95	112	233,215,179
+escritorio_interior_tarde_ocupado	127	100	90	107	233,216,192
+escritorio_interior_vazio	105	91	77	93	192,187,187
+escritorio_manha_bancada	147	134	111	135	241,207,163
+escritorio_manha_quadro	183	156	141	162	239,231,232
+escritorio_medica	186	174	161	176	232,229,218
+escritorio_medica_mesa	193	182	171	184	243,233,219
+escritorio_noite_bancada	53	53	66	54	128,108,100
+escritorio_tarde_bancada	150	124	87	127	235,194,141
+escritorio_tarde_quadro	183	144	114	152	240,212,186
+fachada_instituto_manha	156	147	134	148	247,223,194
+fachada_instituto_noite	89	81	78	83	189,155,117
+fachada_instituto_tarde	158	143	122	145	244,217,183
+favor_academia_estudio	159	122	89	129	234,192,131
+favor_academia_estudio_noite	124	81	45	89	201,134,66
+favor_academia_recepcao_manha	132	125	123	126	213,203,198
+favor_academia_recepcao_noite	120	84	53	91	189,133,75
+favor_academia_recepcao_tarde	158	119	86	127	233,191,137
+favor_aterro_abrigo	128	116	108	118	207,199,192
+favor_aterro_abrigo_exposicao	126	114	106	116	215,205,196
+favor_aterro_abrigo_noite	91	65	50	71	189,135,94
+favor_cine_cabine_g3	90	56	36	64	197,167,140
+favor_cine_foyer	94	76	64	80	221,199,174
+favor_cine_foyer_noite	78	45	29	53	214,163,111
+favor_cine_plateia_g3	84	35	31	49	167,112,85
+favor_cine_sala_acesa	91	47	36	58	184,170,158
+favor_cine_sala_acesa_noite	91	47	36	58	184,170,158
+favor_cine_sala_acesa_publico	93	51	38	62	185,170,157
+favor_cine_sala_escura	23	7	3	11	64,33,23
+favor_cine_sala_escura_noite	23	7	3	11	64,33,23
+favor_cine_sala_escura_publico	23	9	4	12	69,39,26
+favor_cine_sala_projecao	30	13	11	17	154,159,165
+favor_cine_sala_projecao_publico	30	15	13	19	153,158,165
+favor_cozinha_mesa_g3	210	153	112	165	245,205,164
+favor_cozinha_mesa_g3_noite	197	146	95	155	238,184,127
+favor_galeria_artistas_g3	174	138	125	147	237,197,163
+favor_galeria_artistas_g3_noite	152	109	92	120	229,169,115
+favor_galeria_balcao	80	73	63	74	219,180,144
+favor_galeria_balcao_g3	66	71	62	68	217,173,135
+favor_galeria_balcao_g3_noite	79	56	39	61	218,149,78
+favor_galeria_balcao_noite	54	46	33	46	218,145,73
+favor_galeria_bancada	121	91	67	97	218,173,130
+favor_galeria_bancada_noite	91	66	49	71	214,144,76
+favor_galeria_corredor	163	130	110	137	229,198,167
+favor_galeria_corredor_noite	140	98	72	107	220,158,97
+favor_galeria_oficina_g3	154	108	75	118	226,183,140
+favor_galeria_oficina_g3_noite	124	75	40	85	226,142,60
+favor_jardim_joice	150	117	94	124	238,190,142
+favor_jardim_joice_chuva	88	76	66	78	153,137,115
+favor_jardim_joice_noite	107	74	60	82	222,141,69
+favor_ladeira_largo	166	120	95	131	242,201,155
+favor_ladeira_largo_dourada	107	65	68	77	207,148,105
+favor_ladeira_largo_noite	150	81	73	100	240,180,94
+favor_mercado_atelie	130	97	74	104	203,176,147
+favor_mercado_atelie_noite	71	42	24	48	227,146,75
+favor_mercado_salao	150	101	72	112	214,172,134
+favor_mercado_salao_noite	137	83	49	95	232,180,128
+favor_orla_manha	134	143	157	141	208,208,215
+favor_orla_noite	69	57	54	60	201,144,89
+favor_orla_tarde	135	131	126	131	219,213,203
+favor_pontes_entrada	133	125	114	126	214,197,171
+favor_pontes_entrada_noite	79	72	63	73	194,143,92
+favor_pontes_fazer_g3	169	133	96	139	230,201,159
+favor_pontes_fazer_g3_noite	129	84	43	92	234,161,66
+favor_pontes_sala_fazer	159	131	108	136	228,202,169
+favor_pontes_sala_fazer_noite	117	87	53	92	225,160,84
+favor_pontes_sala_janela	154	119	96	126	223,187,154
+favor_pontes_sala_janela_noite	143	90	50	101	234,165,93
+favor_pontes_sala_plantao	150	103	70	113	240,181,114
+favor_pontes_sala_plantao_noite	143	90	50	101	234,165,93
+favor_praca_feira	143	122	112	127	239,205,171
+favor_praca_feira_noite	104	82	78	88	218,156,95
+favor_praca_feira_ocupada	142	121	107	125	241,205,172
+favor_praca_feira_ocupada_noite	112	72	45	81	228,158,92
+favor_praca_manha	127	132	142	131	211,196,186
+favor_praca_noite	116	86	73	93	204,144,91
+favor_praca_tarde	144	126	115	130	233,203,173
+favor_republica_cozinha	145	124	101	127	235,216,198
+favor_republica_cozinha_noite	123	98	69	102	222,181,135
+favor_republica_porta	109	94	88	97	220,172,123
+favor_republica_porta_noite	85	74	78	77	186,138,99
+feira_mesa	199	150	116	160	246,218,181
+feira_mesa_noite	194	121	70	137	246,196,142
+gente_campo_beira	141	127	84	126	227,206,162
+gente_campo_chegada	159	155	73	147	231,211,165
+gente_campo_gol	159	154	93	148	233,219,200
+gente_campo_mar	131	120	125	123	241,196,166
+gente_metro	113	109	125	111	222,193,169
+gente_onibus	114	105	109	108	226,207,173
+gente_padaria_balcao	179	135	101	144	243,207,155
+gente_padaria_mesa	183	145	93	150	248,211,138
+gente_padaria_noite	157	106	81	118	246,186,96
+gente_padaria_salao_dia	174	142	117	148	245,210,151
+gente_padaria_salao_noite	158	107	82	119	244,189,107
+gente_padaria_tarde	174	142	116	148	246,209,145
+joice_casa_chuva	134	82	58	94	206,160,130
+joice_casa_chuva_noite	149	69	31	88	247,191,119
+joice_casa_dia	166	96	61	113	235,193,153
+joice_casa_noite	149	74	36	92	247,192,122
+joice_casa_tarde	147	69	31	88	243,167,89
+joice_casa_vela	39	20	16	25	184,101,33
+joice_chao_dia	218	185	170	193	246,239,236
+joice_chao_noite	175	99	55	116	239,172,112
+joice_chao_tarde	193	106	62	127	249,200,141
+joice_escrivaninha	158	81	55	101	240,203,169
+joice_escrivaninha_noite	127	51	23	70	239,151,84
+joice_escrivaninha_tarde	156	68	38	91	236,171,117
+joice_sofa_apagao	29	22	19	23	47,44,45
+joice_sofa_chuva	156	120	92	127	222,184,158
+joice_sofa_chuva_noite	159	94	50	108	244,185,114
+joice_sofa_vela	67	34	23	42	222,137,52
+joice_tapete_dia	208	170	156	179	243,232,224
+joice_tapete_noite	164	89	49	107	244,180,112
+joice_tapete_tarde	181	99	58	119	249,207,149
+laboratorio_dia	145	133	123	135	209,198,186
+laboratorio_dia_ativo	149	136	126	138	217,203,190
+laboratorio_monitor	172	149	143	155	216,217,225
+laboratorio_noite	126	108	97	112	198,174,157
+laboratorio_noite_ativo	128	108	94	112	204,177,157
+laboratorio_visita_dia	150	137	128	139	219,204,191
+laboratorio_visita_noite	131	112	98	116	206,178,157
+ladeira_b2	166	120	95	131	242,201,155
+ladeira_b2_dourada	107	65	68	77	207,148,105
+ladeira_b2_noite	150	81	73	100	240,180,94
+ladeira_balcao	147	96	89	110	238,209,181
+ladeira_balcao_dourada	72	45	58	54	178,125,99
+ladeira_balcao_noite	114	61	65	77	235,172,88
+ladeira_escada	182	133	132	147	242,200,174
+ladeira_escada_dourada	81	58	81	67	176,117,106
+ladeira_janela	205	129	84	146	246,210,168
+ladeira_janela_dourada	89	54	54	64	189,130,102
+ladeira_janela_noite	119	75	67	87	244,187,109
+ladeira_laje	209	154	127	167	239,230,207
+ladeira_laje_dourada	166	116	100	129	235,208,183
+ladeira_rente	221	169	143	181	243,206,184
+ladeira_rente_dourada	135	95	89	106	204,144,116
+mostra_auditorio	132	108	81	112	216,227,238
+mostra_palco	173	111	81	126	239,229,216
+onibus_noite	36	42	49	40	175,125,60
+onibus_tarde	113	102	108	105	229,188,137
+pontes_calcada	158	146	140	148	246,221,186
+pontes_calcada_noite	126	96	88	104	223,161,106
+pontes_rua	137	127	117	128	236,213,177
+pontes_rua_noite	86	78	78	80	197,146,101
+ponto_noite	69	59	60	62	185,135,88
+ponto_noite_onibus	71	59	56	62	204,158,108
+praia_areia_manha	187	165	153	170	241,210,187
+praia_areia_noite	80	59	51	64	183,125,75
+praia_areia_tarde	196	163	137	170	240,209,180
+quarto_manha	173	108	108	127	233,196,169
+quarto_manha_cabeceira	156	109	89	120	230,192,165
+quarto_noite	75	56	61	62	178,126,98
+quarto_noite_mesa	83	61	67	68	224,184,146
+refeitorio_almoco_sonia	166	157	146	158	235,218,198
+refeitorio_noite	125	111	104	114	190,158,129
+refeitorio_noite_ocupado	123	107	98	110	192,156,123
+refeitorio_tarde	156	153	158	154	201,193,179
+refeitorio_tarde_ocupado	157	154	159	155	202,193,179
+refeitorio_tarde_perto	146	144	152	145	223,210,193
+refeitorio_torre_mesa	184	169	150	171	239,219,198
+refeitorio_torre_mesa_meio	184	169	150	171	239,219,198
+refeitorio_torre_noite	133	118	109	121	190,166,144
+refeitorio_torre_noite_ocupado	132	114	103	118	197,166,140
+refeitorio_torre_tarde	163	151	143	153	206,196,186
+refeitorio_torre_tarde_ocupado	164	151	144	154	208,196,188
+sala_arquivo_mesa	130	121	104	121	229,204,164
+sala_arquivo_tarde	127	133	119	129	228,204,172
+sala_reunioes_manha	142	133	131	135	218,205,195
+sala_reunioes_mesa_manha	161	173	157	167	200,202,199
+sala_reunioes_mesa_noite	139	147	130	142	220,177,139
+sala_reunioes_mesa_tarde	167	176	152	170	209,207,194
+sala_reunioes_noite	132	106	86	111	210,184,162
+sala_reunioes_tarde	146	125	113	129	217,197,178
+sala_reunioes_tarde_equipe	136	113	94	117	231,200,175
+sala_servidores	55	72	93	69	148,161,177
+sala_servidores_neide	59	79	106	75	194,175,150
+saude_atendimento_dia	172	160	149	162	217,208,197
+saude_atendimento_noite	168	160	150	161	211,200,190
+saude_consultorio_mesa_noite	159	138	128	143	225,196,168
+saude_consultorio_noite	159	141	127	144	214,195,178
+saude_recepcao_dia	176	165	153	166	227,217,200
+saude_recepcao_noite	159	146	130	148	206,185,164
+startup_coworking_aberto	134	123	100	123	241,210,152
+startup_coworking_chegada	207	157	108	166	243,217,153
+startup_coworking_janela	223	164	107	175	246,217,148
+startup_coworking_janela_noite	115	82	66	90	182,120,83
+startup_coworking_janela_tarde	198	110	56	130	244,155,74
+startup_coworking_manha	134	123	100	123	241,210,152
+startup_coworking_mesa_noite	109	77	64	85	193,140,97
+startup_coworking_mesa_tarde	197	110	63	130	239,166,98
+startup_coworking_noite	68	61	55	62	208,141,83
+startup_coworking_parede	168	167	127	162	242,199,142
+startup_coworking_parede_tarde	149	106	80	116	241,151,82
+startup_coworking_tarde	133	85	58	96	241,171,98
+startup_mesa_visita_noite	109	77	64	85	193,140,97
+startup_sala_vidro_dia	157	130	90	133	229,195,135
+startup_sala_vidro_noite	66	53	42	55	192,130,72
+startup_terraco_apagado	53	55	56	54	206,153,87
+startup_terraco_dia	153	130	106	134	233,213,183
+startup_terraco_mureta	71	68	65	68	236,187,115
+startup_terraco_noite	75	74	68	73	225,173,103
+tela_conquistas	149	90	102	109	246,227,202
+torre_cab_dia	109	117	128	115	218,208,201
+torre_cab_noite	91	84	85	86	205,175,147
+torre_reuniao_dia	137	133	134	134	216,218,224
+torre_reuniao_ilha	165	149	137	152	242,227,207
+torre_reuniao_mesa	194	179	171	182	239,237,229
+transito_botafogo_manha	109	115	109	112	218,213,212
+transito_manha	106	113	107	110	217,211,210
+transito_manha_ponto	115	117	116	116	236,211,187
+transito_noite	59	52	45	53	210,160,94
+transito_tarde	118	107	90	108	233,193,155
+varal_corda	133	122	113	124	224,207,191
+varal_corda_noite	98	81	69	84	186,143,103
+ambiente academia_exterior_dia	124	115	88	114	233,206,178
+ambiente academia_exterior_noite	56	58	47	56	173,138,107
+ambiente aceleradora_exterior_dia	136	128	128	130	206,205,205
+ambiente aceleradora_exterior_noite	101	81	78	86	212,162,119
+ambiente aterro_parque_dia	114	113	100	111	232,217,205
+ambiente aterro_parque_noite	35	35	39	35	187,146,111
+ambiente aterro_parque_tarde	98	98	90	97	212,189,173
+ambiente bandejao_exterior_dia	138	126	105	127	219,193,134
+ambiente bandejao_exterior_noite	81	77	65	76	205,186,166
+ambiente cafe_esquina_exterior_dia	122	109	74	109	227,206,185
+ambiente cafe_esquina_exterior_noite	74	58	33	60	207,167,123
+ambiente casarao_exterior_manha	145	118	71	120	233,206,181
+ambiente casarao_exterior_noite	111	72	36	79	184,137,101
+ambiente casarao_exterior_tarde	140	104	56	109	218,203,186
+ambiente cineclube_exterior_dia	150	130	113	134	229,221,214
+ambiente cineclube_exterior_noite	87	74	67	77	218,174,129
+ambiente empresa_exterior_manha	129	120	108	121	227,206,183
+ambiente empresa_exterior_noite	75	73	76	73	188,165,139
+ambiente empresa_exterior_tarde	146	138	126	139	234,224,215
+ambiente fachada_instituto_manha	142	139	125	138	235,215,194
+ambiente fachada_instituto_noite	93	85	82	87	190,156,117
+ambiente fachada_instituto_tarde	140	129	110	130	238,214,185
+ambiente galeria_exterior_dia	166	136	108	141	240,219,196
+ambiente galeria_exterior_noite	119	99	79	102	201,178,160
+ambiente mercado_exterior_dia	135	114	82	116	227,212,200
+ambiente mercado_exterior_noite	69	54	40	56	196,153,112
+ambiente orla_manha	114	124	139	122	205,204,210
+ambiente orla_noite	60	52	52	54	203,145,89
+ambiente orla_tarde	112	114	112	113	219,204,188
+ambiente pontes_exterior	109	105	96	105	210,194,169
+ambiente pontes_exterior_noite	76	70	57	70	195,145,93
+ambiente praca_manha	113	115	120	114	205,192,185
+ambiente praca_noite	98	72	54	77	202,142,89
+ambiente praca_tarde	122	109	94	111	223,200,176
+ambiente republica_exterior_manha	136	121	96	122	234,208,182
+ambiente republica_exterior_noite	86	70	54	73	210,151,92
+ambiente torre_vertice_exterior_manha	102	105	110	104	220,208,195
+ambiente torre_vertice_exterior_noite	33	46	54	42	152,112,63
+ambiente torre_vertice_exterior_tarde	98	103	109	102	227,212,198
+ladeira favor_ladeira_largo	166	120	95	131	242,201,155
+ladeira favor_ladeira_largo_dourada	107	65	68	77	207,148,105
+ladeira favor_ladeira_largo_noite	150	81	73	100	240,180,94
