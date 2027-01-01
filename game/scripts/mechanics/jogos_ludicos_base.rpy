@@ -69,10 +69,9 @@ transform jl_surge(t=0.4):
         alpha 0.0
         ease t alpha 1.0
 transform jl_pulsa:
-    subpixel True
-    ease 0.7 alpha 0.55
-    ease 0.7 alpha 1.0
-    repeat
+    zoom 0.6 alpha 0.45
+    ease 0.14 zoom 1.12 alpha 1.0
+    ease 0.12 zoom 1.0
 
 screen jl_missao(titulo, missao):
     $ t = 32 if texto_maior_ativo() else 27
@@ -98,7 +97,7 @@ screen jl_criterios(linhas, tam):
                     xysize (32, 32)
                     yoffset 2
                     if ok:
-                        text "✓" size 26 color "#0b2522" bold True align (0.5, 0.5)
+                        text "✓" size 26 color "#0b2522" bold True align (0.5, 0.5) at (jl_pulsa if jl_movimento() else jl_parado)
                     else:
                         add Solid("#0b2522")
                 text (texto + ("{size=-4}{color=#ffe2a0}  " + detalhe + "{/color}{/size}" if detalhe else "")):
