@@ -37,8 +37,8 @@ translate english strings:
     new "You change ‘scared’ to ‘concerned.’ You read it again and go back to ‘scared.’"
 
     # game/logic/abertura.rpy:23
-    old "Esse medo eu conheço. O seu já pode mudar de assunto: na área, você trabalhou."
-    new "I know that fear. Yours will have to find something else to worry about. You've worked in your field now."
+    old "Eu também já tive esse medo. Mas olha, se alguém perguntar se você já trabalhou na área, agora você tem o que contar."
+    new "I used to worry about that too. But hey, if anyone asks if you've ever worked in the field, now you've got a story to tell."
 
     # game/logic/abertura.rpy:23
     old "Fazer uma coisa que alguém use"

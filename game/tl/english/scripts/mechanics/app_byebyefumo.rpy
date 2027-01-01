@@ -1,6 +1,14 @@
 ﻿translate english strings:
 
     # game/scripts/mechanics/app_byebyefumo.rpy:5
+    old "Nome da mãe"
+    new "Mother’s name"
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:5
+    old "CPF"
+    new "CPF"
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:5
     old "Fuma há"
     new "Smoking for"
 
@@ -171,6 +179,10 @@
     # game/scripts/mechanics/app_byebyefumo.rpy:157
     old "A conexão voltou. A ficha recarregou em branco."
     new "The connection is back. The record reloaded blank."
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:157
+    old "Não salvou. Toque na resposta cortada e responda de novo."
+    new "Not saved. Tap the cut-off answer and answer again."
 
     # game/scripts/mechanics/app_byebyefumo.rpy:157
     old "Não foi possível salvar. Preencha os campos obrigatórios."
@@ -344,130 +356,134 @@
     old "O próximo passo é ouvir quem usa."
     new "The next step is to listen to the people who use it."
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:237
+    # game/scripts/mechanics/app_byebyefumo.rpy:249
     old "Durante a consulta"
     new "During the appointment"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:238
+    # game/scripts/mechanics/app_byebyefumo.rpy:250
     old "Anotar as respostas"
     new "Fill in answers"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:244
+    # game/scripts/mechanics/app_byebyefumo.rpy:256
     old "Pôr CPF repetido"
     new "Enter a repeated CPF"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:249
+    # game/scripts/mechanics/app_byebyefumo.rpy:261
     old "Cair a conexão"
     new "Drop the connection"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:275
+    # game/scripts/mechanics/app_byebyefumo.rpy:287
     old "Agora: conversar antes de programar"
     new "Now: talk before coding"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:275
+    # game/scripts/mechanics/app_byebyefumo.rpy:287
     old "Agora: desenhar como vai funcionar"
     new "Now: design how it will work"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:275
+    # game/scripts/mechanics/app_byebyefumo.rpy:287
     old "Agora: programar e testar"
     new "Now: code and test"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:275
+    # game/scripts/mechanics/app_byebyefumo.rpy:287
     old "Agora: em uso no Instituto"
     new "Now: in use at the Institute"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:279
+    # game/scripts/mechanics/app_byebyefumo.rpy:291
     old "Sistema web para acompanhar quem quer parar de fumar, do Instituto de Saúde Respiratória."
     new "A web system for following people who want to quit smoking, by the Institute of Respiratory Health."
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:317
+    # game/scripts/mechanics/app_byebyefumo.rpy:330
     old "obrigatório"
     new "required"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:317
+    # game/scripts/mechanics/app_byebyefumo.rpy:330
     old "vazio"
     new "empty"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:327
+    # game/scripts/mechanics/app_byebyefumo.rpy:330
+    old "cortada"
+    new "cut off"
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:340
     old "repetido"
     new "repeated"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:327
+    # game/scripts/mechanics/app_byebyefumo.rpy:340
     old "falta"
     new "missing"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:351
+    # game/scripts/mechanics/app_byebyefumo.rpy:364
     old "Cadastro de pacientes"
     new "Patient registration"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:377
+    # game/scripts/mechanics/app_byebyefumo.rpy:369
+    old "Ficha"
+    new "Record"
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:369
+    old "Relatórios"
+    new "Reports"
+
+    # game/scripts/mechanics/app_byebyefumo.rpy:390
     old "Fechar a ficha"
     new "Close the record"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:385
+    # game/scripts/mechanics/app_byebyefumo.rpy:398
     old "Nenhuma ficha aberta."
     new "No record open."
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:386
+    # game/scripts/mechanics/app_byebyefumo.rpy:399
     old "Nova ficha"
     new "New record"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:418
+    # game/scripts/mechanics/app_byebyefumo.rpy:431
     old "Pacientes"
     new "Patients"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:418
+    # game/scripts/mechanics/app_byebyefumo.rpy:431
     old "Usuários"
     new "Users"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:431
+    # game/scripts/mechanics/app_byebyefumo.rpy:444
     old "Ficha do paciente"
     new "Patient record"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:431
+    # game/scripts/mechanics/app_byebyefumo.rpy:444
     old "Novo paciente"
     new "New patient"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:447
+    # game/scripts/mechanics/app_byebyefumo.rpy:460
     old "* obrigatório"
     new "* required"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:461
+    # game/scripts/mechanics/app_byebyefumo.rpy:474
     old "Procurar Pessoa Gama, fictícia"
     new "Search for Person Gamma, made up"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:482
+    # game/scripts/mechanics/app_byebyefumo.rpy:495
     old "Procurando em mais de 1.000 fichas"
     new "Searching more than 1,000 records"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:483
+    # game/scripts/mechanics/app_byebyefumo.rpy:496
     old "A tela parou de responder. O jeito é começar de novo."
     new "The screen stopped responding. You'll have to start over."
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:485
+    # game/scripts/mechanics/app_byebyefumo.rpy:498
     old "Completo"
     new "Complete"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:485
+    # game/scripts/mechanics/app_byebyefumo.rpy:498
     old "Provisório, falta o CPF"
     new "Provisional, CPF missing"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:485
+    # game/scripts/mechanics/app_byebyefumo.rpy:498
     old "Rascunho"
     new "Draft"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:485
+    # game/scripts/mechanics/app_byebyefumo.rpy:498
     old "Sem nome"
     new "No name"
 
-    # game/scripts/mechanics/app_byebyefumo.rpy:491
+    # game/scripts/mechanics/app_byebyefumo.rpy:504
     old "! Uma ficha recusada ficou na lista."
     new "! A refused record stayed on the list."
-
-    # game/scripts/mechanics/app_byebyefumo.rpy:157
-    old "Não salvou. Toque na resposta cortada e responda de novo."
-    new "Not saved. Tap the cut-off answer and answer again."
-
-    # game/scripts/mechanics/app_byebyefumo.rpy:317
-    old "cortada"
-    new "cut off"

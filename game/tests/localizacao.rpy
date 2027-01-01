@@ -1,4 +1,4 @@
-# A edição inglesa segue parcial; estes casos validam continuidade técnica.
+# Continuidade técnica e cobertura da edição inglesa.
 label rw_localizacao_falas:
     show developer_coding positive at left_zoom
     developer_coding "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
@@ -89,18 +89,20 @@ testsuite localizacao:
     testcase perguntas_de_retomada_em_ingles:
         run Language("english")
         python hide:
-            # O Papo monta a pergunta no init, antes da escolha de idioma.
+            # Cada contato retoma o mesmo fato com uma pergunta própria.
             titulos = {f["id"]: f["titulo"] for fatos in CHAT_FATOS.values() for f in fatos}
             conferidos = set()
-            for assuntos in CHAT_ROTEIROS.values():
+            for cid, assuntos in CHAT_ROTEIROS.items():
                 for assunto in assuntos:
                     if "fato" in assunto:
                         tema = titulos[assunto["fato"]]
                         assert __(tema) != tema, tema
-                        esperado = __("Podemos falar de novo sobre “{tema}”?").format(tema=__(tema))
-                        assert __(assunto["pergunta"]) == esperado, assunto["id"]
-                        conferidos.add(assunto["fato"])
-            assert conferidos == set(titulos)
+                        pergunta = _CHAT_RETORNOS_FATOS[assunto["fato"]][cid][0]
+                        assert assunto["pergunta"] == pergunta, (cid, assunto["id"])
+                        assert __(pergunta) != pergunta, (cid, pergunta)
+                        conferidos.add((assunto["fato"], cid))
+            assert {fato for fato, cid in conferidos} == set(titulos)
+            assert conferidos == {(fato, cid) for fato, contatos in _CHAT_RETORNOS_FATOS.items() for cid in contatos}
 
     testcase exportar_inventario:
         python hide:

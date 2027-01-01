@@ -24,6 +24,10 @@
     old "Partida de {data}"
     new "Save from {data}"
 
+    # game/scripts/mechanics/partidas.rpy:129
+    old "Não pode ser aberta"
+    new "Can't be opened"
+
     # game/scripts/mechanics/partidas.rpy:138
     old "Fim da semana {n}"
     new "End of week {n}"
@@ -33,12 +37,24 @@
     new "Health"
 
     # game/scripts/mechanics/partidas.rpy:143
+    old "Startup"
+    new "Startup"
+
+    # game/scripts/mechanics/partidas.rpy:143
     old "Corporativo"
     new "Corporate"
 
     # game/scripts/mechanics/partidas.rpy:143
     old "Antes do estágio"
     new "Before the internship"
+
+    # game/scripts/mechanics/partidas.rpy:170
+    old "Gravar por cima de “{partida}”?\nA partida que está neste lugar será perdida."
+    new "Overwrite “{partida}”?\nThe save in this slot will be lost."
+
+    # game/scripts/mechanics/partidas.rpy:180
+    old "Apagar “{partida}”?\nNão será possível recuperá-la."
+    new "Delete “{partida}”?\nYou won't be able to get it back."
 
     # game/scripts/mechanics/partidas.rpy:247
     old "Minhas partidas"
@@ -47,6 +63,14 @@
     # game/scripts/mechanics/partidas.rpy:254
     old "Rápidos e automáticos"
     new "Quick and automatic"
+
+    # game/scripts/mechanics/partidas.rpy:269
+    old "Páginas anteriores"
+    new "Previous pages"
+
+    # game/scripts/mechanics/partidas.rpy:273
+    old "Páginas seguintes"
+    new "Next pages"
 
     # game/scripts/mechanics/partidas.rpy:282
     old "Mudar o nome desta página"
@@ -76,50 +100,30 @@
     old "Salvar neste lugar"
     new "Save in this slot"
 
-    # game/scripts/mechanics/partidas.rpy:351
+    # game/scripts/mechanics/partidas.rpy:354
     old ", aberta"
     new ", open"
 
-    # game/scripts/mechanics/partidas.rpy:392
+    # game/scripts/mechanics/partidas.rpy:395
     old ", escolhida"
     new ", selected"
 
-    # game/scripts/mechanics/partidas.rpy:439
+    # game/scripts/mechanics/partidas.rpy:442
     old "Assunto: {assunto}"
     new "Subject: {assunto}"
 
-    # game/scripts/mechanics/partidas.rpy:441
+    # game/scripts/mechanics/partidas.rpy:444
     old "Faltava fazer"
     new "Still to do"
 
-    # game/scripts/mechanics/partidas.rpy:444
+    # game/scripts/mechanics/partidas.rpy:447
     old "Vem agora"
     new "Coming up"
 
-    # game/scripts/mechanics/partidas.rpy:453
-    old "Salva numa versão anterior do jogo. O resumo aparece depois que você salvar de novo."
-    new "Saved in an earlier version of the game. The summary shows up after you save again."
-
-    # game/scripts/mechanics/partidas.rpy:170
-    old "Gravar por cima de “{partida}”?\nA partida que está neste lugar será perdida."
-    new "Overwrite “{partida}”?\nThe save in this slot will be lost."
-
-    # game/scripts/mechanics/partidas.rpy:180
-    old "Apagar “{partida}”?\nNão será possível recuperá-la."
-    new "Delete “{partida}”?\nYou won't be able to get it back."
-
-    # game/scripts/mechanics/partidas.rpy:129
-    old "Não pode ser aberta"
-    new "Can't be opened"
-
-    # game/scripts/mechanics/partidas.rpy:448
+    # game/scripts/mechanics/partidas.rpy:451
     old "O arquivo desta partida está danificado. Se quiser, apague para liberar o lugar."
     new "This save file is damaged. If you want, delete it to free the slot."
 
-    # game/scripts/mechanics/partidas.rpy:269
-    old "Páginas anteriores"
-    new "Previous pages"
-
-    # game/scripts/mechanics/partidas.rpy:273
-    old "Páginas seguintes"
-    new "Next pages"
+    # game/scripts/mechanics/partidas.rpy:456
+    old "Salva numa versão anterior do jogo. O resumo aparece depois que você salvar de novo."
+    new "Saved in an earlier version of the game. The summary shows up after you save again."

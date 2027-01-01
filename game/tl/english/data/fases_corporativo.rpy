@@ -1,5 +1,81 @@
 ﻿translate english strings:
 
+    # game/data/fases_corporativo.rpy:4
+    old "Resolvido"
+    new "Resolved"
+
+    # game/data/fases_corporativo.rpy:6
+    old "Redefinição de senha"
+    new "Password reset"
+
+    # game/data/fases_corporativo.rpy:6
+    old "Em atendimento"
+    new "In progress"
+
+    # game/data/fases_corporativo.rpy:6
+    old "sistema"
+    new "system"
+
+    # game/data/fases_corporativo.rpy:11
+    old "Protótipo"
+    new "Prototype"
+
+    # game/data/fases_corporativo.rpy:11
+    old "A consulta já lê o chamado do SGC."
+    new "The lookup already reads tickets from SGC."
+
+    # game/data/fases_corporativo.rpy:11
+    old "O chamado está resolvido, mas a solução ficou em branco."
+    new "The ticket’s resolved, but the resolution field is blank."
+
+    # game/data/fases_corporativo.rpy:18
+    old "Protótipo com dados de exemplo"
+    new "Prototype with sample data"
+
+    # game/data/fases_corporativo.rpy:18
+    old "A consulta mostra a solução, quem atendeu e a hora da leitura."
+    new "The lookup shows the resolution, the agent and the time the data was read."
+
+    # game/data/fases_corporativo.rpy:18
+    old "Ainda não dá para reabrir pelo celular."
+    new "You can’t reopen a ticket on your phone yet."
+
+    # game/data/fases_corporativo.rpy:23
+    old "Cópia de teste"
+    new "Test copy"
+
+    # game/data/fases_corporativo.rpy:23
+    old "O servidor recusa uma solução só com espaços."
+    new "The server rejects resolutions containing only spaces."
+
+    # game/data/fases_corporativo.rpy:23
+    old "Uma descrição como “ok” ainda passa."
+    new "A description like ‘ok’ still gets through."
+
+    # game/data/fases_corporativo.rpy:29
+    old "há 1 minuto"
+    new "1 minute ago"
+
+    # game/data/fases_corporativo.rpy:31
+    old "Piloto"
+    new "Pilot"
+
+    # game/data/fases_corporativo.rpy:31
+    old "Publicado"
+    new "Released"
+
+    # game/data/fases_corporativo.rpy:31
+    old "Reabrir guarda o motivo e a solução anterior."
+    new "Reopening saves the reason and the previous resolution."
+
+    # game/data/fases_corporativo.rpy:31
+    old "A liberação geral ficou para a próxima janela."
+    new "The full rollout will have to wait for the next change window."
+
+    # game/data/fases_corporativo.rpy:31
+    old "A central ainda precisa resolver a falha da VPN."
+    new "The service desk still needs to fix the VPN issue."
+
     # game/data/fases_corporativo.rpy:44
     old "Semana 1, segunda, 8h50"
     new "Week 1, Monday, 8:50 am"

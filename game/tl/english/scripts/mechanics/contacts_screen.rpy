@@ -1,8 +1,14 @@
-﻿# TODO: Translation updated at 2026-06-06 18:51
+﻿translate english strings:
 
-translate english strings:
+    # game/scripts/mechanics/app_contas.rpy:318
+    old "Pessoas"
+    new "People"
 
-    # game/scripts/mechanics/contacts_screen.rpy:71
+    # game/scripts/mechanics/app_portal.rpy:199
+    old "Foto"
+    new "Photo"
+
+    # game/scripts/mechanics/celular_home.rpy:22
     old "Contatos"
     new "Contacts"
 
@@ -31,8 +37,8 @@ translate english strings:
     new "with drawings all over the house"
 
     # game/scripts/mechanics/contacts_screen.rpy:5
-    old "desenhando na sombra"
-    new "drawing in the shade"
+    old "terminando mais um desenho"
+    new "finishing another drawing"
 
     # game/scripts/mechanics/contacts_screen.rpy:5
     old "arrumando a mesa de costura"
@@ -418,6 +424,42 @@ translate english strings:
     old "em campo, com o celular na mão"
     new "in the field, phone in hand"
 
+    # game/scripts/mechanics/contacts_screen.rpy:93
+    old "{v}/10"
+    new "{v}/10"
+
+    # game/scripts/mechanics/contacts_screen.rpy:94
+    old "amizade {v} de 10"
+    new "friendship {v} out of 10"
+
+    # game/scripts/mechanics/contacts_screen.rpy:94
+    old "laço firme"
+    new "strong bond"
+
+    # game/scripts/mechanics/contacts_screen.rpy:108
+    old "{nome}, indisponível agora. Ver histórico da conversa."
+    new "{nome}, unavailable now. View chat history."
+
+    # game/scripts/mechanics/contacts_screen.rpy:110
+    old "{nome}, indisponível agora"
+    new "{nome}, unavailable now"
+
+    # game/scripts/mechanics/contacts_screen.rpy:115
+    old "Indisponível agora. Você pode reler a conversa, mas não enviar mensagem."
+    new "Unavailable now. You can reread the chat but can’t send a message."
+
+    # game/scripts/mechanics/contacts_screen.rpy:137
+    old "Disponível"
+    new "Available"
+
+    # game/scripts/mechanics/contacts_screen.rpy:141
+    old "Ver histórico"
+    new "View history"
+
+    # game/scripts/mechanics/contacts_screen.rpy:163
+    old "Laço firme"
+    new "Strong bond"
+
     # game/scripts/mechanics/contacts_screen.rpy:186
     old "Ninguém por aqui ainda."
     new "Nobody here yet."
@@ -426,50 +468,42 @@ translate english strings:
     old "Escolha alguém para conversar. De quem está indisponível, dá para reler a conversa."
     new "Choose someone to talk to. If they're unavailable, you can still reread the conversation."
 
-    # game/scripts/mechanics/contacts_screen.rpy:214
+    # game/scripts/mechanics/contacts_screen.rpy:215
     old "Recebida"
     new "Incoming"
 
-    # game/scripts/mechanics/contacts_screen.rpy:214
+    # game/scripts/mechanics/contacts_screen.rpy:215
     old "Você ligou"
     new "You called"
 
-    # game/scripts/mechanics/contacts_screen.rpy:214
+    # game/scripts/mechanics/contacts_screen.rpy:215
     old "Perdida"
     new "Missed"
 
-    # game/scripts/mechanics/contacts_screen.rpy:238
-    old "Pessoas"
-    new "People"
-
-    # game/scripts/mechanics/contacts_screen.rpy:238
+    # game/scripts/mechanics/contacts_screen.rpy:242
     old "Recentes"
     new "Recent"
 
-    # game/scripts/mechanics/contacts_screen.rpy:265
+    # game/scripts/mechanics/contacts_screen.rpy:269
     old "Nenhuma ligação por enquanto."
     new "No calls for now."
 
-    # game/scripts/mechanics/contacts_screen.rpy:311
-    old "Foto"
-    new "Photo"
-
-    # game/scripts/mechanics/contacts_screen.rpy:311
+    # game/scripts/mechanics/contacts_screen.rpy:354
     old "Áudio"
     new "Audio"
 
-    # game/scripts/mechanics/contacts_screen.rpy:344
+    # game/scripts/mechanics/contacts_screen.rpy:387
     old "Nenhuma conversa ainda."
     new "No conversations yet."
 
-    # game/scripts/mechanics/contacts_screen.rpy:353
+    # game/scripts/mechanics/contacts_screen.rpy:396
     old "{n} por ler"
     new "{n} unread"
 
-    # game/scripts/mechanics/contacts_screen.rpy:386
+    # game/scripts/mechanics/contacts_screen.rpy:429
     old "1 nova"
     new "1 new"
 
-    # game/scripts/mechanics/contacts_screen.rpy:386
+    # game/scripts/mechanics/contacts_screen.rpy:429
     old "{n} novas"
     new "{n} new"

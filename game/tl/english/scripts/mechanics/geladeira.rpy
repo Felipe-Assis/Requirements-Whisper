@@ -1,5 +1,21 @@
 translate english strings:
 
+    # game/scripts/mechanics/celular_agenda_notas.rpy:30
+    old "detergente"
+    new "dish soap"
+
+    # game/scripts/mechanics/celular_agenda_notas.rpy:30
+    old "esponja"
+    new "sponge"
+
+    # game/scripts/mechanics/celular_agenda_notas.rpy:30
+    old "pão"
+    new "bread"
+
+    # game/scripts/mechanics/celular_agenda_notas.rpy:30
+    old "café"
+    new "coffee"
+
     # game/scripts/mechanics/geladeira.rpy:58
     old "Papel na geladeira: Escala da louça. À caneta, por cima do QR code: {nome}"
     new "Paper on the fridge: Dish schedule. Written in pen over the QR code: {nome}"
@@ -15,22 +31,6 @@ translate english strings:
     # game/scripts/mechanics/geladeira.rpy:61
     old "Aponte o celular"
     new "Point your phone here"
-
-    # game/scripts/mechanics/geladeira.rpy:68
-    old "detergente"
-    new "dish soap"
-
-    # game/scripts/mechanics/geladeira.rpy:68
-    old "esponja"
-    new "sponge"
-
-    # game/scripts/mechanics/geladeira.rpy:68
-    old "pão"
-    new "bread"
-
-    # game/scripts/mechanics/geladeira.rpy:68
-    old "café"
-    new "coffee"
 
     # game/scripts/mechanics/geladeira.rpy:71
     old "Lista de compras, escrita à mão: {itens}."

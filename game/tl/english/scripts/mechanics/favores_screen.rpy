@@ -1,5 +1,13 @@
 ﻿translate english strings:
 
+    # game/scripts/mechanics/favores_screen.rpy:30
+    old "Favor aceito"
+    new "Favor accepted"
+
+    # game/scripts/mechanics/favores_screen.rpy:57
+    old "Favor concluído"
+    new "Favor completed"
+
     # game/scripts/mechanics/favores_screen.rpy:84
     old "a partir da semana {n} (agora é a {s})"
     new "from week {n} (it's week {s} now)"
@@ -52,18 +60,22 @@
     old "Local: {sala}."
     new "Place: {sala}."
 
-    # game/scripts/mechanics/favores_screen.rpy:158
-    old "Agora: "
-    new "Now: "
+    # game/scripts/mechanics/favores_screen.rpy:126
+    old "Favor: {etapa}"
+    new "Favor: {etapa}"
 
-    # game/scripts/mechanics/favores_screen.rpy:158
+    # game/scripts/mechanics/notebook_paginas.rpy:650
     old "Se der vontade: "
     new "If you feel like it: "
 
-    # game/scripts/mechanics/favores_screen.rpy:172
+    # game/scripts/mechanics/notebook_paginas.rpy:650
+    old "Agora: "
+    new "Now: "
+
+    # game/scripts/mechanics/notebook_paginas.rpy:669
     old "O que ficou comigo: {nome}, de {dono}."
     new "What I kept: {nome}, from {dono}."
 
-    # game/scripts/mechanics/favores_screen.rpy:174
+    # game/scripts/mechanics/notebook_paginas.rpy:671
     old "Ver no mapa"
     new "See on the map"
