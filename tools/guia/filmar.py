@@ -36,10 +36,11 @@ def codificar(clipe, quadros, ffmpeg):
     if achado < esperado:
         print(f"ERRO {nome}: {achado} de {esperado:.0f} quadros. Veja saida.txt.")
         return False
-    inicio, meio = (Image.open(quadros / f"{n:04d}.png").convert("L") for n in (0, int(esperado // 2)))
-    mudou = ImageChops.difference(inicio, meio).histogram()
+    # Três instantes: um brilho que pulsa pode estar igual no começo e no meio.
+    inicio, *depois = (Image.open(quadros / f"{int(esperado * p):04d}.png").convert("L") for p in (0, 0.2, 0.35, 0.5))
+    mudou = max((ImageChops.difference(inicio, q).histogram() for q in depois), key=lambda h: sum(h[13:]))
     if sum(mudou[13:]) < 0.001 * sum(mudou):  # parado dá 0,002%; uma pessoa respirando, mais de 1%
-        print(f"ERRO {nome}: nada se mexe entre o começo e o meio.")
+        print(f"ERRO {nome}: nada se mexe na primeira metade.")
         return False
     filtros = ["crop={2}:{3}:{0}:{1}".format(*clipe["corte"])] if clipe.get("corte") else []
     filtros += ["scale=960:540:flags=lanczos", "format=yuv420p"]
