@@ -1,18 +1,18 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **137 foram encerradas (84,57%)** e **25 continuam abertas (15,43%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **139 foram encerradas (85,80%)** e **23 continuam abertas (14,20%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 127 | 78,40% |
+| Feito | 129 | 79,63% |
 | Superado | 10 | 6,17% |
-| Parcial | 17 | 10,49% |
+| Parcial | 15 | 9,26% |
 | Falta | 2 | 1,23% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
 | **Total** | **162** | **100%** |
 
-O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto. A leitura usou `evo/junta` em `7b17ae9fc`, já na preparação da 2.0.2. A [2.0.1 publicada](../../../itch-release.md) saiu de `a02e34aee`. Os recibos citados são de execuções anteriores, identificadas por lote. Não abri o jogo. Consultei também os arquivos do catálogo diretamente no Git, pois esta cópia de trabalho é parcial.
+O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto. A leitura usou `evo/junta` em `7b17ae9fc`, já na preparação da 2.0.2. A [2.0.1 publicada](../../../itch-release.md) saiu de `a02e34aee`. A primeira leitura usou os recibos anteriores. No despacho `ctx_882b94571556`, o mesmo modelo verificou os itens reabertos em cópias isoladas com Ren’Py 8.5.3 pelo vez.sh.
 
 **Como conferir.** Os números da primeira coluna são os da lista original. Nomes de roteiro sem extensão indicam arquivos `.rpy` em `game/`. O número após o nome de arquivo indica a linha. **AF** remete ao [registro da auditoria](README.md), **Guia** ao [relatório do guia](guia-final/relatorio.md), **Inglês** à [conferência da tradução](ingles-final/relatorio.md) e **Votos** aos [pedidos do dono](../../votos.md). Também consultei as [decisões na ausência](../../decisoes-na-ausencia.md), o [andamento](../../andamento.md), o [histórico](../../../../CHANGELOG.md) e a [lista anterior](pendencias/inventario.md).
 
@@ -161,9 +161,9 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l365"></a>365 | Áudio das tiras do robô | Feito | jogo_robo:105,409 chama robo_voz. Há 58 chaves robo_tira com arquivo. quem-fala.md:17–19 e B 113. |
 | <a id="l367"></a>367 | Cinco falhas do lote 13 | Feito | rep13:2,4,5 passou em três. lote14:7,30 aprovou planos e notebook. B 157,80,79,196,20. |
 | <a id="l369"></a>369 | Citação da Daiana | Feito | 97248804 ligou o registro à fala ouvida. lote14:30 e B 20 confirmam evo_notebook_rotas. |
-| <a id="l372"></a>372 | Faixa no aviso de três linhas | Parcial | f04af2109 e hud_faixa:601 usam foreground. B 97 passou. Falta conferir visualmente hud_simultaneos com Texto maior, gerada por tests/hud_faixa:290. Pequeno, a faixa pode ficar curta. |
+| <a id="l372"></a>372 | Faixa no aviso de três linhas | Feito | [Aviso de três linhas](provas/hud_simultaneos_maior.png). Faixa e fundo do cartão de amizade vão de y=294 a 442 na captura de 2880 × 1620. hud_faixa_colisoes::simultaneos_no_dialogo passou nos dois tamanhos. |
 | <a id="l374"></a>374 | Sete repetições do lote 14 | Feito | EVO/provas/rep14/resumo.log:2–8 registra as sete saídas zero, incluindo fachadas_transporte e rede. |
-| <a id="l375"></a>375 | Marca sobre as letras | Parcial | 48be1fe80 abriu espaço. B 32,77,78 aprovou as suítes. Falta prova visual dos três rótulos em teste animado e Partidas. Pequeno, conferir a primeira letra. |
+| <a id="l375"></a>375 | Marca sobre as letras | Feito | [Normal e Movimento na tela](provas/ta_2_mostra_maior.png) e [nome da página em edição](provas/nome_carregar_maior.png) deixam as iniciais livres. teste_animado::inteiro_ate_a_decisao e evo_partidas::folha_so_usa_o_espaco passaram nos dois tamanhos. A cópia de teste também clicou em pagina_nome antes da captura. |
 | <a id="l378"></a>378 | Autorização das onze músicas | Feito | Votos 922–928 e AF 171 registram a autorização do dono para publicar com as onze faixas. |
 | <a id="l379"></a>379 | Página pública e Higgs | Parcial | itch/creditos.md:11 registra a condição de uso. itch/publicacao.json não verifica preço, anúncios ou doação. Pequeno, guardar evidência desses três pontos na página publicada. |
 | <a id="l380"></a>380 | Créditos e despertador | Feito | AF 121,125 e 26ce6b9cc registram os créditos e o acordo. itch/creditos.md:10,18–20 documenta o bip e a voz da Claire. |
@@ -192,7 +192,7 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 3. **Leitura de botões selecionados** (190). Seguir do portal às escolhas dos aplicativos com leitura em português e identificar onde ainda se ouve “selected”.
 4. **Guia visual** (12, 34, 252, 304, 350). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
 5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
-6. **Telas com Texto maior e efeitos** (372, 375, 419). Olhar avisos e marcas de escolha. Comparar os planos mais frequentes com suas versões anteriores e registrar as diferenças.
+6. **Histórico visual** (419). Comparar os planos com suas versões anteriores e registrar as diferenças.
 7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
 9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
 10. **Catálogos e manutenção** (178, 297). Rever a proteção de retorno inválido e a prova do catálogo completo.
