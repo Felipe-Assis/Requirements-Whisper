@@ -146,7 +146,7 @@ label st_07_social:
     hide st_qualidade
 
     $ advance_minutes(10)
-    $ cenario_mostrar(cenario_fachada("casarao"), cenario_cobrir)
+    $ cenario_mostrar(cenario_fachada("casarao"), rw_fachada)
     with fade
     "{i}Você sobe a rua até o ponto de ônibus ainda lembrando da risada dos dois na mesinha da janela.{/i}"
     $ cidade_mostrar("calcada", de="casarao", para="casarao")

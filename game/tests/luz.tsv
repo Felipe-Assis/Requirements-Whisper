@@ -1,0 +1,365 @@
+plano	lugar	hora	lado	origem	cor	luz	motivo_da_luz	piso	sombra	motivo_da_sombra	falas_com_gente
+escritorio_medica_mesa	Consultório da Dra. Michelle	dia	direita	direita	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	220
+startup_coworking_chegada	GranaGo	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	219
+escritorio_tarde_bancada	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	167
+laboratorio_noite_ativo	Laboratório	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	144
+startup_coworking_parede	GranaGo	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	131
+favor_republica_cozinha_noite	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	124
+escritorio_manha_bancada	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	107
+bandejao_universitario_tarde_ocupado	Bandejão	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	105
+startup_coworking_janela	GranaGo	mesa junto à janela; dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	102
+central_atendimento_baia	Central de atendimento	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	100
+startup_coworking_manha	GranaGo	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	94
+escritorio_interior_tarde_ocupado	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	89
+sala_arquivo_mesa	Arquivo	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	86
+torre_reuniao_mesa	Reunião da Torre	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	85
+saude_recepcao_dia	Recepção e atendimento da clínica	dia	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	79
+casarao_reuniao_mesa	Sala de reunião do casarão	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	74
+compasso_escritorio_telas_tarde	Escritório do Compasso	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	71
+compasso_escritorio_janela_tarde	Escritório do Compasso	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	69
+torre_reuniao_ilha	Reunião da Torre	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	67
+saude_atendimento_dia	Recepção e atendimento da clínica	dia	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	66
+central_atendimento_tarde	Central de atendimento	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	61
+escritorio_tarde_quadro	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	61
+compasso_escritorio_telas_manha	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	60
+sala_reunioes_mesa_tarde	Sala de reuniões da Saúde	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	59
+compasso_escritorio_janela_manha	Escritório do Compasso	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	55
+compasso_escritorio_tarde_ocupado	Escritório do Compasso	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	55
+escritorio_interior_manha_ocupado	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	49
+sala_arquivo_tarde	Arquivo	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	47
+compasso_escritorio_noite_ocupado	Escritório do Compasso	noite	direita	teto	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	44
+compasso_escritorio_quadro_manha	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	44
+escritorio_manha_quadro	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	44
+casarao_reuniao_quadro	Sala de reunião do casarão	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	43
+torre_reuniao_dia	Reunião da Torre	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	42
+demo_day_coxia	Demo day	dia	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	41
+compasso_escritorio_telas_noite	Escritório do Compasso	noite	esquerda	teto	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o móvel da frente esconde os pés	39
+quarto_noite	Quarto	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	36
+cafe_esquina_manha	Café da esquina	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	35
+sala_servidores_neide	Sala dos servidores	a mesma arte o dia todo	esquerda	esquerda	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	32
+copa_mesa	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	28
+cafe_esquina_exterior_dia	Café da esquina	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	27
+cafe_torre_mesa_noite	Café da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	27
+compasso_escritorio_quadro_tarde	Escritório do Compasso	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	27
+cafe_torre_terreo_dia	Café da Torre	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	25
+escritorio_interior_tarde	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	24
+compasso_escritorio_chegada	Escritório do Compasso	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	23
+copa_casarao_mesa	Copa do casarão	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	23
+copa_torre_maquina	Copa da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	23
+startup_terraco_noite	Terraço da Startup	noite	esquerda	esquerda	quente	suave	a forte escurece Vinícius	sim	suave	os pés aparecem no piso	23
+startup_terraco_dia	Terraço da Startup	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	21
+cafe_casarao_mesinha	Café do casarão	dia com sol dourado	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	20
+startup_coworking_aberto	GranaGo	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	20
+startup_coworking_tarde	GranaGo	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	20
+empresa_cafe_tarde_balcao	Café da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	19
+onibus_tarde	No transporte	tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	19
+compasso_escritorio_festa_bolo	Escritório do Compasso	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	17
+favor_praca_feira_ocupada_noite	Praça das Palmeiras	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	16
+torre_vertice_exterior_noite	Torre (fachada)	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	16
+cozinha_noite	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	15
+escritorio_chegada_perto	Escritório da Saúde	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	14
+favor_orla_noite	Orla de Botafogo	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	14
+refeitorio_almoco_sonia	Refeitório	dia (relógio 12:58)	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	14
+startup_coworking_mesa_tarde	GranaGo	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	14
+startup_mesa_visita_noite	GranaGo	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	14
+casarao_reuniao_dia	Sala de reunião do casarão	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	11
+refeitorio_tarde_perto	Refeitório	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	11
+compasso_escritorio_aberto	Escritório do Compasso	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	10
+cozinha_noite_mesa	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	10
+cozinha_risoto_noite	Cozinha da república	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	9
+cafe_torre_terreo_noite	Café da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	8
+central_atendimento_baia_poente	Central de atendimento	fim da tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	8
+favor_republica_cozinha	Cozinha da república	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	8
+refeitorio_torre_mesa	Refeitório da Torre	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	8
+startup_terraco_mureta	Terraço da Startup	a mesma arte o dia todo	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	8
+compasso_escritorio_telas_poente	Escritório do Compasso	fim da tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	7
+demo_day_auditorio	Demo day	fim de tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	7
+favor_praca_feira_ocupada	Praça das Palmeiras	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	7
+sala_reunioes_tarde	Sala de reuniões da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	6
+startup_coworking_noite	GranaGo	noite	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	6
+compasso_escritorio_janela_noite	Escritório do Compasso	noite	direita	teto	fria	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	4
+compasso_escritorio_manha	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
+compasso_escritorio_manha_ocupado	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
+copa_aterro_dia	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4
+copa_torre_tarde	Copa da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
+escritorio_festa_bolo	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	4
+escritorio_interior_festa	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4
+escritorio_noite_bancada	Escritório da Saúde	noite	direita	teto	quente	suave	a forte escurece quem está longe da luminária	não	nenhuma	o plano corta acima do pé	4
+gente_onibus	No transporte	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
+startup_coworking_janela_tarde	GranaGo	tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	4
+cafe_casarao_mesinha_noite	Café do casarão	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	3
+refeitorio_torre_tarde_ocupado	Refeitório da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	3
+startup_terraco_apagado	Terraço da Startup	a mesma arte o dia todo	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	3
+copa_casarao_almoco	Copa do casarão	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	2
+empresa_cafe_tarde	Café da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	2
+compasso_escritorio_janela_poente	Escritório do Compasso	fim da tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	1
+escritorio_medica	Consultório da Dra. Michelle	dia	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	1
+refeitorio_tarde_ocupado	Refeitório	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	1
+animais_sala	Sala dos animais	sol baixo da tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+animais_sala_noite	Sala dos animais	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+atelie_livre	Ateliê do Mercado	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+atelie_livre_camisas	Ateliê do Mercado	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+atelie_livre_camisas_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+atelie_livre_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+atelie_mesa	Ateliê do Mercado	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+atelie_mesa_camisas	Ateliê do Mercado	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+atelie_mesa_camisas_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+atelie_mesa_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+aterro_parque_dia	Parque do Aterro	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+aterro_parque_noite	Parque do Aterro	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+aterro_parque_tarde	Parque do Aterro	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+bandejao_universitario_noite	Bandejão	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+bandejao_universitario_noite_ocupado	Bandejão	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+bandejao_universitario_tarde	Bandejão	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+biblioteca_dia	Biblioteca	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+biblioteca_noite	Biblioteca	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_casarao_dia	Café do casarão	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_casarao_noite	Café do casarão	noite	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_casarao_tarde	Café do casarão	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_esquina_chuva	Café da esquina	dia de chuva	direita	direita	fria	suave	luz espalhada, sem lado marcado	sim	suave	os pés aparecem no piso	0
+cafe_esquina_chuva_noite	Café da esquina	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_esquina_noite	Café da esquina	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cafe_esquina_tarde	Café da esquina	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+camadas_fundo	-	a mesma arte o dia todo	-	-	-	nenhuma	apoio da câmera	-	nenhuma	ninguém em cena	0
+campus_sala_dia	Sala de estudo do campus	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+campus_sala_estudo	Sala de estudo do campus	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+campus_sala_noite	Sala de estudo do campus	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+campus_sala_quadro	Sala de estudo do campus	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+campus_sala_quadro_noite	Sala de estudo do campus	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+central_atendimento_baia_tarde	-	tarde	-	-	-	nenhuma	arte que central_atendimento_baia mostra, com a luz dele	-	nenhuma	ninguém em cena	0
+central_atendimento_manha	Central de atendimento	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+central_atendimento_noite	Central de atendimento	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+cidade_aceleradora_gente	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_bandejao_gente	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_calcada_centro_tarde	Ruas e trajetos	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+cidade_calcada_chuva	Ruas e trajetos	dia de chuva	esquerda	esquerda	fria	suave	luz espalhada, sem lado marcado	sim	suave	os pés aparecem no piso	0
+cidade_calcada_manha	Ruas e trajetos	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+cidade_calcada_noite	Ruas e trajetos	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	0
+cidade_campus_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_campus_manha	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_campus_noite	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_casarao_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_casarao_escada_gente	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_casarao_manha_gente	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_casarao_noite_gente	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_casarao_tarde_gente	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_instituto_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_instituto_corredor	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_instituto_manha_gente	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_instituto_tarde_gente	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_metro_entrada_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_metro_entrada_manha	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_metro_plataforma_cheia	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_metro_vagao_cheio	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_metro_vagao_noite	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_em_pe_manha	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_janela_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_janela_tarde	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_ponto_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_ponto_manha	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_onibus_ponto_noite	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_predio_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_predio_corredor	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_predio_manha_gente	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_predio_noite_gente	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_predio_tarde_gente	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_republica_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_republica_manha_gente	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_republica_noite_gente	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_republica_tarde_gente	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_torre_chuva	Ruas e trajetos	dia de chuva	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_torre_elevador	Ruas e trajetos	a mesma arte o dia todo	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_torre_manha_gente	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_torre_noite_gente	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_torre_tarde_gente	Ruas e trajetos	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_transito_ponte_manha	Ruas e trajetos	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+cidade_transito_ponte_noite	Ruas e trajetos	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+compasso_escritorio_festa	Escritório do Compasso	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+compasso_escritorio_noite	Escritório do Compasso	noite	direita	teto	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	0
+compasso_escritorio_poente	-	fim da tarde	-	-	-	nenhuma	arte que outro plano usa no fim da tarde, com a luz dele	-	nenhuma	ninguém em cena	0
+compasso_escritorio_poente_ocupado	-	fim da tarde	-	-	-	nenhuma	arte que outro plano usa no fim da tarde, com a luz dele	-	nenhuma	ninguém em cena	0
+compasso_escritorio_tarde	Escritório do Compasso	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+copa_aterro_noite	Mesa da Copa no Aterro	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+copa_casarao_tarde	Copa do casarão	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+copa_mesa_noite	Mesa da Copa no Aterro	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+creditos	-	a mesma arte o dia todo	-	-	-	nenhuma	tela dos créditos	-	nenhuma	ninguém em cena	0
+empresa_cafe_manha	Café da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+empresa_cafe_noite	Café da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+empresa_exterior_manha	Fachada da Saúde	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+empresa_exterior_noite	Fachada da Saúde	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+escritorio_interior_manha	Escritório da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+escritorio_interior_noite	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+escritorio_interior_noite_ocupado	Escritório da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+escritorio_interior_poente_ocupado	-	fim da tarde	-	-	-	nenhuma	arte que outro plano usa no fim da tarde, com a luz dele	-	nenhuma	ninguém em cena	0
+escritorio_interior_vazio	Escritório da Saúde	dia nublado	direita	direita	fria	suave	luz espalhada, sem lado marcado	sim	forte	os pés aparecem no piso	0
+fachada_instituto_manha	Instituto (fachada)	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+fachada_instituto_noite	Instituto (fachada)	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+fachada_instituto_tarde	Instituto (fachada)	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+favor_academia_estudio	Academia	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_academia_estudio_noite	Academia	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_academia_recepcao_manha	Academia	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_academia_recepcao_noite	Academia	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_academia_recepcao_tarde	Academia	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_aterro_abrigo	Abrigo do Aterro	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_aterro_abrigo_exposicao	Abrigo do Aterro	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_aterro_abrigo_noite	Abrigo do Aterro	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_cine_cabine_g3	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_cine_foyer	Cineclube	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_cine_foyer_noite	Cineclube	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_cine_plateia_g3	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_cine_sala_acesa	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_acesa_noite	Cineclube	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_acesa_publico	Cineclube	sem janela	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura_noite	Cineclube	noite	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_escura_publico	Cineclube	a mesma arte o dia todo	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_projecao	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cine_sala_projecao_publico	Cineclube	sem janela	direita	direita	neutra	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+favor_cozinha_mesa_g3	Cozinha da república	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+favor_cozinha_mesa_g3_noite	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+favor_galeria_artistas_g3	Galeria Estação	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_galeria_artistas_g3_noite	Galeria Estação	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_galeria_balcao	Galeria Estação	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_galeria_balcao_g3	Galeria Estação	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+favor_galeria_balcao_g3_noite	Galeria Estação	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+favor_galeria_balcao_noite	Galeria Estação	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_galeria_bancada	Galeria Estação	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_galeria_bancada_noite	Galeria Estação	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+favor_galeria_corredor	Galeria Estação	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_galeria_corredor_noite	Galeria Estação	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_galeria_oficina_g3	Galeria Estação	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_galeria_oficina_g3_noite	Galeria Estação	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_jardim_joice	Jardim da Joice	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_jardim_joice_chuva	Jardim da Joice	dia de chuva	direita	direita	fria	suave	luz espalhada, sem lado marcado	sim	suave	os pés aparecem no piso	0
+favor_jardim_joice_noite	Jardim da Joice	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+favor_ladeira_largo	Rua da Ladeira	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_ladeira_largo_dourada	Rua da Ladeira	fim da tarde	esquerda	esquerda	laranja	forte	luz clara e espalhada	sim	forte	os pés aparecem no piso	0
+favor_ladeira_largo_noite	Rua da Ladeira	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+favor_mercado_atelie	Ateliê do Mercado	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_mercado_atelie_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_mercado_salao	Ateliê do Mercado	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_mercado_salao_noite	Ateliê do Mercado	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_orla_manha	Orla de Botafogo	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_orla_tarde	Orla de Botafogo	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_pontes_entrada	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_entrada_noite	Centro Pontes	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	0
+favor_pontes_fazer_g3	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_fazer_g3_noite	Centro Pontes	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_fazer	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_fazer_noite	Centro Pontes	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_janela	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_janela_noite	Centro Pontes	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_plantao	Centro Pontes	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_pontes_sala_plantao_noite	Centro Pontes	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_praca_feira	Praça das Palmeiras	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_praca_feira_noite	Praça das Palmeiras	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+favor_praca_manha	Praça das Palmeiras	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_praca_noite	Praça das Palmeiras	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+favor_praca_tarde	Praça das Palmeiras	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+favor_republica_porta	Cozinha da república	a mesma arte o dia todo	direita	direita	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+favor_republica_porta_noite	Cozinha da república	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+feira_mesa	Feira	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+feira_mesa_noite	Feira	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+gente_campo_beira	Campo do Aterro	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+gente_campo_chegada	Campo do Aterro	a mesma arte o dia todo	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+gente_campo_gol	Campo do Aterro	à beira-mar; dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+gente_campo_mar	Campo do Aterro	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+gente_metro	No transporte	a mesma arte o dia todo	direita	teto	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	0
+gente_padaria_balcao	Padaria	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+gente_padaria_mesa	Padaria	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+gente_padaria_noite	Padaria	noite	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+gente_padaria_salao_dia	Padaria	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+gente_padaria_salao_noite	Padaria	noite	direita	direita	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+gente_padaria_tarde	Padaria	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+joice_casa_chuva	Casa da Joice	dia de chuva	direita	direita	fria	suave	luz espalhada, sem lado marcado	sim	suave	os pés aparecem no piso	0
+joice_casa_chuva_noite	Casa da Joice	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+joice_casa_dia	Casa da Joice	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+joice_casa_noite	Casa da Joice	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+joice_casa_tarde	Casa da Joice	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+joice_casa_vela	Casa da Joice	noite	direita	direita	laranja	suave	lugar escuro: a forte escurece a pessoa	sim	suave	os pés aparecem no piso	0
+joice_chao_dia	Casa da Joice	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_chao_noite	Casa da Joice	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_chao_tarde	Casa da Joice	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_escrivaninha	Casa da Joice	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_escrivaninha_noite	Casa da Joice	noite	direita	direita	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_escrivaninha_tarde	Casa da Joice	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_sofa_apagao	Casa da Joice	noite	direita	direita	fria	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+joice_sofa_chuva	Casa da Joice	dia de chuva	direita	direita	fria	suave	luz espalhada, sem lado marcado	não	nenhuma	o plano corta acima do pé	0
+joice_sofa_chuva_noite	Casa da Joice	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_sofa_vela	Casa da Joice	noite	direita	direita	laranja	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+joice_tapete_dia	Casa da Joice	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_tapete_noite	Casa da Joice	noite	esquerda	esquerda	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+joice_tapete_tarde	Casa da Joice	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+laboratorio_dia	Laboratório	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+laboratorio_dia_ativo	Laboratório	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+laboratorio_monitor	Laboratório	sem janela	direita	teto	neutra	forte	luz clara e espalhada	não	nenhuma	o plano corta acima do pé	0
+laboratorio_noite	Laboratório	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+laboratorio_visita_dia	Laboratório	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+laboratorio_visita_noite	Laboratório	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+ladeira_b2	-	a mesma arte o dia todo	-	-	-	nenhuma	arte antiga, sem cena no jogo	-	nenhuma	ninguém em cena	0
+ladeira_b2_dourada	-	fim da tarde	-	-	-	nenhuma	arte antiga, sem cena no jogo	-	nenhuma	ninguém em cena	0
+ladeira_b2_noite	-	noite	-	-	-	nenhuma	arte antiga, sem cena no jogo	-	nenhuma	ninguém em cena	0
+ladeira_balcao	Rua da Ladeira	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+ladeira_balcao_dourada	Rua da Ladeira	fim da tarde	esquerda	esquerda	laranja	forte	luz clara e espalhada	sim	forte	os pés aparecem no piso	0
+ladeira_balcao_noite	Rua da Ladeira	noite	direita	direita	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+ladeira_escada	Rua da Ladeira	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+ladeira_escada_dourada	Rua da Ladeira	fim da tarde	esquerda	esquerda	laranja	forte	luz clara e espalhada	sim	forte	os pés aparecem no piso	0
+ladeira_janela	Rua da Ladeira	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+ladeira_janela_dourada	Rua da Ladeira	fim da tarde	direita	direita	laranja	forte	luz clara e espalhada	não	nenhuma	o plano corta acima do pé	0
+ladeira_janela_noite	Rua da Ladeira	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+ladeira_laje	Rua da Ladeira	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+ladeira_laje_dourada	Rua da Ladeira	fim da tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+ladeira_rente	Rua da Ladeira	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+ladeira_rente_dourada	Rua da Ladeira	fim da tarde	direita	direita	laranja	forte	luz clara e espalhada	não	nenhuma	o plano corta acima do pé	0
+mostra_auditorio	Mostra	fim de tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+mostra_palco	Mostra	fim de tarde	esquerda	esquerda	laranja	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+onibus_dia	-	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+onibus_noite	No transporte	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+pontes_calcada	Centro Pontes (rua)	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+pontes_calcada_noite	Centro Pontes (rua)	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+pontes_rua	Centro Pontes (rua)	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+pontes_rua_noite	Centro Pontes (rua)	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+ponto_noite	Ponto de ônibus	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+ponto_noite_onibus	Ponto de ônibus	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+praia_areia_janeiro	-	a mesma arte o dia todo	-	-	-	nenhuma	só a areia e o que foi escrito nela	-	nenhuma	ninguém em cena	0
+praia_areia_manha	Praia	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+praia_areia_noite	Praia	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	sim	forte	os pés aparecem no piso	0
+praia_areia_tarde	Praia	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+quarto_manha	Quarto	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+quarto_manha_cabeceira	Quarto	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+quarto_noite_mesa	Quarto	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte escurece a pessoa	não	nenhuma	o plano corta acima do pé	0
+refeitorio_noite	Refeitório	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+refeitorio_noite_ocupado	Refeitório	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+refeitorio_tarde	Refeitório	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+refeitorio_torre_mesa_meio	Refeitório da Torre	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+refeitorio_torre_noite	Refeitório da Torre	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+refeitorio_torre_noite_ocupado	Refeitório da Torre	noite	esquerda	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+refeitorio_torre_tarde	Refeitório da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+sala_reunioes_manha	Sala de reuniões da Saúde	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+sala_reunioes_mesa_manha	Sala de reuniões da Saúde	manhã	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+sala_reunioes_mesa_noite	Sala de reuniões da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+sala_reunioes_noite	Sala de reuniões da Saúde	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+sala_reunioes_tarde_equipe	Sala de reuniões da Saúde	tarde	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+sala_servidores	Sala dos servidores	hora não dá para saber	esquerda	esquerda	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	0
+saude_atendimento_noite	Recepção e atendimento da clínica	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+saude_consultorio_mesa_noite	Consultório	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	0
+saude_consultorio_noite	Consultório	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+saude_recepcao_noite	Recepção e atendimento da clínica	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+startup_coworking_janela_noite	GranaGo	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+startup_coworking_mesa_noite	GranaGo	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+startup_coworking_parede_tarde	GranaGo	tarde	direita	direita	laranja	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+startup_sala_vidro_dia	GranaGo	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+startup_sala_vidro_noite	GranaGo	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	0
+startup_terraco_poente	-	fim da tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	0
+tela_conquistas	-	a mesma arte o dia todo	-	-	-	nenhuma	tela das conquistas	-	nenhuma	ninguém em cena	0
+torre_cab_dia	Comitê da Torre	dia	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+torre_cab_noite	Comitê da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+transicao_elevador	-	a mesma arte o dia todo	esquerda	esquerda	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+transicao_elevador_noite	-	noite	direita	teto	fria	forte	luz clara e espalhada	não	nenhuma	o plano corta acima do pé	0
+transito_botafogo_manha	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+transito_manha	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+transito_manha_ponto	No transporte	manhã	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+transito_noite	No transporte	noite	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+transito_tarde	No transporte	tarde	-	-	-	nenhuma	quadro de trajeto ou fachada, sem gente da história	-	nenhuma	ninguém em cena	0
+varal_corda	Varal	depois de chuva	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0
+varal_corda_noite	Varal	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	0

@@ -140,12 +140,20 @@ def mural():
     grava("vao", a[955:1146, 543:597])
 
 
-def sol_no_chao(nome, caminho, *areas, linhas=(80, 944)):
+def sol_no_chao(nome, caminho, *areas, linhas=(80, 944), lugar=False):
     """r = claridade do piso, sem as juntas; g = onde o sol pode andar."""
     a = arte(caminho)[slice(*linhas)]
     claro = cv2.morphologyEx(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
     claro = cv2.GaussianBlur(claro, (0, 0), 2.5)
     onde = cv2.GaussianBlur(cv2.erode(np.maximum.reduce([poligono(a.shape, c) for c in areas]), np.ones((15, 15), np.uint8)), (0, 0), 7)
+    if lugar:
+        # Num lugar de RW_AMBIENTES é a sombra da copa no piso, em _longe. Fora do piso, o claro da beirada: nada anda ali.
+        v = onde / 255.
+        beira = cv2.GaussianBlur(claro * v, (0, 0), 40) / np.maximum(cv2.GaussianBlur(v, (0, 0), 40), .01)
+        piso = np.where(cv2.GaussianBlur(v, (0, 0), 40) > .01, claro * v + beira * (1 - v), 150.).astype(np.uint8)
+        m = cv2.resize(cv2.merge([piso, np.zeros_like(piso), np.zeros_like(piso)]), (768, 512), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(os.path.join(SAIDA, "mov_%s_longe.webp" % nome), m, [cv2.IMWRITE_WEBP_QUALITY, 101])
+        return
     m = cv2.merge([np.zeros_like(claro), onde, claro])
     grava(nome, cv2.resize(m, (800, 450), interpolation=cv2.INTER_AREA), 99)
 
@@ -161,7 +169,10 @@ def vidro_do_compasso():
 
 if __name__ == "__main__":
     # A praça não é cortada no jogo: entra inteira, presa embaixo.
-    sol_no_chao("praca_sol", "favores/bg/praca_tarde.png", [(590, 585), (850, 585), (1125, 692), (1536, 706), (1536, 1024), (0, 1024), (0, 842), (235, 798), (310, 742), (440, 708), (550, 640)], linhas=(0, 1024))
+    sol_no_chao("praca_tarde", "favores/bg/praca_tarde.png", [(590, 585), (850, 585), (1125, 692), (1536, 706), (1536, 1024), (0, 1024), (0, 842), (235, 798), (310, 742), (440, 708), (550, 640)], linhas=(0, 1024), lugar=True)
+    # No Aterro, a sombra da amendoeira no calçamento.
+    for hora, nome in (("dia", "aterro"), ("tarde", "aterro_tarde")):
+        sol_no_chao(nome, "bg/aterro_parque_%s.png" % hora, [(770, 596), (900, 612), (1040, 655), (1536, 840), (1536, 1024), (295, 1024), (325, 930), (440, 830), (600, 745), (735, 660)], linhas=(0, 1024), lugar=True)
     # No auditório a caixa de fala cobre o piso: a mesma luz anda também na parede da janela.
     sol_no_chao("auditorio_sol", "bg/demo_day_auditorio.png", [(715, 645), (1000, 645), (1080, 864), (660, 864)], [(236, 20), (384, 20), (384, 250), (340, 280), (335, 490), (236, 440)])
     vidro_do_compasso()
@@ -169,3 +180,10 @@ if __name__ == "__main__":
     onibus_tarde()
     terraco_festa()
     sol_da_tarde()
+    for nome, caminho, piso in (
+            ("jardim", "favores/bg/jardim_joice.png", [(390, 735), (760, 700), (900, 690), (1280, 645), (1480, 660), (1440, 740), (1430, 810), (1536, 850), (1536, 1024), (30, 1024), (235, 905), (232, 830), (180, 745)]),
+            ("feira", "favores/bg/praca_feira.png", [(520, 590), (700, 510), (1000, 590), (1040, 690), (1090, 770), (1290, 870), (1536, 850), (1536, 1024), (0, 1024), (0, 790), (230, 775), (390, 710), (480, 660)]),
+            ("campo_chegada", "evolucao/gente/campo_chegada.webp", [(385, 720), (900, 760), (1536, 905), (1536, 1024), (230, 1024), (255, 880), (370, 760)]),
+            ("campo_beira", "evolucao/gente/campo_beira.webp", [(330, 770), (720, 690), (960, 720), (1536, 920), (1536, 1024), (120, 1024), (170, 870)]),
+            ("campo_mar", "evolucao/gente/campo_mar.webp", [(0, 856), (1536, 856), (1536, 1024), (0, 1024)])):
+        sol_no_chao(nome, caminho, piso, linhas=(0, 1024), lugar=True)

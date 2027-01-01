@@ -37,13 +37,13 @@ init python:
         cardapio = favor_historia_valor("jantar", "cardapio")
         g3_plano("favor_cozinha_mesa_g3")
         # Pessoas e tampo saíram do mesmo quadro: os braços apoiados ficam na frente do móvel.
-        renpy.show("favor_lia mesa", at_list=[planos_pessoa(322, 1556, 1.0)], zorder=NO_MEIO_ZORDER)
+        config.show("favor_lia mesa", at_list=[planos_pessoa(322, 1556, 1.0)], zorder=NO_MEIO_ZORDER)
         if cardapio == "turnos":
-            renpy.show("npc_roommate neutral", at_list=[planos_pessoa(930, 1120, 0.66)])
-            renpy.show("favor_guto neutral", at_list=[planos_pessoa(1430, 1150, 0.72)])
+            config.show("npc_roommate neutral", at_list=[planos_pessoa(930, 1120, 0.66)])
+            config.show("favor_guto neutral", at_list=[planos_pessoa(1430, 1150, 0.72)])
         else:
-            renpy.show("npc_roommate jantar", at_list=[planos_pessoa(912, 1646, 1.0)], zorder=NO_MEIO_ZORDER)
-            renpy.show("favor_guto mesa", at_list=[planos_pessoa(1492, 1626, 1.0)], zorder=NO_MEIO_ZORDER)
+            config.show("npc_roommate jantar", at_list=[planos_pessoa(912, 1646, 1.0)], zorder=NO_MEIO_ZORDER)
+            config.show("favor_guto mesa", at_list=[planos_pessoa(1492, 1626, 1.0)], zorder=NO_MEIO_ZORDER)
         if cardapio == "prato":
             g3_objeto("jantar_travessa_arroz", 1345, 722, 288, zorder=NO_MEIO_ZORDER)
         elif cardapio == "partes":

@@ -118,17 +118,17 @@ init python:
         g2_some()
         g3_plano("favor_cozinha_mesa_g3")
         if rafa:
-            renpy.show("npc_roommate neutral", at_list=[sopa_lugar("rafa")])
+            config.show("npc_roommate neutral", at_list=[sopa_lugar("rafa")])
         sopa_mesa_pose(guto, lia, joice)
 
     def sopa_mesa_pose(guto=None, lia=None, joice=None):
         """Troca só as poses pedidas. A de Joice é ignorada quando ela não veio."""
         if lia:
-            renpy.show("favor_lia " + lia, at_list=[sopa_lugar("lia")], zorder=1)
+            config.show("favor_lia " + lia, at_list=[sopa_lugar("lia")], zorder=1)
         if joice and store.sopa_joice_aqui:
-            renpy.show("joice " + joice, at_list=[sopa_lugar("joice")], zorder=2)
+            config.show("joice " + joice, at_list=[sopa_lugar("joice")], zorder=2)
         if guto:
-            renpy.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=3)
+            config.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=3)
 
     def sopa_fundo(nome):
         """Troca só o fundo: o da cozinha volta como o chamador deixou."""

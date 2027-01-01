@@ -224,7 +224,7 @@ init 1 python:
 
     def gente_mostrar(cid, imagem, *lugar):
         """Mostra o desenho com o tag de quem fala: a caixa não repete o retrato, e a pessoa não aparece duas vezes."""
-        renpy.show(imagem, tag=getattr(store, cid).image_tag, at_list=list(lugar))
+        config.show(imagem, tag=getattr(store, cid).image_tag, at_list=list(lugar))
 
     def gente_nina(pose, *lugar):
         """Muda a pose de Nina sem trocar a roupa que ela já usa em cena."""
