@@ -151,6 +151,15 @@ init python:
     def evo_conferir_luz(event, interact=True, **kwargs):
         if event == "begin" and interact and autopiloto.ap.ativo and not autopiloto.ap.fim and evo_sem_luz():
             autopiloto._erro("pessoa sem luz", "%s:%s %s %s" % (renpy.get_filename_line() + (plano_nome(), evo_sem_luz())))
+        if event == "begin" and interact and autopiloto.ap.ativo and not autopiloto.ap.fim and evo_sombra_coberta():
+            autopiloto._erro("sombra atrás do fundo", "%s:%s %s" % (renpy.get_filename_line() + (plano_nome(),)))
+
+    def evo_sombra_coberta():
+        """Os fundos que ficaram na frente da sombra do piso e a escondem."""
+        ordem = renpy.get_showing_tags("master", sort=True)
+        if "planos_sombra" not in ordem:
+            return []
+        return [t for t in ordem[ordem.index("planos_sombra") + 1:] if t in ("bg", "black")]
 
     config.all_character_callbacks.append(evo_conferir_luz)
 
@@ -195,10 +204,19 @@ testsuite evo_luz_lugares:
         advance until "Na calçada."
         pause 0.25
         assert eval not evo_sem_luz() and len(evo_grupo().piso_chave[1]) == 1
+        assert eval not evo_sombra_coberta()
         # O móvel da frente não tira a sombra de quem está ao lado dele.
         advance until "No rack."
         pause 0.25
         assert eval renpy.showing("cenario_meio") and [i[0] for i in evo_grupo().piso_chave[1]] == ["co_dev"]
+
+    # O encontro do trajeto de verdade: a rua entra por Python e a sombra fica sobre ela.
+    testcase sombra_sobre_a_calcada:
+        parameter quem = ["nair", "dora", "iara"]
+        run Call("gente_caminho_" + quem, {"de": "centro", "para": "laranjeiras"})
+        pause until eval evo_grupo() is not None and renpy.showing("favor_" + quem)
+        pause 1.0
+        assert eval evo_sombra_coberta() == []
 
 label evo_luz_python:
     scene bg favor_cine_foyer
@@ -224,7 +242,7 @@ label evo_luz_python:
     show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
     show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
     "No abrigo."
-    scene black
+    scene
     $ gente_calcada({"de": "centro", "para": "laranjeiras"})
     show gente_nair caminho as favor_nair at planos_pessoa(1650, 1060, 0.55)
     "Na calçada."
