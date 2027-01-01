@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 10:59 -03 | Claude Code (coordenação) e frente quietos | Claude Opus 5.6 | — | b15e1367c, 814ed0e35 (evo/junta) | Luz nos dez lugares quietos e versão 2.0.0 juntas; bateria final iniciada sobre 814ed0e35
 2027-01-01 10:36 -03 | Claude Code (coordenação) e revisão rev-viagens | Claude Opus 5.6, revisão GPT-6.3-Astra | — | ef9801d3d (evo/junta) | Viagem volta ao mapa quando falta a imagem; rua do metrô à noite se espelha na borda; lote 65 em teste
 2027-01-01 10:31 -03 | Claude Code (coordenação) e revisão rev-viagens | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 02889d578 (evo/junta) | Seis potências de base negativa trocadas nos efeitos de alerta, fio de vapor, gota, reflexo e esteira do barco; teste tools/test_sombreadores.py barra a volta; lote 64 em teste
 2027-01-01 10:23 -03 | Claude Code (coordenação) e frente janelas | Claude Opus 5.6 | — | e2e89e22a → d3f368fa6 (evo/junta) | Os 43 quadros de viagem ganham movimento (rua, alça, folha, água, luz de poste) e oito artes ganham luz de fim de tarde; três quadros de sol alto saem do sorteio das 17h30 às 19h; revisão independente pedida ao GPT-6.3-Astra
