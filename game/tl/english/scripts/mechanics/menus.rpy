@@ -253,8 +253,8 @@
     new "In-game phone, held upright"
 
     # game/scripts/mechanics/menus.rpy:233
-    old "Com o seu celular em pé, o do jogo ocupa a largura da tela."
-    new "When you hold your phone upright, the in-game phone fills the width of the screen."
+    old "Ele cresce quando o seu está em pé."
+    new "It grows when yours is upright."
 
     # game/scripts/mechanics/menus.rpy:234
     old "Automático"

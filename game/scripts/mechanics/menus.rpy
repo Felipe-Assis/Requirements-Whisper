@@ -9,7 +9,7 @@ default persistent.rw_reacoes_curtas = True
 default persistent.rw_toque_celular = False
 
 # Espaço entre as linhas de cada página: o maior que cabe sem rolagem, no texto normal e no maior.
-define PREF_RESPIRO = {"texto": (12, 6), "som": (18, 11), "imagem": (28, 24), "salvar": (36, 34)}
+define PREF_RESPIRO = {"texto": (12, 6), "som": (18, 11), "imagem": (28, 24), "imagem_celular": (16, 12), "salvar": (36, 34)}
 
 init python:
     def menu_tam():
@@ -150,7 +150,8 @@ screen preferences(pagina="texto"):
             ysize 700
             vbox:
                 id "pref_conteudo"
-                spacing PREF_RESPIRO[aberta][texto_maior_ativo()]
+                # No celular, a página Imagem tem uma linha a mais.
+                spacing PREF_RESPIRO["imagem_celular" if aberta == "imagem" and celular_pe_tem() else aberta][texto_maior_ativo()]
                 if aberta == "texto":
                     use pref_pagina_texto
                 elif aberta == "som":
@@ -230,7 +231,7 @@ screen pref_pagina_imagem():
             textbutton _("Janela") style "painel_botao" text_size tam action Preference("display", "window") id "pref_janela"
             textbutton _("Tela cheia") style "painel_botao" text_size tam action Preference("display", "fullscreen") id "pref_tela_cheia"
     if celular_pe_tem():
-        use pref_linha(_("Smartphone do jogo em pé"), _("Com o seu celular em pé, o do jogo ocupa a largura da tela.")):
+        use pref_linha(_("Smartphone do jogo em pé"), _("Ele cresce quando o seu está em pé.")):
             for modo, nome in (("auto", _("Automático")), ("pedir", _("Quando eu pedir")), ("nao", _("Desligado"))):
                 textbutton nome:
                     style "painel_botao"
