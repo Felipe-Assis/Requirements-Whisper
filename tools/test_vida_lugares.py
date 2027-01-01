@@ -48,6 +48,10 @@ class VidaLugares(unittest.TestCase):
                         self.assertEqual(chave in p, elemento in p["arte"])
                     if {"céu", "copa", "vidro"} & set(p["arte"]):
                         self.assertIn("vista", p)
+                        self.assertTrue(1 <= len(p["vaos"]) <= 2)
+                        for l, t, r, u, v, z in p["vaos"]:
+                            self.assertTrue(0 <= l < r <= 1600)
+                            self.assertTrue(0 <= t < z <= 900 and 0 <= u < v <= 900)
                     for chave in ("vista", "pano", "água"):
                         if chave in p:
                             x, y, x1, y1 = p[chave]

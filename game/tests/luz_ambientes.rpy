@@ -7,30 +7,25 @@ init python:
         acesos = []
         for efeito, modelo in zip(RW_VIVOS[arte], vivo.modelos):
             tipo, (x, y, w, h), imagens, dados = efeito
-            if tipo not in ("cidade", "projecao"):
+            if tipo != "cidade":
                 continue
-            if tipo == "cidade":
-                assert w <= 24 and h <= 34
-            else:
-                assert y >= (349 if fundo.endswith("_mesa") else 396)
+            assert w <= 24 and h <= 34
             m, _, _, largura, altura, _ = modelo
             n = 0
             for t in (0., 4., 9., 14., 19., 24., 29.):
                 m.uniform("u_rw_tempo", t)
                 renpy.display.render.invalidate(m)
                 tela = renpy.render_to_surface(m, st=t, resize=True)
-                for i in range(0, largura, 4 if tipo == "projecao" else 1):
-                    for j in range(0, altura, 4 if tipo == "projecao" else 1):
+                for i in range(0, largura):
+                    for j in range(0, altura):
                         r, g, b, a = tela.get_at((i, j))
                         if a < 12:
                             continue
                         n += 1
-                        if tipo == "cidade":
-                            assert ((i+.5)/largura-.5)**2 + ((j+.5)/altura-.5)**2 <= .26
-                            assert r >= b and r > 0
-                        else:
-                            # A parede azul entre as faixas tem o vermelho abaixo do azul.
-                            assert r + 1 >= b, (fundo, t, i, j, r, g, b, a, tela.get_size(), largura, altura)
+                        borda = max(abs((i+.5)/largura-.5), abs((j+.5)/altura-.5)) * 2
+                        u = min(1., max(0., (1. - borda) / .28))
+                        assert a <= round(255 * u*u*(3 - 2*u)) + 2
+                        assert r >= b and r > 0
             acesos.append(n)
         print("RECORTE", fundo, acesos)
         return acesos and all(acesos)
@@ -56,10 +51,10 @@ testsuite luz_ambientes:
         run Jump("rw_cena_viva")
         pause until "Uma cena."
         pause 0.3
-        if eval hora == 14:
-            assert eval rw_movimento_ativo().modelos and not rw_movimento_ativo().falhou
-        else:
-            assert eval rw_movimento_ativo() is None
+        assert eval rw_movimento_ativo().modelos and not rw_movimento_ativo().falhou
+        # À noite ainda se vê a luz da sala, sem projetar o sol da tarde.
+        assert eval rw_movimento_ativo().automatico
+        assert eval rw_movimento_ativo().luz_atual()[2] == (hora == 14)
 
     testcase luz_presa_ao_fundo:
         parameter fundo = ["escritorio_medica_mesa", "startup_coworking_parede", "laboratorio_noite_ativo"]
@@ -85,13 +80,14 @@ testsuite luz_ambientes:
         $ rw_vivo_a = rw_vivo_pontos()
         pause 1.9
         $ rw_vivo_b = rw_vivo_pontos()
-        assert eval any(max(abs(a-b) for a,b in zip(cor, rw_vivo_b[x,y])) > 12 for (x,y),cor in rw_vivo_a.items() if (x < 200 or x > 1200) and 200 < y < 480)
+        assert eval any(max(abs(a-b) for a,b in zip(cor, rw_vivo_b[x,y])) > 12 for (x,y),cor in rw_vivo_a.items() if x < 200 and 200 < y < 480)
+        assert eval any(max(abs(a-b) for a,b in zip(cor, rw_vivo_b[x,y])) > 12 for (x,y),cor in rw_vivo_a.items() if x > 1200 and 200 < y < 480)
 
     testcase recorte:
         parameter fundo = ["campus_sala_noite", "cozinha_noite_mesa", "favor_republica_cozinha_noite",
             "cozinha_risoto_noite", "quarto_noite_mesa", "laboratorio_noite_ativo",
             "compasso_escritorio_janela_noite", "compasso_escritorio_telas_noite", "escritorio_noite_bancada",
-            "cafe_esquina_noite", "escritorio_medica_mesa", "escritorio_medica"]
+            "cafe_esquina_noite"]
         $ rw_cena_nome = fundo
         run Jump("rw_cena_viva")
         pause until "Uma cena."

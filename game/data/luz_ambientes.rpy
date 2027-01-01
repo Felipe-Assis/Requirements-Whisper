@@ -6,7 +6,14 @@ init 890 python:
                                     "densidade": 205.0 if renpy.emscripten else 142.0})
 
     def rw_claridade(onde, cor):
-        return ("claridade", onde, (), {"cor": cor})
+        return ("claridade", onde, (), {"cor": tuple(x * .34 for x in cor)})
+
+    def rw_vaos(dados):
+        # Cada vidro tem duas laterais verticais. Os vértices seguem o
+        # sentido horário a partir do canto superior esquerdo, em 1600 × 900.
+        a, b = (dados["vaos"] + [[0] * 6])[:2]
+        return {"vao0": tuple(map(float, a[:4])), "vao1": tuple(map(float, b[:4])),
+                "bases": tuple(map(float, a[4:] + b[4:]))}
 
     def rw_luz_local(nomes, arte, *efeitos, so_dia=False):
         arquivo = "images/" + arte
@@ -15,10 +22,10 @@ init 890 python:
         corte = (.078125, .84375) if nome in _rw_3x2 else (0., 1.)
         if nome in _rw_janelas:
             vidro, piso = _rw_janelas[nome]
-            lista.insert(0, ("vista", vidro, (arquivo, "images/movimento/mov_nuvens.webp"), {"corte": corte}))
+            lista.insert(0, ("vista", vidro, (arquivo, "images/movimento/mov_nuvens.webp"), dict(rw_vaos(VIDA_LUGARES[nome]), corte=corte)))
             if piso:
                 lista.insert(1, ("projecao", piso, (arquivo,), {"corte": corte, "pano": (vidro[0] + vidro[2] * .5, 0.)}))
-        for x, y, rx, ry in _rw_noite.get(nome, ()):
+        for x, y, rx, ry in VIDA_LUGARES[nome].get("pontos", ()):
             lista.append(("cidade", (x - rx, y - ry, 2 * rx, 2 * ry), (arquivo,), {"corte": corte}))
         RW_VIVOS[arquivo] = lista
         for nome in nomes.split():
@@ -34,16 +41,16 @@ init 890 python:
         "sala_arquivo_tarde", "cafe_esquina_manha", "cafe_esquina_tarde", "cafe_esquina_noite",
         "sala_reunioes_manha", "sala_reunioes_tarde"}
     _rw_janelas = {
-        "escritorio_medica_mesa": ((967, 125, 440, 316), (320, 349, 225, 216)),
-        "escritorio_medica": ((1055, 207, 320, 260), (410, 396, 220, 85)),
+        "escritorio_medica_mesa": ((967, 125, 440, 316), None),
+        "escritorio_medica": ((1055, 207, 320, 260), None),
         "escritorio_interior_tarde": ((468, 28, 1110, 401), (164, 463, 833, 437)),
         "startup_coworking_chegada": ((978, 0, 622, 465), (0, 481, 1450, 419)),
         "startup_coworking_parede": ((1020, 25, 580, 421), (542, 525, 1058, 375)),
-        "casarao_reuniao_mesa": ((1268, 0, 332, 524), (0, 305, 835, 352)),
+        "casarao_reuniao_mesa": ((1268, 0, 332, 524), None),
         "casarao_reuniao_dia": ((1296, 0, 249, 455), (1110, 542, 490, 358)),
         "campus_sala_dia": ((0, 0, 635, 408), (15, 508, 960, 392)),
         "central_atendimento_baia": ((965, 0, 635, 340), (470, 456, 462, 444)),
-        "torre_reuniao_mesa": ((655, 0, 945, 427), (0, 190, 532, 355)),
+        "torre_reuniao_mesa": ((655, 0, 945, 427), None),
         "torre_reuniao_dia": ((1137, 0, 463, 470), None),
         "torre_reuniao_ilha": ((910, 0, 690, 427), (0, 561, 975, 339)),
         "compasso_escritorio_janela_manha": ((0, 0, 893, 411), (0, 428, 810, 472)),
@@ -63,20 +70,10 @@ init 890 python:
         _rw_janelas["sala_reunioes_" + _hora] = ((981, 47, 415, 320), None)
         _rw_janelas["compasso_escritorio_quadro_" + _hora] = ((808, 0, 792, 362), None)
         _rw_janelas["cafe_esquina_" + _hora] = ((686, 0, 914, 452), (390, 652, 993, 248))
-    # Centro e raios de cada janela acesa, medidos na pintura. Não incluem
-    # o poste do laboratório, o Cristo no alto do morro ou o varal da cozinha.
-    _rw_noite = {
-        "campus_sala_noite": [(298, 306, 12, 16), (418, 310, 8, 17), (462, 310, 7, 14)],
-        "cozinha_noite_mesa": [(1289, 345, 4, 6), (1348, 332, 5, 6), (1459, 326, 5, 6)],
-        "favor_republica_cozinha_noite": [(75, 272, 3, 5), (117, 302, 3, 4), (211, 295, 3, 4)],
-        "cozinha_risoto_noite": [(73, 177, 3, 4), (162, 187, 3, 4), (276, 182, 3, 4)],
-        "quarto_noite_mesa": [(1351, 330, 6, 8), (1468, 363, 7, 11), (1533, 388, 11, 15)],
-        "laboratorio_noite_ativo": [(1424, 310, 5, 9), (1438, 310, 4, 9), (1527, 347, 5, 13)],
-        "compasso_escritorio_janela_noite": [(112, 359, 6, 8), (195, 369, 7, 8), (267, 363, 6, 13)],
-        "compasso_escritorio_telas_noite": [(1064, 336, 7, 7), (1161, 263, 3, 3), (1281, 320, 6, 7)],
-        "escritorio_noite_bancada": [(1266, 365, 4, 7), (1382, 342, 4, 7), (1408, 340, 4, 7)],
-        "cafe_esquina_noite": [(807, 273, 7, 12), (1384, 278, 6, 10), (1571, 258, 9, 14)],
-    }
+    # O vapor já está no plano da máquina, à frente desta janela.
+    _rw_janelas["copa_torre_maquina"] = ((1320, 40, 240, 108), None)
+    rw_luz_local("copa_torre_maquina", "planos/copa_maquina_fundo.webp",
+        rw_claridade((1280, 50, 270, 98), (.04, .05, .06)))
 
     # Na Saúde o sol cruza a sala da direita para a esquerda. Na mesa de
     # reunião a câmera dá a volta e a janela passa para o outro lado.
@@ -171,13 +168,13 @@ init 890 python:
     rw_luz_local("quarto_noite_mesa", "bg/profundidade/quarto_noite_mesa.webp",
         rw_claridade((50, 225, 680, 470), (.021, .040, .085)))
     rw_luz_local("laboratorio_noite_ativo", "evolucao/campus/laboratorio_noite_ativo.png",
-        rw_claridade((1080, 305, 520, 302), (.054, .117, .216)),
-        rw_claridade((70, 281, 420, 275), (.051, .095, .189)))
+        rw_claridade((1130, 330, 438, 259), (.054, .117, .216)),
+        rw_claridade((115, 301, 334, 228), (.051, .095, .189)))
     for _nome in ("bandejao_universitario_noite", "bandejao_universitario_noite_ocupado"):
         rw_luz_local(_nome, "bg/%s.png" % _nome, rw_claridade((732, 455, 775, 431), (.10, .082, .051)),
             rw_xicara(1086, 418, 109.))
     rw_luz_local("escritorio_noite_bancada", "bg/profundidade/escritorio_noite_bancada.webp",
-        rw_claridade((0, 305, 507, 324), (.063, .136, .23)))
+        rw_claridade((0, 338, 447, 274), (.063, .136, .23)))
     rw_luz_local("compasso_escritorio_janela_noite", "planos/compasso_janela_noite_fundo.webp",
         rw_claridade((0, 280, 670, 289), (.023, .045, .08)))
     rw_luz_local("compasso_escritorio_telas_noite", "planos/compasso_telas_noite_fundo.webp",

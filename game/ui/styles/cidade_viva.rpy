@@ -81,7 +81,7 @@ init 1 python:
             z, x, y = self.onde(t)
             cena = renpy.Render(1920 * z, 1080 * z)
             cena.zoom(z, z)
-            cena.blit(renpy.render(self.parado, 1920, 1080, 0, 0), (0, 0))
+            cena.blit(renpy.render(self.parado, 1920, 1080, self.desde, self.desde), (0, 0))
             rv.subpixel_blit(cena, (x, y))
             if self.pessoa and t < self.PASSA:
                 _arquivo, x0, x1 = CIDADE_PASSANTES[p["passa"]]
