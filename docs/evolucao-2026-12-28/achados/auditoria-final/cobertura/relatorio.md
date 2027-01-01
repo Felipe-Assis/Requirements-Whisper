@@ -1,29 +1,31 @@
-# Cobertura de suítes — em execução
+# Cobertura das suítes fora dos lotes
 
-Base conjunta 3eaad352, com main 656cad1b já contida. GPT-6.3-Astra High pedido e configurado pelo Orca, ctx_8f30e7a829ad. Sem mudança em telas, história, imagens ou traduções.
+Orca ctx_8f30e7a829ad. Modelo pedido e configurado gpt-6.3-astra, esforço high. Ren’Py 8.5.3. Alterei somente testes em game/tests. Nenhuma tela, história, mídia ou tradução mudou. A coordenação integra na main.
 
-## Inventário
+## Inventário e execução
 
-O arquivo classes.tsv traz as 258 linhas de faltam.txt e identifica mapa_presenca como adicional. Foram classificadas 186 de comportamento na lista, 43 de captura, 4 de medição, 24 dependentes de outra versão e 1 agregadora sem casos próprios (global). As três exclusões do brief continuam indicadas. Os casos de salvamento e abertura em outro processo da mesma versão entram como comportamento. Mantive no lote os testes que também fazem capturas e verificam regras. O alvo é de 187 suítes incluindo mapa_presenca.
+classes.tsv classifica as 258 entradas de faltam.txt. São 186 de comportamento, 43 de captura, 4 de medição, 24 dependentes de outra versão e a agregadora global, sem casos próprios. Os ganchos dela rodam nas demais. As três exclusões do pedido estão indicadas. mapa_presenca é a linha adicional. São 187 alvos de comportamento, incluindo testes que também tiram fotos.
 
-## Verificação
+resumo.tsv mantém as tentativas. Em recibos/<suíte>.<tentativa>.txt, a última linha traz o código e a duração com a fila. O catálogo inclui casos de outras suítes, que o SDK conta como pulados. Os perfis ficaram isolados por execução nas cópias descartáveis projeto e rodada, sem saves do jogador. Para as suítes de captura na rodada usei --overwrite-screenshots em perfis novos, como em junta6.sh. Não houve comparação visual manual.
 
-Em andamento na cópia descartável projeto, sem saves locais, com perfis por tentativa. Recibos em recibos/<suíte>.<tentativa>.txt. A última linha registra o código de saída e a duração com a espera. Arquivo sem essa linha indica execução pendente. C14 segue o voto de 01/01 sobre foto sem a caixa.
+Os primeiros nove alvos usaram 3eaad352. Passaram cgs_final 3/3 com RW_CGS_FINAL=1, mapa_presenca 21/21, cgs_ganchos 25/25, ponta_a_ponta 8/8, joice_percurso 6/6, evolucao_corporativo 25/25 e favores_joice_trio 121/121. audio_favores_percursos falhou ao iniciar o SDK e passou sozinho com 63/63 e 378 verificações. favores_campanha saiu com 124 após 1200 s em Saúde/E. A coordenação assumiu a repetição em partes.
 
-## C14 ? 47038eff6
+Demais lotes a partir de cbc5ed926, com inglês f960216a. Incorporei a junta em 57cfe3330 e d296eab41 em 4f9c042a6. A junção 612554d14 também contém main f10b3e057. O histórico de tentativas inclui a repetição sem correção de corpos_favores e gestos_figurinos_retornos que já estavam em outra fila ao retomar o lote.
 
-O voto de 01/01 pede testar o conte?do da foto no celular. Acrescentei apenas game/tests/evo_camera.rpy. O caso foto_sem_caixa_nem_escolhas compara os bytes do visor sobre a mesma cena parada. Primeiro desliga a janela autom?tica. Depois for?a a janela de fala e oferece duas escolhas pelo overlay do motor. Restaura a configura??o em finally. A compara??o ? feita depois de fechar a c?mera. A visibilidade de choice j? bloqueia abrir a c?mera normal (game/logic/fotos.rpy, foto_disponivel). O teste faz o menu ressurgir na intera??o da captura, sem mudar essa regra.
+## C14 — 47038eff6
 
-- No jogo intacto, evo_camera_foto_sem_caixa_nem_escolhas.3.txt passou com as duas asser??es. As duas muta??es em c?pia descart?vel falharam exatamente em com_interface == sem_interface, sa?da 1 em sem_overlay.2.txt e sem_window.2.txt. Fotos.rpy foi restaurado e o hash conferido. lint.2.txt limpo, sa?da 0.
-- A chamada inicial usou ponto em vez de :: e n?o executou o caso. Na primeira prova, a falha deliberada dentro do visor deixava o processo sem responder depois do relat?rio. Encerrei s? esses dois processos e movi a compara??o para depois do retorno ? fala. A segunda prova encerrou normalmente.
-- Nenhuma tela, fala ou string de produto nova. Os dois textos das op??es s?o apenas entradas sint?ticas de teste. O encaixe de avisos e respostas do Papo (2C/2F) est? fora desta prova de C14.
+Pelo voto de 01/01, em evo_camera.rpy comparei os bytes de duas fotos da mesma cena parada. Na segunda foto forcei a janela de fala e duas escolhas sintéticas pelo overlay do motor. A escolha visível normalmente bloqueia a câmera em foto_disponivel. A prova recoloca o menu durante a captura e restaura a configuração em finally. Nenhum encaixe pendente de C14. Os avisos e as respostas do Papo pertencem às frentes 2C e 2F.
 
-## Lotes
+- evo_camera_foto_sem_caixa_nem_escolhas.3 passou. Em cópia isolada removi de foto_capturar uma proteção por vez e sem_overlay.2 e sem_window.2 falharam na igualdade das fotos, saída 1. Restaurei fotos.rpy e conferi o hash. evo_camera 79/79, evo_camera_sinal 1/1, lint.2 limpo.
+- A chamada inicial com ponto em vez de :: não selecionou o caso. Na primeira mutação a falha deliberada dentro do visor deixava o processo aberto. Encerrei só os dois processos de teste e movi a comparação para depois do retorno à fala. A segunda prova encerrou normalmente.
 
-At? favores_joice_trio, base 3eaad352. Passaram cgs_final 3/3 com RW_CGS_FINAL=1, mapa_presenca 21/21, cgs_ganchos 25/25, ponta_a_ponta 8/8, joice_percurso 6/6, evolucao_corporativo 25/25 e favores_joice_trio 121/121. audio_favores_percursos falhou ao iniciar o SDK e passou sozinho com 63/63 e 378 verifica??es. favores_campanha saiu com 124 ap?s 1200 s na combina??o Sa?de/E. A coordena??o assumiu a repeti??o em lote43.
+## Falhas reproduzidas e decisões
 
-As pr?ximas provas e C14 j? usam evo/junta 1c2952f3a integrado em cbc5ed926, com ingl?s f960216a. Em evo_abertura, 226 verifica??es passaram, mas as capturas parametrizadas dividem nomes (ex. ab_40_pia). O motor comparou casos diferentes e registrou 14 falhas de captura. Repeti??o e demais lotes usam --overwrite-screenshots em perfil descart?vel de cada su?te como em junta6.sh da coordena??o. O motor contabiliza os casos n?o selecionados do cat?logo como pulados. A coluna passaram de resumo.tsv informa os casos aprovados no alvo.
+- c0548404f, audio_favor_piloto.rpy e audio_favores_entrega.rpy. O commit cb7508bf1 acrescentou a pausa dramática ao estado de mixagem. Passei a verificar os três campos. Após repor os seis áudios de referência do Git na cópia, as falhas de expectativa se repetiram. Resultado final de 6/6 e 22/22.
+- c5f604610, fachadas_transporte.rpy. Em 711ad559f as viagens passaram a respeitar a preferência de transições mesmo com o movimento reduzido. As três falhas de scene_5, st_12 e co_12 se repetiram. O teste verifica as duas passagens e passou em 144/144.
+- 8ef1d2a76, figurinos.rpy e gestos_figurinos.rpy. Índice 19 nos dois testes. Após f89300400 e fb79f2129, Rafael faz os gestos antes dos menus de apelido e de troca de contato. O teste agora confere também Fael. No outro percurso o piloto avançava enquanto o teste fechava Contatos, tela alterada em c724a24be. O piloto agora só assume após o fechamento. Passaram 31/31 e 23/23.
 
-## Python
+## Evidência de outras frentes e preparação local
 
-Na base inicial passaram 80 de 87 m?dulos. Ap?s a jun??o do ingl?s, 81 de 87 em recibos/python-cbc5ed9, incluindo os 12 testes de localiza??o. N?o executei test_full_catalog por instru??o da coordena??o. test_catalogo_extras_manifest, test_catalog_preservation, test_harmonizacao, test_interiores_integracao, test_revisao_rayane_italo e test_varal_serie dependem de docs/arte ou docs/catalogo ausentes neste worktree. Coordena??o repete na c?pia principal.
+- camera25d, evo_objetos e evo_gestos passaram na repetição com as mudanças da junta de 922a1480d, d08df2e2b e bfe51114e/1835f49f4. gestos_figurinos_joice passou 8/8 após repor o manifesto e as três referências do Git só na cópia.
+- evo_abertura usava nomes repetidos de captura entre parâmetros. Houve 14 falhas de imagem com 226 verificações aprovadas. Na cópia de teste acrescentei os parâmetros aos destinos. Passaram 61/61 e 282 verificações sem alterar o produto.

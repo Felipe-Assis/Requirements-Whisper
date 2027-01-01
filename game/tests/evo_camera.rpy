@@ -20,6 +20,22 @@ init python:
         nome = "foto.png" if foto["img"].startswith(b"\x89PNG") else "foto.jpg"
         return pg.image.load(io.BytesIO(foto["img"]), nome).get_size()
 
+    def evo_camera_com_escolhas():
+        # A câmera entra em outro contexto. O menu no overlay pode reaparecer
+        # na interação que fotografa a cena, mesmo sem a tela choice original.
+        def escolhas():
+            ui.menu([("Ficar", 1), ("Voltar", 2)])
+        janela = store._window
+        mostrar = _preferences.show_empty_window
+        try:
+            store._window = _preferences.show_empty_window = True
+            config.overlay_functions.append(escolhas)
+            foto_abrir()
+        finally:
+            config.overlay_functions.remove(escolhas)
+            store._window = janela
+            _preferences.show_empty_window = mostrar
+
     def evo_camera_falha(etapa, imagem):
         import os, tempfile
         import renpy.pygame as pg
@@ -122,6 +138,24 @@ testsuite evo_camera:
 
     after testcase:
         $ _preferences.text_cps, persistent.vida_movimento, persistent.texto_maior, persistent.im_pular, config.variants = renpy._foto_prefs
+
+    testcase foto_sem_caixa_nem_escolhas:
+        $ persistent.vida_movimento = False
+        $ renpy.hide("joice")
+        $ _window = False
+        pause 0.3
+        assert screen "say"
+        keysym "K_c"
+        pause until screen "foto_visor"
+        $ sem_interface = renpy.get_screen_variable("imagem", screen="foto_visor")
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        run Function(evo_camera_com_escolhas)
+        pause until screen "foto_visor"
+        $ com_interface = renpy.get_screen_variable("imagem", screen="foto_visor")
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        assert eval com_interface == sem_interface
 
     testcase caixa_aberta:
         $ persistent.im_pular = False

@@ -143,3 +143,13 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | Preferências ainda dizia "English (parcial)" e "As três rotas ainda não foram revisadas em inglês" | trocado em `16f67394` por "English" e "As vozes são em português." |
 | 01/01/2027 | Guia visual preparado: textos, entradas novas e comandos das 165 fotos (`guia-final/relatorio.md`) | na junção; faltam as fotos da versão final |
 | 01/01/2027 | Lotes 47, 48 e 49 na versão conjunta; partida do Corporativo pelas últimas escolhas até o epílogo, 112 escolhas, zero erro | `cgs_final` só roda com a variável `RW_CGS_FINAL`; passou na frente de cobertura |
+| 01/01/2027 | Mapa inteiro medido (`ar-ladeira/relatorio.md`, 174 medidas, três rotas, oito semanas, quatro horas): largo e praia ficavam parados na visita, no painel e na troca de luz | corrigido em `b63135ac`, na junção em `e2e4dd1a`; teste `mapa_vivo` |
+| 01/01/2027 | Lugares abertos, quarta rodada: contorno de folhas no céu do Aterro; flores da feira que nunca apareciam sem transições; terraço às 18h é poente de propósito | na junção em `85307281` |
+| 01/01/2027 | `conferir_fundos` acusa só `transicao_elevador` e `transicao_elevador_noite` | resolve com `evo/janelas` (`1867e441`) |
+| 01/01/2027 | Oito partidas inteiras na versão conjunta, três delas com transições e animações ligadas (`RW_AUTOPILOTO_EFEITOS=1`) | todas no epílogo, zero erro |
+| 01/01/2027 | Proposta `encaixe-sombra-laje.patch` | dispensada: a revisão aprovou a sombra atual da laje |
+| 01/01/2027 | Suítes sem aprovação recente (`cobertura/resumo.tsv`): 127 verdes, 2.356 casos. Reprovam e podem ser perda: `cgs_capturas` (gesto da Joice na orla), `corpos_favores` (Nina), `fachadas_transporte` (três viagens), `audio_reacoes`, `figurinos` e `gestos_figurinos_retornos` (índice 19), `preservacao_integracao` | com a frente de cobertura, nessa ordem |
+| 01/01/2027 | Lotes 53 e 54: ladeira, mapa vivo, robô, voltas, fotos, celular, mar e cidade viva na versão conjunta | nove suítes aprovadas |
+| 01/01/2027 | As 63 janelas paradas e mais onze (`janelas/relatorio.md`, `janelas-b/relatorio.md`): 80 sobreposições olhadas, só a folha se desloca; lista de pendentes vazia | na junção em `b9771cea` |
+| 01/01/2027 | `favores_campanha` inteira: 33 histórias completas e três jantares, 36 de 36, em duas horas | agora aceita `RW_PARTE`; em quatro partes, perto de meia hora |
+| 01/01/2027 | O conferidor de consistência não conhecia os cenários registrados por Python | corrigido; zero achados em 480 fontes |
