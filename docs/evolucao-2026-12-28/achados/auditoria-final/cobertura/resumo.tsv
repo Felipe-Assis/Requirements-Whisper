@@ -19,9 +19,42 @@ evo_plantao	0	8388	47	8341	0	evo_plantao.1.txt
 evo_leitura_corporativo	0	8388	40	8348	0	evo_leitura_corporativo.1.txt
 evo_tempo_livre_corporativo	0	8388	123	8265	0	evo_tempo_livre_corporativo.1.txt
 evo_publicacao	0	8388	11	8377	0	evo_publicacao.1.txt
-evo_revisao	None					evo_revisao.1.txt
-avaliacao_projeto	None					avaliacao_projeto.1.txt
+evo_revisao	0	8388	30	8358	0	evo_revisao.1.txt
+avaliacao_projeto	0	8388	11	8377	0	avaliacao_projeto.1.txt
 desenho_software	0	8388	1	8387	0	desenho_software.1.txt
-planos_startup	None					planos_startup.1.txt
+planos_startup	0	8388	7	8381	0	planos_startup.1.txt
+planos_g2	0	8388	35	8353	0	planos_g2.1.txt
+joice	0	8388	11	8377	0	joice.1.txt
+joice_projetos	0	8388	18	8370	0	joice_projetos.1.txt
+versoes_joice	0	8388	26	8362	0	versoes_joice.1.txt
+joice_cgs_figurinos	0	8388	51	8337	0	joice_cgs_figurinos.1.txt
+mainquest_documentos	0	8388	14	8374	0	mainquest_documentos.1.txt
+documentos_estudos	0	8388	17	8371	0	documentos_estudos.1.txt
+mentoria_saude_sonia	0	8388	5	8383	0	mentoria_saude_sonia.1.txt
+universidade	0	8388	24	8364	0	universidade.1.txt
+namoro_alcance	0	8388	3	8385	0	namoro_alcance.1.txt
+namoro_lugares	0	8388	18	8370	0	namoro_lugares.1.txt
+namoro_ponto	0	8388	15	8373	0	namoro_ponto.1.txt
+teste_animado	0	8388	16	8372	0	teste_animado.1.txt
+quarto_interativo	0	8388	4	8384	0	quarto_interativo.1.txt
+quarto_progresso	0	8388	14	8374	0	quarto_progresso.1.txt
+abertura_joice	0	8388	5	8383	0	abertura_joice.1.txt
+amizade_laco	0	8388	6	8382	0	amizade_laco.1.txt
+retornos_pessoas	0	8388	5	8383	0	retornos_pessoas.1.txt
+mapa_convites	0	8388	13	8375	0	mapa_convites.1.txt
+presenca_elenco	0	8388	32	8356	0	presenca_elenco.1.txt
+interiores_integracao	0	8388	36	8352	0	interiores_integracao.1.txt
+interiores_exploracao	0	8388	13	8375	0	interiores_exploracao.1.txt
+portal_integracao	0	8388	3	8385	0	portal_integracao.1.txt
+cidade_compasso	0	8388	8	8380	0	cidade_compasso.1.txt
+fachadas_transporte	None					fachadas_transporte.1.txt
+fachadas_progresso	0	8388	106	8282	0	fachadas_progresso.1.txt
+cena_olhar	0	8388	6	8382	0	cena_olhar.1.txt
+cena_olhar_leva2	0	8388	6	8382	0	cena_olhar_leva2.1.txt
+pausas_conversa	0	8388	12	8376	0	pausas_conversa.1.txt
+evo_bastao	0	8388	2	8386	0	evo_bastao.1.txt
+evo_robo	None					evo_robo.1.txt
+evo_mercado	None					evo_mercado.1.txt
+co_fila_tela	0	8388	7	8381	0	co_fila_tela.1.txt
 evo_camera	0	8388	79	8309	0	evo_camera.1.txt
-evo_camera_sinal	None					evo_camera_sinal.1.txt
+evo_camera_sinal	0	8388	1	8387	0	evo_camera_sinal.1.txt

@@ -1,6 +1,7 @@
 quarto_contraplano.png	guia_fotos	quarto_contraplano.png
 sair_confirmar.png	guia_fotos	sair_confirmar.png
 ladeira_largo.png	guia_fotos	ladeira_largo.png
+idioma_ingles.png	guia_fotos	idioma_ingles.png
 cartaz_2_inicio.png	temas_restantes	cartaz_2_inicio.png
 cartaz_3_montado.png	temas_restantes	cartaz_3_montado.png
 cartaz_5_cozinha.png	temas_restantes	cartaz_5_cozinha.png
@@ -63,7 +64,16 @@ lampada_7_fim.png	jogos_ludicos	lampada_7_fim.png
 sombra_10_ademar.png	jogos_ludicos	sombra_10_ademar.png
 sombra_1_abre.png	jogos_ludicos	sombra_1_abre.png
 sombra_8_banca_pronta.png	jogos_ludicos	sombra_8_banca_pronta.png
-vagas_comparar.png	dispositivos_capturas	portal_comparar.png
+portal_lista.png	dispositivos_capturas::abertura	portal_lista.png
+vagas_comparar.png	dispositivos_capturas::abertura	portal_comparar.png
+notebook_registros.png	evo_notebook::paginas_nas_tres_rotas_com_texto_maior	startup_registros.png
+quarto_notebook.png	inspecao_integracao::objetos_do_quarto	quarto_notebook.png
+quarto_celular.png	inspecao_integracao::objetos_do_quarto	quarto_celular.png
+agenda_disponivel.png	catalogo_interacoes_capturas::agenda_reserva_sem_presenca	catalogo_agenda_disponivel.png
+universidade_interacao_saude.png	catalogo_extras_capturas::universidade_aula_saude	universidade_interacao_saude.png
+campeonato_formulario_entrada.png	catalogo_extras_capturas::campeonato_formulario	campeonato_formulario_entrada.png
+cinema_quadro_primeiro.png	catalogo_extras_capturas::cinema_sessao_completa	cinema_quadro_primeiro.png
+prova_questao_1_entrada.png	catalogo_extras_capturas::prova_questoes	prova_questao_1_entrada.png
 final_joice_2.png	evo_final::joice_no_banco_da_praca	final_joice_namoro.png
 final_bia.png	evo_final::j04_caso_inteiro	j04_saude_5regra.png
 final_curta.png	evo_final.noite::h05_do_filme_ao_coracao	h05_saude_2filme.png
@@ -129,7 +139,6 @@ robo_fim.png	evo_robo::capturas	largo_fim.png
 ladeira_tres.png	evo_voltas::brincadeiras	volta_1.png
 ladeira_placar.png	evo_voltas::brincadeiras	placar.png
 ladeira_pombo.png	evo_voltas::brincadeiras	pombo.png
-ladeira_laje.png	evo_ladeira::capturas	cena_laje.png
 favor_robo_sala.png	evo_ladeira::capturas	cena_sala.png
 favor_robo_largo.png	evo_ladeira::capturas	cena_escada.png
 favor_robo_janela.png	evo_ladeira::capturas	cena_janela.png

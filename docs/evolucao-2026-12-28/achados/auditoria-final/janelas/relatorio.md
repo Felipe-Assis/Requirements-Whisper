@@ -45,3 +45,45 @@ O dia correspondente (ateliê, mercado, cinema, galeria) já se mexia pela cor e
 
 - `casarao_reuniao_quadro`: a porta dá para outra sala, sem folha. O que varia ali é a claridade, devagar: 143,5 a 144,2 de média na região em 3 s. O caso do vento não servia. Ganhou caso próprio, `claridade_da_porta`.
 - `parada_mostra_o_mesmo` na recepção: a média ficou 8,2 acima do limite 8 que eu tinha escolhido sem olhar o programa. A sombra de nuvem do `rw.plano` escurece até 5%, e a diferença medida é 5% nos três canais. O limite agora é 3 + 5% da média, mais apertado nos lugares escuros.
+
+## Um terceiro ajuste, achado na sobreposição do movimento sobre a arte
+
+`provas/encaixe/<lugar>.png` mostra em verde o que se desloca em cada janela. Nos lugares do grupo A, três máscaras estavam fora do lugar e foram corrigidas em 9d6123fe8:
+
+- `favor_mercado_atelie` e `favor_cine_foyer` (dia e noite): usam `bg_cobrir`, que corta a arte no centro. Eu as tinha passado para a arte inteira junto com as que usam `fit="cover"`, e a folha caía cerca de 60 pontos abaixo.
+- `startup_sala_vidro_noite`: a máscara passava do vidro e pegava o peitoril.
+
+## Foto final da Saúde (5633e64cd)
+
+`scene_21_avaliacao_final.rpy` mostrava a arte da recepção direto, fora do cadastro. Agora mostra o plano cadastrado, com o mesmo enquadramento, e ele segue vivo nas duas aproximações da câmera.
+
+- Prova: pontos da janela que mudam em quatro momentos da cena, de 420. Antes [0, 0, 0, 0]; depois [274, 297, 274, 105].
+- Imagens: `provas/foto_final_aproximacao1_antes.png` e `_depois.png`; `provas/foto_final_aproximacao2_antes.png` e `_depois.png`.
+- Filme curto: `provas/foto_final_antes.mp4` e `provas/foto_final_depois.mp4`.
+
+## Saguão do elevador (1867e441a)
+
+A chegada do Corporativo e o almoço com Edson passam pelo mesmo plano, `transicao_elevador`, com copa, nuvens, reflexo, luz e som baixo de saguão (`cine_foyer.ogg`, já existente no jogo).
+
+- Prova: antes, nos dois pontos, nenhum plano vivo e o som de `casa.ogg` continuava. Depois, `cine_foyer.ogg` e o plano vivo nos dois.
+- Imagens: `provas/saguao_antes.png`, `provas/saguao_depois.png` e `provas/saguao_o_que_mexeu_antes_depois.png`. Em 3 s mudam 39.204 pontos antes (só as pessoas) e 119.217 depois.
+- O saguão noturno aparece só na tela do trajeto, nunca como fundo de cena. A frente da luz o tinha cadastrado em `LUZ_PLANOS`, e `conferir_fundos` reprovou o nome depois da junção. Saiu do cadastro e da tabela `luz.tsv` (9487cc734); nada muda na tela.
+
+## Ônibus do sábado (5c73fca3c)
+
+`cenario_mostrar` tirava o prefixo `cidade_` do nome da arte. O ponto perdia o movimento e o som, e a janela com chuva perdia o som. Agora o nome fica inteiro.
+
+- Prova: antes, `casa.ogg` nos quatro quadros e o ponto sem movimento. Depois, `cidade_noite.ogg` no ponto e `onibus.ogg` dentro do ônibus.
+- Imagens: `provas/onibus_ponto_noite_antes.png` e `_depois.png`; `provas/onibus_janela_chuva_antes.png` e `_depois.png`. O "antes" foi capturado com a função da versão anterior, sem alteração, dentro da cópia de teste.
+- `onibus_noite_vermelho` e `transicao_onibus_noite` ganharam o som certo; a arte dos dois continua parada.
+
+## Textos novos e encaixes pedidos
+
+Nenhum texto novo. Nenhum encaixe pedido a outra frente.
+
+## Para outra frente ou para depois
+
+- `bg transicao_escada` não tem cadastro, mas nunca fica em repouso na tela.
+- Arte parada de `onibus_noite_vermelho` e `transicao_onibus_noite` (quadros de trajeto escolhidos em `game/logic/intermissao.rpy`): só o som foi acertado.
+- Em `cozinha_risoto_noite`, `favor_republica_cozinha_noite` e `demo_day_auditorio` o vão antigo não tinha nenhum ponto legível dentro do vidro; a medida de "antes" deles vem da máscara nova.
+- A exceção do ônibus em `luz_ambientes.rpy` é da frente `evo/janelas-b`.
