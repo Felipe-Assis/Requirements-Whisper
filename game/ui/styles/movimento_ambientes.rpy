@@ -460,7 +460,8 @@ init python:
         def passa_tempo(self, dados, tempo, rajada, borda):
             if self.ultimo is None or tempo < self.ultimo:
                 self.sorteio = _RwSorteio(int(tempo * 60) + len(self.lugar))
-                self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"] for i in range(regra[3])]
+                self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"]
+                               for i in range((regra[3] + 1) // 2 if renpy.variant("web") else regra[3])]
                 self.bando, self.proximo_bando, self.ultimo = None, tempo + .8, tempo
                 self.primeiro = True
             dt = tempo - self.ultimo
