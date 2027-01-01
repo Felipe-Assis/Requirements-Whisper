@@ -63,6 +63,57 @@ init python:
                 "proxima_semana": proxima, "assunto": assunto, "feito": feito,
                 "pendencia": pendencia, "proximo": proximo}
 
+    # As frases de "Onde eu parei" na Saúde, pela semana que começa: o que aconteceu, o que ficou no meio, o que vem.
+    # Startup e Corporativo leem as duas primeiras no fecho da semana anterior do caderno (CADERNO_SEMANAS).
+    RETOMADA_SAUDE = (
+        (_("Você chegou à sala do projeto no primeiro dia."), _("A recepção ligou: “Perdi tudo de novo!”"), _("Conhecer a equipe na reunião.")),
+        (_("Você terminou a primeira semana, e a equipe já sabe o seu nome."), _("O roteiro da entrevista ainda está em branco."), _("Ouvir as duas doutoras.")),
+        (_("A [NOME_DOUTORA_2] contou que perdeu um histórico inteiro no meio do plantão."),
+         _("Salvar sozinho está nas suas anotações. Ainda não está em nenhum documento."), _("Escrever os casos de uso do cadastro.")),
+        (_("Você terminou a semana 3. O documento de requisitos ficou pronto."),
+         _("Salvar a ficha durante a consulta está no documento. Ainda ninguém fez."), _("Conversar sobre a arquitetura do sistema.")),
+        (_("A equipe escolheu a arquitetura e fez a festa do [NOME_DEVELOPER_SECURITY]."), _("O que entra primeiro ainda não foi combinado."), _("Planejar a primeira entrega.")),
+        (_("Vocês fecharam o plano da primeira entrega."), _("O cadastro está no plano. Ainda não tem código."), _("Programar o cadastro de pacientes.")),
+        (_("O cadastro de pacientes já tem código."), _("A ficha que volta sozinha ainda não passou pela mão de nenhuma médica."), _("Testar o sistema e revisar a segurança.")),
+        (_("A [NOME_DOUTORA_2] testou a ficha com a rede caindo. Só o fim da última resposta não voltou."),
+         _("O sistema ainda não está no ar."), _("Publicar e mostrar ao Instituto.")),
+    )
+    RETOMADA_VEM = {
+        "startup": {2: _("Ouvir quem usa o app."), 3: _("Escrever com a equipe o que o app tem que fazer."), 4: _("Desenhar a arquitetura do app."),
+                    5: _("Combinar o que entra primeiro."), 6: _("Programar e testar a exclusão de um gasto."),
+                    7: _("Testar o app e revisar a segurança."), 8: _("Lançar o app e contar tudo no demo day.")},
+        "corporativo": {2: _("Ouvir o atendimento e quem abre os chamados."), 3: _("Escrever as histórias e os critérios."),
+                        4: _("Abrir o desenho do SGC com a equipe."), 5: _("Planejar a mudança que vai ao comitê."),
+                        6: _("Corrigir o código antigo do SGC."), 7: _("Testar o sistema e revisar a segurança."), 8: _("Pôr o Compasso no ar.")},
+    }
+    # A cena que abre cada semana. Fora dela, a frase pode já ter ficado para trás. As semanas que faltam resolvem
+    # logo na primeira cena o que a frase deixa em aberto: nelas a frase só aparece no fim da semana anterior.
+    RETOMADA_CENAS = {
+        "saude": {1: "_scene_1_quarto", 2: "_scene_5_preparacao_entrevista", 3: "_scene_10_criacao_casos_uso", 4: "_scene_14_discussao_arquitetura",
+                  6: "_scene_17b_resumos_ia", 7: "_scene_19_testes_seguranca", 8: "_scene_20_deploy_final"},
+        "startup": {2: "_st_04_preparacao", 3: "_st_09_historias", 5: "_st_15_gestao", 6: "_st_16_codificacao"},
+        "corporativo": {2: "_co_04_preparacao", 3: "_co_09_historias", 5: "_co_15_gestao", 6: "_co_16_codificacao"},
+    }
+
+    def retomada_historia(c):
+        """(o que aconteceu, o que ficou no meio, o que vem) pela partida aberta. None quando a semana já andou."""
+        rota, semana = c["rota"], c["proxima_semana"] or c["semana"]
+        if not rota or c["semana_concluida"] == 8:
+            return None
+        if not c["semana_concluida"]:
+            if (store.im_semana_atual or RETOMADA_CENAS[rota].get(semana) not in renpy.game.contexts[0].get_return_stack()
+                    or any(s == semana and r["id"] in store.registros for s, r in zip(SEMANAS_REGISTROS[rota], route_records(rota)))):
+                return None
+        if rota == "saude":
+            if semana == 1 and not store.contato_developer_requirements:
+                return None
+            aconteceu, meio, vem = RETOMADA_SAUDE[semana - 1]
+            return aconteceu, (meio if semana > 1 or store.saude_telefone_ponto else ""), vem
+        if semana == 1:
+            return None
+        licao = caderno_licao(semana - 1)
+        return licao["aconteceu"], licao["aberto"], RETOMADA_VEM[rota][semana]
+
     def retomada_salvar_json(dados):
         dados["rw_retomada"] = retomada_contexto()
 

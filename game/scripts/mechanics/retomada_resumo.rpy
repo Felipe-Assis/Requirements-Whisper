@@ -47,6 +47,14 @@ init 13 python:
                 return __("Você terminou a semana {n}.").format(n=n)
         return __("Você anotou no notebook: {titulo}.").format(titulo=c["feito"])
 
+    def retomada_linhas(r):
+        """Por último, Ficou no meio e Vem agora. O que falta combinar na agenda ou rever passa na frente da frase da semana."""
+        c = r["contexto"]
+        aconteceu, meio, vem = retomada_historia(c) or ("", "", "")
+        if c["pendencia"]:
+            meio, vem = c["pendencia"], r["proximo"]
+        return aconteceu or retomada_feito(c), meio, vem or r["proximo"]
+
     def retomada_montar(slot, agora=None):
         """Dados da tela, tirados do espaço carregado. A fala usa a partida já aberta."""
         r = partida_resumo(slot)
@@ -54,6 +62,7 @@ init 13 python:
             return None
         c = r["contexto"]
         r["quem"] = r["fala"] = ""
+        r["linhas"] = retomada_linhas(r) if c else ()
         # Só a partida antiga mostra a foto. Montada na tela, o motor a leria sempre, por previsão.
         r["foto"] = Null() if c else Crop((0, 60, 1080, 440), Transform(partida_foto(slot), xysize=(1080, 608)))
         salvo_em = partida_dados(slot).get("_ctime")
@@ -149,7 +158,7 @@ screen retomada_painel(r):
                 elif c:
                     text r["rota"] style "nb_dica" size (tam - 4)
             if c:
-                for rotulo, texto in ((_("Por último"), retomada_feito(c)), (_("Ficou no meio"), c["pendencia"]), (_("Vem agora"), r["proximo"])):
+                for rotulo, texto in zip((_("Por último"), _("Ficou no meio"), _("Vem agora")), r["linhas"]):
                     if texto:
                         vbox:
                             spacing 2

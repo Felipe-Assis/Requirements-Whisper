@@ -8,6 +8,13 @@ label evo_parada_sete:
     call im_ponto_parada(7) from _evo_parada_sete
     return
 
+# O resumo da semana, como em im_ponto_parada: im_parada_novos existe e im_proxima_cena ainda não.
+label evo_retomada_fim(semana):
+    $ renpy.dynamic("im_parada_novos")
+    $ im_parada_novos = []
+    "Fim da semana."
+    return
+
 testsuite evo_retomada:
     before testcase:
         if not screen "main_menu":
@@ -67,6 +74,52 @@ testsuite evo_retomada:
         $ evo_marco = FileJson("evo-auto-1", "rw_retomada", slot=True)
         assert eval evo_marco["semana_concluida"] == 2 and evo_marco["proxima_semana"] == 3
         assert eval "agenda" in evo_marco["pendencia"]
+
+    # O save é o de verdade, feito no fim da semana: as três linhas saem da partida que ele abre.
+    testcase onde_parei_no_fim_da_semana:
+        parameter caso = [("saude", 1, "Você terminou a primeira semana", "O roteiro da entrevista ainda está em branco.", "Ouvir as duas doutoras."),
+                          ("saude", 6, "O cadastro de pacientes já tem código.", "ainda não passou pela mão de nenhuma médica.", "Testar o sistema e revisar a segurança."),
+                          ("saude", 7, "testou a ficha com a rede caindo.", "O sistema ainda não está no ar.", "Publicar e mostrar ao Instituto."),
+                          ("startup", 2, "o app contou duas", "Bia ainda confere no caderno", "Escrever com a equipe o que o app tem que fazer."),
+                          ("corporativo", 5, "a RFC está escrita.", "Quem decide é o CAB", "Corrigir o código antigo do SGC.")]
+        $ rw_antes_ativa, persistent.rw_retomada_ativa = persistent.rw_retomada_ativa, True
+        run Start()
+        pause until screen "say"
+        $ chosen_job = caso[0]
+        run Call("evo_retomada_fim", caso[1])
+        pause until "Fim da semana."
+        run FileSave("rw-evo-manual", slot=True, confirm=False)
+        run FileLoad("rw-evo-manual", slot=True, confirm=False)
+        pause until eval retomada_volta.dados is not None
+        assert eval all(certo in texto for certo, texto in zip(caso[2:], retomada_volta.dados["linhas"]))
+        run Function(retomada_fechar)
+        $ persistent.rw_retomada_ativa = rw_antes_ativa
+
+    # A frase vale só até a semana andar. A da 8 depende do teste da 7, e a da recepção, do telefonema.
+    testcase onde_parei_nao_conta_o_que_nao_houve:
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "saude"
+        assert eval retomada_historia(retomada_contexto()) is None
+        $ contato_developer_requirements = True
+        assert eval retomada_historia(retomada_contexto())[:2] == (RETOMADA_SAUDE[0][0], "")
+        $ saude_telefone_ponto = "salvar"
+        assert eval "Perdi tudo de novo" in retomada_historia(retomada_contexto())[1]
+        $ registrar("saude_reg_ciclo")
+        assert eval retomada_historia(retomada_contexto()) is None
+        assert eval all(renpy.has_label(cena) for cenas in RETOMADA_CENAS.values() for cena in cenas.values())
+        run Jump("_pp_saude_s6")
+        pause until eval agenda_semana_atual == 7
+        pause until screen "say"
+        assert eval retomada_historia(retomada_contexto()) == RETOMADA_SAUDE[6]
+        $ im_semana_atual = 7
+        assert eval retomada_historia(retomada_contexto()) is None
+        $ im_semana_atual = 0
+        $ registrar("saude_reg_testes")
+        assert eval retomada_historia(retomada_contexto()) is None
+        # O que a pessoa ainda precisa combinar passa na frente.
+        $ rw_r = {"contexto": dict(retomada_contexto(), semana_concluida=2, semana=2, proxima_semana=3, pendencia="Falta combinar."), "proximo": "Conferir."}
+        assert eval retomada_linhas(rw_r)[1:] == ("Falta combinar.", "Conferir.")
 
     testcase agenda_noite_passada:
         run Start()
