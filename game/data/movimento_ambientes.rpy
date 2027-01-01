@@ -300,6 +300,25 @@ define RW_AMBIENTES_ARTE = {
 # O mesmo desenho noutra luz. No jardim nublado a água cai sempre: é a semana de chuva.
 init 1 python:
     RW_AMBIENTES["terraco_poente"] = dict(RW_AMBIENTES["terraco"], de="terraco", nuvem=(.98, .90, .845))
+    # A cor do céu e do fundo muda. As máscaras seguem o desenho de origem.
+    for _pw_lugar, _pw_arte in (
+        ("academia", "academia_exterior"), ("aceleradora", "aceleradora_exterior"),
+        ("bandejao", "bandejao_exterior"), ("cafe", "cafe_esquina_exterior"),
+        ("cineclube", "cineclube_exterior"), ("galeria", "galeria_exterior"),
+        ("mercado", "mercado_exterior"), ("saude", "empresa_exterior"),
+        ("instituto", "fachada_instituto"), ("torre", "torre_vertice_exterior"), ("orla", "orla"),
+    ):
+        _pw_plano = _pw_lugar + "_poente"
+        _pw_tarde = _pw_lugar in ("saude", "instituto", "torre", "orla")
+        _pw_de = _pw_lugar + "_tarde" if _pw_tarde else _pw_lugar
+        RW_AMBIENTES[_pw_plano] = dict(RW_AMBIENTES[_pw_lugar], de=_pw_de, por_hora=(), nuvem=(.98, .90, .845))
+        RW_AMBIENTES_SEM[_pw_plano] = ("longe", "luzes") if _pw_tarde else RW_AMBIENTES_SEM.get(_pw_lugar, ())
+        _pw_arquivo = ("images/favores/bg/" if _pw_lugar == "orla" else "images/bg/") + _pw_arte + "_poente.webp"
+        RW_AMBIENTES_ARTE[_pw_arquivo] = (_pw_plano, False)
+        _pw_bg = "favor_orla_poente" if _pw_lugar == "orla" else _pw_arte + "_poente"
+        RW_AMBIENTES_FUNDOS[_pw_bg] = (_pw_arquivo, "inteiro" if _pw_lugar == "orla" else (768, 512, 1536))
+    # Na orla, o canal vermelho da máscara de luzes delimita a água mesmo de dia.
+    RW_AMBIENTES_SEM["orla_poente"] = ("longe",)
     RW_AMBIENTES["abrigo"] = RW_AMBIENTES["copa"]
     RW_AMBIENTES["abrigo_exposicao"] = dict(RW_AMBIENTES["copa"], de="abrigo")
     RW_AMBIENTES["jardim_chuva"] = dict(RW_AMBIENTES["jardim"], de="jardim", nuvem=(.80, .83, .87), chove=True, aves=None,
@@ -311,7 +330,8 @@ define RW_AMBIENTES_FUNDOS = dict(
     [("favor_%s_%s" % (l, h), ("images/favores/bg/%s_%s.png" % (l, h), "inteiro")) for l in ("praca", "orla") for h in ("manha", "tarde", "noite")]
     + [("favor_pontes_entrada" + h, ("images/favores/bg/pontes_exterior%s.png" % h, "inteiro")) for h in ("", "_noite")]
     + [(nome, ("images/bg/%s.png" % nome, (768, 512, 1536))) for nome in ("aterro_parque_dia", "aterro_parque_tarde", "aterro_parque_noite",
-        "fachada_instituto_manha", "fachada_instituto_tarde", "fachada_instituto_noite", "empresa_exterior_manha", "empresa_exterior_noite",
+        "fachada_instituto_manha", "fachada_instituto_tarde", "fachada_instituto_noite",
+        "empresa_exterior_manha", "empresa_exterior_tarde", "empresa_exterior_noite",
         "cafe_esquina_exterior_dia")]
     + [("gente_" + nome, ("images/evolucao/gente/%s.webp" % nome, (768, 512, 1536))) for nome in ("campo_chegada", "campo_beira", "campo_gol", "campo_mar")]
     + [("startup_terraco_" + nome, ("images/evolucao/interiores/startup_terraco_%s" % arte, (768, 512, 1536))) for nome, arte in (("dia", "dia.png"), ("poente", "poente.webp"))]

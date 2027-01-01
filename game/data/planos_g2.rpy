@@ -23,7 +23,7 @@ init python:
     G2_ABERTOS = {
         "favor_praca_feira_ocupada": (362, 1272), "favor_praca_feira_ocupada_noite": (362, 1272),
         "favor_praca_manha": (262, 1272), "favor_praca_tarde": (262, 1272), "favor_praca_noite": (262, 1272),
-        "favor_orla_manha": (400, 960), "favor_orla_tarde": (400, 960), "favor_orla_noite": (400, 960),
+        "favor_orla_manha": (400, 960), "favor_orla_tarde": (400, 960), "favor_orla_poente": (400, 960), "favor_orla_noite": (400, 960),
         "copa_aterro_dia": (487, 937), "copa_aterro_noite": (487, 937),
         "favor_aterro_abrigo": (487, 937), "favor_aterro_abrigo_exposicao": (487, 937), "favor_aterro_abrigo_noite": (487, 937),
     }
