@@ -204,6 +204,11 @@ init python:
         lugar = rw_aberto_ambiente()
         RW_RELOGIO.bonde, RW_RELOGIO.sobe = w - (lugar.lido - lugar.salto) % RW_BONDINHO_VOLTA, False
 
+    def rw_aberto_relogio():
+        """Os segundos que a cena viveu. Com a máquina cheia, andam menos que os do relógio de parede."""
+        lugar = rw_aberto_ambiente()
+        return lugar.lido - lugar.salto
+
     def rw_aberto_subindo():
         """(altura, cor do vidro) da cabine que sobe, ou None se ela não está no céu; e a tela inteira, para comparar depois."""
         lugar = rw_aberto_ambiente()
@@ -501,11 +506,13 @@ testsuite evo_abertos:
         $ rw_aberto_fase(fase)
         $ rw_aberto_bonde = RW_RELOGIO.bonde
         advance until "bondinho sobe devagar"
-        pause (6.0 if fase == 24 else 4.0)
+        $ rw_aberto_n = rw_aberto_relogio() + (6.0 if fase == 24 else 4.0)
+        pause until eval rw_aberto_relogio() >= rw_aberto_n
         assert eval (RW_RELOGIO.bonde == rw_aberto_bonde) == (fase == 12)
         $ rw_aberto_a = rw_aberto_subindo()
         screenshot rw_insp.cap("bondinho_fala_%d_a" % fase)
-        pause 3.0
+        $ rw_aberto_n = rw_aberto_relogio() + 3.0
+        pause until eval rw_aberto_relogio() >= rw_aberto_n
         $ rw_aberto_b = rw_aberto_subindo()
         screenshot rw_insp.cap("bondinho_fala_%d_b" % fase)
         $ print("BONDINHO", fase, rw_aberto_a and rw_aberto_a[:2], rw_aberto_b and rw_aberto_b[:2])
