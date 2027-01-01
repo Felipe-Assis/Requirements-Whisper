@@ -101,7 +101,7 @@ def main():
             dynamic.append({"source": "game/data/campeonato.rpy", "selector": "COPA_POSES → renpy.image", "reach": "Uniformes esportivos A/B finais; quatro encontros nas semanas 3–7, condicionados à agenda e às decisões. Não são os estudos civis superados."})
         if file.stem == "copa_cartao" or file.stem.startswith("copa_aterro"):
             lids = ["aterro"]
-        if file.stem in {"copa_aterro_dia", "copa_aterro_noite"}:
+        if file.stem in {"copa_aterro_dia", "copa_aterro_poente", "copa_aterro_noite"}:
             family = "Copa do Aterro · abrigo seco"
         if file.stem.startswith("varal_impressao_"):
             lids = ["aterro"]

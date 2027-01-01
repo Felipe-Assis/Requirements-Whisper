@@ -55,7 +55,11 @@ label rw_aberto_beiradas:
     $ cam25_foco(1.0, 1.0, 1.34, t=0, desfoque=0.0)
     $ renpy.pause(0.5, hard=True)
     $ rw_aberto_b = rw_aberto_espelho("dir")
-    $ rw_aberto_medidas = rw_aberto_contorno()
+    $ rw_aberto_medidas = [rw_aberto_contorno()]
+    $ renpy.pause(1.0, hard=True)
+    $ rw_aberto_medidas.append(rw_aberto_contorno())
+    $ renpy.pause(1.0, hard=True)
+    $ rw_aberto_medidas.append(rw_aberto_contorno())
     $ cam25_sai(t=0)
     "Nos dois cantos."
     return
@@ -246,13 +250,18 @@ init python:
             / (3.0 * len(cores) * len(range(2, f, 2))) for f in range(16, 90))
 
     def rw_aberto_contorno():
-        """A % de linha fina e escura no céu de onde a copa saiu, com a câmera à direita."""
+        """Os pontos de linha fina e escura no céu de onde a copa saiu, com a câmera à direita."""
         tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
         k = tela.get_size()[0] / 1600.0
         luz = lambda x, y: sum(tela.get_at((int(x * k), int(y * k)))[:3]) / 3.0
         pontos = [(x, y) for y in range(4, 24) for x in range(790, 910)]
-        finos = sum(1 for x, y in pontos if max(min(luz(x - 3, y), luz(x + 3, y)), min(luz(x, y - 3), luz(x, y + 3))) - luz(x, y) > 14)
-        return 100.0 * finos / len(pontos)
+        return {(x, y) for x, y in pontos if max(min(luz(x - 3, y), luz(x + 3, y)), min(luz(x, y - 3), luz(x, y + 3))) - luz(x, y) > 14}
+
+    def rw_aberto_contorno_fica(vezes):
+        """A % desses pontos que tem linha escura a até 6 pontos dali em todos os instantes.
+        O contorno só balança com o vento; em 2 s um bando de pássaros já passou inteiro."""
+        perto = [{(x + a, y + b) for x, y in v for a in range(-6, 7) for b in range(-6, 7)} for v in vezes[1:]]
+        return 100.0 * len(vezes[0].intersection(*perto)) / 2400
 
     def rw_aberto_pecas(cena):
         """Quanto a cor muda, da ilustração para a tela, na barca e em cada cabine; e a % que muda no resto."""
@@ -441,7 +450,7 @@ testsuite evo_abertos:
             ("startup_terraco_dia", "ceu folha agua"), ("startup_terraco_poente", "ceu folha agua"), ("gente_campo_mar", "ceu folha agua"),
             ("favor_jardim_joice", "ceu folha chao"), ("favor_praca_feira", "ceu folha chao"), ("favor_praca_feira_ocupada", "ceu folha chao"),
             ("favor_jardim_joice_noite", "ceu folha"), ("favor_jardim_joice_chuva", "ceu folha"), ("favor_praca_feira_noite", "ceu folha"),
-            ("favor_praca_feira_ocupada_noite", "ceu folha"), ("copa_aterro_dia", "folha"), ("copa_aterro_noite", "folha"),
+            ("favor_praca_feira_ocupada_noite", "ceu folha"), ("copa_aterro_dia", "folha"), ("copa_aterro_poente", "folha"), ("copa_aterro_noite", "folha"),
             ("favor_aterro_abrigo", "folha"), ("favor_aterro_abrigo_exposicao", "folha"), ("favor_aterro_abrigo_noite", "folha")]
         $ rw_aberto_cena = caso[0]
         $ rw_aberto_medidas, rw_aberto_fotos = {}, []
@@ -535,6 +544,7 @@ testsuite evo_abertos:
         run Jump("rw_aberto_beiradas")
         pause until "Uma cena."
         advance until "Nos dois cantos."
+        $ rw_aberto_medidas = rw_aberto_contorno_fica(rw_aberto_medidas)
         $ print("ESPELHO", cena, round(rw_aberto_a, 1), round(rw_aberto_b, 1), "contorno", round(rw_aberto_medidas, 1))
         assert eval rw_aberto_a > 8 and rw_aberto_b > 9
         # Nem deixar no céu o contorno das folhas que saíram dali.

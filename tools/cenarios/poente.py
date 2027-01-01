@@ -26,6 +26,7 @@ ABERTOS = {
     "bg/fachada_instituto_tarde": "instituto",
     "bg/torre_vertice_exterior_tarde": "torre",
     "favores/bg/orla_tarde": "orla",
+    "favores/bg/copa_aterro_dia": "copa",
 }
 
 
@@ -36,6 +37,8 @@ def abertos():
         for parte in ("ceu", "tras"):
             origem = "tarde_" + parte if base.endswith("_tarde") else parte + "_dia"
             artes[f"movimento/mov_{lugar}_{origem}.webp"] = f"movimento/mov_{lugar}_poente_{parte}_dia.webp"
+    for parte in ("fundo", "meio"):
+        artes[f"planos_g2/copa_mesa_{parte}.webp"] = f"planos_g2/copa_mesa_{parte}_poente.webp"
     return artes
 
 
@@ -121,6 +124,8 @@ def main():
                 arte = ImageEnhance.Contrast(ImageEnhance.Color(arte).enhance(realce[0])).enhance(realce[1])
             if sai in CEU_DE_DIA:
                 arte = nuvem_branca(arte, CEU_DE_DIA[sai])
+            if entra.endswith("_meio.webp"):
+                arte.putalpha(Image.open(IMAGENS / entra).getchannel("A"))
             arte.save(IMAGENS / sai, quality=92, method=6)
             print(sai)
 

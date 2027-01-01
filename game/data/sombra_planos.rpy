@@ -48,7 +48,7 @@ init 10 python hide:
     pisos((-302, 103), (50, 36, 45), .36, "laboratorio_dia laboratorio_visita_dia laboratorio_dia_ativo")
     pisos((-555, 165), (49, 41, 52), .60, """
         favor_praca_feira_ocupada favor_praca_manha favor_praca_tarde favor_orla_manha favor_orla_tarde
-        favor_orla_poente cafe_esquina_exterior_poente
+        favor_orla_poente cafe_esquina_exterior_poente copa_aterro_poente
         academia_exterior_poente bandejao_exterior_poente galeria_exterior_poente fachada_instituto_poente
         copa_aterro_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_jardim_joice
         favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje

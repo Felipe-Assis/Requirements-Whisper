@@ -38,6 +38,7 @@ quarto_noite	Quarto	noite	esquerda	esquerda	quente	suave	lugar escuro: a forte e
 cafe_esquina_manha	Café da esquina	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	35
 sala_servidores_neide	Sala dos servidores	a mesma arte o dia todo	esquerda	esquerda	fria	forte	luz clara e espalhada	sim	suave	os pés aparecem no piso	32
 copa_mesa	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	28
+copa_mesa_poente	Mesa da Copa no Aterro	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	não	nenhuma	o móvel da frente esconde os pés	0
 cafe_esquina_exterior_dia	Café da esquina	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	27
 cafe_esquina_exterior_poente	Café da esquina	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	projeção no piso da área externa	0
 cafe_torre_mesa_noite	Café da Torre	noite	direita	teto	quente	forte	a arte mostra a luz do lugar	não	nenhuma	o móvel da frente esconde os pés	27
@@ -82,6 +83,7 @@ compasso_escritorio_janela_noite	Escritório do Compasso	noite	direita	teto	fria
 compasso_escritorio_manha	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 compasso_escritorio_manha_ocupado	Escritório do Compasso	manhã	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 copa_aterro_dia	Mesa da Copa no Aterro	dia	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4
+copa_aterro_poente	Mesa da Copa no Aterro	poente	direita	direita	dourada	forte	sol baixo na mesma direção do plano de origem	sim	forte	os pés aparecem no piso	0
 copa_torre_tarde	Copa da Torre	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	suave	os pés aparecem no piso	4
 escritorio_festa_bolo	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	não	nenhuma	o plano corta acima do pé	4
 escritorio_interior_festa	Escritório da Saúde	tarde	direita	direita	dourada	forte	a arte mostra a luz do lugar	sim	forte	os pés aparecem no piso	4

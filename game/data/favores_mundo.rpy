@@ -77,8 +77,9 @@ image bg favor_praca_noite = Transform("images/favores/bg/praca_noite.png", xysi
 image bg favor_republica_cozinha_noite = bg_cobrir("images/favores/bg/republica_cozinha_noite.png")
 image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta_noite.png", xysize=(1920, 1080), fit="cover")
 
-# Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os dois (favor_sala_bg).
+# Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os três (favor_sala_bg).
 image bg copa_aterro_dia = Transform("images/favores/bg/copa_aterro_dia.png", xysize=(1920, 1080), fit="cover")
+image bg copa_aterro_poente = Transform("images/favores/bg/copa_aterro_poente.webp", xysize=(1920, 1080), fit="cover")
 image bg copa_aterro_noite = Transform("images/favores/bg/copa_aterro_noite.png", xysize=(1920, 1080), fit="cover")
 
 init 5 python:

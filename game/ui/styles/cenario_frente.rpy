@@ -16,6 +16,8 @@
 # "limpo" (opcional): fundo sem o que o "meio" traz; entra só com a câmera 2.5D,
 # para o objeto não aparecer duas vezes quando os planos se separam. Fica até o
 # próximo "scene": não mostre artefato_tela depois da câmera nesse cenário.
+# "atras" (opcional): o mesmo, quando o fundo em cena não traz o objeto inteiro.
+# Os dois valem também em CENARIO_PLANOS.
 # O "meio" e a "frente" cobrem o que a cena mostra embaixo e nas laterais.
 # "chega" (opcional): (x, y, zoom) de onde o primeiro plano parte ao aparecer.
 init python:
@@ -117,8 +119,9 @@ init python:
 
     def frente_fundo_limpo():
         """O fundo a usar com a câmera 2.5D, ou None para o próprio fundo."""
-        nome = frente_cenario()
-        limpo = CENARIO_FRENTE.get(nome, {}).get("limpo")
+        nome = nome_fundo_em_cena()
+        dados = CENARIO_FRENTE.get(frente_cenario()) or cenario_plano()
+        limpo = dados.get("limpo") or dados.get("atras")
         # Sem o móvel, mas com o mesmo movimento: a folha e a cortina não param quando a câmera liga.
         return RwVivo(RW_VIVOS_FUNDOS[nome], limpo) if limpo and nome in RW_VIVOS_FUNDOS else limpo
 
