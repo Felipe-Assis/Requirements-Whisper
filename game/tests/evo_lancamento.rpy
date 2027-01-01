@@ -179,6 +179,8 @@ testsuite evo_lancamento:
     testcase p12_o_tunel:
         parameter gesto = ["tentou", "esperou"]
         run Jump("rw_lanc_tunel")
+        pause until "Quinta-feira, 14h20"
+        $ rw_tunel_antes = [renpy.get_image_bounds(p)[2] for p in ("st_ceo", "st_qualidade")]
         advance until screen "st_tunel_cafe"
         click id "st_tunel_salvar"
         assert eval st_tunel["etapa"] == "preso"
@@ -202,6 +204,9 @@ testsuite evo_lancamento:
         click id "st_tunel_mostrar"
         # Depois do túnel, a janela continua com a luz de antes dele.
         assert eval renpy.showing("bg onibus_dia")
+        $ rw_tunel_depois = [renpy.get_image_bounds(p)[2] for p in ("st_ceo", "st_qualidade")]
+        $ print("TUNEL", rw_tunel_antes, rw_tunel_depois)
+        assert eval all(abs(a - b) < 3 for a, b in zip(rw_tunel_antes, rw_tunel_depois))
         advance until "fim do túnel"
 
     # No avanço rápido o café aparece, e ninguém escolheu esperar.
