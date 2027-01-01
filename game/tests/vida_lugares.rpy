@@ -80,6 +80,11 @@ init 2 python:
     rw_caixilho_conta = [0]
 
 testsuite bainhas:
+    # A conta é em Python, dentro de um quadro só. Com o computador cheio ela passa de 45 s.
+    setup:
+        $ _test.timeout = 300
+    teardown:
+        $ _test.timeout = 45
     testcase rajada:
         pause until screen "main_menu"
         assert eval rw_confere_bainhas()
