@@ -1,6 +1,6 @@
 # Escolhas de quem joga com o mesmo defeito do Papo
 
-Lista para outra frente: nada daqui foi aplicado. Linhas conferidas na `evo/perguntas` já junta com a `evo/junta` de 31/12. Foram lidas as cenas opcionais de `game/story` (convivência, encontros, caminho, celular da Joice, favores, jogos, ligações, almoços e cafés).
+Lista para outra frente: nada daqui foi aplicado. Linhas conferidas na `evo/perguntas` já junta com a `evo/junta` `1e1973ac`. Foram lidas as cenas opcionais de `game/story` (convivência, encontros, caminho, celular da Joice, favores, jogos, ligações, almoços e cafés).
 
 **Onde a tabela "Menus que não entraram no diff" de `evolucao/rev-perguntas/relatorio.md` traz outra frase, prefira a de lá:** ela mantém a resposta de hoje sem regravar e respeita a regra de não dar desenho a quem joga.
 
@@ -78,20 +78,20 @@ Lista para outra frente: nada daqui foi aplicado. Linhas conferidas na `evo/perg
 
 | Arquivo:linha | Hoje | Sugestão | Resposta |
 |---|---|---|---|
-| `act2_levantamento/scene_8_cafe_informal.rpy:33` | Pergunto sobre experiências em projetos anteriores. | Vocês já entraram num projeto que deu muito errado? | Cabe |
-| `…:39` | Falo sobre tecnologia nova ou tendências. | Saiu uma ferramenta nova e eu já instalei. Alguém mais? | Cabe |
-| `…:45` | Prefiro perguntar sobre hobbies e vida fora do trabalho. | Chega de bug. O que vocês fizeram no fim de semana? | "Eu corro todo dia" vira "Corri, que nem todo dia" |
-| `…:52` | Peço dicas de como não se perder com tantas tarefas. | Minha lista de tarefas tem uma lista dentro. Socorro | Cabe |
-| `rota_startup/st_07_social.rpy:63` | Como foi seu primeiro app, Davi? | Davi, duvido que o seu primeiro app prestava | Cabe |
-| `…:72` | Como foi sair da sala de aula para a tecnologia, Lorena? | Lorena, você corrigia redação e agora corrige a gente? | Cabe |
-| `…:81` | Qual app de banco mais irrita vocês? | O do meu banco me deslogou no caixa do mercado | Cabe |
-| `rota_startup/st_10_almoco.rpy:98` | O que você aprendeu no atendimento do banco? | Aposto que no banco ligavam para xingar botão | Cabe |
-| `rota_corporativo/co_07_cafe.rpy:50` | Kauã, por que você escolheu trabalhar com legado? | Kauã, e você caiu no legado de propósito? | Cabe |
-| `…:59` | Qual o código mais estranho que vocês já viram aqui? | Tem coisa mais estranha que isso aí dentro? | Cabe |
-| `…:91` | Kauã, o que você trocaria primeiro, se pudesse? | Kauã, se te dessem a chave, o que caía primeiro? | Cabe |
-| `…:97` | Jorge, o que você nunca deixaria mudar sem teste? | Jorge, e no que ninguém encosta sem teste? | Cabe |
-| `rota_corporativo/co_10_almoco.rpy:89` | como você saiu da central para a TI? | você atendia telefone? E veio parar aqui em cima? | Cabe |
-| `…:96` | o que você estuda fora do trabalho? | você olha gráfico até no almoço? | Cabe |
+| `act2_levantamento/scene_8_cafe_informal.rpy:31` | Pergunto sobre experiências em projetos anteriores. | Vocês já entraram num projeto que deu muito errado? | Cabe |
+| `…:37` | Falo sobre tecnologia nova ou tendências. | Saiu uma ferramenta nova e eu já instalei. Alguém mais? | Cabe |
+| `…:43` | Prefiro perguntar sobre hobbies e vida fora do trabalho. | Chega de bug. O que vocês fizeram no fim de semana? | "Eu corro todo dia" vira "Corri, que nem todo dia" |
+| `…:50` | Peço dicas de como não se perder com tantas tarefas. | Minha lista de tarefas tem uma lista dentro. Socorro | Cabe |
+| `rota_startup/st_07_social.rpy:62` | Como foi seu primeiro app, Davi? | Davi, duvido que o seu primeiro app prestava | Cabe |
+| `…:71` | Como foi sair da sala de aula para a tecnologia, Lorena? | Lorena, você corrigia redação e agora corrige a gente? | Cabe |
+| `…:80` | Qual app de banco mais irrita vocês? | O do meu banco me deslogou no caixa do mercado | Cabe |
+| `rota_startup/st_10_almoco.rpy:97` | O que você aprendeu no atendimento do banco? | Aposto que no banco ligavam para xingar botão | Cabe |
+| `rota_corporativo/co_07_cafe.rpy:49` | Kauã, por que você escolheu trabalhar com legado? | Kauã, e você caiu no legado de propósito? | Cabe |
+| `…:58` | Qual o código mais estranho que vocês já viram aqui? | Tem coisa mais estranha que isso aí dentro? | Cabe |
+| `…:90` | Kauã, o que você trocaria primeiro, se pudesse? | Kauã, se te dessem a chave, o que caía primeiro? | Cabe |
+| `…:96` | Jorge, o que você nunca deixaria mudar sem teste? | Jorge, e no que ninguém encosta sem teste? | Cabe |
+| `rota_corporativo/co_10_almoco.rpy:88` | como você saiu da central para a TI? | você atendia telefone? E veio parar aqui em cima? | Cabe |
+| `…:95` | o que você estuda fora do trabalho? | você olha gráfico até no almoço? | Cabe |
 
 Nas mesas da rota, o nome continua vindo de `[NOME_*]`. Essas escolhas dão ponto de amizade e algumas têm voz na resposta: troque só o texto do menu, ou confira o catálogo de voz antes de mexer na resposta.
 
@@ -99,13 +99,13 @@ Nas mesas da rota, o nome continua vindo de `[NOME_*]`. Essas escolhas dão pont
 
 | Arquivo:linha | Hoje | Sugestão | Resposta |
 |---|---|---|---|
-| `gente/encontros.rpy:323` | O senhor gosta de futebol? | E o senhor vai também, né? | "Vou nada! Eu gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela." Conferir com quem cuida do campeonato: a recusa pode brigar com a presença dele no jogo |
+| `gente/encontros.rpy:325` | O senhor gosta de futebol? | E o senhor vai também, né? | "Vou nada! Eu gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela." Conferir com quem cuida do campeonato: a recusa pode brigar com a presença dele no jogo |
 | `gente/caminho.rpy:48` | Qual foi o último filme que o senhor viu lá? | O senhor chegou a entrar aí? | "Entrei muito! Do filme eu nem lembro. Lembro da fila! Dobrava a esquina, choveu, e ninguém foi embora." |
-| `jogos/rafa_louca.rpy:39` | Por que você gosta desse jogo? | Você joga louça e a pia está cheia | "É que essa aqui acaba. A louça daqui não acaba nunca, já reparou?" |
+| `jogos/rafa_louca.rpy:40` | Por que você gosta desse jogo? | Você joga louça e a pia está cheia | "É que essa aqui acaba. A louça daqui não acaba nunca, já reparou?" |
 | `jogos/recados.rpy:75` | É um bom nome. A árvore merece. | Bom nome, Seu Ivo. A árvore merece | Cabe |
 | `joice_celular.rpy:251` | Descobre antes por que começou | vê primeiro por que ela começou com isso | Cabe |
-| `joice_celular.rpy:289` | Fala para ela não usar | fala pra ela não ir com essa, ué | Cabe |
-| `joice.rpy:498` e `500` | Perto do mar, sem hora para voltar / Em casa, sem ninguém me chamar | Na areia, e sem hora pra voltar / Em casa, de porta fechada | Cabe |
+| `joice_celular.rpy:290` | Fala para ela não usar | fala pra ela não ir com essa, ué | Cabe |
+| `joice.rpy:490` e `492` | Perto do mar, sem hora para voltar / Em casa, sem ninguém me chamar | Na areia, e sem hora pra voltar / Em casa, de porta fechada | Cabe |
 
 ## O que foi lido e está bom
 

@@ -1,10 +1,10 @@
 # Encaixes pedidos · pendências
 
-Estes arquivos estão com `evo/costura-cena` ou `evo/relogio`. Nada abaixo entrou na `evo/pendencias`.
+Estes arquivos estão com `evo/relogio`, `evo/abertos` ou `evo/acabamento`. Nada abaixo entrou na `evo/pendencias`.
 
-**Como aplicar:** na raiz da árvore que já tem `evo/pendencias`, depois das outras duas, rode
+**Como aplicar:** na raiz da árvore que já tem `evo/pendencias`, depois das outras, rode
 `python X:/dev-tmp/requirements-whisper/evolucao/pendencias/encaixes.py .`
-O programa troca pelo texto, não pela linha, e para se algum trecho não aparecer uma única vez. Testado sobre os arquivos de `evo/junta` (`1a5d5d48`), `evo/costura-cena` (`846d8838`) e `evo/relogio` (`d18f89f2`). Rode uma vez só. O `encaixes.patch` mostra as mesmas trocas para ler, e só aplica sobre `evo/junta`.
+O programa troca pelo texto, não pela linha, e para se algum trecho não aparecer uma única vez. Testado sobre os arquivos de `evo/junta` (`1a5d5d48` e `1e1973ac`), `evo/costura-cena` (`846d8838`) e `evo/relogio` (`d18f89f2`). Rode uma vez só. O `encaixes.patch` mostra as mesmas trocas para ler, e só aplica sobre `1a5d5d48`.
 
 | Arquivo em `game/` | Troca |
 |---|---|

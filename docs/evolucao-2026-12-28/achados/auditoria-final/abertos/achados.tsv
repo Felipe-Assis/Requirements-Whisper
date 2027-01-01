@@ -14,3 +14,10 @@ Copa e abrigo do Aterro	nunca teve	-	folhas; nuvens só na copa, porque no abrig
 Portão do campus (transicao_campus)	arte sem uso no jogo	-	nada: nenhuma cena a mostra	sem ação
 Palco da mostra	interno	-	passa para evo/acabamento	repassado
 Largo da ladeira à noite	-	91f22e5d	coberto por evo/ar-ladeira	repassado
+Terraço e todo lugar de tempo livre com luz da hora	a luz só era escolhida na chegada: quem chegava antes das 19h ficava no pôr do sol às 19h50	-	ao cobrar o tempo da ação, o lugar passa à luz da hora com quem está em cena (im_luz_do_local)	em teste
+Lugares abertos à noite, lampiões	a troca do céu apagava o halo do poste e das luzes do morro	64ae3dbc	o clarão da arte volta por cima do céu limpo	feito
+Ilustrações da orla com a Joice (tarde e noite, todas as roupas)	só o mar se mexia; folhas e nuvens paradas	b4c7f2d6	folhas, palmeira e nuvens na mesma peça do mar; a Joice não muda um ponto	em teste
+Foto da Joice na orla (j2_orla) e ilustração da praça (encontro_praca)	inteiras paradas	nunca teve	água, nuvem, copa e palmeira na orla; flores, copas e palmeiras na praça	em teste
+Rua e calçada do Pontes (favores 14 e 20)	paradas, com a entrada viva logo antes	64ae3dbc	copas, ipê, palmeira, vasos e varal	em teste
+Janela do ônibus na orla de Botafogo, tarde	só a palmeira de perto saía; cabo vazio	dbe8f3a1	duas cabines de dia no cabo pintado	em teste
+Mapa da cidade	cabine pintada, parada	-	nada: é tela de uso e a cabine faz parte da arte	sem ação
