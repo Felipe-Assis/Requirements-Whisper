@@ -122,7 +122,8 @@ testsuite favores_campanha:
 
     testcase matriz_campanha:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter conjunto = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"]
+        # RW_PARTE="2/4" roda só aquela parte: as 33 campanhas seguidas levam perto de duas horas.
+        parameter conjunto = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"][(lambda p: slice(int(p[0]) - 1, None, int(p[1])))(__import__("os").environ.get("RW_PARTE", "1/1").split("/"))]
         $ autopiloto.ligar(rota, "primeira", forcar=RW_COV_FORCAR, mapa="favores", favores=[a for a in autopiloto.alvos_de(RW_COV_CONJUNTOS[conjunto]) if a not in RW_COV_EXCLUIR.get(conjunto, [])], pausar=True, joice=(conjunto in RW_COV_COM_JOICE))
         run Start()
         pause until eval autopiloto.ap.pausado or autopiloto.terminou() timeout 1200

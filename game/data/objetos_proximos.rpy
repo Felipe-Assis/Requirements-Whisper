@@ -13,6 +13,8 @@ init python:
     def objeto_foco(objeto, x, y, z, t, desfoque=2.0, deslocamento=0):
         """Como cam25_foco. Ao encerrar o plano, retire objeto_perto da camada frente."""
         cam25_foco(x, y, z, t=t, desfoque=desfoque)
+        # Sem transição, a frente do lugar anterior ainda está aqui, e a troca dela na próxima fala levaria o objeto junto.
+        frente_sincroniza()
         arte = Image("images/perto/%s.png" % objeto)
         if deslocamento:
             arte = Composite((1920, 1080), (deslocamento, 0), arte)

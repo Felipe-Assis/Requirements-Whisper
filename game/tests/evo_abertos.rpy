@@ -55,6 +55,7 @@ label rw_aberto_beiradas:
     $ cam25_foco(1.0, 1.0, 1.34, t=0, desfoque=0.0)
     $ renpy.pause(0.5, hard=True)
     $ rw_aberto_b = rw_aberto_espelho("dir")
+    $ rw_aberto_medidas = rw_aberto_contorno()
     $ cam25_sai(t=0)
     "Nos dois cantos."
     return
@@ -243,6 +244,15 @@ init python:
         cores = [[tela.get_at(((1599 - x if direita else x) * w // 1600, y * h // 900))[:3] for x in range(180)] for y in linhas]
         return min(sum(abs(a - b) for linha in cores for i in range(2, f, 2) for a, b in zip(linha[f - i], linha[f + i]))
             / (3.0 * len(cores) * len(range(2, f, 2))) for f in range(16, 90))
+
+    def rw_aberto_contorno():
+        """A % de linha fina e escura no céu de onde a copa saiu, com a câmera à direita."""
+        tela = renpy.display.draw.screenshot(renpy.display.interface.surftree)
+        k = tela.get_size()[0] / 1600.0
+        luz = lambda x, y: sum(tela.get_at((int(x * k), int(y * k)))[:3]) / 3.0
+        pontos = [(x, y) for y in range(4, 24) for x in range(790, 910)]
+        finos = sum(1 for x, y in pontos if max(min(luz(x - 3, y), luz(x + 3, y)), min(luz(x, y - 3), luz(x, y + 3))) - luz(x, y) > 14)
+        return 100.0 * finos / len(pontos)
 
     def rw_aberto_pecas(cena):
         """Quanto a cor muda, da ilustração para a tela, na barca e em cada cabine; e a % que muda no resto."""
@@ -525,8 +535,10 @@ testsuite evo_abertos:
         run Jump("rw_aberto_beiradas")
         pause until "Uma cena."
         advance until "Nos dois cantos."
-        $ print("ESPELHO", cena, round(rw_aberto_a, 1), round(rw_aberto_b, 1))
+        $ print("ESPELHO", cena, round(rw_aberto_a, 1), round(rw_aberto_b, 1), "contorno", round(rw_aberto_medidas, 1))
         assert eval rw_aberto_a > 8 and rw_aberto_b > 9
+        # Nem deixar no céu o contorno das folhas que saíram dali.
+        assert eval rw_aberto_medidas < 3
 
     testcase grade_parada_na_agua:
         # A rede e o guarda-corpo ficam firmes; a água anda nos vãos.
