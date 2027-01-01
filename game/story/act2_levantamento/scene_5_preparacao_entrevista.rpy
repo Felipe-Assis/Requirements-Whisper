@@ -28,7 +28,7 @@ label scene_5_preparacao_entrevista:
     scene bg transito_manha_ponto
     show onibus_linha at onibus_longe
     with corte_de_plano
-    "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}" id scene_5_preparacao_entrevista_093ee42c
+    "{i}O trânsito parece mais lento que o normal. Você aproveita para dar mais uma olhada nas suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}" id scene_5_preparacao_entrevista_093ee42c
     play sound "audio/effects/bus.ogg"
     if persistent.vida_movimento:
         show onibus_linha at onibus_para

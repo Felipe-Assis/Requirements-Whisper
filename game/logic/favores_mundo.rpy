@@ -324,12 +324,12 @@ init 6 python:
         ],
         "favor_mercado_atelie": [
             # A imagem inclui outra cadeira; mostrar na leitura evita duplicar o móvel do fundo.
-            ("peca", "peca_cadeira_original", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
+            ("peca", "peca_cadeira_original", "objetos", None, (190, 240), _("Peça da Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and not _fetapa("concurso_joice", "confirmar"),
-             lambda: _("A peça de Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
-            ("peca", "peca_cadeira_simplificada", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
+             lambda: _("A peça da Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
+            ("peca", "peca_cadeira_simplificada", "objetos", None, (190, 240), _("Peça da Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and _fetapa("concurso_joice", "confirmar"),
-             lambda: _("A versão simplificada de Joice, sem o recorte removido. A decisão final foi dela.")),
+             lambda: _("A versão simplificada da Joice, sem o recorte removido. A decisão final foi dela.")),
             ("manequim", "manequim_peca", "objetos", None, (260, 400), _("Manequim com a peça"),
              lambda: _fetapa("concurso_joice", "confirmar"),
              lambda: _("O manequim mostra a peça simplificada para a apresentação combinada. Autorização de retrato não foi necessária.")),

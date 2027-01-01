@@ -22,7 +22,7 @@ init python:
                   "joice": (250, 62), "guto": (250, 62)}
     CART_ORDEM = ("flor", "panela", "colher", "caracol", "joice", "guto")
     CART_NOMES = {"flor": _("a flor torta"), "panela": _("a panela"), "colher": _("a colher"), "caracol": _("o caracol"),
-                  "joice": _("o nome de Joice"), "guto": _("o nome de Guto")}
+                  "joice": _("o nome da Joice"), "guto": _("o nome do Guto")}
     # Onde a peça cai quando é escolhida pelo teclado ou por um clique.
     CART_CASA = {"flor": (40, 210), "panela": (225, 220), "colher": (490, 200), "caracol": (430, 400), "joice": (40, 430), "guto": (40, 520)}
     # Faixas do texto do cartaz: (x, y, largura, altura).
@@ -215,7 +215,7 @@ init python:
         if "panela" not in s["pos"] and "colher" not in s["pos"]:
             return (__("Quem passa com pressa só olha o desenho. Dá para saber que é comida?"), __("Cole a panela ou a colher."), cart_colar, "panela")
         if "joice" not in s["pos"] or "guto" not in s["pos"]:
-            return (__("Lembra por que a gente está refazendo?"), __("Cole o meu nome e o de Guto."), _cart_nomes)
+            return (__("Lembra por que a gente está refazendo?"), __("Cole o meu nome e o do Guto."), _cart_nomes)
         if not s["pendurado"]:
             return (__("Está bonito aí na mesa. Vamos pôr na parede?"), __("Aperte “Pendurar”."), cart_pendurar)
         return None
