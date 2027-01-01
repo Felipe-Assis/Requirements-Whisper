@@ -3,19 +3,19 @@
    Só o canvas muda. Nada gira dentro do jogo, e a orientação não é travada: o iPhone não deixa. */
 (function () {
     const FAIXA = 646 / 1920;   // a largura do aparelho, em celular_corpo
+    const TOPO = 44;            // o botão ≡ da página, em cima do aparelho ampliado
     const BARRA = 60;           // os botões da página, embaixo do aparelho ampliado
     const MENOR = 256;          // o motor trata janela mais baixa que isto como se tivesse isto, e corta o jogo
     const canvas = document.getElementById('canvas');
-    const entrada = document.getElementById('inputDiv');
-    let estado = null, pedido = false, deiteFechado = false, dicaUsada = false, janela = null, posto = '', avisando = false;
+    let estado = null, pedido = false, deiteFechado = false, dicaUsada = false, posto = '', avisando = false;
 
     const estilo = document.createElement('style');
+    // As caixas escondidas do motor têm 340 px mais a folga e alargariam a página nos celulares estreitos.
     estilo.textContent = `
+        @media (orientation: portrait) { #statusDiv, #inputDiv { box-sizing: border-box; min-width: 0; width: 100%; } }
         html.celular-pe, html.celular-pe body { background: #000; overflow: hidden; }
         html.celular-pe #ContextContainer { top: 0; transform: none; }
         html.celular-pe #ContextMenu { top: 0; transform: none; }
-        html.celular-pe-ampliado #ContextContainer { display: none; }
-        html.celular-pe #inputDiv { box-sizing: border-box; max-width: 100%; }
         #celularPe { position: fixed; display: none; gap: 10px; box-sizing: border-box; padding: 0 12px;
                      align-items: center; justify-content: center; font-family: sans-serif; }
         #celularPe p { margin: 0; color: #f5f0e7; font-size: 17px; line-height: 1.35; }
@@ -57,38 +57,30 @@
 
     function arruma() {
         const t = estado.textos, aberto = estado.centro !== null;
-        let vw = window.innerWidth, vh = window.innerHeight;
-        // O teclado do aparelho encolhe a janela. Enquanto se escreve, o jogo fica do tamanho que estava.
-        const escrevendo = entrada.classList.contains('visible') && janela && janela.vw == vw && janela.vh > vh;
-        if (escrevendo) vh = janela.vh; else janela = { vw, vh };
-
-        const emPe = vh > vw;
+        const vw = window.innerWidth, vh = window.innerHeight, emPe = vh > vw;
         if (!aberto) pedido = false;
         const amplia = emPe && aberto && (estado.modo == 'auto' || (estado.modo == 'pedir' && pedido));
         document.documentElement.classList.toggle('celular-pe', emPe);
-        // O menu da página cairia em cima do aparelho.
-        document.documentElement.classList.toggle('celular-pe-ampliado', amplia);
 
         let tamanho = '';
         if (emPe) {
-            const sobra = amplia ? vh - BARRA : vh;
+            const sobra = amplia ? vh - TOPO - BARRA : vh;
             const w = Math.min(amplia ? vw / FAIXA : vw, sobra * 16 / 9), h = w * 9 / 16;
-            const x = vw / 2 - (amplia ? estado.centro : 0.5) * w, y = (sobra - h) / 2;
+            const x = vw / 2 - (amplia ? estado.centro : 0.5) * w, y = (amplia ? TOPO : 0) + (sobra - h) / 2;
             // A folga preta tem a mesma proporção nos dois tamanhos: na troca, o quadro antigo só cresce, sem esticar.
             const alto = w * Math.max(9 / 16, MENOR / Math.min(vw, vh * 16 / 9));
             tamanho = `position: fixed; left: ${Math.round(x)}px; top: ${Math.round(y - (alto - h) / 2)}px; width: ${Math.round(w)}px; height: ${Math.round(alto)}px;`;
             const embaixo = `left: 0; right: 0; top: ${Math.round(y + h + 14)}px;`;
+            const botoes = estado.guardar ? [botao(estado.guardar, () => renpy_exec("renpy.queue_event('celular_guardar')"))] : [];
             if (amplia) {
-                const botoes = estado.guardar ? [botao(estado.guardar, () => renpy_exec("renpy.queue_event('celular_guardar')"))] : [];
                 if (estado.modo == 'pedir') botoes.push(botao(t.inteira, () => { pedido = false; arruma(); }));
                 mostra(botoes, `left: 0; right: 0; top: ${Math.round(y + h + 6)}px;`);
             } else if (aberto && estado.modo == 'pedir') {
-                mostra([botao(t.ampliar, () => { pedido = true; arruma(); })], embaixo);
+                mostra([...botoes, botao(t.ampliar, () => { pedido = true; arruma(); })], embaixo);
             } else {
                 mostra(deiteFechado ? [] : frase(t.deite, () => { deiteFechado = true; }), embaixo);
             }
         } else {
-            if (escrevendo) tamanho = `width: ${vw}px; height: ${vh}px;`;
             const dica = aberto && estado.modo == 'auto' && estado.pequeno && dicaUsada != 'fechada';
             if (dica && !dicaUsada) dicaUsada = 'aberta';
             if (!aberto && dicaUsada) dicaUsada = 'fechada';

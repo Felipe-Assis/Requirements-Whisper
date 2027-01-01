@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 import warnings
@@ -14,6 +15,8 @@ import numpy as np
 from PIL import Image
 
 
+# build-itch-web.py importa o web_retoma.py, que fica ao lado dele.
+sys.path.insert(0, str(Path(__file__).parent))
 spec = importlib.util.spec_from_file_location('build_itch_web', Path(__file__).with_name('build-itch-web.py'))
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
