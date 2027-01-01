@@ -181,6 +181,8 @@ def main():
     destino.mkdir(parents=True, exist_ok=True)
     if not projeto.exists():
         shutil.copytree(RAIZ / "game", projeto / "game", ignore=shutil.ignore_patterns("saves", "__pycache__", "_deprecated"))
+        # Um arquivo no lugar da pasta: o motor desiste dela, e as suítes em paralelo não disputam as preferências.
+        (projeto / "game/saves").touch()
     shutil.copy2(AQUI / "fotos_guia.rpy", projeto / "game/tests/fotos_guia.rpy")
     ruins = 0
     with ThreadPoolExecutor(a.paralelos) as grupo:
