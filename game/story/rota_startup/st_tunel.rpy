@@ -65,13 +65,20 @@ label st_tunel_volta:
     return
 
 
+# Lugar e luz numa transform só: em duas, cada troca herda o zoom da anterior e a pessoa encolhe.
+transform st_tunel_pessoa(x, y, z, luz):
+    subpixel True
+    xanchor 0.5 xpos x
+    yanchor 1.0 ypos y
+    zoom z
+    matrixcolor TintMatrix(Color(rgb=(luz, luz, luz)))
+
 init python:
     def st_tunel_luz(luz):
         """O túnel escurece o ônibus e quem está nele. O celular continua aceso."""
-        renpy.show(("bg", "onibus_tarde"), at_list=[demoday_luz(luz)])
-        # O lugar vai por fora: a transform de fora herda o estado da anterior, e o zoom contaria duas vezes.
+        renpy.show(("bg", "onibus_dia"), at_list=[demoday_luz(luz)])
         for pessoa in ("st_ceo", "st_qualidade"):
-            renpy.show((pessoa, "neutral"), at_list=[demoday_luz(luz), planos_pessoa(*ST_TUNEL_LUGAR[pessoa])])
+            renpy.show((pessoa, "neutral"), at_list=[st_tunel_pessoa(*ST_TUNEL_LUGAR[pessoa] + (luz,))])
 
 
 screen st_tunel_cafe():
