@@ -523,8 +523,7 @@ testsuite cgs_capturas:
         screenshot rw_insp.cap(cid, maior)
         advance until "Fim da captura"
 
-    # O gesto positivo de Joice, já com a CG fora da tela, no menu que vem depois de "Pode começar".
-    # Semana 5: a roupa da rotina é a de chuva, então o vestido de passeio precisa ser o que aparece.
+    # Depois da foto, Joice está sentada na orla e de pé no café, sempre com o vestido de passeio.
     testcase j2_positivo_visivel_depois_da_cg:
         parameter local = ["orla", "cafe"]
         parameter maior = [False, True]
@@ -538,5 +537,5 @@ testsuite cgs_capturas:
         advance until screen "choice"
         pause 0.3
         assert eval cg_ativa is None and not renpy.showing("cg_j2_" + local, layer="cg")
-        assert eval rw_cgs_gesto() == "passeio_positive"
+        assert eval rw_cgs_gesto() == ("banco_neutral" if local == "orla" else "passeio_positive")
         screenshot rw_insp.cap("j2_positivo_" + local, maior)

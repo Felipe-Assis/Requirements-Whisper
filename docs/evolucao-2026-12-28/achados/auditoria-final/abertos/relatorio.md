@@ -31,3 +31,15 @@ Antes dos três ajustes, sobre as quatro correções: evo_mar 21/21, luz_ambient
 - `pendencias/encaixes.py` (folhas soltas na web) espera a coordenação. A linha 418 de `encaixes.md`, "Lugares abertos inteiros", está cumprida.
 
 Detalhe por item em `achados.tsv`. Imagens em `planos/`: `borda.png`, `poste.png`, `redes.png`, `parado.png`, `correcoes.png`, `correcoes_sobe.png`.
+
+## Quarta rodada: três itens (ponta `d2d348d85`, com a `evo/junta` até `7fcc704aa`)
+
+1. **Contorno de folhas no Aterro (`ac527d7a9`).** Atrás da árvore há agora céu inteiro, nas três luzes e nos dois extremos. O contorno da copa foi refeito: uma linha reta cortava as folhas pendentes, que não andavam com o resto. Saíram também o fio claro no tronco, uma mancha de folha à noite e a faixa borrada atrás do poste, sobre os morros. `camera_na_borda` mede o contorno: 8,0% de dia e 8,1% à tarde antes, 0,6% e 0,1% agora. À noite a medida dá zero nos dois casos, porque quase não há contraste; ali a prova é a captura. Imagens: `planos/folhas_antes.png` e `planos/folhas_depois.png`.
+2. **`evo_objetos::feira` (`d08df2e2b`): era o jogo.** Sem transição, as flores da frente nunca apareciam: a camada da frente do lugar anterior só era trocada na fala seguinte, e a troca levava as flores. O defeito existe desde `6b3bfcab2`. O teste passou a acusar em `85dec45fa`, que tirou a fala sobre preto da abertura e fez o teste partir do quarto, que tem camada da frente. Com transições ligadas, a fusão já evitava o problema. A correção, em `objeto_foco`, vale para todas as cenas com objeto próximo. 4/4 (antes 2/4).
+3. **`terraco_diurno` às 18h (`802cb5900`): mudança de propósito.** `4990b207a` diz no título que combina a luz do terraço com a hora do relógio e usa `sol_baixo()`, de 17:30 a 19:00, como a regra fixada. Os dois casos esperam "poente". 10/10.
+
+O item 4 (`camera25d::rollback`) ficou com a coordenação.
+
+Suítes sobre a junção: evo_abertos (todos os casos), evo_lugares 27, evo_revisao 30, evo_mercado 31, evo_gestos 7, evo_objetos 4, terraco_diurno 10, localidades_cenarios 25, planos_g2 35, cenario_frente 4, escritorios_profundidade 2 e lint limpo. Parte delas rodou antes da última junção, que só trouxe o guia, o autopiloto e textos do menu.
+
+**Repasse à frente da luz:** `conferir_fundos::registros_do_jogo` reprova: `transicao_elevador` e `transicao_elevador_noite` entraram em LUZ_PLANOS e SOMBRA_PLANOS (`5ba7e2369`, `7ac8f8b0b`) sem imagem, vida_lugares e som. Já está na `evo/junta`; este ramo não muda esses arquivos.

@@ -2,7 +2,7 @@
 
 Base `evo/junta`, ramo `evo/janelas`. Modelo pedido e usado: claude-opus-5-6, esforço high.
 
-Em andamento. Este arquivo é escrito aos poucos.
+Entregue em `ec7d0b827` e juntado pela coordenação na `evo/junta` em `b9771cea2`.
 
 ## Conferência a olho dos recortes com vento no cadastro e sem programa que desloque a copa
 
@@ -57,7 +57,7 @@ O dia correspondente (ateliê, mercado, cinema, galeria) já se mexia pela cor e
 
 `scene_21_avaliacao_final.rpy` mostrava a arte da recepção direto, fora do cadastro. Agora mostra o plano cadastrado, com o mesmo enquadramento, e ele segue vivo nas duas aproximações da câmera.
 
-- Prova: pontos da janela que mudam em quatro momentos da cena, de 420. Antes [0, 0, 0, 0]; depois [274, 297, 274, 105].
+- Prova: pontos da janela que mudam em quatro momentos da cena, de 420. Antes [0, 0, 0, 0]; depois [274, 335, 274, 140].
 - Imagens: `provas/foto_final_aproximacao1_antes.png` e `_depois.png`; `provas/foto_final_aproximacao2_antes.png` e `_depois.png`.
 - Filme curto: `provas/foto_final_antes.mp4` e `provas/foto_final_depois.mp4`.
 
@@ -74,7 +74,8 @@ A chegada do Corporativo e o almoço com Edson passam pelo mesmo plano, `transic
 `cenario_mostrar` tirava o prefixo `cidade_` do nome da arte. O ponto perdia o movimento e o som, e a janela com chuva perdia o som. Agora o nome fica inteiro.
 
 - Prova: antes, `casa.ogg` nos quatro quadros e o ponto sem movimento. Depois, `cidade_noite.ogg` no ponto e `onibus.ogg` dentro do ônibus.
-- Imagens: `provas/onibus_ponto_noite_antes.png` e `_depois.png`; `provas/onibus_janela_chuva_antes.png` e `_depois.png`. O "antes" foi capturado com a função da versão anterior, sem alteração, dentro da cópia de teste.
+- Imagens: `provas/onibus_ponto_noite_antes.png` e `_depois.png`; `provas/onibus_janela_chuva_antes.png` e `_depois.png`. O "antes" foi capturado com a função da versão anterior, sem alteração, dentro da cópia de teste. No ponto não mudava nenhum ponto da tela em 3 s; agora mudam 460.296.
+- O plano cadastrado do ponto é o que a cidade já usa: a câmera anda um pouco e uma pessoa passa em primeiro plano. O quadro de antes era a arte crua, sem esse passante.
 - `onibus_noite_vermelho` e `transicao_onibus_noite` ganharam o som certo; a arte dos dois continua parada.
 
 ## Textos novos e encaixes pedidos
@@ -87,3 +88,40 @@ Nenhum texto novo. Nenhum encaixe pedido a outra frente.
 - Arte parada de `onibus_noite_vermelho` e `transicao_onibus_noite` (quadros de trajeto escolhidos em `game/logic/intermissao.rpy`): só o som foi acertado.
 - Em `cozinha_risoto_noite`, `favor_republica_cozinha_noite` e `demo_day_auditorio` o vão antigo não tinha nenhum ponto legível dentro do vidro; a medida de "antes" deles vem da máscara nova.
 - A exceção do ônibus em `luz_ambientes.rpy` é da frente `evo/janelas-b`.
+
+## Suítes
+
+| Suíte | Antes da correção | Depois |
+|---|---|---|
+| janelas, parte 1/2 e 2/2 (123 + 123 casos) | foto 0 de 420; saguão 2 falhas; ônibus 4 falhas; janela viva 12 falhas | 246 passaram |
+| conferir_fundos | 1 falha depois da junção: `transicao_elevador_noite` | 2 passaram |
+| vida_lugares, 4 partes | | 64 + 64 + 64 + 63 passaram |
+| evo_abertos, evo_lugares, evo_cenas | | 78, 27 e 19 passaram |
+| intermissoes, vidros, luz_ambientes, vida_acaso | | 47, 20, 17 e 15 passaram |
+| audio_saidas, nomes_fundo, bainhas | | 9, 7 e 1 passaram |
+| evo_luz, evo_luz_lugares, evo_sombra, evo_sombra_fluxo | | 3, 5, 1 e 2 passaram |
+| lint | | sem avisos |
+| tools/audio | | 49 passaram |
+| tools/test_*.py | | passaram, menos os seis abaixo |
+
+Seis testes de ferramenta param em `FileNotFoundError` porque procuram documentos que não estão nesta cópia de trabalho: test_catalog_preservation, test_catalogo_extras_manifest, test_harmonizacao, test_interiores_integracao, test_revisao_rayane_italo e test_varal_serie. `test_full_catalog` não foi rodado, por regra.
+
+Os pares `provas/<lugar>_antes.png` e `_depois.png` do grupo A mostram a composição igual. A contagem de pontos da tela inteira não serve de prova neles, porque a claridade da sala já variava. A prova do vento é `copa_cadastrada_anda`, que mede dentro do vidro, e a sobreposição em `provas/encaixe/`.
+
+No SHA entregue, `ec7d0b827`: janelas completo (246), `conferir_fundos` (2), `mapa_vivo` (7), lint sem avisos, `test_janelas` e `test_vida_lugares`. As demais suítes da tabela rodaram nas junções anteriores do mesmo dia, `4553be4c9` a `2b473a64c`.
+
+`vida_retorno`: a primeira rodada estourou 15 minutos com 66 lugares e nenhuma falha. Repetida em quartos, o 1/4 e o 3/4 passaram (64 cada). O 2/4 e o 4/4 foram parados a pedido da coordenação, que os roda.
+
+## Commits
+
+5633e64cd foto final; 559834f2e onze janelas e quadro do casarão; 1867e441a saguão; 5c73fca3c ônibus; 5d6a76efc teste da copa; 28fd71786 máscara pelo cadastro; f0b083e01 coworking e cozinha; 9926e1c4c Joice, casarão, mostra, ateliê, cinema e galeria; a1d646535 medida da porta e da sombra de nuvem; 16a495ddf enquadramento dos favores; f6e2baa69 junção do grupo B; 9487cc734 saguão noturno fora do cadastro de luz; 9d6123fe8 três máscaras alinhadas.
+
+## Arquivos tocados
+
+- Jogo: `game/data/vida_lugares.json`, `luz_ambientes.rpy`, `luz_planos.rpy`, `audio_local.json`, `cenarios_novos.rpy`; `game/logic/audio_local.rpy`, `cenarios_novos.rpy`; `game/ui/styles/ar_lugares.rpy`; `game/story/ligacoes.rpy`, `rota_corporativo/co_01_chegada.rpy`, `act5_implementacao/scene_21_avaliacao_final.rpy`; `game/images/movimento/vivo_janela_*.webp`.
+- Testes: `game/tests/janelas.rpy`, `janelas_pendentes.txt` (vazio), `luz.tsv`; `tools/test_janelas.py`.
+- Ferramenta: `tools/movimento/janelas.py`.
+
+## Limpeza
+
+Apagados: as cópias `projeto` e `depois`, as capturas brutas, os saves de teste e as cópias intermediárias de `guarda`. Ficam `relatorio.md`, `provas/`, `ferramentas/`, `logs/` e as listas em texto. O worktree `evo-janelas` fica para a coordenação remover.

@@ -770,20 +770,24 @@ init 1 python:
             self.rotulos.append((texto, dono, caixa))
             self.cheio.append(caixa)
 
-        def confunde(self, o, caixa):
+        def confunde(self, o, caixa, compacto=False):
             """O rótulo ficaria mais perto de outra pessoa do que do dono?"""
             def longe(x, y):
                 return _rede_math.hypot(max(caixa[0] - x, 0, x - caixa[0] - caixa[2]), max(caixa[1] - y, 0, y - caixa[1] - caixa[3]))
             if not any(d is o for d, _x, _y in self.donos):
                 return False
             meu = longe(o.x * self.e, o.y * self.e) - 2
-            return any(d is not o and longe(x, y) < meu for d, x, y in self.donos)
+            # Dois crachás empilhados já não se distinguem pela distância ao texto.
+            return any(d is not o and longe(x, y) < meu and not (compacto and _rede_dist(d, o) <= 40)
+                       for d, x, y in self.donos)
 
-        def segue(self, rv, o, texto, cor="texto", entre=None, alvo=False):
+        def segue(self, rv, o, texto, cor="texto", entre=None, alvo=False, compacto=False):
             """Rótulo de quem se move: fica do lado livre, perto do dono, e desvia de peça, de corpo e de outro rótulo.
             Sem lugar, não aparece; o do alvo aparece sempre, no lugar que atrapalhar menos."""
             e = self.e
-            r = self.texto(texto, 25, cor, entre and entre[1] - entre[0] < 400 and entre[1] - entre[0])
+            # Entre as portas também precisam caber o fundo do texto e as duas margens.
+            largura = entre and entre[1] - entre[0] < 400 and entre[1] - entre[0] - 22 / e
+            r = self.texto(texto, 20 if compacto else 25, cor, 75 if compacto else largura)
             w, h = int(r.width) + 14, int(r.height) + 4
             a, b = [int(v * e) for v in (entre or (0, self.largura / e))]
             # Na sala 3 o aro do alerta pede espaço; nas outras, as fileiras ficam juntas.
@@ -798,6 +802,9 @@ init 1 python:
             if alvo:
                 lugares += [(cx + dx * e - w / 2, cy + dy * e - h / 2) for dy in (-60, 60, -74, 74, -92, 92, 0, -112, 112, -132, 132)
                             for dx in (0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150)]
+                # Entre a seta e o crachá pode caber só a ponta da legenda.
+                lugares += [(cx + dx, cy + dy) for dy in (-27 * e - h, 27 * e + 2) for dx in (-w, 0, -w / 2)]
+                lugares += [(cx + dx, cy + dy) for dx in (-24 * e - w, 24 * e + 2) for dy in (-h, 0, -h / 2)]
             # O lugar do quadro anterior vem primeiro, para o texto não ficar pulando.
             antes = getattr(o, "canto", 0)
             ordem = [antes] * (antes < 4) + [i for i in range(len(lugares)) if i != antes or antes >= 4]
@@ -809,13 +816,15 @@ init 1 python:
                 if abs(x + w / 2 - cx) > w / 2 + 60 * e or y < 2 or y + h > self.altura - 2:
                     continue
                 batidas = [c for c in self.cheio if _rede_bate(caixa, c)]
-                if not batidas and not self.confunde(o, caixa):
+                if not batidas and not self.confunde(o, caixa, compacto):
                     o.canto = i
                     self.cola(rv, texto, r, caixa[0] + 7, caixa[1] + 2, o)
                     return True
                 if alvo:
                     sobra.append((sum(c in self.fixos for c in batidas), self.confunde(o, caixa), len(batidas), i, caixa))
             if sobra:
+                if not compacto:
+                    return self.segue(rv, o, texto, cor, entre, alvo, compacto=True)
                 caixa = min(sobra)[4]
                 self.cola(rv, texto, r, caixa[0] + 7, caixa[1] + 2, o)
             return bool(sobra)
