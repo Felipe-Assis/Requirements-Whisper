@@ -108,7 +108,12 @@ testsuite vida_retorno:
         pause until "Segundo passo."
         advance
         pause until "Depois da chegada."
-        pause 3.2
+        # O travelling de RwRua dura nove segundos. Medir durante o
+        # percurso contaria o deslocamento da câmera como vida da sala.
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 3.2
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
         assert eval rw_mede_plano(fundo, rw_plano_antes, "segundo clique")
@@ -119,13 +124,19 @@ testsuite vida_retorno:
         $ rw_cena_nome = fundo
         run Jump("rw_plano_visita")
         pause until "Chegada."
-        pause 0.25
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 0.25
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8
         assert eval rw_mede_plano(fundo, rw_plano_antes, "segunda visita")
         run FileLoad("vida_retorno", confirm=False, slot=True)
         pause until "Depois da chegada."
-        pause 0.25
+        if eval isinstance(renpy.get_registered_image("bg " + fundo), RwRua):
+            pause 9.4
+        else:
+            pause 0.25
         assert eval renpy.showing("bg " + fundo)
         $ rw_plano_antes = rw_vivo_pontos()
         pause 0.8

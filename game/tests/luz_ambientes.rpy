@@ -10,21 +10,26 @@ init python:
             if tipo != "cidade":
                 continue
             assert w <= 24 and h <= 34
-            m, _, _, largura, altura, _ = modelo
+            m = modelo[0]
             n = 0
             for t in (0., 4., 9., 14., 19., 24., 29.):
                 m.uniform("u_rw_tempo", t)
                 renpy.display.render.invalidate(m)
-                tela = renpy.render_to_surface(m, st=t, resize=True)
+                # Em janelas de poucos pixels a redução para 1080p mistura a
+                # borda com a luz do centro. Confira o pixel físico do shader.
+                tela = renpy.render_to_surface(m, st=t, resize=False)
+                largura, altura = tela.get_size()
                 for i in range(0, largura):
                     for j in range(0, altura):
                         r, g, b, a = tela.get_at((i, j))
                         if a < 12:
                             continue
                         n += 1
-                        borda = max(abs((i+.5)/largura-.5), abs((j+.5)/altura-.5)) * 2
-                        u = min(1., max(0., (1. - borda) / .28))
-                        assert a <= round(255 * u*u*(3 - 2*u)) + 2
+                        # Limite mais claro dentro do pixel que cobre a borda.
+                        distancia = min((i+1)/largura, (largura-i)/largura,
+                                        (j+1)/altura, (altura-j)/altura)
+                        u = min(1., distancia / .14)
+                        assert a <= round(255 * u*u*(3 - 2*u)) + 1, (fundo, t, i, j, largura, altura, a)
                         assert r >= b and r > 0
             acesos.append(n)
         print("RECORTE", fundo, acesos)
