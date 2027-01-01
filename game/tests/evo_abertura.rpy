@@ -215,6 +215,57 @@ testsuite evo_abertura:
             assert eval not rw_pausa_musica and show_clock and renpy.showing("bg quarto_manha")
             assert screen "inventory_button"
 
+    testcase da_mesa_ao_guia:
+        # Pedido de quem jogou a 2.0.0: o notebook fica na mesa enquanto se procura vaga, o cartão da Joice
+        # não cobre as respostas e o guia não tampa o celular.
+        parameter maior = [False, True]
+        python:
+            persistent.texto_maior = maior
+            persistent.vida_movimento = True
+            _preferences.transitions = 2
+        run Start()
+        pause until screen "choice"
+        click "Ir direto ao currículo"
+        advance until screen "curriculo_inicial"
+        click id "curriculo_continuar"
+        advance until eval rw_ab_fala("Você puxa a cadeira")
+        assert eval renpy.showing("notebook", layer="quarto")
+        pause 3.4
+        screenshot rw_insp.cap("201_mesa_camera", maior)
+        advance until screen "choice"
+        assert eval renpy.showing("notebook", layer="quarto")
+        pause 1.2
+        screenshot rw_insp.cap("201_mesa_menu", maior)
+        click "Ouvir a mensagem"
+        advance until screen "joice_mensagem_abertura"
+        pause 0.8
+        screenshot rw_insp.cap("201_joice_cartao", maior)
+        advance until screen "choice"
+        assert not screen "joice_mensagem_abertura"
+        pause 0.8
+        screenshot rw_insp.cap("201_joice_respostas", maior)
+        click "Mandar um coração"
+        advance until screen "portal_vagas"
+        pause 0.6
+        screenshot rw_insp.cap("201_portal", maior)
+        click id "portal_detalhes_startup"
+        click id "portal_candidatar"
+        click id "portal_motivo_curiosidade"
+        click id "portal_confirmar"
+        advance until screen "convite_resposta"
+        click id "convite_continuar"
+        advance until screen "tutorial_passo"
+        assert eval not renpy.showing("notebook", layer="quarto")
+        click id "tutorial_proximo"
+        click id "tutorial_proximo"
+        assert screen "celular_inicio"
+        pause 0.5
+        screenshot rw_insp.cap("201_guia_celular", maior)
+        click id "tutorial_proximo"
+        click id "tutorial_proximo"
+        pause 0.5
+        screenshot rw_insp.cap("201_guia_notebook", maior)
+
     testcase os_dois_caminhos_chegam_iguais:
         run Start()
         pause until screen "choice"
