@@ -281,6 +281,14 @@ label rw_cv_cartao(semana):
     call im_ponto_parada(semana)
     return
 
+# A chegada à aceleradora, como em st_18_lancamento. Antes dela há bancadas que esperam resposta; as partidas do autopiloto passam por elas.
+label rw_cv_aceleradora:
+    $ cena_dia("quinta")
+    $ set_time(15, 0)
+    call cidade_passagem("fachada", "aceleradora")
+    "Depois da porta."
+    return
+
 testsuite cidade_viva_cenas:
     enabled False
     testcase cena:
@@ -365,7 +373,7 @@ testsuite cidade_viva_cenas:
         $ persistent.im_pular = False
 
     testcase finais:
-        parameter caso = [("saude", "scene_21_avaliacao_final", "uma avó interrompe"), ("startup", "st_18_lancamento", "credenciamento")]
+        parameter caso = [("saude", "scene_21_avaliacao_final", "uma avó interrompe"), ("startup", "rw_cv_aceleradora", "credenciamento")]
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 60

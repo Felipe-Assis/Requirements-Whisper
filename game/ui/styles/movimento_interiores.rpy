@@ -217,7 +217,7 @@ init python:
             float e = exp(-pow(abs(x) / mix(0.80, 1.75, h), 2.4) * 1.5);
             vec2 q = vec2(x * 1.05 + k * 3.0, h * 2.5 - t * 0.55);
             q += (vec2(rw_nuvem(q * 1.3 + t * 0.10), rw_nuvem(q * 1.3 + 5.2)) - 0.5) * 1.5;
-            float a = rw_nuvem(q), fio = pow(1.0 - abs(2.0 * rw_nuvem(q * vec2(1.5, 0.62) + 11.0) - 1.0), 4.0);
+            float a = rw_nuvem(q), fio = pow(max(0.0, 1.0 - abs(2.0 * rw_nuvem(q * vec2(1.5, 0.62) + 11.0) - 1.0)), 4.0);
             float d = smoothstep(0.26, 0.70, a) * 0.80 + fio * 0.70 * smoothstep(0.0, 0.16, h) + 0.30 * exp(-h * 16.0) * smoothstep(0.25, 0.6, a);
             return clamp(d * e * smoothstep(0.0, 0.035, h) * (1.0 - smoothstep(0.34, 1.12, h + (a - 0.5) * 0.5)) * (v.x + v.z * jato), 0.0, 1.0);
         }
@@ -326,8 +326,8 @@ init python:
             if (h > -3.0 && u < 1.0) {
                 for (int i = 0; i < 3; i++) {
                     float k = float(i), x = (k - 1.0) * u_rw_boca.z * (1.0 - u * 0.6) + sin(h * 0.030 - u_rw_tempo * 1.15 + k * 2.1) * (3.0 + 20.0 * u)
-                        + sin(h * 0.071 - u_rw_tempo * 1.9 + k * 4.0) * (1.0 + 5.0 * u), l = 3.4 + 13.0 * u;
-                    s += exp(-pow((p.x - u_rw_boca.x - x) / l, 2.0)) * (0.55 + 0.45 * sin(h * 0.052 - u_rw_tempo * 2.2 + k * 1.7)) * (k > 0.5 && k < 1.5 ? 1.0 : 0.6);
+                        + sin(h * 0.071 - u_rw_tempo * 1.9 + k * 4.0) * (1.0 + 5.0 * u), d = (p.x - u_rw_boca.x - x) / (3.4 + 13.0 * u);
+                    s += exp(-d * d) * (0.55 + 0.45 * sin(h * 0.052 - u_rw_tempo * 2.2 + k * 1.7)) * (k > 0.5 && k < 1.5 ? 1.0 : 0.6);
                 }
                 s *= smoothstep(-3.0, 9.0, h) * pow(1.0 - u, 1.6);
             }
@@ -418,7 +418,7 @@ init python:
             // O piso começa no pé dos racks; a mesa e a cadeira ficam de fora.
             float chao = smoothstep(557.0, 640.0, p.y) * smoothstep(0.0, 70.0, p.x - 651.0 + (p.y - 557.0) * 1.24)
                 * (1.0 - smoothstep(1000.0, 1100.0, p.x));
-            float faixa = exp(-pow((p.x - 651.0 + (p.y - 557.0) * 0.62) / (90.0 + (p.y - 557.0) * 0.45), 2.0));
+            float desce = max(p.y - 557.0, 0.0), lado = (p.x - 651.0 + desce * 0.62) / (90.0 + desce * 0.45), faixa = exp(-lado * lado);
             float luz = rack * (1.0 - chao) + chao * (0.22 + 0.50 * faixa);
             float claro = dot(c, vec3(0.30, 0.59, 0.11));
             vec3 soma = vec3(0.62, 0.085, 0.06) * luz * (0.10 + claro) * (0.10 + 0.90 * pulso) * u_rw_pano.x;
@@ -473,8 +473,8 @@ init python:
         "gota": """
             float r = length((p - u_rw_boca.xy) * vec2(1.0, 2.9)), a = 0.0;
             for (int i = 0; i < 2; i++) {
-                float u = (u_rw_desde - 0.8 - float(i) * 0.35) / 1.6;
-                a += step(0.0, u) * step(u, 1.0) * (1.0 - u) * exp(-pow((r - mix(2.0, 26.0 - float(i) * 9.0, u)) / 1.7, 2.0));
+                float u = (u_rw_desde - 0.8 - float(i) * 0.35) / 1.6, d = (r - mix(2.0, 26.0 - float(i) * 9.0, u)) / 1.7;
+                a += step(0.0, u) * step(u, 1.0) * (1.0 - u) * exp(-d * d);
             }
             gl_FragColor = vec4(0.80, 0.86, 0.95, 1.0) * a * 0.42;""",
         # A festa perde luz enquanto a conversa baixa na mureta, e a ganha de volta.
@@ -500,7 +500,7 @@ init python:
         # Um reflexo corre no vidro do celular.
         "reflexo": """
             float u = (u_rw_desde - 0.6) / 0.8, x = p.x - u_rw_boca.x + (p.y - u_rw_boca.y) * 0.35 - mix(-30.0, 30.0, u);
-            gl_FragColor = vec4(1.0) * 0.20 * exp(-pow(x / 16.0, 2.0)) * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.7, 1.0, u));""",
+            gl_FragColor = vec4(1.0) * 0.20 * exp(-x * x / 256.0) * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.7, 1.0, u));""",
     }
     # Versão leve, no navegador: sem as gotas miúdas, com dois terços do papel picado e metade da poeira.
     if renpy.variant("web"):
