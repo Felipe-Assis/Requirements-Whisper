@@ -39,6 +39,6 @@ translate english scene_9_retorno_casa_sem2_5d1b48bd:
 # game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:44
 translate english scene_9_retorno_casa_sem2_ad4e6b4e:
 
-    # "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou."
-    "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou."
+    # "{i}Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou.{/i}"
+    "{i}Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou.{/i}"
 

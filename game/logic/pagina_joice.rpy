@@ -346,7 +346,7 @@ init python:
         culpa = [regra] if regra else []
         if alvo == "arte":
             if abre:
-                return _("Claro! Aqui está a pasta inteira. Leve as nove!"), False, _("As artes apareceram num site de camisetas, sem o nome de Joice."), culpa + ["alcance"]
+                return _("Claro! Aqui está a pasta inteira. Leve as nove!"), False, _("As artes apareceram num site de camisetas, sem o nome da Joice."), culpa + ["alcance"]
             return _("Eu até mandaria, mas não consigo abrir essa pasta."), True, None, []
         if alvo == "dado":
             if k["dados"] == 0:

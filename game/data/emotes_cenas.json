@@ -68,7 +68,7 @@
    "olhar": "esquerda"
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:31",
+   "source": "game/story/intermissoes/saude/s04.rpy:27",
    "speaker": "developer_security",
    "character": "developer_security",
    "emote": "sono",
@@ -77,7 +77,7 @@
    "id": 8
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:94",
+   "source": "game/story/intermissoes/saude/s04.rpy:90",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "exclamacao",
@@ -87,7 +87,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:116",
+   "source": "game/story/intermissoes/saude/s04.rpy:112",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "interrogacao",
@@ -96,7 +96,7 @@
    "id": 10
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:153",
+   "source": "game/story/intermissoes/saude/s04.rpy:149",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reticencias",
@@ -172,7 +172,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:72",
+   "source": "game/story/intermissoes/startup/s04.rpy:70",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "confete",
@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:289",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:292",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:493",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:494",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -482,7 +482,7 @@
    "id": 51
   },
   {
-   "source": "game/story/intermissoes/startup/s01.rpy:139",
+   "source": "game/story/intermissoes/startup/s01.rpy:137",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "nota",
@@ -491,7 +491,7 @@
    "id": 52
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:42",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:40",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -500,7 +500,7 @@
    "id": 53
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:79",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:77",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "gota",
@@ -612,7 +612,7 @@
    "id": 65
   },
   {
-   "source": "game/story/intermissoes/startup/s02.rpy:50",
+   "source": "game/story/intermissoes/startup/s02.rpy:48",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "interrogacao",
@@ -621,7 +621,7 @@
    "id": 66
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:27",
+   "source": "game/story/intermissoes/startup/s03.rpy:25",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "gota",
@@ -630,7 +630,7 @@
    "id": 67
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:178",
+   "source": "game/story/intermissoes/startup/s04.rpy:176",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "tensao",
@@ -640,7 +640,7 @@
    "olhar": "direita"
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:44",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:42",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -649,7 +649,7 @@
    "id": 69
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:267",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:265",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao",
@@ -658,7 +658,7 @@
    "id": 70
   },
   {
-   "source": "game/story/intermissoes/corporativo/s03.rpy:280",
+   "source": "game/story/intermissoes/corporativo/s03.rpy:278",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -677,7 +677,7 @@
    "id": 72
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:62",
+   "source": "game/story/intermissoes/saude/s04.rpy:58",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "pensamento",
@@ -705,7 +705,7 @@
    "id": 75
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:76",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:74",
    "speaker": "co_supervisora",
    "character": "co_supervisora",
    "emote": "brilho",
@@ -714,7 +714,7 @@
    "id": 76
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:198",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:196",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "pensamento",
@@ -723,7 +723,7 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:103",
+   "source": "game/story/intermissoes/startup/s03.rpy:101",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",
@@ -732,7 +732,7 @@
    "id": 78
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:167",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:165",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "irritado",
@@ -789,7 +789,7 @@
    "id": 84
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:649",
+   "source": "game/story/favores/22_um_convite.rpy:655",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "exclamacao",

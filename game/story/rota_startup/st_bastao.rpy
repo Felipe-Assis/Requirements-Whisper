@@ -62,43 +62,4 @@ screen st_bastao_escolha():
     modal True
     zorder 100
     on "show" action Function(renpy.retain_after_load)
-    key "game_menu" action Return(False)
-    $ tam = 34 if texto_maior_ativo() else 29
-    $ completo = len(st_bastao_marcas) == 2
-    add Solid("#080b1299")
-    frame:
-        style "doc_painel"
-        pos (70, 130)
-        xsize 1060
-        vbox:
-            spacing 22
-            text _("Para quem chegar na segunda") style "doc_titulo"
-            text _("Escolha dois. O primeiro que você marcar fica em cima.") style "doc_meta" size (tam - 3)
-            for i, (aviso, texto) in enumerate(ST_BASTAO.items()):
-                $ marcado = aviso in st_bastao_marcas
-                textbutton ((("✓ %d. " % (st_bastao_marcas.index(aviso) + 1)) if marcado else "") + __(texto)):
-                    style "doc_botao"
-                    text_size tam
-                    xfill True
-                    id "st_bastao_" + aviso
-                    default_focus (i == 0)
-                    selected marcado
-                    sensitive (marcado or not completo)
-                    action Function(ui_manter_tela, st_bastao_marcar, aviso)
-    frame:
-        style "doc_folha"
-        pos (1210, 130)
-        xysize (600, 440)
-        at transform:
-            rotate 2
-            rotate_pad False
-        vbox:
-            spacing 26
-            text _("Oi! Esta mesa era minha.") style "doc_secao" size (tam + 4)
-            for aviso in st_bastao_marcas:
-                text __(ST_BASTAO[aviso]) style "doc_texto" size (tam + 2)
-    hbox:
-        pos (1210, 650)
-        spacing 20
-        textbutton _("Sem papel") style "painel_botao" text_size tam id "st_bastao_sem" action Return(False)
-        textbutton _("Colar no monitor") style "painel_botao" text_size tam id "st_bastao_colar" sensitive completo action Return(True)
+    use bilhete_da_mesa("st_bastao_", ST_BASTAO.items(), st_bastao_marcas, st_bastao_marcar, sem_papel=True)

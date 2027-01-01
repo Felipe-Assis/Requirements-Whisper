@@ -100,7 +100,7 @@ init python:
 
     def sopa_segue_mouse(st, at, texto, tam):
         x, y = renpy.get_mouse_pos()
-        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, font="DejaVuSans.ttf", size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
+        etiqueta = Fixed(Solid("#fff6cf"), Text(texto, font=gui.interface_text_font, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
         return Transform(etiqueta, pos=(x + 14, y + 10)), 0
 
     # Lugares à mesa: sem Joice e com ela. Todos ficam atrás do móvel, que esconde a cadeira e a borda da pose.

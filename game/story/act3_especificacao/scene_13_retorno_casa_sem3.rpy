@@ -73,7 +73,9 @@ label scene_13_retorno_casa_sem3:
     call recado_chegando from _recado_sa_s3
     call screen contacts_screen
 
-    call fecha_semana() from _fecha_scene_13_retorno_casa_sem3
-    "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar." id scene_13_retorno_casa_sem3_5c1b70b4
+    call fecha_semana("sa_3") from _fecha_scene_13_retorno_casa_sem3
+    "{i}Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar.{/i}" id scene_13_retorno_casa_sem3_5c1b70b4
+    hide ultima_imagem
+    with dissolve
 
     return

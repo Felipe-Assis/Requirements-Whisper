@@ -26,7 +26,8 @@ init 999 python in rw_convivio:
     def tela_branca():
         """Alguma peça solta da tela do fim é um branco inteiro?"""
         tela = renpy.get_screen("jc_foto_fim").child
-        return any(isinstance(getattr(d, "child", None), store.Solid) for d in tela.children)
+        # O véu escuro do fim também entra animado; clarão é só o que é claro.
+        return any(isinstance(getattr(d, "child", None), store.Solid) and min(d.child.color[:3]) > 200 for d in tela.children)
 
     def apertado():
         return True

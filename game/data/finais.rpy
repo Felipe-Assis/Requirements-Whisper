@@ -192,7 +192,7 @@ init -1 python:
         "c3": (8, _("A implantação"), 0),
         "j6_campus": (1, _("[NOME_JOICE], na mesa do campus"), 1),
         "j7_casual_preto": (2, _("Um café com [NOME_JOICE]"), 1),
-        "j8_chuva": (5, _("Chuva na casa de [NOME_JOICE]"), 1),
+        "j8_chuva": (5, _("Chuva na casa da [NOME_JOICE]"), 1),
         "j9_casa": (6, _("Os desenhos espalhados"), 1),
         "j9_casa_noite": (6, _("Os desenhos espalhados"), 1),
         "j11": (6, _("O cartaz da sopa"), 1),

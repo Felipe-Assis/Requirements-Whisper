@@ -8,12 +8,17 @@
 init python:
     ULTIMAS = {
         "sa_1": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_2": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_3": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_4": "images/bg/profundidade/escritorio_noite_bancada.webp",
         "sa_5": "images/bg/profundidade/quarto_noite_mesa.webp",
+        "sa_6": "images/bg/profundidade/quarto_noite_mesa.webp",
         "sa_7": "images/bg/profundidade/escritorio_noite_bancada.webp",
         "st_1": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_2": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_3": "images/planos/startup_mesa_noite_fundo.webp",
         "st_4": "images/planos/startup_mesa_noite_fundo.webp",
+        "st_5": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_6": "images/planos/startup_janela_fundo.webp",  # sexta, 15h50
         "st_7": "images/planos/startup_mesa_noite_fundo.webp",
         "co_1": "images/bg/compasso_escritorio_noite.png",
@@ -21,23 +26,25 @@ init python:
         "co_3": "images/bg/compasso_escritorio_noite.png",
         "co_4": "images/bg/compasso_escritorio_noite.png",
         "co_5": "images/bg/compasso_escritorio_noite.png",
+        "co_6": "images/bg/compasso_escritorio_noite.png",
         "co_7": "images/bg/compasso_escritorio_noite.png",
     }
     ULTIMA_TINTA, ULTIMA_FRACA = "#35434a", "#53606966"
 
-    def _ultima_papel(titulo, linhas, w=600, h=590, tam=38, passo=82):
+    def _ultima_papel(titulo, linhas, w=600, h=590, tam=38, passo=82, margem=78):
         """Folha com título e linhas pautadas: (esquerda, direita). None deixa a linha em branco."""
+        largura = w - margem - 46
         partes = [(0, 0), letreiro_suporte("folha", w, h),
-                  (78, 34), letreiro_texto(titulo, w - 124, 64, 46, ULTIMA_TINTA, centro=False)]
+                  (margem, 34), letreiro_texto(titulo, largura, 64, 46, ULTIMA_TINTA, centro=False)]
         for i, (a, b) in enumerate(linhas):
             y = 122 + i * passo
-            meia = (w - 124) // 2
+            meia = largura // 2
             if b is None and a:
-                partes += [(78, y), letreiro_texto(a, w - 124, passo - 18, tam, ULTIMA_TINTA, centro=False)]
+                partes += [(margem, y), letreiro_texto(a, largura, passo - 18, tam, ULTIMA_TINTA, centro=False)]
             elif a:
-                partes += [(78, y), letreiro_texto(a, meia, passo - 18, tam, ULTIMA_TINTA, centro=False),
-                           (78 + meia, y), Fixed(letreiro_texto(b, meia, passo - 18, tam, ULTIMA_TINTA), xysize=(meia, passo - 18))]
-            partes += [(78, y + passo - 14), Solid(ULTIMA_FRACA, xysize=(w - 124, 3))]
+                partes += [(margem, y), letreiro_texto(a, meia, passo - 18, tam, ULTIMA_TINTA, centro=False),
+                           (margem + meia, y), Fixed(letreiro_texto(b, meia, passo - 18, tam, ULTIMA_TINTA), xysize=(meia, passo - 18))]
+            partes += [(margem, y + passo - 14), Solid(ULTIMA_FRACA, xysize=(largura, 3))]
         return Composite((w, h), *partes)
 
     def _ultima_caneca(tam, faixa=None):
@@ -130,8 +137,23 @@ init python:
         tam = 32 if texto_maior_ativo() else 27
         if nome == "sa_1":
             return [(_ultima_papel(__("Entrevista"), [("%d." % n, None) for n in range(1, 5)], h=560, passo=100), 960, 325)]
+        if nome == "sa_2":
+            folha = _ultima_papel(__("Plantão"), [(__("Histórico perdido"), None), (__("Salvar automaticamente"), None),
+                ("", None), ("", None)], w=780)
+            marcador = Solid("#bb4c40", xysize=(48, 130))
+            return [(folha, 960, 330), (marcador, 1240, 88)]
+        if nome == "sa_3":
+            folha = _ultima_papel(__("Fagerström"), [(__("Pontuação"), __("Resultado")), ("11", __("Recusar"))], h=420, passo=104)
+            return [(folha, 910, 330), (Transform("images/items/caneta.png", zoom=.22), 1260, 446)]
+        if nome == "sa_4":
+            bolo = Image("images/frente/escritorio_festa_bolo.webp", alt=__("O bolo de aniversário entre os balões e o cartão da equipe."))
+            # A borda cortada encosta à direita e as velas ficam fora da coluna dos avisos.
+            return [(Transform(bolo, xzoom=-.7, yzoom=.7), 1248, 384)]
         if nome == "sa_5":
             return [(_ultima_mensagem(), 960, 330)]
+        if nome == "sa_6":
+            ficha = Image("images/artifacts/cadastro_screen.png", alt=__("ByeByeFumo aberto no formulário de cadastro de pacientes."))
+            return [(Transform(ficha, xysize=(1100, 590), fit="contain"), 988, 325)]
         if nome == "sa_7":
             return [(_ultima_memoria(tam), 960, 330)]
         if nome == "st_1":
@@ -146,6 +168,12 @@ init python:
         if nome == "st_4":
             return [(Transform(Image("images/artifacts/st_painel_metricas.png", alt=__("Painel do GranaGo: 1.000 cadastros e 22% de retenção em 30 dias.")),
                 xysize=(1100, 590), fit="contain"), 960, 325)]
+        if nome == "st_5":
+            def slide(titulo, tamanho):
+                return Fixed(Solid("#f4efff"), Solid("#5836ad", ysize=14),
+                    Text(titulo, style="miudo_titulo", size=tamanho, color="#462689", align=(.5, .5)),
+                    xysize=(tamanho * 14, tamanho * 8))
+            return [(slide(__("Downloads"), tam), 710, 390), (slide(__("Retenção semanal"), tam + 25), 1370, 320)]
         if nome == "st_6":
             return [(_ultima_quadro(tam), 960, 325)]
         if nome == "st_7":
@@ -167,6 +195,9 @@ init python:
             return [(folha, 800, 325), (_ultima_caneca(470, faixa=True), 1290, 400)]
         if nome == "co_5":
             return [(_ultima_rfc(tam), 960, 325)]
+        if nome == "co_6":
+            return [(_ultima_papel(__("Testes do Compasso"), [(__("Três espaços"), __("Recusado")),
+                (__("Perfil errado"), "?")], w=780, h=420, passo=104, margem=108), 960, 330)]
         if nome == "co_7":
             nomes = [__(NOME_CO_MENTORA), __(NOME_CO_LEGADO), __(NOME_CO_QUALIDADE), __(NOME_CO_DEV), player_name]
             return [(_ultima_papel(__("Janela de mudança"), [(__("Sexta, 23h30"), None)] + [(n, None) for n in nomes], w=700, h=610, passo=76), 960, 325)]
@@ -174,6 +205,12 @@ init python:
     def ultima_lugar(nome):
         """O fundo segue a hora em que a semana acabou."""
         lugar = ULTIMAS[nome]
+        if nome == "sa_6" and time_period() != "noite":
+            return "images/bg/planos/quarto_manha.webp"
+        if sol_baixo():
+            poente = lugar.replace("_noite.png", "_poente.webp")
+            if poente != lugar and renpy.loadable(poente):
+                return poente
         tarde = lugar.replace("_noite", "_tarde")
         return tarde if time_period() != "noite" and renpy.loadable(tarde) else lugar
 

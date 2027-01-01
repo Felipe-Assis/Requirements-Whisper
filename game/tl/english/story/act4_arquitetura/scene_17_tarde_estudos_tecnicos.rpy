@@ -183,8 +183,8 @@ translate english scene_17_tarde_estudos_tecnicos_79c995fa:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:140
 translate english scene_17_tarde_estudos_tecnicos_3ea72cf3:
 
-    # "Fim da Semana 5"
-    "Fim da Semana 5"
+    # "{i}Fim da Semana 5{/i}"
+    "{i}Fim da Semana 5{/i}"
 
 translate english strings:
 

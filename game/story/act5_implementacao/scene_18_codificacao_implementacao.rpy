@@ -214,9 +214,14 @@ label scene_18_codificacao_implementacao:
         "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas você mal consegue ficar de olho aberto. [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
         "{i}Você relembra os trechos que escreveu de madrugada. Na pressa de terminar e com tanto sono, nem percebeu os erros que passaram.{/i}"
 
+    if joice_projeto_pode("saude"):
+        # "Alguns dias depois": a semana termina lá, sem dizer o dia.
+        $ cena_dia(None)
     call joice_projeto_saude from _joice_projeto_saude
 
-    call fecha_semana() from _fecha_scene_18_codificacao_implementacao
+    call fecha_semana("sa_6") from _fecha_scene_18_codificacao_implementacao
     "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}" id scene_18_codificacao_implementacao_9efe23bb
+    hide ultima_imagem
+    with dissolve
 
     return

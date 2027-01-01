@@ -481,7 +481,7 @@ init -1 python in jogos:
             """Toda saída passa por aqui: botão Sair, fim, outra rodada, carregar um save."""
             self.J = self.T = self.arte = self.pede = None
             self.jogo = self.modo = self.par = ""
-            self.para = self.gravou = self.parado = self.toque = self.quer = False
+            self.para = self.voltou = self.gravou = self.parado = self.toque = self.quer = False
             self.ac = self.ult = 0.0
             self.escrito = ""
             self.alvos = python_dict()
@@ -571,7 +571,7 @@ init -1 python in jogos:
         def pausa(self, v):
             if self.J is None or self.J.fase == "fim" or self.para == v:
                 return
-            self.para = v
+            self.para, self.voltou = v, not v
             self.solta()
             cala(True)
             del self.frases[:]
@@ -811,6 +811,9 @@ init -1 python in jogos:
                 raise renpy.IgnoreEvent()
 
         def _tts_all(self, raw=False):
+            if mesa.voltou and not mesa.parado:
+                # Quem volta da pausa já ouviu as regras ao começar: a leitura da tela acaba aqui, sem a coluna do lado.
+                return renpy.display.tts.TTSDone("")
             return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) + " " + __("Aperte Q para ouvir seus pontos.") if mesa.J is not None and not mesa.para else ""
 
         _tts = _tts_all

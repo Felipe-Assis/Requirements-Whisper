@@ -245,7 +245,8 @@ label co_18_implantacao_avaliacao:
     $ energia_gastar(3, _("janela de madrugada"))
 
     $ cam25_sai()
-    $ cena_dia("segunda")
+    # Já é a semana seguinte, e a conta do celular para na 8: "segunda, semana 8" voltaria do sábado.
+    $ cena_dia(None)
     $ set_time(15, 0)
     $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde
@@ -404,7 +405,7 @@ label co_18_implantacao_avaliacao:
     call vo_recado_s8 from _co18_vo
 
     call fecha_semana() from _fecha_co_18_implantacao_avaliacao
-    "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
+    "{i}Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela.{/i}"
 
     return
 

@@ -9,8 +9,6 @@
 # A mentoria com o Jorge fica em mentoria.rpy. Descansar tem label por semana.
 
 label im_corporativo_abertura_7:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Quinta, duas da tarde. A RFC aprovada está presa no quadro da baia, com um visto vermelho no canto.{/i}"
     "{i}Tem novidade no mapa: a sala de servidores, no subsolo, abriu para os ensaios. A [NOME_CO_QUALIDADE] desceu para lá depois do almoço.{/i}"
     if energia_exaustao():

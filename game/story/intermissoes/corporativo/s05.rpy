@@ -9,8 +9,6 @@
 # Descansar tem label por semana (im_corporativo_s5_descansar_*).
 
 label im_corporativo_abertura_5:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, três da tarde. A RFC voltou da [NOME_CO_QUALIDADE] com dois comentários pequenos, e a baia inteira respira.{/i}"
     "{i}Tem novidade no mapa: a sala do CAB, no 15º andar. A [NOME_CO_QUALIDADE] passa a tarde lá.{/i}"
     if energia_exaustao():

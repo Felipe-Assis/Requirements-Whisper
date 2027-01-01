@@ -9,8 +9,6 @@
 # Descansar tem label por semana (im_corporativo_s6_descansar_*).
 
 label im_corporativo_abertura_6:
-    $ im_mostrar_local({"poi": im_local})
-    with dissolve
     "{i}Sexta, três da tarde. No quadro da equipe, a coluna Implementação está quase vazia. A próxima se chama Testes, e já tem cartão com o seu nome.{/i}"
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
