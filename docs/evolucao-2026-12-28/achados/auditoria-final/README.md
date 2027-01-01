@@ -133,3 +133,6 @@ Uma pasta que ainda não existe é de uma frente que não entregou relatório.
 | 01/01/2027 | Segunda visita e carga dos interiores: 253 de 254 vivos no lote 34; o restante estourou tempo com a máquina cheia | repetir na versão final em partes (`RW_PARTE`) |
 | 01/01/2027 | Lugares abertos: borda espelhada no Aterro com a câmera no extremo, rede do gol ondulando e barca sumindo com o movimento desligado | com `evo/abertos` |
 | 01/01/2027 | `evo_gestos::a_palmeira_passa_uma_vez` exige janela parada e reprova a vida nova do vidro | teste atualizado em `evo/abertos` |
+| 01/01/2027 | Medida dentro do vão da janela: 63 interiores com árvore atrás do vidro quase parada, fora da lista da auditoria (`pedidos/janelas-restantes.txt`) | entram nesta versão; grupo A em `evo/janelas`, grupo B em `evo/janelas-b` (`pedidos/janelas-3.txt`) |
+| 01/01/2027 | Largo da ladeira parado quando se chega pelo mapa | `evo/ar-ladeira`, com medição de todos os lugares visitáveis |
+| 01/01/2027 | `evo_lugar_chegada::letreiro_sozinho_na_tela` reprovou na praça com a máquina cheia (21 e 25 s contra 12 s) | repetição isolada no lote 45 |
