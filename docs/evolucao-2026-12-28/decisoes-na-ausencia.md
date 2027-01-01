@@ -65,3 +65,4 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Tintas da Joice recusadas na semana 7 | Na Saúde e na Startup não há segunda chance | A semana 8 dessas rotas não tem outra sexta livre, e voltar o relógio no epílogo era o erro corrigido. A resposta da Joice não promete outro convite |
 | Encontros ao ar livre com Rafa, Guto e Seu Ivo na praça, Bento e Nara no Aterro e Tomás na orla | acontecem até as 19h | as falas citam sombra, pombo ou pôr do sol; nenhuma muda |
 | Sala dos servidores no incidente do Corporativo | luz vermelha de pulso lento, numa sala vazia, sem sirene nem o prédio todo em vermelho | na história o alerta foi para um e-mail que ninguém abriu; piscada rápida também faz mal a quem é sensível a luz |
+| Força do pulso vermelho na sala dos servidores | 1,3 (entre a proposta, 1,0, e a forte, 1,6), ciclo de 2,8 s | em 1,0 a luz quase não aparecia atrás da caixa de fala; em 1,6 a sala inteira ficava vermelha |
