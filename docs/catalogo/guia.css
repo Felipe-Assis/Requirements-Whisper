@@ -272,6 +272,8 @@ dialog[open] { display: grid; }
   .barra { gap: 1rem; }
   .marca { font-size: 0; }
   .marca::before { content: "TRW"; font-size: 1.125rem; }
+  /* Em pé, a Joice fica na metade direita da arte. */
+  .capa > img { object-position: 88% 0; }
   .capa h1 { font-size: min(3rem, 12vw); }
   .mapa { aspect-ratio: 1; }
   .mapa li { width: calc(var(--l) * 1.7); margin-left: calc(var(--l) * -.85); }
