@@ -1001,3 +1001,7 @@ Pergunta: "posso publicar o jogo com as 11 músicas antigas? Você já me disse 
 > E um novo conjunto de screen shots atualizadas do jogo, idealmente expondo partes e mecanicas diferentes
 
 **Feito.** Oito capturas em `X:/Releases/Requirements-Whisper/pagina-itch/`: rua com escolhas, mapa, robô da Yasmin, Papo, teste no GranaGo, lâmpada, Frescobol e câmera.
+
+> Essa tela antiga com a mesa sem ninguem pode ser mantida a principio. A antiga com o notebookk e cafe na mesa e escrito apenas "Requirements Whisper" eh uma bem antiga e pode mudar ou ser substituia. A outra com Emilly e Joice sera trocada por uma apenas com a Joice
+
+**Decidido, entra na 2.0.2.** `main_menu_conceitual_2026.png` fica na tela de título. `main_menu_cidade_2026.png` (hoje só na abertura do guia visual) dá lugar a uma versão larga da capa com a Joice. `main_menu.png`, sem uso em nenhuma tela, sai do jogo.
