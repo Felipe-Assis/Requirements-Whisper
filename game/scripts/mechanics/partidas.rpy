@@ -209,7 +209,7 @@ screen load():
 
 screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
     default nome_pagina = PartidasNomePagina(salvando)
-    $ tam = menu_tam()
+    $ tam = menu_tam_toque()
     $ pagina = partidas_pagina_atual(salvando)
     $ automaticas = pagina == "auto"
     $ todas = partida_listar_automaticas() if automaticas else []
@@ -241,56 +241,32 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
     if alvo and renpy.can_load(alvo):
         key "save_delete" action [SetScreenVariable("escolhida", alvo), PartidaApagar(alvo)]
 
-    use menu_painel(titulo):
-        hbox:
-            spacing 8
-            textbutton _("Minhas partidas"):
-                style "painel_botao"
-                text_size tam
-                id "pagina_minhas"
-                selected not automaticas
-                action partidas_ir(salvando, "1")
-            if not salvando:
-                textbutton _("Rápidos e automáticos"):
-                    style "painel_botao"
-                    text_size tam
-                    id "pagina_automaticos"
-                    selected automaticas
-                    action partidas_ir(salvando, "auto")
-            null width 20
-            if automaticas:
-                for n in range(partes):
-                    use partidas_pagina(str(n + 1), n == parte, partidas_ir(salvando, "auto", n))
-            else:
-                # Quem tem partida além da página 9 vê sete por vez e as setas, no mesmo espaço dos nove números.
-                $ por_vez = 9 if ultima == 9 else 7
-                $ inicio = (int(pagina) - 1) // por_vez * por_vez
-                if inicio:
-                    textbutton "<" style "partida_pagina" id "paginas_anteriores" selected False action partidas_ir(salvando, str(inicio)) alt _("Páginas anteriores")
-                for n in range(inicio + 1, min(inicio + por_vez, ultima) + 1):
-                    use partidas_pagina(str(n), pagina == str(n), partidas_ir(salvando, str(n)))
-                if inicio + por_vez < ultima:
-                    textbutton ">" style "partida_pagina" id "paginas_seguintes" selected False action partidas_ir(salvando, str(inicio + por_vez + 1)) alt _("Páginas seguintes")
-                fixed:
-                    xysize (230, 60)
-                    order_reverse True
-                    button:
-                        style "painel_nome_pagina"
-                        id "pagina_nome"
-                        key_events True
-                        action nome_pagina.Toggle()
-                        alt _("Mudar o nome desta página")
-                        input:
-                            style "nb_dica"
-                            size (tam - 4)
-                            value nome_pagina
+    $ toque = renpy.variant("touch")
+    use menu_painel(titulo, abas=toque):
+        if toque:
+            use menu_cabecalho(titulo, abas=True):
+                hbox:
+                    xalign 0.5
+                    spacing 8
+                    use partidas_abas(salvando, automaticas)
+                    if not automaticas:
+                        use partidas_nome(nome_pagina)
+                    use partidas_sync(salvando)
+        else:
+            hbox:
+                spacing 8
+                use partidas_abas(salvando, automaticas)
+                null width 20
+                use partidas_numeros(salvando, automaticas, partes, parte, ultima, pagina)
+                if not automaticas:
+                    use partidas_nome(nome_pagina)
 
         hbox:
             spacing 30
             fixed:
                 xysize (760, 660)
                 vbox:
-                    spacing 8
+                    spacing (0 if toque else 8)
                     for i, slot in enumerate(slots):
                         use partida_cartao(i + 1, slot, slot == aberta, salvando)
                     if not slots:
@@ -309,20 +285,21 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
             xfill True
             hbox:
                 spacing 12
+                if toque:
+                    hbox:
+                        spacing 4
+                        use partidas_numeros(salvando, automaticas, partes, parte, ultima, pagina)
                 textbutton _("Apagar…"):
-                    style "painel_botao"
+                    style "menu_botao"
                     text_size tam
                     id "partida_apagar"
                     sensitive resumo is not None
                     action (PartidaApagar(aberta) if aberta else NullAction())
-                if config.has_sync:
-                    if salvando:
-                        textbutton _("Enviar ao Ren'Py Sync") style "painel_botao" text_size tam action UploadSync()
-                    else:
-                        textbutton _("Baixar do Ren'Py Sync") style "painel_botao" text_size tam action DownloadSync()
+                if not toque:
+                    use partidas_sync(salvando)
             if resumo and resumo["abre"] and not salvando:
                 textbutton _("Continuar esta partida"):
-                    style "painel_principal"
+                    style "partida_acao"
                     text_size tam
                     xalign 1.0
                     id "partida_continuar"
@@ -330,13 +307,92 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
                     action FileLoad(aberta, slot=True, newest=False)
             elif aberta and salvando:
                 textbutton _("Salvar neste lugar"):
-                    style "painel_principal"
+                    style "partida_acao"
                     text_size tam
                     xalign 1.0
                     id "partida_salvar"
                     # A ação do motor marcaria o espaço salvo por último.
                     selected False
                     action PartidaSalvar(aberta)
+
+screen partidas_abas(salvando, automaticas):
+    $ tam = menu_tam_toque()
+    textbutton _("Minhas partidas"):
+        style "partida_aba"
+        text_size tam
+        id "pagina_minhas"
+        selected not automaticas
+        action partidas_ir(salvando, "1")
+    if not salvando:
+        textbutton _("Rápidos e automáticos"):
+            style "partida_aba"
+            text_size tam
+            id "pagina_automaticos"
+            selected automaticas
+            action partidas_ir(salvando, "auto")
+
+screen partidas_sync(salvando):
+    $ tam = menu_tam_toque()
+    if config.has_sync:
+        if salvando:
+            textbutton _("Enviar ao Ren'Py Sync") style "partida_aba" text_size tam action UploadSync()
+        else:
+            textbutton _("Baixar do Ren'Py Sync") style "partida_aba" text_size tam action DownloadSync()
+
+screen partidas_numeros(salvando, automaticas, partes, parte, ultima, pagina):
+    if automaticas:
+        for n in range(partes):
+            use partidas_pagina(str(n + 1), n == parte, partidas_ir(salvando, "auto", n))
+    else:
+        # Quem tem partida além da página 9 vê sete por vez e as setas, no mesmo espaço dos nove números.
+        $ por_vez = 9 if ultima == 9 else 7
+        $ inicio = (int(pagina) - 1) // por_vez * por_vez
+        if inicio:
+            textbutton "<" style "partida_pagina" id "paginas_anteriores" selected False action partidas_ir(salvando, str(inicio)) alt _("Páginas anteriores")
+        for n in range(inicio + 1, min(inicio + por_vez, ultima) + 1):
+            use partidas_pagina(str(n), pagina == str(n), partidas_ir(salvando, str(n)))
+        if inicio + por_vez < ultima:
+            textbutton ">" style "partida_pagina" id "paginas_seguintes" selected False action partidas_ir(salvando, str(inicio + por_vez + 1)) alt _("Páginas seguintes")
+
+screen partidas_nome(nome_pagina):
+    $ tam = menu_tam_toque()
+    fixed:
+        xysize (230, 112 if renpy.variant("touch") else 60)
+        order_reverse True
+        button:
+            style "painel_nome_pagina"
+            id "pagina_nome"
+            key_events True
+            action nome_pagina.Toggle()
+            alt _("Mudar o nome desta página")
+            if renpy.variant("touch"):
+                xysize (230, 112)
+            input:
+                if renpy.variant("touch"):
+                    yalign 0.5
+                style "nb_dica"
+                size (31 if renpy.variant("touch") else tam - 4)
+                value nome_pagina
+
+style partida_aba is menu_botao
+style partida_aba_text is menu_botao_text
+
+style partida_aba:
+    variant "touch"
+    xmaximum 280
+
+style partida_acao is painel_principal
+style partida_acao_text is painel_principal_text
+
+style partida_acao:
+    variant "touch"
+    yminimum 112
+    xmaximum 425
+
+style partida_acao_text:
+    variant "touch"
+    yalign 0.5
+    text_align 0.5
 
 style painel_nome_pagina is painel_botao:
     padding (28, 15, 6, 15)
@@ -377,12 +433,24 @@ style partida_cartao is button:
     selected_foreground rw_marcas("#ffffff", marcado=True, x=10)
     selected_hover_foreground rw_marcas("#ffffff", foco=True, marcado=True, x=10)
 
+style partida_cartao:
+    variant "touch"
+    ysize 110
+
+style partida_pagina:
+    variant "touch"
+    xysize (112, 112)
+
+style partida_pagina_text:
+    variant "touch"
+    size 31
+
 style partida_cartao_vazio is partida_cartao:
     background pal_caixa("#101820", "#4a5662", 2)
 
 # Tocar escolhe e mostra a folha. Num espaço vazio, em Salvar, já salva: não há o que perder.
 screen partida_cartao(numero, slot, marcado, salvando):
-    $ tam = menu_tam()
+    $ tam = menu_tam_toque()
     $ r = partida_resumo(slot)
     button:
         id ("slot_" + str(numero))
@@ -404,7 +472,7 @@ screen partida_cartao(numero, slot, marcado, salvando):
                     yalign 0.5
                     spacing 4
                     text r["titulo"] style "nb_texto" size tam bold True
-                    text (" · ".join(x for x in (r["empresa"], r["data"] if r["contexto"] or not r["abre"] else "") if x) or r["origem"]) style "nb_dica" size (tam - 4) color "#dce5ea"
+                    text (" · ".join(x for x in (r["empresa"], r["data"] if r["contexto"] or not r["abre"] else "") if x) or r["origem"]) style "nb_dica" size (31 if renpy.variant("touch") else tam - 4) color "#dce5ea"
         else:
             style "partida_cartao_vazio"
             if salvando:
@@ -423,8 +491,8 @@ screen partida_danificada(largura, altura, tam):
         text "!" font gui.interface_text_font size tam bold True color "#ffcf99" align (0.5, 0.5) alt ""
 
 screen partida_folha(r):
-    $ tam = menu_tam()
-    $ maior = texto_maior_ativo()
+    $ tam = menu_tam_toque()
+    $ maior = texto_maior_ativo() or renpy.variant("touch")
     $ c = r["contexto"]
     # A foto atravessa a folha e perde um pouco em cima e embaixo; quem cede altura no Texto maior é ela.
     if r["abre"]:
@@ -441,15 +509,15 @@ screen partida_folha(r):
             add Solid("#b9b29d") ysize 2
             text (__("Assunto: {assunto}").format(assunto=c["assunto"])) style "nb_documento_texto" size tam
             if c["pendencia"]:
-                text _("Faltava fazer") style "nb_documento_meta" size (tam - 4)
+                text _("Faltava fazer") style "nb_documento_meta" size (31 if renpy.variant("touch") else tam - 4)
                 text c["pendencia"] style "nb_documento_texto" size tam bold True
             elif r["proximo"]:
-                text _("Vem agora") style "nb_documento_meta" size (tam - 4)
+                text _("Vem agora") style "nb_documento_meta" size (31 if renpy.variant("touch") else tam - 4)
                 text r["proximo"] style "nb_documento_texto" size tam bold True
-            text (r["origem"] + (": " + r["motivo"] if r["motivo"] else "") + ". " + r["data"]) style "nb_documento_meta" size (tam - 4)
+            text (r["origem"] + (": " + r["motivo"] if r["motivo"] else "") + ". " + r["data"]) style "nb_documento_meta" size (31 if renpy.variant("touch") else tam - 4)
         elif not r["abre"]:
             text _("O arquivo desta partida está danificado. Se quiser, apague para liberar o lugar.") style "nb_documento_texto" size tam
-            text (r["origem"] + ". " + r["data"]) style "nb_documento_meta" size (tam - 4)
+            text (r["origem"] + ". " + r["data"]) style "nb_documento_meta" size (31 if renpy.variant("touch") else tam - 4)
         else:
             if r["motivo"]:
                 text r["motivo"] style "nb_documento_texto" size tam bold True
