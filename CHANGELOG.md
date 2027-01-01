@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 14:53 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 9f1038586 | itch.io: macOS 2.0.0 (compilação 3025676) no ar. Os três downloads da página são 2.0.0.
 2027-01-01 14:51 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 9f1038586 | itch.io: Windows 2.0.0 (compilação 3025002) e Linux 2.0.0 (3025362) no ar; macOS 2.0.0 (3025676) enviado, em processamento no itch.io.
 2027-01-01 14:18 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 05dfd20eb, 9f1038586 | itch.io, canal web: 2.0.0 (compilação 3024764, 13:51) e 2.0.0-1 (compilação 3025318), que retoma o download quando a conexão cai. Windows, Linux e macOS 2.0.0 em envio desde 14:00.
 2027-01-01 10:59 -03 | Claude Code (coordenação) e frente quietos | Claude Opus 5.6 | — | b15e1367c, 814ed0e35 (evo/junta) | Luz nos dez lugares quietos e versão 2.0.0 juntas; bateria final iniciada sobre 814ed0e35
