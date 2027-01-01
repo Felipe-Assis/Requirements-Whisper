@@ -873,3 +873,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > muito cuidado para nao se perder e sempre mantenha arquivos separados q persistentem apos o termino de uma sessao para posterior conferencia dos achados
 
 **Fixado.** Os achados de cada frente ficam no Git, em arquivos separados, com índice e roteiro de retomada em [achados/auditoria-final](achados/auditoria-final/README.md).
+
+### Janelas (31/12, 22h10)
+
+> outro exemplo, o leve movimento de nuvens ou arvore atraves da janela, coisas bem sutis, luzes dos outros predios ou casas, acho q em parte ja tem mas é bom verificar
+
+**Fixado.** Toda janela do jogo é conferida: de dia, nuvem e árvore se mexem de leve; de noite, as luzes dos outros prédios e casas acendem e apagam de vez em quando. Bem sutil: quem olha percebe, quem lê não se distrai.
