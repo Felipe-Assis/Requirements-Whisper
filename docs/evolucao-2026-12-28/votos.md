@@ -886,3 +886,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Acredito que pode ter mais cenas com regressoes e coisas q se perderam na parte dos multi planos, paralax, reflexos, iluminacoes, efeitos, animacoes, transicoes, pequenos itens q se mexem onde convem, mar, vendo, folhas, passaros, nuvens, sol, arvores, luzes de predios na janela q mudam, filtros, iluminacoes,  2.5hd, etc. novamente, nao eh para refazer do zero, apenas corrigir onde convem e faz sentido.
 
 **Fixado.** O bondinho sobe e desce no Pão de Açúcar, onde ele aparece. Cada cena é comparada com a melhor versão que já teve: o que se perdeu volta, adaptado à versão atual, sem refazer nem tirar o que entrou depois.
+
+## Foto sem a caixa de diálogo, 01/01/2027
+
+> Eu ainda nao testei mas acredito que as fotos tiradas deveriam ser geradas sem a caixa de dialogo, nao? Ou isso eh apenas durante os testes?
+
+**Como ficou.** A câmera do jogo já tira a foto sem caixa, escolhas, relógio, mochila e sinais (`foto_capturar`, em `game/logic/fotos.rpy`). A caixa aparece nas capturas dos testes, que fotografam a tela inteira. O teste compara a foto com e sem sinal, mas não a presença da caixa: acrescentar essa conferência antes de publicar.
