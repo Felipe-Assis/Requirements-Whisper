@@ -1,0 +1,1553 @@
+1	{i}You introduce yourself and tell her you took her call the other day.{/i}
+2	I knew I recognized that voice! Well, have a seat. You're doing the typing today.
+3	Perfect timing. Friday afternoon. Have a seat. You're doing the typing today.
+4	Sure. Who's first?
+5	I'd rather just watch and take notes.
+6	You can stay right there, then. Just excuse the mess.
+7	Seu Ivo. He's a regular, but his record's still on paper. Put it in the system while I get the phone.
+8	{i}You step behind the desk and sit down. Three people are waiting.{/i}
+9	Good afternoon! I'm here to schedule a follow-up with the doctor. I brought my clinic card.
+10	My CPF? I left it at home in my other wallet. Can we do this without it?
+11	Jot it down on paper and schedule the follow-up.
+12	{i}You write his name on a scrap of paper and put the follow-up on the calendar.{/i}
+13	Thanks so much. I'll wait over there a bit. The next bus isn't for another half hour.
+14	Enter a random CPF.
+15	{i}You consider putting in a random number and reach for the keyboard.{/i}
+16	Wait, you know my CPF? Even I don't know it!
+17	Ask him to come back with his CPF.
+18	All right. It's two buses to get home... but I'll come back another day.
+19	{i}He adjusts his cap and slowly heads out.{/i}
+20	{i}A woman asks where triage is. You get up to show her the door. By the time you get back, the line's twice as long.{/i}
+21	I'm back! How'd it go?
+22	{i}You tell Sônia what you almost did.{/i}
+23	Good thing you didn't save it. With a made-up number, nobody could find his registration tomorrow. Oh no... the record's gone!
+24	I'm back! Where's Seu Ivo? He lives so far away! Oh no... the record's gone!
+25	{i}She runs to the door and comes back laughing, Seu Ivo on her arm.{/i}
+26	I'm back! Paper's perfect. That's what I do. Oh no... the record's gone!
+27	See? That's what I called about. You get up and it's gone.
+28	See? That's how it goes. You get up and it's gone.
+29	Here's what you do. Put his name on a slip of paper, write ‘register later’ and clip it to the monitor with the other two.
+30	{i}You clip the note in place. Now there are three around the screen. One's gone yellow.{/i}
+31	{i}On your way out, you spot [NOME_DEVELOPER_REQUIREMENTS] waiting by the chairs, her laptop open on her arm. She crossed the square to hear how it went.{/i}
+32	So, did you survive? I recreated their form here. Show me where you got stuck.
+33	Where did the form trip you up? Tap the spot.
+34	The note on the monitor reads ‘Registration pending. Missing CPF.’
+35	The record wouldn't save without a CPF.
+36	So having to enter a CPF stopped you cold. How would you describe what the system needs to let you do here?
+37	I stepped away from the desk, the session timed out and the record disappeared.
+38	The record was gone by the time you got back, right? Write down what the system needs to do then.
+39	Three registrations ended up on slips of paper on the monitor.
+40	Oh, the notes on the monitor! What did you need to see on the screen so you could do without them? Write that down.
+41	What I saw at the front desk
+42	Outpatient clinic, Friday of Week 2
+43	Remove the CPF field from the form.
+44	That works today. What about tomorrow, when the clinic needs that number to look someone up?
+45	There, that's a requirement. And you know where it came from, right? Seu Ivo left his CPF in his other wallet.
+46	Exactly! What you wrote is a requirement. If anyone asks where it came from, just tell them how you lost the record.
+47	Keep the session open all day.
+48	Then nobody loses a record. Does anyone who walks by the desk get to read the last patient's record, too?
+49	Turn away anyone without ID.
+50	No more paper. And anyone who forgot their ID goes home without a follow-up. Is that what the doctors want?
+51	See? You went to find out what those notes on the monitor were for and wound up writing a requirement.
+52	What the system needs to do
+53	{i}Here's how it reads in your notebook.{/i}
+54	We still need to check with the doctors. But that's already a lot better than ‘easier registration.’
+55	{i}[NOME_DEVELOPER_REQUIREMENTS] writes in a little green notebook. Almost everything in it is in quotes.{/i}
+56	Why keep the sad part, too?
+57	Because it changes what comes first. Everyone keeps pushing ‘instability’ to the bottom of the list. Nobody has the heart to put off ‘I lost everything again.’
+58	Doesn't it take forever to copy all that down?
+59	I write it down the way they said it. I can summarize later.
+60	{i}She tears a blank page out of her notebook and hands it to you. Across the top, in her handwriting, are the words ‘What users say.’{/i}
+61	{i}She laughs at the look on your face.{/i}
+62	How did you get a requirement out of that?
+63	Do you miss working in support?
+64	{i}[NOME_DEVELOPER_REQUIREMENTS] just got off a call. She takes a deep breath before looking over at you.{/i}
+65	But don't they get upset anyway?
+66	What if they want everything?
+67	I ask them what comes first, write it all down and draw the line at what we can do. Usually, once they see the list they just made, we're on the same page.
+68	Can I show you an idea? Promise you won't laugh.
+69	{i}On his phone is a sketch with arrows, boxes and the word RELAPSE in huge letters in the middle.{/i}
+70	Where does all that data come from?
+71	Would patients go for something like that?
+72	{i}His denim jacket hangs open over an ochre T-shirt. [NOME_DEVELOPER_AI] pulls up a chair to show you the test he ran.{/i}
+73	What was missing from the sentence?
+74	So you gave up on AI?
+75	What did her team do differently?
+76	Wait, shouldn't it count more if it works better?
+77	They were rehearsing their presentation while we ran the code one more time to see if it worked.
+78	{i}You decide to take that as a compliment.{/i}
+79	Okay, but what's risotto got to do with code?
+80	I've never had the patience to cook.
+81	{i}Wearing a teal cardigan over a light shirt, [NOME_DEVELOPER_CODING] sets his mug down.{/i}
+82	What changed after that?
+83	Did you get nervous about deploying?
+84	Ever since then, all I make on Friday nights is risotto.
+85	What do you do differently now?
+86	That must've been hard on you, huh?
+87	How do you decide now?
+88	Do you still second-guess yourself?
+89	{i}Today [NOME_DEVELOPER_MANAGEMENT] has traded his striped T-shirt for a green shirt with a pocket. He's still got his clipboard.{/i}
+90	{i}[NOME_DEVELOPER_MANAGEMENT] shows you the team board on his phone. Everyone has a row. There are never more than two cards in the ‘In progress’ column.{/i}
+91	Doesn't that slow the team down?
+92	What if something urgent comes up?
+93	I used to look at the board and see everyone working, and we didn't have a single thing ready to ship.
+94	{i}[NOME_DEVELOPER_MANAGEMENT] puts his phone away with a sigh. An email with three exclamation points was still on the screen.{/i}
+95	I'm the one who answers those emails. Part of my job is to sort things out with the board before they start leaning on you, too.
+96	What do you tell them?
+97	Who looks out for you?
+98	I can still negotiate a tight deadline with them. But if you burn out, I don't know how to fix that.
+99	I noticed something early on. When a student was in a hurry, they'd skip a step in the math, and that's where they'd get stuck.
+100	Why did you leave teaching for software?
+101	Do you still think like a teacher?
+102	{i}[NOME_DEVELOPER_QUALITY] walks in wearing a terracotta cardigan over a light blouse, her usual notebook tucked under her arm.{/i}
+103	And I still hold the record. Wanna hear it?
+104	{i}She doesn't wait for an answer.{/i}
+105	Two years! How did nobody notice?
+106	How'd you find it?
+107	What do you do that early on?
+108	Didn't people think that was weird?
+109	Now I'd rather ask up front, while there's still time to change things.
+110	{i}[NOME_DEVELOPER_PROJECT] draws on a paper napkin. Two boxes, a line between them, a dash and a three-pronged fork at the end.{/i}
+111	{i}He turns the napkin toward you and waits.{/i}
+112	What's that fork?
+113	Why just two boxes?
+114	{i}He adds a third box, ‘Scale,’ linked to ‘Visit.’ He looks at you again.{/i}
+115	{i}You think for a moment and say the doctor can use more than one in a single visit. He draws another fork.{/i}
+116	Right. Keep the napkin.
+117	{i}[NOME_DEVELOPER_PROJECT] unbuttons his navy blazer and shows you a note on his phone.{/i}
+118	Say you'd replace it with the new value.
+119	Say you'd keep both.
+120	{i}He turns back to the screen. For [NOME_DEVELOPER_PROJECT], that was a long conversation.{/i}
+121	{i}[NOME_DEVELOPER_PROJECT] pulls a folding chessboard out of his pocket, a game halfway through.{/i}
+122	Do you play a lot?
+123	Whose turn is it?
+124	Look. If I move one piece, that changes what I can do with the others. That's why I take so long.
+125	Some people think I'm shy. Sometimes I'm just wondering if it's worth all that trouble.
+126	{i}He moves a bishop, writes the move on a slip of paper and smiles for the first time.{/i}
+127	{i}[NOME_DEVELOPER_SECURITY] speaks slowly, as if weighing every word.{/i}
+128	And we never found out how they got in.
+129	What should you have done?
+130	Did they break in again?
+131	In our rush to clean up the server, we deleted the very thing we needed to investigate.
+132	{i}His many-pocketed vest hangs open over a gray T-shirt. [NOME_DEVELOPER_SECURITY] gets out his phone to show you a picture.{/i}
+133	{i}[NOME_DEVELOPER_SECURITY] shows you a photo on his phone of a little bonsai with tiny scissors beside it. It sits on his desk upstairs.{/i}
+134	I trim a branch or two every week. If I forget for a month, it grows crooked and stays that way.
+135	Is that anything like your job?
+136	Don't you feel bad cutting it?
+137	If we don't review access regularly, pretty soon people can get into places they shouldn't.
+138	What did people say when you called?
+139	Did the company change anything after that?
+140	How do you come up with test cases on a run?
+141	Wouldn't you rather sleep in?
+142	How did you get it back?
+143	Did you get in trouble?
+144	{i}In an open hoodie and jeans, [NOME_DEVELOPER_TEST] already has his phone out, ready to dream up another test.{/i}
+145	Would anyone actually do that?
+146	Aren't you just looking for trouble?
+147	Did he know that's why you became a doctor?
+148	What made that nurse so special?
+149	{i}[NOME_DOUTORA_2] cradles a huge mug of coffee in both hands.{/i}
+150	How do you remember now?
+151	Is that why you asked for notifications?
+152	{i}Between appointments, [NOME_DOUTORA_2] goes over the on-screen notices with you. She's in a light blue shirt, her lab coat off.{/i}
+153	How did he manage?
+154	What would you like to see instead of red?
+155	{i}You brew a pot of coffee in the glass carafe and sit on the stool by the window.{/i}
+156	{i}The kitchen's packed with people coming back from lunch. You find a corner and wait for the crowd to thin out.{/i}
+157	{i}The sound of the coffee maker, the smell of fresh grounds, light slanting in. For a few minutes, nobody needs anything from you.{/i}
+158	{i}You almost nod off on the stool. Someone sets a cup beside you without a word.{/i}
+159	{i}You cross the street and pick a bench in the shade of a royal palm.{/i}
+160	{i}The square's full of people from campus with lunch boxes on their laps. Somehow, your bench is still free.{/i}
+161	{i}A breeze blows in from the bay. A kiskadee calls from the branch overhead, insistent, like you owe it something.{/i}
+162	{i}You close your eyes for ten minutes and wake up to your phone buzzing in your pocket. Just the team sharing memes in the group chat.{/i}
+163	{i}You walk back slowly, in no hurry to get there.{/i}
+164	{i}You cross the palm-lined square to the Institute. [NOME_DOUTORA_2] waits at the clinic entrance, already in her lab coat, a clipboard under her arm.{/i}
+165	You actually came! I thought you computer folks were allergic to clinics. (laughs)
+166	Remember what I told you in the interview? Come see if we can really do all that with a patient in the room.
+167	{i}The patient is new to the program, a man of about forty with a crumpled pack of cigarettes in his shirt pocket. He looks at you, shrugs and says you can stay.{/i}
+168	{i}Screening is on paper. First up is the Fagerström test. How soon after waking does he have his first cigarette? Does he smoke even when he's sick? How many a day?{/i}
+169	{i}He gives an awkward laugh. She writes it down without comment and moves on to the HAD scale. Fourteen questions about anxiety and depression, four answers each.{/i}
+170	{i}The first few go quickly. At number eight, ‘I'm slow to think and get things done,’ he stops, looks out the window and says he'd rather skip it.{/i}
+171	{i}At number ten, ‘I've lost interest in taking care of my appearance,’ he doesn't even finish reading. He just shakes his head.{/i}
+172	{i}[NOME_DOUTORA_2] doesn't push. She writes ‘incomplete’ in the margin with a little arrow and carries on as if nothing happened.{/i}
+173	{i}Twenty minutes later, the patient leaves with a brochure and a follow-up appointment. The room goes quiet.{/i}
+174	Did you catch the two he skipped?
+175	{i}You say you did, and that you thought she'd press him for an answer.{/i}
+176	{i}You make a note on your laptop, leaving out his name. ‘2 HAD questions blank. Mark as incomplete. A low score is something else.’{/i}
+177	{i}In the interview, the doctor never mentioned those little pauses or how she moves on when someone skips a question. Maybe she's done it so often she barely notices.{/i}
+178	{i}It's Seu Ivo from the front desk, his team cap in hand. He recognizes you from the doorway and comes right over to shake your hand.{/i}
+179	{i}Seu Ivo is in his early seventies, team cap in hand, looking like he knows everyone in the hall. He shakes your hand before you can introduce yourself.{/i}
+180	Oh, we've met, doctor! I brought my CPF today, see? Pull up a chair. It's a long story! (laughs)
+181	{i}It's his third follow-up. [NOME_DOUTORA_2] opens his folder and spreads three forms across the desk, one from his first visit and one from each of his two follow-ups.{/i}
+182	{i}She runs a finger along the cigarettes-per-day line on each one. Twenty. Eight. Three. Then she looks up.{/i}
+183	And now, Seu Ivo?
+184	{i}Silence. You brace for a lecture. It never comes.{/i}
+185	{i}She asks how much he wants to quit today. Guilt doesn't come up. She notes his stage of motivation on a new form and flips back and forth to compare it with the other three.{/i}
+186	Last time you said I was almost there.
+187	You were, Seu Ivo. You got down to just three a day, remember? You've done it once already.
+188	{i}Seu Ivo leaves with a follow-up in two weeks and a joke about his team.{/i}
+189	{i}You tell her she spent almost as much time looking for numbers as she did talking to him.{/i}
+190	{i}You ask if a graph showing how much he smoked over time would help.{/i}
+191	{i}You note the difference between the request, ‘a graph,’ and the need, ‘see what's changed since the last follow-up.’{/i}
+192	{i}You remember the alert she wanted the app to send when someone missed a follow-up. Now that request has a face, and a team cap.{/i}
+193	{i}You start at the front desk. Behind the counter, Sônia answers the phone, checks a card and registers a new patient, all at once.{/i}
+194	{i}[NOME_DOUTORA_2] speaks softly so she won't interrupt. The front desk needs the schedule and registration details. Name, contact info, time. No medical history.{/i}
+195	{i}Next, the nurses' room. A scale, a blood pressure monitor and a sheet where the nursing tech records weight, blood pressure and carbon monoxide levels from a breath test.{/i}
+196	{i}The nursing staff needs vital signs and the patient's identity. What the patient tells the doctor stays in the exam room.{/i}
+197	{i}In the doctors' office are the folders with each patient's full history. Smoking, other substances, scales, medications, everything they shared behind closed doors.{/i}
+198	{i}You make four columns on your laptop for the front desk, nursing staff, doctors and researchers. Under each, you list what they need to see to do their jobs. Nothing more.{/i}
+199	{i}On the way back, you pass the front desk again. Sônia's at the computer with this week's schedule open.{/i}
+200	{i}In the top corner of the screen, you see who's signed in. It's [NOME_DOUTORA_2].{/i}
+201	{i}You gently ask why she's signed in as the doctor.{/i}
+202	Oh, my profile won't let me open the schedule.
+203	I know, I know.
+204	{i}She blushes and pulls you back into the hall.{/i}
+205	{i}You think about what that means. Everything the front desk does is logged under the doctor's name. And with her password, the front desk can see a patient's entire history.{/i}
+206	{i}You write down why they shared the password, leaving out names and blame. The front desk profile couldn't open the schedule, so they started using the doctor's, which gives access to the full medical history. There's a missing requirement here.{/i}
+207	{i}You say yes and explain that the idea is to give the front desk what it needs so nobody has to borrow a password again.{/i}
+208	{i}Before you leave, you stop by the desk again. Sônia looks up from the schedule.{/i}
+209	{i}She comes around the counter to talk to you.{/i}
+210	{i}The next patient says you can stay as long as his name doesn't show up anywhere. You open the stopwatch on your phone and make two columns on your laptop. Eyes on patient, eyes on screen.{/i}
+211	{i}One minute in. She says hello, asks about his week, laughs at something. Patient column.{/i}
+212	{i}Three minutes in. She turns to the computer to open his record. Three clicks, a slow screen, an expired password. Screen column.{/i}
+213	{i}Six minutes in. The patient says he hasn't been sleeping well. She listens as she types, her back to him.{/i}
+214	{i}Nine minutes in. The system asks for a required field that has nothing to do with the conversation. She goes back two screens to find it.{/i}
+215	{i}Thirteen minutes in. Prescription, instructions, follow-up scheduled. She turns back to him, and the conversation finally picks up, right at the end.{/i}
+216	{i}Fifteen minutes in. The door closes. You add up the columns.{/i}
+217	{i}You show her the numbers. Six of those fifteen minutes went to looking at the screen and typing. Almost half the visit with her back to the patient.{/i}
+218	Six...
+219	{i}You also show her what happened nine minutes in, that unrelated required field. She gives a dry laugh.{/i}
+220	Notice how I barely ask him anything when I'm typing? He starts going quiet, too.
+221	If I've got my back to him staring at the screen, I might miss that he's thinking of giving up. Sometimes I can see it on a person's face.
+222	{i}You note how much time the doctor spent on the screen. Until now, all you could say was that registration seemed slow. Now you can time it again later and compare it to six minutes out of a fifteen-minute visit.{/i}
+223	{i}You remember the three minutes to log a follow-up with no changes. You still need to time that part on its own.{/i}
+224	{i}You write down, ‘Task timed before the change. Time it the same way afterward, with the same doctor and the same kind of visit.’{/i}
+225	{i}There's a tablet in the waiting room running the new HAD scale, the same version that went live. [NOME_DEVELOPER_TEST] set everything up this morning.{/i}
+226	{i}There's a tablet in the waiting room with the clickable HAD scale prototype [NOME_DEVELOPER_TEST] built. He set it all up this morning and left a note. ‘Go ahead and break it.’{/i}
+227	{i}You agree. It's harder than it sounds.{/i}
+228	{i}Dona Célia sits down, adjusts her glasses and holds the tablet in both hands, well away from her face.{/i}
+229	{i}She taps an answer. Nothing seems to happen. She looks for a button to move on, brings the tablet closer, then holds it out again.{/i}
+230	{i}You bite your tongue. The ‘Next’ button is at the bottom. She has to scroll to see it. You jot down, ‘Couldn't find Next. Small print.’{/i}
+231	{i}Almost a minute later, she scrolls by accident and the button appears.{/i}
+232	{i}She picks up speed after that. At the question about taking an interest in her appearance, she stops.{/i}
+233	I'm not answering that one. Skip it.
+234	{i}She taps ‘Next’ without picking an answer. At the end, there's no error and the screen doesn't turn red. Just one message. ‘2 questions left unanswered. You can go back or save and continue later.’{/i}
+235	{i}She smiles, goes back to a question she skipped by mistake, answers it and saves the rest for her appointment.{/i}
+236	If I can do it, anyone can.
+237	{i}When she goes in for her appointment, you show [NOME_DOUTORA_2] your notes on where she got stuck, how long it took and what she said out loud.{/i}
+238	{i}You jot down both suggestions for [NOME_DEVELOPER_TEST] and how long it took her to find the button. She understood the task and thought out loud. You noted where she got stuck and came this close to pointing out Next.{/i}
+239	{i}You run into [NOME_SAUDE_NPC_IVO] again in the waiting room. Different shirt, same team cap folded between his hands. His appointment's over. He's waiting for his ride.{/i}
+240	{i}He laughs and points to the closed notebook in your lap.{/i}
+241	Because one visit doesn't erase the others.
+242	What are you tired of repeating?
+243	{i}You explain that your notes leave out names and personal stories. What you kept was the problem of having to hunt through several forms for information.{/i}
+244	You can put that notebook away. From the look of you, you need that bus more than I do.
+245	{i}You say goodbye without asking about his treatment.{/i}
+246	{i}[NOME_SAUDE_NPC_CELIA] recognizes you in the waiting room. Different blouse, same glasses, same careful grip on the tablet.{/i}
+247	{i}You open the same demo with made-up data. This isn't an appointment. There are no personal answers to save.{/i}
+248	{i}She scrolls down and finds the control. You keep your hands away from the screen.{/i}
+249	What would someone opening this for the first time need to see?
+250	Did knowing where to go help with the small print?
+251	{i}You make two separate notes. She remembered where to go. The version she saw still has the same controls. Using it a second time doesn't prove the interface is any clearer to a newcomer.{/i}
+252	Next time I'll be asking about that bigger print. Nicely, but I'll ask.
+253	{i}She hands back the tablet. You save your observation without claiming an improvement nobody's demonstrated.{/i}
+254	On the map, your energy's next to the clock. Helping someone uses a little. Rest to get it back.
+255	{i}In the meeting room, [NOME_DEVELOPER_MANAGEMENT] pulls up the team wiki on the projector.{/i}
+256	{i}You write a short sentence and an example for each term. Wherever you're unsure, you jot down a question for the interview.{/i}
+257	{i}You copy the glossary to your laptop to take with you next week.{/i}
+258	{i}It's late afternoon on interview day. On your way out of the Institute, [NOME_DOUTORA_2] mentioned the clinic stays open into the early evening if you want to see the routine up close.{/i}
+259	{i}Across the square, the Institute lights up on the map for the first time.{/i}
+260	{i}The interview took more out of you than you thought. You'll get less done this afternoon.{/i}
+261	{i}[NOME_DEVELOPER_CODING] is surrounded by terminal windows. On the middle screen is the nearly empty ByeByeFumo repository on GitLab.{/i}
+262	{i}You spend a few minutes reading the files in the repository, then start writing, feeling fairly confident.{/i}
+263	{i}‘Install the dependencies and run the project.’{/i}
+264	Hmm.
+265	Try running the project from scratch using only what you wrote.
+266	{i}You open an empty folder and get stuck on step one. Which dependencies? Installed where?{/i}
+267	Ask [NOME_DEVELOPER_CODING] to run it from scratch while you write down each step.
+268	{i}He deletes the folder, clones everything again and takes it slow. You write down every step, even the ones that seem obvious.{/i}
+269	See that? I copied the config file without even thinking. If we don't write that down, how's anyone else supposed to know?
+270	{i}You rewrite the section as a numbered list.{/i}
+271	{i}1. Clone the repository. 2. In the project folder, copy .env.exemplo to .env. 3. Run docker compose up. 4. Open localhost on port 8080 in your browser.{/i}
+272	{i}You add, ‘Expected result: the ByeByeFumo login screen. If you get a port in use error, close the other program using port 8080.’{/i}
+273	{i}You look over the finished section and think back to today's interview. ‘Easier registration’ didn't say what to check, either.{/i}
+274	Know where else I ask for that? In requirements and even commit messages. If the person reading it can't verify it, I'm not calling it done.
+275	Kidding. Half of it's mine.
+276	{i}You sit in the back of the meeting room with the reading on use cases. There's one empty corner left on the whiteboard.{/i}
+277	{i}[NOME_DEVELOPER_PROJECT] gets up, grabs a marker and draws a straight line with an arrow at the end. Then two branches.{/i}
+278	{i}He points to the first branch. It rejoins the line before the arrow.{/i}
+279	{i}The second branch ends in an X.{/i}
+280	{i}You read the rest with the drawing in mind. The first branch is an alternate flow, the second an exception. Both go in the use case, along with the step where each starts.{/i}
+281	You can keep the drawing. I'll erase it tomorrow.
+282	{i}You snap a picture of the board and sum it all up on your laptop.{/i}
+283	{i}The clinic waiting room has blue chairs, a water fountain and a TV on mute. You sit near the front desk with your notebook in your lap.{/i}
+284	{i}Behind the counter, Sônia, the receptionist, holds the phone against her shoulder and types with both hands.{/i}
+285	{i}The system thinks it over for almost a minute. She takes the chance to hand a number to someone who just walked in.{/i}
+286	{i}An older man approaches the desk a little hesitantly, a pharmacy bag in hand.{/i}
+287	Patient
+288	{i}Sônia looks at the line, then at him. She takes a scrap of paper and prints his name in block letters.{/i}
+289	{i}She writes ‘register later’ under his name and clips the note to the edge of the monitor.{/i}
+290	{i}You count three notes like that around the screen already. One's gone yellow.{/i}
+291	[NOME_SAUDE_NPC_RECEPCAO], what happens to those notes later?
+292	Just watch and take notes.
+293	{i}You write it down without interrupting. Sônia unclips the oldest note, looks at it, sighs and clips it back in the same spot.{/i}
+294	{i}[NOME_DOUTORA_2] walks past the desk with a folder under her arm and spots you.{/i}
+295	{i}You remember [NOME_DOUTORA_1] talking about duplicate patients in the interview. Now you know how it happens.{/i}
+296	{i}In your notebook you write, ‘Patient without ID. Front desk writes it down on paper and leaves registration for later. Three notes on the monitor.’ No names.{/i}
+297	{i}Nobody mentioned those notes in the interview. You only see them if you stick around and watch.{/i}
+298	Did you find out who changed it?
+299	What would've helped that day?
+300	{i}You write down, ‘Change log with old value, new value, date and source.’ She reads your note and nods.{/i}
+301	{i}Friday. The spec got reviewed last night, so this afternoon's a little lighter.{/i}
+302	{i}[NOME_DEVELOPER_MANAGEMENT] projects the Trello board onto the wall. There's one huge card in ‘To do.’ It says ‘Build registration.’{/i}
+303	The spec looks good. Now I need to turn this into work we can fit into a week. Can you help?
+304	A week?
+305	Hard to tell the way it is now.
+306	{i}You open the use case alongside it and realize it's already broken down. You just need to get it on the board.{/i}
+307	{i}You suggest a card for each flow. The main one for patients with ID, an alternate for those who show up without a CPF, and an exception if the connection drops halfway through the form.{/i}
+308	{i}You suggest a card for each flow. The main one for new patients, an alternate that reuses returning patients' info, and an exception if the connection drops halfway through the form.{/i}
+309	And the one about patients without a CPF came from your day at the front desk, right? You can tell. It's written just the way it happens.
+310	What about UC5?
+311	{i}You split the HAD scale into three cards. Ask the questions, calculate anxiety and depression scores, and save an incomplete scale to finish later.{/i}
+312	{i}On each card, you paste the acceptance criterion from the spec. [NOME_DEVELOPER_MANAGEMENT] reads them out softly, one by one.{/i}
+313	See the difference? All I knew before was that we had this huge registration feature to build. These cards give us something we can work with.
+314	If nobody can finish a card in a week, it's still too big. All I've done then is write down a worry and give it a fancy name.
+315	Next week we'll estimate these cards with the whole team. Just watch. Everyone's gonna come up with a different number!
+316	{i}[NOME_DEVELOPER_REQUIREMENTS] asks to see the message [NOME_DEVELOPER_PROJECT] sent you the day you worked on use cases. You show her on your phone.{/i}
+317	{i}You read about cohesion and coupling. A cohesive module does one thing. Low coupling means changing one module doesn't force you to change the others.{/i}
+318	{i}You explain that the HAD calculation adds up points and returns two scores. It doesn't need to know which table stores the answer.{/i}
+319	{i}If the database changes someday, the calculation stays the same. You can even test it with just the answers, no database at all.{/i}
+320	Write it the way you explained it to me, with the scales. That was better than the book.
+321	{i}You sum it all up on your laptop, working in the HAD example.{/i}
+322	{i}[NOME_DOUTORA_2] meets you at the exam room door in the old wing of the Institute.{/i}
+323	{i}You take a seat by the bookcase. From there you can see the screen at an angle.{/i}
+324	{i}The visit begins. The doctor asks questions, listens and types fast. Cigarettes per day, how long he's smoked, how many quit attempts.{/i}
+325	{i}She fills out the whole form without saving. You count fifteen minutes and over twenty fields.{/i}
+326	{i}On the hallway ceiling, the router for the old wing blinks. Blinks again. Goes dark.{/i}
+327	{i}The page reloads on its own. The form comes back blank.{/i}
+328	{i}[NOME_DOUTORA_2] freezes for a second, hands still on the keyboard. She takes a deep breath.{/i}
+329	{i}She asks the questions again. The patient gives shorter answers, watching the clock. Some answers change the second time around.{/i}
+330	Note which answers changed.
+331	{i}You note that the second time around, cigarettes per day dropped from twenty to fifteen. In a hurry? Embarrassed? It's the second answer that stays in the system.{/i}
+332	Note how long it took to redo the form.
+333	{i}You time it. Eleven minutes to redo what took fifteen. With a full waiting room.{/i}
+334	{i}Once the patient leaves, she shuts the door and leans against it.{/i}
+335	See? You lost a record at the front desk. I lose one here and the patient has to tell me everything all over again.
+336	{i}In your notebook you write, ‘Patient A, follow-up. Connection dropped 15 minutes in. Form lost and filled out again while the patient waited.’{/i}
+337	{i}She leans in to read.{/i}
+338	{i}Friday. Monday's architecture meeting went so well that [NOME_DEVELOPER_MANAGEMENT] gave everyone an extended lunch until 3 pm.{/i}
+339	{i}It's been a tough week since Monday's meeting. You can still feel it in your bones.{/i}
+340	{i}[NOME_DEVELOPER_SECURITY] eats at his desk. Lunch box open, fork from home and, beside the monitor, the same old bonsai.{/i}
+341	{i}You ask how his day's going.{/i}
+342	The usual. Logs, coffee, more logs.
+343	{i}His phone buzzes on the desk. He flips it facedown fast, but not quite fast enough.{/i}
+344	{i}You catch the message. ‘Happy birthday, son. Coming over for dinner?’{/i}
+345	In the new system, whenever someone opens a patient's history, we'll log who opened it, when and whose record it was. I can't do an audit without that.
+346	{i}He speaks slowly, as always, and doesn't look at his phone again.{/i}
+347	{i}You decide to let the message go. If he wanted to tell you, he would've.{/i}
+348	{i}In the doctors' office, [NOME_DOUTORA_1] sorts through a stack of printed spreadsheets, uncapped highlighter in hand.{/i}
+349	{i}Between appointments, [NOME_DOUTORA_1] wears a brown cardigan over a light shirt. Today's conversation is about that stack of reports.{/i}
+350	I've heard plenty of vendors say yes. Then I'd ask when they'd deliver and nobody would give me a date. The last system arrived a year later, missing half of what they'd promised.
+351	What are those numbers for?
+352	Copying all that by hand must take forever.
+353	That's why I asked for the integration. It might sound like a luxury, but every minute I spend copying numbers is a minute I'm not seeing patients.
+354	{i}The use case cards are lined up on the board awaiting estimates. [NOME_DEVELOPER_MANAGEMENT] and [NOME_DEVELOPER_PROJECT] are looking at the same card. Autosave for patient history.{/i}
+355	{i}You pull up an article on planning poker on your laptop. Everyone reveals their estimate at once, without seeing anyone else's first. Big gaps spark discussion.{/i}
+356	{i}The number wasn't the point. The gap between 3 and 8 exposed a risk only one of them had seen.{/i}
+357	{i}In the cafeteria, [NOME_DEVELOPER_TEST] pushes his tray aside and unfolds a napkin on the table like a map.{/i}
+358	{i}You explain that there are two subscales, anxiety and depression, with seven questions each. Each answer is worth 0 to 3 points, so each subscale runs from 0 to 21.{/i}
+359	{i}Then the ranges. 0 to 7 is normal, 8 to 10 is a possible case and 11 to 21 is a probable case.{/i}
+360	{i}You borrow his pen and mark the boundaries between ranges on the napkin. 7 and 8, 10 and 11. Then the endpoints, 0 and 21.{/i}
+361	Exactly! The edges are where I find the most bugs. Someone writes ‘less than 7’ when they meant ‘up to 7,’ and 7 ends up in the wrong range.
+362	{i}You round out the list with a score of 22, a negative number and a missing answer.{/i}
+363	{i}Count it as zero and the score comes out too low. A patient with anxiety could show up as normal.{/i}
+364	If an answer's missing, the system has to say the scale's incomplete. We can't just make up what the patient would've said!
+365	{i}By the time you run out of napkin, it's covered in two columns of test cases, a bean stain and three arrows only the two of you understand.{/i}
+366	{i}You cross the square to the Institute. [NOME_DOUTORA_1] has one last patient before lunch. With his permission, you sit in a corner of the room.{/i}
+367	{i}She administers the HAD scale in the old system. At the same time, she marks each answer on a paper form beside the keyboard.{/i}
+368	{i}Question, answer, click, pen stroke. Question, answer, click, pen stroke.{/i}
+369	{i}The patient steps out to pick up a test result at the front desk. You quietly ask why she does everything twice.{/i}
+370	{i}The patient returns and she picks up where she left off.{/i}
+371	{i}At question ten, an X appears over the network icon in the corner of the screen. The page reloads.{/i}
+372	{i}The form comes back blank.{/i}
+373	There. See?
+374	{i}She doesn't miss a beat. She pulls the paper closer, checks that everything's there and finishes the last few questions in pen.{/i}
+375	At least I didn't have to ask him everything all over again.
+376	{i}After the visit, she tucks the form into an already bulging folder.{/i}
+377	{i}You jot it down without a name. Patient C, HAD scale. Network dropped at question 10. System lost it, paper saved it. The cost? Typing it all over again tonight.{/i}
+378	{i}That's twice now, with two different doctors. Both times, a dropped connection was all it took for the form to come back blank.{/i}
+379	{i}You look again at the paper next to the keyboard. When the network goes down, that's all she can count on.{/i}
+380	{i}It's been a productive afternoon of studying. There's still some time left in the workday and nobody's asking you for anything.{/i}
+381	{i}It's been a week of schedules, risks and deadlines. If you need a break, coffee and the square are right there.{/i}
+382	{i}You open the monitoring dashboard together. Memory usage creeps up all day, then drops off a cliff in the middle of the night.{/i}
+383	{i}Always at the same time. 3 am.{/i}
+384	{i}You suggest checking the server's scheduled tasks. He opens the list without much hope.{/i}
+385	{i}Four lines down is a job that restarts the server every day at 3 am. Created four years ago. Its only comment reads ‘to clean up.’{/i}
+386	{i}Nobody knows. Whoever set it up has left the company, and there's nothing about it on the wiki.{/i}
+387	Hang on. If it restarts every day, nobody knows how it runs after two or three days straight.
+388	Shouldn't we turn that job off now?
+389	What are you going to do about it?
+390	{i}He adds a card to the board. ‘3 am restart. What's growing during the day?’ He puts it in the post-deployment column.{/i}
+391	{i}Thirty lines of CPF validation. You start with behavior before looking at style.{/i}
+392	{i}The check digits are right. But you try a CPF with eleven identical digits in your head, and the math checks out.{/i}
+393	Passes the math, doesn't exist. Good catch.
+394	{i}Further down, when a CPF is invalid, the error message logs the entire CPF.{/i}
+395	{i}He fixes both issues and writes a test for each before pushing again.{/i}
+396	That's why I wanted another pair of eyes on it. It never even occurred to me to ask that.
+397	{i}[NOME_DEVELOPER_AI] appears in the meeting room doorway, coffee in hand.{/i}
+398	Wanna look at a PR with me? The scheduling team asked for an outside reviewer. I got them two!
+399	They automated the text reminder for the day before an appointment. Pull up the review checklist on the wiki.
+400	{i}The checklist is four lines long. Behavior first. Does the code meet the requirement, even in exceptional cases? Then names, input validation, keeping sensitive data out of logs and tests to go with the change.{/i}
+401	{i}You resist the urge to comment on indentation and read the requirement. Notify the patient a day ahead unless the appointment was canceled.{/i}
+402	{i}The code sends the reminder. But it never checks for cancellations. And if the phone field is blank, it tries to send anyway and logs the patient's name and phone number.{/i}
+403	So, what'd you find? Worst one first.
+404	{i}You point out all three issues in that order.{/i}
+405	Oh man, imagine that! I canceled yesterday, then I get a text today. First thing I do is call them and cancel again.
+406	{i}You write your comments. What happens, when it happens and a suggestion. None of them start with ‘you forgot.’{/i}
+407	Nice! You led with what happens to the patient. Anyone can reproduce the bug, and nobody got chewed out.
+408	And here I am with my cursor on a space after a parenthesis... I'll let the linter handle that one.
+409	{i}In the square, [NOME_DEVELOPER_SECURITY] walks slowly among the palms, hands in his pockets. He stops when he sees you.{/i}
+410	{i}You sit on a bench in the shade. He traces a timeline on his palm with one finger.{/i}
+411	{i}Three minutes. You can't cross the square, climb two flights of stairs and start up another computer in three minutes.{/i}
+412	Exactly. Either the doctor has a twin or that wasn't her at the front desk.
+413	{i}You ask if the front desk profile can open the schedule.{/i}
+414	Good question. Let me see.
+415	{i}He checks the old system's permissions table on his phone. The front desk profile can register patients. It can't open the schedule.{/i}
+416	Shouldn't someone get a warning for that?
+417	What are you going to do now?
+418	I'll check the log one more time. I want to be sure what happened before I say it was someone at the front desk.
+419	{i}You carefully explain that you've seen it happen at the clinic front desk, with [NOME_DOUTORA_2] right beside you.{/i}
+420	{i}He writes a line in his black notebook and closes it. For a while he watches a kiskadee in a palm tree.{/i}
+421	{i}The clinic waiting room is packed. Every blue chair taken, people standing by the water fountain, a kid drawing on the back of a number slip.{/i}
+422	{i}You settle into a corner by the desk, notebook open.{/i}
+423	{i}Taped to the counter, facing in, is a laminated card with four handwritten lines. Pregnant patients. Relapse in the past week. First visit. Follow-up.{/i}
+424	{i}An older man gets up and walks to the desk.{/i}
+425	{i}Sônia, the receptionist, turns the card around so he can read it. He grumbles but goes back to his chair.{/i}
+426	{i}You ask why a relapse takes priority over a first visit.{/i}
+427	{i}Over the next half hour, you count six patients called, all in the order on the card.{/i}
+428	{i}Sônia checks the card before handing the desk over to her coworker.{/i}
+429	{i}When Sônia steps out for coffee, a new guy takes over. He calls people in the order they arrived. Two complain. Sônia comes back, looks at the line and puts it back in order without a word.{/i}
+430	{i}You copy the four lines in order and add a note. If the system ever sorts the line by arrival time alone, it'll undo what the card does.{/i}
+431	Exactly. If the system ignores the card, Sônia will print another list and ignore the system.
+432	{i}You remember this morning's plan. Two slots in the first release, and the criteria came before anyone's personal picks. Same here, only with people waiting in chairs.{/i}
+433	{i}The module is with [NOME_DEVELOPER_TEST] for testing. The rest of the workday is yours.{/i}
+434	{i}The module isn't quite done. There's nothing to change while [NOME_DEVELOPER_TEST] runs the test suite. You'll decide what to do about the rest at the end of the day.{/i}
+435	{i}You've spent all day staring at code. Your eyes could use a change of scenery.{/i}
+436	{i}The meeting room is empty except for [NOME_DEVELOPER_PROJECT], standing at the whiteboard.{/i}
+437	{i}He draws a big triangle, divides it into three tiers and holds out the marker to you. He doesn't say a word.{/i}
+438	{i}You open an article on the testing pyramid on your laptop and read it twice before standing up.{/i}
+439	{i}The wide base is for unit tests. Lots of them, fast and cheap. For HAD, answers go in and two scores come out, anxiety and depression.{/i}
+440	{i}Integration in the middle. Fewer tests. Registration writing to a real database.{/i}
+441	{i}At the narrow top, end-to-end tests. Few, slow and fragile. A doctor opening a browser, registering a patient and checking their history.{/i}
+442	{i}You hand back the marker. [NOME_DEVELOPER_PROJECT] studies the board for a while and just nods.{/i}
+443	Now flip it.
+444	{i}He draws the same triangle upside down. Almost all end-to-end tests at the top, barely any unit tests at the bottom.{/i}
+445	{i}He doesn't have to spell it out. With an upside-down pyramid, the pipeline drags and bugs surface late, when they're expensive to fix.{/i}
+446	Ours won't look like that.
+447	{i}You cross the square to the Institute. [NOME_DOUTORA_2] has a follow-up and lets you watch from the corner with the patient's permission.{/i}
+448	{i}The visit goes smoothly. She fills in the history, updates cigarettes per day, schedules the next follow-up and clicks Save.{/i}
+449	{i}A gray box pops up with ‘Error 0x80004005’ and a single button below it. OK.{/i}
+450	{i}She clicks OK. The record comes back with the fields filled in. There's no telling whether they were saved.{/i}
+451	If I click Save again, I might duplicate the visit. If I don't, maybe nothing got saved.
+452	{i}She calls IT. Hold music. The patient looks at the clock on the wall.{/i}
+453	{i}Ten minutes later, someone picks up, asks for the error code, checks something and says yes, it saved.{/i}
+454	{i}After the patient leaves, you ask what the message should've said.{/i}
+455	Does that error come up a lot?
+456	What did you do the other times?
+457	When in doubt, I write it on paper and type it up again at night. Paper's my undo button.
+458	{i}You leave names out of your notes. Error messages are requirements, too. They need to explain what happened, whether anything was lost and what to do next, in plain language.{/i}
+459	{i}Downstairs, the server room is cold and loud. [NOME_DEVELOPER_SECURITY] clears boxes off the floor to make room in a rack for the new server.{/i}
+460	{i}You spend half an hour clearing out dust, empty boxes and an old CRT monitor of mysterious origin.{/i}
+461	{i}A small screen on the wall shows the backup dashboard. A row of little green squares, one per day.{/i}
+462	{i}You ask when someone last restored one of those backups.{/i}
+463	Good question.
+464	{i}He searches the wiki for ‘restoration,’ ‘restore,’ ‘recover.’ All he finds is a two-year-old page on setting up the job. No tests. No dates.{/i}
+465	Want to try a restore now?
+466	What could be missing from a backup like that?
+467	{i}He writes in his black notebook, ‘Test restoring from backup. After deployment.’{/i}
+468	{i}You get back to the boxes. By the end, there's room in the rack, the cables are secured with Velcro and the CRT monitor is in the hall waiting for someone brave enough to haul it away.{/i}
+469	{i}Today's bugs are logged and the fixes assigned. The rest of the workday is yours.{/i}
+470	{i}Last week's all-nighter is still catching up with you. You've got less free time today.{/i}
+471	{i}At the team table, [NOME_DEVELOPER_TEST] stares at a graph that climbs and climbs and climbs, then drops to zero at the same point every time.{/i}
+472	{i}You ask what the test log says at 3 am.{/i}
+473	{i}You switch from the test log to the server log. Line by line, working backward from 2:59 am.{/i}
+474	{i}You think out loud. If the server restarts every night, no test here runs longer than a day.{/i}
+475	So we've never tested the system for more than a day.
+476	{i}Turning off the job is up to the Institute's infrastructure team. It's their test server. [NOME_DEVELOPER_TEST] writes up the request on the spot and pastes in the log excerpt.{/i}
+477	I'm always saying users don't read the manual. And here I was, clueless that the server restarted every night!
+478	{i}In the basement, the AC sounds like a jet engine. [NOME_DEVELOPER_SECURITY] labels cables with a pen, slowly, one at a time.{/i}
+479	{i}You ask if he got a chance to test restoring from backup.{/i}
+480	{i}A monitor on the wall shows the backup dashboard. A row of little green squares, one a day, as far as the eye can see.{/i}
+481	{i}He opens the team wiki and searches for ‘restoration,’ ‘restore,’ ‘recover.’ Nothing. Just a page on setting up the job, written two years ago.{/i}
+482	{i}You spend the next hour getting the rack ready for the new server. He doesn't say much, but he explains the reason for every label.{/i}
+483	{i}At the end, he sticks a yellow Post-it on the edge of the backup monitor. ‘Test restore.’{/i}
+484	Next week, for sure.
+485	{i}This morning's checklist is still on the board. [NOME_DEVELOPER_MANAGEMENT] clears a corner and writes a single question.{/i}
+486	{i}You pull up a chair and start a draft. Which version to roll back to, who decides, how long they have to decide and what to do with data saved in the new version.{/i}
+487	{i}By the end of the hour, the draft fits on one page. [NOME_DEVELOPER_MANAGEMENT] takes a picture of the board.{/i}
+488	Before we deploy, we'll rehearse the rollback in staging. I want to make sure we can get back to the previous version.
+489	{i}You cross the square to the Institute. In the doctors' office, [NOME_DOUTORA_1] is hunched over her laptop, a stack of forms on one side and cold coffee on the other.{/i}
+490	{i}She explains that the Institute is sending program data to a research group at another university. First she needs to remove anything that identifies patients.{/i}
+491	They asked me for ‘anonymized data.’ So I delete the names.
+492	{i}She selects the names column and clears it, checking against the paper forms. You watch quietly, as promised.{/i}
+493	{i}Two hundred rows later, the column's empty. The phone number column next to it is still full. Farther over, date of birth and neighborhood.{/i}
+494	{i}At the end there's a notes field. One row reads, ‘Seu Ivo asked to reschedule because of his brother's funeral.’{/i}
+495	{i}You gently ask if you can show her something first.{/i}
+496	{i}You point out the phone number, the birth date beside the neighborhood and the line in the notes.{/i}
+497	{i}With a phone number, anyone can call and find out who it is. Birth date and neighborhood together practically spell out a name. And Seu Ivo's name is right there in full.{/i}
+498	{i}Together you make a short list in the margin of a form. Remove phone numbers and contact info. Use age ranges for birth dates and regions for neighborhoods. Review the notes line by line or leave them out entirely.{/i}
+499	{i}You make a note on your laptop, no names. This morning the question was whether you could export with or without identifiers. Now you've seen who needs that option. A tired doctor late in the afternoon, deleting names by hand.{/i}
+500	Twelve doctors, half an hour and zero patience for slides.
+501	So tell me in one sentence. What changes for them?
+502	The form saves itself. Nobody loses half a visit's worth of work anymore.
+503	Every change is logged. Who changed it, when and what was there before.
+504	We listened to you when we built it, so it follows the clinic's routine.
+505	Can you give me an example? That'll make it easier to explain in one sentence.
+506	Then I'll show them one button. Just one.
+507	Go with him to the front desk.
+508	{i}At the Institute's front desk, [NOME_DEVELOPER_SECURITY] turns off the screen and lays a blue folder on the keyboard.{/i}
+509	{i}Sônia writes a name, time and phone number on a form. The line keeps moving. Nobody in the waiting room notices the dark screen.{/i}
+510	Who do you suggest?
+511	Whoever helped the patient types it in. Someone else checks it.
+512	Whoever gets back first.
+513	That works. But someone else checks it or I won't sleep.
+514	Then leave the folder here. If the system really goes down, I'll know where it lives.
+515	{i}Half an hour later, you leave the two of them with the blue folder and head back to the office.{/i}
+516	And if you're running on empty, you've got nothing to prove today.
+517	{i}[NOME_DEVELOPER_REQUIREMENTS] closes her laptop as you walk up. There's a little green notebook beside the keyboard.{/i}
+518	Listen to real stories. Almost everything that mattered came from someone telling us what happened.
+519	Ask for a list of features and people make one up on the spot. But the doctor remembered that shift right down to what she'd lost.
+520	Write things we can verify. ‘Fast’ and ‘easy’ mean nothing until we put numbers on them.
+521	If all I write is ‘easy,’ how do we test that later? What do I hold the team to?
+522	{i}She slides the green notebook across the table to you. Every page is blank except the first.{/i}
+523	{i}In her round handwriting, ‘Write it down the way they said it. You can summarize later.’{/i}
+524	If I write ‘the system was unstable,’ nobody reading it will know how that person sounded when they told me ‘I lost everything.’
+525	{i}You cross the palm-lined square to the Institute. No interviews or tests today. Just a regular appointment.{/i}
+526	{i}The patient lets you stay in a corner as long as you don't write down his name. You sit by the bookcase and watch.{/i}
+527	{i}[NOME_DOUTORA_2] opens ByeByeFumo. The record comes up with the latest follow-up on top. Cigarettes per day, stage of motivation, date of the previous visit.{/i}
+528	{i}She looks at the patient as they talk, typing in short bursts between answers. A little message in the corner of the screen updates on its own. ‘Saved at 10:42 am.’{/i}
+529	{i}She glances at that corner twice. The second time, her shoulders drop a little.{/i}
+530	{i}Time for the HAD scale. The patient answers quickly, hesitates on one question and says he'd rather skip it.{/i}
+531	{i}She tries to finish. The answers stay on the screen with a notice, ‘1 question left unanswered,’ and an option to save a partial response.{/i}
+532	{i}Then comes the morning's only stumble. At the bottom of the form, Cancel is right up against Save. Her cursor hovers over Cancel. She pulls back at the last second.{/i}
+533	{i}You write, ‘Cancel and Save too close together. Almost clicked the wrong one at the end of the visit.’ You add the time and leave out the name. It'll go into this afternoon's evaluation.{/i}
+534	{i}The patient leaves with his next follow-up scheduled. She turns to you with that coffee that always appears out of nowhere.{/i}
+535	{i}You tell her about ‘Saved at 10:42 am,’ the HAD notice and the Cancel button.{/i}
+536	Remember how I told you in the interview what a visit should look like? I'm glad you came to see what it's really like.
+537	{i}Lorena waits on the terrace, notebook open. Bia comes up from the café with two friends and her laptop under her arm.{/i}
+538	{i}At the campus cafeteria, Lorena's pushed two tables together by the window. Bia arrives with two friends from the shared house and three glasses of juice.{/i}
+539	Fair warning. My screen reader has zero patience. So do I!
+540	Do we get shirts?
+541	...There are no shirts.
+542	Yet.
+543	{i}They each talk about how they use their phones. Joana does everything by ear, screen almost dark to save battery. After the 20th, Rayane only goes online over Wi-Fi. Bia logs everything, down to her coffee.{/i}
+544	Now look at that. Three phones, three ways to get online and a screen reader. Each of you is gonna find a different problem.
+545	{i}All three look at you.{/i}
+546	I'll keep my hands in my pockets.
+547	I hang on to my juice! One time I went through three glasses in a test just to keep from pointing.
+548	What if someone asks for help?
+549	Ask what they think they're supposed to do. It's torture the first time, you know? You get used to it.
+550	What if I get stuck, too?
+551	Then I get to take notes! Hand over that notebook. I'm dying to see someone from GranaGo mess up.
+552	What if I swear at the app?
+553	Go for it! I'll write that down, too. I wanna know when you felt like it.
+554	A club needs shirts.
+555	And Joana spots mistakes on bus signs. Imagine what she'll find in an app.
+556	{i}Rayane's already sketching a shirt on a napkin.{/i}
+557	{i}The three come up from the café to the terrace, Bia's laptop tucked under her arm. Lorena's already lined up three chairs.{/i}
+558	{i}Back at the campus cafeteria, the club takes over the window table again. Joana, Rayane and Bia, each with her own phone.{/i}
+559	{i}Task 1. Log a R$ 4.50 lunch at the campus cafeteria. All three do it. Rayane's fastest at twelve seconds.{/i}
+560	{i}Task 2. Tell us the total for the month. All three get it.{/i}
+561	{i}Task 3. Find yesterday's expense. All three do it. Joana listens to the whole list on her screen reader and still beats Bia.{/i}
+562	{i}Task 4. Delete an expense entered by mistake. All three try swiping sideways. You still can't delete expenses in the beta.{/i}
+563	{i}Task 4. Delete an expense in the new version. All three try swiping first. The trash can is inside the expense.{/i}
+564	{i}Halfway through the task, Rayane stops, points at the screen and looks at you.{/i}
+565	Is this it?
+566	‘What do you think?’
+567	Point at the screen.
+568	{i}Task 5. Turn on airplane mode, log an expense and say whether it saved. All three log it. Nobody can tell if it saved.{/i}
+569	The reader said ‘saved.’ Saved where? On my phone? On the server? In the great beyond?
+570	{i}You write, ‘Task 4. 0 of 3 managed to delete it. 3 of 3 tried swiping. Task 5. 0 of 3 could tell if it saved.’{/i}
+571	{i}You write, ‘Task 4. 3 of 3 tried swiping before they found the trash can. Task 5. 0 of 3 could tell if it saved.’{/i}
+572	Where's the evidence? Right here. Three out of three.
+573	And notice how none of them said the app was bad. Just watching what they tried tells you where they expected something different.
+574	Does that count toward a shirt?
+575	It counts as a report with your name on it. I'll see about the shirt, okay? No promises.
+576	{i}The three come up from the café to the terrace, Bia's laptop tucked under her arm. Joana takes the seat closest to the outlet.{/i}
+577	{i}At the campus cafeteria, Joana picks the table farthest from the speaker. Today's her test.{/i}
+578	{i}She turns on the screen reader. The voice is so fast you catch about one word in three.{/i}
+579	{i}She tilts the phone toward you.{/i}
+580	I got ‘GranaGo’ and that was it.
+581	That's a start! Everyone jumps the first time. Normal speed puts me to sleep.
+582	Can you play that back a little slower?
+583	Sure, I'll set it to normal speed. Make it quick, though. I'll be asleep by the time it gets to the total.
+584	What should I listen for first?
+585	The name of each thing. I move my finger, it tells me the name and I decide if I want to tap. Trouble is, sometimes there's no name.
+586	{i}She opens GranaGo. The reader gets the monthly total exactly right, reais and centavos and all. Then it hits the category icon for the first expense and says just one word. ‘Image.’{/i}
+587	{i}Next she opens Davi's confirmation prototype, installed as a test build. She slides her finger to the trash can.{/i}
+588	{i}The reader says, ‘Button.’{/i}
+589	{i}Next she opens the new version. She slides her finger to the trash can.{/i}
+590	{i}The reader says, ‘Delete Lunch, R$ 20, button.’{/i}
+591	See? When the button tells me its name, I forget the screen reader's even there.
+592	Okay, here we go. First, the label names the action and the object. ‘Delete Lunch, R$ 20’ tells you both. ‘Trash can’ doesn't.
+593	Second, don't rely on icons or color alone. Third, make buttons big enough to hit with your thumb on the bus.
+594	Fourth, reading order follows screen order. If the reader jumps from the top to the bottom, people get lost.
+595	And fifth, test with the people who use it, where they use it. Nobody's standing on a packed bus in the simulator, right?
+596	{i}You close your eyes for a second and just listen to the reader. You can make out more than you thought.{/i}
+597	{i}The club comes up from the café to the terrace with a new face. A guy in a small-town soccer jersey, studying the view like a map.{/i}
+598	{i}At the campus cafeteria, the club arrives with a new face. A guy in a small-town soccer jersey, gripping his tray with both hands.{/i}
+599	{i}Task 1. Log lunch at the campus cafeteria. Ítalo stares at the plus button for twenty seconds before tapping it.{/i}
+600	{i}Task 2. Tell us the total for the month. Ítalo runs his finger all over the screen. Twice.{/i}
+601	Total for the month? Total what? Where's my balance?
+602	{i}Rayane opens her mouth to help. Lorena raises a finger and Rayane closes it.{/i}
+603	{i}He finds it in five seconds.{/i}
+604	See? We wrote the task in our own words, and new users don't know them.
+605	{i}Task 3. Find yesterday's expense. [NOME_ST_NPC_ITALO] looks for the word ‘yesterday,’ goes right past the date and heads back to the top of the list.{/i}
+606	Three in one go! That's why I wanted different people. Anyone who knows the app sails right past that stuff.
+607	Now picture the first day of class. The campus cafeteria opens at 11:30 am and the line goes all the way to the stairs.
+608	Can I come back for the next one?
+609	Sure. You found three problems.
+610	I did? I was sitting here thinking I messed up three times. Right in front of Rayane, too.
+611	Bring the notebook, too.
+612	I will if I remember where I put it. There's stuff from March in there I don't even recognize anymore.
+613	What did you like best?
+614	Being able to mess up without anyone getting mad. At enrollment I messed up one form and had to go to the back of the line.
+615	He wants the shirt.
+616	{i}The three come up from the café to the terrace, Bia's laptop tucked under her arm. Rayane leads the way, cracked phone in hand.{/i}
+617	{i}At the campus cafeteria, Rayane gets there first, cracked phone in hand and a look that says she's got something to report.{/i}
+618	I just posted in the club chat. ‘the app glitched’
+619	{i}You write on the napkin, one item per line. What you did, what happened, what you expected, steps, device, app version, whether it happens every time and a screenshot with no real data.{/i}
+620	{i}Rayane slowly rewrites it, erasing twice.{/i}
+621	‘2018 phone, no comma on the keyboard. Typed 4.50 at the campus cafeteria. Saved R$ 450.00. Expected R$ 4.50. Happens every time I use a period.’
+622	Now Davi can reproduce it without calling you. Someone who wasn't there can read this and get the same result.
+623	{i}Rayane posts it in the group chat. Five minutes later, Lorena's phone buzzes.{/i}
+624	(message) Man, got it on the first try! No comma on the keyboard, so the period gets treated as a thousands separator. 4.50 becomes 450.00.
+625	(message) Putting this high on the list. And if Bia typed 4.5, it became 45. Think that explains her R$ 45 in the inspection. Thanks, club!
+626	First try, see? Davi didn't even have to ask what phone it was.
+627	I found a bug. Me. On a phone from 2018.
+628	And you wrote it up better than I did.
+629	Seriously? Write that on the napkin and date it. I'm sending it to the house chat right now!
+630	‘Glitched out big time’ had its charm, too.
+631	It did, right? Now picture Davi reading just that and trying to guess what I did. He'd call me like ten times!
+632	What do you want to find next?
+633	Now I wanna find one on Joana's phone. She's always saying mine's the problem!
+634	{i}Lorena pulls her little notebook of quotes from app reviews out of her bag, corners worn, and sets it in front of Bia.{/i}
+635	Bia, starting today, you're running the club.
+636	Me? Like... me?
+637	{i}You look around the table. A recipe for bug reports on a napkin, a notebook changing hands and three people who can now run tests without anyone from GranaGo beside them.{/i}
+638	{i}[NOME_ST_NPC_ITALO] comes back to the club table in a different T-shirt, carrying the same notebook. This time he spots you before looking for his cousin.{/i}
+639	{i}He opens his notebook to a short list. Lunch, bus, copies. You offer to repeat the task with sample data so he won't have to show his real expenses.{/i}
+640	{i}You confirm. He looks for the add control and stops with his finger hovering over the screen.{/i}
+641	Note the difference between remembering and understanding on the first try.
+642	How about you tell me the task in your own words?
+643	{i}You note that he remembered the plus button and both tasks. You still need to see what someone does the first time they open the app.{/i}
+644	{i}You agree to ask permission before inviting anyone or recording anything.{/i}
+645	Let's save the rest for another day. I'm so sleepy I couldn't tell you if I messed up because of the app or just me.
+646	Helping someone and watching people use the app take more energy. On the map, it's next to the clock. Taking a break is an option too, you know.
+647	You've got two hours today, so you can't do everything. Start with whatever sounds best.
+648	{i}At the corner café, a fresh batch of cheese bread is out of the oven. The espresso machine hisses behind the counter.{/i}
+649	{i}You sit by the window and stare into your cup for a while without taking a sip.{/i}
+650	{i}The barista walks by, does a double take and leaves a second coffee on the table.{/i}
+651	{i}You accept. Your thoughts slow down, one sip at a time.{/i}
+652	Is it that obvious?
+653	Thanks. It's been a long day.
+654	{i}You grab a little sidewalk table and watch the street. A delivery bike, people coming back from the beach, a dog asleep in the shade of an almond tree.{/i}
+655	{i}Just one line in your notebook. One good thing about this week. You think for a moment before writing.{/i}
+656	A conversation.
+657	{i}You write down who was there and, underneath, the line that stuck with you.{/i}
+658	Something that went right.
+659	{i}You write it down and underline it twice. On paper, it looks bigger than it felt at the time.{/i}
+660	This coffee.
+661	{i}You write ‘coffee’ and, to be fair, add ‘cheese bread’ next to it.{/i}
+662	{i}By the time the coffee's gone, your head feels lighter than the cup.{/i}
+663	{i}The narrow stairs end at the wooden deck on the terrace. Between two buildings, you catch a glimpse of Pão de Açúcar.{/i}
+664	{i}The string lights are still off. One end sways in the breeze.{/i}
+665	{i}The string lights are already on. Down below, the hum of work in Botafogo gives way to the buzz of the bars.{/i}
+666	{i}There's a beanbag in the corner. You lie down just to rest your eyes.{/i}
+667	{i}Ten minutes later, a kiskadee squawking on the railing wakes you up. Nobody saw.{/i}
+668	Get up slowly.
+669	{i}You stretch your arms and wait for the dizziness to pass. Your body thanks you.{/i}
+670	Five more minutes.
+671	{i}The kiskadee goes off to yell at another building. Your body thanks you.{/i}
+672	{i}The soil in [NOME_ST_TECHLEAD]'s basil pots is dry. One has a little card in it. ‘Do not pick. Signed, O.’{/i}
+673	{i}There's a full watering can behind the biggest pot.{/i}
+674	Water them one by one.
+675	{i}You water every pot without picking a thing. The soil slowly darkens and the breeze off the bay carries the scent up to you.{/i}
+676	Just look out at the bay.
+677	{i}You lean on the railing. Even with the soil dry, the wind carries the scent of basil.{/i}
+678	{i}For a few minutes, nobody needs anything from you.{/i}
+679	{i}You head down to the promenade with its black and white waves and walk to the bus stop without headphones. Just the sound of the ocean and the buses.{/i}
+680	{i}You sit on the bench at the stop. You could stay here till tomorrow.{/i}
+681	{i}One bus goes by. Then another. Then a third. None of them were yours, and that's fine.{/i}
+682	Wait for the fourth.
+683	{i}It goes by empty, lights on. The driver waves and you wave back.{/i}
+684	Walk back.
+685	{i}You follow the waterfront, stopping whenever you feel like it, never checking the time.{/i}
+686	{i}By the time you're back, your legs feel heavy but your head's stopped spinning.{/i}
+687	{i}From the bench you can see the mouth of the tunnel in the hillside. A bus goes in and disappears into the dark.{/i}
+688	Walk to the entrance.
+689	{i}Curious, you move closer. Your phone signal drops from four bars to one.{/i}
+690	Stay on the bench a little longer.
+691	{i}Another bus goes into the tunnel and disappears just like the first. Your phone signal flickers between three bars and four.{/i}
+692	{i}You pocket your phone and take your time walking back along the waterfront, watching the ocean.{/i}
+693	{i}A matte vendor walks by with two canisters on his back. ‘Get your matte! Get your lemonade!’{/i}
+694	Half matte, half lemonade.
+695	{i}He pours from both canisters at once without spilling a drop.{/i}
+696	Just matte.
+697	{i}It's ice-cold, filled to the brim, with a little extra splash for good measure.{/i}
+698	{i}All kinds of people line the low wall by the beach, looking out to sea. You stay until your cup's empty.{/i}
+699	{i}[NOME_ST_MOBILE] watches the build progress bar on the smallest phone in the stand. It isn't moving.{/i}
+700	Man, perfect timing. Let me introduce you to the real team.
+701	{i}The build finishes. The app opens on the Brick after a pause long enough for you to count to five.{/i}
+702	Five seconds. I counted.
+703	See? On the Rocket I wouldn't even notice. I'd think everything was fast while people were complaining in the app store.
+704	What if you bought a better one?
+705	Then I'd think everything was fast, get it? Those five seconds disappear on the Rocket. Leave the poor thing alone!
+706	Is the Brick yours or the company's?
+707	It was mine, believe it or not. Used it for about three years. I was gonna give it away, then [NOME_ST_QUALIDADE] showed up with that list and it stuck around.
+708	And on weekends they ride the bus with me, too. Test phones don't take vacations. They take screenshots.
+709	{i}He laughs at his own joke. You laugh too, more at his laugh than the joke.{/i}
+710	{i}You download the code, install the dependencies and wait. One progress bar, another one, a yellow warning [NOME_ST_MOBILE] tells you to ignore.{/i}
+711	{i}Then you plug in the Brick. The build takes six whole minutes. [NOME_ST_MOBILE] goes to get some water.{/i}
+712	Did it run? Now for the tour. Log a test expense and confirm down there. We're gonna follow it.
+713	When you confirm, the app saves it on the phone and sends it to the cloud. Then the list reads everything back in and the total adds it all up.
+714	{i}You ask where the tests are. He opens a folder. Three files inside.{/i}
+715	{i}[NOME_ST_MOBILE] points to the button labeled ‘Sav’ on the expense entry screen and waits.{/i}
+716	{i}You change it to ‘Save’ and push the change with a commit message. One letter.{/i}
+717	{i}Six more minutes. The button looks right on the Brick and you both celebrate like you just scored a goal.{/i}
+718	Just one letter, but that felt good.
+719	It should! My first commit here, I went to change a color and got the color wrong.
+720	All that for one letter?
+721	I know! And today was pretty fast. Some days I get an error right at the end and have to start all over.
+722	Six minutes to see one letter change. Now imagine doing that for every little tweak!
+723	That's why we run the tests before we start checking the screen. I know in seconds if anything broke, and I don't even need the cable.
+724	{i}[NOME_ST_TECHLEAD] reviews a PR, enamel mug in hand. There's a chip in the rim.{/i}
+725	{i}You ask about the mug. He looks at it the way you might look at an old dog.{/i}
+726	It's the only thing from back then that never had a bug.
+727	How about you? Figured out how GranaGo works under the hood yet? Walk me through it.
+728	You hit save and the expense goes to the cloud.
+729	That's right. You just skipped the bit in the middle, which is where things usually go wrong. Look here.
+730	I know the screen. After that, I'm lost.
+731	Makes sense. The screen's the part we see. I didn't get the rest until I drew it out, either. Look here.
+732	{i}He takes a napkin from the dispenser and draws three boxes. Phone, cloud, database. Two arrows between them.{/i}
+733	When someone logs an expense, the app saves it here on the phone first. Once there's a signal, it sends it to the cloud. From there it goes into the database for storage.
+734	{i}He slides the napkin over to you. You tuck it into your notebook.{/i}
+735	{i}In the glass meeting room, [NOME_ST_MENTORA] rearranges the discovery column, her orange notebook open on the table.{/i}
+736	Have a seat. Want to see my system? Pretty sophisticated stuff.
+737	{i}She shows you three pads of sticky notes, each a different color.{/i}
+738	Why so many people uninstall the app.
+739	Whether the total's always wrong or just sometimes.
+740	How to find out what students actually need instead of guessing.
+741	{i}She writes down your question word for word and sticks the note in your notebook.{/i}
+742	If we don't write it down, by the time we get there nobody remembers.
+743	{i}On the wall of the glass meeting room is the team board. Discovery, Ready for development, In progress, Review, Done.{/i}
+744	{i}You count six cards in the ‘In progress’ column and four in ‘Review.’ Two of those are dated Monday.{/i}
+745	{i}You open an article on work-in-progress limits on your laptop. Simple idea. Cap the number of cards in a column and nobody pulls in a new one while it's full.{/i}
+746	{i}You turn back to the wall. Three of the six cards in the ‘In progress’ column are waiting on answers. Nobody's working on them right now.{/i}
+747	Note who needs to answer each one.
+748	{i}Two are waiting on [NOME_ST_TECHLEAD]. He probably has no idea.{/i}
+749	Note how many days they've been waiting.
+750	{i}The oldest one's been waiting nine days.{/i}
+751	{i}[NOME_ST_QUALIDADE] reads reviews on her phone, a half-finished coffee and a little blue notebook open beside her.{/i}
+752	I keep the weirdest ones in this little notebook. Up to twenty-three now.
+753	Then I want to know when it happened. A complaint without a date, I don't even know where to start. Give me a date and I can dig in.
+754	{i}She hands you the phone. The next review reads, ‘logged it and it vanished, useless app.’{/i}
+755	So, what's the hidden verb in that one?
+756	Save.
+757	Oxe, that was fast! Exactly. She wanted to save the expense and thought she had.
+758	Find it again.
+759	Hey, I hadn't thought of that one! Maybe the expense never disappeared. She just couldn't find it.
+760	Give up.
+761	Ouch! That one came right after, huh? But before she gave up, she wanted to save her expense, poor thing.
+762	And the ‘when’? Doesn't say. So that one goes in the pile of things we need to ask about.
+763	Now tell me, what's the verb in ‘the app judged me for my coffee’?
+764	{i}You have no idea. Neither does she. You both burst out laughing at once.{/i}
+765	{i}On the terrace, [NOME_ST_CEO] rehearses for the basil plants, timing himself on his phone. You walk in on the part about counting coins at the end of the month.{/i}
+766	...and that's why GranaGo will be the money app for a million students! Thank you!
+767	‘A million students.’
+768	{i}He types something on his phone. Then deletes it.{/i}
+769	‘It's a money app. I'm not quite sure what for.’
+770	‘The part where you counted coins at the end of the month.’
+771	{i}He turns back to the plants and starts over. This time he spends a little longer on the coins.{/i}
+772	{i}Friday, 3 pm. A week of interview prep, the interview itself and sticky notes.{/i}
+773	{i}A new spot appears on the map. The campus cafeteria, where [NOME_ST_ESTUDANTE] eats lunch and studies.{/i}
+774	{i}You yawn before you even open the map. You'll have less free time today.{/i}
+775	{i}He turns his laptop around. A new document with just a title. ‘Decision log.’{/i}
+776	{i}First decision. Cloud functions instead of an always-on server.{/i}
+777	Here's the context. Small team, small budget, and almost everyone used the app at lunch. Why pay to keep a server running all night when nobody's using it?
+778	Here's the trade-off. If a function hasn't run in a while, it takes a little longer to handle that first call.
+779	{i}You write it down. He reads over your shoulder and changes just one word.{/i}
+780	{i}Second decision. The app works offline and syncs later.{/i}
+781	The trade-off is we now have two places storing the same data. Every time they disagree, somebody has to decide who's right.
+782	{i}You remember the snack that showed up twice in the tunnel. Your pen stops at ‘two places.’{/i}
+783	Who decides now?
+784	Right now, whoever gets there last wins. Nobody chose that. It just stuck. You can write it exactly like that.
+785	What if they're both right?
+786	Then the total counts both and the person stares at the screen wondering what happened. Good one. Write that down, too.
+787	{i}Third decision. React Native, one codebase for Android and iPhone.{/i}
+788	Context... hmm.
+789	{i}He takes a sip of coffee. Then another. Then he swivels his chair toward the far end of the table.{/i}
+790	Man, I thought it was your idea.
+791	It was probably a good call. But if nobody can say why today, nobody's going to notice when it stops being a good call, either.
+792	{i}You write up the third page anyway and mark the context ‘to be reconstructed.’{/i}
+793	Thanks for the help. Next time someone needs to change this, they can read what we wrote and understand why we did it this way.
+794	And keep a copy. Six months from now you might be the one looking for that answer.
+795	{i}You tell him about the R$ 20 lunch, the bus, the spinning wheel, the second tap on Save, the three days without using the app.{/i}
+796	{i}He listens quietly, fingers wrapped around his mug. He doesn't interrupt once.{/i}
+797	{i}You search your notes. Last week, on the way back from campus. No time listed.{/i}
+798	She didn't say, and I didn't ask.
+799	Hmm. That's okay. She told you what mattered to her. It's just that if I know the time, I can look things up on my end.
+800	I can text her and ask.
+801	Sure, but no rush. If we push, she'll take a wild guess and I'll go looking in the wrong place.
+802	Notice something, though. When someone tells a good story, there's a time and a place. Same goes for bugs.
+803	Same in the kitchen. ‘The sauce went bad’ doesn't help anybody. Tell me it went bad on Wednesday after they switched suppliers and I know where to start.
+804	{i}He turns back to the screen. After a while, he speaks without turning around.{/i}
+805	Take your snack. I've got it right here on my pad, see? 7:40 pm, at the tunnel entrance.
+806	{i}[NOME_ST_MOBILE] logs test expenses on the Brick one after another, checking the list every three entries.{/i}
+807	Wanna hear a horror story? My first bug in production.
+808	I still triple-check the time. Time zones? More like twilight zones.
+809	You rehearsed that one.
+810	Okay, I've told that one like five times. Nobody's laughed yet, but I keep trying.
+811	Two days over ten minutes?
+812	Two days, man! And it turned out to be one line. I was too embarrassed to tell anyone.
+813	Time gets programmers every way it can. Time zones, clocks, deadlines...
+814	{i}You say yes. He promises to talk less during the game.{/i}
+815	{i}You say you'll think about it. He pretends to believe you.{/i}
+816	{i}[NOME_ST_CEO] carefully closes his laptop like he's just finished an exam.{/i}
+817	Can I ask you something? Give it to me straight.
+818	{i}You remember her exact words. Badges don't pay for lunch. You look for a gentle way to put it.{/i}
+819	She talked about lunch. You talked about banks.
+820	Ouch. Yeah, I figured. She's telling us how her lunch showed up twice, and there I am pitching bank integration.
+821	She was paying attention to you.
+822	Sure, but paying attention doesn't mean she liked it, right? You can tell me. I saw her face when I mentioned the badges.
+823	Why don't you ask her?
+824	Because she'll tell me, man! She doesn't pull any punches. But you're right. I should ask.
+825	Maybe I should tell [NOME_ST_ESTUDANTE] that. Ten seconds talking about my mom gets my point across better than a hundred slides!
+826	{i}He opens the laptop again and deletes a whole slide. Then he gives a sheepish smile.{/i}
+827	{i}In a corner of the glass meeting room, away from [NOME_ST_CEO]'s call, you open Monday's script and the interview notes.{/i}
+828	{i}You grab two pens and go over every question on the table, the ones you asked and the ones you could've asked. Green for ones that open up a conversation, red for ones that shut it down.{/i}
+829	{i}‘Which feature do you want most, dark mode or badges?’ Red. She'd be guessing between two ready-made solutions and nobody would find out what's bothering her.{/i}
+830	{i}‘Can you tell me about the last time that happened?’ Green. That's where the bus, the R$ 20 lunch and three days off the app came from.{/i}
+831	{i}‘Would you use it more if the screen had fewer buttons?’ Red. A yes or no tests our idea. It tells us nothing about her.{/i}
+832	{i}By the end, the pattern's clear. Ask ‘how’ or ‘tell me about’ and you get a story. Ask ‘would you like’ and you get an opinion.{/i}
+833	{i}You copy the pattern into your notebook with an example on each side. There's a corner left for your next question.{/i}
+834	‘How do you check the total?’
+835	{i}Green. You add a follow-up in the margin. ‘Can you show me how you did it last time?’{/i}
+836	‘What do you do when it freezes?’
+837	{i}Green. Nobody can answer that with a yes or no.{/i}
+838	{i}At the café, [NOME_ST_MENTORA] rereads the interview notes, a coral pen tucked behind her ear.{/i}
+839	{i}You remember [NOME_ST_ESTUDANTE] saying she wouldn't give the app access to her bank account and [NOME_ST_CEO] going on about how convenient it was.{/i}
+840	That's when I ask them both to back up a little. What was the problem again? They usually agree on that.
+841	I'd have tried to convince one of them.
+842	{i}She laughs.{/i}
+843	Everyone tries that the first time. I tried it with a client and he left madder than when he came in.
+844	I'd have kept quiet until it blew over.
+845	Sometimes that works. Trouble is, it comes up again later, with more people in the room.
+846	I'd have asked what they both wanted.
+847	Look at you! Took me a year behind a counter with people yelling through the glass to figure that out.
+848	It's hard to talk anyone around in the middle of a fight. What usually works is finding out what they both already want.
+849	{i}At the campus cafeteria, [NOME_ST_ESTUDANTE] studies calculus, an empty juice glass beside her and her floral notebook under the course packet.{/i}
+850	{i}You ask about the notebook. She runs a hand over the cover.{/i}
+851	{i}She shakes the pink river dolphin keychain hanging from her backpack zipper.{/i}
+852	She gave me this. Said river dolphins put a spell on people. I told her I'd put one on my calculus professor.
+853	Does it work?
+854	Hasn't worked yet, but I've got two exams left! If I pass, I'll call her and tell her it was the dolphin.
+855	Do you miss it there?
+856	I do. Mostly the sound of the river at night. At the shared house, all I hear going past the door all night is buses.
+857	What does she think of the app?
+858	She asked me where the last page was! I said there wasn't one and she just looked at me like she felt sorry for me.
+859	Perfect timing. [NOME_ST_ESTUDANTE] said we could watch how she spends her afternoon here. I asked ahead of time. She knows the whole plan.
+860	{i}You sit two tables back. Lunch is over. [NOME_ST_ESTUDANTE] sits with two friends from the shared house, surrounded by course packets and phones.{/i}
+861	{i}She goes up to the snack counter and comes back with juice. At the table she starts logging it. R$ 6. Before she can save, her friend slides her a bill. ‘This one's on me.’{/i}
+862	{i}She taps Cancel. Then she opens the list right away. Scrolls down, back up, checks. Then she gets her notebook out of her bag and checks again.{/i}
+863	{i}You jot it down. Canceled, checked list, checked notebook. Twelve seconds.{/i}
+864	{i}Over the next twenty minutes she opens the total three times. No new expenses. She just looks at the number and closes it.{/i}
+865	{i}Your hand starts to go up to ask why. [NOME_ST_QUALIDADE] notices and slowly shakes her head.{/i}
+866	{i}Forty minutes later, her friends head to class. [NOME_ST_ESTUDANTE] waves you over and pulls up two chairs.{/i}
+867	Well? Was I a good guinea pig?
+868	Guinea pig? Please! You're the expert on how you use it. All we did was watch.
+869	{i}One line is underlined on your sheet. Twelve seconds. You pick your words carefully.{/i}
+870	What did you check after you canceled the juice?
+871	Oh... I didn't even realize I did that. Did I open the list and get my notebook out, too?
+872	What does the notebook tell you that the app doesn't?
+873	That it's just how I left it, I guess. Nobody touches my notebook. I didn't even realize I got it out.
+874	{i}[NOME_ST_QUALIDADE] leans in and whispers to you.{/i}
+875	{i}You circle [NOME_ST_ESTUDANTE]'s words in your notebook.{/i}
+876	Rice, beans, farofa and a meat dish with a different name every day. I'll take any excuse to come here.
+877	{i}You ask what it's like watching someone use the app. She thinks before answering, her eye on a table where someone's wrestling with their phone.{/i}
+878	Is it hard to just watch?
+879	Watching's easy. Keeping quiet's the hard part! They tap the wrong button, I know where the right one is and my fingers are itching to point.
+880	You never help? Not even a little?
+881	I did once, early on. She thanked me so much! But from then on all she did was what I'd shown her.
+882	{i}She points at her half-finished plate with the gravity of someone teaching a method.{/i}
+883	{i}Friday, 3 pm. [NOME_ST_QUALIDADE] went over the spec with a fine-tooth comb on Wednesday.{/i}
+884	{i}On the glass wall, one lonely sticky note in the open questions column. ‘What if she deletes it offline?’{/i}
+885	{i}[NOME_ST_MOBILE] fires up the confirmation prototype on the Brick. He times how long it takes for ‘Delete this expense?’ to appear.{/i}
+886	Pairing up this week was great, huh? We got more done than I do in a whole week on my own.
+887	You asked like three questions I pretended I knew the answers to. Then I looked them up, so now I actually know.
+888	You run to the beat and the driver shuts the door on the offbeat. Miss the beat, miss the bus. Twenty minutes of black screen.
+889	All I need is a name. I've got six written down and none of them feel right. Got any ideas?
+890	Last Bus.
+891	Whoa, sounds like a movie! I'd use that for the Botafogo level, when everyone just wants to go home.
+892	Hold the Door.
+893	Man, I can already hear someone yelling that from the back of the bus! I like it. That's going on the list.
+894	Write a line of code first.
+895	Man, you too? [NOME_ST_QUALIDADE] tells me that every week! Fine, Sunday I'll at least open the project.
+896	{i}He writes it on a yellow sticky note and sticks it to the monitor beside six others.{/i}
+897	Actual code so far, zero. But look at all those sticky notes! Priorities, right?
+898	{i}[NOME_ST_MENTORA] types acceptance criteria on her laptop, one per line, each with specific values.{/i}
+899	Meanwhile, the card's stuck. Does that bother you?
+900	A little. Feels like we're falling behind.
+901	It does slow us down a little. But there's nothing wrong with leaving a question open for a few days.
+902	No. Guessing would be worse.
+903	I agree. And believe me, it's tempting to just answer it and get that sticky note off the wall!
+904	Can we get a head start on another part?
+905	Sure! We already know how it works online. We can write that part today.
+906	The trouble is guessing and then forgetting you guessed. We end up building on a hunch and don't find out until launch.
+907	{i}In the glass meeting room, [NOME_ST_TECHLEAD] holds the notepad from your chat on the stairs right up to the screen. With his other hand, he scrolls through the server logs.{/i}
+908	{i}In the glass meeting room, [NOME_ST_TECHLEAD] has two windows side by side. Your message from last week and a long list of server log entries.{/i}
+909	{i}Saturday, 7:40 pm, heading into the tunnel, R$ 7 snack. He scrolls down to that minute and stops.{/i}
+910	{i}Friday, 7:40 pm, heading into the tunnel, R$ 7 snack. He scrolls down to that minute and stops.{/i}
+911	I found something in the log for that minute.
+912	{i}You wait for the rest. He takes a leisurely sip of coffee.{/i}
+913	Tell me!
+914	Not yet. I'm not trying to keep you in suspense. If I tell you, all you can do is picture it.
+915	Don't tell me. I want to see it happen.
+916	Good. That's what I was going to ask you to do. If I tell you now, everyone pictures it differently.
+917	Was it my finger's fault?
+918	No, not at all. You tapped Save. That's what the button's there for. I'd rather show you the rest.
+919	Monday I'll get [NOME_ST_MOBILE] and three phones together and you'll see.
+920	Dip a spoon in the pot and everyone gets a taste together.
+921	{i}He closes the log. On his pad, he highlights the time you gave him on the stairs in yellow.{/i}
+922	{i}He closes the log. All that's left on the screen is your message, the time highlighted in yellow.{/i}
+923	And thanks for writing down the time. Otherwise I'd still be hunting for that snack in three weeks of logs.
+924	{i}Across the glass meeting room, [NOME_ST_TECHLEAD] is buried in logs. You claim the empty corner and open all three versions of Monday's user story.{/i}
+925	{i}On the screen is the INVEST checklist. Independent, Negotiable, Valuable, Estimable, Small, Testable. Six questions for each card.{/i}
+926	{i}The story about grouping identical expenses is small and testable. But both lunches still count toward the total.{/i}
+927	{i}Hiding the duplicate is even smaller. What does Bia get out of it? A shorter list and the same wrong total.{/i}
+928	{i}‘As a student, I want to confirm the deletion of an incorrect expense so I can trust the total again.’ Valuable, small, testable. And there's still room to negotiate things like how the confirmation looks.{/i}
+929	{i}You note beside them that the first leaves the total untouched, the second hides the error and the third fits in one cycle and has an acceptance criterion.{/i}
+930	{i}There's still some space in the margin beside the list.{/i}
+931	Note what the list can't do.
+932	{i}‘I still have to write the story. The list helps me spot what's missing fast.’{/i}
+933	Note what to do with the first story.
+934	{i}‘Save it for someone who drinks two coffees a day. Could be useful, just not this week.’{/i}
+935	{i}At the café, [NOME_ST_CEO] reads an orange book on metrics. The pages are full of underlining.{/i}
+936	I underlined ‘vanity’ three times. I think this book's talking to me!
+937	So which number are you taking to the meeting?
+938	Well, I still don't know. I'm on chapter four of twelve. Hopefully the book tells me before the meeting.
+939	Take all three and explain what they leave out.
+940	Trash my own slide in front of the fund? Man... You know what? I think they'd like that.
+941	Is the book right?
+942	It is, and that's what bugs me! I keep looking for a page I disagree with. No luck yet.
+943	But I've learned one thing already. A pretty number on a slide doesn't pay for anyone's lunch. Bia would like that line!
+944	{i}Downstairs at the campus cafeteria, [NOME_ST_ESTUDANTE] shares a table with a stack of problem sets. Exam on Tuesday.{/i}
+945	How are you with derivatives? Be honest.
+946	I never really got the hang of them.
+947	Then scoot over here! Neither did I until I started thinking about money.
+948	I can do the math. Explaining it, though...
+949	That was me in my second semester! I could pass the test but couldn't tell you what it was good for.
+950	Pretty good, but I want to hear your version.
+951	Okay, but then I get to hear yours, deal? Mine's all about money.
+952	{i}She closes the course packet and pulls out a blank sheet of paper.{/i}
+953	Works every time with the first-years. Mention money and suddenly everyone's listening.
+954	{i}She copies the example into the corner of the problem set to use with them next week.{/i}
+955	[NOME_ST_ESTUDANTE] invited us downstairs. We agreed we'd sit nearby, watch, take notes and let her do her thing.
+956	{i}The stairs lead down to a room with harsh lighting, long tables and a noisy AC unit. Halfway down, your phone loses its 4G signal.{/i}
+957	{i}[NOME_ST_ESTUDANTE] shares the table with her housemate Rayane and two juices from the snack counter.{/i}
+958	Rayane, I'm gonna log both juices now, mine and yours. We'll settle up later.
+959	{i}She logs two R$ 6 juices back to back. On purpose. One for her, one for Rayane. The wheel spins for a bit each time, but both save.{/i}
+960	{i}You jot down, ‘Two R$ 6 juices, identical, both real.’{/i}
+961	{i}When the dinner line opens upstairs, she heads up, comes back with her tray and logs her cafeteria meal. R$ 4.50.{/i}
+962	{i}This time the screen freezes. The wheel spins and spins and nothing happens. She waits five seconds and taps Save again.{/i}
+963	{i}The screen unfreezes. Two R$ 4.50 cafeteria meals on the list.{/i}
+964	{i}That's her only complaint. She pulls out the floral notebook and writes in a firm hand, ‘duplicated in the basement.’{/i}
+965	{i}[NOME_ST_QUALIDADE] nudges you and points at the screen. You scan the list from top to bottom.{/i}
+966	{i}Two R$ 6 juices. Two R$ 4.50 cafeteria meals. The pairs look just alike.{/i}
+967	Oxe! If all I saw was the list, I'd think the juices were wrong, too.
+968	What would you say?
+969	That there are two pairs of duplicates.
+970	No, the juices are right! One's mine and one's Rayane's. But I only know that because I remember.
+971	That I can't tell.
+972	You really can't. The juices are right, one's mine and one's Rayane's, but I only know because I remember.
+973	On the list, one juice looks just like the other. If I forget whose was whose, I have to check my notebook.
+974	{i}You note the time, the place, what she did and what showed up on the screen. Just the way [NOME_ST_TECHLEAD] likes it.{/i}
+975	{i}[NOME_ST_QUALIDADE] waits for the juice line to thin out, tapping her foot to a beat that's definitely not samba.{/i}
+976	That's where I learned to watch people. From up front you can see it all. Who knows the steps, who's copying the next person, who's faking it.
+977	Oxe, know what I think of when I'm testing a flow? The quadrilha! There's always one couple that comes in at the wrong time.
+978	{i}Her foot starts tapping again.{/i}
+979	Do you still dance?
+980	Every year! I take June off, nobody schedules meetings with me and I come back with two kilos of queijo coalho.
+981	I'd be the one coming in at the wrong time.
+982	Oxe, so what? Every year we had one! I'd put them next to my cousin who's a good dancer and off we'd go.
+983	Teach me the steps.
+984	Right here in line? Let's do it! Two that way, two this way... That's it! Now watch out for that tray coming through.
+985	{i}Friday, 2:30 pm. The beta counter shows 994 students and Vinícius is refreshing the dashboard every minute.{/i}
+986	{i}The pizza's already ordered, ‘just in case.’ The terrace is closed for setup ahead of the 6 pm party.{/i}
+987	{i}You yawn before opening the map. It's been a long week and you'll have less free time today.{/i}
+988	{i}On the screen, each expense gets a long code before it leaves the phone.{/i}
+989	The server's gonna do the same thing. Same ID comes in again? It ignores it and says it's already got it.
+990	I was gonna open with a song called ‘Twice.’ Kidding... Maybe.
+991	Now for the serious stuff. The party playlist. Give me a suggestion. Vinícius's list is all podcasts about pitching.
+992	Some samba to kick things off.
+993	Nice! Put on samba and Tainá's up in a second, getting everyone else on their feet. Nobody wants to go first.
+994	Funk. Go all out.
+995	Now we're talking! Otávio will be downstairs at the café in two minutes, but he was headed there anyway.
+996	A slow song for the end.
+997	A slow one, man? Okay, right at the end could work. That's when everyone's sitting on the floor with the last slice of pizza.
+998	{i}Davi makes a note on the test phone between two screenshots of the app.{/i}
+999	Deal, it's on the list. And it'll only play once, I promise.
+1000	Did you see? A thousand! We hit it at 3 pm sharp and I still can't stop looking at the counter.
+1001	The post goes up in a bit. Listen to this. ‘A thousand students trust GranaGo with their money!’ Strong, right?
+1002	Want a hand simplifying that?
+1003	{i}You cut the bit about trust and leave ‘a thousand students signed up for GranaGo.’ That's what the dashboard counts.{/i}
+1004	How many of those thousand come back and use it again?
+1005	A thousand! ...
+1006	{i}His phone buzzes. He looks at the screen and throws both arms up.{/i}
+1007	A thousand! We did it! Post it, post it, post it!
+1008	{i}He taps Publish and throws both arms up like he just scored a goal.{/i}
+1009	I had butterflies.
+1010	I still get them, you know? And I negotiate with him every week. You did well, though.
+1011	He listened more than I expected.
+1012	He does listen. He just has to get everything out of his head first. Then you can talk.
+1013	I walked away wondering if it went well.
+1014	That's normal. You can never tell in the moment. Come on, let's see what we wrote down.
+1015	{i}Tainá pulls up the written agreement on her laptop.{/i}
+1016	I always ask about the agreement a few days later. If both sides still tell it the same way, it went well.
+1017	Now come on. I want to count how many exclamation points [NOME_ST_CEO] crammed into that post.
+1018	{i}The diagram from Monday's meeting is still on the glass. Phone, queue, cloud, database. Next to it, someone's drawn a pizza with the number 42.{/i}
+1019	{i}You take a sheet of paper and write two sentences, one below the other.{/i}
+1020	{i}‘Delete expense X.’ If the request comes in twice, the expense stays deleted. Nothing changes.{/i}
+1021	{i}‘Add R$ 20 to the total.’ If that comes in twice, the total goes up R$ 40. Everything changes.{/i}
+1022	{i}You read the same line three times before it sinks in. You're a little foggy today, but the idea sticks.{/i}
+1023	{i}The difference fits on one page. One operation is safe to repeat. The other needs a key to tell if it's already happened.{/i}
+1024	{i}At the bottom of the page you write down the recipe. The app sends the expense ID and the server keeps track of IDs it's seen. All you need now is an example outside the app.{/i}
+1025	Pressing the elevator button.
+1026	{i}Press it all you like. The elevator only comes once.{/i}
+1027	Ordering a pizza.
+1028	{i}Order twice and you get two. Unless there's an order number.{/i}
+1029	{i}Otávio's at the little table farthest from the stairs with an espresso and his empty enamel mug beside him, just for company.{/i}
+1030	{i}He spins the empty mug by its handle.{/i}
+1031	Did the basil survive?
+1032	It did. I water it in the morning before everyone gets here. Only scare I had was when I went away and left it with Davi.
+1033	Can I sit here and be quiet with you?
+1034	Of course. That's a good chair. Can't promise you quiet, though. Get me started on plants and I'll talk your ear off.
+1035	Does she call to check on the basil or on you?
+1036	Hmm. You know, I never thought about that. I don't think I'll ask. As it is, she calls every Friday.
+1037	You see, basil is like a server. Can't give it too little water or too much, and nobody remembers it's there until something goes wrong.
+1038	Yes, I'm coming to the party. But I'll be in my little corner by the pizza, and at 9 pm I'm out.
+1039	{i}[NOME_ST_ESTUDANTE] is wearing a lilac sweatshirt and cargo pants. The pink river dolphin still hangs from her backpack.{/i}
+1040	I showed them the notebook, showed them the total, told them about the double lunch and said you're fixing it.
+1041	{i}The dolphin swings from the zipper. She waits for your answer.{/i}
+1042	The server's going to learn to spot duplicates.
+1043	Oh, so I can tell them it's coming? I won't say when. I don't promise dates. Learned that from you guys.
+1044	It can still happen. Let them know.
+1045	I will. I'll tell them today. Better they hear it from me than get a nasty surprise at the end of the month.
+1046	I don't have a date.
+1047	That's okay. I don't promise dates either. Learned that from you guys! I'll just tell them you're working on it.
+1048	And if it does show up twice, I know who's carrying my boxes when I move!
+1049	{i}At the long table, [NOME_ST_ESTUDANTE] and five other students from the shared house, six glasses of juice and six phones. [NOME_ST_QUALIDADE] explains what you want to observe. Everyone agrees. You sit two tables back.{/i}
+1050	{i}You open your notebook and make a column for each person, noting when they open the app and what they do in it. No names, just letters.{/i}
+1051	{i}Bia logs her juice before she sits down. R$ 6. Checks the total. Puts her phone away.{/i}
+1052	Did you guys log your snacks? It takes like two seconds, look.
+1053	{i}The first housemate only opens the app because Bia asked. She looks at the home screen and closes it. No expenses logged.{/i}
+1054	{i}The second and third installed it this week after hearing about it around the house. The icon's there on the second page of their phones. Neither has ever logged an expense.{/i}
+1055	{i}The fourth is Bia's housemate Rayane. She doesn't even open it.{/i}
+1056	{i}The first housemate nods. Same for the fifth. She opens it when her stipend hits, checks the number and disappears until next month.{/i}
+1057	{i}Lorena comes over and looks at your sheet.{/i}
+1058	Should I write ‘after that I'm scared to’?
+1059	Yes, just like she said it. Don't change a word or we lose the most important part.
+1060	Can I count everyone who installed it as a user?
+1061	Oxe, no! Two of them installed it this week and haven't logged a thing. Lump everyone together and those two disappear.
+1062	And notice there's a difference between opening it once a month and using it every day.
+1063	{i}In your notebook, the table adds up like this. Of the five housemates, three only open the app on stipend day and two have never logged anything. Only Bia logs expenses every day.{/i}
+1064	Oxe, you're here! Sit down. I'm wrapping up a list.
+1065	{i}On the tablet is a list of the people who sent the most beta feedback. Bia's in first place with thirty-one messages.{/i}
+1066	I'm messaging each of them today. These are people who write to us at 11 pm, frustrated, and still walk us through every step.
+1067	Hardly anyone ever thanks people for writing a good complaint, huh?
+1068	What are you writing to Bia?
+1069	I don't know yet! I've started over three times. Just ‘thank you’ seems too small for all those messages.
+1070	Tell them what changed because of them.
+1071	Yes! Anyone can send a thank-you. I want to say, ‘You told us about this. Now look what we're working on.’
+1072	Want to split the list?
+1073	Yes! But we write every message from scratch, okay? People can spot a copy-paste a mile away.
+1074	I'm saving Bia's for last so I can take my time with it. She deserves it.
+1075	{i}Monday, 4 pm. The plan for the last three weeks is on the board. Two items and three risks, each with an owner.{/i}
+1076	{i}The rest of the afternoon is yours.{/i}
+1077	{i}You rub your eyes before opening the map. Planning took more out of you than you thought. You'll have less free time today.{/i}
+1078	I'm pulling up the database dashboard for the night we celebrated a thousand signups. A lot of people joined at once. I want to see how the database took it.
+1079	{i}Charts fill the screen. Memory usage, response time, queries per second. Otávio slides the laptop toward you.{/i}
+1080	I'm not telling you where to look. Find the graph that spiked when the party got going.
+1081	{i}You take your time going through the charts. Response time ticks up around 7 pm, then comes back down. Memory barely moves.{/i}
+1082	{i}A little graph in the corner forms a mountain at the same time. Open connections. At its peak, the line hits 80%% of the limit.{/i}
+1083	{i}You point it out. Otávio checks the time against the access log. About two hundred people at once.{/i}
+1084	Right. And that wasn't two thousand people. It was two hundred!
+1085	You see, every time a function runs in the cloud, it opens its own connection to the database. Two hundred ran at once that night, so we had two hundred connections open at the same time.
+1086	{i}You do the math in your head. You don't like the answer.{/i}
+1087	We won't have room.
+1088	Right, we won't. And it won't take everyone. If half of them log lunch at once, we're over the limit.
+1089	Do you know how to fix it yet?
+1090	Not yet. I have a hunch, but I want to test it before I say anything. At least now I know what to ask.
+1091	Does that keep you up at night?
+1092	More so before I had the graph. I'd lie in bed imagining things. Now I know how big the problem is.
+1093	Two hundred people almost put us over the limit. Write that down. This risk is mine.
+1094	{i}You jot down the number and time in your notebook and underline ‘connections’ twice.{/i}
+1095	So, did you survive planning?
+1096	Davi walked out of there looking like he'd lost his dog. He was really attached to those badges.
+1097	You see, in the moment it's tempting to say yes just so everyone leaves the meeting happy. Then I picture their faces three weeks from now when we run out of time.
+1098	I know it's hard to tell Davi the badges will have to wait. But putting them off now costs us the least.
+1099	On his screen, a graph climbs all night long.
+1100	Ask about the graph.
+1101	Let Otávio work.
+1102	Go ahead. Give me a shout if you want to see it later. This graph's gonna be up here a while.
+1103	{i}At midnight the line starts near the bottom. By 6 am it's at the top of the screen.{/i}
+1104	We're home asleep and the bill's going up.
+1105	{i}You ask if it was someone on the outside.{/i}
+1106	Now the function tries three times, waits a little longer between each try, then stops and calls someone.
+1107	About three.
+1108	Hey, that's the number I put in the function! I think three's plenty, too.
+1109	More than I should.
+1110	Me too. I set a limit for the function. I keep promising I'll set one for myself and never do.
+1111	{i}He hands you the Brick, the slowest test phone on the table. You log a R$ 5 coffee and force-quit the app halfway through the upload.{/i}
+1112	{i}You open it again. The coffee's on the phone's list but it won't upload. No warning.{/i}
+1113	First try! Man, you've got a knack for finding bugs.
+1114	Open the crash report. I want to see what error the app sent.
+1115	{i}The report lists every crash the app sent to the monitoring service. Yours is at the top, two minutes ago.{/i}
+1116	{i}Next to the error, along with the phone model and app version, there's one extra field. The user's email address.{/i}
+1117	{i}You scroll down. Every crash this week sent an email address along with it to a service outside the team.{/i}
+1118	{i}You already have your pen in hand.{/i}
+1119	I'll put today's date on it.
+1120	Date and everything? Okay, no getting out of it now. Put my name on it, too. I'm the one who put that in there.
+1121	Why not now?
+1122	Because it's the queue that's holding up people's expenses, man. But fair enough. This one's next on my list.
+1123	{i}You write it down. Name, date and what needs to come out.{/i}
+1124	{i}You write the fix together. On startup, the app looks for stuck items and retries them. You force-quit three more times. The coffee uploads all three times.{/i}
+1125	Yes! Now you can close the app and the queue keeps moving.
+1126	Don't talk to me. I'm in mourning.
+1127	{i}On his screen is a folder called ‘badges.’ Inside, twelve hand-drawn icons, including a piggy bank, a rocket and a golden piece of cheese bread.{/i}
+1128	I love that golden cheese bread!
+1129	The badges aren't dead. They're just on hold.
+1130	{i}Tainá is crossing out and rewriting the risk list on the glass. This morning's three risks already have dates.{/i}
+1131	Hey! Sit down. I want to tell you why I asked about the pressure earlier.
+1132	I used to be the one saying ‘I'm fine’ with a fever.
+1133	At the bank I'd work sick to hit my targets and take pride in it. First one in, last one out.
+1134	I thought being tired proved I was dedicated. Turns out I was just tired.
+1135	And you look exhausted... When you leave here, go straight home, okay? I'm serious.
+1136	If it gets to be too much, talk to me before you pull an all-nighter. Deal?
+1137	Deal.
+1138	I'm holding you to that. If I get a message from you in the middle of the night, I'm calling you right then.
+1139	Who do you talk to?
+1140	Otávio. He notices before I do! He stands by my desk with his backpack on and won't leave until I do.
+1141	Sometimes I don't notice until afterward.
+1142	I used to be like that. By the time I noticed I was already sick in bed. That's why I'll keep checking in with you, okay?
+1143	{i}This morning's retention chart is still on the big screen. One line for everyone, stuck at 22%%.{/i}
+1144	{i}You export the data and group people by the week they joined. The group that joined during the thousand-signup party gets its own line.{/i}
+1145	{i}Older groups drop off in the first few weeks, then level out, low but steady. The party group's only three days old and already down sharply. Lots of people installed on Friday and never logged another expense.{/i}
+1146	{i}On the signup chart, that group was just a nice big spike. On its own, you can see who's already gone.{/i}
+1147	{i}The numbers start dancing on the screen. You stop, drink some water and slowly check the math again. It adds up.{/i}
+1148	{i}You jot the rule in the corner of the page before you forget. What comes first?{/i}
+1149	‘Group people by when they joined.’
+1150	{i}You draw two lines beside it, one dropping and one leveling off. Underneath, you add that ‘coming back’ means logging an expense.{/i}
+1151	‘What counts as coming back?’
+1152	{i}Logging an expense counts. Just opening the app doesn't. Underneath, you add, ‘Group people by when they joined.’{/i}
+1153	{i}On the laptop, a slide with one line in big type and a number showing how many people come back and use the app again.{/i}
+1154	{i}His phone buzzes on the table. The screen says ‘Mom.’{/i}
+1155	{i}He covers the mic with his hand. You whisper a few words and he repeats them into the phone.{/i}
+1156	It's how many people come back to use it.
+1157	It's like customers coming back the next week.
+1158	Mom, it's like customers coming back the next week. Yes! No, Mom, I'm not selling anything at the market!
+1159	She got it! If my mom gets it, investors will too. That's my test now.
+1160	I tested the cafeteria meal with your sentence right there beside me. Already told Tainá how it went.
+1161	And I have to explain limits and derivatives to kids fresh out of high school.
+1162	{i}She twirls the dolphin keychain around her finger without noticing.{/i}
+1163	They're gonna love you.
+1164	You think? Last year's group did. One guy brought me chocolates at the end of the semester and he didn't even pass!
+1165	Did that scare you?
+1166	A little, yeah. With twenty-two I knew everyone's name. With sixty I'm gonna get so mixed up.
+1167	Sixty in one room?
+1168	I know! I already asked for another room. Until we get one, anyone who shows up late gets to stand.
+1169	I still remember when I was the lost one, though. First week, I couldn't even find the classroom.
+1170	I'll start with money. How much did your balance drop today? What if it drops faster tomorrow? There, they're already talking about derivatives.
+1171	{i}Late afternoon at the campus cafeteria. The dinner line hasn't started yet, and the tables are full of people studying.{/i}
+1172	{i}Bia's by the window helping her housemate Rayane with the app. You sit nearby, open your notebook and let them keep going.{/i}
+1173	{i}Rayane logs it anyway. Taps Save. A little wheel starts spinning at the top of the screen.{/i}
+1174	{i}The wheel spins. Keeps spinning. No message.{/i}
+1175	You think?
+1176	...I think so.
+1177	{i}They both look at the screen. The coffee appears on the list with nothing to set it apart from the other expenses.{/i}
+1178	{i}She takes a pen out of her backpack and writes ‘coffee 3.50’ in the corner of her notebook. Exactly what Bia does with her floral notebook.{/i}
+1179	{i}The app saved the coffee just fine. It just didn't tell Rayane.{/i}
+1180	What did you want it to say?
+1181	Oh, I don't know. That it's saved here on my phone and it'll upload on its own later. Then I wouldn't even reach for my pen.
+1182	Can I write down what you said?
+1183	Sure, go ahead! The ‘did it save or didn't it’ part, right? Just don't say I was mad. I wasn't. I just didn't get it.
+1184	{i}You write, ‘Did it save or didn't it?’ Right below that, ‘Saved on phone, waiting for a connection.’{/i}
+1185	Now it's in the definition of done. Let's see anyone forget it now.
+1186	I'd have thought it was a small detail.
+1187	Everyone does. I did, too! Then you turn on the reader, hear ‘button, button, button’ and have no idea where you are.
+1188	How do I test that?
+1189	Easy. Turn on the screen reader, close your eyes and try deleting an expense. If you get lost, you've found something to fix.
+1190	{i}Tuesday, 6 pm. Both PRs passed on Lorena's phone. The coworking space is emptying out, but hardly anyone's gone home.{/i}
+1191	{i}You create a test account and log made-up expenses. Campus cafeteria R$ 4.50, copies R$ 2.40, bus fare R$ 4.70. A student who doesn't exist, having a very sensible month.{/i}
+1192	{i}You take screenshots on the Brick and the Rocket. Davi checks each one for any real names hiding in there.{/i}
+1193	Now the submission checklist. Open the beta version history. I wanna see how long the store took.
+1194	{i}The history is a long table. You look for the last version submitted to Google.{/i}
+1195	{i}Submitted Wednesday. Approved Friday. Two whole days sitting in review.{/i}
+1196	{i}Two rows up, an earlier version has a red mark. Rejected. The reason, in a few words of English, was a missing privacy policy link.{/i}
+1197	And even the last one spent two days in the queue. The store's in no hurry.
+1198	{i}You note both dates and the reason for rejection in your notebook next to the submission checklist.{/i}
+1199	So we submit well ahead of time.
+1200	Way ahead! I've already blocked out a week and I'm still worried it's not enough. Never seen a fast app store, man.
+1201	I'll check the link, you check the screenshots?
+1202	Deal! Open the link on your phone, too. Last time it worked on my computer. That's how I lost three days.
+1203	Okay, privacy policy link, check. Screenshots with no real data, check. Man, we're turning into pros!
+1204	{i}Davi eats a slice of cold pizza left over from lunch straight out of the box, his test phone propped against a can of guaraná.{/i}
+1205	Want some? It's cold, but it's good honest pizza.
+1206	Calmest day for PRs since I started here. Seriously! Nobody yelled, nobody reverted anything.
+1207	I read your PR in ten minutes. Lorena tested mine in half an hour. Small PRs make life so much easier.
+1208	{i}He turns the box your way. One slice left.{/i}
+1209	I'll take some honest pizza.
+1210	Knew you'd want it! Grab a napkin, that one's dripping. Don't even bother heating it up. It's better cold.
+1211	Too calm. I'm suspicious.
+1212	Don't say that where the server can hear you! I'm suspicious too, man. Checked the dashboard like three times today.
+1213	You take it. Your PR was the hard one.
+1214	Man, did you have to remind me? Lorena spent half an hour on that thing. But I'll take it. I haven't had dinner yet.
+1215	{i}He opens a script that creates fifty fictional students. Each one opens the app, logs an expense and requests the list.{/i}
+1216	The night we celebrated a thousand signups, I saw something on the database dashboard that worried me. I want to see if it happens again with fewer people.
+1217	{i}Otávio hits Enter. Response time barely budges on the dashboard.{/i}
+1218	{i}The connections line is another story. It starts at ten and shoots up. Thirty, forty, sixty.{/i}
+1219	{i}The line hits sixty and he's watching the other graph.{/i}
+1220	Sixty!
+1221	Sixty? I stopped it. And that's fifty fake users logging one expense each.
+1222	Stop, stop!
+1223	I stopped it, I stopped it. Let me see... Sixty. And that's just fifty fake users with one expense each.
+1224	You see, the database is still holding up. But look how high the connection count's already climbed with so few people.
+1225	If that's fifty people, imagine the campus cafeteria on the first day of class.
+1226	{i}You write in your notebook, ‘Ten connections at idle, sixty with fifty fake users.’{/i}
+1227	{i}He points to a yellow sticky note on his laptop lid. ‘9 pm.’{/i}
+1228	{i}He checks the time and smooths down a corner of the note that's starting to peel up.{/i}
+1229	What if it goes down at 9:05 pm?
+1230	Then I turn off the new stuff, let you all know and go to bed. I'll fix it in the morning after coffee.
+1231	Why didn't anyone help you that night?
+1232	Because I didn't call anyone. I felt bad calling in the middle of a birthday party. These days I'd call.
+1233	Do you actually stick to it?
+1234	Almost always. Last week I stayed till 9:30 pm and Davi came over and showed me the sticky note without a word.
+1235	When you're tired, you don't fix anything. You just leave yourself more work for tomorrow.
+1236	{i}The glass meeting room is dark. You turn on just the corner lamp and the sticky notes on the wall become colored shadows.{/i}
+1237	{i}You take your time reading about load testing. Without a target set in advance, how do you know if the result was good?{/i}
+1238	{i}On a sheet of paper, you sketch an imaginary dashboard. List load time in the middle. Around it, everything else to watch. Errors, open database connections, the upload queue and the cloud bill at the end of the month.{/i}
+1239	{i}Underneath, three questions for the scenario. How many people? Doing what? At what time?{/i}
+1240	{i}The lamp's the only light on the whole floor. You realize you've read the same paragraph twice and decide to stop on the next page.{/i}
+1241	{i}There's room for one more line on your dashboard sketch.{/i}
+1242	Use only fake users.
+1243	{i}Never use real people's data. You make up a name for the first student and she's already got a cafeteria meal logged.{/i}
+1244	Mark lunchtime.
+1245	{i}You shade in 11:30 am. Underneath, you underline ‘fake users, fake data.’{/i}
+1246	Meet my housemates! [NOME_ST_NPC_JOANA] studies languages, [NOME_ST_NPC_RAYANE] studies physical education and today we got together to test the new version.
+1247	And we're already official GranaGo testers, you know. All we're missing are the ID badges.
+1248	We started out helping Lorena and now we can't stop.
+1249	Save me a seat.
+1250	I will, I will! Get here early, though. One chair wobbles and last time I got stuck with it.
+1251	If I come, do I just watch?
+1252	Just watch! I thought it'd be a breeze. Then this girl got stuck on a button and I had to sit on my hands.
+1253	Who's paying for the cheese bread?
+1254	Now that's what I wanna know! Joana paid last week and she's already said she's not doing it again.
+1255	{i}At the corner café, three phones sit on the little table beside a basket of cheese bread. Bia, Joana and Rayane are testing the version headed for the app stores.{/i}
+1256	{i}You sit at the next table and quietly open your notebook. Today you just watch. No helping.{/i}
+1257	Oh, hi! I brought backup from the house today. [NOME_ST_NPC_JOANA] and [NOME_ST_NPC_RAYANE] test everything with me, you know.
+1258	{i}Joana's phone has huge text and the screen reader turned on. She moves her finger down the list and a rapid voice reads each line.{/i}
+1259	{i}She stops at the trash can beside an expense. The voice says, ‘Delete Copies, R$ 2.40.’{/i}
+1260	I was about out of patience with that button, you know. Now it gets my vote.
+1261	{i}Rayane's at the window, where she gets a weak 4G signal. She taps Delete on a R$ 3.50 coffee.{/i}
+1262	{i}The confirmation pops up. She taps Cancel. Then she slowly scrolls through the whole list and checks the total twice.{/i}
+1263	Wait. I canceled and the coffee's gone anyway.
+1264	I'll write it down for Lorena. Time and everything, just how she likes it.
+1265	{i}Bia logs today's R$ 4.50 cafeteria meal and stares at the total for a while without a word.{/i}
+1266	{i}She smiles at the screen. That smile's for the total.{/i}
+1267	What's changed for you?
+1268	I went to bed last night and only realized today that I hadn't checked my notebook. I forgot! I never forget.
+1269	I don't say anything.
+1270	{i}She runs a finger along the corner of her floral notebook and leaves it closed. Then she notices you and laughs.{/i}
+1271	{i}Three lines in your notebook. The trash can label worked with the screen reader. Canceling removed the coffee from the list. Bia still trusts the total.{/i}
+1272	{i}Three lines in your notebook. The trash can label worked with the screen reader. Canceling on weak 4G left everything unchanged. Bia trusts the total.{/i}
+1273	{i}Down below, a bus shuts its doors and pulls away.{/i}
+1274	I'm scared, too.
+1275	Oh, am I glad to hear that! I spent all day thinking it was just me and trying to look calm.
+1276	What would you do if it went wrong?
+1277	I'd turn off what we just released, tell everyone and only then try to figure out what happened.
+1278	You look calm.
+1279	Old habit from the bank! I learned to look calm with a line out the door. I barely slept, though.
+1280	Friday we're doing our weekly review over cake. Everyone shares one thing that went right and one that went wrong.
+1281	And nobody needs to pull an all-nighter, okay? But you can't skip the cake!
+1282	{i}Five columns on the tablet, one per student. The same note appears in four of them.{/i}
+1283	They thought the ‘+’ was for adding money instead of an expense.
+1284	Those of us who built the app have been reading ‘+’ as ‘new expense’ for months. We don't even see it anymore.
+1285	I'd read it as ‘money coming in,’ too.
+1286	See? And you work here! I can't count you in the results, but that helps. I thought the problem was the small print.
+1287	How'd the fifth one get it right?
+1288	He already used a similar app. Didn't read a thing. Went straight for the ‘+’ from memory. That's why I don't count him as proof.
+1289	Put ‘New expense’ on the button.
+1290	Could work. Or they might think it means something else! I'll bring it up and we'll try again with five new people.
+1291	Where's the evidence? Right here. Four out of five. I'll show Davi tomorrow.
+1292	The mentor from the accelerator's coming to watch. She was an investor for ten years. Man, everyone who rehearses with her ends up changing a ton of stuff!
+1293	{i}The warehouse auditorium is nearly empty. In the third row sits a woman with gray hair and a closed notebook in her lap. You sit two seats over and get the stopwatch ready.{/i}
+1294	{i}Vinícius takes the stage. A thousand students, the party, the signup curve, the market, competitors, the story about his mom and a list of everything GranaGo still plans to do.{/i}
+1295	{i}The stopwatch passes three minutes. You raise your hand like you agreed. He doesn't see you.{/i}
+1296	{i}Four minutes and forty seconds.{/i}
+1297	{i}The mentor opens her notebook for the first time. She doesn't write a thing. She asks just one question.{/i}
+1298	{i}‘Of the students who signed up a month ago, how many still use the app?’{/i}
+1299	{i}Silence in the auditorium. Vinícius looks at the slides, then at you.{/i}
+1300	She listened to me for four minutes and that's all she wanted to know.
+1301	{i}You take the laptop to the back row together. You read out the time for each section and he decides what to cut.{/i}
+1302	{i}Out goes the market. Out go the competitors. Out go the future plans. Out goes the signup curve.{/i}
+1303	Four slides gone. That hurts...
+1304	What about the story about your mom?
+1305	That stays! Man, if I cut my mom out of the pitch, she'll find out. Then I've got some explaining to do on Sunday.
+1306	It's better now.
+1307	It is, isn't it? I hate that! I spent a whole weekend on that competitors slide and you don't even miss it.
+1308	Does it hurt more than that silence?
+1309	No, the silence was worse! Knowing how many come back the next week is one thing. She asked about a month. And I just stood there with my mouth open.
+1310	{i}You write down the mentor's question word for word in your notebook.{/i}
+1311	{i}He looks out at the empty seats.{/i}
+1312	Pick one face and talk to that person.
+1313	Just one? Then it's my mom. She'll be in the front row. Hope she doesn't cry or I'll start, too!
+1314	Nobody would ever guess.
+1315	I cover it up by talking! Notice how I never stop walking around onstage? That's so nobody sees my leg shaking.
+1316	If you forget the name, read it off your shirt.
+1317	Man, that's it! I'll wear the company shirt. Except the name's on my chest, so I'll have to read it upside down...
+1318	Today I'm rehearsing till my voice gives out. By demo day I want to know the words so well I'm bored.
+1319	{i}Wednesday, 11:30 am. This morning you settled on a load test, a vault for the token and a plan for account deletion.{/i}
+1320	{i}Version 1.0 goes to the app stores this afternoon. Until then, lunch is yours.{/i}
+1321	{i}Otávio eats at his desk, glass lunch container on one side, load test graph on the other.{/i}
+1322	Have a seat. I'm trying to eat my rice and beans without taking my eyes off this graph.
+1323	It reminds me of a Friday in 2009. Today you get the whole story.
+1324	Friday, 6 pm. We shipped everything at once. New database, new screen, new billing system. We were supposed to be celebrating.
+1325	{i}His fork stops halfway to his mouth.{/i}
+1326	What stuck with you from that night?
+1327	I can still taste the coxinha I ate at 3 am. And I walked out of there with three rules.
+1328	Did you find the culprit?
+1329	I did. The new screen. Last thing I checked, of course, because I was sure that couldn't be it.
+1330	Did anyone come back from the birthday party?
+1331	Not till Saturday. They brought me a piece of cake wrapped in a napkin. I was mad, but I ate it.
+1332	After that I stopped shipping on Fridays and stopped releasing everything at once. If something breaks, how am I supposed to know which change did it?
+1333	And rule three, no fixes after 9 pm. When I'm tired, I can't spot a single mistake.
+1334	{i}He closes his lunch container and turns back to the graph. Database connections are holding steady for now.{/i}
+1335	{i}In the glass meeting room, Davi has two tabs open. Google's data safety form and Apple's. Beside him, a half-empty pack of cookies.{/i}
+1336	Am I glad you're here! The store wants to know everything the app collects. Everything! And why, and how to delete it.
+1337	{i}You go field by field. Email to sign in. Expenses and categories to show the total. Location and contacts? Nothing.{/i}
+1338	Man, what about the logs? Do they send anything personal?
+1339	{i}You remember last week's review. The sync log only keeps the ID and status. You check ‘Diagnostics’ and move on.{/i}
+1340	What about ‘how to delete it’?
+1341	{i}You write, ‘In the app, go to Settings, My account, Delete account. Data is deleted within 15 days.’ The same answer Bia got this morning.{/i}
+1342	{i}The submission history shows what you saw last week. Two days in the queue for the last version and a rejection over the link.{/i}
+1343	{i}He opens the submission history. The last beta spent two days in review at Google. An earlier version was rejected for a missing privacy policy link.{/i}
+1344	{i}You open the link on the test phone. It loads. The text gives the same 15 days as the form.{/i}
+1345	{i}He saves the completed form and puts a sticky note on the monitor. ‘Submit today.’{/i}
+1346	Submit today and pray. Kidding! Submit today and keep an eye on it.
+1347	If it were just me here, I'd check ‘collects nothing’ just to get it over with.
+1348	No, you wouldn't.
+1349	Yeah, I wouldn't. But I'd spend a long time staring at that option! Thanks for doing this with me.
+1350	Would the store find out?
+1351	Probably sooner or later, right? And Bia would read that the app doesn't store anything while we've got her email sitting right there. Can't do that.
+1352	Every form makes you want to do that.
+1353	Right? At some point you'll check anything just to get to the next screen. That's why I wanted to do this together.
+1354	{i}You rub your eyes. Forms take more out of you than you'd think.{/i}
+1355	{i}He turns the Brick over in his hand. It's the oldest test phone on the table.{/i}
+1356	What if the store rejects it?
+1357	We read the reason and submit again.
+1358	Yeah, that's what we did last time and it worked. If the store rejects it, I'm the one who's gonna need approval. ...Sorry, it slipped out.
+1359	Then you're gonna need approval.
+1360	Man... That was my joke! Been saving it since yesterday for when we hit submit and you just used it up.
+1361	Which part worries you?
+1362	The link. I dreamed I clicked it and got the campus cafeteria menu, can you believe it? Woke up and checked. It was fine.
+1363	{i}You laugh anyway. So does he, and his shoulders relax a little.{/i}
+1364	Deal. If they reject it, we fix it and submit again. I'm nervous, but at least we have a plan.
+1365	And I've got an online match Saturday. If they approve it, I play to celebrate. If they reject it, I play to forget.
+1366	{i}At the other end of the table, Davi fills out forms. You open both stores' documentation side by side.{/i}
+1367	{i}On Google, whoever submits picks the percentage. Ten, fifty, a hundred. On Apple, the phased release follows a seven-day schedule.{/i}
+1368	{i}Both stores review each version before it reaches anyone. And once it's installed, there's no going back.{/i}
+1369	{i}You draw three steps in your notebook. Underneath, you write, ‘Submit well ahead of time.’{/i}
+1370	Draw a switch next to them.
+1371	{i}That's the feature flag. You accidentally draw it bigger than the stairs. You leave it that way so you won't forget.{/i}
+1372	Put a person on each step.
+1373	{i}On the first step, you write ‘Bia.’ Suddenly you want to open the app and check everything again.{/i}
+1374	{i}At the corner café, Tainá has a forgotten piece of cheese bread on her plate and the wording for the account deletion screen open on her laptop.{/i}
+1375	{i}You read, ‘Account deletion entails the irreversible erasure of associated data, notwithstanding statutory retention requirements.’ Your tongue trips over ‘notwithstanding.’{/i}
+1376	See? You stumbled. If you stumble reading it out loud, Bia will stumble over it, too.
+1377	{i}‘When you delete your account, we delete your expenses within 15 days. If you linked a bank, we cancel that authorization, too. We only keep what the law requires.’{/i}
+1378	Better, right?
+1379	I can read it without taking a deep breath.
+1380	Good! All I did was break up the long sentences, swap in some everyday words and put the deadline in numbers.
+1381	What's ‘what the law requires’?
+1382	Oh, I did leave that out! If you're asking, Bia will too. I'll put an example right next to it.
+1383	The first one sounded more serious.
+1384	It did, didn't it? But Bia needs to know what's going to happen to her expenses, and she'd never find that in the first one.
+1385	I spent five years in customer service at the bank. Half the calls were people scared by something nobody could understand.
+1386	{i}At the campus cafeteria, Bia's in line with her tray in one hand and her phone in the other.{/i}
+1387	{i}She gets to the register, pays and logs it on the spot.{/i}
+1388	{i}Lunchtime at the campus cafeteria. The line stretches out the door to the basement stairs.{/i}
+1389	{i}You watch without getting in the way. Almost everyone's holding a phone as they walk with their tray.{/i}
+1390	{i}A group of five pays at the register and logs lunch in GranaGo one after another. Forty people do the same in the next ten minutes.{/i}
+1391	{i}This is the time you simulated this morning. Now you can see how rushed people are as they leave the register, tray in hand.{/i}
+1392	{i}This is the time Lorena helped you pick this morning. Now you can see how rushed people are as they leave the register, tray in hand.{/i}
+1393	{i}At the next table a guy logs lunch, waits, looks at the screen and logs it again.{/i}
+1394	See? He didn't even wait for the app to respond. Nobody waits two seconds at lunch.
+1395	{i}You note the time, how many people per minute and the way they tap again when the screen's slow. No names.{/i}
+1396	You didn't wait either?
+1397	Me? I was the worst! That's how I ended up with two lunches on my list. Tapped again on the bus.
+1398	What if the line doubles?
+1399	It will. Happens at the start of every semester. If the app can handle twice this line, it can handle anything.
+1400	Your beans got cold.
+1401	Égua, they did! Didn't even notice. I got so busy counting people with you and nobody even asked me to.
+1402	{i}She goes back to her plate, still watching the line.{/i}
+1403	{i}Lorena takes her time over lunch, her little notebook of quotes open beside her plate.{/i}
+1404	We got our first five-star review from a beta tester today. Listen. ‘Now I trust the total.’
+1405	{i}She copies the line into her notebook in the neatest handwriting on the page. On the previous page, back in week one, ‘the app judged me for my coffee.’{/i}
+1406	You can tell the whole story of the app just from these quotes. From ‘my total has a mind of its own’ to this one here.
+1407	What bad day?
+1408	Oh, we'll have one, trust me. I've never seen a release where everything went right. Oxe, why do you think I test so much?
+1409	Read it again.
+1410	‘Now I trust the total.’ Oh no! Look, I dripped on the notebook. Hand me a napkin before it all smears.
+1411	Which one's your favorite?
+1412	Until today, the coffee one. That person was genuinely mad and I was sitting there laughing to myself! Now I'm not so sure.
+1413	{i}In the Aceleradora Maré auditorium, the stage is lit and the seats are empty. The accelerator's mentor waits in the front row, legs crossed.{/i}
+1414	And cross your fingers she doesn't ask that same question from the first rehearsal. Spoiler alert, she will.
+1415	{i}The mentor raises her hand. Her voice is calm and unhurried.{/i}
+1416	{i}‘Of the students who signed up a month ago, how many still use the app?’{/i}
+1417	{i}She lowers her hand. No more questions.{/i}
+1418	Well! Look, we've grown a lot, the party for our first thousand signups was a milestone, word of mouth in the shared houses is incredible, and...
+1419	{i}You clock a minute and twenty seconds. The number only comes at the end. In the beta, 57 percent come back to log expenses every week, up from 41 before the duplicate entry fix. Nothing about the people who joined a month ago.{/i}
+1420	{i}The mentor thanks him and steps out to take a call.{/i}
+1421	So? How'd I do?
+1422	{i}You point to the question in your notebook. How many of the people who joined a month ago still use the app?{/i}
+1423	You saved the number for the very end.
+1424	A minute twenty? Jeez. In my head I said it right up front! And I led with signups again.
+1425	She asked about something else.
+1426	Oh man, you're right. She wanted to know who sticks around after a month and I started talking about the party!
+1427	Read it yourself. I got it all down.
+1428	Let me see... I said ‘incredible’ four times? Four! And the number's way down there, practically falling off the page.
+1429	Okay, number first. I'll skip the party entirely. Tomorrow I'll practice with the stopwatch.
+1430	Thanks, seriously! No investor ever tells me where I'm rambling. You told me in a minute!
+1431	{i}You feel the weight of the morning in your shoulders. Vinícius notices.{/i}
+1432	Hey! Rehearsal break. Tell me something. You're staying for demo day, right?
+1433	Of course. Where should I sit?
+1434	Sit behind my mom. Next to her you'll end up in the video. She holds her arm way out when she films.
+1435	I will if you lead with the number.
+1436	Okay, deal! If I start with the party, you've got permission to cough really loud.
+1437	Do you want me to stay?
+1438	I do. If I get tangled up onstage, I'll look at you and remember you've already seen me mess up.
+1439	She'll be in the front row filming vertically. I've made my peace with it.
+1440	She's already told the whole family chat. I've got aunts who'll watch the livestream and give a running commentary!
+1441	When I go back to Campinas, she still shows me the notebook where she worked out my stipend budget.
+1442	Deep down, GranaGo is that notebook. Only you never lose your page!
+1443	{i}Wednesday, 1:30 pm. The first-day spike came and went without anyone noticing. Tomorrow's demo day.{/i}
+1444	{i}Wednesday, 1:30 pm. The spike passed after twenty tense minutes. Tomorrow's demo day.{/i}
+1445	{i}It's your last stretch of free time before the big day onstage. The city's full of first-years with new backpacks.{/i}
+1446	{i}Davi hasn't taken his eyes off the dashboard. His leg keeps bouncing under the table.{/i}
+1447	Did you see the number? Did you?
+1448	Okay, there were those twenty minutes when the list was slow. Still processing that. But nobody lost an expense, and I wouldn't trade that for anything.
+1449	When I started here, we had two hundred people using the app. I read so many reviews I knew half of them by name.
+1450	{i}He shows you his phone. A message from his mom, three exclamation points and all, asking if his app is the one in the college paper.{/i}
+1451	Tell her the truth.
+1452	That it's the one from Bia's house chat, not the paper? Then she'll call and ask me what that is, man. Okay, I'll explain on Sunday.
+1453	Let her think it is.
+1454	I will. By now she's probably told the whole street. I'm not gonna spoil it.
+1455	Which button's yours?
+1456	Save! I redid that button like six times. Today I watched the number go up, all those people tapping it, and I almost cried.
+1457	Today the app clocked in instead of locking up. Okay, that was terrible. I'm too sleepy to do better.
+1458	{i}Otávio has the dashboard open and his enamel mug in hand, as always. Only today he's smiling at the graph.{/i}
+1459	Know what I liked best? Hardly anyone noticed we had a spike today.
+1460	I kept an eye on the house chat and nobody said a word. The phone didn't even ring! When everyone forgets the database exists, I'm happy.
+1461	You see, if someone has to stop eating lunch to complain about the app, something's already gone wrong on our end.
+1462	{i}He takes a sip and checks the time in the corner of the dashboard.{/i}
+1463	Are you going onstage tomorrow?
+1464	Me? No way! I'll be in the back with the dashboard open on my lap in case the demo decides to freeze.
+1465	Feeling proud?
+1466	I am. Especially of Davi! Just don't tell him or I'll hear about it all week.
+1467	What about the mug?
+1468	This one's from 1998 and it's never given me any trouble. I've changed jobs, moved homes and switched computers. It's come with me every time.
+1469	I'm out of here at 6 pm today. Tomorrow's the big show, and I'll leave the stage to Vinícius.
+1470	{i}In the glass meeting room, Tainá's covered an entire wall in coral, yellow and green sticky notes. All eight weeks, from the first interview to today's spike.{/i}
+1471	Perfect timing. I'm sketching out our eight-week retrospective.
+1472	I'd ask for help sooner instead of trying everything on my own first.
+1473	Good one! I know asking can feel awkward, but that passes in five minutes. When I try to figure it all out myself, there goes my whole night.
+1474	I'd go to the campus cafeteria more often to watch Bia use the app.
+1475	Same here. Every time someone went, they came back with something the interview missed.
+1476	I'd test peak traffic earlier, before things got tight.
+1477	And I'm not collecting these notes to figure out who to blame, okay? I just want next time to be easier.
+1478	{i}Bia's at a corner table surrounded by first-years with problem sets from calculus tutoring. When you arrive, she takes a deep breath.{/i}
+1479	Égua, I've never been onstage! In school I'd even duck out of group presentations.
+1480	I told them the lunch I logged on the bus only shows up once now. And I warned them you can't delete it yet.
+1481	I showed them how I check my notebook. After today's scare, I'm sure not telling anyone to trust it blindly!
+1482	I told them about calling you guys. Said I'd check tonight to see if I can delete the right lunch.
+1483	{i}She looks down at her speech, all scribbled over.{/i}
+1484	Tell them that tomorrow.
+1485	That's it? Well, I can tell that story! I was trying so hard to make it sound nice it came out like a graduation speech.
+1486	What if you forget?
+1487	Then I'll open my notebook. It's all in there. Hope nobody thinks it's weird to talk about an app with a notebook in my hand.
+1488	Want to rehearse with me?
+1489	Yes! But put on your investor face, okay? Vinícius grinned the whole time we rehearsed and that didn't help.
+1490	I think tomorrow I'll just tell them what happened, the amount and everything.
+1491	{i}First day of the semester. The campus cafeteria is loud and the line still stretches almost to the stairs, even after lunch.{/i}
+1492	{i}At the table in front of you, three first-years with new backpacks line up their phones. Three different apps, three signup screens.{/i}
+1493	{i}One of them gives up on the first app three screens in. It asked for his CPF before showing him anything.{/i}
+1494	{i}The second stays open longer. It's got a colorful chart, but the first-year can't find where to log lunch.{/i}
+1495	{i}So he asks. [NOME_ST_ESTUDANTE] points to her own phone. ‘I use GranaGo. Try logging lunch there and see if you can find the total.’{/i}
+1496	{i}The first-year opens GranaGo. You follow every tap from signup to his first expense.{/i}
+1497	{i}Email and password. A screen explaining what the app stores and how to delete it. He reads Tainá's short sentence all the way through.{/i}
+1498	{i}On the home screen, his finger hovers as he looks for something. You note a four-second pause at the monthly total, as if he were looking for a balance.{/i}
+1499	{i}Then he taps the new expense button. Types 4.50. Picks ‘Food’ and taps Save.{/i}
+1500	{i}Lunch shows up just once and the total changes right away. He shows his friend the screen without a word.{/i}
+1501	Write that down! First time using the app and he did it on his own in a minute and a half! Did you see him pause right where Ítalo got stuck?
+1502	Write that down! First time using the app and he did it on his own in a minute and a half! Did you see him stop to look for a balance?
+1503	{i}You write in your notebook, ‘Recommended by a returning student,’ ‘asking for CPF too soon puts people off,’ ‘looked for balance.’ No names.{/i}
+1504	He wanted to know how much he had left.
+1505	Oxe, exactly! And we show how much he's spent. Nobody comes in talking about a ‘monthly total.’ That's going in the retrospective.
+1506	He read Tainá's sentence all the way through.
+1507	I saw! Tell her that. She rewrote it about ten times. I'll bring up the balance in the retrospective.
+1508	{i}Lorena props her tablet against her juice glass and reads reviews under her breath like she's grading essays.{/i}
+1509	A 4.6 average on the last fifty reviews. Fifty! Last week I was celebrating when we got three.
+1510	But [NOME_ST_ESTUDANTE]'s call doesn't show up here, you know? If I only read store reviews, I wouldn't even know about the issue with deleting expenses.
+1511	I already copied one into my little notebook. ‘The app that doesn't make me feel stupid about money.’
+1512	{i}She silently reads the line again.{/i}
+1513	She's talking about feeling embarrassed, not about the app.
+1514	Yeah, she doesn't even say what the app does. You know, I've felt that way, too. Standing in line at the bank, paper in hand.
+1515	Are you going to reply?
+1516	I am, but I don't know what to say yet. I've started three times and everything sounds like an ad. Think I'll just say thanks.
+1517	How many fit in that little notebook?
+1518	Three pages left! I'm already writing on the cover. The company's buying the next one. I'm getting a receipt.
+1519	That's my quote of the year, you know? That's why I love testing with people.
+1520	{i}Dress rehearsal at Aceleradora Maré. Today the big screen's actually on and the GranaGo logo fills the whole wall.{/i}
+1521	{i}You open the dashboard on your phone and go through the slides one by one.{/i}
+1522	{i}Signups, over three thousand as of today. Checks out. Students who closed out the month with a verified total, 312. Checks out.{/i}
+1523	{i}Weekly retention. The slide says 75 percent. The dashboard says 57.{/i}
+1524	{i}You hold your phone up beside the slide.{/i}
+1525	Fifty-seven. Check it with me.
+1526	Fifty-seven. Yeah, you've got it right. I must've typed that at 1 am.
+1527	57 is good, too.
+1528	It is, right? And if anyone asked me where I got 75, I wouldn't have had an answer.
+1529	Who else saw this slide?
+1530	Just my mom. She loved it, but she loves everything! Thank goodness she didn't send it to the family chat.
+1531	Man, imagine me saying 75 onstage and someone in the front row pulling up our dashboard. There goes my career!
+1532	{i}He fixes the slide right away. Then you ask the tough questions. Where's the number from? How many people is that? What if the internet goes out mid-demo?{/i}
+1533	{i}At the end of rehearsal, the accelerator's mentor raises her hand again.{/i}
+1534	{i}The mentor nods and lowers her hand.{/i}
+1535	So, we had the party for a thousand signups, then signups really took off, and today...
+1536	{i}You hold up your notebook with one word written on it. ‘Number.’ He stops mid-sentence.{/i}
+1537	{i}The mentor nods. Vinícius slowly lets out his breath.{/i}
+1538	Thanks. Without you I'd be walking out there tomorrow with a 75 on the big screen and a smile on my face.
+1539	{i}You yawn halfway through the pretend applause. Vinícius laughs.{/i}
+1540	{i}Vinícius paces the empty stage, talking to himself.{/i}
+1541	Help me with my opening line? I change it every ten minutes.
+1542	Listen to this one.
+1543	‘I almost dropped out of college because I couldn't afford it.’
+1544	{i}He pauses for a long time, looking out at the empty seats.{/i}
+1545	...Too dramatic?
+1546	No. Keep it.
+1547	It stays! That's it, I'm done changing it. If I come back with another one in ten minutes, stop me.
+1548	A little. Say it faster.
+1549	Skip the pause? Aw, I spent all morning rehearsing that pause! Okay, I'll shorten it. But I'm still gonna look at the audience.
+1550	Is it true?
+1551	Yeah. I was two months behind on rent. I'd even looked up the fare back to Campinas.
+1552	We'd already gone from twelve slides to eight. Every one I cut made me a little calmer.
+1553	And that story doesn't need dressing up. Tainá says that about Bia all the time. Guess it goes for me, too.

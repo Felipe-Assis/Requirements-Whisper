@@ -1,5 +1,11 @@
 suite	exit	casos	passaram	pulados	sem execução	recibo
-cgs_final	None					cgs_final.1.txt
+cgs_final	0	8383	3	8380	0	cgs_final.1.txt
 audio_favores_percursos	1					audio_favores_percursos.1.txt
+audio_favores_percursos	None					audio_favores_percursos.2.txt
 mapa_presenca	0	8383	21	8362	0	mapa_presenca.1.txt
-cgs_ganchos	None					cgs_ganchos.1.txt
+cgs_ganchos	0	8383	25	8358	0	cgs_ganchos.1.txt
+ponta_a_ponta	0	8383	8	8375	0	ponta_a_ponta.1.txt
+joice_percurso	0	8383	6	8377	0	joice_percurso.1.txt
+favores_campanha	124					favores_campanha.1.txt
+evolucao_corporativo	0	8383	25	8358	0	evolucao_corporativo.1.txt
+favores_joice_trio	0	8383	121	8262	0	favores_joice_trio.1.txt

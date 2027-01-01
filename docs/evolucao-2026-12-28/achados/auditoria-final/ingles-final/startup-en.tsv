@@ -1,0 +1,1325 @@
+1	MVPs and short cycles
+2	You still go through the whole life cycle. Discover, specify, build, test, launch, measure. At a startup, each round is quick. An MVP is the smallest release that solves a real problem and lets you learn from users. Keep the scope small and the quality high. App stores review each release.
+3	Ask about a recent incident. Who was involved? What happened? What came of it? Suggesting a solution in the question hides the problem. Replace adjectives like ‘easy’ or ‘modern’ with a task and an observable result. If people disagree, ask what each person expects and look for a shared goal.
+4	Functional requirements describe what the system does. Run it to test them. Nonfunctional requirements measure quality, like ‘2 seconds or less 95% of the time on 4G.’ Constraints come from outside rules like the LGPD, app store policies, and Open Finance. An idea to validate is a hypothesis that still needs evidence.
+5	User story: ‘As a (who), I want to (action) so I can (benefit).’ Criterion: Given (situation with values), when (action), then (verifiable result). An edge case covers what changes off the main path, like canceling a deletion and keeping the total at R$ 100.
+6	Before you code, go through a checklist. Is anything missing? Could someone read it two ways (ambiguous)? Does it contradict another rule (inconsistent)? Can you test it? A fix in the document costs an afternoon. In production, it costs a release.
+7	Negotiating scope changes
+8	When a new request comes in halfway through, take a beat before saying yes or no. Explain how it affects existing commitments, offer options (ship the basics first or investigate and renegotiate the date), and write down what you and the requester agree on.
+9	Capacity, risks, and metrics
+10	Capacity is limited. Pick what meets a confirmed need. Each risk needs an owner, a trigger, and a plan. Product metrics like retention and how many people check their totals tell you whether life got better for users. Downloads and feature counts are vanity metrics.
+11	Financial data, the LGPD, and Open Finance
+12	Financial data is high-risk personal data. Keep only what you need, for a specific purpose and a set time. Erase it when users delete their accounts. With Open Finance, users give consent through their financial institution. Consent expires and can be revoked. The app never asks for a bank password. Tokens go in the phone’s secure storage.
+13	An ear for product
+14	Asked for a specific example and clarified ‘easy’ before getting feedback.
+15	Given, when, then
+16	Picked the criterion and the edge case before getting feedback.
+17	Requirements detective
+18	Found at least 2 of the 3 defects before getting feedback.
+19	First draft
+20	Saved your own writing as a draft after the self-assessment.
+21	A workable deal
+22	Confirmed a valid agreement without picking a bad option along the way.
+23	Eyes on the MVP
+24	Your first plan covered the 2 essential items, and you picked a suitable metric before getting feedback.
+25	A review that catches trouble
+26	Started with tests and a small PR and left a useful review before getting feedback.
+27	Data guardian
+28	Got token storage and account data deletion right on your first try without help.
+29	Phased rollout
+30	Rolled out 1.0 in stages before getting feedback.
+31	Team GranaGo
+32	Reached friendship level 5 or higher with Tainá, Otávio, Davi, and Lorena.
+33	Bia logged a campus cafeteria meal at R$ 45.00 instead of R$ 4.50. What does the app need to let her do? The new amount must be greater than zero.
+34	Ask for confirmation before deleting and keep the expense if the user cancels
+35	Refresh the list and recalculate the total after a deletion or sync
+36	Badges for using the app regularly
+37	Share a spending summary on social media
+38	Ship safe deletion and the duplicate fix in 1.0. We’ll explore imports. At demo day, we’ll show a consent prototype as the next step, with no real data or promised date.
+39	Otávio spends the next week looking into the partnership. We renegotiate the 1.0 date and keep safe deletion, the edge case, and the duplicate fix. If we can’t fit imports in before the semester starts, they wait.
+40	{i}As everyone drifts away, Vinícius lingers by the pizza boxes. He smooths out the receipt, folds it in quarters, and slips it into his wallet.{/i}
+41	Has she seen the app yet?
+42	So how much did that pizza run you?
+43	{i}An organizer walks by with a radio and holds up three fingers. The event’s running late. Each team gets three minutes instead of five.{/i}
+44	{i}He’s holding a school notebook with a worn cover. It doesn’t go with the rest of his outfit.{/i}
+45	{i}The notebook’s open to a page with three columns in pencil. ‘Have to pay,’ ‘if we can,’ and ‘can wait.’{/i}
+46	What can you fit into three minutes?
+47	The problem, who comes back, and Bia with the app in hand
+48	Okay, I’ll lay out the problem, show how many came back, and bring Bia up. The rest goes under ‘if we can.’ And we can’t.
+49	All eight slides, just talk faster
+50	{i}You start the timer. Three minutes in, he’s on slide five, out of breath, and Bia’s still waiting to come on.{/i}
+51	{i}You go back to the notebook and sort the slides into the three columns. The first one has room for the problem, who comes back, and Bia.{/i}
+52	The market and what’s next. That’s what investors want to see
+53	{i}You ask the question he’s heard more than any other. Do the people who use it come back?{/i}
+54	{i}You point to the big screen. The name will be right behind him in letters two meters tall.{/i}
+55	{i}In the front row, on the aisle, an older woman films the whole thing with a cake container on her lap.{/i}
+56	Look at that cake on her lap! I called her again and told her there’d be food. Lot of good that did, huh?
+57	Look at that cake on her lap! And she’s holding the phone upright! I called her again and went over both things. See how well she listens to me?
+58	{i}Monday, 9 am. You get off the bus near the subway station and spot the big old house. A weathered facade, arched windows, and a little coworking sign on the gate.{/i}
+59	{i}The wooden stairs creak with every step. Upstairs, you find high ceilings, a long table crowded with laptops, and a glass wall covered in sticky notes.{/i}
+60	{i}At the door, a woman with her curls piled high and an orange notebook in hand is smiling before you even say your name.{/i}
+61	Before we do introductions, play around with this. It’s a rough draft we made. Nobody’s using it yet.
+62	Let me see. What do I do?
+63	I’d rather meet everyone first.
+64	Fair enough! The draft’s not going anywhere.
+65	There are seven of us, so everybody does a little of everything. Ready to meet the team? Let’s start with whoever’s got the least time.
+66	{i}By the window, a tall man in a gray cardigan and round glasses holds an enamel mug.{/i}
+67	This is Otávio, our CTO and cofounder. Catch him while you can. In ten minutes he’ll disappear into another meeting.
+68	Now if you’ll excuse me, I’m meeting with our investor in a few minutes, and I’d like to drink this coffee while it’s hot.
+69	{i}At the end of the table, three test phones of different sizes sit upright in a stand. Behind them, a guy in a hoodie waves, a fourth phone in hand.{/i}
+70	I heard you from over here. It disappears before you can answer, right? Tainá designed it, but I made it move.
+71	I heard you from over here. Two identical lunches, right? Tainá designed it, but I made it move.
+72	These three are for testing. One top of the line, one midrange, and one that freezes if you look at it funny. That last one’s what most students have in their pockets.
+73	{i}Across the table, a woman in seafoam green glasses frowns at something she’s reading on her tablet.{/i}
+74	I read every one, group the ones about the same thing, and bring them to the team. Fair warning, you’ll hear me ask ‘Where’s the evidence?’ a lot.
+75	Davi, can you show us the app that’s in the stores now? That’ll explain it better than any presentation.
+76	The one on the right is Tainá’s draft, the one you tried. That’s not in the app yet. Right now, if you log something wrong, there’s no way to delete it.
+77	It was 40%%. Now it’s down to 22%%. Ads can get us downloads. To keep people coming back, the app has to actually help.
+78	Eight weeks, seven people, and a phone that freezes. Piece of cake.
+79	And we still call it GranaGo! This phone’s the only thing that won’t go.
+80	Ignore Davi. Or don’t. Sometimes he’s right.
+81	The student reviews. I want to understand what’s going wrong.
+82	The app itself. I want to see how it’s built.
+83	Man, now you’re speaking my language!
+84	{i}Davi’s already pulling his laptop over and opening the project. Folders for screens, one for syncing, and a test folder with far fewer files than it should have.{/i}
+85	This test folder’s crying out for help. We’ll take a look together later.
+86	How do you keep up with so few people?
+87	{i}Otávio, back for a refill between meetings, beats Tainá to the punch.{/i}
+88	We do less. If we can do it right, it goes in. The rest can wait.
+89	{i}You accept the invite, download the beta, and log your first expense in GranaGo. Coffee from the bakery, R$ 5.{/i}
+90	{i}It shows up on the list. The total reads R$ 5.00. So far, so good.{/i}
+91	You saw the wall, right? Nobody’s brave enough to take a sticky note down. Pretty soon we’ll have to make some choices.
+92	{i}It’s 11:30 am. The sound of typing and quiet conversation returns to the long table. You sit by the window, the beta open on your phone and a list of questions growing in your notebook.{/i}
+93	That’s okay. You can take your time with it later.
+94	You tapped the expense before the trash can. I always try there first, too.
+95	Straight for the trash can! At least we got the icon right.
+96	There’s a duplicate lunch right there and you went straight for another expense. I like it. That’s how we find stuff we didn’t think of.
+97	We’ll save the trash can for another time, then.
+98	So, what bothered you?
+99	The expense disappeared before I could answer.
+100	Exactly! It didn’t even wait for an answer. I’ll write that down with your name next to it.
+101	The two lunches are identical. Which one did I delete?
+102	Right? Even I don’t know! I’ll write that down with your name next to it.
+103	I didn’t notice anything. Can I try again?
+104	{i}Wednesday, 10 am. The fishbowl, as the team calls the little glass room in the coworking space, barely fits five people and a whiteboard.{/i}
+105	{i}Before everyone can sit down, the door opens. A man in a teal vest walks in, phone still in hand.{/i}
+106	Hot off the press! The Maré fund wants to see traction on demo day. Traction! People using the app, people coming back, a graph going up.
+107	{i}The glass door closes. For a few seconds, nobody says a word.{/i}
+108	{i}Tainá picks up a marker and writes six words in a circle on the board. Discover, specify, build, test, launch, measure.{/i}
+109	And the cycle isn’t over until we measure.
+110	The smallest release that solves a real problem and lets us learn from real students.
+111	The MVP needs to solve a confirmed problem and let us learn from how people use it. A bunch of unrelated new features could eat up all our capacity without telling us whether the student trusts her total again.
+112	Exactly! ‘Minimum’ refers to scope. We do a few things, and whatever makes the cut has to be done well.
+113	The full app, just a little rough around the edges so we can ship it fast.
+114	A slick prototype to impress investors.
+115	And a pretty screen won’t fix anybody’s total.
+116	So we solve one problem and see what we can learn from people using the MVP?
+117	Exactly. Think about the monthly total.
+118	Write down those six steps. We go through all of them every week. If we can’t do it all well in the time we have, we cut something from the MVP. And each release still has to go through app store review!
+119	Working together in pairs.
+120	Watching and taking notes first.
+121	Watching people use the app.
+122	{i}Noon. Tainá erases the board but leaves the circle of six words in the corner.{/i}
+123	{i}You leave the fishbowl thinking about how even an app with so few screens has to work right. Right about now, someone on a bus somewhere is probably logging an expense and wondering if the total will add up.{/i}
+124	{i}Friday, 7:30 pm. The bus home is packed, but you snag a window seat.{/i}
+125	{i}On your lap is a pack of cookies you bought on your way out of the coworking space. R$ 7. Time to keep your promise to Tainá and log everything in the beta.{/i}
+126	{i}You open GranaGo, tap the plus sign, enter 7.00, select Snack, and tap Save.{/i}
+127	{i}The bus enters the tunnel. The screen freezes, the little wheel still spinning.{/i}
+128	{i}Five seconds. Ten. Nothing. You tap Save again.{/i}
+129	{i}As the bus leaves the tunnel, you get a signal again and the list refreshes.{/i}
+130	{i}Snack, R$ 7.00. And right below it, another Snack, R$ 7.00. Your monthly total went up by R$ 14.{/i}
+131	{i}You try to delete the second one. You swipe, press and hold, open the item. There’s no delete option.{/i}
+132	{i}It’s the review Lorena read on Monday. ‘I logged lunch twice and I can’t delete it.’ Only this time it’s your snack.{/i}
+133	{i}You make a note on your phone. ‘Friday, 7:40 pm, in the tunnel. No signal. Tapped Save twice. Two R$ 7 entries. Total went up by R$ 14 instead of R$ 7.’{/i}
+134	{i}At home, you drop your backpack on a chair and open your laptop to go over the week.{/i}
+135	{i}You paste the note from the bus underneath. Time, place, and what you did. Just like Tainá asked.{/i}
+136	A few more people from the team are online. Might be worth texting someone.
+137	{i}In the kitchen, your housemate is heating up dinner while checking his phone.{/i}
+138	{i}He’s wearing a green hoodie and sweats, mug in hand, headphones around his neck.{/i}
+139	{i}You tell him about the app and the snack that showed up twice.{/i}
+140	{i}He shows you his spreadsheet. A tab for each month, colors for each category, and a formula just for splitting the rent.{/i}
+141	{i}You think of the 800 students in the beta. How many keep a secret spreadsheet because they don’t trust the total?{/i}
+142	{i}On Friday, you take the bus from the coworking space back to the shared house.{/i}
+143	{i}At home, you put your things away and unwind after a long week.{/i}
+144	{i}Saturday · Week 1. You wake up at the shared house and head out to run some errands in Botafogo.{/i}
+145	{i}At dusk, you buy a pack of cookies near the subway and head to the bus stop.{/i}
+146	{i}On the bus, you open GranaGo to log the R$ 7 pack of cookies you bought while you were out running errands.{/i}
+147	{i}You tap the plus sign, enter 7.00, select Snack, and tap Save. In the tunnel, the screen freezes. You wait a bit, then tap Save again.{/i}
+148	{i}When the signal comes back, the snack shows up twice and your total’s up R$ 14. You swipe, press and hold, and open the item. Still no delete option.{/i}
+149	{i}It’s the review Lorena read on Monday, only now it’s your snack. You make a note. Saturday, 7:40 pm, in the tunnel, no signal, tapped Save twice, duplicate expense.{/i}
+150	Snack · cookies
+151	Saturday · 7:40 pm
+152	Same pack of cookies. One purchase, two entries.
+153	Today’s total
+154	R$ 14.00
+155	Tap Save to log the snack.
+156	The bus entered the tunnel and the screen froze. Tap Save again.
+157	The signal’s back. Tap an entry to flag the duplicate, or keep going.
+158	{i}Monday, Week 2. The coworking space is still half empty. You smell fresh coffee. Someone’s parking a bike by the couch.{/i}
+159	{i}[NOME_ST_QUALIDADE] has stuck dozens of sticky notes on the glass wall, grouped by color. Each cluster has a number written in pen.{/i}
+160	Oxe, dark mode always comes up. But did you see how big those first two groups are?
+161	{i}You open your notebook to Friday’s sticky note. Now there are two answers to put next to your question.{/i}
+162	Each one gives you a piece of the picture, right? Reviews tell me what got on people’s nerves. The dashboard tells me how many left. To find out why they left, I need to talk to them.
+163	{i}You think back to Saturday on the bus and tell them what happened. The R$ 7 snack, the tunnel, tapping Save again, and the total going up R$ 14.{/i}
+164	{i}You think back to Friday on the bus and tell them what happened. The R$ 7 snack, the tunnel, tapping Save again, and the total going up R$ 14.{/i}
+165	{i}[NOME_ST_QUALIDADE] writes up a new sticky note and adds it to the group for incorrect totals. That makes 15.{/i}
+166	{i}You sit down together at the end of the long table. [NOME_ST_MENTORA] opens her notebook to a blank page and hands you the pen.{/i}
+167	How do you put the interview script together?
+168	Ask open-ended questions about recent situations and use review data to check what we hear.
+169	Open-ended questions about recent events reveal what happened without suggesting an answer. Comparing the account with reviews lets you check how often it happens and look into discrepancies.
+170	Bring the new screen design for them to approve.
+171	And if the design solves the wrong problem, we won’t find out until we’ve built it.
+172	How do you revise the script?
+173	I’ll switch to questions about the last time it happened and bring the numbers for reference.
+174	A yes-or-no questionnaire listing the features.
+175	{i}The script is short. Ask for a recent example. Find out what the person was trying to do, what happened, and what they expected. The numbers from the wall go on a separate sheet, just for reference.{/i}
+176	{i}Around 11 am, the coffee maker in the kitchen beeps. [NOME_ST_MENTORA] and [NOME_ST_QUALIDADE] get up for a break.{/i}
+177	What do you do in the kitchen?
+178	Want some coffee before the interview, [NOME_ST_MENTORA]?
+179	[NOME_ST_QUALIDADE], which review hit you the hardest?
+180	I’ll keep going over the script quietly.
+181	{i}You tuck the script inside your laptop. One question is underlined twice. ‘Can you walk me through the last time this happened?’{/i}
+182	{i}Afternoon sun streams into the fishbowl at the coworking space. On the table are glasses of water for everyone, the printed script, and [NOME_ST_MENTORA]’s orange notebook.{/i}
+183	Remember, today we’re here to ask questions and let her do most of the talking. If she goes quiet to think, give her time. I know how tempting it is to finish her sentence!
+184	{i}A student walks in, still wearing her backpack. There’s a water bottle clipped to the side and a pink river dolphin keychain swinging back and forth.{/i}
+185	Hey, everyone. Sorry I’m in such a rush. I just got out of calculus. I’ve got until about 3:30 pm.
+186	{i}[NOME_ST_CEO] walks in right behind her, wrapping up a call on his wireless earbuds.{/i}
+187	Deal! Talk to you Thursday. Thanks, bye, bye! ... Sorry, everyone, that was the fund. They won’t stop calling!
+188	{i}[NOME_ST_MENTORA] looks your way and gives you a little nod. The first question is yours.{/i}
+189	How do you start?
+190	[NOME_ST_ESTUDANTE], can you tell us about the last time the app got in your way?
+191	A specific incident shows how the student logged the expense and what it cost her. You can explore what she needs before suggesting a screen or just asking what she thinks of the app.
+192	Sure. Just last week, actually.
+193	Which feature do you want more, dark mode or badges?
+194	I don’t know... dark mode, I guess?
+195	[NOME_ST_ESTUDANTE], can you walk me through the last time the app got in your way?
+196	Oh, that I can tell you. It was last week.
+197	Would you use it more if the screen had fewer buttons?
+198	I guess so?
+199	Okay. Let me tell you what happened last week, then.
+200	When the signal came back, my lunch was in there twice! And my total was R$ 20 too high!
+201	Égua! I thought I’d lost money! I looked everywhere for a way to delete it. Couldn’t find one. So I uninstalled the app and didn’t use it for three days!
+202	{i}The bus, the signal cutting out, the second tap. Just like your snack on Saturday.{/i}
+203	{i}The bus, the signal cutting out, the second tap. Same story as your snack on Friday.{/i}
+204	I’ll ask what she needs to be able to do in that situation.
+205	Asking what task she needs to complete turns ‘easy’ into an observable result. The team can then propose and test a solution to the problem she described.
+206	Right then? Delete the extra lunch without worrying I’d delete the right one. And see my total go back to normal.
+207	I’ll write down ‘the app should be easy’ and let the team decide.
+208	What needs to happen so you don’t run into that problem again?
+209	I’ll change it to ‘modern and intuitive.’ Sounds more professional.
+210	{i}You write the rule on the script and read it aloud to check it.{/i}
+211	‘Users can delete an expense they logged by mistake, with a confirmation step first, and see their updated monthly total.’
+212	I agree it has to work. But to me, really easy means never having to log anything!
+213	We pull expenses straight from the bank through Open Finance and throw in some badges to keep people engaged. The folks at the fund love that stuff!
+214	And badges don’t pay for lunch!
+215	{i}They both look at you. [NOME_ST_MENTORA] says nothing, but her notebook’s open to a page with one word circled. ‘Goal.’{/i}
+216	How do you handle the disagreement?
+217	I’ll ask what each of them wants and suggest we decide based on what they have in common.
+218	Asking what outcome each person wants reveals the need behind each proposal. Getting people to trust the total and come back gives you a shared goal for weighing priorities and spelling out what won’t make the cut.
+219	I’m with [NOME_ST_CEO]. He decides what goes into demo day.
+220	How do you start over?
+221	I’ll ask each of them what they want to see happen and look for common ground.
+222	I’m with [NOME_ST_ESTUDANTE]. Let’s drop Open Finance.
+223	Drop it? Just like that, without talking it over?
+224	I want to open the app and trust the number. Know how much I’ve got left until my stipend hits.
+225	Well, look at that! You two want the same thing! She wants to trust the total, and you want her to come back.
+226	Oh! So I wasn’t the only one who quit!
+227	{i}You write both points on the script, one below the other.{/i}
+228	Priority: a reliable total and a safe way to delete an expense logged by mistake.\nHypothesis to explore: importing expenses from the bank, which requires the user’s consent.
+229	So we start by getting the total right, deal? We’ll take our time looking into the idea of connecting the app to the bank.
+230	Here, take my number. Text me if you need to check anything.
+231	{i}Bia slings her backpack over her shoulders and heads out. Vinícius follows a moment later, phone already in hand.{/i}
+232	{i}You reread the script. Three notes in the margin. Ask for a specific incident, replace the adjective with a task and a result, and look for a shared goal when people disagree.{/i}
+233	{i}Tuesday morning. The interview notes are now a stack of yellow sticky notes, each with one short sentence. A few from the last round are still on the glass wall.{/i}
+234	{i}[NOME_ST_MENTORA] collects the old notes and writes in big letters with a glass marker.{/i}
+235	Functional · Nonfunctional · Constraint (law, stores, partners) · Idea to validate
+236	{i}[NOME_ST_MENTORA] hands you the first sticky note.{/i}
+237	‘Delete an expense logged by mistake, with confirmation, and see the updated total.’
+238	Which column does this sticky note go in?
+239	Functional. It describes something the app does.
+240	Deleting with confirmation and updating the total are actions the app performs. That makes this functional. To test it, confirm the deletion and check the list and the new total.
+241	Nonfunctional, because it’s about the quality of the total.
+242	What do you do with the sticky note?
+243	I’ll put it in the column that tells us how to test it properly.
+244	Idea to validate.
+245	{i}The second sticky note is scrawled in the hurried handwriting of someone taking notes during the interview.{/i}
+246	‘The expense list should open quickly on 4G.’
+247	How do you classify it?
+248	Nonfunctional, and it needs numbers. It should open in 2 seconds or less 95% of the time on an entry-level phone using 4G.
+249	Speed is a quality of the list, not a new action. Specifying the time limit, how often it must be met, the device, and the network lets you measure that quality under repeatable conditions.
+250	Functional. The request is for the app to open the expense list when users want to check it.
+251	Nonfunctional. If the list opens ‘quickly,’ we can already tell whether the app met the request.
+252	{i}The third sticky note sparked the most debate in the interview.{/i}
+253	‘Automatically import expenses from the bank.’
+254	Where does it go?
+255	Idea to validate, subject to constraints. Open Finance consent, an authorized partner, and the LGPD.
+256	Automatic imports are still a hypothesis. We don’t have a confirmed incident like the one for deletion. Before committing, we need to look into constraints around consent, an authorized partner, and data protection.
+257	A mandatory functional requirement for 1.0 because the CEO asked for it.
+258	Drop it because [NOME_ST_ESTUDANTE] doesn’t want it.
+259	{i}The rest go faster. Dark mode goes under ideas to validate. ‘Delete account and data’ goes under functional, with a constraint beside it listing the LGPD and app store rules.{/i}
+260	{i}After lunch, light pours through the arched windows, brightening the sticky notes. Tablet in hand, [NOME_ST_QUALIDADE] pulls up a chair beside you.{/i}
+261	‘[NOME_ST_ESTUDANTE] found it confusing.’
+262	How do you respond to that comment?
+263	Can you show me how you’d write it down?
+264	{i}[NOME_ST_QUALIDADE] erases the sentence and writes a new one.{/i}
+265	‘[NOME_ST_ESTUDANTE] looked for the delete button in the list and couldn’t find it.’
+266	Can I text [NOME_ST_ESTUDANTE] to check where it happened?
+267	(from the next table) You absolutely should! When we’re unsure about something like that, we go back to the stakeholder. Text her!
+268	{i}You rewrite the note.{/i}
+269	It’s just a note. I’ll remember later.
+270	{i}Late that afternoon, the three of you pause in front of the wall.{/i}
+271	{i}You take a picture of the wall for your laptop. The notes about deletion and a reliable total are in the fullest column.{/i}
+272	{i}Thursday, end of the workday. [NOME_ST_MOBILE] snaps his laptop shut and points to the stairs.{/i}
+273	{i}[NOME_ST_TECHLEAD] catches up with you just before the stairs, a little notepad in hand.{/i}
+274	Got a minute? [NOME_ST_QUALIDADE] told me about the duplicate expense in the tunnel, and I was wondering about something.
+275	Do you remember exactly what time it happened? I’d like to check it against the server logs.
+276	Perfect. With a time, I know where to look. I’ll check the logs and get back to you when I have an answer.
+277	{i}You head downstairs together. You smell the cheese bread before you even reach the counter.{/i}
+278	{i}You settle at a little table by the window. Three coffees, a basket of cheese bread, and a test phone [NOME_ST_MOBILE] won’t put down even here.{/i}
+279	How do you get the conversation going?
+280	[NOME_ST_MOBILE], remember the first app you made?
+281	Three classmates used it. Three! And one of them found a bug on day one. If a test was worth zero points, the app crashed.
+282	Never even crossed my mind to test it with zero! People still use my apps in ways I’ve never tested.
+283	[NOME_ST_QUALIDADE], has teaching helped you here, too?
+284	You know, grading essays teaches you how to read requirements. I’d read a sentence and think, does it really mean what I think it means? Could you read it two ways? And where’s the evidence for that claim?
+285	Which banking app drives you two the craziest?
+286	{i}They both laugh, each remembering one screen worse than the last.{/i}
+287	Speaking of bugs, I’m opening a PR tomorrow. A small one, I promise.
+288	Actually small?
+289	We’ve got an online match Saturday. That counts as downtime, right?
+290	Depends how much you yell into the mic.
+291	They’re both waiting for your answer.
+292	I’m in for Saturday’s match.
+293	I’m going to take it easy this weekend.
+294	Fair enough! After the week we’ve had, I could use some rest myself.
+295	Best answer at this table, actually.
+296	{i}The basket empties. Outside, the streetlights in Botafogo come on one by one.{/i}
+297	Ready to go? Daily stand-up’s at 10 am tomorrow, and I want to get there before the coffee runs out.
+298	{i}Friday night. At home, you go over your notes on [NOME_ST_ESTUDANTE]’s duplicate lunch, confirming deletions, a reliable total, and the four columns on the glass wall.{/i}
+299	{i}Your phone buzzes before you can close your notebook.{/i}
+300	{i}Friday, 8 pm. The bus crawls out of Botafogo, stuck in traffic along the beach. You balance your laptop on your knees and open it.{/i}
+301	{i}Your notes from the week are all there, in order.{/i}
+302	{i}As the bus enters the tunnel, you glance at your phone out of habit. The app’s quiet. Nothing to log this time.{/i}
+303	{i}Back home, backpack on the chair, sneakers tossed in the corner. Your phone buzzes before you can sit down.{/i}
+304	(message) remember the notebook you saw today? found the page with the double lunch
+305	(message) hey! thought of something after the interview. check this out
+306	{i}A photo comes in. A paper notebook with a floral cover, each page divided into date, expense, and amount. Campus cafeteria, R$ 4.50. Bus, R$ 4.30. Copies, R$ 3.{/i}
+307	(message) this is what i check against every night when the app gets it wrong. my housemate does it too
+308	{i}She logs expenses in the app, then checks everything again in her notebook every night. That’s a workaround, something people come up with when the system falls short.{/i}
+309	(message) I was wondering about something. Do you remember exactly what time it happened? I’d like to check it against the server logs.
+310	Saturday around 7:40 pm, heading into the tunnel. R$ 7 snack, tapped Save twice.
+311	Friday around 7:40 pm, heading into the tunnel. R$ 7 snack, tapped Save twice.
+312	{i}You pull up the slides from your Software Engineering class. In the lecture on requirements elicitation, the list of techniques seemed simple. Interviews, questionnaires, observation, document analysis.{/i}
+313	{i}In practice, they all blended together in a single week. The 37 reviews showed you where to dig. The interview explained why. And [NOME_ST_ESTUDANTE]’s notebook showed you what she does when nobody’s watching.{/i}
+314	The photo of [NOME_ST_ESTUDANTE]’s notebook is still in Chat. That’s two people in the same house checking the app’s math on paper.
+315	{i}You close your laptop and grab your own paper notebook. On the last page, you jot down a question for your next interview. ‘Can I see where you write things down?’{/i}
+316	{i}Monday, Week 3. The coworking space is still half empty. The smell of fresh coffee drifts in from the kitchen.{/i}
+317	{i}Last week’s sticky notes are still on the glass wall. A coral note at the top of the ‘Functional’ column reads ‘Delete an expense logged by mistake.’{/i}
+318	Acceptance criteria go underneath. That’s how Lorena will tell if the card’s done.
+319	And how I keep myself from getting too creative. Morning, everyone!
+320	‘The app should quickly show the updated monthly total and let users easily delete expenses without losing data.’
+321	Man, sounds great.
+322	‘Quickly’ used to be my favorite word. Used to be.
+323	What Bia told us
+324	‘My lunch was in there twice! And my total was R$ 20 too high! I looked everywhere for a way to delete it. Couldn’t find one.’
+325	All three start and end the same way. ‘As a student, I want to... so I can trust the total again.’ What goes in the middle?
+326	Group identical expenses on one line.
+327	Makes the list tidier, right? But that’s two lunches on one line, and the total still counts both.
+328	Hide the duplicate expense from the list.
+329	Then it’s gone from the list, but the total still includes both. And now Bia can’t even find the duplicate.
+330	Confirm which expense to remove from the total.
+331	The person, action, and benefit connect deletion to the problem of logging an expense by mistake. The benefit goes beyond adding a button. It’s being able to trust the total again.
+332	The card
+333	As a student, I want to confirm the deletion of an incorrect expense so I can trust the total again.
+334	{i}Tainá writes the story on a new card. Underneath, she leaves a blank space labeled ‘Criteria.’{/i}
+335	Bia spent R$ 100 this month, including R$ 20 for lunch. She’s going to delete lunch, okay? When should my test check that the total dropped to R$ 80?
+336	As soon as she says yes.
+337	Until she answers, nothing’s been deleted and the total is still R$ 100. Once she says yes, she expects to see R$ 80 right away, without reopening the app.
+338	As soon as she taps the trash can.
+339	Man, if tapping the trash can already takes it off the total, why am I even asking?
+340	As soon as she reopens the app.
+341	Then the line disappears and the total still charges her for lunch. Same complaint as the app store review, only now the test passes!
+342	Given a total of R$ 100 that includes a R$ 20 expense, when the student confirms deletion, then the expense leaves the list and the total drops to R$ 80.
+343	I threw together a quick prototype of the confirmation step on Sunday. Check it out.
+344	{i}On the right, the same list is dimmed behind a box in the middle. ‘Delete Lunch, R$ 20.00?’ Two buttons, Cancel and Delete.{/i}
+345	Bia asks, ‘What if I tap Delete and then cancel?’
+346	The expense stays and the total stays at R$ 100. I’ll check that with Bia.
+347	Canceling means the user hasn’t confirmed deletion. The entry and total should stay the same. Writing this case down and checking it with the student helps prevent data loss when she changes her mind.
+348	The expense disappears, but the total won’t update until she reopens the screen.
+349	I’ll write down the cancellation case and expected result, then check with Bia.
+350	{i}A second criterion goes below the first on the card. ‘Given a total of R$ 100 that includes a R$ 20 expense, when the student cancels deletion, then the expense stays on the list and the total stays at R$ 100.’{/i}
+351	Decide what order the total, entries, and actions should appear in.
+352	Keep the current layout.
+353	Annoying question, but somebody’s gotta ask. What if she deletes it offline? On the bus, in the tunnel?
+354	{i}Tainá sends both criteria to Bia. The reply comes a few minutes later.{/i}
+355	{i}Tainá drags the card to ‘Ready for development.’ Davi lets out a tiny cheer.{/i}
+356	What do you tell Davi?
+357	I’d rather go over the criteria on my own today, but I’m in for tomorrow.
+358	{i}Noon. The coral card sits alone in its new column, with two criteria and an open question underneath.{/i}
+359	{i}That afternoon, you and Davi hook up the confirmation box to the real list. It pops up on the third try.{/i}
+360	What if we just hide it?
+361	Lunch, today: R$ 20\nBus, yesterday: R$ 5\nMonthly total: R$ 45
+362	Let’s say we just hid the duplicate lunch. What can’t Bia tell from this screen?
+363	How much she spent on lunch today.
+364	She knows that one. First line, twenty reais.
+365	How much she spent all month.
+366	The lines add up to R$ 25, but the total says R$ 45. As long as those numbers don’t match, Bia can’t tell how much she spent this month.
+367	How much she spent on the bus yesterday.
+368	The bus is right there on the second line. She can check that amount.
+369	Twenty-five in the list, forty-five in the total. That’s the math this card needs to fix.
+370	Grab the paper and add up the lines. Then look at the total at the bottom.
+371	Before deletion
+372	Lunch: R$ 20\nBus: R$ 20\nGroceries: R$ 60\nMonthly total: R$ 100
+373	Look at this month. Lunch and the bus cost twenty each. Bia asks to delete lunch and says yes. Which result proves it worked?
+374	Lunch and groceries left, total R$ 80.
+375	The total’s spot on. Trouble is, the bus disappeared and lunch is still there.
+376	Only groceries left, total R$ 60.
+377	That took out both expenses worth twenty. She only asked for one.
+378	Bus and groceries left, total R$ 80.
+379	Two expenses can cost the same. Checking what’s left on the list as well as the total tells you whether the right expense was removed.
+380	Go back to the paper and cross off just what she asked for. See what’s left, then do the math.
+381	{i}Tuesday is potluck day in the coworking kitchen. Everyone brings a dish, and the long table becomes a makeshift buffet.{/i}
+382	{i}There’s baked rice, banana farofa, black-eyed pea salad, and a carrot cake nobody will admit to bringing.{/i}
+383	Hey, did you go over the criteria? After lunch we’ll hook up the confirmation box to the list. Told you I’d check!
+384	{i}Two conversations spring up at the table. At one end, Otávio and Davi are talking about text messages. At the other, Tainá and Lorena are laughing over an app store review.{/i}
+385	With Otávio and Davi.
+386	{i}Davi laughs out loud. You remember Bia’s lunch showing up twice in the app.{/i}
+387	How did you handle duplicate messages?
+388	Davi, would you bank by text today?
+389	With Tainá and Lorena.
+390	Sit over here. We were just reading a review. ‘The app’s good, but my total has a mind of its own.’
+391	And I left teaching for the same reason, only with essays.
+392	So what did you figure out after hearing all those complaints?
+393	When you run a test, do you show people where to tap?
+394	I ask them to do something like ‘log today’s lunch and delete the one you got wrong.’ Then I just sit there quietly, watch, and write down where they get stuck.
+395	Keeping quiet’s the hard part. I want to point to the button so badly! But oxe, if I do that I ruin the test.
+396	Team! Can’t stay, just here for the farofa.
+397	Hot off the press! I got us a meeting with a fund next week! They want to see traction!
+398	{i}He loads up his plate, waves his fork, and walks out talking on the phone before anyone can answer.{/i}
+399	{i}The table goes quiet for a second. The two groups come back together around the now-empty farofa dish.{/i}
+400	Let’s get that total right first and see if people come back to the app. Then we’ll have something to show the fund.
+401	{i}Tainá laughs, and Davi takes advantage of the distraction to cut himself another slice of cake.{/i}
+402	Davi, who brought this cake?
+403	{i}Davi chews slowly and says nothing. Still nobody owns up.{/i}
+404	{i}1:30 pm. The dishes go back into backpacks and the team heads back to the long table upstairs.{/i}
+405	{i}[NOME_ST_MOBILE] brings his coffee to the table. You read the criteria on the card while he tweaks the prototype until the confirmation box appears over the list.{/i}
+406	{i}Wednesday afternoon. Light streams through the arched windows, turning the sticky notes candy bright.{/i}
+407	‘RF03: The app must alert students when they spend too much.’
+408	What’s wrong with RF03?
+409	It’s ambiguous. ‘Too much’ needs a benchmark, like reaching 80% of the monthly budget.
+410	‘Very close to the limit’ doesn’t give you a trigger you can test. A threshold tied to the monthly budget lets the student and the team check when the alert should appear.
+411	It conflicts with another requirement.
+412	I’ll reread it with the right checklist question in mind and fix the wording.
+413	It’s fine. The developer can pick the limit.
+414	{i}Lorena rewrites it. ‘RF03: The app must alert users when their monthly spending reaches 80%% of the budget they set.’{/i}
+415	This one’s our card from Monday. Give it a good look.
+416	When an expense is deleted, it’s removed from the list.
+417	Read RF05 up here. What’s missing?
+418	It doesn’t say which screen the button’s on.
+419	We’ll figure out where to put the button when we design the screen.
+420	It doesn’t say what happens if you cancel.
+421	The sentence leaves out confirmation, cancellation, and recalculating the total, all part of the agreed need. Spelling out those results helps prevent a deletion that looks complete but leaves the total wrong.
+422	It doesn’t say how to edit the expense.
+423	Editing means changing the amount. This rule’s about taking the expense off the list.
+424	The app asks for confirmation. If the user confirms, the expense is removed and the total is recalculated. If they cancel, nothing changes.
+425	That’s what we call missing information. Now we can test it. Cancel, and the list and total both stay the same.
+426	The way it was written, it left out the whole point of our conversation with Bia.
+427	‘RF08: Deleted expenses are kept forever for metrics.’
+428	‘RNF02: When an account is deleted, the student’s financial data is erased within 15 days.’
+429	What’s wrong with RF08 and RNF02?
+430	They’re inconsistent. RF08 contradicts RNF02. We need to decide with Otávio why we keep the data and for how long.
+431	RF08 and RNF02 give incompatible instructions for handling the data. The team needs to settle the purpose and retention period with the person responsible before implementing either rule.
+432	It’s fine. Metrics matter for demo day.
+433	(message) You see, data you don’t keep can’t leak. Mark RF08 as blocked. Next week we’ll decide why we need the data and how long to keep it.
+434	And put the numbers in, okay? If all you write is ‘correct the amount,’ how am I supposed to test it? Tell me it should go from R$ 45 to R$ 4.50 and I can check that.
+435	It’s still open, and that’s okay. Writing a requirement from scratch is a whole different story, huh?
+436	{i}It’s dark outside. Only the pendant lights over the long table are on. All the other seats are empty.{/i}
+437	{i}The document has two corrected requirements, one blocked pending Otávio’s input, and a draft of Bia’s new request.{/i}
+438	What do you say to Lorena before you go?
+439	That checklist saved us, [NOME_ST_QUALIDADE].
+440	That was exhausting! Worth it, though.
+441	inspection until 7:30 pm
+442	{i}7:30 pm. You close your laptop feeling like you’ve read the same document through fresh eyes.{/i}
+443	Look here. Bia tapped by accident and canceled. What does RF05 say to do in that case?
+444	RF05 says to remove the expense.
+445	It says what happens if you delete it. Bia canceled.
+446	RF05 says to keep the expense.
+447	That’s what we want. But see if you can find that sentence in RF05.
+448	RF05 leaves it open.
+449	RF05 covers someone deleting an expense. It never says what happens if they cancel, so everyone on the team could fill in that blank differently.
+450	Read the page again, word for word. Then look where Bia’s finger is.
+451	{i}Friday night. At home, you go back to RF05. You can pass the deletion test and still get the total wrong.{/i}
+452	{i}A requirement can look right, pass the test, and still leave Bia thinking she’s lost money. It all depends on the wording.{/i}
+453	{i}You open the spec on your laptop. Two requirements fixed, one blocked pending Otávio’s input, two criteria with actual amounts.{/i}
+454	{i}Friday night. The bus crawls along Botafogo Beach, the lights from the buildings shimmering in the window.{/i}
+455	{i}On the bus, you go back to RF05. You can pass the deletion test and still get the total wrong.{/i}
+456	{i}As the bus enters the tunnel, you don’t even try to log the fare. Better wait for the signal to come back. Bia’s been doing that for months.{/i}
+457	{i}At home, you drop your backpack on a chair and open the spec on your laptop. Two requirements fixed, one blocked pending Otávio’s input, two criteria with actual amounts.{/i}
+458	{i}In class, inspections felt like busywork. A list of defects to memorize before the exam.{/i}
+459	{i}At GranaGo, you think of Bia right away. How much is ‘too much’ for someone living on her stipend? And the way RF05 was written, lunch could disappear even if she canceled.{/i}
+460	{i}At the end of the document is your draft, just as you left it on Wednesday. You read it again slowly.{/i}
+461	Your requirement:
+462	Your acceptance criterion:
+463	{i}A question comes to mind. What if Bia corrects an expense from a month that’s already closed? Does that month’s total change too, or just this month’s?{/i}
+464	{i}You write it down to ask Bia on Monday. Better to ask than guess.{/i}
+465	{i}At the end of the document, Bia’s request is still waiting. Correct the amount of an expense. The exercise is still open.{/i}
+466	Go back to the draft now?
+467	Go back to the draft now
+468	{i}You save the requirement and criterion to show Tainá.{/i}
+469	{i}One question lingers. What if Bia corrects an expense from a month that’s already closed? You jot it down to ask on Monday.{/i}
+470	{i}It’s not quite done, but the draft’s getting closer. On Monday you’ll show Tainá what you have.{/i}
+471	{i}Not today. The request is still saved on your laptop, and it’s been a long week.{/i}
+472	{i}Along with it comes a photo of her monitor, the list taped to the edge.{/i}
+473	{i}Below the photo, Davi replies with a magnifying glass emoji and Tainá with a coral heart.{/i}
+474	Architecture starts next week. Might be worth talking to someone first.
+475	{i}Monday, Week 4. Morning light streams through the arched windows and falls on a new diagram drawn in blue marker on the glass wall.{/i}
+476	{i}Otávio stands beside it, mug in hand, as calm as if he were waiting for the kettle to boil.{/i}
+477	I brought three test phones and a charger. If we’re gonna break the app, let’s do it here instead of on the bus.
+478	{i}You show [NOME_ST_MENTORA] your question about closed months. She sends it to [NOME_ST_ESTUDANTE]. The answer comes before the coffee gets cold.{/i}
+479	There you go! She wants the total to change for the month she spent the money in, not this month.
+480	{i}You follow the arrows from phone to queue to functions to database. In one corner, a dotted line leads to a dashed box labeled ‘Partner institution (Open Finance).’{/i}
+481	Now for the bug. Remember that time you gave me in your second week?
+482	{i}You remember the tunnel, the R$ 7 snack, and the total jumping R$ 14 all at once.{/i}
+483	{i}You remember your notes about the bus and losing the signal in the tunnel.{/i}
+484	Watch. I’ll log the same coffee on both phones and cut the connection just as the response comes back.
+485	Now you pick where the signal drops.
+486	{i}Davi cuts the connection on the way back, just like in the tunnel. The database gets the coffee, the response gets lost, the app retries, and the database gets the coffee again. The total jumps from R$ 5 to R$ 10.{/i}
+487	How can you prevent a duplicate expense?
+488	Block new entries when the phone’s offline.
+489	I’ll give each entry its own ID right on the phone.
+490	The phone creates a unique ID when an expense is logged, and the server ignores retries with that ID.
+491	The server deletes expenses with the same amount and date.
+492	The phone creates the ID before it sends anything. If the same request comes in three times, the server recognizes the ID and returns the same response without creating another expense.
+493	{i}Otávio clears half the board and draws four boxes. Above each one, a label. Student, Expense, Category, Consent.{/i}
+494	How should you store the expense amount?
+495	As text, exactly as it appears on the screen. ‘R$ 20.00.’
+496	I’ll store whole cents and format the amount only for display.
+497	Storing whole cents prevents rounding differences when you add and subtract money. Currency formatting happens on screen, separate from the math for the total.
+498	As an integer in cents. R$ 20.00 becomes 2000.
+499	Exactly! Storing money as a float is like measuring flour with a ruler. There’s always a little left over. In cents it’s all whole numbers, and the math works out.
+500	And the decimal point only shows up on screen. Deal.
+501	If we don’t even need a piece of data, why risk storing it and having it leak?
+502	{i}The morning ends with a board full of arrows and a pile of sticky notes on the table. Davi’s already opened the sync queue project.{/i}
+503	{i}After lunch, the stairwell door bangs shut. Vinícius walks in with his phone still to his ear, hangs up, and throws his arms wide.{/i}
+504	How do you handle Vinícius’s request?
+505	Add imports and keep the deadline without discussing capacity.
+506	Turn him down because the spec is final.
+507	What, is the document a binding contract with the universe now? We can’t even talk about it? The fund’s going to ask again!
+508	Suggest ‘basics first.’ Safe deletion and the duplicate fix in 1.0. We’ll explore imports.
+509	Going with the basics first keeps safe deletion and the duplicate fix in the release. We can research imports and prototype consent. The trade-off is putting the feature off without promising a working integration.
+510	{i}Proposed agreement: Ship safe deletion and the duplicate fix in 1.0. We’ll explore imports. At demo day, we’ll show a consent prototype as the next step, with no real data or promised date.{/i}
+511	And I can ship the basics without cutting tests.
+512	Confirm the agreement with Vinícius, Davi, and Tainá.
+513	Suggest ‘investigate now.’ Otávio explores the partnership for a week and we renegotiate the 1.0 date.
+514	Exploring the partnership now reduces uncertainty around imports. The trade-off is renegotiating the release date. We keep safe deletion, the edge case, and the duplicate fix without promising everything by the same deadline.
+515	{i}Proposed agreement: Otávio spends the next week looking into the partnership. We renegotiate the 1.0 date and keep safe deletion, the edge case, and the duplicate fix. If we can’t fit imports in before the semester starts, they wait.{/i}
+516	{i}Vinícius answers another call on his way out. Tainá puts a sticky note with the agreement on the board beside the ‘Bank imports (investigate)’ card.{/i}
+517	{i}The afternoon winds down. Otávio gets off a call and sits at the end of the table next to Davi.{/i}
+518	Before leaving, you...
+519	Thanks for being so patient with that bug, [NOME_ST_TECHLEAD].
+520	Has anyone told you about the SMS banking system I helped build in 2004? The message came through twice, and so did the balance.
+521	[NOME_ST_MOBILE], how’s that sync queue going to work?
+522	I’ll write down the decision before I forget.
+523	{i}You put your laptop in your backpack. Otávio’s diagram is still on the board. Phone, queue, functions, database. And now a number for each request.{/i}
+524	Coffee · corner café
+525	Coffee in the tunnel
+526	Steady signal
+527	Signal drops on the way back
+528	Both requests will get through. Only one response will make it back. What will the total be in the tunnel?
+529	R$ 0, the coffee gets lost
+530	R$ 5, one coffee
+531	R$ 10, two coffees
+532	Before coffee
+533	Both lists are empty. I’ll log a coffee for five.
+534	Log the coffee
+535	Saved and confirmed
+536	Saved, no response
+537	The server saved both. The phone on the right just doesn’t know it.
+538	The app tries again
+539	One coffee, R$ 5
+540	Two coffees, R$ 10
+541	As far as it knows, the request never got there. So it sends it again, and the server saves it again.
+542	{i}You can hear the music up on the roof from the sidewalk. People walking by look up at the terrace and smile.{/i}
+543	{i}You climb the stairs of the old house to the rooftop terrace, where the team’s already gathered.{/i}
+544	{i}Nobody paid for ads. Word spread from one shared house to the next. Vinícius ordered pizza and invited everyone up to the rooftop terrace.{/i}
+545	{i}Upstairs, a string of yellow lights stretches across the wooden deck. Beyond it, Pão de Açúcar stands dark against the Botafogo sky.{/i}
+546	Oxe, I called and nobody picked up. Now it’s warm guaraná for everyone.
+547	First, thank you. Second, did you hear me or did you guess?
+548	Pizza’s here in twenty minutes. Until then, everybody pitch in and make this place look like a party!
+549	And can somebody grab the cups for me? People are showing up and there’s not a single cup on the table!
+550	How do you help with the party?
+551	I’ll put the playlist together with Davi.
+552	{i}You debate each track like it’s a code review. The final playlist has forró, Brazilian rock, and a video game soundtrack only Davi recognizes.{/i}
+553	I’ll put the names of the beta testers who sent the most feedback on the board, with Bia at the top.
+554	{i}You grab the portable whiteboard and write ‘Thanks, beta testers!’ in big letters. Below that, the names of the people who sent the most feedback. Bia’s first.{/i}
+555	Oxe... Did you read through the reviews to put this together?
+556	{i}Lorena takes off her glasses and rubs her eyes.{/i}
+557	I’ll get everyone cups and guaraná on ice.
+558	{i}You race downstairs, grab both ice trays, and get back in time to save the guaraná.{/i}
+559	{i}You pull over the ice bucket you brought up from the kitchen.{/i}
+560	{i}You fill cups side by side. Tainá laughs as she tells you about GranaGo’s first meeting at a bar table, the app sketched on a napkin.{/i}
+561	{i}The pizza arrives. Somebody spills guaraná on the deck, somebody laughs a little too loud, and for a few minutes nobody talks about deadlines.{/i}
+562	{i}By the railing, Lorena looks at her phone, then at the party, and says quietly to you and Otávio...{/i}
+563	What’s your toast?
+564	‘To the first thousand, and to the ones who stick around.’
+565	Exactly. How many of those thousand will keep using it? That’s the number I want to see.
+566	{i}Otávio raises his enamel mug full of guaraná. Lorena gives you a thumbs-up from across the terrace.{/i}
+567	‘To the team that made me feel so welcome.’
+568	{i}Tainá clinks her cup against yours a little too hard. Some guaraná splashes onto your sneaker. Nobody minds.{/i}
+569	‘To the next bug we catch before our users do.’
+570	{i}Davi lets out the kind of ‘woohoo!’ you give when you’re not sure if the bug is yours.{/i}
+571	To the first thousand! And the next!
+572	{i}Later, the music gets quieter and the team spreads out on beanbags. You head to the railing to catch a breeze. Otávio’s already there.{/i}
+573	And from the look on your face, you know what I’m talking about. Grab a slice for the road and go.
+574	{i}He taps the railing lightly, as if to close the subject, and heads back to the pizza table.{/i}
+575	{i}You put the burned-out bulb on the table next to your laptop. It was number [jl_feitos['lampada']['numero']] out of sixteen.{/i}
+576	{i}At home, you kick off your sneakers and flop onto the bed. Your phone buzzes.{/i}
+577	(message) égua, a thousand! half my house is on there now. don’t make me look bad, okay? 😂
+578	I took forty pictures at the party! This is the only decent one. Nobody blinked.
+579	Nobody blinked because none of us are in the picture, Davi!
+580	{i}You laugh. Over a thousand sign-ups. How many will come back? Lorena’s question has stuck with you.{/i}
+581	{i}Might be worth texting someone on the team before bed.{/i}
+582	{i}The string lights blink twice and go out all at once. All that’s left is the glow of the wall lights and the city below.{/i}
+583	Find the burned-out bulb with the team.
+584	{i}Davi goes to put the ladder away, and Vinícius heads back toward the table.{/i}
+585	Take the burned-out one if you want. I still have my first one.
+586	Leave it to [NOME_ST_TECHLEAD].
+587	{i}Four tests later, the lights come back on. [NOME_ST_TECHLEAD] pockets the clip and tosses the burned-out bulb in the trash.{/i}
+588	{i}Monday, Week 5. The fishbowl smells like fresh coffee. It’s time to plan the last cycle before launch. Three weeks to go.{/i}
+589	I’ll send her the plan.
+590	Before we lock it in, let me show it to the person who’s going to use it.
+591	(message) Badges and social posts? Égua. Badges don’t pay for lunch.
+592	(message) What if I tap Delete by accident? Guess it’s back to my notebook.
+593	(message) I can delete it but the total doesn’t change? What good is that?
+594	I’ll redo the plan with the two things Bia confirmed she needs.
+595	Confirming or canceling and updating the list and total address the student’s actual problem. Those two slots go toward restoring her trust in the numbers. Badges and sharing can wait for another round.
+596	How do you handle risks over the next three weeks?
+597	Write down who’s watching each risk, what warning sign to look for, and what to do if it appears.
+598	With an owner, a trigger, and a plan, someone knows what to watch for and how to respond. Just listing traffic spikes, app stores, and privacy leaves the team without a plan.
+599	I’ll pick the risks that could delay launch and give each one an owner and a trigger.
+600	List everything that could go wrong in a spreadsheet without saying who’s responsible for each risk.
+601	Oxe, who’s going to open a sixty-row spreadsheet? If we don’t even agree on who’s handling each risk, nothing’s going to happen.
+602	{i}Tainá writes three lines on the board.{/i}
+603	{i}The glass door opens. Vinícius walks in with his laptop under his arm.{/i}
+604	{i}The dashboard comes up on the big screen. Sign-ups are climbing after the party for the first thousand. Beside them, 30-day retention is stuck at 22%%.{/i}
+605	Which metric should Vinícius show on demo day?
+606	How many downloads the app’s had since it hit the stores.
+607	Where’s the evidence anyone came back?
+608	I’ll choose a number that shows whether students came back and trusted the total.
+609	Return visits and trust in the total tell you whether the app met the student’s need. Downloads and feature counts can go up even if she still can’t check her spending.
+610	There you go! That’s what every fund asks me. Do people trust the math and come back to the app?
+611	Weekly retention and how many students ended the month with their total checked.
+612	How many features the team managed to ship in the app.
+613	Approved. Put it on the board, Lorena.
+614	{i}By afternoon, the board looks different. Both chosen cards are under ‘Ready for development.’ Badges and social media have moved to a new column, ‘After 1.0.’{/i}
+615	{i}You check the risk list posted beside it. Davi’s already put the app store submission date on his calendar, with a week to spare.{/i}
+616	{i}There’s a piece of paper taped to the laptop on the table. It’s your rooftop toast. ‘[_st_brinde]’{/i}
+617	Here’s what made it into the cycle: [st_av_itens]. The definition of done applies to those cards. Anything we put off is still out of this release.
+618	How do you answer Tainá?
+619	‘Honestly, I’ve got butterflies. But the plan helped.’
+620	Thanks for saying that. Now we can see what we can change.
+621	‘All good!’
+622	{i}At home, you open your laptop and reread today’s plan. Two items. It seemed like so little this morning. Now it feels like the right call.{/i}
+623	{i}In class, you learned project management by building schedules. Today you had to say no to badges, explain why, and pick a number that shows whether Bia’s life got better.{/i}
+624	{i}Before bed, you pick up your phone. You pause at [NOME_ST_MOBILE]’s name in your contacts. He’s got both cards and the deadline for submitting to the stores.{/i}
+625	{i}The rest of the week goes according to Monday’s plan.{/i}
+626	(message) Guys, listen to this! It’s Claire from Toronto. She’s an exchange student here at UG and lives with us at the shared house.
+627	{i}Tainá puts the phone on speaker and leaves it in the middle of the table. Davi’s already at the door, but he comes back to listen.{/i}
+628	(voice message) Hi, Bia! It’s Claire from upstairs. I downloaded that expense app you showed me.
+629	(voice message) But there’s a button I don’t get. It says ‘lançar gasto.’ I looked up ‘lançar’ in the dictionary. It means to throw something!
+630	(voice message) I don’t want to throw my money away, Bia. I want to save it!
+631	Man... I wrote that button label. And she’s got a point, huh? I never stopped to think about it.
+632	Oxe, me neither! How about you? When you got here, did you know right away that ‘lançar’ meant ‘log’?
+633	It sounded odd, but I didn’t say anything.
+634	Oh, and there I was asking you to log every little expense in your very first week! Next time, stop me right then and there, okay?
+635	I got it, but I never gave it much thought either.
+636	We all say it all day long in here. You start thinking everyone out there says it too.
+637	I’d ask what word she’d use.
+638	Exactly! And don’t give her any ideas, okay? If I show up with three labels ready to go, she’ll pick one just to be nice.
+639	So far, though, that’s one person. I’ll write it down and bring it up with the club to see if anyone else found it odd before we start changing buttons.
+640	So far, though, that’s one person. I’ll write it down and ask around to see if anyone else found it odd before we start changing buttons.
+641	{i}Tainá’s about to put the phone away when another voice message comes in.{/i}
+642	(voice message) Oh! We’ve got cake at home today. Can you bring coffee?
+643	I don’t think that one was for us. Somebody tell Bia or she’ll forget the coffee!
+644	{i}Tuesday, Week 6. The coworking space is still half empty. Someone’s left a bike leaning against the green couch. You can smell coffee from the kitchen.{/i}
+645	{i}One card on the Kanban board has your name on it. ‘Delete expense with confirmation.’ It just moved from ‘Ready for development’ to ‘In progress.’{/i}
+646	Whoa, did you get any sleep? Here, I grabbed you a strong coffee from the kitchen. Just one small PR today. No marathons.
+647	If you were building a house, you’d start with the foundation and save the paint for last. Where do you start on this card?
+648	How do you implement the card?
+649	I’ll write tests first to check that R$ 100 drops to R$ 80 on deletion and stays at R$ 100 on cancellation. Then I’ll open a small PR.
+650	Testing confirmation and cancellation first documents the expected results before you write the code. A small PR makes it easier to review the change and pinpoint the cause if a test fails.
+651	And a small PR I can review today. Deal.
+652	I’ll jump straight into coding to save time, then test deletion on Davi’s phone.
+653	I’ll take the opportunity to rewrite the expense screen with a new animation library.
+654	Easy. Nobody’s written any code yet, so changing course now is cheap.
+655	How do you adjust the plan?
+656	I’ll start with Bia’s two tests and keep the PR limited to what’s on the card.
+657	{i}You open the editor and write the first test before a single line of screen code.{/i}
+658	‘Given a total of R$ 100 that includes a R$ 20 lunch, when the student confirms deletion, then lunch leaves the list and the total drops to R$ 80.’
+659	‘Given the same total, when the student taps Delete and then Cancel, then lunch stays on the list and the total stays at R$ 100.’
+660	{i}You run both. Red and red. Fair enough. The function doesn’t even exist yet.{/i}
+661	I’ve got two versions here. Take a guess before I run them.
+662	If you don’t pick one, we’ll stick with the old one. That’s what’s in my PR. We can switch later.
+663	The old version gets the timing wrong. It takes the expense off the list first and asks you afterward.
+664	Now you try. Open the confirmation box and cancel. Then confirm, try to undo it, and compare the results of those cases in the release candidate.
+665	Reread the question from class before opening the workbench.
+666	In the margin you read, ‘The screen says it was canceled. What do Bia’s list and total show?’
+667	In the margin you read, ‘What happens to lunch and the total when I compare the list before and after canceling?’
+668	Open the workbench.
+669	{i}Little by little, deletion takes shape. Just after noon, the confirmation test goes green. Cancellation’s still red, and you note it in the PR. Waiting for the user’s answer will have to come later.{/i}
+670	{i}Little by little, deletion takes shape. First confirmation, then cancellation. Just after noon, both tests go green.{/i}
+671	{i}Amounts are still in cents, just as Otávio asked during architecture week. 10000 minus 2000 is 8000. Not a cent lost along the way.{/i}
+672	{i}The PR comes in at four files and under a hundred lines. The function, the confirmation box, the tests, and the button text.{/i}
+673	{i}After lunch, light streams through the arched windows. Davi swivels his chair toward you.{/i}
+674	{i}You open the diff. Six files, and the ID logic is clear. Then one line catches your eye.{/i}
+675	log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)
+676	{i}You check the tests. There’s just one. The phone sends the entry once and the server saves one expense.{/i}
+677	In Davi’s PR
+678	log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTest: one request, one expense saved.
+679	What comment do you leave on Davi’s PR?
+680	Log the description and amount. Test two expenses.
+681	Even without her email, the log still tells you where Bia eats lunch and how much she spends.
+682	And two expenses mean two separate lunches. The server already knows how to save those.
+683	Log the email and status. Test a request that never arrives.
+684	With the email in there, anyone on the team can tell who each line belongs to.
+685	One request doesn’t test retries. In Bia’s tunnel, both got through.
+686	Log the ID and status. Test a repeated request.
+687	The log exposes personal data you don’t need to diagnose the issue. An ID and status limit that exposure. Reusing the same ID in the test checks whether a duplicate request creates a second expense.
+688	Davi can read that and know exactly what to take out of the log and what to test. I almost want to frame that comment.
+689	Before you log anything, ask yourself if you’d show it to Bia. If you wouldn’t, leave it out.
+690	{i}Later, you get a notification. Davi’s reviewed your PR.{/i}
+691	And I saw you explained in the description why the test’s red. I’ll approve it, but there it is, staring at me.
+692	How do you respond to Davi’s review?
+693	‘Thanks, I changed the name.’
+694	Deal! Approved.
+695	I’ll explain why I chose that name and ask what he thinks.
+696	{i}You explain that the function decides whether to delete or keep the expense. A name like excluirGasto() would make readers think it always deletes it.{/i}
+697	I’ll change it without replying.
+698	‘Fixed. And that reminded me of the club. The screen reader just called the trash can “button.”’
+699	Put the name and amount in the label. ‘Delete Lunch, R$ 20.’ Approved with honors.
+700	Come over here before we send both PRs to Lorena. We always check this board first.
+701	Good catch! We’re missing a test for that criterion. Let’s make a card for Lorena to write it next week when she puts the plan together.
+702	Send me both PRs. I brought the perfect phone for this.
+703	{i}She pulls an entry-level Android out of her bag. Low on memory, one corner of the screen cracked.{/i}
+704	{i}The lights come on over the long table. Lorena tests in silence, recording each step on her tablet.{/i}
+705	{i}Your toast is still taped to the laptop, now with a coffee stain in one corner.{/i}
+706	I told you I’d print it.
+707	I’m not letting anybody take that one down.
+708	On a slow connection, I deleted the R$ 20 lunch and the total dropped to R$ 80. Then I reset the list, tapped Delete, and canceled. Lunch disappeared anyway.
+709	Everything else passed. I put in the report that canceling makes you lose the expense, with all the steps.
+710	And the screen reader says ‘Delete Lunch, R$ 20.’ Davi said the idea came from the club. Joana’s gonna love hearing that.
+711	Your test already warned you about that this morning. It’s written down, so it’s no surprise. Still a bug, though.
+712	This morning’s tests caught the cancellation bug before it got to Lorena. Left me plenty of time to mess up my log.
+713	And nobody had to pull an all-nighter! With the tests and a PR this small, we even had time to review everything.
+714	{i}At home, you leave your backpack on a chair and open the beta on your phone.{/i}
+715	{i}You remember the R$ 7 snack that showed up twice when the signal came back. Now there’s a test for that in the PR.{/i}
+716	{i}Those two receipts from the kitchen are still on your mind. You open the team’s contacts. Who usually splits household bills on their phone?{/i}
+717	In the tunnel
+718	Bia logged one lunch.\nHer phone sent it twice.
+719	Each request reaches the server with a code. After the tunnel, what do you want to find there?
+720	Codes A7 and A7, one expense.
+721	Both requests are for the same lunch, so they carry the same code. The server recognizes the repeat and saves just one expense.
+722	That’s the test we’re missing, then. And in the log, the request ID and status are enough to track down the error.
+723	Codes A7 and A7, two expenses.
+724	Same code, and the server saved it twice. There’s that double lunch again.
+725	Codes A7 and B2, two expenses.
+726	Two different codes tell the server it’s two lunches. She ate lunch once.
+727	One thing at a time. How many times did she eat lunch? Now compare the codes.
+728	To the first thousand, and to the ones who stick around.
+729	To the team that made me feel so welcome.
+730	To the next bug we catch before our users do.
+731	Afternoon, everyone! Drop everything for a second. I’ve got something to show you. I wrote code!
+732	{i}Otávio sets his mug down on the table very, very slowly.{/i}
+733	You wrote code.
+734	Man, I had no idea. We never asked.
+735	Vinícius turns the screen toward you.
+736	Yeah, I would. I’d be checking my bank app all the time too
+737	First I’d want to know what it does with my phone number
+738	What do you mean, you can see it?
+739	Right here. Hers and everybody else’s. Just tap ‘Who signed up.’
+740	{i}Vinícius looks at the number at the top of the screen. Two hundred and twelve people have signed up.{/i}
+741	Password-protect the page, keep the alert live, and take a closer look Monday.
+742	{i}The AI adds a password in a minute. The home page now asks for one.{/i}
+743	Delete the list now and ask people to sign up again later.
+744	Take it offline, check the hosting logs to see who opened the list, and call Tainá.
+745	First, stop exposing the list. Then find out what happened while it was public, preserving the evidence you’ll need. Whoever makes decisions about people’s data needs to be involved.
+746	I went through this with a spreadsheet once. First I figured out how to cut off access. Then I looked at what to keep to piece together what happened and who I needed to notify.
+747	What do you tell Otávio?
+748	Take the app offline, keep the list private, check the hosting logs for access, and call Tainá.
+749	{i}Davi takes the app offline. In its place is a short note with Vinícius’s number. ‘We’ll be back when it’s ready. Questions? Call Vinícius.’{/i}
+750	The idea. Add the alert to the request list and rebuild it with tests and someone to review the code.
+751	The prototype already showed the problem exists. To go live with real data, someone has to understand the code, test it, and take responsibility for it. AI can help with that.
+752	The code. Put it in GranaGo and just review the part that handles phone numbers.
+753	Nothing. And we agree only programmers can use AI to build apps.
+754	What do you tell Davi?
+755	Someone’s read and tested the code and takes responsibility for it. We can rebuild the stipend alert that way later.
+756	I read your message on the way over. We’ll write to all 212 people by 6 pm.
+757	And tell them what we still don’t know, too. Otávio’s checking the access logs.
+758	I’ll sign it. I’m the one who asked for their numbers.
+759	{i}On the request list, you read ‘Stipend alert. 212 sign-ups on the prototype.’{/i}
+760	{i}Before 6 pm, the message goes out to all 212 people. The rest of Friday goes to answering replies.{/i}
+761	(message) Eleven views. Nine were ours.
+762	{i}Wednesday, Week 7. One week until the semester starts. On the Kanban board, ‘Review’ is full and ‘In progress’ is almost empty.{/i}
+763	{i}Lorena’s already at the long table, her tablet propped on a stack of books and three test phones lined up. At the far end, Otávio’s reading something, mug in hand.{/i}
+764	{i}You tell [NOME_ST_QUALIDADE] what it was like being [NOME_YASMIN]’s robot. She’d write PUT and you had to figure out where to put the pencil cup.{/i}
+765	Oxe, I’ve got one of those right here! It says ‘check the total.’ If I don’t put down the amount I expect, any number will do.
+766	I wrote down what’s left on your deletion workbench. You have to run all three cases on this version before you can say it passed. The PR tests are separate.
+767	And it’s in the plan. In the version going to the stores, anyone who cancels still loses the expense. The fix got pushed back.
+768	{i}She turns the tablet around. On the screen is a triangle divided into three bands.{/i}
+769	The load test’s yours. The semester starts next Wednesday, and Otávio and I did the math. On a normal day we get three thousand entries. Wednesday we’re expecting thirty thousand.
+770	Expense list target
+771	Open in 2 seconds or less 95 times out of 100.\nNormal day: 3,000 entries.\nWednesday: 30,000, almost all at lunch.
+772	Here’s what that target means. For every hundred times someone opens the list, only five can take more than two seconds. And that’s on a cheap phone using 4G.
+773	How do you set up the load test?
+774	Thirty thousand over the day, measuring response time.
+775	Spread them out and the database barely notices. It’s everyone showing up at once that’s the problem.
+776	Thirty thousand at lunch, measuring response time.
+777	The test needs to reproduce the volume and timing of the lunch rush, when the problem occurs. Timing the list against the two-second target checks how it performs under that load, beyond what you’d learn on an idle system.
+778	Exactly! We simulate the traffic we expect right at lunchtime. And with a target, we can check the results without arguing about whether it felt fast or slow.
+779	Three thousand an hour, counting errors.
+780	We already get three thousand on a normal day. And if the list slows down without throwing an error, that test won’t even notice.
+781	{i}The test runs while you keep working through the list. At 10:40 am, halfway through the simulated lunch rush, the database graph hits the ceiling.{/i}
+782	Bank imports are still just a prototype. They’re out of 1.0. Even so, before we code anything, I want to know where we’re going to store the access key.
+783	The agreement with Bia
+784	Her bank password stays with her. The app’s token only gives access to her statement, and only for the agreed time.
+785	Where should you store the access token for bank imports?
+786	In the operating system’s secure key storage.
+787	In a text file in the app.
+788	That file’s plain text. No protection at all. Anyone who reads a copy could see Bia’s statement.
+789	On our server, along with her password.
+790	Then we’d have to ask for her password. The whole point of Open Finance is that nobody else needs it.
+791	Right. That’s the phone’s vault, built for storing keys. And if Bia loses her phone, she can revoke access through her bank. Then the key won’t open a thing.
+792	{i}Your phone buzzes. It’s Bia.{/i}
+793	What happens when Bia deletes her account?
+794	Delete the account and financial data within the RNF02 deadline, revoke any active consents, keep only what the law requires, and explain it to Bia.
+795	Removing it from the screen alone leaves copies and access in place. The agreed process has to cover the device, server, and consents, meet the stated deadline, and explain what still has to be kept.
+796	Disable Bia’s account and keep using her expenses to measure how people use the app.
+797	Delete the account and expenses only from Bia’s phone, where she opens the app to check her monthly total.
+798	How will you handle account deletion?
+799	I’ll delete it in both places, revoke any consent, and confirm with Bia.
+800	They do go away. Your account and expenses are deleted within 15 days, and any bank access is canceled too. The app will show you that before you confirm.
+801	{i}The load test, now at lunchtime volume, just finished. The database hit its connection limit. Otávio adds the adjustment to next week’s queue.{/i}
+802	{i}That afternoon, Lorena moves on to exploratory testing. She toggles airplane mode on and off, logs expenses, deletes them, checks the total.{/i}
+803	{i}At 3:20 pm, she stops.{/i}
+804	{i}You text [NOME_ST_MOBILE] about what happened to the total.{/i}
+805	Lorena found a bug. The expense shows up on the list but the total only changes when you close and reopen the app
+806	(message) man, i saw that on sunday. you even asked about it. i blamed the tunnel
+807	(message) man, i saw that on saturday. you even asked about it. i blamed the tunnel
+808	{i}You turn the screen so [NOME_ST_QUALIDADE] can read it.{/i}
+809	He saw it? First I’m gonna have a word with that tunnel. Then I’m gonna have a word with him.
+810	How do you tackle the airplane mode bug?
+811	I’ll ask Lorena to reproduce it with me.
+812	{i}On the third try, you see the pattern. Sync finishes, but the total screen never gets the message. It only does the math when it opens.{/i}
+813	{i}You make the total recalculate when sync finishes and write a test for that path. At 6 pm, the campus cafeteria meal appears and the total goes up instantly.{/i}
+814	I’ll ask Otávio to check the sync logs with me.
+815	{i}The logs show the expense reaching the server and the confirmation coming back. The problem’s on the phone. The total screen isn’t listening for sync to finish.{/i}
+816	{i}You make the total recalculate at that point and write a test for that path. By 6 pm, the bug’s fixed.{/i}
+817	I’ll stay late and try to fix it on my own.
+818	{i}You dive into the code. Lorena leaves at 6 pm, Otávio shortly after. The orange glow fades from the windows.{/i}
+819	stayed late alone
+820	{i}At 8 pm, the bug’s still there. Under your mug is a sticky note from Lorena. ‘You can call me sooner, okay? Knowing when to ask for help takes practice too. We’ll reproduce it together tomorrow at 9 am.’{/i}
+821	(message) Still there? You can call me sooner, okay? Knowing when to ask for help takes practice too. We’ll reproduce the bug together tomorrow at 9 am.
+822	{i}You close your laptop and grab your backpack. The bug can wait until tomorrow. This time, you’ll have company.{/i}
+823	Run the test you asked for last week
+824	{i}Lorena’s just finished writing the test for C4. It fails in three seconds, always at the same step. Sync finishes and the total screen never gets the message.{/i}
+825	{i}By 4 pm, the total goes up instantly and the test goes green. It’s staying in the test suite for good.{/i}
+826	I’ll ask Otávio for the logs and we’ll also check the crash report that was sending the email address
+827	{i}You make the total recalculate at that point and write a test for that path. Meanwhile, Otávio opens the app’s crash report.{/i}
+828	{i}By 6 pm, the bug’s fixed and the crash report sends only the error type and app version.{/i}
+829	{i}At home, you think about Bia’s question. One short sentence from someone who just wants to be sure.{/i}
+830	{i}In college, you studied the LGPD for an exam. Today you needed it to answer a student who wanted to know if her expenses really disappear.{/i}
+831	{i}You open Chat to reread your reply to [NOME_ST_ESTUDANTE]. There they are, the fifteen days she’ll tell her friends about.{/i}
+832	{i}Tainá approves the text for the page. That afternoon, Davi submits 1.0 to the stores. The ‘submit today’ note on his monitor is a day out of date.{/i}
+833	{i}Tainá approves the text for the page. That afternoon, a day late, Davi submits 1.0 to the stores.{/i}
+834	{i}Thursday morning, Tainá approves the text for the page. That afternoon, Davi submits 1.0 to the stores.{/i}
+835	Test rehearsal
+836	Target: 95 out of 100 opens in 2 seconds or less.\nAt lunch, with 30,000 entries: 92 out of 100.\nNo errors.
+837	Let’s set it up like Wednesday. Thirty thousand entries, almost all at lunch, and we’ll time how long the list takes to open.
+838	Say we got this result. How many more times did the list need to open on time to hit the target?
+839	Five out of a hundred.
+840	Five is the leeway we already get. I’m asking how far short we fell.
+841	Three out of a hundred.
+842	The target is 95 on-time opens out of 100. The rehearsal gave us 92. That’s 3 short. The list missed the target even with zero errors.
+843	Eight out of a hundred.
+844	Eight took longer than two seconds, true. But the target isn’t a hundred out of a hundred.
+845	Three. So it failed, even with zero errors. The real test runs this afternoon, after the others.
+846	Put the two numbers side by side. What the target calls for and what we got in the rehearsal.
+847	Imagine Bia left her phone on the bus. When she got home, she logged in to her bank and revoked our access.
+848	Somebody else has the phone, and the token’s still on it. What happens when the app requests her statement?
+849	The bank provides it until the authorization expires.
+850	That’s the longest she agreed to. She can cut it short.
+851	The bank asks for her password and the app sends it.
+852	What password? The app never had her password. Bia kept that to herself.
+853	The bank denies the request for her statement.
+854	Revoking consent ends the authorization at the bank. The token can stay on the phone, but it no longer grants access to the statement.
+855	Look at the last thing she did at the bank. That’s where the statement lives, not on the phone.
+856	{i}Monday, Week 8. The last one.{/i}
+857	{i}Someone’s pinned a sheet of paper to the Kanban board with ‘1.0’ handwritten in coral marker. Underneath, ‘Wednesday,’ underlined twice.{/i}
+858	Submitted to the stores. Waiting for a response.\nWe can switch the new delete feature on and off.\nWednesday: semester starts.
+859	Once the store approves it, we turn on the new delete feature for 10%% of users. What signal do you wait for before expanding the rollout?
+860	Daily sign-ups starting to climb.
+861	With first-years arriving, sign-ups will climb anyway. And that won’t tell you if the list slowed down at lunch.
+862	All of Tuesday going by without a failure.
+863	The first-years won’t be here Tuesday. Back in 2009 everything was quiet when I shipped, too. Friday, 6 pm. At 7, the system went down.
+864	Getting through Wednesday’s lunch rush without a slowdown.
+865	Wednesday’s lunch is the first rush with the first-years. Waiting until it’s over and watching failures and load times lets the team stop before the problem reaches more people.
+866	So the flag sets the pace. We turn on the new delete feature for 10%% and leave it there through Wednesday’s lunch rush. If everything looks good, we bump it up without shipping a new version.
+867	{i}At 11 am, the first email arrives. Apple’s App Store approved 1.0.{/i}
+868	{i}At 11:20 am, the second. Google wants one thing before approving it. Users need a way to delete their account from inside the app.{/i}
+869	I’ll send step-by-step instructions with screenshots. Sometimes the reviewer just couldn’t find it.
+870	{i}At 4 pm, Google approves it. At 5 pm, 1.0 starts rolling out and the new delete feature goes live for 10%% of those who’ve updated.{/i}
+871	{i}Davi finishes the fix late that afternoon. Google approves it early Tuesday. The rollout of 1.0 starts soon after, with the new delete feature on for 10%% of users who update.{/i}
+872	{i}Tuesday, you check the dashboard. No new failures, list opening in under 2 seconds. One in ten users still has the new delete feature. Nobody touches that setting before Wednesday’s lunch rush.{/i}
+873	{i}Wednesday, noon. First day of the semester.{/i}
+874	{i}On the dashboard, the sign-up line curves upward around lunch. In one hour, you get eight times as many sign-ups as on a normal day.{/i}
+875	{i}By 12:40 pm, the rush is over and nobody’s had to lift a finger. That’s the best thing that can happen during a spike.{/i}
+876	{i}At 12:15 pm, the time it takes to open the list jumps from 2 seconds to 6.{/i}
+877	{i}Otávio caps the number of connections the functions can make. Twenty minutes later, the list is back to opening in 1.6 seconds.{/i}
+878	start-of-semester rush without the fix
+879	{i}Wednesday night. At home, you lay out tomorrow’s clothes on a chair.{/i}
+880	{i}The small auditorium is still filling up. The accelerator’s logo fills the screen. Near the stage, people from investment funds sit with notebooks on their laps.{/i}
+881	{i}Bia’s agreed to tell her story onstage. She meets you all at the auditorium entrance.{/i}
+882	Claire came! I told her today was the ‘lançamento,’ the launch, and she asked what you guys were throwing away.
+883	Who do you help before the pitch?
+884	I’ll rehearse Bia’s part with Tainá.
+885	I’ll check the metrics dashboard with Otávio.
+886	{i}You check the numbers one by one. They match.{/i}
+887	I’ll test the demo phone with Davi.
+888	Here’s one for the stage. Even if your mind goes blank, this app keeps its balance.
+889	I’ll go over slide contrast and captions with Lorena.
+890	I’ll practice the answer about retention with Vinícius and Tainá. That was the only question at the Maré rehearsal
+891	{i}The lights dim. Vinícius takes the stage.{/i}
+892	{i}It’s the metric you agreed on in the fishbowl in Week 5. Someone in the audience writes it down.{/i}
+893	{i}An investor in the front row raises her hand. ‘What about the first-years who signed up yesterday?’{/i}
+894	{i}The investor closes her notebook and smiles. Vinícius doesn’t even glance at the slide.{/i}
+895	Last week I logged my campus cafeteria lunch, R$ 4.50, right in the tunnel. It only showed up once.
+896	Yesterday I went to delete an expense and got a scare. I called them and they took the button offline that same day. I like it better that way!
+897	The delete button still isn’t right. I called yesterday, so they know. For now, I’m writing everything down on paper.
+898	Yesterday I went to delete an expense and got a scare. I called them, and by that night it was already fixed!
+899	no modules demonstrated
+900	Lorena told me you’ve still got something to check on your workbench. Thanks for making it clear that’s separate from the app I use every day.
+901	{i}The audience applauds. Davi claps louder than anyone.{/i}
+902	{i}After the presentations, the projector goes dark and the lights come back on. The team gathers near the stage amid coffee cups and dangling name tags.{/i}
+903	We found a critical bug in the demo. At one point, the app loses an entry or changes what was already there. We’ll fix that first, then test everything again.
+904	I’ll only put what we managed to show in rehearsals in the report, okay? We didn’t get to test everything here, even some things you studied in class or that are already in the app.
+905	Come have lunch with us over break, deal? We still have to figure out who brings that carrot cake.
+906	{i}At home, you open the app and check this month’s list. Each expense appears once.{/i}
+907	{i}You open an expense. You still can’t delete it. In your notebook, next to [NOME_ST_ESTUDANTE]’s name, you write ‘let her know when it’s back.’{/i}
+908	{i}One in ten users still has the delete feature. You leave a question in your notebook for support. Has anyone else had the same problem as [NOME_ST_ESTUDANTE]?{/i}
+909	{i}Everyone has the delete feature now. You remember [NOME_ST_QUALIDADE]’s two phones this morning and how she ran the same test three times on each.{/i}
+910	{i}You tap Help. The sentence Bia read at the bus stop is there, word for word. ‘[_st_ajuda]’{/i}
+911	{i}Seven weeks ago, a R$ 7 snack showed up twice after the tunnel. Today you heard Bia tell an audience she can finally check her total.{/i}
+912	{i}You open your notes from that night and find the exact time, 7:40 pm, beside the two taps on Save. That note was how [NOME_ST_TECHLEAD] found both requests on the server.{/i}
+913	{i}Your phone buzzes again. This time it’s the team group chat. You’ve still got time to reply before bed.{/i}
+914	{i}End of Week 8.{/i}
+915	All by itself, twenty-four times. Somebody’s going to have to pick one.
+916	{i}[NOME_ST_CEO] props his phone on a front-row chair, hits the button, and runs.{/i}
+917	Let [NOME_ST_MENTORA] pick
+918	Pretend it’s already noon on Wednesday. It’s on for 10%% of users and their lists have slowed down. What do you do first?
+919	I’ll turn off the new delete feature until we find the cause.
+920	You can switch the new feature off right away without waiting for the store. Once the list’s back up to speed, the team can track down the cause.
+921	I’ll keep it at 10% until the next reading.
+922	Meanwhile, people are standing in line, trays in hand, waiting for the list to open.
+923	I’ll submit a fix and wait for store approval.
+924	That can take days, man. And we can’t just hit F5 on everyone’s phone.
+925	Look at the sheet. There’s one thing we can do without waiting on the store.
+926	If someone calls about your stipend, it isn’t us.
+927	Your phone number was visible from Wednesday night until this afternoon.
+928	We found a service issue and have already fixed it.
+929	You gave your name and phone number to the stipend alert app ‘Caiu?’ Today we learned that anyone with the link could see that list starting Wednesday night. This afternoon we blocked access and took the app offline.
+930	Someone who saw the list may call pretending to be from GranaGo. Vinícius won’t call about your stipend. If anyone calls, hang up. Don’t share passwords, codes, or ID documents.
+931	We don’t yet know if anyone copied the list. Otávio is checking the access logs. We’ll write again when he’s done.
+932	Questions? Reply to this message.\nVinícius, GranaGo
+933	Notice to all 212 people
+934	Friday, Week 6
+935	Sent before 6 pm
+936	Draft for signature
+937	Someone posing as GranaGo has already called one person about their stipend. If you get a call, hang up. We don’t make these calls.
+938	On Thursday morning, someone outside GranaGo opened the list of phone numbers twice. We don’t know who it was or whether they copied the list.
+939	Access has been blocked since Friday afternoon.\n\nQuestions? Reply to this message.\nVinícius, GranaGo
+940	Second notice to all 212 people
+941	Wednesday, Week 7
+942	I’ve written the rest. I just can’t get started. How do you even start something like this?
+943	What’s the first sentence?
+944	‘If someone calls about your stipend, it isn’t us.’
+945	Start with what they can do right now. I like it.
+946	‘Your phone number was visible from Wednesday night until this afternoon.’
+947	That hurts to read. Must be the one, then.
+948	‘We found a service issue and have already fixed it.’
+949	If it were your number, would you know what that meant?
+950	Change the first sentence.
+951	Keep it and explain everything right below it.
+952	Then the second paragraph has to get straight to the point.
+953	(message) Oh, and someone called Rayane this morning. She lives with me and was on the list too. ‘This is GranaGo, calling about your stipend.’
+954	(message) She said ‘you told us you don’t call’ and hung up on them. So proud of her.
+955	(message) She was suspicious but wasn’t sure. She called me before answering them.
+956	(message) She’d already told them the name of her bank when it started to feel off. She hung up in time.
+957	(message) She said you can tell the others. Just leave her name out.
+958	I finished checking the logs. Those two views that weren’t ours came from the same place Thursday morning.
+959	I can’t tell you who opened the list. But now I can confirm someone outside the company did.
+960	(message) I’ll write to them again, then. I started with ‘our system’ and deleted it. If it were me, I’d want to know what happened to my number.
+961	(message) What goes first?
+962	‘Someone’s already called pretending to be us. Hang up.’
+963	(message) Exactly. Even if they only read one line, they’ll know what to do.
+964	‘Someone outside the company opened the list.’
+965	(message) Fair enough. That’s what people asked me about the most. I won’t bury it in the middle.
+966	{i}Minutes later, the second notice goes out to all 212 people. Vinícius spends lunch answering them one by one.{/i}
+967	Test offline. Lunch used to show up twice when the signal dropped.
+968	Apply the fix before the noon rush.
+969	Wait thirty days before saying whether the first-years came back.
+970	Ask Bia to walk you through a day. She’ll give you an opinion just to be polite.
+971	Went through the tunnel with the test running. Just one entry.
+972	Spent all afternoon chasing a duplicate expense. It only happened offline.
+973	Applied the fix at 10 am. Noon came and went and nobody noticed.
+974	Left the fix until after lunch. The list was slow for about twenty minutes.
+975	When asked if the first-years came back, said ‘Ask me in thirty days’ without flinching.
+976	Celebrated the first-years in week one. Otávio said to wait thirty days.
+977	Asked Bia about her last bad day. Came away with two pages of notes.
+978	Asked Bia if she liked the screen. Of course she said yes. They’ll talk again.
+979	{i}You stop by the old house to put away the demo phone. Your desk is almost empty.{/i}
+980	Someone new gets this chair on Monday. Want to leave a note on the monitor? There’s room for two tips.
+981	Leave two tips.
+982	{i}You stick the note to the corner of the monitor. The tape holds on the first try.{/i}
+983	Looks good. Whoever comes in will read the top one first.
+984	No note, then. I’ll pass along whatever I remember.
+985	I’d rather let them figure it out their own way.
+986	That works too. That’s how you learned half of it.
+987	Bia corrected her campus cafeteria meal from R$ 45.00 to R$ 4.50. The amount changed on the list, but the total stayed at R$ 105.00.
+988	I saw you finished it! I’ll try it with my cafeteria lunch and let you know.
+989	Got it! I’ll try it with my cafeteria lunch and let you know.
+990	See? That only came up when she tried it. Happens to me too.
+991	I read it again and I’m still not sure my wording covers that.
+992	No worries! I stared at it for ages too. If it happens again, I’ll send it to you.
+993	Saying you’re not sure helps too. The case is saved on your laptop.
+994	My wording doesn’t mention the total yet.
+995	Okay! Send it when you’ve written it and I’ll try it with my cafeteria lunch.
+996	Good catch. The case is saved on your laptop.
+997	Got it. I’ll do the math with that sentence next to me and let you know if it works.
+998	Good. Let her test it. If it doesn’t work, she’ll tell you.
+999	You didn’t write anything this week.
+1000	You saved the case for later.
+1001	You’re still not sure your wording covers the case.
+1002	You noticed none of the sentences mention the total.
+1003	You kept your wording. Here’s the sentence that answers Bia’s question:
+1004	Week 3\n{antigo}\n\nWeek 5, after Bia’s case\n{novo}\n\nThe case\n{caso}
+1005	My requirement and Bia’s case
+1006	Conversation with Bia
+1007	Two versions saved
+1008	Case saved
+1009	Bia sent us a case about correcting an expense, and our rule’s still a draft.
+1010	Bia sent us a case about correcting an expense. We haven’t written that rule yet.
+1011	Want to write it now?
+1012	I’ll write it now with her case beside me.
+1013	Not today. Save the case on my laptop.
+1014	There, saved it on your laptop. Take a look when you’ve got time.
+1015	Égua, Tainá showed me the rule you wrote!
+1016	Today I corrected my cafeteria lunch in Davi’s draft, from 45 to 4.50. The amount changed but the total stayed at 105.
+1017	Does your rule cover that?
+1018	I said I’d show her what you wrote. She read it and came back with a case.
+1019	See the case alongside my text
+1020	Save for later
+1021	Okay. The case stays on your laptop with what you wrote.
+1022	No problem. The case is saved on your laptop.
+1023	None of the sentences mention the total.
+1024	I’m not sure yet.
+1025	Does your rule cover the total?
+1026	Select the sentence that answers Bia’s question.
+1027	Selected: 
+1028	Finish writing
+1029	Send this reply to Bia
+1030	The game doesn’t grade your writing. It saves your own assessment.
+1031	Then there’s a piece missing. You can add it now.
+1032	Bia sent one more thing. Her math is at the bottom of the screen. Look at what you wrote again with her numbers alongside it.
+1033	Read it again with the case beside it. Would that sentence tell Bia what to expect from the total?
+1034	Bia’s phone
+1035	corrected, was R$ 45.00
+1036	campus used bookstore
+1037	Transportation
+1038	bus
+1039	Bia’s math
+1040	When the user confirms the correction, ...
+1041	Complete the requirement
+1042	Write the requirement
+1043	Written in Week 3
+1044	Bia’s case
+1045	What else should the rule say about the total?
+1046	Tab leaves the field. To save, use the button or Ctrl + Enter.
+1047	Back to the case
+1048	Save and reply to Bia
+1049	Bia’s phone. She tapped Cancel while deleting Lunch, R$ 20.
+1050	tap the expense.
+1051	tap the trash can next to the expense.
+1052	(skip the duplicate receipt)
+1053	If the same receipt appears twice, choose the bottom one.
+1054	(stop here)
+1055	Then tap Delete to confirm.
+1056	To delete an expense,
+1057	I tapped the bottom lunch and it lit up. Nice. Okay, now what do I do? It doesn’t say.
+1058	I tapped the expense and it lit up. Nice. Okay, now what do I do? It doesn’t say.
+1059	Found the trash can! But with lunch in there twice, there are two of them. Your sentence doesn’t say which one. My finger’s just hovering here.
+1060	I tapped the bottom one and it asked if I really wanted to delete it. Now what? Your sentence ends here, so I’ll wait.
+1061	It deleted the bottom one. Eighty reais, right on the money! And I read that with my phone in one hand and the other holding on to the rail.
+1062	Copy with help text
+1063	How to delete an expense
+1064	GranaGo Help, Week 8
+1065	Read by Bia at the bus stop
+1066	The button’s still off. Want to use the test copy to see if the help text explains how to delete an expense?
+1067	We still need the help page. Just one sentence explaining how to delete an expense.
+1068	Bia’s going to read it at the bus stop, phone in one hand. She promised she’d only do what it says.
+1069	I sent it in the test copy. She’ll show you tonight.
+1070	Oh, and I got the copy with your help text! I’m only doing what’s on the page, okay? Not one comma more.
+1071	I could explain that one to my mom. Go ahead and publish it!
+1072	Leave it like that. I’ll add a note for Tainá underneath saying where I got stuck. She can fix it tomorrow.
+1073	What about the duplicate receipt?
+1074	What about when the app asks?
+1075	Send to Bia
+1076	Your sentence
+1077	Hey, I do the tapping! You write, I follow orders.
+1078	Leave it as is
+1079	Change one part
+1080	Turn off the Delete button and let Bia know.
+1081	Fix it the same day and rerun the tests.
+1082	Wait for more reports, keeping the button on for 1 in 10 users.
+1083	The Delete button was turned off after Bia’s call. The rest of 1.0 is still live.
+1084	You still can’t delete an expense.
+1085	Lunch at 12:40 pm
+1086	Lunch at 12:41 pm
+1087	Canceling keeps the expense, and the prompt shows the time of each lunch.
+1088	Two identical expenses in the same minute still have the same name.
+1089	Lorena is still retracing Bia’s steps on this version.
+1090	Bia’s expenses · copy
+1091	You saw the problem happen.
+1092	The expense left the list as soon as the prompt appeared, and canceling didn’t bring it back. The total dropped from R$ 100 to R$ 80.
+1093	Canceling works. Lunch stayed put. What’s missing is a way to tell which lunch, since both look the same in the prompt.
+1094	That’s not what Bia did.
+1095	Reset the expenses, tap the trash can next to the second lunch, and cancel.
+1096	The prompt is open.
+1097	Look at the list and total behind it. Then do what Bia did and cancel.
+1098	Nothing’s happened yet.
+1099	Use the phone beside you the way Bia did. It’s a copy, so her expenses won’t change.
+1100	What shipped\nVersion {v}, for 1 in 10 users.\n\nWhat Bia found\n{achou}\n\nWhat you decided\n{decidiu}
+1101	She canceled the deletion and the expense disappeared. The total dropped from R$ 100.00 to R$ 80.00.
+1102	Two identical lunches, and the prompt didn’t say which one would be deleted.
+1103	Week 8 on-call shift
+1104	Wednesday, after the rush
+1105	Based on what you did
+1106	(on call) Hey! I got the delete button! But I tapped it, changed my mind, canceled... and lunch disappeared anyway! The total dropped to R$ 80.
+1107	(on call) Hey! I got the delete button! It asked if I wanted to delete lunch. But I’ve got two R$ 20 lunches. Which one is it?
+1108	What do you say to Bia?
+1109	Walk me through it step by step. I’ll try it here.
+1110	You were right to call. How many people have this already, Davi?
+1111	(on call) I’ll stay on the phone, okay? I’m in line at the campus cafeteria anyway.
+1112	(on call) I tapped the trash can next to the second lunch. Then I changed my mind and canceled. After that I checked the list and the total.
+1113	Man, that’s the old version. It takes it off the list first and asks afterward.
+1114	Man, Cancel works just fine. The prompt doesn’t say which lunch it is.
+1115	Nine out of ten people still don’t have the button. We can turn it off or switch versions without going through the store. Both versions and the prompt text are already on the server.
+1116	Now what?
+1117	Turn off the Delete button today and let Bia know.
+1118	Done. It’s off. Now nobody else can lose an expense that way. For now, though, anyone who actually wants to delete one can’t.
+1119	I’ll text Bia. No ‘service issue,’ I promise.
+1120	{i}[NOME_ST_ESTUDANTE] replies. She wants to show you what the list looks like on her phone now. You agree to meet at the bus stop tonight.{/i}
+1121	Fix it today and rerun the same tests.
+1122	Let’s do it! I’ll make the switch and Lorena can retrace Bia’s steps. Same steps, same order.
+1123	And it stays at one in ten until it passes. If everything passes, we roll it out to everyone tomorrow morning.
+1124	{i}You tell [NOME_ST_ESTUDANTE] a fix is coming today. She wants to try it on her phone and arranges to meet you at the bus stop tonight.{/i}
+1125	Wait for more reports before changing anything.
+1126	That’s one way to go. With only one call, we don’t know if it’s just her or everyone.
+1127	I’ll keep an eye on support. But somebody tell Bia, okay? She’s waiting in line.
+1128	{i}You tell [NOME_ST_ESTUDANTE] the button’s staying on as is. She’ll use her notebook and show you the screen tonight at the bus stop.{/i}
+1129	{i}7:40 pm at the bus stop. Bia arrives wearing her backpack on her chest, phone already unlocked.{/i}
+1130	I’m getting up on that stage tomorrow. Now I can talk about the delete button too!
+1131	I’d rather have no button than one that scares me. Can I say that onstage tomorrow?
+1132	I’m getting up on that stage tomorrow. If they ask about the button, I’m telling the truth, okay?
+1133	{i}Thursday, 9 am. Lorena arrives with a phone in each hand.{/i}
+1134	I went through Bia’s steps three times on both phones. I canceled and everything stayed put. I confirmed and only the one I picked disappeared.
+1135	Now we can roll it out to everyone! It’s 9 am and the whole team’s awake to keep an eye on it. I learned my lesson that Friday!
+1136	The delete button’s gone. Lucky for me, the lunch that disappeared was the duplicate. Will you let me know when the button’s back?
+1137	The delete button’s gone, but my expenses are right. Will you let me know when it’s back?
+1138	Look at the list behind the prompt. I haven’t even answered and it’s already gone.
+1139	That’s exactly how I lost the other one. I’ll log this one again, don’t worry.
+1140	Still the same here, one lunch short. I’m writing things down on paper for now.
+1141	See? Two lunches, and it doesn’t say which one.
+1142	So did we get the right one? No way to tell! Tap Undo.
+1143	Still the same here. Go ahead and test it. I’m writing things down on paper for now.
+1144	The prompt’s up and the expense is still on the list, see? Now cancel.
+1145	Look, now it tells you which lunch it is! Cancel and see.
+1146	That’s not lunch, but it tells you exactly which one that is too. Cancel.
+1147	You canceled and the expense stayed put. Thanks for getting to that today!
+1148	That’s the one I wanted to delete. It was the duplicate. And the total’s right!
+1149	That was the 12:40 pm one, the first one. The other one’s the duplicate! Tap Undo.
+1150	Oops, that one was supposed to stay! Tap Undo.
+1151	It’s back. Whew!
+1152	This time I cancel and the expense stays put. Try it. Tap the trash can and cancel.
+1153	Now it tells you which lunch, with the time. Try it. Tap the trash can and cancel.
+1154	1.0 rollout
+1155	Version {v} has reached 1 in 10 users
+1156	Everyone else still has the old setup, without the Delete button.
+1157	Bia · just now
+1158	‘I canceled and lunch disappeared anyway.’
+1159	‘I’ve got two identical lunches. Which one will it delete?’
+1160	No other reports so far.
+1161	Retrace Bia’s steps
+1162	Tapped the trash can next to the second lunch
+1163	Changed her mind and canceled
+1164	Checked the list and the total
+1165	The Decide button becomes available once you’ve retraced her steps.
+1166	Reset expenses
+1167	Decide what to do
+1168	Reset
+1169	Hand back
+1170	[NOME_NPC_ROOMMATE] paid
+1171	You paid
+1172	Choose what you paid for.
+1173	The amount must be greater than zero.
+1174	That expense is already on the list.
+1175	Check the receipt. It says {valor}.
+1176	Opened GranaGo
+1177	Logged {nome}, {valor}
+1178	Tapped Delete on {nome}, {valor}
+1179	Tapped Cancel
+1180	Confirmed deletion of {nome}
+1181	Tapped Undo
+1182	The total went from {antes} to {depois}
+1183	It’s back now because you logged it again. But it disappeared all by itself. Shouldn’t you tell someone at work?
+1184	Hey, where’d {nome} go? I saw you cancel!
+1185	No, wait. It was 62 after all. Right here on the receipt. Cancel!
+1186	Not that one, the groceries! Hit Cancel.
+1187	Groceries, 62. Cooking gas, 38. The receipts are right there on the table.
+1188	You canceled and it all stayed put. Nice! But it doesn’t say I paid for the groceries. Can you add that?
+1189	You were supposed to cancel! Tap Undo or log it again.
+1190	Got both? Uh, I think the groceries were 60. Delete that one and we’ll put it back in.
+1191	One more to go. I paid for one, you paid for the other.
+1192	There are two. Groceries, which I paid for, and cooking gas, which you paid for.
+1193	{i}In the kitchen, [NOME_NPC_ROOMMATE] sorts out two crumpled receipts by the stove.{/i}
+1194	I bought groceries and you paid for the cooking gas. Can you log those in your app so we can split the bill?
+1195	Good idea. I’ll open the test copy.
+1196	Not today. Can you split it in your spreadsheet?
+1197	Sure. That spreadsheet’s never let me down. Just kept me up.
+1198	You wrote all that down while you were using it?
+1199	{i}The app did. All you did was say what you expected. Davi will see it tomorrow.{/i}
+1200	Spreadsheet it is for today, then. You owe me twelve reais.
+1201	See? In my spreadsheet, if anything disappears, I’m the one who deleted it.
+1202	{i}He splits the bill in the spreadsheet. Fifty each. You owe him twelve reais.{/i}
+1203	I paid 62, you paid 38. That’s fifty each, so you owe me twelve. Matches the spreadsheet!
+1204	{i}In your notebook, you write down his request. ‘Show who paid.’ It’s something nobody thought to ask about, not a bug.{/i}
+1205	No worries, I’ll finish up in the spreadsheet. You owe me twelve.
+1206	{i}Wednesday, 9:30 am. Davi reads your report standing up, backpack still on.{/i}
+1207	Issue flagged at the shared house
+1208	Expected: 
+1209	Your answer
+1210	Man, with those steps I can reproduce it. Wanna fix it?
+1211	Let’s do it. First we repeat the exact steps, then we change things.
+1212	Deal. I’ll tap, you watch the total.
+1213	Show me where it deletes the expense before I answer.
+1214	{i}Davi points to a line. The function removes the expense from the list the moment the prompt opens. The answer comes later.{/i}
+1215	Right here, look. Now run it. I want to see it happen.
+1216	Changed it! Now it only comes off the list after you confirm. I put your report in the PR, steps and all.
+1217	We’ll leave it as is, then. I’ll keep your report attached to the card so nobody can say they didn’t know.
+1218	Okay, fine. Maybe I’ll retire the spreadsheet. Maybe!
+1219	It matches my spreadsheet. But I’m keeping both till the end of the month, okay?
+1220	The expense would stay on the list.
+1221	The app would warn me before deleting it.
+1222	I’m not sure. It just seemed weird.
+1223	Now cancel. Go on, be brave.
+1224	You canceled and it stayed!
+1225	I paid 62, you paid 38. That’s fifty each, so you owe me twelve. Try deleting the groceries and backing out, like yesterday.
+1226	Fixed test copy
+1227	Flag an issue
+1228	What was it?
+1229	The last two digits are cents.
+1230	Your steps were saved as you used the app.
+1231	What did you expect to happen?
+1232	Exit without saving
+1233	Save to show Davi
+1234	Danilo · Aterro Cup
+1235	Work out the sign-up page with Tomás and Renato.
+1236	If you skip it, the three of them sort it out and Danilo fills you in later.
+1237	Worked out the Cup page with Danilo, Tomás, and Renato.
+1238	Stopped by Aterro and left before the page was ready.
+1239	They finished the page with a ‘Submit request’ button.
+1240	Guto · Shared house kitchen
+1241	Shared house, ground floor
+1242	Cook with Lia. Guto swears it’s a small thing.
+1243	If you skip it, Lia helps out and Guto fills you in later.
+1244	Cooked with Guto, Lia, and {nome}.
+1245	Stopped by the kitchen and left before dinner was ready.
+1246	Dinner for seven. Lia saved the rice.
+1247	You went
+1248	You stayed home
+1249	And got some rest.
+1250	Saturday of Week 4
+1251	Aterro and the shared house, 3 pm
+1252	What you saw and what you heard about
+1253	{i}Saturday, 11:30 am. [NOME_NPC_ROOMMATE] knocks on your open door, coffee in hand, with two messages.{/i}
+1254	Guto and Lia, the two who use our kitchen, are cooking something at three. He asked if you could help.
+1255	And somebody left a note at the front desk. Some guy named Danilo from the Aterro Cup. They need a hand with a web page. Also at three.
+1256	Go for it. I’ll keep an eye on the pots. From a distance.
+1257	Cool. I’ll put Danilo’s note back on the board. Somebody’ll grab it.
+1258	Fair enough. That’s what Saturdays are for too.
+1259	rested on Saturday
+1260	Meanwhile, at the shared house
+1261	Guto, that’s not rice. It’s cement.
+1262	It’s rice with personality! Pass me the water.
+1263	Meanwhile, at Aterro
+1264	We went with ‘Submit request.’ Man, if the button says there’s a spot and then there isn’t, they’ll think we’re messing with them!
+1265	And I’ll never have to copy the same answer eighteen times again!
+1266	pic’s crooked cuz i had the pot in my other hand 😂 there’s rice left and a plate with your name on it
+1267	Audio: the whole kitchen laughing.
+1268	Danilo came by looking for his note and sent me this one. cropped half his buddy out but says the page is ready
+1269	Audio: Danilo laughing at his own photo.
+1270	{i}Your phone buzzes on the bed. [NOME_NPC_ROOMMATE] sent a photo.{/i}
+1271	Open the photo.
+1272	Look later.
+1273	{i}The message stays in Chat with the photo still unopened.{/i}
+1274	{i}Sunday morning. Guto’s in the kitchen with a pot that’s been soaking since yesterday.{/i}
+1275	You’re in the room next to [NOME_NPC_ROOMMATE], right? Lia saved the rice yesterday. I saved you a plate, your name on it and everything.
+1276	Oh, good! Tell me how it went.
+1277	Supposed to be three people. We had seven. I only invited four. Don’t ask me how that adds up.
+1278	Next time I’ll handle the cooking.
+1279	Deal! Next time I’m just doing the invites. That’s where the danger lies.
+1280	{i}That afternoon, the rain drives you under a shelter at Aterro. A guy with a clipboard waves. It’s Danilo, the guy from the note.{/i}
+1281	You live with [NOME_NPC_ROOMMATE], right? He told me about you. We got the page done yesterday! Still gotta give it a good once-over. I saved that for next week.
+1282	Yeah! Show me how it turned out.
+1283	Right here, look. ‘Submit request.’ Next to it, ‘Received doesn’t mean confirmed.’ Next week we’ll try to break it together.
+1284	Count me in next week.
+1285	Deal! Bring water. Tomás always forgets.
+1286	I’m not sure I can make it.
+1287	No worries. We’ll check it either way, and the table’s still there.
+1288	Schedule · Saturday of Week 4
+1289	Both start at 3 pm. You can only make one. The other will go on without you.
+1290	Stay home and rest
+1291	Pick one
+1292	Go to Aterro with Danilo
+1293	Cook with Guto
+1294	Say whatever you want. But take a peek at the total up top.
+1295	Well? Check the list and the total before you answer.
+1296	You opened it, but you haven’t deleted anything yet. Keep looking.
+1297	Go ahead. This time, remember the total before you tap anything.
+1298	Lunch got logged twice. Try deleting one and tell me what seems off.
+1299	{i}Thursday, 2:20 pm. The team takes the bus to Aceleradora Maré. Davi holds the demo phone in both hands like he’s carrying a cake.{/i}
+1300	{i}In the tunnel, the signal drops. You log a R$ 5 coffee and tap Save. When daylight returns, just one coffee shows up.{/i}
+1301	‘Good afternoon, I’m Vinícius.’ Or ‘Good afternoon, my name is Vinícius’? Guys, which one?
+1302	Whichever comes out first.
+1303	Man. The tunnel.
+1304	Oxe. Nobody’s going to log anything?
+1305	My hands are full.
+1306	{i}Lorena looks at you.{/i}
+1307	So, gonna risk a coffee?
+1308	I would too.
+1309	{i}You turn your phone facedown. You can hear the whole bus creaking.{/i}
+1310	{i}Afternoon light floods back through the windows all at once. The phone buzzes in your hand.{/i}
+1311	You see...
+1312	Don’t ruin it.
+1313	Can I go back to being nervous?
+1314	Now you can.
+1315	No signal
+1316	Coffee, five reais. Just tap Save.
+1317	It froze halfway through. That’s how it started, right?
+1318	It froze halfway through. This is right where Bia would tap again.
+1319	Wait
+1320	Well?
+1321	Show Lorena
+1322	R$ 5.00
+1323	Just confirmed.
+1324	Sending… still waiting for confirmation.
+1325	Try again

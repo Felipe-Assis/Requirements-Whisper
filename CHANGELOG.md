@@ -1,5 +1,6 @@
 # Operações
 
+2027-01-01 04:20 -03 | Claude Code (coordenação) e frente inglês | GPT-6.3-Astra High, amostra conferida por Claude Opus 5.6 | — | 97b74a31, 6f9a4145, 2efdbf4f, 0bc47f96 (evo/junta) | Inglês completo (10.357 falas e 16.493 textos com par), voz do Sérgio, conferidor de fundos junto dos testes; ainda fora da main
 2027-01-01 03:43 -03 | Claude Code (coordenação) | Claude Opus 5.6, conferência GPT-6.3-Astra High | — | e9644413, 235082fb, 3eaad352, db17832b, 69371462, ed5f538b, 83092f41, db82d693, ec375e57, 4ce6f52e (evo/junta) | 769 vozes, som do terraço no fim da tarde, crédito da Stability AI, vitrine do café à noite, treze escolhas, prazo dos testes e fala do Jorge sobre o recorde; ainda fora da main
 2027-01-01 01:37 -03 | Claude Code (coordenação) e frente pendências | Claude Opus 5.6 High, revisão GPT-6.3-Astra High | — | 51ed61cb, 7fd15a54, 996c51bd (evo/junta) | Onde eu parei, mesa do notebook no epílogo, bilhete único e pendências dos planos; ainda fora da main
 2027-01-01 01:20 -03 | Claude Code (coordenação) e frentes ladeira e pontas visuais | Claude Opus 5.6 High e GPT-6.3-Astra High, revisão cruzada | — | 459569bf, de4a2226, a5ef1487, 51ed61cb (evo/junta) | Rua da Ladeira com movimento, imagens de fim de semana na hora certa, monitores e letra; ladeira e horários ainda com correções abertas; fora da main
