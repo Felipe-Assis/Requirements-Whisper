@@ -198,7 +198,11 @@ testsuite notebook_leitura:
         # Depois de carregar, nada fica preso e a leitura em dois painéis funciona de novo.
         # O save guarda o começo da interação: avança uma fala para a preparação do teste entrar nele.
         $ renpy._rw_nb_fala = _last_say_what
-        advance
+        # Quem já viu a abertura começa com uma escolha na tela.
+        if screen "choice":
+            click "Ver a manhã"
+        else:
+            advance
         pause until eval _last_say_what != renpy._rw_nb_fala timeout 30
         pause until screen "say"
         $ renpy._rw_nb_antes = rw_nb_estado()
