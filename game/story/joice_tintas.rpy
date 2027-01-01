@@ -31,7 +31,7 @@ label joice_tintas(hora=(17, 10)):
     $ game_hour, game_minute, show_clock = hora[0], hora[1], False
     $ cam25_corta()
     scene bg favor_praca_tarde
-    with dissolve
+    with fade
     "{i}Sexta-feira, fim da tarde. Você está atravessando a praça do campus quando o celular vibra.{/i}"
     call mensagem_recebida_entrada("joice") from _joice_tintas_mensagem
     show joice portrait at retrato_remoto
@@ -53,7 +53,7 @@ label joice_tintas(hora=(17, 10)):
             hide joice
             with dissolve
     scene black
-    with dissolve
+    with fade
     $ cam25_corta()
     $ game_hour, game_minute, show_clock = jt_hora
     $ disponivel_joice = jt_disponivel
@@ -64,7 +64,7 @@ label joice_tintas_mesa:
     $ disponivel_joice = False
     $ campus_corte("mesa")
     show joice mesa_neutral at campus_enquadramento()
-    with corte_g1
+    with fade
     $ cam25_foco(0.50, 0.32, z=1.08, t=2.4)
     "{i}[NOME_JOICE] forrou a mesa com jornal velho. Em cima, tubos de tinta espremidos até o fim e uma tigela limpa.{/i}"
     joice "Olha o estado disso. Esse aqui eu abri no dente. Não conta pra ninguém."

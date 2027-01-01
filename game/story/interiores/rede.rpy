@@ -50,7 +50,6 @@ label rede_convite_semana7:
             npc_roommate "Beleza. Na volta eu conto."
             $ cam25_sai(0)
             hide npc_roommate
-            with dissolve
             scene black
             with fade
             $ set_time(23, 50)

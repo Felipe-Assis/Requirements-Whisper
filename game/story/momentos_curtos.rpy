@@ -85,7 +85,7 @@ label momento_a_lista:
     $ cam25_corta()
     scene bg cozinha_noite
     $ geladeira_prende("noite")
-    with dissolve
+    with fade
     show screen geladeira_papeis(("lista", "escala"), cafe=True)
     with dissolve
     "{i}Domingo à noite, na cozinha. A lista de compras ganhou café e continua presa por cima da escala da louça.{/i}"
@@ -93,7 +93,7 @@ label momento_a_lista:
     hide screen geladeira_papeis
     $ geladeira_solta()
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -106,7 +106,7 @@ label momento_tres_mangas:
     $ momento_marcar("mangas")
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
@@ -131,9 +131,8 @@ label momento_tres_mangas:
     joice "(mensagem) vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado"
     $ papo_guardar("joice", "joice_blusa:4")
     hide joice
-    with dissolve
     scene black
-    with dissolve
+    with fade
     return
 
 # As duas fotos de Joice. Dá para responder sem achar o ponto que abriu.
@@ -282,7 +281,7 @@ label momento_louca_de_hoje:
     scene bg cozinha_noite
     $ geladeira_prende("noite")
     show npc_roommate base_positive at planos_pessoa(1010, 1230, 0.74)
-    with dissolve
+    with fade
     "{i}Domingo à noite. [NOME_NPC_ROOMMATE] está na pia, lavando a própria caneca, com espuma até o pulso. O resto da louça ainda não tem dono.{/i}"
     menu:
         "{i}Você olha a escala, embaixo da lista de compras. Desta vez, pergunta.{/i}"
@@ -327,7 +326,7 @@ label momento_louca_de_hoje:
     $ geladeira_solta()
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -359,7 +358,7 @@ label momento_o_pudim:
     $ momento_pudim = {"vez": 0, "quem": "", "mov": 0}
     $ cam25_corta()
     scene bg bandejao_universitario_tarde_ocupado
-    with dissolve
+    with fade
     "{i}No sábado, você almoça no bandejão com Ana, Beto e um colega de turma. Quando as bandejas já estão vazias, ele apoia o celular no copo, virado para a mesa.{/i}"
     "Colega" "Esse é o Rachaí, ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo pra uma IA."
     "Colega" "São quatro almoços de vinte reais e um pudim de oito. Fala pra ele quem comeu o pudim."
@@ -377,7 +376,7 @@ label momento_o_pudim:
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
     "Colega" "Pra dividir igual, entre nós quatro, ele serve. Mas pra passar pra outras pessoas eu ia ter que ler o que ele fez, e eu não li nada."
     scene black
-    with dissolve
+    with fade
     return
 
 screen momento_pudim_mesa():
@@ -465,7 +464,7 @@ label momento_a_formula:
     $ momento_marcar("formula")
     $ cam25_corta()
     scene bg quarto_noite
-    with dissolve
+    with fade
     "{i}Domingo à noite. O celular vibra em cima da mesa.{/i}"
     call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem
     show npc_roommate portrait at retrato_remoto
@@ -486,7 +485,7 @@ label momento_a_formula:
             $ papo_guardar("npc_roommate", "rafa_formula:3")
     hide npc_roommate
     scene black
-    with dissolve
+    with fade
     return
 
 
@@ -498,7 +497,7 @@ label momento_o_aviso:
     $ momento_marcar("aviso")
     $ cam25_corta()
     scene bg campus_sala_dia
-    with dissolve
+    with fade
     "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
     $ foto_codigo = "rede"
     "Estudante" "Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!"
@@ -518,11 +517,11 @@ label momento_o_aviso:
         "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
     scene bg campus_sala_quadro
     $ momento_mural_novo(False)
-    with dissolve
+    with corte_de_plano
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
     scene black
-    with dissolve
+    with fade
     return
 
 # A primeira ida à faculdade depois que a mudança de horário da copa foi publicada de verdade.

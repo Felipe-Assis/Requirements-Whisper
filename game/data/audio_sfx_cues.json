@@ -96,7 +96,7 @@
     "sfx": "document_close",
     "volume": 0.28,
     "reason": "Bia fecha a apostila para explicar derivada.",
-    "source": "game/story/intermissoes/startup/s03.rpy:169"
+    "source": "game/story/intermissoes/startup/s03.rpy:167"
   },
   {
     "character": null,
@@ -105,7 +105,7 @@
     "sfx": "cup_place",
     "volume": 0.3,
     "reason": "No ramo de cansaço, o toque da xícara no pires acorda quem joga.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:199"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:197"
   },
   {
     "character": null,
@@ -258,6 +258,6 @@
     "sfx": "door_enter",
     "volume": 0.38,
     "reason": "Joice abre a porta de casa antes da campainha.",
-    "source": "game/story/favores/22_um_convite.rpy:308"
+    "source": "game/story/favores/22_um_convite.rpy:306"
   }
 ]
