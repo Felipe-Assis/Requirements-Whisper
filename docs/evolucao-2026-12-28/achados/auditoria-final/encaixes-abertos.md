@@ -1,12 +1,12 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **136 foram encerradas (83,95%)** e **26 continuam abertas (16,05%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **137 foram encerradas (84,57%)** e **25 continuam abertas (15,43%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 126 | 77,78% |
+| Feito | 127 | 78,40% |
 | Superado | 10 | 6,17% |
-| Parcial | 18 | 11,11% |
+| Parcial | 17 | 10,49% |
 | Falta | 2 | 1,23% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
@@ -16,7 +16,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 
 **Como conferir.** Os números da primeira coluna são os da lista original. Nomes de roteiro sem extensão indicam arquivos `.rpy` em `game/`. O número após o nome de arquivo indica a linha. **AF** remete ao [registro da auditoria](README.md), **Guia** ao [relatório do guia](guia-final/relatorio.md), **Inglês** à [conferência da tradução](ingles-final/relatorio.md) e **Votos** aos [pedidos do dono](../../votos.md). Também consultei as [decisões na ausência](../../decisoes-na-ausencia.md), o [andamento](../../andamento.md), o [histórico](../../../../CHANGELOG.md) e a [lista anterior](pendencias/inventario.md).
 
-**EVO** é a pasta local `X:/dev-tmp/requirements-whisper/evolucao`. **Pés** indica `EVO/provas/pes-e-ceu/relatorio.md`. **B** indica linhas de `EVO/provas/final/resumo.log` na base `814ed0e35`, contando quebras LF como no ripgrep. Para outros lotes, troque `final` pelo nome indicado. AF 191–200 explica falhas e repetições. A linha 117 conta falas diretas com identificador de personagem seguido de aspas, sem comandos de tela ou controle, nos arquivos numerados `act*/scene_*` a partir da cena 2, `rota_startup/st_[0-9]*` e `rota_corporativo/co_[0-9]*`. A contagem não mede o que se ouve em uma única partida.
+**EVO** é a pasta local `X:/dev-tmp/requirements-whisper/evolucao`. **Pés** indica `EVO/provas/pes-e-ceu/relatorio.md`. **B** indica linhas de `EVO/provas/final/resumo.log` na base `814ed0e35`, contando quebras LF como no ripgrep. Para outros lotes, troque `final` pelo nome indicado. AF 191–200 explica falhas e repetições. A [tabela de falas](falas-117.md) detalha a contagem ampliada da linha 117.
 
 | linha | item | situação | prova ou o que falta |
 |---:|---|---|---|
@@ -65,7 +65,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l113"></a>113 | Letreiros na página da fonte | Feito | letra-do-jogo.html:37 expõe os 17 lugares e os três estudos. |
 | <a id="l115"></a>115 | Fronteiras de RF08A | Feito | logic/artefatos_vivos:19–20, scene_12_especificacao_requisitos:173 e scene_19_testes_seguranca:32 concordam nos quatro pares e na recusa de 11. |
 | <a id="l116"></a>116 | Gravações em espera | Feito | quem-fala.md:9–19 e 1085da381 registram a incorporação dos lotes, inclusive as 15 falas das doutoras. AF 139 registra as exceções de áudio. |
-| <a id="l117"></a>117 | Participação nas falas principais | Parcial | Na contagem por arquivos numerados, Emily tem 150/694, Valéria 176/753 e Tainá 201/793 (25,35%). Médio, repetir com as cenas chamadas fora desses arquivos antes de concluir se Tainá excede 25%. Votos 709–717. |
+| <a id="l117"></a>117 | Participação nas falas principais | Feito | [Tabela completa](falas-117.md) com os auxiliares da campanha. Emily 159/873 (18,21%), Tainá 219/1003 (21,83%) e Kauã 221/983 (22,48%). Sem troca de falas. |
 | <a id="l118"></a>118 | Guia e testes do Corporativo | Feito | Guia 10–13, 7c5c46636 e B 313,58,138,77,24,5,12 confirmam citações, cinco suítes e percurso. |
 | <a id="l120"></a>120 | Vó no Papo | Feito | vo:403–404 entrega o áudio. São 13 arquivos papo_vo e mais de três falas em quem-fala.md:117. B 276. |
 | <a id="l121"></a>121 | Gravação, texto e crianças | Feito | 3e/relatorio.md:156 registra test_voz_cena. quem-fala.md:17 e Votos 930–934 confirmam as crianças e a aprovação coletiva. |
@@ -194,7 +194,6 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
 6. **Telas com Texto maior e efeitos** (372, 375, 419). Olhar avisos e marcas de escolha. Comparar os planos mais frequentes com suas versões anteriores e registrar as diferenças.
 7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
-8. **Distribuição das falas** (117). Incluir as cenas auxiliares obrigatórias e excluir favores e tempo livre. A margem de Tainá é pequena demais para decidir pela contagem parcial.
 9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
 10. **Catálogos e manutenção** (178, 297). Rever a proteção de retorno inválido e a prova do catálogo completo.
 11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
