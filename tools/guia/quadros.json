@@ -1573,7 +1573,7 @@
  "corporativo-co_04_preparacao-5": {
   "arquivo": "game/story/rota_corporativo/co_04_preparacao.rpy",
   "linha": 137,
-  "hora": "16:00",
+  "hora": "14:30",
   "quem": "Jorge",
   "fala": "Não é gente mesmo. É uma rotina do banco, a TRG_FECHA_SENHA_72H.",
   "cena": {
@@ -1588,7 +1588,7 @@
  "corporativo-co_04_preparacao-6": {
   "arquivo": "game/story/rota_corporativo/co_04_preparacao.rpy",
   "linha": 145,
-  "hora": "16:00",
+  "hora": "14:30",
   "quem": null,
   "fala": "O que você faz?",
   "cena": {
