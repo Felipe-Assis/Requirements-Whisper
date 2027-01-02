@@ -2273,6 +2273,12 @@
       "reviewed_sha256": "f92089b970c33bf1287f81828c0ad3a6b1b12885878de7aba5a56deedb2aed58",
       "justification": "Limpeza de resíduos do recorte em 4d2cdb57. Somente pixels apagados, mantendo RGBA e 520 × 430.",
       "review_document": "docs/catalogo/revisao-2026-12-31.md"
+    },
+    "game/images/characters/co_legado/serious.png": {
+      "original_sha256": "a0d8a6bed6552ab8cf271d5256b493e4787ad5ea96550b5e08c47a0d7678f313",
+      "reviewed_sha256": "db6d0a83ad24a6430757ff741ae9dda5b256225d320d5310f7ea0adc49d32c49",
+      "justification": "Mão e caneca refeitas em 7961cc554. Nenhum ponto mudou fora dessa região, mantendo RGBA e 1024 × 1536.",
+      "review_document": "docs/catalogo/revisao-2027-01-01.md"
     }
   },
   "archived_references": {
