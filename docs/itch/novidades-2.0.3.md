@@ -14,5 +14,7 @@
 
 ### Também mudou
 
+- Jorge agora segura a caneca pela asa quando cruza os braços.
+- No quarto, a caneca do fim do dia fica em cima do criado-mudo, e o bilhete na parede parece papel de verdade.
 - No navegador, o número da versão não fica mais embaixo do botão de tela cheia.
 - Com a leitura em voz ligada, o aviso de opção marcada sai em português.
