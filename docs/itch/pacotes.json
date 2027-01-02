@@ -1,26 +1,26 @@
 {
-  "versao": "2.0.2",
-  "pasta": "X:\\Releases\\Requirements-Whisper\\2.0.2",
+  "versao": "2.0.3",
+  "pasta": "X:\\Releases\\Requirements-Whisper\\2.0.3",
   "pacotes": [
     {
-      "arquivo": "TheRequirementsWhisperer-2.0.2-linux.tar.bz2",
-      "bytes": 2249143821,
-      "sha256": "bf0d85558466d0daf4e50ced0563e2fb9479bfd0eb5c1fa4493218bca0ae873e"
+      "arquivo": "TheRequirementsWhisperer-2.0.3-linux.tar.bz2",
+      "bytes": 2249222105,
+      "sha256": "6bc4e202d5cbd4b0c0e9addd4f5400e29e84d34e2f017249ce75234619e7d896"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-2.0.2-mac.zip",
-      "bytes": 2315061447,
-      "sha256": "4a0d40d32dd456ab3f774abf7b3a6bdacbc6fa003e29c03235e8abda8ced7408"
+      "arquivo": "TheRequirementsWhisperer-2.0.3-mac.zip",
+      "bytes": 2315249955,
+      "sha256": "61c347c4d5ab7b76bec3e043a6698c4121496f47ff1addf0e2869d80bcb20051"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-2.0.2-web.zip",
-      "bytes": 455187764,
-      "sha256": "1022fa629163236d6b078fbbd081c7280072ff8b90ea028cd10e6d464def284d"
+      "arquivo": "TheRequirementsWhisperer-2.0.3-web.zip",
+      "bytes": 455260238,
+      "sha256": "9c2c6adebd2d81653c06dbc2d5458d552075af769d253fe7e7102354c1e2e6cf"
     },
     {
-      "arquivo": "TheRequirementsWhisperer-2.0.2-win.zip",
-      "bytes": 2305864370,
-      "sha256": "d43a3155e7f13099e102e44203db64e9b847eb8039d6b3687b22b38ccc43115a"
+      "arquivo": "TheRequirementsWhisperer-2.0.3-win.zip",
+      "bytes": 2306052549,
+      "sha256": "f1baf94b9255f6c519a17c744af4073b419fa19931c5734a165db7c2528ef9eb"
     }
   ]
 }

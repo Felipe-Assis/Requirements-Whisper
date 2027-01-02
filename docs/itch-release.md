@@ -1,5 +1,22 @@
 # Publicações no itch.io
 
+## Edição 2.0.3 · 01/01/2027
+
+Enviada aos quatro canais a partir da revisão `0aefb25d5`. O Butler confirmou o processamento de web, Windows e Linux; o macOS ainda processava às 21h28.
+
+| Canal | Upload | Compilação | Anterior |
+| --- | --- | --- | --- |
+| Web | 20555053 | 3033637 | 3031443 |
+| Windows | 20554972 | 3033836 | 3031586 |
+| Linux | 20556388 | 3033921 | 3031643 |
+| macOS | 20556536 | 3033974 | 3031677 |
+
+O que mudou está em [novidades](itch/novidades-2.0.3.md). Tamanhos e SHA-256 ficam em [pacotes](itch/pacotes.json); o estado da página, em [publicação](itch/publicacao.json).
+
+**Provas.** 102 itens no computador e 20 no modo celular. `portal_vagas` ficou sem vaga na fila e passou ao repetir; `bainhas` reprovou uma vez e passou ao repetir. As canecas entraram depois dessa bateria e têm prova própria: lint e 29 casos. Na `main`, 1.065 testes Python. O pacote do navegador abriu a tela de título em cinco tamanhos e o do Windows abriu sem erro. As três rotas por toque rodaram no pacote anterior às canecas. Linux e macOS não foram abertos.
+
+**Página.** Falta ver a 2.0.3 rodando na página pública: o itch.io pediu verificação antirrobô ao navegador de teste, com a VPN ligada.
+
 ## Edição 2.0.2 · 01/01/2027
 
 Publicada nos quatro canais a partir da revisão `e672ff9da`. O Butler confirmou o processamento dos quatro. Às 19h48, o jogo abriu na página pública até a tela de título, sem erro.

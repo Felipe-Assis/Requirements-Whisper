@@ -1,40 +1,41 @@
 {
   "url": "https://felipe-assis.itch.io/requirement-whisper",
-  "verificado_em_utc": "2027-01-01T22:48:55+00:00",
+  "verificado_em_utc": "2027-01-02T00:29:04+00:00",
   "verificacoes": {
-    "http_200": true,
-    "titulo_correto": true,
-    "botao_jogar": true,
-    "iframe_html5": true,
-    "descricao_publicada": true,
-    "download_windows": true,
-    "download_linux": true,
-    "download_osx": true
+    "http_200": null,
+    "titulo_correto": null,
+    "botao_jogar": null,
+    "iframe_html5": null,
+    "descricao_publicada": null,
+    "download_windows": null,
+    "download_linux": null,
+    "download_osx": null
   },
   "canais": {
     "web": {
       "upload": 20555053,
-      "build": 3031443
+      "build": 3033637
     },
     "windows": {
       "upload": 20554972,
-      "build": 3031586
+      "build": 3033836
     },
     "linux": {
       "upload": 20556388,
-      "build": 3031643
+      "build": 3033921
     },
     "osx": {
       "upload": 20556536,
-      "build": 3031677
+      "build": 3033974
     }
   },
-  "versao": "2.0.2",
-  "commit_runtime": "e672ff9da",
+  "versao": "2.0.3",
+  "commit_runtime": "0aefb25d5",
   "processados": {
     "web": true,
     "windows": true,
     "linux": true,
-    "osx": true
-  }
+    "osx": false
+  },
+  "observacao": "Canais conferidos pelo Butler. Página pública não conferida: verificação antirrobô no navegador de teste."
 }
