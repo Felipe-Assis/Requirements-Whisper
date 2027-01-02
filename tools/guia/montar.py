@@ -523,7 +523,7 @@ def pagina():
 <a class="pular" href="#abertura">Pular para a história</a>
 <header class="barra"><a class="marca" href="#topo">The Requirements Whisperer</a><nav aria-label="Capítulos"><ul>{menu}</ul></nav></header>
 <main>
-<section class="capa" id="topo">{img(capa, "Joice e Emily conversam numa varanda florida, com a cidade e a baía ao fundo", carregar="eager")}
+<section class="capa" id="topo">{img(capa, "Joice sentada numa mureta florida, com a baía, o Pão de Açúcar e o sol do fim da tarde ao fundo", carregar="eager")}
 <div><h1>The Requirements <span>Whisperer</span></h1><p>{t(textos['capa'])}</p>
 <p class="acoes"><a class="botao" href="#abertura">Começar a história</a> <a class="botao claro" href="{ITCH}">Jogar no navegador</a></p></div></section>
 {corpo}

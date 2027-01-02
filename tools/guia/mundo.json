@@ -802,10 +802,10 @@
        "doutora_2",
        "doutora_1"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -1064,10 +1064,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2301,10 +2301,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2632,10 +2632,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3893,10 +3893,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -4119,10 +4119,10 @@
       "servidores": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -7017,12 +7017,6 @@
    "noite": false,
    "arquivo": "images/cgs/final_despedida.png"
   },
-  "final_joice": {
-   "momento": "finais_fim_de_tarde",
-   "ocultar": [],
-   "noite": false,
-   "arquivo": "images/cgs/final_joice.png"
-  },
   "final_turma": {
    "momento": "finais_fim_de_tarde",
    "ocultar": [],
@@ -7325,5 +7319,5 @@
    "cor": "#FFB870"
   }
  },
- "versao": "1.8.2"
+ "versao": "2.0.0"
 }

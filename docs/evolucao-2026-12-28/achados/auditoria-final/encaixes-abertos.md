@@ -1,22 +1,22 @@
 # Encaixes da evolução em 1º de janeiro de 2027
 
-Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **136 foram encerradas (83,95%)** e **26 continuam abertas (16,05%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
+Das **162 caixas** que estavam abertas em [encaixes.md](../implementacao/encaixes.md), **145 foram encerradas (89,51%)** e **17 continuam abertas (10,49%)**. Há itens repetidos e tarefas de conferência. Algumas caixas tratam do mesmo problema.
 
 | Situação | Caixas | Percentual |
 |---|---:|---:|
-| Feito | 126 | 77,78% |
+| Feito | 135 | 83,33% |
 | Superado | 10 | 6,17% |
-| Parcial | 18 | 11,11% |
-| Falta | 2 | 1,23% |
+| Parcial | 10 | 6,17% |
+| Falta | 1 | 0,62% |
 | Depende do dono | 0 | 0,00% |
 | Depende de aparelho | 6 | 3,70% |
 | **Total** | **162** | **100%** |
 
-O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto. A leitura usou `evo/junta` em `7b17ae9fc`, já na preparação da 2.0.2. A [2.0.1 publicada](../../../itch-release.md) saiu de `a02e34aee`. Os recibos citados são de execuções anteriores, identificadas por lote. Não abri o jogo. Consultei também os arquivos do catálogo diretamente no Git, pois esta cópia de trabalho é parcial.
+O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto. A leitura usou `evo/junta` em `7b17ae9fc`, já na preparação da 2.0.2. A [2.0.1 publicada](../../../itch-release.md) saiu de `a02e34aee`. A primeira leitura usou os recibos anteriores. No despacho `ctx_882b94571556`, o mesmo modelo verificou os itens reabertos em cópias isoladas com Ren’Py 8.5.3 pelo vez.sh.
 
 **Como conferir.** Os números da primeira coluna são os da lista original. Nomes de roteiro sem extensão indicam arquivos `.rpy` em `game/`. O número após o nome de arquivo indica a linha. **AF** remete ao [registro da auditoria](README.md), **Guia** ao [relatório do guia](guia-final/relatorio.md), **Inglês** à [conferência da tradução](ingles-final/relatorio.md) e **Votos** aos [pedidos do dono](../../votos.md). Também consultei as [decisões na ausência](../../decisoes-na-ausencia.md), o [andamento](../../andamento.md), o [histórico](../../../../CHANGELOG.md) e a [lista anterior](pendencias/inventario.md).
 
-**EVO** é a pasta local `X:/dev-tmp/requirements-whisper/evolucao`. **Pés** indica `EVO/provas/pes-e-ceu/relatorio.md`. **B** indica linhas de `EVO/provas/final/resumo.log` na base `814ed0e35`, contando quebras LF como no ripgrep. Para outros lotes, troque `final` pelo nome indicado. AF 191–200 explica falhas e repetições. A linha 117 conta falas diretas com identificador de personagem seguido de aspas, sem comandos de tela ou controle, nos arquivos numerados `act*/scene_*` a partir da cena 2, `rota_startup/st_[0-9]*` e `rota_corporativo/co_[0-9]*`. A contagem não mede o que se ouve em uma única partida.
+**EVO** é a pasta local `X:/dev-tmp/requirements-whisper/evolucao`. **Pés** indica `EVO/provas/pes-e-ceu/relatorio.md`. **B** indica linhas de `EVO/provas/final/resumo.log` na base `814ed0e35`, contando quebras LF como no ripgrep. Para outros lotes, troque `final` pelo nome indicado. AF 191–200 explica falhas e repetições. A [tabela de falas](falas-117.md) detalha a contagem ampliada da linha 117.
 
 | linha | item | situação | prova ou o que falta |
 |---:|---|---|---|
@@ -65,7 +65,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l113"></a>113 | Letreiros na página da fonte | Feito | letra-do-jogo.html:37 expõe os 17 lugares e os três estudos. |
 | <a id="l115"></a>115 | Fronteiras de RF08A | Feito | logic/artefatos_vivos:19–20, scene_12_especificacao_requisitos:173 e scene_19_testes_seguranca:32 concordam nos quatro pares e na recusa de 11. |
 | <a id="l116"></a>116 | Gravações em espera | Feito | quem-fala.md:9–19 e 1085da381 registram a incorporação dos lotes, inclusive as 15 falas das doutoras. AF 139 registra as exceções de áudio. |
-| <a id="l117"></a>117 | Participação nas falas principais | Parcial | Na contagem por arquivos numerados, Emily tem 150/694, Valéria 176/753 e Tainá 201/793 (25,35%). Médio, repetir com as cenas chamadas fora desses arquivos antes de concluir se Tainá excede 25%. Votos 709–717. |
+| <a id="l117"></a>117 | Participação nas falas principais | Feito | [Tabela completa](falas-117.md) com os auxiliares da campanha. Emily 159/873 (18,21%), Tainá 219/1003 (21,83%) e Kauã 221/983 (22,48%). Sem troca de falas. |
 | <a id="l118"></a>118 | Guia e testes do Corporativo | Feito | Guia 10–13, 7c5c46636 e B 313,58,138,77,24,5,12 confirmam citações, cinco suítes e percurso. |
 | <a id="l120"></a>120 | Vó no Papo | Feito | vo:403–404 entrega o áudio. São 13 arquivos papo_vo e mais de três falas em quem-fala.md:117. B 276. |
 | <a id="l121"></a>121 | Gravação, texto e crianças | Feito | 3e/relatorio.md:156 registra test_voz_cena. quem-fala.md:17 e Votos 930–934 confirmam as crianças e a aprovação coletiva. |
@@ -92,7 +92,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l186"></a>186 | Wiki, Copa e aplicativos pessoais | Feito | 586beec7 e EVO/provas/2e/relatorio.md:47–54. co_04_preparacao:160 e 16_campeonato:117 liberam wiki e Copa. B 100,246. |
 | <a id="l188"></a>188 | Inglês do roteiro e mural | Feito | 44f9b3b6 corrigiu quadro e mural. b93e5bed2 e Inglês 14 cobrem o roteiro extraído após a junção. |
 | <a id="l189"></a>189 | Notebook, prazos e foto | Feito | 7b833df77, df58ae8bc e 97248804 corrigem próximos passos, foto e citação. B 20,24,70,240. |
-| <a id="l190"></a>190 | Leitura em voz da seleção | Parcial | notebook_screen:301,397,416 e notebook_paginas:272,322,456 traduzem a seleção. portal_vagas:547 ainda usa selected sem selected_alt. Médio, testar e localizar a leitura de botões fora do notebook. |
+| <a id="l190"></a>190 | Leitura em voz da seleção | Feito | A tradução em screens.rpy cobre a palavra que Button._tts_all acrescenta automaticamente. portal_vagas::leitura_da_selecao confirmou “selecionado” em português e “selected” em inglês, sem sufixo no outro botão. Dois casos e quatro verificações no texto da leitura em voz. |
 | <a id="l191"></a>191 | Pastas acidentais | Superado | pendencias/inventario.md:66 registra a ausência das duas pastas, confirmada localmente. Nada a apagar. |
 | <a id="l192"></a>192 | Horário no catálogo | Feito | As duas ocorrências de cada arquivo, data.js e map-manifest.json, indicam 0h às 4h, como intermissoes_corporativo:102. |
 | <a id="l203"></a>203 | Rosto de quem fala na pausa | Superado | rostos_vivos:107–108 conserva movimento só de quem fala. voz_cena:74–77 e tests/voz_cena:240–251 usam a pausa durante a fala. |
@@ -100,7 +100,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l206"></a>206 | Toque e slots antigos | Feito | mensagens_recebidas:102 chama rw_audio_chamada. partidas:99–107 lê slots sem autosave_slot. B 177. |
 | <a id="l209"></a>209 | Preferência de voz | Feito | logic/voz_cena:12 verifica rw_voz_cenas. tests/voz_cena:88 desliga a preferência. |
 | <a id="l210"></a>210 | Inglês das telas da 1B | Feito | EVO/provas/1b/relatorio.md:124–238 lista telas e glossário. 2ffbd4d61 e Inglês 14–15 conferem as chaves. |
-| <a id="l211"></a>211 | Câmera com mapa aberto | Parcial | evo_camera:169–173 bloqueia C no mapa e 490 testa salvar e voltar à parte. Falta combinar carga, retorno e pulo no mapa aberto. Pequeno, verificar se o visor ou o mapa fica preso. |
+| <a id="l211"></a>211 | Câmera com mapa aberto | Feito | evo_camera::caixa_aberta passou com 10 verificações. Salva no mapa, volta, carrega, aciona o pulo e tenta abrir a câmera com C. O mapa continua utilizável, sem visor, inclusive ao voltar e avançar novamente. |
 | <a id="l215"></a>215 | Limites de voz na web | Superado | 15773d4df selecionou cenas completas. Votos 930–934 aprovam 838 falas. AF 192 mede 663 arquivos e 458,2 MB. |
 | <a id="l216"></a>216 | Tamanho dos efeitos e músicas | Feito | 46cf021f7 converte WAV para Vorbis e exclui sobras. tools/test_pacote_sem_sobras.py e encaixes.md:377 registram a redução. |
 | <a id="l217"></a>217 | Download progressivo e tamanho | Feito | progressive_download.txt:13–16 inclui ateliê e áudio. AF 192,194 mede e abre o pacote conjunto. |
@@ -118,9 +118,9 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l258"></a>258 | Artigos de Joice e Guto | Feito | 5af24bf36 e fe8e84033 corrigiram telas, favores e cenas. pagina_joice:317 conserva a autoria do desenho. Inglês 14. |
 | <a id="l260"></a>260 | Encontro da cor à noite | Feito | As duas repetições da linha 260 passaram e B 103 aprovou pagina_joice. Sem nova falha documentada que exigisse capturar cam_ativo. |
 | <a id="l265"></a>265 | Nome do remetente do jogo | Feito | celular_home:149–150 consulta jogo_mandado_por e insere o nome. |
-| <a id="l295"></a>295 | Ladeira às 19h e documentação | Parcial | Inglês 14 cobre os textos. logic/ladeira:26–34, favores_interacao:17 e evo_ladeira:447–461 permitem rua noturna e missão dourada às 19h. Médio, alinhar a luz, corrigir comunidade/arte/README.md:33, incluir J17 em esbocos.md e conferir robo_pingo_sentado.webp. |
+| <a id="l295"></a>295 | Ladeira às 19h e documentação | Feito | O relógio da história foi preservado. A rua, a missão e o tabuleiro deixam o dourado às 19h. evo_ladeira::ultima_semana_no_limite e semanas_e_horario passaram. Conferi os quatro planos às 19h na cópia de teste. J17 está em esbocos.md e o README da arte registra o filtro e a pose sentada do Pingo, WebP íntegro de 260 × 260 fora das jogadas. Ver [dois efeitos recuperados](perdas-419.md) nessa hora. |
 | <a id="l296"></a>296 | Narração antiga | Feito | fe8e84033 revisou as três narrações restantes. Os exemplos citados saíram de scene_4, scene_5, scene_9, scene_21 e do portal. Inglês 14. |
-| <a id="l297"></a>297 | Vaga legada | Falta | scene_1_quarto:72,279 ainda chama e declara o menu. traducao_abertura:17 e compatibilidade_vaga_legada:22 dependem dele. Pequeno, revisar o retorno alternativo e os testes antes de retirar. cenas-ineditas.md:24 confirma que o retorno inválido não ocorre no fluxo normal. |
+| <a id="l297"></a>297 | Vaga legada | Feito | O único Return(rota) do portal exige confirmação. Retirados o menu antigo, seus blocos em inglês e os testes exclusivos do legado. traducao_abertura passou em 2 casos. Os 12 testes de tools.test_localizacao passaram com o identificador antigo arquivado. |
 | <a id="l298"></a>298 | Aviso de salvamento | Feito | 0f5563e05, 938470381 e d915f3bf6 adiam o aviso e testam os estados do percurso. Ver encaixes.md:371,405. |
 | <a id="l299"></a>299 | Chamadas entre ilustrações | Feito | tools/test_cgs.py verifica o intervalo entre exibição e retirada. planos-visual/python.tsv registra test_cgs aprovado. |
 | <a id="l301"></a>301 | Suítes transferidas à junção | Feito | B 23–24,45,62,91,93,100–101,115,165,214,221–222,224,232,275,295 e lote13:49. convivencia:49 exclui a cozinha da despedida. O epílogo chama jogos_fim_rafa na linha 94. |
@@ -149,7 +149,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l346"></a>346 | Curtidas e sua tradução | Feito | 525b8703 e 2ffbd4d61. B 253,99,222,115,276,24,70 registra as sete suítes. |
 | <a id="l347"></a>347 | Feche a saída | Feito | 08179616 e B 93,168 confirmam rede e rede_centro. AF 159,165 inclui a correção do placar e a repetição. |
 | <a id="l348"></a>348 | Nuvens na areia | Feito | 7ba52143 e b63135ac levam o movimento à areia e às visitas. AF 146 e B 163,320. |
-| <a id="l350"></a>350 | Fim da história, quarto e guia | Parcial | B 165,54,155,211,296,200 e Inglês 14. outras_vagas:74,134 grava a vaga. Ainda há final_joice.png e referência em tools/guia/mundo.json:7024. Pequeno, decidir o destino da arte para evitar uma prévia incorreta. |
+| <a id="l350"></a>350 | Fim da história, quarto e guia | Feito | B 165,54,155,211,296,200 e Inglês 14. finais_cg_joice escolhe encontro_praca pela roupa. Os 6 casos do banco e o álbum passaram. Removi a entrada antiga de CGS e mundo.json, preservando o PNG original. A captura suites/final_joice_2.png da curadoria é da cena atual. |
 | <a id="l351"></a>351 | Fusão da Lorena | Feito | c328bc4e6 preservou Lorena na troca. 3e/relatorio.md:156 registra test_fusoes aprovado. |
 | <a id="l352"></a>352 | Saúde, gente da cidade e Nina | Feito | fb79f2129, 09710362c e fcdf65dac. B 49,161,170,79,187,215,148,141,45,75,277,126,196,246,62,265,43,128,283 e AF 191,193. |
 | <a id="l355"></a>355 | Correções do epílogo e outra vaga | Feito | ff887c6c e 2a641d1bf. outras_vagas:74,134 grava a opção lida por epilogo_vivo:280. B 54,165,200,296. |
@@ -161,9 +161,9 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l365"></a>365 | Áudio das tiras do robô | Feito | jogo_robo:105,409 chama robo_voz. Há 58 chaves robo_tira com arquivo. quem-fala.md:17–19 e B 113. |
 | <a id="l367"></a>367 | Cinco falhas do lote 13 | Feito | rep13:2,4,5 passou em três. lote14:7,30 aprovou planos e notebook. B 157,80,79,196,20. |
 | <a id="l369"></a>369 | Citação da Daiana | Feito | 97248804 ligou o registro à fala ouvida. lote14:30 e B 20 confirmam evo_notebook_rotas. |
-| <a id="l372"></a>372 | Faixa no aviso de três linhas | Parcial | f04af2109 e hud_faixa:601 usam foreground. B 97 passou. Falta conferir visualmente hud_simultaneos com Texto maior, gerada por tests/hud_faixa:290. Pequeno, a faixa pode ficar curta. |
+| <a id="l372"></a>372 | Faixa no aviso de três linhas | Feito | [Aviso de três linhas](provas/hud_simultaneos_maior.png). Faixa e fundo do cartão de amizade vão de y=294 a 442 na captura de 2880 × 1620. hud_faixa_colisoes::simultaneos_no_dialogo passou nos dois tamanhos. |
 | <a id="l374"></a>374 | Sete repetições do lote 14 | Feito | EVO/provas/rep14/resumo.log:2–8 registra as sete saídas zero, incluindo fachadas_transporte e rede. |
-| <a id="l375"></a>375 | Marca sobre as letras | Parcial | 48be1fe80 abriu espaço. B 32,77,78 aprovou as suítes. Falta prova visual dos três rótulos em teste animado e Partidas. Pequeno, conferir a primeira letra. |
+| <a id="l375"></a>375 | Marca sobre as letras | Feito | [Normal e Movimento na tela](provas/ta_2_mostra_maior.png) e [nome da página em edição](provas/nome_carregar_maior.png) deixam as iniciais livres. teste_animado::inteiro_ate_a_decisao e evo_partidas::folha_so_usa_o_espaco passaram nos dois tamanhos. A cópia de teste também clicou em pagina_nome antes da captura. |
 | <a id="l378"></a>378 | Autorização das onze músicas | Feito | Votos 922–928 e AF 171 registram a autorização do dono para publicar com as onze faixas. |
 | <a id="l379"></a>379 | Página pública e Higgs | Parcial | itch/creditos.md:11 registra a condição de uso. itch/publicacao.json não verifica preço, anúncios ou doação. Pequeno, guardar evidência desses três pontos na página publicada. |
 | <a id="l380"></a>380 | Créditos e despertador | Feito | AF 121,125 e 26ce6b9cc registram os créditos e o acordo. itch/creditos.md:10,18–20 documenta o bip e a voz da Claire. |
@@ -181,7 +181,7 @@ O despacho Orca `ctx_1aab51a341e8` configurou `gpt-6.3-astra` com esforço alto.
 | <a id="l416"></a>416 | Movimento mínimo por fundo | Feito | AF 132,158,190 e lugares-quietos.md. O teste do ciclo distingue os dez fundos que precisaram de luz. |
 | <a id="l417"></a>417 | Três rotas com efeitos ligados | Feito | AF 149,166,178 registra 21 partidas com efeitos, sete por rota, e revisão das 363 cenas sem visita. AF 190 mede o ciclo dos fundos. |
 | <a id="l418"></a>418 | Aterro, bondinho e outros exteriores | Feito | AF 98,146,158,173 e B 30,163. Aterro e mapa ganharam verificação de movimento na visita e após a chegada. |
-| <a id="l419"></a>419 | Cada cena contra sua melhor versão | Parcial | AF 34,42,53,62,132 recupera perdas e compara planos. Falta uma comparação histórica de cada cena nos sete aspectos pedidos. Grande, cruzar visual/perdas.tsv, planos-visual/matriz.tsv e juncoes para detectar regressões restantes. |
+| <a id="l419"></a>419 | Cada cena contra sua melhor versão | Feito | [Comparação histórica](perdas-419.md) concluída. A cortina voltou a balançar nos dois acenos às 19h e a janela acende durante a despedida do robô. Dois testes medem os efeitos. |
 
 ## O que falta, por alcance para quem joga
 
@@ -189,13 +189,8 @@ A ordem considera quantas rotas e telas podem expor o problema. Não há dados d
 
 1. **Celular físico e versão leve** (106, 157, 160, 180, 219). Percorrer menus, mapa e joguinhos, fotografar e retomar uma partida grande. Medir resposta ao toque, movimento e espaço usado.
 2. **Voz e retomada no navegador** (107, 160). Conferir a primeira fala, a repetição e a carga do save depois de interromper o download.
-3. **Leitura de botões selecionados** (190). Seguir do portal às escolhas dos aplicativos com leitura em português e identificar onde ainda se ouve “selected”.
-4. **Guia visual** (12, 34, 252, 304, 350). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
-5. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
-6. **Telas com Texto maior e efeitos** (372, 375, 419). Olhar avisos e marcas de escolha. Comparar os planos mais frequentes com suas versões anteriores e registrar as diferenças.
-7. **Câmera no mapa** (211). Testar carregar, voltar e pular sem fechar o mapa. Registrar o estado da câmera ao sair.
-8. **Distribuição das falas** (117). Incluir as cenas auxiliares obrigatórias e excluir favores e tempo livre. A margem de Tainá é pequena demais para decidir pela contagem parcial.
-9. **Ladeira às 19h** (295). Conferir a troca de luz ao iniciar a missão no limite de horário e alinhar as instruções da arte.
-10. **Catálogos e manutenção** (178, 297). Rever a proteção de retorno inválido e a prova do catálogo completo.
-11. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
-12. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.
+3. **Guia visual** (12, 34, 252, 304). Gerar a página com a curadoria atual e conferir o caminho até as mensagens, fotos, prévias de som e o final da Joice.
+4. **macOS, Linux e placa sem suporte ao efeito** (108). Abrir cada pacote e verificar a alternativa visual na placa. A conferência de integridade só comprova o arquivo.
+5. **Catálogo** (178). Rever a prova do catálogo completo.
+6. **Histórico e limpeza local** (75, 169, 170, 343). Conferir os recibos de junção disponíveis e a preservação dos arquivos antes de limpar. Nenhuma pasta ou branch foi apagada nesta leitura.
+7. **Registro da página pública** (379). Conferir os três pontos da página e anexar a evidência ao registro da publicação.

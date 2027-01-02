@@ -185,7 +185,6 @@ label rw_ld_ate_o_largo:
     return
 
 label rw_ld_laje:
-    $ ladeira_missao = True
     call favor_robo_laje
     $ rw_ld_fim = True
     "Fim da laje de teste."
@@ -326,13 +325,13 @@ testsuite evo_ladeira:
         $ rw_ld.ligar()
         pause until eval rw_ld_fim timeout 60
         assert eval rw_ld.so_luz("_noite") and rw_ld.passeio_de_noite()
-        # A volta é de graça e dourada desde o primeiro fundo.
+        # A volta é de graça e mantém a luz da rua desde o primeiro fundo.
         $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
         run Call("rw_ld_etapa", 8, "retorno", "favor_ladeira_largo")
         $ rw_ld.ligar(("Eu espero",))
         pause until eval favor_estado("robo")["concluido"] and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
-        assert eval rw_ld.so_luz("_dourada") and ladeira_luz() == "_noite"
+        assert eval rw_ld.so_luz("_noite") and ladeira_luz() == "_noite"
 
     # Quem parou na sala e gastou o dia termina a sala de graça, e a Aline só convida para subir se ainda dá.
     testcase parou_na_sala_na_ultima_semana:
@@ -454,11 +453,8 @@ testsuite evo_ladeira:
         assert eval ladeira_luz() == "_dourada" and favor_sala_bg("favor_ladeira_largo", 5) == "favor_ladeira_largo_dourada"
         $ set_time(19, 20)
         assert eval ladeira_luz() == "_noite"
-        $ ladeira_missao = True
-        assert eval ladeira_luz() == "_dourada"
-        $ ladeira_missao = False
         $ set_time(19, 0)
-        assert eval ladeira_luz() == "_noite"
+        assert eval ladeira_luz() == "_noite" and favor_sala_bg("favor_ladeira_largo", 5) == "favor_ladeira_largo_noite"
 
     # Na primeira chegada o letreiro aparece e some antes da fala; na segunda, não aparece.
     testcase letreiro_uma_vez:
@@ -626,15 +622,17 @@ testsuite evo_ladeira:
 
     testcase capturas:
         parameter maior = [False, True]
-        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
+        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Quem foi que chamou?"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
         $ chosen_job = "startup"
         $ persistent.texto_maior = maior
         $ im_iniciar(5)
-        $ set_time(16, 0)
+        $ im_local = {"sala": "favor_pontes_sala", "mural": "favor_pontes_entrada"}.get(nome, "favor_ladeira_largo")
+        $ set_time(19 if im_local == "favor_ladeira_largo" else 16, 0)
         run Function(renpy.show, "bg favor_pontes_entrada" if nome == "mural" else "bg favor_pontes_sala_plantao")
         $ rw_ld.ligar(para=trecho)
         run Jump(onde)
         pause until eval not rw_ld.estado.ativo timeout 60
         pause 0.8
+        pause until not screen "autosave_feedback"
         if eval rw_robo.PASTA:
             screenshot rw_robo.foto("cena_" + nome + ("_maior" if maior else ""))

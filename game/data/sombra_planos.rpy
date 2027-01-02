@@ -104,7 +104,7 @@ init 10 python hide:
     # Só o corredor tem piso à vista na plateia.
     pisos((200, 78), (24, 6, 12), .36, "favor_cine_plateia_g3")
     pisos((128, 58), (66, 47, 42), .36, "cafe_torre_terreo_dia")
-    pisos((-480, 156), (23, 21, 36), .60, "favor_orla_noite favor_ladeira_largo_noite ladeira_balcao_noite aterro_parque_noite")
+    pisos((-480, 156), (23, 21, 36), .60, "favor_orla_noite favor_ladeira_largo_noite ladeira_balcao_noite ladeira_escada_noite ladeira_laje_noite ladeira_rente_noite aterro_parque_noite")
     pisos((480, 156), (23, 21, 36), .60, "favor_praca_feira_noite praia_areia_noite")
     pisos((220, 90), (53, 39, 43), .36, "favor_galeria_artistas_g3 joice_casa_chuva_noite refeitorio_tarde_perto")
     pisos((-210, 78), (53, 39, 43), .36, """

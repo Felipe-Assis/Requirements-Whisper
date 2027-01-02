@@ -6,8 +6,6 @@ default ladeira_encontros = {}
 default ladeira_pombo_falado = False
 # A descida da pipa até o largo só passa inteira na primeira vez.
 default ladeira_chegou = False
-# Ligado por favor_executar durante a visita do robô, desde o primeiro fundo.
-default ladeira_missao = False
 
 init python:
     LADEIRA_CHEGADA_ATE = 19 * 60
@@ -28,10 +26,10 @@ init python:
         return "tempo" if store.im_minutos - falta < favor_base("robo:retorno")["min"] else None
 
     def ladeira_luz():
-        """O sufixo da luz da hora. A rua segue o relógio; a visita do robô cobra o tempo na entrada e nunca é de noite."""
+        """A rua e a visita do robô usam a mesma luz para a hora do relógio."""
         if time_period() != "noite":
             return "_dourada" if sol_baixo() else ""
-        return "_dourada" if store.ladeira_missao else "_noite"
+        return "_noite"
 
     def ladeira_titulo(pid):
         """O lugar do letreiro de quem chega. O largo fica no Pontes do mapa, mas se apresenta em ladeira_chegada."""

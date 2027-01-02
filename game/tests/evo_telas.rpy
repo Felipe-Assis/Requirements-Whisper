@@ -511,6 +511,7 @@ testsuite evo_partidas:
         $ im_semana_atual = 0
 
     after testcase:
+        $ rw_ti_margem(None)
         $ config.autosave_prefix_callback = None
         $ persistent.rw_retomada_ativa = False
         $ persistent._file_page = "1"
@@ -530,6 +531,12 @@ testsuite evo_partidas:
         run ShowMenu("load")
         pause until screen "load"
         pause 0.5
+        if eval renpy.variant("touch"):
+            # O botão ≡ da página ocupa 149 unidades em 568 × 320.
+            $ rw_ti_margem(149)
+            pause 0.3
+            assert eval any(f.x > 149 and f.widget is renpy.get_widget("load", "slot_1") for f in renpy.display.focus.focus_list)
+        assert eval ("Esc" in renpy.get_widget("load", "menu_voltar")._tts_all(False)) == (not renpy.variant("touch"))
         # Em Carregar, abre a mais recente da página.
         assert eval rw_partida_titulo("load").startswith("Partida de ")
         click id "slot_1"

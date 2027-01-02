@@ -14,7 +14,6 @@ label favor_executar(op):
     $ fx_vem = favor_quem_vem(fx_alvo, op)
     call im_deslocar(op) from _favor_deslocar
     $ rw_audio_story = fx_alvo["label"]
-    $ renpy.dynamic(ladeira_missao=fx_alvo["favor"] == "robo")
     $ im_mostrar_local(op)
     $ lugar_titulo_chegar(ladeira_titulo(op["poi"]))
     $ favor_op_abrir(fx_alvo, op)

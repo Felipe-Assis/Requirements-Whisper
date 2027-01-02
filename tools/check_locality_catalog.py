@@ -40,11 +40,17 @@ if dict(Counter(a.get("occurrence_status") for a in assets.values())) != data.ge
     errors.append("Contagem de estados de ocorrência diverge")
 
 old = assets["game/images/artifacts/main_screen_old.png"]
-if old["archived"] or not any("scene_18_2_codificacao_final.rpy" in r["path"] and not r["declaration"] for r in old["references"]):
-    errors.append("Regressão: artefato old com uso narrativo foi arquivado/omitido")
-frames = [a for a in assets.values() if "/favores/cinema/" in a["path"]]
-if len(frames) != 9 or any(a["localities"] != ["cineclube"] or a["archived"] for a in frames):
-    errors.append("Regressão: nove quadros não pertencem ao cineclube atual")
+if (old["archived"] or old["dynamic"] or any(not r["declaration"] for r in old["references"])
+        or old["occurrence_status"] != "reserva"):
+    errors.append("Regressão: main_screen_old deve ficar em reserva, sem uso no jogo")
+cinema = [a for a in assets.values() if "/favores/cinema/" in a["path"]]
+frames = [a for a in cinema if Path(a["path"]).parent.name == "cinema"]
+effects = {a["path"] for a in cinema if "/cinema/fx/" in a["path"]}
+if len(frames) != 9 or len(cinema) != 11 or effects != {
+        "game/images/favores/cinema/fx/cinema_fx_borda.png", "game/images/favores/cinema/fx/cinema_fx_halo.png"}:
+    errors.append("Regressão: o cineclube deve ter nove quadros e os efeitos de borda e halo")
+if any(a["localities"] != ["cineclube"] or a["archived"] for a in cinema):
+    errors.append("Regressão: quadro ou efeito fora do cineclube atual")
 copa = assets["game/images/bg/copa_casarao_tarde.png"]
 if copa["dynamic"] or copa["use_status"] != "alias apenas declarado" or copa["archived"]:
     errors.append("Regressão: copa vazia sem consumidor promovida a cena ou arquivada")

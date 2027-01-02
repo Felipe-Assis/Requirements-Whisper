@@ -71,6 +71,7 @@ referência para o rosto. Para refazer o close-up com outros personagens:
 
 | Arquivo | O que gerou | Situação |
 |---|---|---|
+| [canecas-2027-01-01.json](prompts/canecas-2027-01-01.json) | mão e caneca de Jorge em `serious`, caneca e bilhete do quarto à noite | Edição local e prancha transparente com imagegen. O ícone do portfólio permanece na página da Joice. |
 | [joice-praca-2027-01-01.json](prompts/joice-praca-2027-01-01.json) | mão esquerda da Joice no canto inferior do caderno, nos seis figurinos da praça | Edição local com imagegen. O polegar e a página são comuns às seis versões. As roupas vêm da prancha de recortes dos originais. |
 | [festa-saude-2027-01-01.json](prompts/festa-saude-2027-01-01.json) | rapaz de polo verde com a cadeira virada para a colega e mão com caneca da mulher grisalha | Edição local com imagegen. Para gerar as primeiras referências, recorte o fundo da revisão indicada em cada entrada. Componha apenas as silhuetas antigas e novas, preservando as bordas do monitor e a manga. |
 | `rotas-novas-2026-11-02.json` | 12 personagens, 9 fundos e 8 telas das rotas Startup e Corporativo | prompts reconstruídos de forma exata a partir de `docs/rotas/*-assets.json` por `tools/arte/montar_rotas_novas.py`; personagens e fundos depois substituídos pelo estilo C; as 8 telas (`images/artifacts/st_*`, `co_*`) continuam em uso |

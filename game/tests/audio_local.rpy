@@ -159,10 +159,11 @@ testsuite audio_local:
 
     testcase ladeira_sala_e_louca:
         python hide:
-            for plano in ("favor_ladeira_largo", "favor_ladeira_largo_noite", "ladeira_escada",
-                          "ladeira_laje_dourada", "ladeira_rente", "ladeira_janela", "ladeira_balcao"):
-                mix = rw_audio_resolve("bg " + plano, "saude", "im_intermissao")
-                assert mix and mix[1] == RW_AUDIO_ASSETS["ambience"]["ladeira"], (plano, mix)
+            for base in ("favor_ladeira_largo", "ladeira_escada", "ladeira_laje", "ladeira_rente") + LADEIRA_PLANOS:
+                for luz in ("", "_dourada", "_noite"):
+                    plano = "bg " + base + luz
+                    mix = rw_audio_resolve(plano, "saude", "im_intermissao")
+                    assert mix and mix[1] == RW_AUDIO_ASSETS["ambience"]["ladeira"], (plano, mix)
             sala = "bg favor_pontes_sala_plantao"
             criancas = RW_AUDIO_ASSETS["ambience"]["sala_robo"]
             assert rw_audio_resolve(sala, "saude", "favor_historia_robo")[1] == criancas

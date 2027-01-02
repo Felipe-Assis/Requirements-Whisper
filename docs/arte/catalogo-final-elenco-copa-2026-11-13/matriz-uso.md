@@ -1,7 +1,5 @@
 # Matriz de uso por localidade
 
-> Registro histórico de novembro de 2026. O arquivo game/images/momentos/blusa.webp foi retirado do jogo.
-
 Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos assets narrativos. Alcance estático e dinâmico discriminados, não playtest de campanha. Associação indireta por arquivo de cena não significa presença simultânea.
 
 | Arquivo | Tipo / lugares | Aliases | Alcance | Pendência |
@@ -23,18 +21,38 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/button/radio_selected_foreground.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/button/slot_hover_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/button/slot_idle_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/celular/corpo.png | interface / aterro, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/celular/foco_mapa.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/celular/mascara.png | interface / casarao, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/celular/papel_corporativo.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/celular/papel_neutro.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/celular/papel_saude.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/celular/papel_startup.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/celular/redondo.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/celular/rodape.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/co_porta_foco.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/brilho.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/bufando.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/chuvinha.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/confete.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/coracao_partido.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/lampada.png | interface / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/pensamento.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/reticencias.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/emotes/sono.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/fala_retrato.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/fala_sombra.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/favores/academia.svg | interface / aceleradora, bandejao, instituto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/animais.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/camisas.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/campus_avesso.svg | interface / predio_projeto |  | seletor dinâmico identificado |  |
 | game/gui/favores/catalogo.svg | interface / predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
-| game/gui/favores/cineclube.svg | interface / aceleradora, bandejao, torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/favores/cineclube.svg | interface / aceleradora, bandejao, cafe_esquina, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/concurso_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/conta_sopa.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/convite_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/copa_aterro.svg | interface / aterro |  | seletor dinâmico identificado |  |
-| game/gui/favores/feira.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/favores/feira.svg | interface / cafe_esquina, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/foto_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/jantar.svg | interface / casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/mostra.svg | interface / aceleradora, casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
@@ -42,6 +60,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/favores/plaquinha.svg | interface / cafe_esquina, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/portfolio.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/prova.svg | interface / predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/favores/robo.svg | interface / predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/varal_chuva.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/versoes_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/voluntariado.svg | interface / casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
@@ -59,7 +78,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/finais/icones/co_conq_arqueologia.svg | interface / predio_projeto, subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/co_conq_escuta.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/co_conq_inspetor.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/finais/icones/co_conq_janela.svg | interface / subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_janela.svg | interface / republica, subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/co_conq_memoria.svg | interface / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/co_conq_plantao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/co_conq_rede.svg | interface / subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -101,19 +120,66 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/finais/icones/st_conq_rascunho.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/st_conq_revisor.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/medalha.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/finais/moldura_par.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/finais/moldura_par_foco.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/moldura_par.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/moldura_par_foco.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/frame.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/game_menu.png | interface / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/main_menu.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/main_menu_cidade_2026.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/game_menu.png | interface / casarao, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/agenda.svg | interface / cafe_esquina, casarao, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/balao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/busca.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/cafe.svg | interface / bandejao, cafe_esquina, casarao, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/carta.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/celular.svg | interface / casarao, orla, pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/cesta.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/chuva.svg | interface / casa_joice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/circulo.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/coracao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/coracao_cheio.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/icones/etiqueta.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/foco.svg | interface / bandejao, casarao, praca_campus, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/fone.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/foto.svg | interface / cineclube |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/frasco.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/lanche.svg | interface / cafe_esquina, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/lapis.svg | interface / bandejao, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/livro.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/lixo.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/lua.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/mais.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/mapa.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/medalha.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/mundo.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/nota.svg | interface / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/nuvem.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/onibus.svg | interface / aterro, cafe_esquina, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/pasta.svg | interface / casarao, predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/pessoa.svg | interface / pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/placa.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/polegar.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/polegar_cheio.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/icones/prancheta.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/predio.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/prendedor.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/relogio.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/sem_sinal.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/sinal.svg | interface / pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/sino.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/sol.svg | interface / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/som.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/talher.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/visto.svg | interface / casarao, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/icones/volta.svg | interface / casarao, cineclube, pontes, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/lugares/onda.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/main_menu_conceitual_2026.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/gui/main_menu_old.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/namebox.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/notebook/fundo_corporativo.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/notebook/fundo_neutro.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/notebook/fundo_saude.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/notebook/fundo_startup.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/notify.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/nvl.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/overlay/confirm.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/overlay/game_menu.png | interface / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/overlay/game_menu.png | interface / casarao, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/overlay/main_menu.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/bar/bottom.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/bar/left.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -130,7 +196,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/phone/button/slot_hover_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/button/slot_idle_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/nvl.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/gui/phone/overlay/game_menu.png | interface / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/phone/overlay/game_menu.png | interface / casarao, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/overlay/main_menu.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/scrollbar/horizontal_hover_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/scrollbar/horizontal_hover_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -141,9 +207,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/phone/scrollbar/vertical_idle_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/scrollbar/vertical_idle_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/slider/horizontal_hover_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/gui/phone/slider/horizontal_hover_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/phone/slider/horizontal_hover_thumb.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/slider/horizontal_idle_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/gui/phone/slider/horizontal_idle_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/phone/slider/horizontal_idle_thumb.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/phone/slider/vertical_hover_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/slider/vertical_hover_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/phone/slider/vertical_idle_bar.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -168,15 +234,44 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/slider/vertical_idle_thumb.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/textbox.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/thoughtbubble.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/agua_limpa.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/barca.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/longe.webp | interface / aceleradora, bandejao, casarao, praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/luz_caderno.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_celular.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_esbocos.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_livros.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_mapa.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_mochila.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/luz_notebook.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/manchas.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/mexe.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/nome.webp | interface / aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, instituto, orla, praca_campus, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/pincelada.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/risco_caderno.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/risco_mapa.webp | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/titulo/traco.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/vela1.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/vela2.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/vela3.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/vela4.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/vela5.webp | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/veu.webp | interface /  | TITULO_VEU | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/titulo/veu_toque.webp | interface /  | TITULO_VEU | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/window_icon.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/_deprecated/bg/central_atendimento_manha.png | cenário / predio_projeto, subestacao, torre_vertice | central_atendimento_manha | Histórico |  |
-| game/images/_deprecated/bg/central_atendimento_tarde.png | cenário / subestacao, torre_vertice | central_atendimento_tarde | Histórico |  |
+| game/images/_deprecated/bg/central_atendimento_tarde.png | cenário / republica, subestacao, torre_vertice | central_atendimento_tarde | Histórico |  |
 | game/images/_deprecated/bg/escritorio_festa.png | cenário /  | escritorio_festa | Histórico |  |
 | game/images/_deprecated/bg/escritorio_medica.png | cenário / instituto, predio_projeto | escritorio_medica | Histórico |  |
-| game/images/_deprecated/bg/quarto_manha.png | cenário / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | quarto_manha | Histórico |  |
-| game/images/_deprecated/bg/quarto_noite.png | cenário / aceleradora, bandejao, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | quarto_noite | Histórico |  |
+| game/images/_deprecated/bg/quarto_manha.png | cenário / aterro, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | quarto_manha | Histórico |  |
+| game/images/_deprecated/bg/quarto_noite.png | cenário / aceleradora, aterro, bandejao, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, subestacao, torre_vertice | quarto_noite | Histórico |  |
 | game/images/_deprecated/bg/transito_dia.png | cenário /  | transito_dia | Histórico |  |
-| game/images/artifacts/cadastro_screen.png | objeto /  | cadastro_screen | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/abertura/contas.webp | objeto / orla, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/abertura/escala.webp | objeto / bandejao, orla, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/abertura/escala_nova.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/abertura/ficha.webp | objeto / instituto, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/abertura/lista.webp | objeto / casarao, predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/artifacts/cadastro_screen.png | objeto /  | cadastro_screen | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/co_farol_arquitetura.png | objeto / torre_vertice | co_farol_arquitetura | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/co_farol_auditoria.png | objeto /  | co_farol_auditoria | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/co_farol_consulta.png | objeto /  | co_farol_consulta | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -186,18 +281,22 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/artifacts/main_screen.png | objeto /  | main_screen | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/artifacts/main_screen_old.png | objeto /  | main_screen_old | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/artifacts/st_app_gastos.png | objeto / casarao, republica | st_app_gastos | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/artifacts/st_app_gastos_beta.png | objeto / casarao |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/st_diagrama_arquitetura.png | objeto / casarao | st_diagrama_arquitetura | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/st_painel_metricas.png | objeto / aceleradora, casarao, republica | st_painel_metricas | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/artifacts/st_quadro_kanban.png | objeto / casarao | st_quadro_kanban | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/academia_exterior_dia.png | fachada / academia |  | seletor dinâmico identificado |  |
 | game/images/bg/academia_exterior_noite.png | fachada / academia |  | seletor dinâmico identificado |  |
+| game/images/bg/academia_exterior_poente.webp | fachada / academia | bg academia_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/aceleradora_exterior_dia.png | fachada / aceleradora |  | seletor dinâmico identificado |  |
 | game/images/bg/aceleradora_exterior_noite.png | fachada / aceleradora |  | seletor dinâmico identificado |  |
+| game/images/bg/aceleradora_exterior_poente.webp | fachada / aceleradora | bg aceleradora_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/aterro_parque_dia.png | cenário / aterro | aterro_parque_dia, bg aterro_parque_dia | seletor dinâmico identificado |  |
 | game/images/bg/aterro_parque_noite.png | cenário / aterro | aterro_parque_noite, bg aterro_parque_noite | seletor dinâmico identificado |  |
 | game/images/bg/aterro_parque_tarde.png | cenário / aterro | aterro_parque_tarde, bg aterro_parque_tarde | seletor dinâmico identificado |  |
 | game/images/bg/bandejao_exterior_dia.png | fachada / bandejao |  | seletor dinâmico identificado |  |
 | game/images/bg/bandejao_exterior_noite.png | fachada / bandejao |  | seletor dinâmico identificado |  |
+| game/images/bg/bandejao_exterior_poente.webp | fachada / bandejao | bg bandejao_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/bandejao_universitario_noite.png | cenário / bandejao | bandejao_universitario_noite, bg bandejao_universitario_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/bandejao_universitario_noite_ocupado.png | cenário / bandejao | bandejao_universitario_noite_ocupado, bg bandejao_universitario_noite_ocupado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/bandejao_universitario_tarde.png | cenário / bandejao | bandejao_universitario_tarde, bg bandejao_universitario_tarde | seletor dinâmico identificado |  |
@@ -209,22 +308,26 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/cafe_esquina_chuva_noite.png | cenário / cafe_esquina | bg cafe_esquina_chuva_noite, cafe_esquina_chuva_noite | seletor dinâmico identificado |  |
 | game/images/bg/cafe_esquina_exterior_dia.png | fachada / cafe_esquina | bg cafe_esquina_exterior_dia | seletor dinâmico identificado |  |
 | game/images/bg/cafe_esquina_exterior_noite.png | fachada / cafe_esquina |  | seletor dinâmico identificado |  |
+| game/images/bg/cafe_esquina_exterior_poente.webp | fachada / cafe_esquina | bg cafe_esquina_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/cafe_esquina_manha.png | cenário / cafe_esquina | bg cafe_esquina_manha, cafe_esquina_manha | seletor dinâmico identificado |  |
 | game/images/bg/cafe_esquina_noite.png | cenário / cafe_esquina | bg cafe_esquina_noite, cafe_esquina_noite | seletor dinâmico identificado |  |
 | game/images/bg/cafe_esquina_tarde.png | cenário / cafe_esquina | bg cafe_esquina_tarde, cafe_esquina_tarde | seletor dinâmico identificado |  |
 | game/images/bg/cafe_torre_terreo_dia.png | cenário / torre_vertice | bg cafe_torre_terreo_dia, cafe_torre_terreo_dia | seletor dinâmico identificado |  |
 | game/images/bg/cafe_torre_terreo_noite.png | cenário / torre_vertice | bg cafe_torre_terreo_noite, cafe_torre_terreo_noite | seletor dinâmico identificado |  |
 | game/images/bg/casarao_exterior_manha.png | fachada / casarao | casarao_exterior_manha | seletor dinâmico identificado |  |
-| game/images/bg/casarao_exterior_noite.png | fachada / casarao | casarao_exterior_noite | seletor dinâmico identificado |  |
+| game/images/bg/casarao_exterior_noite.png | fachada / casarao | AR_FACHADAS, casarao_exterior_noite | seletor dinâmico identificado |  |
 | game/images/bg/casarao_exterior_tarde.png | fachada / casarao | casarao_exterior_tarde | seletor dinâmico identificado |  |
 | game/images/bg/casarao_reuniao_dia.png | cenário / casarao | bg casarao_reuniao_dia, casarao_reuniao_dia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/cineclube_exterior_dia.png | fachada / cineclube |  | seletor dinâmico identificado |  |
 | game/images/bg/cineclube_exterior_noite.png | fachada / cineclube |  | seletor dinâmico identificado |  |
+| game/images/bg/cineclube_exterior_poente.webp | fachada / cineclube | bg cineclube_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_festa.png | cenário / torre_vertice | bg compasso_escritorio_festa, compasso_escritorio_festa | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_manha.png | cenário / torre_vertice | bg compasso_escritorio_manha, compasso_escritorio_manha | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_manha_ocupado.png | cenário / torre_vertice | bg compasso_escritorio_aberto, bg compasso_escritorio_manha_ocupado, compasso_escritorio_manha_ocupado | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_noite.png | cenário / torre_vertice | bg compasso_escritorio_noite, compasso_escritorio_noite | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_noite_ocupado.png | cenário / torre_vertice | bg compasso_escritorio_noite_ocupado, compasso_escritorio_noite_ocupado | seletor dinâmico identificado |  |
+| game/images/bg/compasso_escritorio_poente.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/compasso_escritorio_poente_ocupado.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/compasso_escritorio_tarde.png | cenário / torre_vertice | bg compasso_escritorio_tarde, compasso_escritorio_tarde | seletor dinâmico identificado |  |
 | game/images/bg/compasso_escritorio_tarde_ocupado.png | cenário / torre_vertice | bg compasso_escritorio_tarde_ocupado, compasso_escritorio_tarde_ocupado | seletor dinâmico identificado |  |
 | game/images/bg/copa_casarao_almoco.png | cenário / casarao | bg copa_casarao_almoco, copa_casarao_almoco | seletor dinâmico identificado |  |
@@ -237,30 +340,35 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/empresa_cafe_tarde.png | cenário / predio_projeto | bg empresa_cafe_tarde, empresa_cafe_tarde | seletor dinâmico identificado |  |
 | game/images/bg/empresa_exterior_manha.png | fachada / praca_campus, predio_projeto | bg empresa_exterior_manha, empresa_exterior_manha | seletor dinâmico identificado |  |
 | game/images/bg/empresa_exterior_noite.png | fachada / predio_projeto | bg empresa_exterior_noite, empresa_exterior_noite | seletor dinâmico identificado |  |
-| game/images/bg/empresa_exterior_tarde.png | fachada / predio_projeto | empresa_exterior_tarde | seletor dinâmico identificado |  |
+| game/images/bg/empresa_exterior_poente.webp | objeto /  | bg empresa_exterior_poente | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/bg/empresa_exterior_tarde.png | fachada / predio_projeto | bg empresa_exterior_tarde, empresa_exterior_tarde | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_festa.png | cenário / predio_projeto | bg escritorio_interior_festa, cg_rw_teste, escritorio_interior_festa | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/escritorio_interior_manha.png | cenário / predio_projeto | bg escritorio_interior_manha, escritorio_interior_manha | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_manha_ocupado.png | cenário / predio_projeto | bg escritorio_interior_manha_ocupado, escritorio_interior_manha_ocupado | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_noite.png | cenário / predio_projeto | bg escritorio_interior_noite, escritorio_interior_noite | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_noite_ocupado.png | cenário / predio_projeto | bg escritorio_interior_noite_ocupado, escritorio_interior_noite_ocupado | seletor dinâmico identificado |  |
+| game/images/bg/escritorio_interior_poente_ocupado.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/escritorio_interior_tarde.png | cenário / predio_projeto | bg escritorio_interior_tarde, escritorio_interior_tarde | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_tarde_ocupado.png | cenário / predio_projeto | bg escritorio_interior_tarde_ocupado, escritorio_interior_tarde_ocupado | seletor dinâmico identificado |  |
 | game/images/bg/escritorio_interior_vazio.png | cenário / predio_projeto | bg escritorio_interior_vazio, escritorio_interior_vazio | seletor dinâmico identificado |  |
 | game/images/bg/fachada_instituto_manha.png | fachada / instituto | bg fachada_instituto_manha, fachada_instituto_manha | seletor dinâmico identificado |  |
 | game/images/bg/fachada_instituto_noite.png | fachada / instituto | bg fachada_instituto_noite, fachada_instituto_noite | seletor dinâmico identificado |  |
+| game/images/bg/fachada_instituto_poente.webp | objeto /  | bg fachada_instituto_poente | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/fachada_instituto_tarde.png | fachada / instituto | bg fachada_instituto_tarde, fachada_instituto_tarde | seletor dinâmico identificado |  |
 | game/images/bg/galeria_exterior_dia.png | fachada / galeria |  | seletor dinâmico identificado |  |
 | game/images/bg/galeria_exterior_noite.png | fachada / galeria |  | seletor dinâmico identificado |  |
-| game/images/bg/mercado_exterior_dia.png | fachada / mercado |  | seletor dinâmico identificado |  |
+| game/images/bg/galeria_exterior_poente.webp | fachada / galeria | bg galeria_exterior_poente | seletor dinâmico identificado |  |
+| game/images/bg/mercado_exterior_dia.png | fachada / mercado | AR_FACHADAS | seletor dinâmico identificado |  |
 | game/images/bg/mercado_exterior_noite.png | fachada / mercado |  | seletor dinâmico identificado |  |
+| game/images/bg/mercado_exterior_poente.webp | fachada / mercado | bg mercado_exterior_poente | seletor dinâmico identificado |  |
 | game/images/bg/mostra_auditorio.png | cenário / aceleradora | bg mostra_auditorio, mostra_auditorio | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/escritorio_chegada_fundo.webp | objeto / predio_projeto | bg escritorio_interior_tarde | seletor dinâmico identificado |  |
 | game/images/bg/planos/escritorio_chegada_mesa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco.webp | objeto / torre_vertice | bg mostra_palco | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/bg/planos/ponto_noite.webp | objeto / casa_joice | bg ponto_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/planos/ponto_noite.webp | objeto / casa_joice, casarao | bg ponto_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/ponto_noite_onibus.webp | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg ponto_noite_onibus | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/bg/planos/quarto_manha.webp | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg quarto_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/planos/quarto_manha.webp | objeto / aterro, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg quarto_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha_cabeceira.webp | objeto / torre_vertice | bg quarto_manha_cabeceira | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha_cabeceira_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/planos/quarto_manha_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -274,6 +382,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/profundidade/escritorio_noite_bancada.webp | objeto / predio_projeto, republica, torre_vertice | bg escritorio_noite_bancada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/profundidade/escritorio_tarde_bancada.webp | objeto / predio_projeto, republica, torre_vertice | bg escritorio_tarde_bancada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/profundidade/escritorio_tarde_quadro.webp | objeto / predio_projeto | bg escritorio_tarde_quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/profundidade/onibus_cidade_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/profundidade/onibus_cidade_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/profundidade/onibus_cidade_tarde.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/profundidade/onibus_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -285,7 +394,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/profundidade/sala_reunioes_mesa_tarde.webp | objeto / predio_projeto | bg sala_reunioes_mesa_tarde | seletor dinâmico identificado |  |
 | game/images/bg/profundidade/sala_reunioes_tarde_equipe.webp | objeto / predio_projeto | bg sala_reunioes_tarde_equipe | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/profundidade/saude_consultorio_mesa_noite.webp | objeto / instituto | bg saude_consultorio_mesa_noite | seletor dinâmico identificado |  |
-| game/images/bg/profundidade/torre_reuniao_mesa.webp | objeto / torre_vertice | bg torre_reuniao_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/profundidade/torre_reuniao_mesa.webp | objeto / predio_projeto, torre_vertice | bg torre_reuniao_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/profundidade/transito_manha_ponto.webp | objeto / predio_projeto, republica | bg transito_manha_ponto | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/refeitorio_noite.png | cenário / predio_projeto | bg refeitorio_noite, refeitorio_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/refeitorio_noite_ocupado.png | cenário / predio_projeto | bg refeitorio_noite_ocupado, refeitorio_noite_ocupado | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -297,11 +406,14 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/refeitorio_torre_tarde_ocupado.png | cenário / torre_vertice | bg refeitorio_torre_tarde_ocupado, refeitorio_torre_tarde_ocupado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/republica_exterior_manha.png | fachada / republica |  | seletor dinâmico identificado |  |
 | game/images/bg/republica_exterior_noite.png | fachada / republica |  | seletor dinâmico identificado |  |
+| game/images/bg/republica_exterior_tarde.png | fachada / republica |  | seletor dinâmico identificado |  |
+| game/images/bg/sala_arquivo_dia.png | objeto / torre_vertice | bg sala_arquivo_tarde | seletor dinâmico identificado |  |
+| game/images/bg/sala_arquivo_noite.png | objeto / torre_vertice | bg sala_arquivo_tarde | seletor dinâmico identificado |  |
 | game/images/bg/sala_arquivo_tarde.png | cenário / predio_projeto, torre_vertice | bg sala_arquivo_tarde, sala_arquivo_tarde | seletor dinâmico identificado |  |
 | game/images/bg/sala_reunioes_manha.png | cenário / predio_projeto | bg sala_reunioes_manha, sala_reunioes_manha | seletor dinâmico identificado |  |
 | game/images/bg/sala_reunioes_noite.png | cenário / predio_projeto | bg sala_reunioes_noite, sala_reunioes_noite | seletor dinâmico identificado |  |
 | game/images/bg/sala_reunioes_tarde.png | cenário / predio_projeto | bg sala_reunioes_tarde, sala_reunioes_tarde | seletor dinâmico identificado |  |
-| game/images/bg/sala_servidores.png | cenário / predio_projeto, torre_vertice | bg sala_servidores, sala_servidores | seletor dinâmico identificado |  |
+| game/images/bg/sala_servidores.png | cenário / predio_projeto, torre_vertice | bg sala_servidores, bg sala_servidores_alerta, sala_servidores | seletor dinâmico identificado |  |
 | game/images/bg/startup_coworking_manha.png | cenário / casarao | bg startup_coworking_aberto, bg startup_coworking_manha, startup_coworking_manha | seletor dinâmico identificado |  |
 | game/images/bg/startup_coworking_noite.png | cenário / casarao | bg startup_coworking_noite, startup_coworking_noite | seletor dinâmico identificado |  |
 | game/images/bg/startup_coworking_tarde.png | cenário / casarao | bg startup_coworking_tarde, startup_coworking_tarde | seletor dinâmico identificado |  |
@@ -312,24 +424,27 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/torre_reuniao_dia.png | cenário / torre_vertice | bg torre_reuniao_dia, torre_reuniao_dia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/torre_vertice_exterior_manha.png | fachada / torre_vertice | torre_vertice_exterior_manha | seletor dinâmico identificado |  |
 | game/images/bg/torre_vertice_exterior_noite.png | fachada / torre_vertice | torre_vertice_exterior_noite | seletor dinâmico identificado |  |
+| game/images/bg/torre_vertice_exterior_poente.webp | objeto /  | bg torre_vertice_exterior_poente | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/torre_vertice_exterior_tarde.png | fachada / torre_vertice | torre_vertice_exterior_tarde | seletor dinâmico identificado |  |
-| game/images/bg/transicao_calcada.png | transição / academia, cafe_esquina, casa_joice, casarao, mercado, orla, pontes, republica | transicao_calcada | seletor dinâmico identificado |  |
-| game/images/bg/transicao_calcada_noite.png | transição / academia, cafe_esquina, casa_joice, casarao, mercado, orla, pontes, republica | transicao_calcada_noite | seletor dinâmico identificado |  |
+| game/images/bg/transicao_calcada.png | transição / academia, cafe_esquina, casa_joice, casarao, mercado, orla, padaria, pontes, republica | transicao_calcada | seletor dinâmico identificado |  |
+| game/images/bg/transicao_calcada_noite.png | transição / academia, cafe_esquina, casa_joice, casarao, mercado, orla, padaria, pontes, republica | transicao_calcada_noite | seletor dinâmico identificado |  |
 | game/images/bg/transicao_campus.png | transição / bandejao, instituto, praca_campus, predio_projeto | transicao_campus | seletor dinâmico identificado |  |
 | game/images/bg/transicao_campus_noite.png | transição / bandejao, instituto, praca_campus, predio_projeto | transicao_campus_noite | seletor dinâmico identificado |  |
-| game/images/bg/transicao_elevador.png | transição / torre_vertice | transicao_elevador | seletor dinâmico identificado |  |
+| game/images/bg/transicao_campus_poente.webp | transição / bandejao, instituto, praca_campus, predio_projeto |  | seletor dinâmico identificado |  |
+| game/images/bg/transicao_elevador.png | transição / torre_vertice | bg transicao_elevador, transicao_elevador | seletor dinâmico identificado |  |
 | game/images/bg/transicao_elevador_noite.png | transição / torre_vertice | transicao_elevador_noite | seletor dinâmico identificado |  |
+| game/images/bg/transicao_elevador_poente.webp | transição / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/bg/transicao_escada.png | transição / cafe_esquina, casarao | transicao_escada | seletor dinâmico identificado |  |
 | game/images/bg/transicao_escada_dia.png | transição / cafe_esquina, casarao | transicao_escada_dia | seletor dinâmico identificado |  |
 | game/images/bg/transicao_escada_noite.png | transição / cafe_esquina, casarao | transicao_escada_noite | seletor dinâmico identificado |  |
-| game/images/bg/transicao_metro.png | transição / academia, aceleradora, cafe_esquina, casa_joice, casarao, cineclube, galeria, mercado, orla, pontes, republica, torre_vertice | transicao_metro | seletor dinâmico identificado |  |
-| game/images/bg/transicao_onibus.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus | seletor dinâmico identificado |  |
-| game/images/bg/transicao_onibus_dia.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_dia | seletor dinâmico identificado |  |
-| game/images/bg/transicao_onibus_noite.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_noite | seletor dinâmico identificado |  |
+| game/images/bg/transicao_metro.png | transição / academia, aceleradora, cafe_esquina, casa_joice, casarao, cineclube, galeria, mercado, orla, padaria, pontes, republica, torre_vertice | transicao_metro | seletor dinâmico identificado |  |
+| game/images/bg/transicao_onibus.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, padaria, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus | seletor dinâmico identificado |  |
+| game/images/bg/transicao_onibus_dia.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, padaria, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_dia | seletor dinâmico identificado |  |
+| game/images/bg/transicao_onibus_noite.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, padaria, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_noite | seletor dinâmico identificado |  |
 | game/images/bg/transito_botafogo_manha.png | cenário /  | bg transito_botafogo_manha, transito_botafogo_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/transito_manha.png | cenário / predio_projeto, republica | bg transito_manha, transito_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/transito_noite.png | cenário / torre_vertice | bg transito_noite, transito_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/bg/transito_tarde.png | cenário / aceleradora, casarao, republica | bg transito_tarde, transito_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/transito_tarde.png | cenário /  | bg transito_tarde, transito_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/byebyefumo_icon.png | objeto /  | byebyefumo_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/compasso_icon.png | objeto /  | compasso_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/granago_icon.png | objeto /  | granago_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -369,10 +484,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/encontro_mostra_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
-| game/images/cgs/encontro_orla.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla.png | CG / praca_campus, torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
-| game/images/cgs/encontro_orla_noite.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite.png | CG / praca_campus, torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
@@ -381,7 +496,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/encontro_orla_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
-| game/images/cgs/encontro_praca.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca.png | CG / praca_campus, torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
@@ -420,7 +535,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/final_equipe_corporativo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/final_equipe_saude.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/final_equipe_startup.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
-| game/images/cgs/final_joice.png | CG / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_joice.png | CG / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cgs/final_turma.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/j10_praia.png | CG / praca_campus | cg_j10_praia, j10_praia | seletor dinâmico identificado |  |
 | game/images/cgs/j11.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
@@ -431,6 +546,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/j1_seco.png | CG / casa_joice | cg_j1_seco, j1_seco | seletor dinâmico identificado |  |
 | game/images/cgs/j2_cafe.png | CG / cafe_esquina | cg_j2_cafe, j2_cafe | seletor dinâmico identificado |  |
 | game/images/cgs/j2_cafe_noite.png | CG / cafe_esquina | cg_j2_cafe_noite, j2_cafe_noite | seletor dinâmico identificado |  |
+| game/images/cgs/j2_cafe_seco.png | CG / cafe_esquina |  | seletor dinâmico identificado |  |
+| game/images/cgs/j2_cafe_seco_noite.png | CG / cafe_esquina |  | seletor dinâmico identificado |  |
 | game/images/cgs/j2_orla.png | CG / orla | cg_j2_orla, j2_orla | seletor dinâmico identificado |  |
 | game/images/cgs/j3.png | CG / torre_vertice | cg_j3, j3 | seletor dinâmico identificado |  |
 | game/images/cgs/j5_campus.png | CG / predio_projeto | cg_j5_campus, j5_campus | seletor dinâmico identificado |  |
@@ -453,12 +570,12 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/aline/faixa.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/aline/neutral.png | personagem / casarao, predio_projeto, torre_vertice | neutral | seletor dinâmico identificado |  |
 | game/images/characters/aline/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/aline/positive.png | personagem / aceleradora, cafe_esquina, casa_joice, casarao, instituto, mercado, pontes, praca_campus, predio_projeto, republica, torre_vertice | positive | seletor dinâmico identificado |  |
-| game/images/characters/aline/retorno_neutral.png | personagem / aceleradora, casarao, republica, torre_vertice | retorno_neutral | seletor dinâmico identificado |  |
-| game/images/characters/aline/retorno_positive.png | personagem / aceleradora, cafe_esquina, casarao, predio_projeto, republica, torre_vertice | retorno_positive | seletor dinâmico identificado |  |
-| game/images/characters/aline/retorno_thinking.png | personagem / aceleradora, cafe_esquina, casarao, predio_projeto, republica, torre_vertice | retorno_thinking | seletor dinâmico identificado |  |
+| game/images/characters/aline/positive.png | personagem / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, pontes, praca_campus, predio_projeto, republica, torre_vertice | positive | seletor dinâmico identificado |  |
+| game/images/characters/aline/retorno_neutral.png | personagem / aceleradora, aterro, casarao, cineclube, galeria, mercado, republica, torre_vertice | retorno_neutral | seletor dinâmico identificado |  |
+| game/images/characters/aline/retorno_positive.png | personagem / aceleradora, aterro, cafe_esquina, casarao, cineclube, galeria, mercado, republica, torre_vertice | retorno_positive | seletor dinâmico identificado |  |
+| game/images/characters/aline/retorno_thinking.png | personagem / aceleradora, aterro, cafe_esquina, casarao, mercado, republica, torre_vertice | retorno_thinking | seletor dinâmico identificado |  |
 | game/images/characters/aline/thinking.png | personagem / casarao, predio_projeto | thinking | seletor dinâmico identificado |  |
-| game/images/characters/amigo/base.png | personagem / torre_vertice | base, npc_roommate neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/amigo/base.png | personagem / praca_campus, torre_vertice | base, npc_roommate neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/amigo/celular.png | personagem / bandejao, praca_campus, predio_projeto, republica | npc_roommate celular | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/amigo/mesa.png | personagem / republica | npc_roommate jantar | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/amigo/neutral.png | personagem / torre_vertice | npc_roommate neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -474,16 +591,16 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/bento/thinking.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/co_dev/anota.png | personagem / torre_vertice | co_dev anota | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_dev/celular.png | personagem / torre_vertice | co_dev celular | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/corrida.png | personagem / subestacao, torre_vertice | co_dev corrida | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/mesa_neutral.png | personagem / casarao, republica, torre_vertice | co_dev mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/mesa_serious.png | personagem / casarao, republica, subestacao, torre_vertice | co_dev mesa_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/mesa_thinking.png | personagem / casarao, republica, torre_vertice | co_dev mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/neutral.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_dev concentrated, co_dev confident, co_dev enthusiastic, co_dev neutral, co_dev positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/corrida.png | personagem / republica, subestacao, torre_vertice | co_dev corrida | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/mesa_neutral.png | personagem / casarao, predio_projeto, republica, torre_vertice | co_dev mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/mesa_serious.png | personagem / casarao, predio_projeto, republica, subestacao, torre_vertice | co_dev mesa_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/mesa_thinking.png | personagem / casarao, predio_projeto, republica, torre_vertice | co_dev mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/neutral.png | personagem / aterro, mercado, predio_projeto, republica, subestacao, torre_vertice | co_dev concentrated, co_dev confident, co_dev enthusiastic, co_dev neutral, co_dev positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_dev/portrait.png | personagem / casarao, republica, torre_vertice | co_dev portrait | seletor dinâmico identificado |  |
 | game/images/characters/co_dev/serious.png | personagem / casarao, predio_projeto | co_dev serious, serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_dev/thinking.png | personagem / torre_vertice | co_dev thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_legado/apoiado.png | personagem / predio_projeto, subestacao, torre_vertice | co_legado apoiado | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_legado/chegada.png | personagem / torre_vertice | co_legado chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_dev/thinking.png | personagem / predio_projeto, subestacao, torre_vertice | co_dev thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_legado/apoiado.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_legado apoiado | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_legado/chegada.png | personagem / republica, torre_vertice | co_legado chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_legado/ilha_neutral.png | personagem / predio_projeto, torre_vertice | co_legado ilha_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_legado/ilha_serious.png | personagem / predio_projeto, torre_vertice | co_legado ilha_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_legado/ilha_thinking.png | personagem / predio_projeto, torre_vertice | co_legado ilha_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -506,27 +623,27 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/co_qualidade/ilha_neutral.png | personagem / predio_projeto, torre_vertice | co_qualidade ilha_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_qualidade/ilha_serious.png | personagem / predio_projeto, torre_vertice | co_qualidade ilha_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_qualidade/ilha_thinking.png | personagem / predio_projeto, torre_vertice | co_qualidade ilha_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_qualidade/mesa_neutral.png | personagem / torre_vertice | co_qualidade mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_qualidade/mesa_serious.png | personagem / torre_vertice | co_qualidade mesa_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_qualidade/mesa_neutral.png | personagem / predio_projeto, torre_vertice | co_qualidade mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_qualidade/mesa_serious.png | personagem / predio_projeto, torre_vertice | co_qualidade mesa_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_qualidade/mesa_thinking.png | personagem / torre_vertice | co_qualidade mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_qualidade/neutral.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_qualidade concentrated, co_qualidade confident, co_qualidade enthusiastic, co_qualidade neutral, co_qualidade positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_qualidade/portrait.png | personagem / republica, torre_vertice | co_qualidade portrait | seletor dinâmico identificado |  |
+| game/images/characters/co_qualidade/portrait.png | personagem / predio_projeto, republica, torre_vertice | co_qualidade portrait | seletor dinâmico identificado |  |
 | game/images/characters/co_qualidade/quadro.png | personagem / subestacao, torre_vertice | co_qualidade quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_qualidade/serious.png | personagem / subestacao, torre_vertice | co_qualidade serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_qualidade/serious.png | personagem / republica, subestacao, torre_vertice | co_qualidade serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_qualidade/thinking.png | personagem / republica, subestacao, torre_vertice | co_qualidade thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_solicitante/campo.png | personagem / torre_vertice | co_solicitante campo | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_solicitante/campo_serio.png | personagem / torre_vertice | co_solicitante campo_serio | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_solicitante/campo.png | personagem / predio_projeto, torre_vertice | co_solicitante campo | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_solicitante/campo_serio.png | personagem / predio_projeto, torre_vertice | co_solicitante campo_serio | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_solicitante/mesa_neutral.png | personagem / torre_vertice | co_solicitante mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_solicitante/mesa_thinking.png | personagem / torre_vertice | co_solicitante mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_solicitante/neutral.png | personagem / subestacao, torre_vertice | co_solicitante concentrated, co_solicitante confident, co_solicitante enthusiastic, co_solicitante neutral, co_solicitante positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_solicitante/neutral.png | personagem / cineclube, republica, subestacao, torre_vertice | co_solicitante concentrated, co_solicitante confident, co_solicitante enthusiastic, co_solicitante neutral, co_solicitante positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_solicitante/portrait.png | personagem /  | co_solicitante portrait | seletor dinâmico identificado |  |
-| game/images/characters/co_solicitante/thinking.png | personagem / torre_vertice | co_solicitante serious, co_solicitante thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_solicitante/thinking.png | personagem / cineclube, torre_vertice | co_solicitante serious, co_solicitante thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_supervisora/mesa_neutral.png | personagem / torre_vertice | co_supervisora mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_supervisora/mesa_thinking.png | personagem / torre_vertice | co_supervisora mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_supervisora/neutral.png | personagem / subestacao, torre_vertice | co_supervisora concentrated, co_supervisora confident, co_supervisora enthusiastic, co_supervisora neutral, co_supervisora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_supervisora/neutral.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_supervisora concentrated, co_supervisora confident, co_supervisora enthusiastic, co_supervisora neutral, co_supervisora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_supervisora/portrait.png | personagem / torre_vertice | co_supervisora portrait | seletor dinâmico identificado |  |
-| game/images/characters/co_supervisora/thinking.png | personagem / subestacao, torre_vertice | co_supervisora serious, co_supervisora thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/colega_optativa/neutral.png | personagem /  | colega_optativa neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_supervisora/thinking.png | personagem / predio_projeto, subestacao, torre_vertice | co_supervisora serious, co_supervisora thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/colega_optativa/neutral.png | personagem / praca_campus, predio_projeto | colega_optativa neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/copa_danilo/a_escuta.png | personagem / aterro | copa_danilo a_escuta | seletor dinâmico identificado |  |
 | game/images/characters/copa_danilo/a_papel.png | personagem / aterro | copa_danilo a_papel | seletor dinâmico identificado |  |
 | game/images/characters/copa_danilo/a_pendencia.png | personagem / aterro | copa_danilo a_pendencia | seletor dinâmico identificado |  |
@@ -575,11 +692,11 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_management/portrait.png | personagem /  | developer_management portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_management/serious.png | personagem / instituto, predio_projeto, republica, torre_vertice | developer_management serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_management/thinking.png | personagem / instituto, predio_projeto | developer_management enthusiastic, developer_management positive, developer_management thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_project/confident.png | personagem / predio_projeto, republica, torre_vertice | confident, developer_project confident, developer_project neutral, developer_project positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_project/confident.png | personagem / aterro, praca_campus, predio_projeto, republica, torre_vertice | confident, developer_project confident, developer_project neutral, developer_project positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_project/mesa_neutral.png | personagem / predio_projeto | developer_project mesa thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_project/portrait.png | personagem / predio_projeto | developer_project portrait | seletor dinâmico identificado |  |
+| game/images/characters/developer_project/portrait.png | personagem / predio_projeto, republica, torre_vertice | developer_project portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_project/serious.png | personagem / predio_projeto | developer_project serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_project/thinking.png | personagem / predio_projeto | developer_project thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_project/thinking.png | personagem / aterro, praca_campus, predio_projeto, republica | developer_project thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/cafe_positive.png | personagem / predio_projeto | developer_quality cafe positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/mesa_neutral.png | personagem / predio_projeto, republica | developer_quality mesa enthusiastic, developer_quality mesa positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/mesa_serious.png | personagem / predio_projeto, republica | developer_quality mesa serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -589,7 +706,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_quality/refeitorio_bandeja.png | personagem / predio_projeto | developer_quality bandeja positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/serious.png | personagem / predio_projeto, republica | developer_quality serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/thinking.png | personagem / predio_projeto, republica, torre_vertice | developer_quality thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_requirements/enthusiastic.png | personagem / casarao, instituto, praca_campus, predio_projeto, republica, torre_vertice | developer_requirements enthusiastic, developer_requirements positive, enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_requirements/enthusiastic.png | personagem / aterro, casarao, instituto, mercado, praca_campus, predio_projeto, republica, torre_vertice | developer_requirements enthusiastic, developer_requirements positive, enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_neutral.png | personagem / instituto, predio_projeto | developer_requirements entrevista enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_positive.png | personagem / instituto, predio_projeto | developer_requirements entrevista neutral, developer_requirements entrevista positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_thinking.png | personagem / instituto | developer_requirements entrevista thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -610,24 +727,24 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_test/cafe_enthusiastic.png | personagem / predio_projeto | developer_test cafe enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_test/cafe_thinking.png | personagem / predio_projeto | developer_test cafe thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_test/confident.png | personagem / instituto, predio_projeto, republica, torre_vertice | developer_test confident, developer_test positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_test/enthusiastic.png | personagem / predio_projeto, republica, torre_vertice | developer_test enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_test/enthusiastic.png | personagem / aterro, mercado, predio_projeto, republica, torre_vertice | developer_test enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_test/mesa_neutral.png | personagem / predio_projeto, republica | developer_test mesa confident, developer_test mesa enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_test/portrait.png | personagem /  | developer_test portrait | seletor dinâmico identificado |  |
-| game/images/characters/developer_test/serious.png | personagem / predio_projeto | developer_test serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_test/portrait.png | personagem / republica, torre_vertice | developer_test portrait | seletor dinâmico identificado |  |
+| game/images/characters/developer_test/serious.png | personagem /  | developer_test serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_test/thinking.png | personagem / predio_projeto, republica, torre_vertice | developer_test thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_1/mesa_neutral.png | personagem / instituto, predio_projeto | doutora_1 mesa neutral, doutora_1 mesa positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_1/mesa_serious.png | personagem / instituto | doutora_1 mesa serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_1/mesa_thinking.png | personagem / instituto | doutora_1 mesa thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/doutora_1/neutral.png | personagem / instituto, predio_projeto | doutora_1 neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/doutora_1/neutral.png | personagem / instituto | doutora_1 neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_1/portrait.png | personagem /  | doutora_1 portrait | seletor dinâmico identificado |  |
 | game/images/characters/doutora_1/positive.png | personagem / instituto, predio_projeto | doutora_1 positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/doutora_1/serious.png | personagem / predio_projeto | doutora_1 serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/doutora_1/serious.png | personagem /  | doutora_1 serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_1/thinking.png | personagem /  | doutora_1 thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_2/mesa_neutral.png | personagem / instituto, predio_projeto | doutora_2 mesa neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/doutora_2/mesa_positive.png | personagem /  | doutora_2 mesa positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/characters/doutora_2/mesa_serious.png | personagem / instituto | doutora_2 mesa serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/doutora_2/mesa_positive.png | personagem / predio_projeto | doutora_2 mesa positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/doutora_2/mesa_serious.png | personagem / instituto, predio_projeto | doutora_2 mesa serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_2/neutral.png | personagem / instituto, predio_projeto | doutora_2 neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/doutora_2/portrait.png | personagem / predio_projeto | doutora_2 portrait | seletor dinâmico identificado |  |
+| game/images/characters/doutora_2/portrait.png | personagem / predio_projeto, republica | doutora_2 portrait | seletor dinâmico identificado |  |
 | game/images/characters/doutora_2/positive.png | personagem / instituto | doutora_2 positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_2/serious.png | personagem /  | doutora_2 serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/doutora_2/thinking.png | personagem /  | doutora_2 thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -651,6 +768,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/favor_guto/alternativo_reacao.png | personagem / republica | favor_guto alternativo_reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_guto/explicando.png | personagem / republica | favor_guto explicando | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_guto/mesa.png | personagem / republica | favor_guto mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/favor_guto/mesa_conta.png | personagem / republica | favor_guto mesa_conta | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/favor_guto/mesa_positive.png | personagem / republica | favor_guto mesa_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/favor_guto/mesa_thinking.png | personagem / republica | favor_guto mesa_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/favor_guto/neutral.png | personagem / republica | favor_guto neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -680,9 +798,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/favor_nair/neutral.png | personagem / praca_campus | favor_nair neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_nair/portrait.png | personagem / praca_campus |  | seletor dinâmico identificado |  |
 | game/images/characters/favor_nair/reacao.png | personagem / praca_campus | favor_nair reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/favor_nina/alternativo_explicando.png | personagem / mercado | favor_nina alternativo_explicando | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/favor_nina/alternativo_neutral.png | personagem / mercado | favor_nina alternativo_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/favor_nina/alternativo_reacao.png | personagem / mercado | favor_nina alternativo_reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/favor_nina/alternativo_explicando.png | personagem / mercado | favor_nina alternativo_explicando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/characters/favor_nina/alternativo_neutral.png | personagem / mercado | favor_nina alternativo_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/characters/favor_nina/alternativo_reacao.png | personagem / mercado | favor_nina alternativo_reacao | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/favor_nina/cadeira_neutral.png | personagem / mercado | favor_nina cadeira_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_nina/explicando.png | personagem / mercado | favor_nina explicando | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_nina/neutral.png | personagem / mercado | favor_nina neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -777,11 +895,20 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/nara/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/nara/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
+| game/images/characters/nara/retorno_positive.png | personagem / aterro, cineclube, galeria, mercado, republica |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/retorno_thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/npc_roommate/mesa_neutral.png | personagem / republica, torre_vertice | npc_roommate mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/npc_roommate/preocupado.png | personagem / predio_projeto, republica | npc_roommate preocupado | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/costas.png | personagem /  | samuel costas | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/costas_apontando.png | personagem /  | samuel costas_apontando | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/discutindo.png | personagem / cineclube | samuel discutindo | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/locutor.png | personagem / cineclube | samuel locutor | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/neutral.png | personagem /  | samuel neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/portrait.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/characters/samuel/rindo.png | personagem / cineclube | samuel rindo | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/tampinha.png | personagem / cineclube | samuel tampinha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/samuel/thinking.png | personagem / cineclube | samuel thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/neutral.png | personagem /  | saude_npc_celia neutral | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_celia/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_celia/positive.png | personagem /  | saude_npc_celia positive | seletor dinâmico identificado |  |
@@ -789,13 +916,13 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/saude_npc_celia/retorno_positive.png | personagem /  | saude_npc_celia retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/retorno_thinking.png | personagem /  | saude_npc_celia retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/thinking.png | personagem /  | saude_npc_celia thinking | seletor dinâmico identificado |  |
-| game/images/characters/saude_npc_ivo/neutral.png | personagem /  | saude_npc_ivo neutral | seletor dinâmico identificado |  |
-| game/images/characters/saude_npc_ivo/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/saude_npc_ivo/positive.png | personagem /  | saude_npc_ivo positive | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_ivo/neutral.png | personagem / aterro, cineclube, galeria, mercado, republica | saude_npc_ivo neutral | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_ivo/portrait.png | personagem / republica | saude_npc_ivo portrait | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_ivo/positive.png | personagem / aterro, cineclube, galeria, mercado, republica | saude_npc_ivo positive | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_ivo/retorno_neutral.png | personagem /  | saude_npc_ivo retorno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_ivo/retorno_positive.png | personagem /  | saude_npc_ivo retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_ivo/retorno_thinking.png | personagem /  | saude_npc_ivo retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/saude_npc_ivo/thinking.png | personagem /  | saude_npc_ivo thinking | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_ivo/thinking.png | personagem / aterro, cineclube, galeria, mercado, republica | saude_npc_ivo thinking | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/neutral.png | personagem / casarao, republica, torre_vertice | saude_npc_recepcao neutral | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/positive.png | personagem / casarao, republica, torre_vertice | saude_npc_recepcao positive | seletor dinâmico identificado |  |
@@ -807,9 +934,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/sergio/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/positive.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/sergio/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/sergio/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/sergio/retorno_thinking.png | personagem /  |  | seletor dinâmico identificado |  |
+| game/images/characters/sergio/retorno_neutral.png | personagem / aterro, cineclube, galeria, mercado, republica |  | seletor dinâmico identificado |  |
+| game/images/characters/sergio/retorno_positive.png | personagem / aterro, cineclube, galeria, mercado, republica |  | seletor dinâmico identificado |  |
+| game/images/characters/sergio/retorno_thinking.png | personagem / aterro, mercado |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/telefone.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/st_ceo/caderno_neutral.png | personagem /  | st_ceo caderno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -830,36 +957,36 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/st_mentora/portrait.png | personagem / republica, torre_vertice | st_mentora portrait | seletor dinâmico identificado |  |
 | game/images/characters/st_mentora/quadro.png | personagem / casarao | st_mentora quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mentora/sentada.png | personagem / casarao, republica | st_mentora sentada | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_mentora/serious.png | personagem / aceleradora, casarao, republica | st_mentora serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/st_mentora/serious.png | personagem / casarao, republica | st_mentora serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mentora/thinking.png | personagem / casarao, republica | st_mentora thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/chegada.png | personagem / cafe_esquina, casarao, torre_vertice | st_mobile chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/digitando.png | personagem / casarao, republica | st_mobile digitando | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/neutral.png | personagem / casarao, predio_projeto | st_mobile concentrated, st_mobile confident, st_mobile enthusiastic, st_mobile neutral, st_mobile positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_mobile/portrait.png | personagem /  | st_mobile portrait | seletor dinâmico identificado |  |
+| game/images/characters/st_mobile/portrait.png | personagem / republica, torre_vertice | st_mobile portrait | seletor dinâmico identificado |  |
 | game/images/characters/st_mobile/sentado.png | personagem / aceleradora, casarao, republica | st_mobile sentado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/serious.png | personagem / casarao, predio_projeto | st_mobile serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/thinking.png | personagem / casarao, predio_projeto | st_mobile thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_npc_italo/neutral.png | personagem /  | st_npc_italo neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_italo/neutral.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_italo neutral | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_italo/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_italo/positive.png | personagem /  | st_npc_italo positive | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_italo/positive.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_italo positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_italo/retorno_neutral.png | personagem /  | st_npc_italo retorno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/retorno_positive.png | personagem /  | st_npc_italo retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/retorno_thinking.png | personagem /  | st_npc_italo retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_npc_italo/thinking.png | personagem /  | st_npc_italo thinking | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_joana/neutral.png | personagem /  | st_npc_joana neutral | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_joana/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_joana/positive.png | personagem /  | st_npc_joana positive | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_italo/thinking.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_italo thinking | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_joana/neutral.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_joana neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_joana/portrait.png | personagem / republica | st_npc_joana portrait | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_joana/positive.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_joana positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_joana/retorno_neutral.png | personagem /  | st_npc_joana retorno_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_joana/retorno_positive.png | personagem /  | st_npc_joana retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_joana/retorno_thinking.png | personagem /  | st_npc_joana retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/characters/st_npc_joana/thinking.png | personagem /  | st_npc_joana thinking | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_rayane/neutral.png | personagem /  | st_npc_rayane neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_joana/thinking.png | personagem / aterro, cineclube, galeria, mercado, praca_campus, republica | st_npc_joana thinking | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_rayane/neutral.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_rayane neutral | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_rayane/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/st_npc_rayane/positive.png | personagem /  | st_npc_rayane positive | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_rayane/positive.png | personagem / aterro, cineclube, galeria, mercado, republica | st_npc_rayane positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_rayane/retorno_neutral.png | personagem /  | st_npc_rayane retorno_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_rayane/retorno_positive.png | personagem /  | st_npc_rayane retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_rayane/retorno_thinking.png | personagem /  | st_npc_rayane retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/characters/st_npc_rayane/thinking.png | personagem / casarao | st_npc_rayane thinking | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_rayane/thinking.png | personagem /  | st_npc_rayane thinking | seletor dinâmico identificado |  |
 | game/images/characters/st_qualidade/neutral.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_qualidade/portrait.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_qualidade/postit.png | personagem / casarao | st_qualidade postit | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -868,32 +995,46 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/st_qualidade/thinking.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_techlead/mureta.png | personagem / casarao, republica | st_techlead mureta | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_techlead/neutral.png | personagem / aceleradora, casarao, republica | st_techlead concentrated, st_techlead confident, st_techlead enthusiastic, st_techlead neutral, st_techlead positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_techlead/portrait.png | personagem / casarao, republica, torre_vertice | st_techlead portrait | seletor dinâmico identificado |  |
+| game/images/characters/st_techlead/portrait.png | personagem / casarao, republica | st_techlead portrait | seletor dinâmico identificado |  |
 | game/images/characters/st_techlead/sentado.png | personagem / casarao, republica | st_techlead sentado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_techlead/serious.png | personagem / aceleradora, casarao, republica | st_techlead serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_techlead/thinking.png | personagem / aceleradora, casarao, republica | st_techlead thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/vo/portrait.webp | personagem / republica |  | seletor dinâmico identificado |  |
+| game/images/characters/yasmin/apontando.png | personagem / cineclube | yasmin apontando | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/costas.png | personagem /  | yasmin costas | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/costas_apontando.png | personagem /  | yasmin costas_apontando | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/giz.png | personagem / cineclube | yasmin giz | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/neutral.png | personagem /  | yasmin neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/portrait.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/characters/yasmin/positive.png | personagem / cineclube | yasmin positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/teimando.png | personagem / cineclube | yasmin teimando | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/yasmin/thinking.png | personagem / cineclube | yasmin thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/aceleradora_gente.webp | objeto / aceleradora |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/aceleradora_gente_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/bandejao_gente.webp | objeto / bandejao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/bandejao_gente_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/calcada_centro_tarde.webp | objeto / aterro |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/calcada_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/calcada_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/calcada_manha.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/calcada_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/campus_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/campus_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/campus_manha_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/campus_noite.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/casarao_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/casarao_escada_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/casarao_escada_gente.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/casarao_manha_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/casarao_noite_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/casarao_tarde_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/chuva_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/chuva_perto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/casarao_tarde_gente_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/chuva_longe.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/cidade/chuva_perto.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/instituto_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/instituto_corredor.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/instituto_manha_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/instituto_tarde_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/metro_entrada_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/metro_entrada_manha.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/cidade/metro_entrada_manha.webp | objeto / predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/metro_plataforma_cheia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/metro_vagao_cheio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/metro_vagao_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -911,15 +1052,19 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cidade/predio_manha_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/predio_noite_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/predio_tarde_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/predio_tarde_gente_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/republica_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/cidade/republica_manha_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/republica_manha_gente.webp | objeto / orla, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/cidade/republica_noite_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/republica_tarde_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/republica_tarde_gente_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/torre_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/torre_elevador.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/torre_elevador_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/torre_manha_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/torre_noite_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/torre_tarde_gente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/cidade/torre_tarde_gente_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/transito_ponte_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/cidade/transito_ponte_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/eileen happy.png | objeto /  | eileen happy | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -940,13 +1085,14 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/campus/planos/sala_noite_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/campus/planos/sala_noite_fundo.webp | objeto / predio_projeto | bg campus_sala_noite | seletor dinâmico identificado |  |
 | game/images/evolucao/campus/planos/sala_noite_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/campus/planos/sala_quadro.webp | objeto /  | bg campus_sala_quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/campus/planos/sala_quadro_noite.webp | objeto /  | bg campus_sala_quadro_noite | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/campus/planos/sala_quadro.webp | objeto / bandejao, praca_campus, predio_projeto, republica | bg campus_sala_quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/campus/planos/sala_quadro_noite.webp | objeto / bandejao, praca_campus, predio_projeto, republica | bg campus_sala_quadro_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/cidade/praia_areia_manha.png | cenário / orla | bg praia_areia_manha, praia_areia_manha | seletor dinâmico identificado |  |
 | game/images/evolucao/cidade/praia_areia_noite.png | cenário / orla | bg praia_areia_noite, praia_areia_noite | seletor dinâmico identificado |  |
+| game/images/evolucao/cidade/praia_areia_poente.webp | objeto /  | bg praia_areia_poente | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/cidade/praia_areia_tarde.png | cenário / orla | bg praia_areia_tarde, praia_areia_tarde | seletor dinâmico identificado |  |
 | game/images/evolucao/convivencia/breu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/convivencia/caderno.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/convivencia/caderno.webp | objeto / predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/caderno_chao.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/desenho_joice.webp | objeto / casa_joice, galeria, orla, praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/fosforo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -957,8 +1103,11 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/convivencia/ponteiro.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/sala_lanterna.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/sombra_pe.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/convivencia/vapor.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/convivencia/vapor.webp | objeto / casarao, predio_projeto | gente_vapor_cafe | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/convivencia/vela.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/curta/brilho.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/curta/c1_tela.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/curta/coracao.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/co_dev_retorno.png | personagem /  | co_dev retorno, co_dev_retorno | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/co_dev_retorno_positive.png | personagem /  | co_dev retorno_positive, co_dev_retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/co_dev_retorno_thinking.png | personagem /  | co_dev retorno_thinking, co_dev_retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -982,7 +1131,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/developer_coding_retorno.png | personagem /  | developer_coding retorno, developer_coding_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_coding_retorno_positive.png | personagem /  | developer_coding retorno_positive, developer_coding_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_coding_retorno_thinking.png | personagem /  | developer_coding retorno_thinking, developer_coding_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/developer_management_base_positive.png | personagem / predio_projeto | developer_management base_positive, developer_management_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/developer_management_base_positive.png | personagem / instituto, predio_projeto | developer_management base_positive, developer_management enthusiastic, developer_management positive, developer_management_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_management_retorno.png | personagem /  | developer_management retorno, developer_management_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_management_retorno_positive.png | personagem /  | developer_management retorno_positive, developer_management_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_management_retorno_thinking.png | personagem /  | developer_management retorno_thinking, developer_management_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -992,16 +1141,16 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/developer_quality_retorno.png | personagem /  | developer_quality retorno, developer_quality_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_quality_retorno_positive.png | personagem /  | developer_quality retorno_positive, developer_quality_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_quality_retorno_thinking.png | personagem /  | developer_quality retorno_thinking, developer_quality_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/developer_security_base_positive.png | personagem / predio_projeto, republica | developer_security base_positive, developer_security_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/developer_security_base_positive.png | personagem / predio_projeto, republica | developer_security base_positive, developer_security enthusiastic, developer_security_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_security_retorno.png | personagem /  | developer_security retorno, developer_security_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_security_retorno_positive.png | personagem /  | developer_security retorno_positive, developer_security_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_security_retorno_thinking.png | personagem /  | developer_security retorno_thinking, developer_security_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_test_retorno.png | personagem / cafe_esquina, casarao, torre_vertice | developer_test retorno, developer_test_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_test_retorno_positive.png | personagem / cafe_esquina, casarao, torre_vertice | developer_test retorno_positive, developer_test_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/developer_test_retorno_thinking.png | personagem / cafe_esquina, casarao, torre_vertice | developer_test retorno_thinking, developer_test_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/doutora_1_retorno.png | personagem / predio_projeto | doutora_1 retorno, doutora_1_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/doutora_1_retorno_positive.png | personagem / predio_projeto | doutora_1 retorno_positive, doutora_1_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/doutora_1_retorno_thinking.png | personagem / predio_projeto | doutora_1 retorno_thinking, doutora_1_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/doutora_1_retorno.png | personagem /  | doutora_1 retorno, doutora_1_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/doutora_1_retorno_positive.png | personagem /  | doutora_1 retorno_positive, doutora_1_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/doutora_1_retorno_thinking.png | personagem /  | doutora_1 retorno_thinking, doutora_1_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/doutora_2_retorno.png | personagem /  | doutora_2 retorno, doutora_2_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/doutora_2_retorno_positive.png | personagem /  | doutora_2 retorno_positive, doutora_2_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/doutora_2_retorno_thinking.png | personagem /  | doutora_2 retorno_thinking, doutora_2_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1021,13 +1170,13 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/lorena_pesquisa_neutral.png | personagem /  | lorena_pesquisa_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/lorena_pesquisa_positive.png | personagem /  | lorena_pesquisa_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/lorena_pesquisa_thinking.png | personagem /  | lorena_pesquisa_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/figurinos/npc_roommate_base_positive.png | personagem / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | npc_roommate base_positive, npc_roommate_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/npc_roommate_base_positive.png | personagem / bandejao, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | npc_roommate base_positive, npc_roommate_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_base_thinking.png | personagem / bandejao, praca_campus, predio_projeto, republica, torre_vertice | npc_roommate base_thinking, npc_roommate_base_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/npc_roommate_retorno.png | personagem / republica, torre_vertice | npc_roommate retorno, npc_roommate_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/npc_roommate_retorno_desperto.png | personagem / republica, torre_vertice | npc_roommate retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/npc_roommate_retorno.png | personagem / aterro, cineclube, republica, torre_vertice | npc_roommate retorno, npc_roommate_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/npc_roommate_retorno_desperto.png | personagem / aterro, cineclube, republica, torre_vertice | npc_roommate retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_retorno_positive.png | personagem / republica, torre_vertice | npc_roommate retorno_positive, npc_roommate_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png | personagem / republica, torre_vertice | npc_roommate retorno_thinking, npc_roommate_retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/figurinos/st_ceo_base_positive.png | personagem / casarao | st_ceo base_positive, st_ceo_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/st_ceo_base_positive.png | personagem / aceleradora, casarao, republica | st_ceo base_positive, st_ceo positive, st_ceo_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/st_ceo_retorno.png | personagem /  | st_ceo retorno, st_ceo_retorno | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/st_ceo_retorno_positive.png | personagem /  | st_ceo retorno_positive, st_ceo_retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/st_ceo_retorno_thinking.png | personagem /  | st_ceo retorno_thinking, st_ceo_retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1044,13 +1193,75 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/st_techlead_retorno.png | personagem /  | st_techlead retorno, st_techlead_retorno | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/st_techlead_retorno_positive.png | personagem /  | st_techlead retorno_positive, st_techlead_retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/st_techlead_retorno_thinking.png | personagem /  | st_techlead retorno_thinking, st_techlead_retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/ademar_caminho.png | objeto / aterro, cineclube, praca_campus | gente_ademar caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/antonio_comemorando.png | objeto /  | gente_antonio comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/antonio_jogando.png | objeto /  | gente_antonio jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/antonio_parado.png | objeto /  | gente_antonio parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/atendente_1.webp | objeto /  | gente_atendente_1 | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/atendente_2.webp | objeto /  | gente_atendente_2 | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/bola.webp | objeto / aterro, mercado | gente_bola | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/campo_beira.webp | objeto / aterro, mercado | bg gente_campo_beira | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/campo_chegada.webp | objeto / aterro, mercado | bg gente_campo_chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/campo_gol.webp | objeto / aterro, mercado | bg gente_campo_gol | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/campo_mar.webp | objeto / aterro, mercado | bg gente_campo_mar, gente_agua | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/cesar_comemorando.png | objeto /  | gente_cesar comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/cesar_jogando.png | objeto /  | gente_cesar jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/cesar_parado.png | objeto /  | gente_cesar parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/corrida_1.webp | objeto / aterro, mercado | gente_corrida_1 | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/corrida_2.webp | objeto /  | gente_corrida_2 | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/corrida_3.webp | objeto /  | gente_corrida_3 | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/iara_caminho.png | objeto / aterro, cineclube, praca_campus | gente_iara caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/italo_caminho.png | objeto / aterro, cineclube, praca_campus | gente_italo caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/italo_comemorando.png | objeto /  | gente_italo comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/italo_jogando.png | objeto /  | gente_italo jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/italo_parado.png | objeto /  | gente_italo parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/joice_comemorando.png | objeto / casa_joice, galeria, orla, praca_campus | gente_joice comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/joice_jogando.png | objeto / casa_joice, galeria, orla, praca_campus | gente_joice jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/joice_parado.png | objeto / casa_joice, galeria, orla, praca_campus | gente_joice parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/joice_torcendo.png | objeto / casa_joice, galeria, orla, praca_campus | gente_joice torcendo | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/kaua_comemorando.png | objeto /  | gente_kaua comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/kaua_jogando.png | objeto /  | gente_kaua jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/kaua_parado.png | objeto /  | gente_kaua parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/metro.webp | objeto / aterro, cineclube, praca_campus | bg gente_metro | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/nair_caminho.png | objeto / aterro, cineclube, praca_campus | gente_nair caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/nara_caminho.png | objeto / aterro, cineclube, praca_campus | gente_nara caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/nina_cinema_explicando.png | objeto /  | favor_nina cinema_explicando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_cinema_neutral.png | objeto /  | favor_nina cinema_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/nina_cinema_portrait.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_cinema_reacao.png | objeto /  | favor_nina cinema_reacao | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_comemorando.png | objeto /  | gente_nina comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_goleira_portrait.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_jogando.png | objeto /  | gente_nina jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_parado.png | objeto /  | gente_nina parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_passeio_explicando.png | objeto /  | favor_nina passeio_explicando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_passeio_neutral.png | objeto /  | favor_nina passeio_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/nina_passeio_portrait.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/nina_passeio_reacao.png | objeto /  | favor_nina passeio_reacao | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/onibus.webp | objeto / aterro, cafe_esquina, predio_projeto, torre_vertice | bg gente_onibus | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/padaria_balcao.webp | objeto /  | bg gente_padaria_balcao | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/padaria_mesa.webp | objeto /  | bg gente_padaria_mesa | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/padaria_noite.webp | objeto /  | bg gente_padaria_noite | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/padaria_tarde.webp | objeto /  | bg gente_padaria_tarde | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/passantes.webp | objeto /  | gente_passantes | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/placar_consertado.webp | objeto / aterro, mercado | gente_placar_consertado | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/placar_quebrado.webp | objeto / aterro, mercado | gente_placar_quebrado | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/placar_torto.webp | objeto /  | gente_placar_torto | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/placar_virado.webp | objeto /  | gente_placar_virado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rafa_comemorando.png | objeto /  | gente_rafa comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rafa_jogando.png | objeto /  | gente_rafa jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rafa_parado.png | objeto /  | gente_rafa parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rayane_comemorando.png | objeto /  | gente_rayane comemorando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rayane_jogando.png | objeto /  | gente_rayane jogando | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/rayane_parado.png | objeto /  | gente_rayane parado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/gente/sergio_caminho.png | objeto / aterro, cineclube, praca_campus | gente_sergio caminho | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/gente/torcida.webp | objeto / aterro, mercado | gente_torcida | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/harmonizacao/bia_base_neutral.png | objeto / aceleradora, casarao, republica | bia_base_neutral, st_estudante concentrated, st_estudante confident, st_estudante neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_base_positive.png | objeto / casarao | bia_base_positive, st_estudante base_positive, st_estudante enthusiastic, st_estudante positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_base_thinking.png | objeto / casarao | bia_base_thinking, st_estudante serious, st_estudante thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_portrait.png | objeto / casarao, republica, torre_vertice | bia_portrait, st_estudante portrait | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_retorno_neutral.png | objeto / casarao | bia_retorno_neutral, st_estudante retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_retorno_positive.png | objeto / casarao | bia_retorno_positive, st_estudante retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/harmonizacao/bia_retorno_thinking.png | objeto / casarao | bia_retorno_thinking, st_estudante retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_base_positive.png | objeto / casarao, republica, torre_vertice | bia_base_positive, st_estudante base_positive, st_estudante enthusiastic, st_estudante positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_base_thinking.png | objeto / casarao, republica, torre_vertice | bia_base_thinking, st_estudante serious, st_estudante thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_portrait.png | objeto / casarao, republica | bia_portrait, st_estudante portrait | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_retorno_neutral.png | objeto /  | bia_retorno_neutral, st_estudante retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_retorno_positive.png | objeto /  | bia_retorno_positive, st_estudante retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/harmonizacao/bia_retorno_thinking.png | objeto /  | bia_retorno_thinking, st_estudante retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/harmonizacao/lorena_original_neutral.png | objeto / casarao, predio_projeto | lorena_original_neutral, st_qualidade concentrated, st_qualidade confident, st_qualidade neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/harmonizacao/lorena_original_positive.png | objeto / casarao | lorena_original_positive, st_qualidade enthusiastic, st_qualidade positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/harmonizacao/lorena_original_serious.png | objeto / casarao, predio_projeto | lorena_original_serious, st_qualidade serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1063,6 +1274,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/interiores/farol_central_dia_ocupado.png | cenário / subestacao, torre_vertice | bg central_atendimento_manha, bg central_atendimento_tarde, farol_central_dia_ocupado | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/farol_central_noite.png | cenário / subestacao | farol_central_noite | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/interiores/farol_central_noite_ocupado.png | cenário / subestacao, torre_vertice | bg central_atendimento_noite, farol_central_noite_ocupado | seletor dinâmico identificado |  |
+| game/images/evolucao/interiores/farol_central_poente_ocupado.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/interiores/farol_terminal.png | objeto / torre_vertice | farol_terminal | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/interiores/saude_atendimento_dia.png | cenário / instituto | bg saude_atendimento_dia, saude_atendimento_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/saude_atendimento_noite.png | cenário / instituto | bg saude_atendimento_noite, saude_atendimento_noite | seletor dinâmico identificado |  |
@@ -1072,24 +1284,31 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/interiores/saude_recepcao_dia.png | cenário / instituto | bg saude_recepcao_dia, saude_recepcao_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/saude_recepcao_noite.png | cenário / instituto | bg saude_recepcao_noite, saude_recepcao_noite | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/startup_terraco_dia.png | objeto / casarao | bg startup_terraco_dia | seletor dinâmico identificado |  |
+| game/images/evolucao/interiores/startup_terraco_poente.webp | objeto /  | bg startup_terraco_poente | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/interiores/trocado_entrevista_dia.png | cenário / casarao | bg startup_sala_vidro_dia, trocado_entrevista_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_entrevista_noite.png | cenário / casarao | bg startup_sala_vidro_noite, trocado_entrevista_noite | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_pasta_recibo.png | objeto / torre_vertice | trocado_pasta_recibo | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/jogabilidade/emotes/afeto.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/alegria.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/jogabilidade/emotes/alivio.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/cansaco.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/confusao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/constrangimento.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/determinacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/duvida.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/jogabilidade/emotes/frustracao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/ideia.png | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/jogabilidade/emotes/lembranca_caneta.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/preocupacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/reflexao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/riso.png | objeto / cafe_esquina, casa_joice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/jogabilidade/emotes/surpresa.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/brilho.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/bufando.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/chuvinha.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/confete.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/coracao.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/coracao_partido.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/exclamacao.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/foguinho.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/forca.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/gota.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/interrogacao.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/irritado.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/lampada.png | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/maos_juntas.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/nota.png | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/pensamento.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/rabisco.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/reticencias.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/sono.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/suspiro.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/tensao.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogabilidade/mochila_aberta_completa.png | objeto /  | item mochila_aberta_completa, item mochila_aberta_completa_hover, item mochila_aberta_completa_idle, item mochila_aberta_completa_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogabilidade/notebook_bancada_saude.png | objeto /  | SA_EVO_NB_IMG | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogabilidade/notebook_mesa_manha.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1100,7 +1319,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/jogabilidade/transicoes/onibus_noite_vermelho.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogos/bg/cine_sala_perto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/bg/shiu_sala.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogos/bg/terraco_apagado.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogos/bg/terraco_apagado.webp | objeto / casarao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/objetos/alvo_caixa_0_3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/objetos/alvo_caixa_1_2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/objetos/alvo_chapeu_0_3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1145,6 +1364,387 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/jogos/objetos/sombra_paleto_0.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/objetos/sombra_rolo_0.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogos/objetos/sombra_rolo_1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/bico-azul@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/bico-cafe@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/disco@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/fundo-frescobol@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/fundo-pombo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/i-dir@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/i-esq@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/i-mudo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/i-pausa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/i-som@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/icone-frescobol@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/icone-louca@2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/joguinhos/comum/icone-pombo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/moldura@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/quadrado@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r12@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r14@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r16@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r18@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r20@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r24@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r26@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r30@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r46@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/comum/r8@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/agua-pe@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/alvo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/boia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/bola@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-co_dev@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-co_qualidade@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-copa_danilo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-developer_ai@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-developer_management@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-favor_guto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-favor_lia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-joice@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-npc_roommate@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-st_ceo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/braco-st_estudante@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_dev-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_dev-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_dev-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_qualidade-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_qualidade-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-co_qualidade-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-copa_danilo-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-copa_danilo-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-copa_danilo-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_ai-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_ai-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_ai-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_management-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_management-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-developer_management-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_guto-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_guto-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_guto-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_lia-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_lia-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-favor_lia-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-joice-ok@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-joice-riso@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-joice-susto@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-npc_roommate-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-npc_roommate-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-npc_roommate-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_ceo-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_ceo-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_ceo-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_estudante-ok@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_estudante-riso@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cabeca-st_estudante-susto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cao-pulo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/capa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/ceu-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/ceu-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/ceu-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/chao-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/chao-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cidade-a@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cidade-b@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cidade-c@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/cidade-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-co_dev@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-co_qualidade@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-copa_danilo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-developer_ai@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-developer_management@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-favor_guto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-favor_lia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-joice@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-npc_roommate@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-st_ceo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/corpo-st_estudante@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/efeito@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mar-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mar-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mate-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mate-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mate-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mate-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/mate-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/menino-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/menino-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/menino-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/menino-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/menino-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/minha-raquete-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/minha-raquete-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/minha-raquete-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/olho@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/papel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-co_dev@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-co_qualidade@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-copa_danilo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-developer_ai@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-developer_management@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-favor_guto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-favor_lia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-joice@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-npc_roommate@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-st_ceo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/perna-st_estudante@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/raios-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/raios-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/raios-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/raios-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/raquete@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/rastro-c@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/rastro-f@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/rastro-n@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sol-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sol-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-co_dev@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-co_qualidade@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-copa_danilo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-developer_ai@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-developer_management@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-favor_guto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-favor_lia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-joice@2.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-npc_roommate@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-st_ceo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solto-st_estudante@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/solzinho@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sombra-bola@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sombra-caida@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sombra-cao@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/sombra-gente@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/vento@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/voce-braco@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/voce-solto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/frescobol/voce@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/balcao@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-0-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-1-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-azul-2-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-0-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-1-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-comum-2-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-0-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-1-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/caneca-ouro-2-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/capa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-feliz-13@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-feliz-17@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-medo-13@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-medo-17@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-ok-13@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cara-ok-17@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/ceu-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/ceu-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/ceu-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/ceu-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/copo-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/cozinha@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/estrelas@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fim@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/forma-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-azul-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-azul-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-azul-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-comum-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-comum-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-ouro-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-ouro-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/fundo-ouro-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-1270-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-1270-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-1270@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-640-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-640-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/laje-640@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/linha-pipa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/lua@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/luva-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/luva-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/nuvem@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/panela-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/panela-comum-0-e@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/pipa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/porta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/pote-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/pupila@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/quebra-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/quebra-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-azul-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-azul-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-azul-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-comum-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-comum-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-ouro-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-ouro-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/raso-ouro-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tampa-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/telhado@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-azul-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-azul-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-azul-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-comum-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-comum-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-comum-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-ouro-0-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-ouro-1-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/tigela-ouro-2-d@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/visita@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/louca/vizinho@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-1-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-1-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-3-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-3-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-5-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/borrifador-5-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/capa@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/caroco-no-bico@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/caroco@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/de-lado@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/exclama@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/jato@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/mira-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/mira-8@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/na-mira-46@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/na-mira-80@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-aviso-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-aviso-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-desce-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-fila-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-fila-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-molhado-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-vai-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p0-voa-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-aviso-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-aviso-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-desce-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-fila-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-fila-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-molhado-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-vai-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p1-voa-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-aviso-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-aviso-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-desce-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-fila-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-fila-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-molhado-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-vai-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-4@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/p2-voa-5@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/padaria@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0000@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0001@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0010@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0011@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0100@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0101@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0110@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-0111@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1000@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1001@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1010@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1011@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1100@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1101@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1110@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pao-1111@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/papel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/peca-acucar@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/peca-chave@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/peca-colher@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/peca-oculos@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/peca-pao@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pontos-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pontos-8@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/prato-vazio@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/prato@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/pupila@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/quer-20@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/quer-36@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/seta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/sindico-0@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/sindico-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/xicara-1@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/xicara-2@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/joguinhos/pombo/xicara-3@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/joice/amostras_tecido.png | objeto / casa_joice, galeria, orla, praca_campus | amostras_tecido | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/joice/caderno_colecao.png | objeto / casa_joice, galeria, orla, praca_campus | caderno_colecao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/joice/casa_chuva.png | cenário / casa_joice | bg joice_casa_chuva, casa_chuva | seletor dinâmico identificado |  |
@@ -1232,18 +1832,18 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/portfolio/atelie/tulipas_processo_tulipa.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/camiseta.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/caneca.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/portfolio/luminaria.webp | objeto / praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/luminaria.webp | objeto / cafe_esquina, casarao, praca_campus, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/mesa_cima.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/obras/bruxa_lua.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/portfolio/obras/cerejas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/portfolio/obras/cerejas_processo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/portfolio/obras/cogumelos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/portfolio/obras/girassol.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/portfolio/obras/cerejas.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/obras/cerejas_processo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/obras/cogumelos.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/obras/girassol.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/obras/moda_colete.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/obras/moda_jaqueta.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/portfolio/obras/tulipas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/portfolio/obras/tulipas.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/obras/tulipas_processo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/portfolio/sombra.webp | objeto / cineclube |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/sombra.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/tinta_poca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/tinta_tigela.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/tinta_tubo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1254,8 +1854,11 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/quarto/notebook_fechado_quarto.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/quarto_manha_base.png | cenário / republica | bg quarto_manha, quarto_manha_base | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/quarto_noite_base.png | cenário / republica | bg quarto_noite, quarto_noite_base | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/rede/acao_grupo@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/acao_minuto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/anel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/aro@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/balao@2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/banco_copia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/banco_dado@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/banco_vazio@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1270,6 +1873,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/rede/bot_sms@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/bot_trancado@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/bot_troca@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/brasa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/clarao.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/coluna_app@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/coluna_chave@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1281,12 +1885,16 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/rede/faisca_luz@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/faisca_papel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/faisca_traca@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/feixe_app.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/feixe_chave.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/feixe_email.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/feixe_senha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/feixe_sms.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_alerta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_app@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_backup@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_chave@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_email@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/rede/ficha_luz@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_papeis@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_registro@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_rosto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1294,7 +1902,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/rede/ficha_sessao@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_sms@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/ficha_troca@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/rede/fundo.webp | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/rede/foco@2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/rede/fundo1.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/rede/fundo2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/rede/fundo3.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/gente@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/halo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/hexa_app@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1305,7 +1916,6 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/rede/icone_alerta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/icone_backup@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/icone_cadeado@2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/rede/icone_luz@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/icone_registro@2.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/icone_rosto@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/icone_sms@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1315,11 +1925,38 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/rede/inv_copia@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/inv_isca@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/lugar@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/malha.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/muro@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/papel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/saida_aberta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/rede/saida_fechada@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/seta@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/tiro@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/rede/treino@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_avo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_avo_tchau.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_bento.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_cartolina.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_cartolina_vez.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_ficha.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_giz_alvo.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_giz_ponto.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_giz_seta.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_giz_volta.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_lapis.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_largo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_pingo_de_pe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_pingo_deitado.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_pingo_orelha.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/robo_pingo_sentado.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_pote.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_sala.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/robo/robo_tampa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/volta_bola.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/volta_estrela.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/volta_gol.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/volta_pista.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/robo/volta_pombo.svg | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/ui/dialogue_frame.png | objeto /  | dialogue_frame | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/favores/animais/gato_deitado.png | objeto / cafe_esquina, casa_joice | favor_animal gato, gato_deitado | seletor dinâmico identificado |  |
 | game/images/favores/animais/pingo_cadarco.webp | objeto /  | favor_animal pingo_cadarco | seletor dinâmico identificado |  |
@@ -1328,7 +1965,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/animais/pingo_sentado.png | objeto /  | favor_animal pingo_sentado, pingo_sentado | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/academia_folha_mural_aberta.png | objeto /  | academia_folha_mural_aberta | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/academia_folha_mural_confirmacao.png | objeto /  | academia_folha_mural_confirmacao | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/aviso_prova.png | objeto /  | aviso_prova | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/aviso_prova.png | objeto / praca_campus, predio_projeto | aviso_prova | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/bento_cartaz_encontro.png | objeto /  | bento_cartaz_encontro | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/artefatos/bento_cartaz_rotina.png | objeto /  | bento_cartaz_rotina | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/artefatos/bento_folheto_perguntas.png | objeto /  | bento_folheto_perguntas | seletor dinâmico identificado |  |
@@ -1357,13 +1994,15 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/artefatos/concurso_convite_mostra_aberta.png | objeto /  | concurso_convite_mostra_aberta | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/artefatos/concurso_ficha.png | objeto /  | concurso_ficha | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/concurso_regulamento.png | objeto /  | concurso_regulamento | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/folha_prova_corrigida.png | objeto /  | folha_prova_corrigida | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/folha_prova_em_branco.png | objeto /  | folha_prova_em_branco | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/folha_prova_respostas.png | objeto /  | folha_prova_respostas | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/folha_prova_revisada.png | objeto /  | folha_prova_revisada | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/folha_prova_corrigida.png | objeto / praca_campus, predio_projeto | folha_prova_corrigida | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/folha_prova_em_branco.png | objeto / praca_campus, predio_projeto | folha_prova_em_branco | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/folha_prova_respostas.png | objeto / praca_campus, predio_projeto | folha_prova_respostas | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/folha_prova_revisada.png | objeto / praca_campus, predio_projeto | folha_prova_revisada | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/foto_joice_banco_riso.png | objeto / casa_joice, galeria, orla, praca_campus | foto_joice_banco_riso | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/foto_joice_cafe_cadeira_riso.png | objeto / casa_joice, galeria, orla, praca_campus | foto_joice_cafe_cadeira_riso | seletor dinâmico identificado |  |
-| game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png | objeto / casa_joice, galeria, orla, praca_campus | foto_joice_cafe_reflexo_tranquila | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/foto_joice_cafe_cadeira_riso.png | objeto / cafe_esquina | foto_joice_cafe_cadeira_riso | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/foto_joice_cafe_cadeira_riso_seco.png | objeto / cafe_esquina |  | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png | objeto / cafe_esquina | foto_joice_cafe_reflexo_tranquila | seletor dinâmico identificado |  |
+| game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila_seco.png | objeto / cafe_esquina |  | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/foto_joice_mureta_tranquila.png | objeto / casa_joice, galeria, orla, praca_campus | foto_joice_mureta_tranquila | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/jantar_receita.png | objeto / republica | jantar_receita | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/jujuba_foto_bola.png | objeto /  | jujuba_foto_bola | seletor dinâmico identificado |  |
@@ -1405,6 +2044,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/cine_sala_projecao_publico.png | cenário / cineclube | bg favor_cine_sala_projecao_publico, cine_sala_projecao_publico | seletor dinâmico identificado |  |
 | game/images/favores/bg/copa_aterro_dia.png | cenário / aterro | bg copa_aterro_dia | seletor dinâmico identificado |  |
 | game/images/favores/bg/copa_aterro_noite.png | cenário / aterro | bg copa_aterro_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/copa_aterro_poente.webp | cenário / aterro | bg copa_aterro_poente | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_balcao_noite.png | objeto /  | bg favor_galeria_balcao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_balcao_tarde.png | cenário / galeria | bg favor_galeria_balcao, bg favor_galeria_balcao_noite, galeria_balcao_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_bancada.png | cenário / galeria | bg favor_galeria_bancada, bg favor_galeria_bancada_noite, galeria_bancada | seletor dinâmico identificado |  |
@@ -1412,13 +2052,15 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/galeria_corredor_noite.png | objeto /  | bg favor_galeria_corredor_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_corredor_tarde.png | cenário / galeria | bg favor_galeria_corredor, bg favor_galeria_corredor_noite, galeria_corredor_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/jardim_joice.png | cenário / casa_joice | bg favor_jardim_joice, bg favor_jardim_joice_chuva, bg favor_jardim_joice_noite, jardim_joice | seletor dinâmico identificado |  |
+| game/images/favores/bg/jardim_joice_chuva.webp | objeto / casa_joice, galeria, orla, praca_campus | bg favor_jardim_joice_chuva | seletor dinâmico identificado |  |
 | game/images/favores/bg/jardim_joice_noite.png | objeto / casa_joice, galeria, orla, praca_campus | bg favor_jardim_joice_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_atelie_noite.png | cenário / mercado | bg favor_mercado_atelie_noite, mercado_atelie_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_atelie_tarde.png | cenário / mercado | bg favor_mercado_atelie, mercado_atelie_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_salao.png | cenário / galeria | bg favor_mercado_salao, bg favor_mercado_salao_noite, mercado_salao | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_salao_noite.png | objeto /  | bg favor_mercado_salao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_manha.png | cenário / orla | bg favor_orla_manha, orla_manha | seletor dinâmico identificado |  |
-| game/images/favores/bg/orla_noite.png | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg favor_orla_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/orla_noite.png | objeto / praca_campus | bg favor_orla_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/orla_poente.webp | objeto /  | bg favor_orla_poente | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_tarde.png | cenário / orla | bg favor_orla_noite, bg favor_orla_tarde, orla_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre.webp | objeto /  | bg atelie_livre | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre_camisas.webp | objeto /  | bg atelie_livre_camisas | seletor dinâmico identificado |  |
@@ -1446,8 +2088,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/praca_feira_noite.png | objeto /  | bg favor_praca_feira_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira_ocupada.png | cenário / praca_campus | bg favor_praca_feira_ocupada, praca_feira_ocupada | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira_ocupada_noite.png | cenário / praca_campus | bg favor_praca_feira_ocupada_noite, praca_feira_ocupada_noite | seletor dinâmico identificado |  |
-| game/images/favores/bg/praca_manha.png | cenário / praca_campus | bg favor_praca_manha, praca_manha | seletor dinâmico identificado |  |
-| game/images/favores/bg/praca_noite.png | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg favor_praca_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/praca_manha.png | cenário / praca_campus | AR_FACHADAS, bg favor_praca_manha, praca_manha | seletor dinâmico identificado |  |
+| game/images/favores/bg/praca_noite.png | objeto / praca_campus | bg favor_praca_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_tarde.png | cenário / praca_campus | bg favor_praca_noite, bg favor_praca_tarde, praca_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_noite.png | cenário / republica | bg favor_republica_cozinha_noite, republica_cozinha_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_tarde.png | cenário / republica | bg favor_republica_cozinha, republica_cozinha_tarde | seletor dinâmico identificado |  |
@@ -1526,6 +2168,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/objetos/pontes_gancho_com_chave.png | objeto /  | pontes_gancho_com_chave | seletor dinâmico identificado |  |
 | game/images/favores/objetos/pontes_gancho_vazio.png | objeto /  | pontes_gancho_vazio | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/objetos/sacola_camisas.webp | objeto /  |  | seletor dinâmico identificado |  |
+| game/images/favores/objetos/salgado_saco.png | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_caixa.png | objeto /  | sergio_caixa | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_expositor_catalogo.png | objeto /  | sergio_expositor_catalogo | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_expositor_vitrine.png | objeto /  | sergio_expositor_vitrine | seletor dinâmico identificado |  |
@@ -1560,29 +2203,30 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/frente/torre_reuniao_mesa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/frente/transito_manha_onibus.webp | objeto / predio_projeto, republica | onibus_linha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/frente/transito_manha_ponto.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/frente/transito_noite.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/frente/transito_noite.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/frente/transito_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/alarme.png | objeto / predio_projeto, republica | alarme, item alarme, item alarme_hover, item alarme_idle, item alarme_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/armario.png | objeto /  | armario, item armario, item armario_hover, item armario_idle, item armario_small | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/items/bloco_de_notas.png | objeto / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/bloco_de_notas.png | objeto / orla, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/caneta.png | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/celular.png | objeto / casarao, pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/celular.png | objeto / casarao, orla, pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/clock.png | objeto /  | clock | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/garrafinha.png | objeto / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, galeria, mercado, orla, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/garrafinha.png | objeto / orla, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_aberta_vazia.png | objeto /  | item mochila_aberta_vazia, item mochila_aberta_vazia_hover, item mochila_aberta_vazia_idle, item mochila_aberta_vazia_small, mochila_aberta_vazia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_com_agua.png | objeto /  | item mochila_com_agua, item mochila_com_agua_hover, item mochila_com_agua_idle, item mochila_com_agua_small, mochila_com_agua | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/mochila_com_notebook.png | objeto /  | item mochila_com_notebook, item mochila_com_notebook_hover, item mochila_com_notebook_idle, item mochila_com_notebook_small, mochila_com_notebook | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/items/notebook_aberto.png | objeto / predio_projeto, republica | notebook_aberto | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/notebook_aberto.png | objeto / orla, predio_projeto, republica | notebook_aberto | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/notebook_fechado.png | objeto /  | notebook_fechado | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/letreiros/suportes.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/mapa/cidade_base.png | mapa /  | cidade_base | seletor dinâmico identificado |  |
 | game/images/mapa/cidade_noite.png | mapa /  | cidade_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/mapa/cidade_tarde.png | mapa /  | cidade_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/mapa/icones/cafe.png | mapa / bandejao, cafe_esquina, casarao, predio_projeto, torre_vertice | cafe | seletor dinâmico identificado |  |
-| game/images/mapa/icones/celular.png | mapa / casarao, pontes, republica |  | seletor dinâmico identificado |  |
-| game/images/mapa/icones/conversando.png | mapa / aterro, casarao, cineclube, mercado, praca_campus, republica, torre_vertice | conversando | seletor dinâmico identificado |  |
+| game/images/mapa/icones/celular.png | mapa / casarao, orla, pontes, republica |  | seletor dinâmico identificado |  |
+| game/images/mapa/icones/conversando.png | mapa / casarao, predio_projeto, torre_vertice | conversando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/descansando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | descansando | seletor dinâmico identificado |  |
-| game/images/mapa/icones/estudando.png | mapa / bandejao, mercado, praca_campus, predio_projeto, republica | estudando | seletor dinâmico identificado |  |
+| game/images/mapa/icones/estudando.png | mapa / bandejao, mercado, praca_campus, predio_projeto, republica, torre_vertice | estudando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/observando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | observando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/onibus_ponto.png | mapa /  |  | seletor dinâmico identificado |  |
 | game/images/mapa/icones/programando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | programando | seletor dinâmico identificado |  |
@@ -1599,6 +2243,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/mapa/lugares/instituto.png | mapa / instituto | instituto | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/mercado.png | mapa / mercado | mercado | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/orla.png | mapa / orla | orla | seletor dinâmico identificado |  |
+| game/images/mapa/lugares/padaria.png | mapa / padaria |  | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/pontes.png | mapa / pontes | pontes | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/praca_campus.png | mapa / praca_campus | praca_campus | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/predio_projeto.png | mapa / predio_projeto | predio_projeto | seletor dinâmico identificado |  |
@@ -1606,6 +2251,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/mapa/lugares/subestacao.png | mapa / subestacao | subestacao | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/torre_vertice.png | mapa / torre_vertice | torre_vertice | seletor dinâmico identificado |  |
 | game/images/mapa/voce.png | mapa / bandejao, praca_campus, predio_projeto, republica | voce | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/mar/areia.webp | objeto /  | bg praia_areia_janeiro | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/mar/beira_orla.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/mar/beira_praia.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/minijogos/grupo.webp | objeto / predio_projeto, republica, subestacao, torre_vertice | mj_grupo | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/minijogos/recorte_caracol.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/minijogos/recorte_colher.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1613,9 +2261,515 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/minijogos/recorte_panela.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/minijogos/recorte_prato.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/minijogos/recorte_pudim.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/momentos/aviso.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/momentos/blusa.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/momentos/aviso.webp | objeto / bandejao, casarao, praca_campus, predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/momentos/blusa_braco.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/momentos/blusa_parada.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/momentos/blusa_ponto.png | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/momentos/blusa_ponto_foco.png | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/movimento/foto_orla_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/foto_orla_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/foto_orla_tarde.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/foto_praca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_auditorio_sol.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_festa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_onibus_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_onibus_palmeira.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_onibus_vidro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_sol_tarde.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/gesto_tirinha.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/movimento/gesto_vao.webp | objeto / bandejao, praca_campus, predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/movimento/gesto_vidro_compasso.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_exposicao_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_exposicao_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_abrigo_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_academia_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aceleradora_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tarde_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_aterro_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_bandejao_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cafe_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_beira_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_chegada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_gol_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_gol_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_gol_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_gol_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_gol_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_campo_mar_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_casarao_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_cineclube_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_cafe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_copa_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_feira_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_galeria_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_instituto_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_chuva_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_chuva_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_jardim_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mercado_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mesinha_rua_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mesinha_rua_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mesinha_sol.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_mesinha_vidro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_nuvens.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/movimento/mov_orla_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tarde_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_orla_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_pontes_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tarde_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_praca_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_republica_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_saude_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_sem_longe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_sem_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_soltas.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/movimento/mov_terraco_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_luzes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_terraco_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_longe_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_longe_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_luzes_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_luzes_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_poente_ceu_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_poente_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tarde_camadas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tarde_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tarde_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tarde_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tras_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_tras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/mov_torre_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/central_atendimento_baia_tarde_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/central_atendimento_baia_tarde_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/central_baia_tarde_meio_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/central_baia_tarde_meio_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_manha_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_manha_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_manha_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_manha_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_tarde_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_telas_noite_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_telas_tarde_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/compasso_escritorio_telas_tarde_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_ocupado_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_manha_ocupado_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_ocupado_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_noite_ocupado_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_ocupado_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_interior_tarde_ocupado_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_manha_bancada_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_manha_bancada_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/escritorio_manha_bancada_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_dia_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_dia_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_dia_ocupado_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_noite_ocupado_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_noite_ocupado_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_noite_ocupado_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/farol_central_noite_ocupado_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_consulta_reaberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_sgc_fila.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_sgc_reaberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_sgc_vpn.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_telefone_livre.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_central_telefone_sim.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_bloqueio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_codigo_cadastro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_codigo_envio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_codigo_exclusao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_codigo_had.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_codigo_lista.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_consulta_resolvido.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_conversa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_desenho.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_escura.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_ficha_x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_grafico_cadastros.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_grafico_carga.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_grafico_servidor.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_pacientes_todos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_pacientes_trava.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_planilha_casos_de_teste.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_planilha_cronograma.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_progresso_copia_de_seguranca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_protetor.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_quadro_c.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_quadro_g.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_quadro_s.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_registro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_revisao_granago.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_revisao_saude.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_roteiro_cab_0-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_roteiro_cab_1-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_roteiro_cab_3-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_roteiro_deploy_4-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_roteiro_deploy_6-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_sgc_fila.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_sgc_reaberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_carga1000-x4.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_carga1000ok.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_exclusao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_semana7-x2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_semana7.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_testes_tunel.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_texto_camada_de_traducao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_texto_ficha_de_fagerstrom.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_texto_plano_da_semana.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_texto_requisitos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_texto_uc1_cadastro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_comum_video_t_o_d_l.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_escura.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_granago_carga.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_granago_lista.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_granago_novo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_granago_pergunta.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_fone_granago_tunel.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_arquitetura_c.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_codigo_camada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_consulta_reaberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_consulta_resolvido.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_progresso_carga_do_historico-x.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_protetor.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_quadro_c.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_registro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_sgc_fila.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_testes_regra72.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_frente_texto_requisitos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_tv_filas_almoco.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_tv_filas_calma.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/q_tv_filas_vpn.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_manha_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_manha_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_manha_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_manha_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_noite_k.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_noite_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_noite_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_noite_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_tarde_l1.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_tarde_l2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/telas/startup_coworking_tarde_l3.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_casarao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_feira_mesa.webp | objeto / casarao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_final_corporativo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_final_saude.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_final_startup.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_abrigo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_atelie_livre.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_atelie_livre_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_atelie_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_atelie_mesa_camisas_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_atelie_mesa_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_auditorio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_baia_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_bandejao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_biblioteca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_cab.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_cafe_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_cafe_empresa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_cafe_esquina.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_campus.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_casarao_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_casarao_escada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_casarao_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_central.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_cine_foyer.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_consultorio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_consultorio_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_coworking.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_coworking_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_coworking_parede.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_escritorio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_estudio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_galeria_artistas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_galeria_balcao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_instituto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_instituto_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_joice_casa.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_joice_chao.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_joice_sofa.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_joice_tapete.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_laboratorio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_mercado_atelie.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_mostra.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_mostra_palco.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_onibus.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_quarto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_recepcao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_refeitorio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_refeitorio_torre.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_republica.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_republica_porta.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_reuniao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_reuniao_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_risoto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_saguao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_sala_vidro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_janela_torre_mesa.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_mureta.webp | objeto / casarao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_onibus.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_pontes_calcada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_pontes_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_ponto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_ponto_onibus.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_quarto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_servidores.webp | objeto / predio_projeto, torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_terraco.webp | objeto / casarao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_terraco_apagado.webp | objeto / casarao |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_aceleradora.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_bandejao.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_calcada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_calcada_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_calcada_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_calcada_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_chuva_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_manha_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_campus_noite_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_centro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_elevador.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_escada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_cidade.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_cidade_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_dentro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_dentro_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_dia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_metro_entrada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_azul.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_dentro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_dentro_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_dentro_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_dentro_rua_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_dentro_rua_tarde.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_em_pe.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_em_pe_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_onibus_vermelho.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponte_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponte_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponte_noite_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponto_chuva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_ponto_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_predio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_republica.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_vagao_cheio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_vagao_cheio_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_vagao_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/movimento/vivo_viagem_vagao_noite_rua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/perto/bandeirinhas.png | objeto / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/compasso.png | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/flores.png | objeto / cafe_esquina, casarao, praca_campus, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/folhagem.png | objeto / cafe_esquina, casarao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/jiboia.png | objeto / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/lampadas.png | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/luminaria.png | objeto / cafe_esquina, casarao, praca_campus, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/perto/pregador.png | objeto / aterro |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/arquivo_mesa_fundo.webp | objeto / predio_projeto, subestacao, torre_vertice | bg sala_arquivo_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/arquivo_mesa_fundo_dia.png | objeto / predio_projeto, subestacao, torre_vertice | bg sala_arquivo_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/arquivo_mesa_fundo_noite.png | objeto / predio_projeto, subestacao, torre_vertice | bg sala_arquivo_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/arquivo_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/cafe_mesinha_fundo.webp | objeto / casarao | bg cafe_casarao_mesinha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/cafe_mesinha_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1623,14 +2777,15 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/cafe_mesinha_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/cafe_torre_mesa_fundo.webp | objeto / casarao, republica, torre_vertice | bg cafe_torre_mesa_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/cafe_torre_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/calendario.webp | objeto / casarao, predio_projeto |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/calendario.webp | objeto / casarao, predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/casarao_mesa_fundo.webp | objeto / casarao, republica | bg casarao_reuniao_mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/casarao_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/casarao_quadro_atras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/casarao_quadro_fundo.webp | objeto / casarao, republica | bg casarao_reuniao_quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/casarao_quadro_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/central_baia_fundo.webp | objeto / predio_projeto, subestacao, torre_vertice | bg central_atendimento_baia | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/central_baia_fundo.webp | objeto / predio_projeto, republica, subestacao, torre_vertice | bg central_atendimento_baia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/central_baia_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/central_baia_poente_fundo.webp | objeto /  | bg central_atendimento_baia_poente | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/central_baia_poente_fundo.webp | objeto / subestacao, torre_vertice | bg central_atendimento_baia_poente | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/central_baia_poente_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/compasso_chegada.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/compasso_chegada_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1638,7 +2793,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/compasso_chegada_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/compasso_festa_bolo_fundo.webp | objeto / republica, torre_vertice | bg compasso_escritorio_festa_bolo | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/compasso_festa_bolo_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/compasso_janela_fundo.webp | objeto / torre_vertice | bg compasso_escritorio_janela_manha, bg compasso_escritorio_janela_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/compasso_janela_fundo.webp | objeto / predio_projeto, torre_vertice | bg compasso_escritorio_janela_manha, bg compasso_escritorio_janela_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/compasso_janela_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/compasso_janela_noite_fundo.webp | objeto / torre_vertice | bg compasso_escritorio_janela_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/compasso_janela_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1651,6 +2806,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/compasso_telas_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/compasso_telas_poente_fundo.webp | objeto / torre_vertice | bg compasso_escritorio_telas_poente | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/compasso_telas_poente_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/copa_almoco_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/copa_almoco_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/copa_maquina_fundo.webp | objeto / torre_vertice | bg copa_torre_maquina | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/copa_maquina_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1659,6 +2815,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/cozinha_risoto_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/demoday_auditorio_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/demoday_coxia_fundo.webp | objeto / aceleradora, casarao, republica | bg demo_day_coxia | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/demoday_coxia_fundo_dia.png | objeto / aceleradora, casarao, republica | bg demo_day_coxia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/g3/academia_balcao_manha.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/academia_balcao_tarde.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/academia_balcao_tarde_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1671,6 +2828,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/g3/cozinha_mesa_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_artistas_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_artistas_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/g3/galeria_balcao_atras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/g3/galeria_balcao_atras_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1686,11 +2845,14 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/refeitorio_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/refeitorio_mesa_meio_fundo.webp | objeto / torre_vertice | bg refeitorio_torre_mesa_meio | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/refeitorio_mesa_meio_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/sala_vidro_dia_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/sala_vidro_dia_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/sala_vidro_noite_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/sala_vidro_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/servidores_neide_fundo.webp | objeto / predio_projeto, subestacao, torre_vertice | bg sala_servidores_neide | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/saude_consultorio_mesa_noite_atras.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/servidores_neide_fundo.webp | objeto / predio_projeto, torre_vertice | bg sala_servidores_neide | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/servidores_neide_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/sombra.webp | objeto / cineclube |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/sombra.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/startup_chegada_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_chegada_fundo.webp | objeto / aceleradora, cafe_esquina, casarao, republica, torre_vertice | bg startup_coworking_chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/startup_chegada_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1706,13 +2868,13 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/startup_mesa_noite_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_mesa_noite_notebook_aberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_mesa_tarde_frente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos/startup_mesa_tarde_fundo.webp | objeto / aceleradora, casarao, republica | bg startup_coworking_mesa_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/startup_mesa_tarde_fundo.webp | objeto / casarao, republica | bg startup_coworking_mesa_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/startup_mesa_tarde_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_mesa_tarde_notebook_aberto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_mesa_visita_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/startup_parede_fundo.webp | objeto / casarao | bg startup_coworking_parede | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/startup_parede_tarde_fundo.webp | objeto / casarao | bg startup_coworking_parede_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/planos/terraco_mureta_fundo.webp | objeto / casarao, republica | bg startup_terraco_mureta | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos/terraco_mureta_fundo.webp | objeto / casarao | bg startup_terraco_mureta | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/torre_ilha_fundo.webp | objeto / predio_projeto, torre_vertice | bg torre_reuniao_ilha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos/torre_ilha_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/animais_sala_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1721,8 +2883,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos_g2/animais_sala_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/copa_mesa_fundo_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/copa_mesa_meio_poente.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira/feira_caderno_receitas.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/feira/feira_caderno_receitas_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira/feira_caixa_costura.webp | objeto / praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1739,6 +2903,202 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos_g2/feira_mesa_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira_mesa_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/acesa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ar/balcao_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_noite_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/balcao_vidro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/ceu.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ar/ceu_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/chao_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/copa_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/cortina_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/cortina_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/cortina_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/cortina_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_noite_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/janela_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_dourada_agua.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_baia_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_barco.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_barco_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_cidade_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_cidade_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_cidade_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_cidade_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_copas_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_copas_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_copas_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_copas_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_curva_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_dourada_ceu.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_dourada_nuvens.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_luz_baia.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_luz_cidade.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_luz_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_luz_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_luz_pontes.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_mureta_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_mureta_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_mureta_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_mureta_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_nuvens.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_pontes_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_rabiola_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_rabiola_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_rabiola_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_rabiola_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/laje_reflexo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/morro_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_noite_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_noite_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_noite_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/muro_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/pipa_braco.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ar/pipa_braco_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/pipa_corpo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ar/pipa_corpo_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/pipa_voo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ar/pipa_voo_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/rente_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/rente_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/rente_luz.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/rente_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/rente_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_dourada_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_dourada_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_dourada_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_recorte.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_tras.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ar/varal_vento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/birosca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/birosca_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/birosca_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/casas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/casas_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/casas_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ceu.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/ceu_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/ceu_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/chao.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/chao_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/chao_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/cortina.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/cortina_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/domino.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/domino_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/domino_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/giz_inteiro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/giz_inteiro_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/giz_metade.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/giz_metade_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/baia.webp | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/baia_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/barco.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/barco_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/bento.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/ceu.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/ceu_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/cidade.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/cidade_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/copas.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/copas_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/curva.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/curva_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/mureta.webp | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/mureta_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/pontes.webp | objeto / aterro, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/laje/pontes_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/rabiola.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/rabiola_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/laje/reflexo_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/linha.webp | objeto / cafe_esquina, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/linha_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/mao.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/mao_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/morro.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/morro_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/morro_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/moto.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/moto_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/muro.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/muro_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/muro_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/pipa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/pipa_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/cimento.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/cimento_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/giz.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/rente/giz_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/orelha.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/rente/orelha_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/sombra.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/rente/sombra_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/rente/tampa.webp | objeto / cafe_esquina, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/rente/tampa_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/sombra.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/sombra_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/subida.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/subida_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/tranca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/tranca_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira/varal.webp | objeto / aterro |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/ladeira/varal_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_balcao_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_balcao_fundo_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_balcao_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_janela_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_janela_fundo_dourada.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/ladeira_janela_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/pessoas/aline_banco.webp | objeto /  | favor_aline banco | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/pessoas/banco_vazio.webp | objeto / aterro | copa_banco | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/pessoas/bento_passeio.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1747,10 +3107,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos_g2/pessoas/guto_banco.webp | objeto /  | favor_guto banco | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/pessoas/iara_envelope.webp | objeto / aterro | favor_iara envelope | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/pessoas/rafa_banco.webp | objeto /  | npc_roommate banco | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/planos_g2/pessoas/renato_sentado.webp | objeto / aterro | copa_renato a_sentado | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/pessoas/renato_sentado.webp | objeto / aterro, republica | copa_renato a_sentado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/pessoas/tomas_banco.webp | objeto / aterro | copa_tomas b_sentado | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/pontes_calcada_fundo.webp | objeto /  | bg pontes_calcada | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/planos_g2/pontes_calcada_fundo_noite.webp | objeto /  | bg pontes_calcada_noite | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/pontes_calcada_fundo_noite.webp | objeto / republica, subestacao, torre_vertice | bg pontes_calcada_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/planos_g2/pontes_rua_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/pontes_rua_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/varal_corda_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -2420,6 +3780,12 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/figurinos__st_techlead_retorno_positive__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__st_techlead_retorno_thinking__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__st_techlead_retorno_thinking__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_explicando__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_explicando__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_reacao__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/gente_nina__cinema_reacao__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/harmonizacao__bia_base_neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/harmonizacao__bia_base_neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/harmonizacao__bia_base_positive__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -2662,6 +4028,19 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/pessoas__renato_sentado__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/pessoas__tomas_banco__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/pessoas__tomas_banco__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__discutindo__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__discutindo__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__locutor__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__locutor__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__portrait__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__portrait__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__rindo__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__tampinha__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__tampinha__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__thinking__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/samuel__thinking__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/saude_npc_celia__neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/saude_npc_celia__neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/saude_npc_celia__portrait__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -2840,6 +4219,21 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/st_techlead__serious__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/st_techlead__thinking__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/st_techlead__thinking__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__apontando__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__apontando__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__giz__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__giz__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__portrait__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__portrait__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__positive__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__teimando__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__teimando__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__thinking__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/yasmin__thinking__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/startup/sabado_copa.webp | objeto / aterro, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/startup/sabado_jantar.webp | objeto / aterro, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/tests/camadas_img/boca.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/tests/camadas_img/frente.png | interface / torre_vertice | camadas_cadeiras | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/tests/camadas_img/fundo.webp | interface / casarao, republica | bg camadas_fundo | consumidor estático identificado; condições preservadas nas ocorrências |  |

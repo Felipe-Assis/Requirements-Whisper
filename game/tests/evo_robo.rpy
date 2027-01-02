@@ -636,6 +636,8 @@ testsuite evo_robo:
         parameter maior = [False, True]
         parameter nome = ["sala_abre", "sala_escolhe", "sala_lapis", "sala_bento", "largo_tchau", "largo_se", "largo_amarelinha", "largo_fim"]
         $ persistent.texto_maior = maior
+        if eval nome.startswith("largo_"):
+            $ set_time(19, 0)
         $ robo_estado = rw_robo.cena(nome)
         run Function(rw_robo.variante_small, celular)
         run Call("rw_robo_jogo", robo_estado["tira"])
